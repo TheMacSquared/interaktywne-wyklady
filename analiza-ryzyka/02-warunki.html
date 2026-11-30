@@ -3007,6 +3007,305 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-ku
 .lc-fa.is-wrapped .lc-fa-note::before {
   content: ""; display: block; width: .7em; height: .7em; margin: 0 auto .35em;
   border-radius: 50%; background: var(--fa-c);
+}
+
+/* ============================================================================
+   Szuflada pojęć i wzorów (shared/lc_drawer.js, lc_drawer() w R)
+   ============================================================================ */
+
+.lc-drawer-toggle {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 880;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5em;
+  padding: 1em .45em;
+  border: 1px solid var(--upwr-rule);
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+  background: var(--upwr-surface);
+  color: var(--upwr-ink-soft);
+  box-shadow: -2px 2px 10px rgba(0, 0, 0, .06);
+  cursor: pointer;
+  font: 600 calc(11px * var(--lc-font-scale))/1 var(--upwr-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.lc-drawer-toggle:hover, .lc-drawer-toggle.is-open { color: var(--upwr-accent); }
+.lc-drawer-toggle-l { writing-mode: vertical-rl; transform: rotate(180deg); }
+.lc-drawer-toggle.is-open { visibility: hidden; }
+.lc-drawer-badge {
+  min-width: 2.1em;
+  padding: .35em .3em;
+  border-radius: 999px;
+  background: var(--upwr-accent);
+  color: var(--upwr-surface);
+  letter-spacing: 0;
+  text-align: center;
+}
+.lc-drawer-toggle.is-pulse { animation: lc-drawer-pulse .9s ease-out 2; }
+@keyframes lc-drawer-pulse {
+  0%   { box-shadow: -2px 2px 10px rgba(0, 0, 0, .06), 0 0 0 0 var(--upwr-accent-tint); }
+  60%  { box-shadow: -2px 2px 10px rgba(0, 0, 0, .06), 0 0 0 10px var(--upwr-accent-tint); }
+  100% { box-shadow: -2px 2px 10px rgba(0, 0, 0, .06), 0 0 0 0 transparent; }
+}
+
+/* Panel bez tła: kliknięcia między dymkami trafiają w treść wykładu. */
+.lc-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  width: min(400px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .6em;
+  padding: 1em 1.1em;
+  pointer-events: none;
+  font-family: var(--upwr-sans);
+  font-size: calc(15px * var(--lc-font-scale));
+  color: var(--upwr-ink);
+  opacity: 0;
+  transform: translateX(24px);
+  visibility: hidden;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+.lc-drawer.is-open {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.lc-drawer-pill {
+  pointer-events: auto;
+  background: var(--upwr-surface);
+  border: 1px solid var(--upwr-rule);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+}
+.lc-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .3em .35em .3em .4em;
+  align-self: flex-end;
+  gap: .6em;
+}
+.lc-drawer-close {
+  width: 1.8em;
+  height: 1.8em;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 1.15em;
+  line-height: 1;
+  color: var(--upwr-ink-subtle);
+  cursor: pointer;
+}
+.lc-drawer-close:hover { color: var(--upwr-ink); background: var(--upwr-surface-sunken); }
+
+.lc-drawer-filter { display: flex; gap: .25em; }
+.lc-drawer-filter button {
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  padding: .25em .8em;
+  font: inherit;
+  font-size: .85em;
+  color: var(--upwr-ink-soft);
+  cursor: pointer;
+}
+.lc-drawer-filter button:hover { color: var(--upwr-ink); }
+.lc-drawer-filter button.is-on {
+  background: var(--upwr-ink);
+  color: var(--upwr-surface);
+}
+
+.lc-drawer-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  /* Miejsce na cienie dymków, żeby overflow ich nie ucinał. */
+  margin: -10px -12px 0;
+  padding: 10px 12px 4px;
+}
+.lc-drawer-list > * { pointer-events: auto; }
+.lc-drawer-group[hidden], .lc-drawer-group.is-filtered,
+.lc-dcard[hidden], .lc-dcard.is-filtered { display: none; }
+.lc-drawer-ch {
+  display: table;
+  margin: .9em 0 .45em auto;
+  padding: .2em .75em;
+  border-radius: 999px;
+  background: var(--upwr-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .10);
+  font: 700 .66em/1.5 var(--upwr-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--upwr-ink-subtle);
+}
+.lc-drawer-group:first-child .lc-drawer-ch { margin-top: 0; }
+.lc-drawer-empty {
+  align-self: flex-end;
+  padding: .5em 1em;
+  border-radius: 10px;
+  font-size: .85em;
+  color: var(--upwr-ink-subtle);
+}
+.lc-drawer-empty[hidden] { display: none; }
+.lc-drawer-foot {
+  align-self: flex-end;
+  display: flex;
+  gap: 1em;
+  padding: .3em .9em;
+  font-size: .78em;
+  color: var(--upwr-ink-subtle);
+}
+.lc-drawer-foot button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--upwr-ink-soft);
+  cursor: pointer;
+}
+.lc-drawer-foot button:hover { color: var(--upwr-accent); }
+
+/* Karta pojęcia albo wzoru */
+.lc-dcard {
+  position: relative;
+  margin: 0 0 .6em;
+  padding: .7em .9em .75em;
+  border: 1px solid var(--upwr-rule);
+  border-left: 3px solid var(--upwr-rule);
+  border-radius: 8px;
+  background: var(--upwr-surface);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+  line-height: 1.5;
+}
+.lc-dcard[data-kind="term"] { border-left-color: var(--upwr-accent); }
+.lc-dcard.is-new { background: var(--upwr-accent-tint); }
+.lc-dcard-head {
+  display: flex;
+  align-items: baseline;
+  gap: .55em;
+}
+.lc-dcard-sym { font-size: 1.05em; }
+.lc-dcard-num {
+  font: 600 .85em var(--upwr-mono);
+  color: var(--upwr-ink-subtle);
+}
+.lc-dcard-name { font-weight: 700; }
+.lc-dcard-actions {
+  margin-left: auto;
+  display: flex;
+  gap: .15em;
+  flex-shrink: 0;
+}
+.lc-dcard-btn {
+  width: 1.8em;
+  height: 1.8em;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--upwr-ink-subtle);
+  font-size: .9em;
+  line-height: 1;
+  cursor: pointer;
+}
+.lc-dcard-btn:hover { background: var(--upwr-surface-sunken); color: var(--upwr-ink); }
+.lc-dcard-def { color: var(--upwr-ink-soft); text-wrap: pretty; }
+.lc-dcard-body { margin-top: .2em; }
+
+/* Zwinięta karta w szufladzie: sam nagłówek, kliknięcie rozwija. */
+.lc-dcard-head[role="button"] { cursor: pointer; margin-bottom: 0; }
+.lc-dcard-head[role="button"]::before {
+  content: "▸";
+  flex-shrink: 0;
+  font-size: .8em;
+  color: var(--upwr-ink-subtle);
+  transition: transform .15s ease;
+}
+.lc-dcard:not(.is-collapsed) > .lc-dcard-head[role="button"]::before { transform: rotate(90deg); }
+.lc-dcard-head[role="button"]:hover .lc-dcard-name { color: var(--upwr-accent); }
+.lc-dcard-head[role="button"]:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 3px; border-radius: 3px; }
+.lc-dcard.is-collapsed { padding-top: .45em; padding-bottom: .45em; }
+.lc-dcard.is-collapsed > .lc-dcard-body { display: none; }
+.lc-dcard-tex { overflow-x: auto; overflow-y: hidden; }
+.lc-dcard-tex .MathJax_Display { margin: .4em 0 0 !important; }
+.lc-dcard-def + .lc-dcard-tex { margin-top: .2em; }
+
+/* Odnośnik w tekście: numer wzoru albo pojęcie z lc_term_ref() */
+.lc-ref {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px dotted var(--upwr-accent);
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.lc-ref:hover, .lc-ref:focus-visible { color: var(--upwr-accent); border-bottom-style: solid; }
+
+/* Dymek z kartą przy odnośniku */
+.lc-ref-pop {
+  position: fixed;
+  z-index: 1000;
+  width: min(380px, calc(100vw - 24px));
+  font-family: var(--upwr-sans);
+  font-size: calc(15px * var(--lc-font-scale));
+  color: var(--upwr-ink);
+}
+.lc-ref-pop[hidden] { display: none; }
+.lc-dcard-pop, .lc-dcard-pinned {
+  margin: 0;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .14);
+  border-color: var(--upwr-rule);
+}
+
+/* Przypięte karty: prawy dolny róg, nad treścią */
+.lc-pin-dock {
+  position: fixed;
+  right: 3.2em;
+  bottom: 1.2em;
+  z-index: 850;
+  display: flex;
+  flex-direction: column;
+  gap: .6em;
+  width: min(360px, calc(100vw - 4.4em));
+  font-family: var(--upwr-sans);
+  font-size: calc(14px * var(--lc-font-scale));
+  color: var(--upwr-ink);
+  pointer-events: none;
+}
+.lc-pin-dock .lc-dcard { pointer-events: auto; }
+.lc-dcard.is-flash, .lc-anchor-flash { animation: lc-anchor-flash 1.6s ease-out; }
+@keyframes lc-anchor-flash {
+  0%, 30% { box-shadow: 0 0 0 4px var(--upwr-accent-tint); background-color: var(--upwr-accent-tint); }
+  100%    { box-shadow: 0 0 0 4px transparent; }
+}
+
+@media print {
+  .lc-drawer, .lc-drawer-toggle, .lc-ref-pop, .lc-pin-dock { display: none !important; }
+}
+
+/* Źródło kart (lc_drawer() w R): w dokumencie tylko na czas składu wzorów przy
+   budowaniu; JS przenosi karty do szuflady i usuwa ten element. */
+.lc-drawer-src {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: 380px;
+  visibility: hidden;
+  font-family: var(--upwr-sans);
 }</style>
   <style type="text/css">/* course_styles.css — arkusz kursu „Analiza ryzyka”.
    Ładowany po shared/shared_styles.css (lista .LC_COURSE$styles w R/course.R).
@@ -3627,6 +3926,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
   } catch (e) {}
 })();
       </script>
+  
   
   
   
@@ -4340,7 +4640,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
         <p class="lc-p">W pierwszym rozdziale prowadzący odfiltrował możliwe światy gry, a trzy osoby na odprawie — trzy różne grupy zmian z rejestru. Za każdym razem robiliśmy to samo: ograniczaliśmy zbiór przypadków, wśród których liczymy. Ta operacja ma swoją nazwę i wzór.</p>
         <h2 id="warunki-filtr-definicja" class="lc-h2" data-lc-section="warunki-filtr-definicja" data-lc-section-num="" data-lc-section-title="Od opowieści do definicji">Od opowieści do definicji</h2>
         <p class="lc-p">Poznanie warunku nie zmienia tego, co się wydarzyło — w studiu ani w zakładzie. Zmienia zbiór przypadków, do którego odnosimy licznik. Prawdopodobieństwo zdarzenia A pod warunkiem B to udział A liczony wyłącznie wśród przypadków, w których zaszło B: filtrujemy mianownik, a potem liczymy jak zwykle.</p>
-        <div class="lc-note">
+        <div class="lc-note" data-lc-anchor="def-2.1">
           <div class="lc-note-l">Definicja 2.1</div>
           <div class="lc-note-b">
             <div class="lc-note-t">Prawdopodobieństwo warunkowe</div>
@@ -4348,7 +4648,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
             <p>Zdarzenie B nazywamy warunkiem. Dla warunku o zerowym prawdopodobieństwie wzór (2.1) nie ma sensu — nie można filtrować do pustej grupy przypadków.</p>
           </div>
         </div>
-        <div class="lc-formula-box lc-formula-numbered">
+        <div class="lc-formula-box lc-formula-numbered" data-lc-anchor="wzor-2.1" data-lc-formula="2.1" data-lc-tex="P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)&gt;0">
           <div class="lc-formula-row">
             <div class="lc-formula-tex">
               <span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-1-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2229;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mrow&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mspace width=&quot;2em&quot; /&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;&amp;gt;&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="37.837ex" height="5.751ex" viewBox="0 -1471 16290.8 2476.3" role="img" focusable="false" style="vertical-align: -2.335ex;" aria-hidden="true"><defs><path stroke-width="1" id="E1-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E1-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E1-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E1-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path><path stroke-width="1" id="E1-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E1-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E1-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E1-MJMAIN-2229" d="M88 -21T75 -21T55 -7V200Q55 231 55 280Q56 414 60 428Q61 430 61 431Q77 500 152 549T332 598Q443 598 522 544T610 405Q611 399 611 194V-7Q604 -22 591 -22Q582 -22 572 -9L570 405Q563 433 556 449T529 485Q498 519 445 538T334 558Q251 558 179 518T96 401Q95 396 95 193V-7Q88 -21 75 -21Z"></path><path stroke-width="1" id="E1-MJMAIN-2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path><path stroke-width="1" id="E1-MJMAIN-3E" d="M84 520Q84 528 88 533T96 539L99 540Q106 540 253 471T544 334L687 265Q694 260 694 250T687 235Q685 233 395 96L107 -40H101Q83 -38 83 -20Q83 -19 83 -17Q82 -10 98 -1Q117 9 248 71Q326 108 378 132L626 250L378 368Q90 504 86 509Q84 513 84 520Z"></path><path stroke-width="1" id="E1-MJMAIN-30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E1-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E1-MJMAIN-28" x="751" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(1141,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E1-MJMATHI-41"></use></g></g></g><use xlink:href="#E1-MJMAIN-2223" x="2169" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(2725,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E1-MJMATHI-42"></use></g></g></g><use xlink:href="#E1-MJMAIN-29" x="3485" y="0"></use><use xlink:href="#E1-MJMAIN-3D" x="4152" y="0"></use><g transform="translate(4930,0)"><g transform="translate(397,0)"><rect stroke="none" width="4272" height="60" x="0" y="220"></rect><g transform="translate(60,680)"><use xlink:href="#E1-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E1-MJMAIN-28" x="751" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(1141,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E1-MJMATHI-41"></use></g></g></g><use xlink:href="#E1-MJMAIN-2229" x="2113" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(3003,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E1-MJMATHI-42"></use></g></g></g><use xlink:href="#E1-MJMAIN-29" x="3762" y="0"></use></g><g transform="translate(991,-686)"><use xlink:href="#E1-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E1-MJMAIN-28" x="751" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(1141,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E1-MJMATHI-42"></use></g></g></g><use xlink:href="#E1-MJMAIN-29" x="1900" y="0"></use></g></g></g><use xlink:href="#E1-MJMAIN-2C" x="9721" y="0"></use><use xlink:href="#E1-MJMATHI-50" x="12166" y="0"></use><use xlink:href="#E1-MJMAIN-28" x="12917" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(13307,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E1-MJMATHI-42"></use></g></g></g><use xlink:href="#E1-MJMAIN-29" x="14066" y="0"></use><use xlink:href="#E1-MJMAIN-3E" x="14733" y="0"></use><use xlink:href="#E1-MJMAIN-30" x="15790" y="0"></use></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∣</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∩</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo stretchy="false">)</mo></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-1">P(\color{#6b1a2a}{A}\mid \color{#c08540}{B})=\frac{P(\color{#6b1a2a}{A}\cap \color{#c08540}{B})}{P(\color{#c08540}{B})},\qquad P(\color{#c08540}{B})>0</script>
@@ -4729,7 +5029,7 @@ Bananpol: 12 / 100 = (12/1000) / (100/1000) = 0.012 / 0.10 = 0.12</pre>
           </div>
         </div>
         <p class="lc-p">Ten rachunek nie korzystał z niczego szczególnego w liczbach 0.10 i 0.12 — działa dla dowolnych wartości, więc uogólniamy go w jedną regułę, nazywaną regułą iloczynu (wzorem na prawdopodobieństwo iloczynu zdarzeń):</p>
-        <div class="lc-formula-box lc-formula-numbered">
+        <div class="lc-formula-box lc-formula-numbered" data-lc-anchor="wzor-2.2" data-lc-formula="2.2" data-lc-tex="P(A\cap B)=P(B)\,P(A\mid B)=P(A)\,P(B\mid A)">
           <div class="lc-formula-row">
             <div class="lc-formula-tex">
               <span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-5-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2229;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mspace width=&quot;thinmathspace&quot; /&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mspace width=&quot;thinmathspace&quot; /&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="45.23ex" height="2.589ex" viewBox="0 -790.3 19474 1114.7" role="img" focusable="false" style="vertical-align: -0.754ex;" aria-hidden="true"><defs><path stroke-width="1" id="E5-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E5-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E5-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E5-MJMAIN-2229" d="M88 -21T75 -21T55 -7V200Q55 231 55 280Q56 414 60 428Q61 430 61 431Q77 500 152 549T332 598Q443 598 522 544T610 405Q611 399 611 194V-7Q604 -22 591 -22Q582 -22 572 -9L570 405Q563 433 556 449T529 485Q498 519 445 538T334 558Q251 558 179 518T96 401Q95 396 95 193V-7Q88 -21 75 -21Z"></path><path stroke-width="1" id="E5-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E5-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E5-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E5-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E5-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E5-MJMAIN-28" x="751" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(1141,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E5-MJMATHI-41"></use></g></g></g><use xlink:href="#E5-MJMAIN-2229" x="2113" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(3003,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E5-MJMATHI-42"></use></g></g></g><use xlink:href="#E5-MJMAIN-29" x="3762" y="0"></use><use xlink:href="#E5-MJMAIN-3D" x="4430" y="0"></use><use xlink:href="#E5-MJMATHI-50" x="5486" y="0"></use><use xlink:href="#E5-MJMAIN-28" x="6237" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(6627,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E5-MJMATHI-42"></use></g></g></g><use xlink:href="#E5-MJMAIN-29" x="7386" y="0"></use><use xlink:href="#E5-MJMATHI-50" x="7943" y="0"></use><use xlink:href="#E5-MJMAIN-28" x="8694" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(9084,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E5-MJMATHI-41"></use></g></g></g><use xlink:href="#E5-MJMAIN-2223" x="10112" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(10668,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E5-MJMATHI-42"></use></g></g></g><use xlink:href="#E5-MJMAIN-29" x="11428" y="0"></use><use xlink:href="#E5-MJMAIN-3D" x="12095" y="0"></use><use xlink:href="#E5-MJMATHI-50" x="13151" y="0"></use><use xlink:href="#E5-MJMAIN-28" x="13903" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(14292,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E5-MJMATHI-41"></use></g></g></g><use xlink:href="#E5-MJMAIN-29" x="15043" y="0"></use><use xlink:href="#E5-MJMATHI-50" x="15599" y="0"></use><use xlink:href="#E5-MJMAIN-28" x="16350" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(16740,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E5-MJMATHI-42"></use></g></g></g><use xlink:href="#E5-MJMAIN-2223" x="17777" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(18333,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E5-MJMATHI-41"></use></g></g></g><use xlink:href="#E5-MJMAIN-29" x="19084" y="0"></use></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∩</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo stretchy="false">)</mo><mspace width="thinmathspace"></mspace><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∣</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo stretchy="false">)</mo><mspace width="thinmathspace"></mspace><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo>∣</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo stretchy="false">)</mo></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-5">P(\color{#6b1a2a}{A}\cap \color{#c08540}{B})=P(\color{#c08540}{B})\,P(\color{#6b1a2a}{A}\mid \color{#c08540}{B})=P(\color{#6b1a2a}{A})\,P(\color{#c08540}{B}\mid \color{#6b1a2a}{A})</script>
@@ -4847,7 +5147,7 @@ P(A ∩ B) = P(A) · P(B | A)</pre>
         </div>
         <h2 id="warunki-reprezentacje-lancuch" class="lc-h2" data-lc-section="warunki-reprezentacje-lancuch" data-lc-section-num="" data-lc-section-title="Dłuższe drogi">Dłuższe drogi</h2>
         <p class="lc-p">Drzewo może mieć więcej niż dwa poziomy. Wtedy reguła iloczynu działa krok po kroku: każda kolejna gałąź jest prawdopodobieństwem warunkowym względem wszystkiego, co zaszło wcześniej na tej drodze. Dla trzech zdarzeń dostajemy regułę łańcuchową:</p>
-        <div class="lc-formula-box lc-formula-numbered">
+        <div class="lc-formula-box lc-formula-numbered" data-lc-anchor="wzor-2.3" data-lc-formula="2.3" data-lc-tex="P(A\cap B\cap C)=P(C)\,P(B\mid C)\,P(A\mid B\cap C)">
           <div class="lc-formula-row">
             <div class="lc-formula-tex">
               <span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-9-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2229;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2229;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6a9dc4&quot;&gt;&lt;mi&gt;C&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6a9dc4&quot;&gt;&lt;mi&gt;C&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mspace width=&quot;thinmathspace&quot; /&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6a9dc4&quot;&gt;&lt;mi&gt;C&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mspace width=&quot;thinmathspace&quot; /&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2229;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6a9dc4&quot;&gt;&lt;mi&gt;C&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="45.557ex" height="2.589ex" viewBox="0 -790.3 19614.8 1114.7" role="img" focusable="false" style="vertical-align: -0.754ex;" aria-hidden="true"><defs><path stroke-width="1" id="E9-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E9-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E9-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E9-MJMAIN-2229" d="M88 -21T75 -21T55 -7V200Q55 231 55 280Q56 414 60 428Q61 430 61 431Q77 500 152 549T332 598Q443 598 522 544T610 405Q611 399 611 194V-7Q604 -22 591 -22Q582 -22 572 -9L570 405Q563 433 556 449T529 485Q498 519 445 538T334 558Q251 558 179 518T96 401Q95 396 95 193V-7Q88 -21 75 -21Z"></path><path stroke-width="1" id="E9-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E9-MJMATHI-43" d="M50 252Q50 367 117 473T286 641T490 704Q580 704 633 653Q642 643 648 636T656 626L657 623Q660 623 684 649Q691 655 699 663T715 679T725 690L740 705H746Q760 705 760 698Q760 694 728 561Q692 422 692 421Q690 416 687 415T669 413H653Q647 419 647 422Q647 423 648 429T650 449T651 481Q651 552 619 605T510 659Q484 659 454 652T382 628T299 572T226 479Q194 422 175 346T156 222Q156 108 232 58Q280 24 350 24Q441 24 512 92T606 240Q610 253 612 255T628 257Q648 257 648 248Q648 243 647 239Q618 132 523 55T319 -22Q206 -22 128 53T50 252Z"></path><path stroke-width="1" id="E9-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E9-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E9-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E9-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E9-MJMAIN-28" x="751" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(1141,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E9-MJMATHI-41"></use></g></g></g><use xlink:href="#E9-MJMAIN-2229" x="2113" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(3003,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E9-MJMATHI-42"></use></g></g></g><use xlink:href="#E9-MJMAIN-2229" x="3985" y="0"></use><g fill="#6a9dc4" stroke="#6a9dc4" transform="translate(4874,0)"><g fill="#6a9dc4" stroke="#6a9dc4"><g fill="#6a9dc4" stroke="#6a9dc4"><use xlink:href="#E9-MJMATHI-43"></use></g></g></g><use xlink:href="#E9-MJMAIN-29" x="5635" y="0"></use><use xlink:href="#E9-MJMAIN-3D" x="6302" y="0"></use><use xlink:href="#E9-MJMATHI-50" x="7358" y="0"></use><use xlink:href="#E9-MJMAIN-28" x="8110" y="0"></use><g fill="#6a9dc4" stroke="#6a9dc4" transform="translate(8499,0)"><g fill="#6a9dc4" stroke="#6a9dc4"><g fill="#6a9dc4" stroke="#6a9dc4"><use xlink:href="#E9-MJMATHI-43"></use></g></g></g><use xlink:href="#E9-MJMAIN-29" x="9260" y="0"></use><use xlink:href="#E9-MJMATHI-50" x="9816" y="0"></use><use xlink:href="#E9-MJMAIN-28" x="10568" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(10957,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E9-MJMATHI-42"></use></g></g></g><use xlink:href="#E9-MJMAIN-2223" x="11994" y="0"></use><g fill="#6a9dc4" stroke="#6a9dc4" transform="translate(12551,0)"><g fill="#6a9dc4" stroke="#6a9dc4"><g fill="#6a9dc4" stroke="#6a9dc4"><use xlink:href="#E9-MJMATHI-43"></use></g></g></g><use xlink:href="#E9-MJMAIN-29" x="13311" y="0"></use><use xlink:href="#E9-MJMATHI-50" x="13867" y="0"></use><use xlink:href="#E9-MJMAIN-28" x="14619" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(15008,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E9-MJMATHI-41"></use></g></g></g><use xlink:href="#E9-MJMAIN-2223" x="16037" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(16593,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E9-MJMATHI-42"></use></g></g></g><use xlink:href="#E9-MJMAIN-2229" x="17575" y="0"></use><g fill="#6a9dc4" stroke="#6a9dc4" transform="translate(18464,0)"><g fill="#6a9dc4" stroke="#6a9dc4"><g fill="#6a9dc4" stroke="#6a9dc4"><use xlink:href="#E9-MJMATHI-43"></use></g></g></g><use xlink:href="#E9-MJMAIN-29" x="19225" y="0"></use></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∩</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo>∩</mo><mstyle mathcolor="#6a9dc4"><mi>C</mi></mstyle><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6a9dc4"><mi>C</mi></mstyle><mo stretchy="false">)</mo><mspace width="thinmathspace"></mspace><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo>∣</mo><mstyle mathcolor="#6a9dc4"><mi>C</mi></mstyle><mo stretchy="false">)</mo><mspace width="thinmathspace"></mspace><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∣</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo>∩</mo><mstyle mathcolor="#6a9dc4"><mi>C</mi></mstyle><mo stretchy="false">)</mo></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-9">P(\color{#6b1a2a}{A}\cap \color{#c08540}{B}\cap \color{#6a9dc4}{C})=P(\color{#6a9dc4}{C})\,P(\color{#c08540}{B}\mid \color{#6a9dc4}{C})\,P(\color{#6b1a2a}{A}\mid \color{#c08540}{B}\cap \color{#6a9dc4}{C})</script>
@@ -4969,7 +5269,7 @@ P(A ∩ B) = P(A) · P(B | A)</pre>
         <p class="lc-p">O liczbie incydentów decyduje iloczyn dwóch rzeczy: jak często dany tryb występuje i jak ryzykowna jest w nim zmiana. Wąska hala jest groźniejsza na jedną zmianę, ale szeroka ma tych zmian dziewiętnaście razy więcej. Ten rachunek — ryzyko trybu razy jego udział, zsumowane po wszystkich trybach — dostanie za chwilę nazwę i wzór.</p>
         <h2 id="warunki-calkowite-partycja" class="lc-h2" data-lc-section="warunki-calkowite-partycja" data-lc-section-num="" data-lc-section-title="Kompletna partycja">Kompletna partycja</h2>
         <p class="lc-p">Dzielimy przestrzeń na rozłączne tryby B<sub>i</sub>, które razem obejmują wszystkie analizowane zmiany, i sumujemy wkład każdej drogi. Żadna zmiana nie może zniknąć ani należeć do dwóch trybów naraz.</p>
-        <div class="lc-note">
+        <div class="lc-note" data-lc-anchor="def-2.2">
           <div class="lc-note-l">Definicja 2.2</div>
           <div class="lc-note-b">
             <div class="lc-note-t">Układ zupełny zdarzeń</div>
@@ -4978,7 +5278,7 @@ P(A ∩ B) = P(A) · P(B | A)</pre>
           </div>
         </div>
         <p class="lc-p">Przegrzanie i brak przegrzania tworzą układ zupełny: każda zmiana należy do dokładnie jednej z tych grup. Podobnie tryby „przeciążenie” i „normalna praca”, jeśli każdą zmianę zakwalifikowano do jednego z nich. Nie tworzą natomiast układu zupełnego kategorie „zmiana nocna” i „zmiana w przeciążeniu”, bo zmiana nocna może być przeciążona, a zmiana dzienna normalna nie należy do żadnej z nich.</p>
-        <div class="lc-formula-box lc-formula-numbered">
+        <div class="lc-formula-box lc-formula-numbered" data-lc-anchor="wzor-2.4" data-lc-formula="2.4" data-lc-tex="P(A)=\sum_{i=1}^{k} P(B_i)\,P(A\mid B_i)">
           <div class="lc-formula-row">
             <div class="lc-formula-tex">
               <span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-13-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;munderover&gt;&lt;mo&gt;&amp;#x2211;&lt;/mo&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/mrow&gt;&lt;/munderover&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;msub&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mspace width=&quot;thinmathspace&quot; /&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;msub&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="28.443ex" height="7.083ex" viewBox="0 -1793.5 12246.1 3049.5" role="img" focusable="false" style="vertical-align: -2.917ex;" aria-hidden="true"><defs><path stroke-width="1" id="E13-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E13-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E13-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E13-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E13-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E13-MJSZ2-2211" d="M60 948Q63 950 665 950H1267L1325 815Q1384 677 1388 669H1348L1341 683Q1320 724 1285 761Q1235 809 1174 838T1033 881T882 898T699 902H574H543H251L259 891Q722 258 724 252Q725 250 724 246Q721 243 460 -56L196 -356Q196 -357 407 -357Q459 -357 548 -357T676 -358Q812 -358 896 -353T1063 -332T1204 -283T1307 -196Q1328 -170 1348 -124H1388Q1388 -125 1381 -145T1356 -210T1325 -294L1267 -449L666 -450Q64 -450 61 -448Q55 -446 55 -439Q55 -437 57 -433L590 177Q590 178 557 222T452 366T322 544L56 909L55 924Q55 945 60 948Z"></path><path stroke-width="1" id="E13-MJMATHI-69" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path><path stroke-width="1" id="E13-MJMAIN-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path stroke-width="1" id="E13-MJMATHI-6B" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"></path><path stroke-width="1" id="E13-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E13-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E13-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E13-MJMAIN-28" x="751" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(1141,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E13-MJMATHI-41"></use></g></g></g><use xlink:href="#E13-MJMAIN-29" x="1891" y="0"></use><use xlink:href="#E13-MJMAIN-3D" x="2558" y="0"></use><g transform="translate(3615,0)"><use xlink:href="#E13-MJSZ2-2211" x="0" y="0"></use><g transform="translate(147,-1090)"><use transform="scale(0.707)" xlink:href="#E13-MJMATHI-69" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E13-MJMAIN-3D" x="345" y="0"></use><use transform="scale(0.707)" xlink:href="#E13-MJMAIN-31" x="1124" y="0"></use></g><use transform="scale(0.707)" xlink:href="#E13-MJMATHI-6B" x="760" y="1627"></use></g><use xlink:href="#E13-MJMATHI-50" x="5226" y="0"></use><use xlink:href="#E13-MJMAIN-28" x="5977" y="0"></use><g transform="translate(6367,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E13-MJMATHI-42"></use></g></g></g><use transform="scale(0.707)" xlink:href="#E13-MJMATHI-69" x="1074" y="-213"></use></g><use xlink:href="#E13-MJMAIN-29" x="7471" y="0"></use><use xlink:href="#E13-MJMATHI-50" x="8027" y="0"></use><use xlink:href="#E13-MJMAIN-28" x="8778" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(9168,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E13-MJMATHI-41"></use></g></g></g><use xlink:href="#E13-MJMAIN-2223" x="10196" y="0"></use><g transform="translate(10752,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E13-MJMATHI-42"></use></g></g></g><use transform="scale(0.707)" xlink:href="#E13-MJMATHI-69" x="1074" y="-213"></use></g><use xlink:href="#E13-MJMAIN-29" x="11856" y="0"></use></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow class="MJX-TeXAtom-ORD"><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow class="MJX-TeXAtom-ORD"><mi>k</mi></mrow></munderover><mi>P</mi><mo stretchy="false">(</mo><msub><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mi>i</mi></msub><mo stretchy="false">)</mo><mspace width="thinmathspace"></mspace><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∣</mo><msub><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mi>i</mi></msub><mo stretchy="false">)</mo></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-13">P(\color{#6b1a2a}{A})=\sum_{i=1}^{k} P(\color{#c08540}{B}_i)\,P(\color{#6b1a2a}{A}\mid \color{#c08540}{B}_i)</script>
@@ -5131,7 +5431,7 @@ Bananpol: 0.10 · 0.12 + 0.90 · 5/900 = 0.012 + 0.005 = 0.017</pre>
         <p class="lc-p">Przegrzanie rozdziela rejestr na dwie bardzo różne grupy: 0.12 i 0.006. Pora zmiany — nie: nocą 9 incydentów na 500 zmian, w dzień 8 na 500, a w całym rejestrze 17 na 1000. Wiedza, że zmiana była nocna, praktycznie nie zmienia oceny. Dokładnie równe te liczby nie będą nigdy — w danych zawsze zostaje drobny rozrzut — ale różnica 0.018 wobec 0.016 to jedna zmiana z incydentem w tę czy w tamtą stronę. Taką sytuację nazwiemy za chwilę niezależnością.</p>
         <h2 id="warunki-niezaleznosc-definicja" class="lc-h2" data-lc-section="warunki-niezaleznosc-definicja" data-lc-section-num="" data-lc-section-title="Definicja i trzy równoważne testy">Definicja i trzy równoważne testy</h2>
         <p class="lc-p">Warunek P(A | B) = P(A) jest intuicyjny, ale ma dwie wady: wymaga P(B) &gt; 0 i wygląda na niesymetryczny, jakby B wpływało na A, a nie odwrotnie. Dlatego formalna definicja korzysta z reguły iloczynu (2.2): jeśli P(A | B) = P(A), to P(A ∩ B) = P(B) · P(A). Tę równość przyjmujemy za definicję.</p>
-        <div class="lc-note">
+        <div class="lc-note" data-lc-anchor="def-2.3">
           <div class="lc-note-l">Definicja 2.3</div>
           <div class="lc-note-b">
             <div class="lc-note-t">Niezależność zdarzeń</div>
@@ -5139,7 +5439,7 @@ Bananpol: 0.10 · 0.12 + 0.90 · 5/900 = 0.012 + 0.005 = 0.017</pre>
             <p>Dla P(B) &gt; 0 niezależność jest równoważna warunkowi P(A | B) = P(A), a dla P(A) &gt; 0 — warunkowi P(B | A) = P(B).</p>
           </div>
         </div>
-        <div class="lc-formula-box lc-formula-numbered">
+        <div class="lc-formula-box lc-formula-numbered" data-lc-anchor="wzor-2.5" data-lc-formula="2.5" data-lc-tex="P(A\cap B)=P(A)\,P(B)">
           <div class="lc-formula-row">
             <div class="lc-formula-tex">
               <span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-17-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2229;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mspace width=&quot;thinmathspace&quot; /&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="23.747ex" height="2.589ex" viewBox="0 -790.3 10224.2 1114.7" role="img" focusable="false" style="vertical-align: -0.754ex;" aria-hidden="true"><defs><path stroke-width="1" id="E17-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E17-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E17-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E17-MJMAIN-2229" d="M88 -21T75 -21T55 -7V200Q55 231 55 280Q56 414 60 428Q61 430 61 431Q77 500 152 549T332 598Q443 598 522 544T610 405Q611 399 611 194V-7Q604 -22 591 -22Q582 -22 572 -9L570 405Q563 433 556 449T529 485Q498 519 445 538T334 558Q251 558 179 518T96 401Q95 396 95 193V-7Q88 -21 75 -21Z"></path><path stroke-width="1" id="E17-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E17-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E17-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E17-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E17-MJMAIN-28" x="751" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(1141,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E17-MJMATHI-41"></use></g></g></g><use xlink:href="#E17-MJMAIN-2229" x="2113" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(3003,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E17-MJMATHI-42"></use></g></g></g><use xlink:href="#E17-MJMAIN-29" x="3762" y="0"></use><use xlink:href="#E17-MJMAIN-3D" x="4430" y="0"></use><use xlink:href="#E17-MJMATHI-50" x="5486" y="0"></use><use xlink:href="#E17-MJMAIN-28" x="6237" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(6627,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E17-MJMATHI-41"></use></g></g></g><use xlink:href="#E17-MJMAIN-29" x="7377" y="0"></use><use xlink:href="#E17-MJMATHI-50" x="7934" y="0"></use><use xlink:href="#E17-MJMAIN-28" x="8685" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(9075,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E17-MJMATHI-42"></use></g></g></g><use xlink:href="#E17-MJMAIN-29" x="9834" y="0"></use></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∩</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo stretchy="false">)</mo><mspace width="thinmathspace"></mspace><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo stretchy="false">)</mo></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-17">P(\color{#6b1a2a}{A}\cap \color{#c08540}{B})=P(\color{#6b1a2a}{A})\,P(\color{#c08540}{B})</script>
@@ -5283,7 +5583,7 @@ Bananpol: 0.10 · 0.12 + 0.90 · 5/900 = 0.012 + 0.005 = 0.017</pre>
         </ul>
         <h2 id="warunki-decyzja-miary" class="lc-h2" data-lc-section="warunki-decyzja-miary" data-lc-section-num="" data-lc-section-title="Jak mocno warunek zmienia ocenę?">Jak mocno warunek zmienia ocenę?</h2>
         <p class="lc-p">Porównanie P(A | B) z P(A) mówi, czy warunek coś wnosi. Do decyzji potrzebna jest jeszcze miara tego, jak dużo wnosi. W analizie ryzyka używa się dwóch podstawowych miar: różnicy ryzyk, która mówi, o ile zdarzeń więcej przypada na każdą zmianę z warunkiem, i ilorazu ryzyk (ryzyka względnego), który mówi, ile razy częściej zdarzenie występuje w grupie z warunkiem niż bez niego.</p>
-        <div class="lc-formula-box lc-formula-numbered">
+        <div class="lc-formula-box lc-formula-numbered" data-lc-anchor="wzor-2.6" data-lc-formula="2.6" data-lc-tex="RD=P(A\mid B)-P(A\mid B^{c}),\qquad RR=\frac{P(A\mid B)}{P(A\mid B^{c})}">
           <div class="lc-formula-row">
             <div class="lc-formula-tex">
               <span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-20-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;R&lt;/mi&gt;&lt;mi&gt;D&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;&amp;#x2212;&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;msup&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mspace width=&quot;2em&quot; /&gt;&lt;mi&gt;R&lt;/mi&gt;&lt;mi&gt;R&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mrow&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mstyle mathcolor=&quot;#6b1a2a&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mstyle&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;msup&gt;&lt;mstyle mathcolor=&quot;#c08540&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mstyle&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="51.654ex" height="5.751ex" viewBox="0 -1471 22240 2476.3" role="img" focusable="false" style="vertical-align: -2.335ex;" aria-hidden="true"><defs><path stroke-width="1" id="E20-MJMATHI-52" d="M230 637Q203 637 198 638T193 649Q193 676 204 682Q206 683 378 683Q550 682 564 680Q620 672 658 652T712 606T733 563T739 529Q739 484 710 445T643 385T576 351T538 338L545 333Q612 295 612 223Q612 212 607 162T602 80V71Q602 53 603 43T614 25T640 16Q668 16 686 38T712 85Q717 99 720 102T735 105Q755 105 755 93Q755 75 731 36Q693 -21 641 -21H632Q571 -21 531 4T487 82Q487 109 502 166T517 239Q517 290 474 313Q459 320 449 321T378 323H309L277 193Q244 61 244 59Q244 55 245 54T252 50T269 48T302 46H333Q339 38 339 37T336 19Q332 6 326 0H311Q275 2 180 2Q146 2 117 2T71 2T50 1Q33 1 33 10Q33 12 36 24Q41 43 46 45Q50 46 61 46H67Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628Q287 635 230 637ZM630 554Q630 586 609 608T523 636Q521 636 500 636T462 637H440Q393 637 386 627Q385 624 352 494T319 361Q319 360 388 360Q466 361 492 367Q556 377 592 426Q608 449 619 486T630 554Z"></path><path stroke-width="1" id="E20-MJMATHI-44" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z"></path><path stroke-width="1" id="E20-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E20-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E20-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E20-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E20-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path><path stroke-width="1" id="E20-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E20-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E20-MJMAIN-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path stroke-width="1" id="E20-MJMATHI-63" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"></path><path stroke-width="1" id="E20-MJMAIN-2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E20-MJMATHI-52" x="0" y="0"></use><use xlink:href="#E20-MJMATHI-44" x="759" y="0"></use><use xlink:href="#E20-MJMAIN-3D" x="1865" y="0"></use><use xlink:href="#E20-MJMATHI-50" x="2922" y="0"></use><use xlink:href="#E20-MJMAIN-28" x="3673" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(4063,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E20-MJMATHI-41"></use></g></g></g><use xlink:href="#E20-MJMAIN-2223" x="5091" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(5647,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E20-MJMATHI-42"></use></g></g></g><use xlink:href="#E20-MJMAIN-29" x="6407" y="0"></use><use xlink:href="#E20-MJMAIN-2212" x="7018" y="0"></use><use xlink:href="#E20-MJMATHI-50" x="8019" y="0"></use><use xlink:href="#E20-MJMAIN-28" x="8771" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(9160,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E20-MJMATHI-41"></use></g></g></g><use xlink:href="#E20-MJMAIN-2223" x="10188" y="0"></use><g transform="translate(10745,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E20-MJMATHI-42"></use></g></g></g><use transform="scale(0.707)" xlink:href="#E20-MJMATHI-63" x="1074" y="583"></use></g><use xlink:href="#E20-MJMAIN-29" x="11911" y="0"></use><use xlink:href="#E20-MJMAIN-2C" x="12300" y="0"></use><use xlink:href="#E20-MJMATHI-52" x="14745" y="0"></use><use xlink:href="#E20-MJMATHI-52" x="15505" y="0"></use><use xlink:href="#E20-MJMAIN-3D" x="16542" y="0"></use><g transform="translate(17321,0)"><g transform="translate(397,0)"><rect stroke="none" width="4401" height="60" x="0" y="220"></rect><g transform="translate(263,680)"><use xlink:href="#E20-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E20-MJMAIN-28" x="751" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(1141,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E20-MJMATHI-41"></use></g></g></g><use xlink:href="#E20-MJMAIN-2223" x="2169" y="0"></use><g fill="#c08540" stroke="#c08540" transform="translate(2725,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E20-MJMATHI-42"></use></g></g></g><use xlink:href="#E20-MJMAIN-29" x="3485" y="0"></use></g><g transform="translate(60,-686)"><use xlink:href="#E20-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E20-MJMAIN-28" x="751" y="0"></use><g fill="#6b1a2a" stroke="#6b1a2a" transform="translate(1141,0)"><g fill="#6b1a2a" stroke="#6b1a2a"><g fill="#6b1a2a" stroke="#6b1a2a"><use xlink:href="#E20-MJMATHI-41"></use></g></g></g><use xlink:href="#E20-MJMAIN-2223" x="2169" y="0"></use><g transform="translate(2725,0)"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><g fill="#c08540" stroke="#c08540"><use xlink:href="#E20-MJMATHI-42"></use></g></g></g><use transform="scale(0.707)" xlink:href="#E20-MJMATHI-63" x="1074" y="581"></use></g><use xlink:href="#E20-MJMAIN-29" x="3891" y="0"></use></g></g></g></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>R</mi><mi>D</mi><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∣</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo stretchy="false">)</mo><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∣</mo><msup><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mrow class="MJX-TeXAtom-ORD"><mi>c</mi></mrow></msup><mo stretchy="false">)</mo><mo>,</mo><mspace width="2em"></mspace><mi>R</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∣</mo><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mstyle mathcolor="#6b1a2a"><mi>A</mi></mstyle><mo>∣</mo><msup><mstyle mathcolor="#c08540"><mi>B</mi></mstyle><mrow class="MJX-TeXAtom-ORD"><mi>c</mi></mrow></msup><mo stretchy="false">)</mo></mrow></mfrac></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-20">RD=P(\color{#6b1a2a}{A}\mid \color{#c08540}{B})-P(\color{#6b1a2a}{A}\mid \color{#c08540}{B}^{c}),\qquad RR=\frac{P(\color{#6b1a2a}{A}\mid \color{#c08540}{B})}{P(\color{#6b1a2a}{A}\mid \color{#c08540}{B}^{c})}</script>
@@ -5738,6 +6038,50 @@ Bananpol: 0.10 · 0.12 + 0.90 · 5/900 = 0.012 + 0.005 = 0.017</pre>
         </div>
       </section>
     </template></main>
+  </div>
+  <div id="lc-drawer-data" class="lc-drawer-src" data-lc-noref="" aria-hidden="true">
+    <script type="application/json" class="lc-drawer-formulas">{"2.1":"Prawdopodobieństwo warunkowe","2.2":"Reguła iloczynu","2.3":"Reguła łańcuchowa","2.4":"Prawdopodobieństwo całkowite","2.5":"Niezależność zdarzeń","2.6":"Różnica i iloraz ryzyk"}</script>
+    <div class="lc-dterm" data-id="cond" data-at="def-2.1" data-name="Prawdopodobieństwo warunkowe">
+      <span class="lc-dcard-sym"><span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-27-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="8.999ex" height="2.779ex" viewBox="0 -853.6 3874.6 1196.3" role="img" focusable="false" style="vertical-align: -0.796ex;" aria-hidden="true"><defs><path stroke-width="1" id="E27-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E27-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E27-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E27-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path><path stroke-width="1" id="E27-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E27-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E27-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E27-MJMAIN-28" x="751" y="0"></use><use xlink:href="#E27-MJMATHI-41" x="1141" y="0"></use><use xlink:href="#E27-MJMAIN-2223" x="2169" y="0"></use><use xlink:href="#E27-MJMATHI-42" x="2725" y="0"></use><use xlink:href="#E27-MJMAIN-29" x="3485" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo></math></span></span><script type="math/tex" id="MathJax-Element-27">P(A\mid B)</script></span>
+      <div class="lc-dcard-def">Udział <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-28-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.743ex" height="2.226ex" viewBox="0 -837.3 750.5 958.6" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E28-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E28-MJMATHI-41" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></span></span><script type="math/tex" id="MathJax-Element-28">A</script> liczony tylko wśród przypadków, w których zaszło <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-29-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.764ex" height="2.088ex" viewBox="0 -777.6 759.5 898.9" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E29-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E29-MJMATHI-42" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math></span></span><script type="math/tex" id="MathJax-Element-29">B</script>: filtrujemy mianownik i liczymy jak zwykle. Wymaga <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-30-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;&amp;gt;&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="9.58ex" height="2.781ex" viewBox="0 -837.3 4124.6 1197.2" role="img" focusable="false" style="vertical-align: -0.836ex;" aria-hidden="true"><defs><path stroke-width="1" id="E30-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E30-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E30-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E30-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E30-MJMAIN-3E" d="M84 520Q84 528 88 533T96 539L99 540Q106 540 253 471T544 334L687 265Q694 260 694 250T687 235Q685 233 395 96L107 -40H101Q83 -38 83 -20Q83 -19 83 -17Q82 -10 98 -1Q117 9 248 71Q326 108 378 132L626 250L378 368Q90 504 86 509Q84 513 84 520Z"></path><path stroke-width="1" id="E30-MJMAIN-30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E30-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E30-MJMAIN-28" x="751" y="0"></use><use xlink:href="#E30-MJMATHI-42" x="1141" y="0"></use><use xlink:href="#E30-MJMAIN-29" x="1900" y="0"></use><use xlink:href="#E30-MJMAIN-3E" x="2567" y="0"></use><use xlink:href="#E30-MJMAIN-30" x="3624" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></math></span></span><script type="math/tex" id="MathJax-Element-30">P(B)>0</script>.</div>
+      <div class="lc-dcard-tex"><span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-31-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2229;&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mrow&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="22.578ex" height="6.106ex" viewBox="0 -1553.2 9721.1 2629.1" role="img" focusable="false" style="vertical-align: -2.499ex;" aria-hidden="true"><defs><path stroke-width="1" id="E31-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E31-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E31-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E31-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path><path stroke-width="1" id="E31-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E31-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E31-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E31-MJMAIN-2229" d="M88 -21T75 -21T55 -7V200Q55 231 55 280Q56 414 60 428Q61 430 61 431Q77 500 152 549T332 598Q443 598 522 544T610 405Q611 399 611 194V-7Q604 -22 591 -22Q582 -22 572 -9L570 405Q563 433 556 449T529 485Q498 519 445 538T334 558Q251 558 179 518T96 401Q95 396 95 193V-7Q88 -21 75 -21Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E31-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E31-MJMAIN-28" x="751" y="0"></use><use xlink:href="#E31-MJMATHI-41" x="1141" y="0"></use><use xlink:href="#E31-MJMAIN-2223" x="2169" y="0"></use><use xlink:href="#E31-MJMATHI-42" x="2725" y="0"></use><use xlink:href="#E31-MJMAIN-29" x="3485" y="0"></use><use xlink:href="#E31-MJMAIN-3D" x="4152" y="0"></use><g transform="translate(4930,0)"><g transform="translate(397,0)"><rect stroke="none" width="4272" height="60" x="0" y="220"></rect><g transform="translate(60,740)"><use xlink:href="#E31-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E31-MJMAIN-28" x="751" y="0"></use><use xlink:href="#E31-MJMATHI-41" x="1141" y="0"></use><use xlink:href="#E31-MJMAIN-2229" x="2113" y="0"></use><use xlink:href="#E31-MJMATHI-42" x="3003" y="0"></use><use xlink:href="#E31-MJMAIN-29" x="3762" y="0"></use></g><g transform="translate(991,-741)"><use xlink:href="#E31-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E31-MJMAIN-28" x="751" y="0"></use><use xlink:href="#E31-MJMATHI-42" x="1141" y="0"></use><use xlink:href="#E31-MJMAIN-29" x="1900" y="0"></use></g></g></g></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-31">P(A\mid B)=\frac{P(A\cap B)}{P(B)}</script></div>
+    </div>
+    <div class="lc-dterm" data-id="condition" data-at="def-2.1" data-name="Warunek">
+      <span class="lc-dcard-sym"><span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-32-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.764ex" height="2.119ex" viewBox="0 -796.9 759.5 912.4" role="img" focusable="false" style="vertical-align: -0.268ex;" aria-hidden="true"><defs><path stroke-width="1" id="E32-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E32-MJMATHI-42" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math></span></span><script type="math/tex" id="MathJax-Element-32">B</script></span>
+      <div class="lc-dcard-def">Zdarzenie, które zawęża zbiór przypadków. Poznanie warunku nie zmienia tego, co się wydarzyło, tylko grupę, do której odnosimy licznik.</div>
+    </div>
+    <div class="lc-dterm" data-id="natfreq" data-at="wzor-2.1" data-name="Naturalne częstości">
+      <div class="lc-dcard-def">Liczenie na konkretnych przypadkach zamiast na ułamkach, np. 12 incydentów na 100 zmian z przegrzaniem wśród 1000 zmian. Przy każdej liczbie widać jej mianownik.</div>
+    </div>
+    <div class="lc-dterm" data-id="product" data-at="wzor-2.2" data-name="Reguła iloczynu">
+      <div class="lc-dcard-def">Droga przez dwa filtry: najpierw wejście do grupy <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-33-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.764ex" height="2.088ex" viewBox="0 -777.6 759.5 898.9" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E33-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E33-MJMATHI-42" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math></span></span><script type="math/tex" id="MathJax-Element-33">B</script>, potem zdarzenie <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-34-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.743ex" height="2.226ex" viewBox="0 -837.3 750.5 958.6" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E34-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E34-MJMATHI-41" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></span></span><script type="math/tex" id="MathJax-Element-34">A</script> wewnątrz niej. Działa też w odwrotnej kolejności.</div>
+      <div class="lc-dcard-tex"><span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-35-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2229;&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mspace width=&quot;thinmathspace&quot; /&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="27.448ex" height="2.781ex" viewBox="0 -837.3 11817.7 1197.2" role="img" focusable="false" style="vertical-align: -0.836ex;" aria-hidden="true"><defs><path stroke-width="1" id="E35-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E35-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E35-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E35-MJMAIN-2229" d="M88 -21T75 -21T55 -7V200Q55 231 55 280Q56 414 60 428Q61 430 61 431Q77 500 152 549T332 598Q443 598 522 544T610 405Q611 399 611 194V-7Q604 -22 591 -22Q582 -22 572 -9L570 405Q563 433 556 449T529 485Q498 519 445 538T334 558Q251 558 179 518T96 401Q95 396 95 193V-7Q88 -21 75 -21Z"></path><path stroke-width="1" id="E35-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E35-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E35-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E35-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E35-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E35-MJMAIN-28" x="751" y="0"></use><use xlink:href="#E35-MJMATHI-41" x="1141" y="0"></use><use xlink:href="#E35-MJMAIN-2229" x="2113" y="0"></use><use xlink:href="#E35-MJMATHI-42" x="3003" y="0"></use><use xlink:href="#E35-MJMAIN-29" x="3762" y="0"></use><use xlink:href="#E35-MJMAIN-3D" x="4430" y="0"></use><use xlink:href="#E35-MJMATHI-50" x="5486" y="0"></use><use xlink:href="#E35-MJMAIN-28" x="6237" y="0"></use><use xlink:href="#E35-MJMATHI-42" x="6627" y="0"></use><use xlink:href="#E35-MJMAIN-29" x="7386" y="0"></use><use xlink:href="#E35-MJMATHI-50" x="7943" y="0"></use><use xlink:href="#E35-MJMAIN-28" x="8694" y="0"></use><use xlink:href="#E35-MJMATHI-41" x="9084" y="0"></use><use xlink:href="#E35-MJMAIN-2223" x="10112" y="0"></use><use xlink:href="#E35-MJMATHI-42" x="10668" y="0"></use><use xlink:href="#E35-MJMAIN-29" x="11428" y="0"></use></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mspace width="thinmathspace"></mspace><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-35">P(A\cap B)=P(B)\,P(A\mid B)</script></div>
+    </div>
+    <div class="lc-dterm" data-id="chain" data-at="wzor-2.3" data-name="Reguła łańcuchowa">
+      <div class="lc-dcard-def">Reguła iloczynu krok po kroku: każda kolejna gałąź jest warunkowa względem wszystkiego, co zaszło wcześniej na drodze, i ma coraz węższy mianownik.</div>
+    </div>
+    <div class="lc-dterm" data-id="partition" data-at="def-2.2" data-name="Układ zupełny zdarzeń">
+      <span class="lc-dcard-sym"><span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-36-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mo&gt;&amp;#x2026;&lt;/mo&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;/msub&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="10.849ex" height="2.515ex" viewBox="0 -796.9 4671.2 1082.8" role="img" focusable="false" style="vertical-align: -0.664ex;" aria-hidden="true"><defs><path stroke-width="1" id="E36-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E36-MJMAIN-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path stroke-width="1" id="E36-MJMAIN-2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path><path stroke-width="1" id="E36-MJMAIN-2026" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60ZM525 60Q525 84 542 102T585 120Q609 120 627 104T646 61Q646 36 629 18T586 0T543 17T525 60ZM972 60Q972 84 989 102T1032 120Q1056 120 1074 104T1093 61Q1093 36 1076 18T1033 0T990 17T972 60Z"></path><path stroke-width="1" id="E36-MJMATHI-6B" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E36-MJMATHI-42" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E36-MJMAIN-31" x="1074" y="-213"></use><use xlink:href="#E36-MJMAIN-2C" x="1213" y="0"></use><use xlink:href="#E36-MJMAIN-2026" x="1658" y="0"></use><use xlink:href="#E36-MJMAIN-2C" x="2997" y="0"></use><g transform="translate(3442,0)"><use xlink:href="#E36-MJMATHI-42" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E36-MJMATHI-6B" x="1074" y="-213"></use></g></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>B</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>B</mi><mi>k</mi></msub></math></span></span><script type="math/tex" id="MathJax-Element-36">B_1,\ldots,B_k</script></span>
+      <div class="lc-dcard-def">Zdarzenia parami rozłączne, z których dokładnie jedno zawsze zachodzi. Najprostszy: <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-37-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.764ex" height="2.088ex" viewBox="0 -777.6 759.5 898.9" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E37-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E37-MJMATHI-42" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math></span></span><script type="math/tex" id="MathJax-Element-37">B</script> i <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-38-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;msup&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="2.708ex" height="2.088ex" viewBox="0 -777.6 1166 898.9" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E38-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E38-MJMATHI-63" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E38-MJMATHI-42" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E38-MJMATHI-63" x="1074" y="513"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>B</mi><mrow class="MJX-TeXAtom-ORD"><mi>c</mi></mrow></msup></math></span></span><script type="math/tex" id="MathJax-Element-38">B^{c}</script>.</div>
+    </div>
+    <div class="lc-dterm" data-id="total" data-at="wzor-2.4" data-name="Prawdopodobieństwo całkowite">
+      <div class="lc-dcard-def">Ryzyko w każdym trybie razy udział trybu, zsumowane po wszystkich trybach układu zupełnego. Samych ryzyk warunkowych nie sumujemy.</div>
+      <div class="lc-dcard-tex"><span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-39-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;munder&gt;&lt;mo&gt;&amp;#x2211;&lt;/mo&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;/mrow&gt;&lt;/munder&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mspace width=&quot;thinmathspace&quot; /&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;/msub&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="28.443ex" height="5.413ex" viewBox="0 -1016.2 12246.1 2330.8" role="img" focusable="false" style="vertical-align: -3.053ex;" aria-hidden="true"><defs><path stroke-width="1" id="E39-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E39-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E39-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E39-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E39-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E39-MJSZ2-2211" d="M60 948Q63 950 665 950H1267L1325 815Q1384 677 1388 669H1348L1341 683Q1320 724 1285 761Q1235 809 1174 838T1033 881T882 898T699 902H574H543H251L259 891Q722 258 724 252Q725 250 724 246Q721 243 460 -56L196 -356Q196 -357 407 -357Q459 -357 548 -357T676 -358Q812 -358 896 -353T1063 -332T1204 -283T1307 -196Q1328 -170 1348 -124H1388Q1388 -125 1381 -145T1356 -210T1325 -294L1267 -449L666 -450Q64 -450 61 -448Q55 -446 55 -439Q55 -437 57 -433L590 177Q590 178 557 222T452 366T322 544L56 909L55 924Q55 945 60 948Z"></path><path stroke-width="1" id="E39-MJMATHI-69" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path><path stroke-width="1" id="E39-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E39-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E39-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E39-MJMAIN-28" x="751" y="0"></use><use xlink:href="#E39-MJMATHI-41" x="1141" y="0"></use><use xlink:href="#E39-MJMAIN-29" x="1891" y="0"></use><use xlink:href="#E39-MJMAIN-3D" x="2558" y="0"></use><g transform="translate(3615,0)"><use xlink:href="#E39-MJSZ2-2211" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E39-MJMATHI-69" x="848" y="-1536"></use></g><use xlink:href="#E39-MJMATHI-50" x="5226" y="0"></use><use xlink:href="#E39-MJMAIN-28" x="5977" y="0"></use><g transform="translate(6367,0)"><use xlink:href="#E39-MJMATHI-42" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E39-MJMATHI-69" x="1074" y="-213"></use></g><use xlink:href="#E39-MJMAIN-29" x="7471" y="0"></use><use xlink:href="#E39-MJMATHI-50" x="8027" y="0"></use><use xlink:href="#E39-MJMAIN-28" x="8778" y="0"></use><use xlink:href="#E39-MJMATHI-41" x="9168" y="0"></use><use xlink:href="#E39-MJMAIN-2223" x="10196" y="0"></use><g transform="translate(10752,0)"><use xlink:href="#E39-MJMATHI-42" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E39-MJMATHI-69" x="1074" y="-213"></use></g><use xlink:href="#E39-MJMAIN-29" x="11856" y="0"></use></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow class="MJX-TeXAtom-ORD"><mi>i</mi></mrow></munder><mi>P</mi><mo stretchy="false">(</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mspace width="thinmathspace"></mspace><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><msub><mi>B</mi><mi>i</mi></msub><mo stretchy="false">)</mo></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-39">P(A)=\sum_{i} P(B_i)\,P(A\mid B_i)</script></div>
+    </div>
+    <div class="lc-dterm" data-id="indep" data-at="def-2.3" data-name="Niezależność zdarzeń">
+      <div class="lc-dcard-def">Wiedza o <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-40-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.764ex" height="2.088ex" viewBox="0 -777.6 759.5 898.9" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E40-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E40-MJMATHI-42" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math></span></span><script type="math/tex" id="MathJax-Element-40">B</script> nie zmienia oceny <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-41-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.743ex" height="2.226ex" viewBox="0 -837.3 750.5 958.6" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E41-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E41-MJMATHI-41" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math></span></span><script type="math/tex" id="MathJax-Element-41">A</script>: <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-42-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="17.395ex" height="2.781ex" viewBox="0 -837.3 7489.6 1197.2" role="img" focusable="false" style="vertical-align: -0.836ex;" aria-hidden="true"><defs><path stroke-width="1" id="E42-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E42-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E42-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E42-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path><path stroke-width="1" id="E42-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E42-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E42-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E42-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E42-MJMAIN-28" x="751" y="0"></use><use xlink:href="#E42-MJMATHI-41" x="1141" y="0"></use><use xlink:href="#E42-MJMAIN-2223" x="2169" y="0"></use><use xlink:href="#E42-MJMATHI-42" x="2725" y="0"></use><use xlink:href="#E42-MJMAIN-29" x="3485" y="0"></use><use xlink:href="#E42-MJMAIN-3D" x="4152" y="0"></use><use xlink:href="#E42-MJMATHI-50" x="5208" y="0"></use><use xlink:href="#E42-MJMAIN-28" x="5960" y="0"></use><use xlink:href="#E42-MJMATHI-41" x="6349" y="0"></use><use xlink:href="#E42-MJMAIN-29" x="7100" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></math></span></span><script type="math/tex" id="MathJax-Element-42">P(A\mid B)=P(A)</script>. Relacja symetryczna; iloczynu wolno użyć dopiero po jej uzasadnieniu.</div>
+      <div class="lc-dcard-tex"><span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-43-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2229;&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mspace width=&quot;thinmathspace&quot; /&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="23.747ex" height="2.781ex" viewBox="0 -837.3 10224.2 1197.2" role="img" focusable="false" style="vertical-align: -0.836ex;" aria-hidden="true"><defs><path stroke-width="1" id="E43-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E43-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E43-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E43-MJMAIN-2229" d="M88 -21T75 -21T55 -7V200Q55 231 55 280Q56 414 60 428Q61 430 61 431Q77 500 152 549T332 598Q443 598 522 544T610 405Q611 399 611 194V-7Q604 -22 591 -22Q582 -22 572 -9L570 405Q563 433 556 449T529 485Q498 519 445 538T334 558Q251 558 179 518T96 401Q95 396 95 193V-7Q88 -21 75 -21Z"></path><path stroke-width="1" id="E43-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E43-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E43-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E43-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E43-MJMAIN-28" x="751" y="0"></use><use xlink:href="#E43-MJMATHI-41" x="1141" y="0"></use><use xlink:href="#E43-MJMAIN-2229" x="2113" y="0"></use><use xlink:href="#E43-MJMATHI-42" x="3003" y="0"></use><use xlink:href="#E43-MJMAIN-29" x="3762" y="0"></use><use xlink:href="#E43-MJMAIN-3D" x="4430" y="0"></use><use xlink:href="#E43-MJMATHI-50" x="5486" y="0"></use><use xlink:href="#E43-MJMAIN-28" x="6237" y="0"></use><use xlink:href="#E43-MJMATHI-41" x="6627" y="0"></use><use xlink:href="#E43-MJMAIN-29" x="7377" y="0"></use><use xlink:href="#E43-MJMATHI-50" x="7934" y="0"></use><use xlink:href="#E43-MJMAIN-28" x="8685" y="0"></use><use xlink:href="#E43-MJMATHI-42" x="9075" y="0"></use><use xlink:href="#E43-MJMAIN-29" x="9834" y="0"></use></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mspace width="thinmathspace"></mspace><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-43">P(A\cap B)=P(A)\,P(B)</script></div>
+    </div>
+    <div class="lc-dterm" data-id="rd" data-at="wzor-2.6" data-name="Różnica ryzyk">
+      <span class="lc-dcard-sym"><span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-44-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;R&lt;/mi&gt;&lt;mi&gt;D&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="3.688ex" height="2.119ex" viewBox="0 -796.9 1588 912.4" role="img" focusable="false" style="vertical-align: -0.268ex;" aria-hidden="true"><defs><path stroke-width="1" id="E44-MJMATHI-52" d="M230 637Q203 637 198 638T193 649Q193 676 204 682Q206 683 378 683Q550 682 564 680Q620 672 658 652T712 606T733 563T739 529Q739 484 710 445T643 385T576 351T538 338L545 333Q612 295 612 223Q612 212 607 162T602 80V71Q602 53 603 43T614 25T640 16Q668 16 686 38T712 85Q717 99 720 102T735 105Q755 105 755 93Q755 75 731 36Q693 -21 641 -21H632Q571 -21 531 4T487 82Q487 109 502 166T517 239Q517 290 474 313Q459 320 449 321T378 323H309L277 193Q244 61 244 59Q244 55 245 54T252 50T269 48T302 46H333Q339 38 339 37T336 19Q332 6 326 0H311Q275 2 180 2Q146 2 117 2T71 2T50 1Q33 1 33 10Q33 12 36 24Q41 43 46 45Q50 46 61 46H67Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628Q287 635 230 637ZM630 554Q630 586 609 608T523 636Q521 636 500 636T462 637H440Q393 637 386 627Q385 624 352 494T319 361Q319 360 388 360Q466 361 492 367Q556 377 592 426Q608 449 619 486T630 554Z"></path><path stroke-width="1" id="E44-MJMATHI-44" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E44-MJMATHI-52" x="0" y="0"></use><use xlink:href="#E44-MJMATHI-44" x="759" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi><mi>D</mi></math></span></span><script type="math/tex" id="MathJax-Element-44">RD</script></span>
+      <div class="lc-dcard-def">O ile większe jest ryzyko w grupie z warunkiem niż w grupie bez niego; w jednostkach prawdopodobieństwa.</div>
+      <div class="lc-dcard-tex"><span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-45-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;R&lt;/mi&gt;&lt;mi&gt;D&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo&gt;&amp;#x2212;&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;msup&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="28.569ex" height="2.781ex" viewBox="0 -837.3 12300.6 1197.2" role="img" focusable="false" style="vertical-align: -0.836ex;" aria-hidden="true"><defs><path stroke-width="1" id="E45-MJMATHI-52" d="M230 637Q203 637 198 638T193 649Q193 676 204 682Q206 683 378 683Q550 682 564 680Q620 672 658 652T712 606T733 563T739 529Q739 484 710 445T643 385T576 351T538 338L545 333Q612 295 612 223Q612 212 607 162T602 80V71Q602 53 603 43T614 25T640 16Q668 16 686 38T712 85Q717 99 720 102T735 105Q755 105 755 93Q755 75 731 36Q693 -21 641 -21H632Q571 -21 531 4T487 82Q487 109 502 166T517 239Q517 290 474 313Q459 320 449 321T378 323H309L277 193Q244 61 244 59Q244 55 245 54T252 50T269 48T302 46H333Q339 38 339 37T336 19Q332 6 326 0H311Q275 2 180 2Q146 2 117 2T71 2T50 1Q33 1 33 10Q33 12 36 24Q41 43 46 45Q50 46 61 46H67Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628Q287 635 230 637ZM630 554Q630 586 609 608T523 636Q521 636 500 636T462 637H440Q393 637 386 627Q385 624 352 494T319 361Q319 360 388 360Q466 361 492 367Q556 377 592 426Q608 449 619 486T630 554Z"></path><path stroke-width="1" id="E45-MJMATHI-44" d="M287 628Q287 635 230 637Q207 637 200 638T193 647Q193 655 197 667T204 682Q206 683 403 683Q570 682 590 682T630 676Q702 659 752 597T803 431Q803 275 696 151T444 3L430 1L236 0H125H72Q48 0 41 2T33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM703 469Q703 507 692 537T666 584T629 613T590 629T555 636Q553 636 541 636T512 636T479 637H436Q392 637 386 627Q384 623 313 339T242 52Q242 48 253 48T330 47Q335 47 349 47T373 46Q499 46 581 128Q617 164 640 212T683 339T703 469Z"></path><path stroke-width="1" id="E45-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E45-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E45-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E45-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E45-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path><path stroke-width="1" id="E45-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E45-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E45-MJMAIN-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path stroke-width="1" id="E45-MJMATHI-63" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E45-MJMATHI-52" x="0" y="0"></use><use xlink:href="#E45-MJMATHI-44" x="759" y="0"></use><use xlink:href="#E45-MJMAIN-3D" x="1865" y="0"></use><use xlink:href="#E45-MJMATHI-50" x="2922" y="0"></use><use xlink:href="#E45-MJMAIN-28" x="3673" y="0"></use><use xlink:href="#E45-MJMATHI-41" x="4063" y="0"></use><use xlink:href="#E45-MJMAIN-2223" x="5091" y="0"></use><use xlink:href="#E45-MJMATHI-42" x="5647" y="0"></use><use xlink:href="#E45-MJMAIN-29" x="6407" y="0"></use><use xlink:href="#E45-MJMAIN-2212" x="7018" y="0"></use><use xlink:href="#E45-MJMATHI-50" x="8019" y="0"></use><use xlink:href="#E45-MJMAIN-28" x="8771" y="0"></use><use xlink:href="#E45-MJMATHI-41" x="9160" y="0"></use><use xlink:href="#E45-MJMAIN-2223" x="10188" y="0"></use><g transform="translate(10745,0)"><use xlink:href="#E45-MJMATHI-42" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E45-MJMATHI-63" x="1074" y="583"></use></g><use xlink:href="#E45-MJMAIN-29" x="11911" y="0"></use></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>R</mi><mi>D</mi><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><msup><mi>B</mi><mrow class="MJX-TeXAtom-ORD"><mi>c</mi></mrow></msup><mo stretchy="false">)</mo></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-45">RD=P(A\mid B)-P(A\mid B^{c})</script></div>
+    </div>
+    <div class="lc-dterm" data-id="rr" data-at="wzor-2.6" data-name="Iloraz ryzyk (ryzyko względne)">
+      <span class="lc-dcard-sym"><span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-46-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;R&lt;/mi&gt;&lt;mi&gt;R&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="3.528ex" height="2.119ex" viewBox="0 -796.9 1519 912.4" role="img" focusable="false" style="vertical-align: -0.268ex;" aria-hidden="true"><defs><path stroke-width="1" id="E46-MJMATHI-52" d="M230 637Q203 637 198 638T193 649Q193 676 204 682Q206 683 378 683Q550 682 564 680Q620 672 658 652T712 606T733 563T739 529Q739 484 710 445T643 385T576 351T538 338L545 333Q612 295 612 223Q612 212 607 162T602 80V71Q602 53 603 43T614 25T640 16Q668 16 686 38T712 85Q717 99 720 102T735 105Q755 105 755 93Q755 75 731 36Q693 -21 641 -21H632Q571 -21 531 4T487 82Q487 109 502 166T517 239Q517 290 474 313Q459 320 449 321T378 323H309L277 193Q244 61 244 59Q244 55 245 54T252 50T269 48T302 46H333Q339 38 339 37T336 19Q332 6 326 0H311Q275 2 180 2Q146 2 117 2T71 2T50 1Q33 1 33 10Q33 12 36 24Q41 43 46 45Q50 46 61 46H67Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628Q287 635 230 637ZM630 554Q630 586 609 608T523 636Q521 636 500 636T462 637H440Q393 637 386 627Q385 624 352 494T319 361Q319 360 388 360Q466 361 492 367Q556 377 592 426Q608 449 619 486T630 554Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E46-MJMATHI-52" x="0" y="0"></use><use xlink:href="#E46-MJMATHI-52" x="759" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi><mi>R</mi></math></span></span><script type="math/tex" id="MathJax-Element-46">RR</script></span>
+      <div class="lc-dcard-def">Ile razy częściej zdarzenie występuje w grupie z warunkiem niż bez niego; bez jednostki. Silny sygnał to jeszcze nie przyczyna.</div>
+      <div class="lc-dcard-tex"><span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-47-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;R&lt;/mi&gt;&lt;mi&gt;R&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;mrow&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;&amp;#x2223;&lt;/mo&gt;&lt;msup&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="17.406ex" height="6.106ex" viewBox="0 -1553.2 7494.1 2629.1" role="img" focusable="false" style="vertical-align: -2.499ex;" aria-hidden="true"><defs><path stroke-width="1" id="E47-MJMATHI-52" d="M230 637Q203 637 198 638T193 649Q193 676 204 682Q206 683 378 683Q550 682 564 680Q620 672 658 652T712 606T733 563T739 529Q739 484 710 445T643 385T576 351T538 338L545 333Q612 295 612 223Q612 212 607 162T602 80V71Q602 53 603 43T614 25T640 16Q668 16 686 38T712 85Q717 99 720 102T735 105Q755 105 755 93Q755 75 731 36Q693 -21 641 -21H632Q571 -21 531 4T487 82Q487 109 502 166T517 239Q517 290 474 313Q459 320 449 321T378 323H309L277 193Q244 61 244 59Q244 55 245 54T252 50T269 48T302 46H333Q339 38 339 37T336 19Q332 6 326 0H311Q275 2 180 2Q146 2 117 2T71 2T50 1Q33 1 33 10Q33 12 36 24Q41 43 46 45Q50 46 61 46H67Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628Q287 635 230 637ZM630 554Q630 586 609 608T523 636Q521 636 500 636T462 637H440Q393 637 386 627Q385 624 352 494T319 361Q319 360 388 360Q466 361 492 367Q556 377 592 426Q608 449 619 486T630 554Z"></path><path stroke-width="1" id="E47-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E47-MJMATHI-50" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"></path><path stroke-width="1" id="E47-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E47-MJMATHI-41" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path><path stroke-width="1" id="E47-MJMAIN-2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path><path stroke-width="1" id="E47-MJMATHI-42" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path><path stroke-width="1" id="E47-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E47-MJMATHI-63" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E47-MJMATHI-52" x="0" y="0"></use><use xlink:href="#E47-MJMATHI-52" x="759" y="0"></use><use xlink:href="#E47-MJMAIN-3D" x="1796" y="0"></use><g transform="translate(2575,0)"><g transform="translate(397,0)"><rect stroke="none" width="4401" height="60" x="0" y="220"></rect><g transform="translate(263,740)"><use xlink:href="#E47-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E47-MJMAIN-28" x="751" y="0"></use><use xlink:href="#E47-MJMATHI-41" x="1141" y="0"></use><use xlink:href="#E47-MJMAIN-2223" x="2169" y="0"></use><use xlink:href="#E47-MJMATHI-42" x="2725" y="0"></use><use xlink:href="#E47-MJMAIN-29" x="3485" y="0"></use></g><g transform="translate(60,-741)"><use xlink:href="#E47-MJMATHI-50" x="0" y="0"></use><use xlink:href="#E47-MJMAIN-28" x="751" y="0"></use><use xlink:href="#E47-MJMATHI-41" x="1141" y="0"></use><use xlink:href="#E47-MJMAIN-2223" x="2169" y="0"></use><g transform="translate(2725,0)"><use xlink:href="#E47-MJMATHI-42" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E47-MJMATHI-63" x="1074" y="408"></use></g><use xlink:href="#E47-MJMAIN-29" x="3891" y="0"></use></g></g></g></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>R</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><msup><mi>B</mi><mrow class="MJX-TeXAtom-ORD"><mi>c</mi></mrow></msup><mo stretchy="false">)</mo></mrow></mfrac></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-47">RR=\frac{P(A\mid B)}{P(A\mid B^{c})}</script></div>
+    </div>
   </div>
 </div>
 
@@ -7633,6 +7977,567 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
     }
     render(id);
   });
+})();</script>
+<script>// lc_drawer.js — szuflada pojęć i wzorów
+//
+// Panel z kartami pojęć (treść z lc_drawer() w R) i wzorów numerowanych
+// (elementy z atrybutem data-lc-formula). Strona statyczna nie ma MathJaxa:
+// wzory są złożone przy budowaniu, więc karty pojęć powstają z gotowego HTML-a
+// źródła szuflady, a karty wzorów z klonów wzorów w tekście. Karta pojawia się,
+// gdy czytelnik dojdzie do jej kotwicy (data-lc-anchor); widać to, co padło
+// do bieżącego miejsca czytania (bez zapamiętywania). Numery wzorów w tekście,
+// np. „(7.4)”, stają się odnośnikami: kliknięcie pokazuje kartę w dymku.
+// Karty można przypiąć w rogu ekranu. Skrót klawiszowy: P.
+
+(function () {
+  "use strict";
+
+  var CHAPTER_SEL = "section[data-lc-static-chapter]";
+  var NOREF_SEL = "script,style,textarea,button,a,svg,select,label," +
+    ".MathJax,.MathJax_Display,.MathJax_Preview,.MathJax_SVG,.MathJax_CHTML," +
+    ".lc-formula-num,.lc-dcard-head,[data-lc-noref]";
+  var MAX_PINS = 3;
+
+  var items = [];          // karty w kolejności wykładu
+  var byRef = {};          // "wzor-7.4" / "term:R" -> item
+  var anchors = [];        // kotwice w kolejności dokumentu
+  var anchorIndex = {};    // id kotwicy -> indeks
+  var level = -1;          // karty z kotwicą o indeksie <= level są widoczne
+  var chapterId = null;    // rozdział, w którym liczymy postęp
+  var chapterBest = -1;    // najdalsza kotwica osiągnięta w tym rozdziale
+  var showAll = false;     // „Pokaż wszystko” (do przygotowania zajęć)
+  var drawer, toggle, badge, listEl, emptyEl, pop, dock;
+  var newCount = 0;
+  var filter = "all";
+  var popRef = null;
+
+  // ---------------------------------------------------------------------------
+  // Pomocnicze
+  // ---------------------------------------------------------------------------
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function withMathJax(fn) {
+    if (window.MathJax && MathJax.Hub && MathJax.Hub.Register) fn();
+    else setTimeout(function () { withMathJax(fn); }, 200);
+  }
+
+  function typeset(node, done) {
+    withMathJax(function () {
+      MathJax.Hub.Queue(["Typeset", MathJax.Hub, node]);
+      if (done) MathJax.Hub.Queue(done);
+    });
+  }
+
+  function chapterOf(node) {
+    return node.closest(CHAPTER_SEL);
+  }
+
+  function chapterLabel(section) {
+    if (!section) return "";
+    var nav = document.querySelector('.lc-nav-chapter[data-lc-chapter="' + section.id + '"]');
+    if (!nav) return "";
+    var num = nav.querySelector(".lc-nav-chapter-num");
+    var title = nav.querySelector(".lc-nav-chapter-title");
+    return (num ? num.textContent.trim() + " · " : "") + (title ? title.textContent.trim() : "");
+  }
+
+  // ---------------------------------------------------------------------------
+  // Karta (wspólna dla szuflady, dymka i przypiętych)
+  // ---------------------------------------------------------------------------
+  // Klon złożonego wzoru bez numeru, skryptów i powtórzonych id.
+  function cleanClone(node) {
+    var c = node.cloneNode(true);
+    c.querySelectorAll(".lc-formula-num, script, .MathJax_Preview").forEach(function (x) { x.remove(); });
+    c.removeAttribute("id");
+    // Id wewnątrz SVG zostają: <use> wskazuje ścieżki glifów z <defs>, a kopie są
+    // identyczne z oryginałem, więc powtórzone id niczego nie psują.
+    c.querySelectorAll("[id]").forEach(function (x) { if (!x.closest("svg")) x.removeAttribute("id"); });
+    return c;
+  }
+
+  function makeCard(item, extraClass) {
+    var card = el("article", "lc-dcard" + (extraClass ? " " + extraClass : ""));
+    card.setAttribute("data-lc-item", item.ref);
+    card.setAttribute("data-kind", item.kind);
+    var head = el("div", "lc-dcard-head");
+    if (item.kind === "formula") {
+      head.appendChild(el("span", "lc-dcard-num", "(" + esc(item.num) + ")"));
+    } else {
+      // Pojęcie z numerowanej definicji pokazuje jej numer (jak w tekście).
+      var defNum = /^def-(.+)$/.exec(item.at);
+      if (defNum) head.appendChild(el("span", "lc-dcard-num", "def.&nbsp;" + esc(defNum[1])));
+      if (item.sym) head.appendChild(cleanClone(item.sym));
+    }
+    head.appendChild(el("span", "lc-dcard-name", esc(item.name || "Wzór")));
+    head.appendChild(el("span", "lc-dcard-actions",
+      '<button type="button" class="lc-dcard-btn" data-lc-dact="go" title="Pokaż w tekście" aria-label="Pokaż w tekście">↩</button>' +
+      '<button type="button" class="lc-dcard-btn" data-lc-dact="pin" title="Przypnij w rogu ekranu" aria-label="Przypnij">⌖</button>'));
+    card.appendChild(head);
+    var body = el("div", "lc-dcard-body");
+    if (item.def) body.appendChild(cleanClone(item.def));
+    if (item.tex) {
+      var tex = cleanClone(item.tex);
+      tex.className = "lc-dcard-tex";
+      body.appendChild(tex);
+    }
+    card.appendChild(body);
+    return card;
+  }
+
+  // Dymek i przypięte karty to klony karty z szuflady (już złożonej).
+  function cloneCard(item, extraClass) {
+    var card = cleanClone(item.card);
+    card.hidden = false;
+    card.classList.remove("is-new", "is-filtered", "is-collapsed");
+    var h = card.querySelector(".lc-dcard-head");
+    h.removeAttribute("role"); h.removeAttribute("tabindex"); h.removeAttribute("aria-expanded");
+    if (extraClass) card.classList.add(extraClass);
+    return card;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Zbieranie kart
+  // ---------------------------------------------------------------------------
+  function collect(src, main) {
+    // Kotwice: miejsca wprowadzenia (data-lc-anchor: definicje, wzory, lc_anchor())
+    // oraz nagłówki sekcji lc_h2() (data-lc-section, klucz = id sekcji).
+    anchors = Array.prototype.slice.call(main.querySelectorAll("[data-lc-anchor], [data-lc-section]"));
+    anchors.forEach(function (a, i) {
+      var id = a.getAttribute("data-lc-anchor") || a.getAttribute("data-lc-section");
+      if (!(id in anchorIndex)) anchorIndex[id] = i;
+    });
+
+    var names = {};
+    var json = src.querySelector(".lc-drawer-formulas");
+    try { if (json) names = JSON.parse(json.textContent); } catch (e) { console.warn("[lc_drawer] Złe podpisy wzorów", e); }
+
+    main.querySelectorAll("[data-lc-formula]").forEach(function (node) {
+      var num = node.getAttribute("data-lc-formula");
+      var ref = "wzor-" + num;
+      if (byRef[ref]) return;
+      var tex = node.querySelector(".lc-formula-tex, .lc-fa-tex");
+      if (!tex) return;
+      items.push({ kind: "formula", ref: ref, num: num, name: names[num] || "", tex: tex, at: ref });
+      byRef[ref] = items[items.length - 1];
+    });
+
+    src.querySelectorAll(".lc-dterm").forEach(function (t) {
+      var at = t.getAttribute("data-at"), name = t.getAttribute("data-name");
+      if (!(at in anchorIndex)) {
+        console.warn("[lc_drawer] Pojęcie „" + name + "” ma nieznaną kotwicę: " + at);
+        return;
+      }
+      var item = { kind: "term", ref: "term:" + t.getAttribute("data-id"), name: name, at: at,
+                   sym: t.querySelector(".lc-dcard-sym"), def: t.querySelector(".lc-dcard-def"),
+                   tex: t.querySelector(".lc-dcard-tex") };
+      items.push(item);
+      byRef[item.ref] = item;
+    });
+
+    // Kolejność wykładu; przy wspólnej kotwicy pojęcie przed wzorem.
+    items.forEach(function (it, i) { it.idx = anchorIndex[it.at]; it.order = i; });
+    items.sort(function (a, b) {
+      return (a.idx - b.idx) || ((a.kind === "formula") - (b.kind === "formula")) || (a.order - b.order);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Interfejs
+  // ---------------------------------------------------------------------------
+  function build() {
+    toggle = el("button", "lc-drawer-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-controls", "lc-drawer");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.title = "Pojęcia i wzory (P)";
+    toggle.innerHTML = '<span class="lc-drawer-toggle-l">Pojęcia</span>';
+    badge = el("span", "lc-drawer-badge");
+    badge.hidden = true;
+    toggle.appendChild(badge);
+
+    drawer = el("aside", "lc-drawer");
+    drawer.id = "lc-drawer";
+    drawer.setAttribute("aria-label", "Pojęcia i wzory");
+    // Panel jest przezroczysty: widać tylko pasek filtrów, karty i stopkę,
+    // każde jako osobny dymek nad treścią wykładu.
+    drawer.innerHTML =
+      '<div class="lc-drawer-head lc-drawer-pill">' +
+        '<div class="lc-drawer-filter" role="group" aria-label="Pokaż">' +
+          '<button type="button" data-lc-dfilter="all" class="is-on">Wszystko</button>' +
+          '<button type="button" data-lc-dfilter="term">Pojęcia</button>' +
+          '<button type="button" data-lc-dfilter="formula">Wzory</button>' +
+        '</div>' +
+        '<button type="button" class="lc-drawer-close" aria-label="Zamknij (P)" title="Zamknij (P)">×</button>' +
+      '</div>' +
+      '<div class="lc-drawer-list"></div>' +
+      '<div class="lc-drawer-empty lc-drawer-pill">Karty pojawią się tutaj, gdy pojęcia padną na wykładzie.</div>' +
+      '<div class="lc-drawer-foot lc-drawer-pill">' +
+        '<button type="button" data-lc-dall>Pokaż wszystko</button>' +
+      '</div>';
+    listEl = drawer.querySelector(".lc-drawer-list");
+    emptyEl = drawer.querySelector(".lc-drawer-empty");
+
+    var group = null, groupSection;
+    items.forEach(function (item) {
+      var section = chapterOf(anchors[item.idx]);
+      if (!group || section !== groupSection) {
+        groupSection = section;
+        group = el("div", "lc-drawer-group");
+        group.hidden = true;
+        group.appendChild(el("div", "lc-drawer-ch", esc(chapterLabel(section))));
+        listEl.appendChild(group);
+      }
+      item.card = makeCard(item);
+      item.card.hidden = true;
+      // W szufladzie karta jest zwinięta do linii z numerem i tytułem;
+      // kliknięcie w nagłówek rozwija definicję i wzór.
+      item.card.classList.add("is-collapsed");
+      var head = item.card.querySelector(".lc-dcard-head");
+      head.setAttribute("role", "button");
+      head.setAttribute("tabindex", "0");
+      head.setAttribute("aria-expanded", "false");
+      item.group = group;
+      group.appendChild(item.card);
+    });
+
+    pop = el("div", "lc-ref-pop");
+    pop.hidden = true;
+    pop.setAttribute("role", "dialog");
+    dock = el("div", "lc-pin-dock");
+
+    document.body.appendChild(toggle);
+    document.body.appendChild(drawer);
+    document.body.appendChild(pop);
+    document.body.appendChild(dock);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Postęp
+  // ---------------------------------------------------------------------------
+  // Widać to, co już padło do bieżącego miejsca czytania: wszystkie
+  // wcześniejsze rozdziały i bieżący do najdalszego przewiniętego punktu.
+  // Powrót do wcześniejszego rozdziału chowa karty z dalszych; postępu nie
+  // zapamiętujemy, więc każde otwarcie wykładu zaczyna się od pustej szuflady.
+  function setLevel(n, quiet) {
+    if (showAll) n = anchors.length - 1;
+    if (n === level) return;
+    level = n;
+    var fresh = 0, shown = 0;
+    items.forEach(function (item) {
+      var on = item.idx <= level;
+      if (on && item.card.hidden) {
+        shown += 1;
+        item.card.hidden = false;
+        if (!quiet) { item.card.classList.add("is-new"); fresh += 1; }
+      } else if (!on && !item.card.hidden) {
+        item.card.hidden = true;
+        item.card.classList.remove("is-new");
+      }
+    });
+    listEl.querySelectorAll(".lc-drawer-group").forEach(function (g) {
+      g.hidden = !g.querySelector(".lc-dcard:not([hidden])");
+    });
+    // Wzory składamy dopiero w odsłoniętych kartach: MathJax źle mierzy elementy
+    // z display:none (zamknięta szuflada ma tylko visibility:hidden).
+    if (shown) typeset(listEl);
+    if (fresh && !drawer.classList.contains("is-open")) {
+      newCount += fresh;
+      badge.textContent = "+" + newCount;
+      badge.hidden = false;
+      toggle.classList.remove("is-pulse");
+      void toggle.offsetWidth;
+      toggle.classList.add("is-pulse");
+    }
+    refreshEmpty();
+  }
+
+  function scan(quiet) {
+    var current = document.querySelector(CHAPTER_SEL + "[data-lc-chapter-content]");
+    if (!current || !anchors.length) return;
+    if (current.id !== chapterId) {
+      // Nowy rozdział: punkt wyjścia to ostatnia kotwica przed nim.
+      chapterId = current.id;
+      chapterBest = -1;
+      for (var j = 0; j < anchors.length; j++) {
+        var sec = chapterOf(anchors[j]);
+        if (sec && sec !== current && (current.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_PRECEDING)) chapterBest = j;
+      }
+    }
+    var limit = window.innerHeight * 0.8;
+    for (var i = chapterBest + 1; i < anchors.length; i++) {
+      var a = anchors[i];
+      if (chapterOf(a) !== current) continue;
+      // Kotwica niewidoczna (zwinięty element, ukryty wariant) nie liczy się sama.
+      if (!a.getClientRects().length) continue;
+      if (a.getBoundingClientRect().top < limit) chapterBest = i;
+    }
+    setLevel(chapterBest, quiet);
+  }
+
+  function refreshEmpty() {
+    var any = false;
+    items.forEach(function (item) {
+      var on = !item.card.hidden && (filter === "all" || item.kind === filter);
+      item.card.classList.toggle("is-filtered", !on);
+      if (on) any = true;
+    });
+    listEl.querySelectorAll(".lc-drawer-group").forEach(function (g) {
+      g.classList.toggle("is-filtered", !g.querySelector(".lc-dcard:not([hidden]):not(.is-filtered)"));
+    });
+    emptyEl.hidden = any;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Otwieranie, przypinanie, skok do tekstu
+  // ---------------------------------------------------------------------------
+  function setOpen(open) {
+    drawer.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.classList.toggle("is-open", open);
+    if (open) {
+      // Dymki zaczynają się pod górnym paskiem wykładów, żeby go nie zasłaniać.
+      var bar = document.querySelector(".lc-tabs");
+      drawer.style.top = bar ? Math.round(bar.getBoundingClientRect().bottom) + "px" : "";
+      newCount = 0;
+      badge.hidden = true;
+      var first = listEl.querySelector(".lc-dcard.is-new:not(.is-filtered)");
+      if (first) first.scrollIntoView({ block: "nearest" });
+      // „Nowe” znika przy następnym zamknięciu, nie od razu.
+    } else {
+      listEl.querySelectorAll(".lc-dcard.is-new").forEach(function (c) { c.classList.remove("is-new"); });
+    }
+  }
+
+  function goTo(item) {
+    var anchor = anchors[item.idx];
+    if (!anchor) return;
+    var section = chapterOf(anchor);
+    var switched = !!(section && section.hidden && window.lcGoToChapter);
+    if (switched) window.lcGoToChapter(section.id);
+    if (window.innerWidth < 1200) setOpen(false);
+    hidePop();
+    // Po zmianie rozdziału ryciny przerysowują się (resize po 50 ms) i zmieniają
+    // wysokość treści, więc skaczemy później i bez animacji.
+    setTimeout(function () {
+      anchor.scrollIntoView({ block: "center", behavior: switched ? "auto" : "smooth" });
+      anchor.classList.remove("lc-anchor-flash");
+      void anchor.offsetWidth;
+      anchor.classList.add("lc-anchor-flash");
+    }, switched ? 300 : 80);
+  }
+
+  function pin(item) {
+    var existing = dock.querySelector('[data-lc-item="' + item.ref + '"]');
+    if (existing) { existing.classList.remove("is-flash"); void existing.offsetWidth; existing.classList.add("is-flash"); return; }
+    var card = cloneCard(item, "lc-dcard-pinned");
+    card.querySelector('[data-lc-dact="pin"]').remove();
+    var close = el("button", "lc-dcard-btn", "×");
+    close.type = "button";
+    close.setAttribute("data-lc-dact", "unpin");
+    close.title = "Odepnij";
+    close.setAttribute("aria-label", "Odepnij");
+    card.querySelector(".lc-dcard-actions").appendChild(close);
+    dock.appendChild(card);
+    while (dock.children.length > MAX_PINS) dock.removeChild(dock.firstChild);
+    hidePop();
+    typeset(card);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Dymek dla odnośników w tekście
+  // ---------------------------------------------------------------------------
+  function showPop(ref, anchorEl) {
+    var item = byRef[ref];
+    if (!item) return;
+    popRef = anchorEl;
+    pop.innerHTML = "";
+    pop.appendChild(cloneCard(item, "lc-dcard-pop"));
+    pop.hidden = false;
+    pop.style.visibility = "hidden";
+    typeset(pop, function () { placePop(); pop.style.visibility = ""; });
+  }
+
+  function placePop() {
+    if (!popRef || pop.hidden) return;
+    var r = popRef.getBoundingClientRect();
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var top = r.bottom + 8, left = r.left - 12;
+    if (left + pw > window.innerWidth - 12) left = window.innerWidth - pw - 12;
+    if (top + ph > window.innerHeight - 12) top = r.top - ph - 8;
+    pop.style.left = Math.max(12, left) + "px";
+    pop.style.top = Math.max(12, top) + "px";
+  }
+
+  function hidePop() {
+    pop.hidden = true;
+    popRef = null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Numery wzorów w tekście → odnośniki
+  // ---------------------------------------------------------------------------
+  function linkFormulaRefs(main) {
+    var known = {};
+    items.forEach(function (it) { if (it.kind === "formula") known[it.num] = true; });
+    var re = /\((\d+\.\d+)\)/g;
+    var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!re.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        re.lastIndex = 0;
+        var parent = node.parentElement;
+        if (!parent || parent.closest(NOREF_SEL)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, last = 0, m, frag = null;
+      re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        if (!known[m[1]]) continue;
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var b = el("button", "lc-ref lc-ref-formula");
+        b.type = "button";
+        b.setAttribute("data-lc-ref", "wzor-" + m[1]);
+        b.textContent = m[0];
+        frag.appendChild(b);
+        last = m.index + m[0].length;
+      }
+      if (!frag) return;
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Zdarzenia
+  // ---------------------------------------------------------------------------
+  function bind(main) {
+    toggle.addEventListener("click", function () { setOpen(!drawer.classList.contains("is-open")); });
+    drawer.querySelector(".lc-drawer-close").addEventListener("click", function () { setOpen(false); toggle.focus(); });
+
+    drawer.querySelector(".lc-drawer-filter").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-lc-dfilter]");
+      if (!b) return;
+      filter = b.getAttribute("data-lc-dfilter");
+      this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      refreshEmpty();
+    });
+    drawer.querySelector("[data-lc-dall]").addEventListener("click", function () {
+      showAll = !showAll;
+      this.textContent = showAll ? "Tylko to, co już było" : "Pokaż wszystko";
+      level = null;
+      scan(true);
+    });
+
+    function toggleCard(head) {
+      var card = head.closest(".lc-dcard");
+      var open = card.classList.toggle("is-collapsed") === false;
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) typeset(card);
+    }
+    listEl.addEventListener("click", function (e) {
+      var head = e.target.closest(".lc-dcard-head[role=button]");
+      if (head && !e.target.closest(".lc-dcard-actions, .lc-ref")) toggleCard(head);
+    });
+    listEl.addEventListener("keydown", function (e) {
+      var head = e.target.closest(".lc-dcard-head[role=button]");
+      if (head && e.target === head && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        toggleCard(head);
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      var act = e.target.closest("[data-lc-dact]");
+      if (act) {
+        var card = act.closest("[data-lc-item]");
+        var item = card && byRef[card.getAttribute("data-lc-item")];
+        var what = act.getAttribute("data-lc-dact");
+        if (what === "unpin") card.remove();
+        else if (item && what === "pin") pin(item);
+        else if (item && what === "go") goTo(item);
+        return;
+      }
+      var ref = e.target.closest(".lc-ref[data-lc-ref]");
+      if (ref) {
+        e.preventDefault();
+        if (popRef === ref && !pop.hidden) hidePop();
+        else showPop(ref.getAttribute("data-lc-ref"), ref);
+        return;
+      }
+      if (!pop.hidden && !e.target.closest(".lc-ref-pop")) hidePop();
+      // Kliknięcie poza dymkami szuflady ją zamyka (panel jest przezroczysty,
+      // więc klik między kartami trafia w treść wykładu i też ją zamyka).
+      if (drawer.classList.contains("is-open") &&
+          !e.target.closest(".lc-drawer, .lc-drawer-toggle, .lc-ref-pop, .lc-pin-dock")) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (!pop.hidden) { hidePop(); return; }
+        if (drawer.classList.contains("is-open")) setOpen(false);
+        return;
+      }
+      if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var t = e.target;
+        if (t && (/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || t.isContentEditable)) return;
+        e.preventDefault();
+        setOpen(!drawer.classList.contains("is-open"));
+      }
+    });
+
+    var ticking = false;
+    function onScroll() {
+      if (!pop.hidden) placePop();
+      if (ticking) return;
+      ticking = true;
+      // setTimeout, nie requestAnimationFrame: ten drugi nie działa w karcie
+      // w tle (np. okno rzutnika bez fokusu).
+      setTimeout(function () { ticking = false; scan(); }, 80);
+    }
+    main.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    document.addEventListener("lc:chapter", function () { setTimeout(scan, 60); });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Start
+  // ---------------------------------------------------------------------------
+  function start() {
+    var src = document.getElementById("lc-drawer-data");
+    var main = document.getElementById("lc-main");
+    if (!src || !main) return;
+
+    collect(src, main);
+    if (!items.length) return;
+    build();
+    src.remove();
+    bind(main);
+    // Numer wzoru w tekście dzielimy tylko poza wzorami: przy żywym MathJaksie
+    // (build --no-math) ograniczniki \( \) zostają w jednym węźle tekstu.
+    linkFormulaRefs(main);
+    linkFormulaRefs(listEl);
+
+    scan(true);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();</script>
 <script>
 function lcUpdateTabsScrollState(list) {

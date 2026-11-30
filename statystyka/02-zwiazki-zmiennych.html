@@ -2704,6 +2704,305 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-ku
 .lc-fa.is-wrapped .lc-fa-note::before {
   content: ""; display: block; width: .7em; height: .7em; margin: 0 auto .35em;
   border-radius: 50%; background: var(--fa-c);
+}
+
+/* ============================================================================
+   Szuflada pojęć i wzorów (shared/lc_drawer.js, lc_drawer() w R)
+   ============================================================================ */
+
+.lc-drawer-toggle {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 880;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5em;
+  padding: 1em .45em;
+  border: 1px solid var(--upwr-rule);
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+  background: var(--upwr-surface);
+  color: var(--upwr-ink-soft);
+  box-shadow: -2px 2px 10px rgba(0, 0, 0, .06);
+  cursor: pointer;
+  font: 600 calc(11px * var(--lc-font-scale))/1 var(--upwr-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.lc-drawer-toggle:hover, .lc-drawer-toggle.is-open { color: var(--upwr-accent); }
+.lc-drawer-toggle-l { writing-mode: vertical-rl; transform: rotate(180deg); }
+.lc-drawer-toggle.is-open { visibility: hidden; }
+.lc-drawer-badge {
+  min-width: 2.1em;
+  padding: .35em .3em;
+  border-radius: 999px;
+  background: var(--upwr-accent);
+  color: var(--upwr-surface);
+  letter-spacing: 0;
+  text-align: center;
+}
+.lc-drawer-toggle.is-pulse { animation: lc-drawer-pulse .9s ease-out 2; }
+@keyframes lc-drawer-pulse {
+  0%   { box-shadow: -2px 2px 10px rgba(0, 0, 0, .06), 0 0 0 0 var(--upwr-accent-tint); }
+  60%  { box-shadow: -2px 2px 10px rgba(0, 0, 0, .06), 0 0 0 10px var(--upwr-accent-tint); }
+  100% { box-shadow: -2px 2px 10px rgba(0, 0, 0, .06), 0 0 0 0 transparent; }
+}
+
+/* Panel bez tła: kliknięcia między dymkami trafiają w treść wykładu. */
+.lc-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  width: min(400px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .6em;
+  padding: 1em 1.1em;
+  pointer-events: none;
+  font-family: var(--upwr-sans);
+  font-size: calc(15px * var(--lc-font-scale));
+  color: var(--upwr-ink);
+  opacity: 0;
+  transform: translateX(24px);
+  visibility: hidden;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+.lc-drawer.is-open {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.lc-drawer-pill {
+  pointer-events: auto;
+  background: var(--upwr-surface);
+  border: 1px solid var(--upwr-rule);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+}
+.lc-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .3em .35em .3em .4em;
+  align-self: flex-end;
+  gap: .6em;
+}
+.lc-drawer-close {
+  width: 1.8em;
+  height: 1.8em;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 1.15em;
+  line-height: 1;
+  color: var(--upwr-ink-subtle);
+  cursor: pointer;
+}
+.lc-drawer-close:hover { color: var(--upwr-ink); background: var(--upwr-surface-sunken); }
+
+.lc-drawer-filter { display: flex; gap: .25em; }
+.lc-drawer-filter button {
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  padding: .25em .8em;
+  font: inherit;
+  font-size: .85em;
+  color: var(--upwr-ink-soft);
+  cursor: pointer;
+}
+.lc-drawer-filter button:hover { color: var(--upwr-ink); }
+.lc-drawer-filter button.is-on {
+  background: var(--upwr-ink);
+  color: var(--upwr-surface);
+}
+
+.lc-drawer-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  /* Miejsce na cienie dymków, żeby overflow ich nie ucinał. */
+  margin: -10px -12px 0;
+  padding: 10px 12px 4px;
+}
+.lc-drawer-list > * { pointer-events: auto; }
+.lc-drawer-group[hidden], .lc-drawer-group.is-filtered,
+.lc-dcard[hidden], .lc-dcard.is-filtered { display: none; }
+.lc-drawer-ch {
+  display: table;
+  margin: .9em 0 .45em auto;
+  padding: .2em .75em;
+  border-radius: 999px;
+  background: var(--upwr-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .10);
+  font: 700 .66em/1.5 var(--upwr-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--upwr-ink-subtle);
+}
+.lc-drawer-group:first-child .lc-drawer-ch { margin-top: 0; }
+.lc-drawer-empty {
+  align-self: flex-end;
+  padding: .5em 1em;
+  border-radius: 10px;
+  font-size: .85em;
+  color: var(--upwr-ink-subtle);
+}
+.lc-drawer-empty[hidden] { display: none; }
+.lc-drawer-foot {
+  align-self: flex-end;
+  display: flex;
+  gap: 1em;
+  padding: .3em .9em;
+  font-size: .78em;
+  color: var(--upwr-ink-subtle);
+}
+.lc-drawer-foot button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--upwr-ink-soft);
+  cursor: pointer;
+}
+.lc-drawer-foot button:hover { color: var(--upwr-accent); }
+
+/* Karta pojęcia albo wzoru */
+.lc-dcard {
+  position: relative;
+  margin: 0 0 .6em;
+  padding: .7em .9em .75em;
+  border: 1px solid var(--upwr-rule);
+  border-left: 3px solid var(--upwr-rule);
+  border-radius: 8px;
+  background: var(--upwr-surface);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+  line-height: 1.5;
+}
+.lc-dcard[data-kind="term"] { border-left-color: var(--upwr-accent); }
+.lc-dcard.is-new { background: var(--upwr-accent-tint); }
+.lc-dcard-head {
+  display: flex;
+  align-items: baseline;
+  gap: .55em;
+}
+.lc-dcard-sym { font-size: 1.05em; }
+.lc-dcard-num {
+  font: 600 .85em var(--upwr-mono);
+  color: var(--upwr-ink-subtle);
+}
+.lc-dcard-name { font-weight: 700; }
+.lc-dcard-actions {
+  margin-left: auto;
+  display: flex;
+  gap: .15em;
+  flex-shrink: 0;
+}
+.lc-dcard-btn {
+  width: 1.8em;
+  height: 1.8em;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--upwr-ink-subtle);
+  font-size: .9em;
+  line-height: 1;
+  cursor: pointer;
+}
+.lc-dcard-btn:hover { background: var(--upwr-surface-sunken); color: var(--upwr-ink); }
+.lc-dcard-def { color: var(--upwr-ink-soft); text-wrap: pretty; }
+.lc-dcard-body { margin-top: .2em; }
+
+/* Zwinięta karta w szufladzie: sam nagłówek, kliknięcie rozwija. */
+.lc-dcard-head[role="button"] { cursor: pointer; margin-bottom: 0; }
+.lc-dcard-head[role="button"]::before {
+  content: "▸";
+  flex-shrink: 0;
+  font-size: .8em;
+  color: var(--upwr-ink-subtle);
+  transition: transform .15s ease;
+}
+.lc-dcard:not(.is-collapsed) > .lc-dcard-head[role="button"]::before { transform: rotate(90deg); }
+.lc-dcard-head[role="button"]:hover .lc-dcard-name { color: var(--upwr-accent); }
+.lc-dcard-head[role="button"]:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 3px; border-radius: 3px; }
+.lc-dcard.is-collapsed { padding-top: .45em; padding-bottom: .45em; }
+.lc-dcard.is-collapsed > .lc-dcard-body { display: none; }
+.lc-dcard-tex { overflow-x: auto; overflow-y: hidden; }
+.lc-dcard-tex .MathJax_Display { margin: .4em 0 0 !important; }
+.lc-dcard-def + .lc-dcard-tex { margin-top: .2em; }
+
+/* Odnośnik w tekście: numer wzoru albo pojęcie z lc_term_ref() */
+.lc-ref {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px dotted var(--upwr-accent);
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.lc-ref:hover, .lc-ref:focus-visible { color: var(--upwr-accent); border-bottom-style: solid; }
+
+/* Dymek z kartą przy odnośniku */
+.lc-ref-pop {
+  position: fixed;
+  z-index: 1000;
+  width: min(380px, calc(100vw - 24px));
+  font-family: var(--upwr-sans);
+  font-size: calc(15px * var(--lc-font-scale));
+  color: var(--upwr-ink);
+}
+.lc-ref-pop[hidden] { display: none; }
+.lc-dcard-pop, .lc-dcard-pinned {
+  margin: 0;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .14);
+  border-color: var(--upwr-rule);
+}
+
+/* Przypięte karty: prawy dolny róg, nad treścią */
+.lc-pin-dock {
+  position: fixed;
+  right: 3.2em;
+  bottom: 1.2em;
+  z-index: 850;
+  display: flex;
+  flex-direction: column;
+  gap: .6em;
+  width: min(360px, calc(100vw - 4.4em));
+  font-family: var(--upwr-sans);
+  font-size: calc(14px * var(--lc-font-scale));
+  color: var(--upwr-ink);
+  pointer-events: none;
+}
+.lc-pin-dock .lc-dcard { pointer-events: auto; }
+.lc-dcard.is-flash, .lc-anchor-flash { animation: lc-anchor-flash 1.6s ease-out; }
+@keyframes lc-anchor-flash {
+  0%, 30% { box-shadow: 0 0 0 4px var(--upwr-accent-tint); background-color: var(--upwr-accent-tint); }
+  100%    { box-shadow: 0 0 0 4px transparent; }
+}
+
+@media print {
+  .lc-drawer, .lc-drawer-toggle, .lc-ref-pop, .lc-pin-dock { display: none !important; }
+}
+
+/* Źródło kart (lc_drawer() w R): w dokumencie tylko na czas składu wzorów przy
+   budowaniu; JS przenosi karty do szuflady i usuwa ten element. */
+.lc-drawer-src {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: 380px;
+  visibility: hidden;
+  font-family: var(--upwr-sans);
 }</style>
   <style>:root {
   color-scheme: light;
@@ -3027,6 +3326,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
   } catch (e) {}
 })();
       </script>
+  
   
   
   
@@ -4418,6 +4718,54 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
         </div>
       </section>
     </template></main>
+  </div>
+  <div id="lc-drawer-data" class="lc-drawer-src" data-lc-noref="" aria-hidden="true">
+    <script type="application/json" class="lc-drawer-formulas">[]</script>
+    <div class="lc-dterm" data-id="zwiazek" data-at="ch1-mapa" data-name="Związek zmiennych">
+      <div class="lc-dcard-def">Znajomość wartości jednej zmiennej mówi coś o drugiej. Dzielimy obserwacje według jednej zmiennej i porównujemy rozkład drugiej w grupach: gdy się różnią, zmienne są związane.</div>
+    </div>
+    <div class="lc-dterm" data-id="krzyzowa" data-at="ch2-kontrola" data-name="Tabela krzyżowa (kontyngencji)">
+      <div class="lc-dcard-def">Wiersze to kategorie jednej zmiennej jakościowej, kolumny drugiej, a w komórce liczba obserwacji mających obie cechy naraz.</div>
+    </div>
+    <div class="lc-dterm" data-id="wierszowe" data-at="ch2-kontrola" data-name="Procenty wierszowe">
+      <div class="lc-dcard-def">Procenty liczone osobno w każdym wierszu tabeli krzyżowej; każdy wiersz sumuje się do 100%. Grupy różnej wielkości porównujemy procentami, nie liczebnościami.</div>
+    </div>
+    <div class="lc-dterm" data-id="warunkowy" data-at="ch2-kontrola" data-name="Rozkład warunkowy">
+      <div class="lc-dcard-def">Rozkład zmiennej w grupie obserwacji o ustalonej wartości innej zmiennej, np. wynik kontroli wśród kobiet albo pensje w jednej branży.</div>
+    </div>
+    <div class="lc-dterm" data-id="grupy" data-at="ch3-branze" data-name="Porównanie grup">
+      <div class="lc-dcard-def">Związek zmiennej ilościowej z jakościową opisują mediany lub średnie w grupach i różnica między nimi. Pudełka obok siebie pokazują też rozrzut i to, jak bardzo grupy się zachodzą.</div>
+    </div>
+    <div class="lc-dterm" data-id="rozrzut" data-at="ch4-staz" data-name="Wykres rozrzutu">
+      <div class="lc-dcard-def">Wykres dwóch zmiennych ilościowych: każda obserwacja to punkt o współrzędnych <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-46-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mo&gt;,&lt;/mo&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="5.328ex" height="2.781ex" viewBox="0 -837.3 2294.2 1197.2" role="img" focusable="false" style="vertical-align: -0.836ex;" aria-hidden="true"><defs><path stroke-width="1" id="E46-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E46-MJMATHI-78" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"></path><path stroke-width="1" id="E46-MJMAIN-2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path><path stroke-width="1" id="E46-MJMATHI-79" d="M21 287Q21 301 36 335T84 406T158 442Q199 442 224 419T250 355Q248 336 247 334Q247 331 231 288T198 191T182 105Q182 62 196 45T238 27Q261 27 281 38T312 61T339 94Q339 95 344 114T358 173T377 247Q415 397 419 404Q432 431 462 431Q475 431 483 424T494 412T496 403Q496 390 447 193T391 -23Q363 -106 294 -155T156 -205Q111 -205 77 -183T43 -117Q43 -95 50 -80T69 -58T89 -48T106 -45Q150 -45 150 -87Q150 -107 138 -122T115 -142T102 -147L99 -148Q101 -153 118 -160T152 -167H160Q177 -167 186 -165Q219 -156 247 -127T290 -65T313 -9T321 21L315 17Q309 13 296 6T270 -6Q250 -11 231 -11Q185 -11 150 11T104 82Q103 89 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path stroke-width="1" id="E46-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E46-MJMAIN-28" x="0" y="0"></use><use xlink:href="#E46-MJMATHI-78" x="389" y="0"></use><use xlink:href="#E46-MJMAIN-2C" x="962" y="0"></use><use xlink:href="#E46-MJMATHI-79" x="1407" y="0"></use><use xlink:href="#E46-MJMAIN-29" x="1904" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></math></span></span><script type="math/tex" id="MathJax-Element-46">(x, y)</script>. Linie średnich dzielą go na ćwiartki zgodne i niezgodne.</div>
+    </div>
+    <div class="lc-dterm" data-id="r" data-at="ch4-pearson" data-name="Korelacja Pearsona">
+      <span class="lc-dcard-sym"><span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-47-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.049ex" height="1.46ex" viewBox="0 -513 451.5 628.5" role="img" focusable="false" style="vertical-align: -0.268ex;" aria-hidden="true"><defs><path stroke-width="1" id="E47-MJMATHI-72" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E47-MJMATHI-72" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math></span></span><script type="math/tex" id="MathJax-Element-47">r</script></span>
+      <div class="lc-dcard-def">Siła i kierunek związku liniowego dwóch zmiennych ilościowych, od <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-48-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mo&gt;&amp;#x2212;&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="2.971ex" height="2.226ex" viewBox="0 -777.6 1279 958.6" role="img" focusable="false" style="vertical-align: -0.42ex;" aria-hidden="true"><defs><path stroke-width="1" id="E48-MJMAIN-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path stroke-width="1" id="E48-MJMAIN-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E48-MJMAIN-2212" x="0" y="0"></use><use xlink:href="#E48-MJMAIN-31" x="778" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>1</mn></math></span></span><script type="math/tex" id="MathJax-Element-48">-1</script> do <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-49-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="2.971ex" height="2.226ex" viewBox="0 -777.6 1279 958.6" role="img" focusable="false" style="vertical-align: -0.42ex;" aria-hidden="true"><defs><path stroke-width="1" id="E49-MJMAIN-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path><path stroke-width="1" id="E49-MJMAIN-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E49-MJMAIN-2B" x="0" y="0"></use><use xlink:href="#E49-MJMAIN-31" x="778" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>+</mo><mn>1</mn></math></span></span><script type="math/tex" id="MathJax-Element-49">+1</script>, bez jednostek. Znak to kierunek, <span class="MathJax_Preview" style="display: none;"></span><span class="MathJax_SVG" id="MathJax-Element-50-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mo stretchy=&quot;false&quot;&gt;|&lt;/mo&gt;&lt;/mrow&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mo stretchy=&quot;false&quot;&gt;|&lt;/mo&gt;&lt;/mrow&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="2.342ex" height="2.781ex" viewBox="0 -837.3 1008.5 1197.2" role="img" focusable="false" style="vertical-align: -0.836ex;" aria-hidden="true"><defs><path stroke-width="1" id="E50-MJMAIN-7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"></path><path stroke-width="1" id="E50-MJMATHI-72" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E50-MJMAIN-7C" x="0" y="0"></use><use xlink:href="#E50-MJMATHI-72" x="278" y="0"></use><use xlink:href="#E50-MJMAIN-7C" x="730" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow class="MJX-TeXAtom-ORD"><mo stretchy="false">|</mo></mrow><mi>r</mi><mrow class="MJX-TeXAtom-ORD"><mo stretchy="false">|</mo></mrow></math></span></span><script type="math/tex" id="MathJax-Element-50">|r|</script> to ciasność punktów wokół prostej, nie jej nachylenie.</div>
+      <div class="lc-dcard-tex"><span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-51-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mo&gt;&amp;#x2211;&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;&amp;#x2212;&lt;/mo&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mover&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;&amp;#x00AF;&lt;/mo&gt;&lt;/mover&gt;&lt;/mrow&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;&amp;#x2212;&lt;/mo&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mover&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;&amp;#x00AF;&lt;/mo&gt;&lt;/mover&gt;&lt;/mrow&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;msqrt&gt;&lt;mo&gt;&amp;#x2211;&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;&amp;#x2212;&lt;/mo&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mover&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;&amp;#x00AF;&lt;/mo&gt;&lt;/mover&gt;&lt;/mrow&gt;&lt;msup&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;mo&gt;&amp;#x22C5;&lt;/mo&gt;&lt;mo&gt;&amp;#x2211;&lt;/mo&gt;&lt;mo stretchy=&quot;false&quot;&gt;(&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mi&gt;i&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;&amp;#x2212;&lt;/mo&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mover&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;&amp;#x00AF;&lt;/mo&gt;&lt;/mover&gt;&lt;/mrow&gt;&lt;msup&gt;&lt;mo stretchy=&quot;false&quot;&gt;)&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/msqrt&gt;&lt;/mfrac&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="32.002ex" height="6.661ex" viewBox="0 -1553.2 13778.5 2867.7" role="img" focusable="false" style="vertical-align: -3.053ex;" aria-hidden="true"><defs><path stroke-width="1" id="E51-MJMATHI-72" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path stroke-width="1" id="E51-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E51-MJSZ1-2211" d="M61 748Q64 750 489 750H913L954 640Q965 609 976 579T993 533T999 516H979L959 517Q936 579 886 621T777 682Q724 700 655 705T436 710H319Q183 710 183 709Q186 706 348 484T511 259Q517 250 513 244L490 216Q466 188 420 134T330 27L149 -187Q149 -188 362 -188Q388 -188 436 -188T506 -189Q679 -189 778 -162T936 -43Q946 -27 959 6H999L913 -249L489 -250Q65 -250 62 -248Q56 -246 56 -239Q56 -234 118 -161Q186 -81 245 -11L428 206Q428 207 242 462L57 717L56 728Q56 744 61 748Z"></path><path stroke-width="1" id="E51-MJMAIN-28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"></path><path stroke-width="1" id="E51-MJMATHI-78" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"></path><path stroke-width="1" id="E51-MJMATHI-69" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"></path><path stroke-width="1" id="E51-MJMAIN-2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"></path><path stroke-width="1" id="E51-MJMAIN-AF" d="M69 544V590H430V544H69Z"></path><path stroke-width="1" id="E51-MJMAIN-29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"></path><path stroke-width="1" id="E51-MJMATHI-79" d="M21 287Q21 301 36 335T84 406T158 442Q199 442 224 419T250 355Q248 336 247 334Q247 331 231 288T198 191T182 105Q182 62 196 45T238 27Q261 27 281 38T312 61T339 94Q339 95 344 114T358 173T377 247Q415 397 419 404Q432 431 462 431Q475 431 483 424T494 412T496 403Q496 390 447 193T391 -23Q363 -106 294 -155T156 -205Q111 -205 77 -183T43 -117Q43 -95 50 -80T69 -58T89 -48T106 -45Q150 -45 150 -87Q150 -107 138 -122T115 -142T102 -147L99 -148Q101 -153 118 -160T152 -167H160Q177 -167 186 -165Q219 -156 247 -127T290 -65T313 -9T321 21L315 17Q309 13 296 6T270 -6Q250 -11 231 -11Q185 -11 150 11T104 82Q103 89 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path stroke-width="1" id="E51-MJMAIN-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path><path stroke-width="1" id="E51-MJMAIN-22C5" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z"></path><path stroke-width="1" id="E51-MJSZ1-221A" d="M263 249Q264 249 315 130T417 -108T470 -228L725 302Q981 837 982 839Q989 850 1001 850Q1008 850 1013 844T1020 832V826L741 243Q645 43 540 -176Q479 -303 469 -324T453 -348Q449 -350 436 -350L424 -349L315 -96Q206 156 205 156L171 130Q138 104 137 104L111 130L263 249Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E51-MJMATHI-72" x="0" y="0"></use><use xlink:href="#E51-MJMAIN-3D" x="729" y="0"></use><g transform="translate(1507,0)"><g transform="translate(397,0)"><rect stroke="none" width="11752" height="60" x="0" y="220"></rect><g transform="translate(1903,740)"><use xlink:href="#E51-MJSZ1-2211" x="0" y="0"></use><use xlink:href="#E51-MJMAIN-28" x="1056" y="0"></use><g transform="translate(1446,0)"><use xlink:href="#E51-MJMATHI-78" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E51-MJMATHI-69" x="809" y="-213"></use></g><use xlink:href="#E51-MJMAIN-2212" x="2585" y="0"></use><g transform="translate(3585,0)"><use xlink:href="#E51-MJMATHI-78" x="0" y="0"></use><use xlink:href="#E51-MJMAIN-AF" x="63" y="-11"></use></g><use xlink:href="#E51-MJMAIN-29" x="4158" y="0"></use><use xlink:href="#E51-MJMAIN-28" x="4547" y="0"></use><g transform="translate(4937,0)"><use xlink:href="#E51-MJMATHI-79" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E51-MJMATHI-69" x="693" y="-213"></use></g><use xlink:href="#E51-MJMAIN-2212" x="5994" y="0"></use><g transform="translate(6994,0)"><use xlink:href="#E51-MJMATHI-79" x="1" y="0"></use><use xlink:href="#E51-MJMAIN-AF" x="60" y="-10"></use></g><use xlink:href="#E51-MJMAIN-29" x="7555" y="0"></use></g><g transform="translate(60,-921)"><use xlink:href="#E51-MJSZ1-221A" x="0" y="20"></use><rect stroke="none" width="10632" height="60" x="1000" y="811"></rect><g transform="translate(1000,0)"><use xlink:href="#E51-MJSZ1-2211" x="0" y="0"></use><use xlink:href="#E51-MJMAIN-28" x="1056" y="0"></use><g transform="translate(1446,0)"><use xlink:href="#E51-MJMATHI-78" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E51-MJMATHI-69" x="809" y="-213"></use></g><use xlink:href="#E51-MJMAIN-2212" x="2585" y="0"></use><g transform="translate(3585,0)"><use xlink:href="#E51-MJMATHI-78" x="0" y="0"></use><use xlink:href="#E51-MJMAIN-AF" x="63" y="-11"></use></g><g transform="translate(4158,0)"><use xlink:href="#E51-MJMAIN-29" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E51-MJMAIN-32" x="550" y="408"></use></g><use xlink:href="#E51-MJMAIN-22C5" x="5223" y="0"></use><use xlink:href="#E51-MJSZ1-2211" x="5724" y="0"></use><use xlink:href="#E51-MJMAIN-28" x="6781" y="0"></use><g transform="translate(7170,0)"><use xlink:href="#E51-MJMATHI-79" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E51-MJMATHI-69" x="693" y="-213"></use></g><use xlink:href="#E51-MJMAIN-2212" x="8227" y="0"></use><g transform="translate(9228,0)"><use xlink:href="#E51-MJMATHI-79" x="1" y="0"></use><use xlink:href="#E51-MJMAIN-AF" x="60" y="-10"></use></g><g transform="translate(9789,0)"><use xlink:href="#E51-MJMAIN-29" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E51-MJMAIN-32" x="550" y="408"></use></g></g></g></g></g></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>r</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mrow class="MJX-TeXAtom-ORD"><mover><mi>x</mi><mo stretchy="false">¯</mo></mover></mrow><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mrow class="MJX-TeXAtom-ORD"><mover><mi>y</mi><mo stretchy="false">¯</mo></mover></mrow><mo stretchy="false">)</mo></mrow><msqrt><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mrow class="MJX-TeXAtom-ORD"><mover><mi>x</mi><mo stretchy="false">¯</mo></mover></mrow><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>⋅</mo><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mrow class="MJX-TeXAtom-ORD"><mover><mi>y</mi><mo stretchy="false">¯</mo></mover></mrow><msup><mo stretchy="false">)</mo><mn>2</mn></msup></msqrt></mfrac></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-51">r = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum(x_i-\bar{x})^2 \cdot \sum(y_i-\bar{y})^2}}</script></div>
+    </div>
+    <div class="lc-dterm" data-id="r2" data-at="ch4-pearson" data-name="Współczynnik determinacji">
+      <span class="lc-dcard-sym"><span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-52-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;msup&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="2.103ex" height="2.383ex" viewBox="0 -910.4 905.4 1026" role="img" focusable="false" style="vertical-align: -0.268ex;" aria-hidden="true"><defs><path stroke-width="1" id="E52-MJMATHI-72" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path stroke-width="1" id="E52-MJMAIN-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E52-MJMATHI-72" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E52-MJMAIN-32" x="638" y="513"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>r</mi><mn>2</mn></msup></math></span></span><script type="math/tex" id="MathJax-Element-52">r^2</script></span>
+      <div class="lc-dcard-def">Kwadrat <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-53-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.049ex" height="1.534ex" viewBox="0 -538.9 451.5 660.3" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E53-MJMATHI-72" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E53-MJMATHI-72" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math></span></span><script type="math/tex" id="MathJax-Element-53">r</script>: część zmienności <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-54-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.155ex" height="1.949ex" viewBox="0 -538.9 497.5 839.3" role="img" focusable="false" style="vertical-align: -0.697ex;" aria-hidden="true"><defs><path stroke-width="1" id="E54-MJMATHI-79" d="M21 287Q21 301 36 335T84 406T158 442Q199 442 224 419T250 355Q248 336 247 334Q247 331 231 288T198 191T182 105Q182 62 196 45T238 27Q261 27 281 38T312 61T339 94Q339 95 344 114T358 173T377 247Q415 397 419 404Q432 431 462 431Q475 431 483 424T494 412T496 403Q496 390 447 193T391 -23Q363 -106 294 -155T156 -205Q111 -205 77 -183T43 -117Q43 -95 50 -80T69 -58T89 -48T106 -45Q150 -45 150 -87Q150 -107 138 -122T115 -142T102 -147L99 -148Q101 -153 118 -160T152 -167H160Q177 -167 186 -165Q219 -156 247 -127T290 -65T313 -9T321 21L315 17Q309 13 296 6T270 -6Q250 -11 231 -11Q185 -11 150 11T104 82Q103 89 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E54-MJMATHI-79" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math></span></span><script type="math/tex" id="MathJax-Element-54">y</script>, którą da się przypisać liniowemu związkowi z <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-55-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.33ex" height="1.534ex" viewBox="0 -538.9 572.5 660.3" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E55-MJMATHI-78" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E55-MJMATHI-78" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math></span></span><script type="math/tex" id="MathJax-Element-55">x</script>.</div>
+    </div>
+    <div class="lc-dterm" data-id="anscombe" data-at="ch5-anscombe" data-name="Kwartet Anscombe’a">
+      <div class="lc-dcard-def">Cztery zbiory o niemal identycznych średnich, wariancjach i <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-56-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.049ex" height="1.534ex" viewBox="0 -538.9 451.5 660.3" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E56-MJMATHI-72" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E56-MJMATHI-72" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math></span></span><script type="math/tex" id="MathJax-Element-56">r</script>, a zupełnie różnych chmurach punktów. Przed interpretacją <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-57-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.049ex" height="1.534ex" viewBox="0 -538.9 451.5 660.3" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E57-MJMATHI-72" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E57-MJMATHI-72" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math></span></span><script type="math/tex" id="MathJax-Element-57">r</script> obejrzyj wykres rozrzutu.</div>
+    </div>
+    <div class="lc-dterm" data-id="nieliniowy" data-at="ch5-nieliniowosc" data-name="Związek nieliniowy">
+      <div class="lc-dcard-def">Silny, ale zakrzywiony związek może dać <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-58-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.049ex" height="1.534ex" viewBox="0 -538.9 451.5 660.3" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E58-MJMATHI-72" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E58-MJMATHI-72" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math></span></span><script type="math/tex" id="MathJax-Element-58">r</script> bliskie zeru. <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-59-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;mo&gt;&amp;#x2248;&lt;/mo&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="5.31ex" height="2.088ex" viewBox="0 -777.6 2286.1 898.9" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E59-MJMATHI-72" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path><path stroke-width="1" id="E59-MJMAIN-2248" d="M55 319Q55 360 72 393T114 444T163 472T205 482Q207 482 213 482T223 483Q262 483 296 468T393 413L443 381Q502 346 553 346Q609 346 649 375T694 454Q694 465 698 474T708 483Q722 483 722 452Q722 386 675 338T555 289Q514 289 468 310T388 357T308 404T224 426Q164 426 125 393T83 318Q81 289 69 289Q55 289 55 319ZM55 85Q55 126 72 159T114 210T163 238T205 248Q207 248 213 248T223 249Q262 249 296 234T393 179L443 147Q502 112 553 112Q609 112 649 141T694 220Q694 249 708 249T722 217Q722 153 675 104T555 55Q514 55 468 76T388 123T308 170T224 192Q164 192 125 159T83 84Q80 55 69 55Q55 55 55 85Z"></path><path stroke-width="1" id="E59-MJMAIN-30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E59-MJMATHI-72" x="0" y="0"></use><use xlink:href="#E59-MJMAIN-2248" x="729" y="0"></use><use xlink:href="#E59-MJMAIN-30" x="1785" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi><mo>≈</mo><mn>0</mn></math></span></span><script type="math/tex" id="MathJax-Element-59">r \approx 0</script> oznacza brak związku liniowego, a nie brak związku.</div>
+    </div>
+    <div class="lc-dterm" data-id="odstajaca" data-at="ch5-odstajaca" data-name="Wartość odstająca">
+      <div class="lc-dcard-def">Obserwacja znacznie odbiegająca od pozostałych. Jeden taki punkt potrafi wyraźnie zmienić <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-60-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.049ex" height="1.534ex" viewBox="0 -538.9 451.5 660.3" role="img" focusable="false" style="vertical-align: -0.282ex;" aria-hidden="true"><defs><path stroke-width="1" id="E60-MJMATHI-72" d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E60-MJMATHI-72" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math></span></span><script type="math/tex" id="MathJax-Element-60">r</script>; podaje się wynik z nim i bez niego.</div>
+    </div>
+    <div class="lc-dterm" data-id="zaklocajaca" data-at="ch5-pozorna" data-name="Zmienna zakłócająca">
+      <div class="lc-dcard-def">Zmienna wpływająca na obie badane zmienne, np. temperatura na sprzedaż lodów i liczbę utonięć. Może wytworzyć korelację pozorną.</div>
+    </div>
+    <div class="lc-dterm" data-id="pozorna" data-at="ch5-pozorna" data-name="Korelacja pozorna">
+      <div class="lc-dcard-def">Związek dwóch zmiennych, który nie wynika z ich wzajemnej zależności, lecz np. ze wspólnej zmiennej zakłócającej. Korelacja to nie przyczyna.</div>
+    </div>
+    <div class="lc-dterm" data-id="simpson" data-at="ch5-simpson" data-name="Paradoks Simpsona">
+      <div class="lc-dcard-def">Związek w połączonych danych ma inny, nawet przeciwny kierunek niż w każdej z grup osobno. Odwrócenie bierze się z różnic między grupami.</div>
+    </div>
   </div>
 </div>
 
@@ -6270,6 +6618,567 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
     }
     render(id);
   });
+})();</script>
+<script>// lc_drawer.js — szuflada pojęć i wzorów
+//
+// Panel z kartami pojęć (treść z lc_drawer() w R) i wzorów numerowanych
+// (elementy z atrybutem data-lc-formula). Strona statyczna nie ma MathJaxa:
+// wzory są złożone przy budowaniu, więc karty pojęć powstają z gotowego HTML-a
+// źródła szuflady, a karty wzorów z klonów wzorów w tekście. Karta pojawia się,
+// gdy czytelnik dojdzie do jej kotwicy (data-lc-anchor); widać to, co padło
+// do bieżącego miejsca czytania (bez zapamiętywania). Numery wzorów w tekście,
+// np. „(7.4)”, stają się odnośnikami: kliknięcie pokazuje kartę w dymku.
+// Karty można przypiąć w rogu ekranu. Skrót klawiszowy: P.
+
+(function () {
+  "use strict";
+
+  var CHAPTER_SEL = "section[data-lc-static-chapter]";
+  var NOREF_SEL = "script,style,textarea,button,a,svg,select,label," +
+    ".MathJax,.MathJax_Display,.MathJax_Preview,.MathJax_SVG,.MathJax_CHTML," +
+    ".lc-formula-num,.lc-dcard-head,[data-lc-noref]";
+  var MAX_PINS = 3;
+
+  var items = [];          // karty w kolejności wykładu
+  var byRef = {};          // "wzor-7.4" / "term:R" -> item
+  var anchors = [];        // kotwice w kolejności dokumentu
+  var anchorIndex = {};    // id kotwicy -> indeks
+  var level = -1;          // karty z kotwicą o indeksie <= level są widoczne
+  var chapterId = null;    // rozdział, w którym liczymy postęp
+  var chapterBest = -1;    // najdalsza kotwica osiągnięta w tym rozdziale
+  var showAll = false;     // „Pokaż wszystko” (do przygotowania zajęć)
+  var drawer, toggle, badge, listEl, emptyEl, pop, dock;
+  var newCount = 0;
+  var filter = "all";
+  var popRef = null;
+
+  // ---------------------------------------------------------------------------
+  // Pomocnicze
+  // ---------------------------------------------------------------------------
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function withMathJax(fn) {
+    if (window.MathJax && MathJax.Hub && MathJax.Hub.Register) fn();
+    else setTimeout(function () { withMathJax(fn); }, 200);
+  }
+
+  function typeset(node, done) {
+    withMathJax(function () {
+      MathJax.Hub.Queue(["Typeset", MathJax.Hub, node]);
+      if (done) MathJax.Hub.Queue(done);
+    });
+  }
+
+  function chapterOf(node) {
+    return node.closest(CHAPTER_SEL);
+  }
+
+  function chapterLabel(section) {
+    if (!section) return "";
+    var nav = document.querySelector('.lc-nav-chapter[data-lc-chapter="' + section.id + '"]');
+    if (!nav) return "";
+    var num = nav.querySelector(".lc-nav-chapter-num");
+    var title = nav.querySelector(".lc-nav-chapter-title");
+    return (num ? num.textContent.trim() + " · " : "") + (title ? title.textContent.trim() : "");
+  }
+
+  // ---------------------------------------------------------------------------
+  // Karta (wspólna dla szuflady, dymka i przypiętych)
+  // ---------------------------------------------------------------------------
+  // Klon złożonego wzoru bez numeru, skryptów i powtórzonych id.
+  function cleanClone(node) {
+    var c = node.cloneNode(true);
+    c.querySelectorAll(".lc-formula-num, script, .MathJax_Preview").forEach(function (x) { x.remove(); });
+    c.removeAttribute("id");
+    // Id wewnątrz SVG zostają: <use> wskazuje ścieżki glifów z <defs>, a kopie są
+    // identyczne z oryginałem, więc powtórzone id niczego nie psują.
+    c.querySelectorAll("[id]").forEach(function (x) { if (!x.closest("svg")) x.removeAttribute("id"); });
+    return c;
+  }
+
+  function makeCard(item, extraClass) {
+    var card = el("article", "lc-dcard" + (extraClass ? " " + extraClass : ""));
+    card.setAttribute("data-lc-item", item.ref);
+    card.setAttribute("data-kind", item.kind);
+    var head = el("div", "lc-dcard-head");
+    if (item.kind === "formula") {
+      head.appendChild(el("span", "lc-dcard-num", "(" + esc(item.num) + ")"));
+    } else {
+      // Pojęcie z numerowanej definicji pokazuje jej numer (jak w tekście).
+      var defNum = /^def-(.+)$/.exec(item.at);
+      if (defNum) head.appendChild(el("span", "lc-dcard-num", "def.&nbsp;" + esc(defNum[1])));
+      if (item.sym) head.appendChild(cleanClone(item.sym));
+    }
+    head.appendChild(el("span", "lc-dcard-name", esc(item.name || "Wzór")));
+    head.appendChild(el("span", "lc-dcard-actions",
+      '<button type="button" class="lc-dcard-btn" data-lc-dact="go" title="Pokaż w tekście" aria-label="Pokaż w tekście">↩</button>' +
+      '<button type="button" class="lc-dcard-btn" data-lc-dact="pin" title="Przypnij w rogu ekranu" aria-label="Przypnij">⌖</button>'));
+    card.appendChild(head);
+    var body = el("div", "lc-dcard-body");
+    if (item.def) body.appendChild(cleanClone(item.def));
+    if (item.tex) {
+      var tex = cleanClone(item.tex);
+      tex.className = "lc-dcard-tex";
+      body.appendChild(tex);
+    }
+    card.appendChild(body);
+    return card;
+  }
+
+  // Dymek i przypięte karty to klony karty z szuflady (już złożonej).
+  function cloneCard(item, extraClass) {
+    var card = cleanClone(item.card);
+    card.hidden = false;
+    card.classList.remove("is-new", "is-filtered", "is-collapsed");
+    var h = card.querySelector(".lc-dcard-head");
+    h.removeAttribute("role"); h.removeAttribute("tabindex"); h.removeAttribute("aria-expanded");
+    if (extraClass) card.classList.add(extraClass);
+    return card;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Zbieranie kart
+  // ---------------------------------------------------------------------------
+  function collect(src, main) {
+    // Kotwice: miejsca wprowadzenia (data-lc-anchor: definicje, wzory, lc_anchor())
+    // oraz nagłówki sekcji lc_h2() (data-lc-section, klucz = id sekcji).
+    anchors = Array.prototype.slice.call(main.querySelectorAll("[data-lc-anchor], [data-lc-section]"));
+    anchors.forEach(function (a, i) {
+      var id = a.getAttribute("data-lc-anchor") || a.getAttribute("data-lc-section");
+      if (!(id in anchorIndex)) anchorIndex[id] = i;
+    });
+
+    var names = {};
+    var json = src.querySelector(".lc-drawer-formulas");
+    try { if (json) names = JSON.parse(json.textContent); } catch (e) { console.warn("[lc_drawer] Złe podpisy wzorów", e); }
+
+    main.querySelectorAll("[data-lc-formula]").forEach(function (node) {
+      var num = node.getAttribute("data-lc-formula");
+      var ref = "wzor-" + num;
+      if (byRef[ref]) return;
+      var tex = node.querySelector(".lc-formula-tex, .lc-fa-tex");
+      if (!tex) return;
+      items.push({ kind: "formula", ref: ref, num: num, name: names[num] || "", tex: tex, at: ref });
+      byRef[ref] = items[items.length - 1];
+    });
+
+    src.querySelectorAll(".lc-dterm").forEach(function (t) {
+      var at = t.getAttribute("data-at"), name = t.getAttribute("data-name");
+      if (!(at in anchorIndex)) {
+        console.warn("[lc_drawer] Pojęcie „" + name + "” ma nieznaną kotwicę: " + at);
+        return;
+      }
+      var item = { kind: "term", ref: "term:" + t.getAttribute("data-id"), name: name, at: at,
+                   sym: t.querySelector(".lc-dcard-sym"), def: t.querySelector(".lc-dcard-def"),
+                   tex: t.querySelector(".lc-dcard-tex") };
+      items.push(item);
+      byRef[item.ref] = item;
+    });
+
+    // Kolejność wykładu; przy wspólnej kotwicy pojęcie przed wzorem.
+    items.forEach(function (it, i) { it.idx = anchorIndex[it.at]; it.order = i; });
+    items.sort(function (a, b) {
+      return (a.idx - b.idx) || ((a.kind === "formula") - (b.kind === "formula")) || (a.order - b.order);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Interfejs
+  // ---------------------------------------------------------------------------
+  function build() {
+    toggle = el("button", "lc-drawer-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-controls", "lc-drawer");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.title = "Pojęcia i wzory (P)";
+    toggle.innerHTML = '<span class="lc-drawer-toggle-l">Pojęcia</span>';
+    badge = el("span", "lc-drawer-badge");
+    badge.hidden = true;
+    toggle.appendChild(badge);
+
+    drawer = el("aside", "lc-drawer");
+    drawer.id = "lc-drawer";
+    drawer.setAttribute("aria-label", "Pojęcia i wzory");
+    // Panel jest przezroczysty: widać tylko pasek filtrów, karty i stopkę,
+    // każde jako osobny dymek nad treścią wykładu.
+    drawer.innerHTML =
+      '<div class="lc-drawer-head lc-drawer-pill">' +
+        '<div class="lc-drawer-filter" role="group" aria-label="Pokaż">' +
+          '<button type="button" data-lc-dfilter="all" class="is-on">Wszystko</button>' +
+          '<button type="button" data-lc-dfilter="term">Pojęcia</button>' +
+          '<button type="button" data-lc-dfilter="formula">Wzory</button>' +
+        '</div>' +
+        '<button type="button" class="lc-drawer-close" aria-label="Zamknij (P)" title="Zamknij (P)">×</button>' +
+      '</div>' +
+      '<div class="lc-drawer-list"></div>' +
+      '<div class="lc-drawer-empty lc-drawer-pill">Karty pojawią się tutaj, gdy pojęcia padną na wykładzie.</div>' +
+      '<div class="lc-drawer-foot lc-drawer-pill">' +
+        '<button type="button" data-lc-dall>Pokaż wszystko</button>' +
+      '</div>';
+    listEl = drawer.querySelector(".lc-drawer-list");
+    emptyEl = drawer.querySelector(".lc-drawer-empty");
+
+    var group = null, groupSection;
+    items.forEach(function (item) {
+      var section = chapterOf(anchors[item.idx]);
+      if (!group || section !== groupSection) {
+        groupSection = section;
+        group = el("div", "lc-drawer-group");
+        group.hidden = true;
+        group.appendChild(el("div", "lc-drawer-ch", esc(chapterLabel(section))));
+        listEl.appendChild(group);
+      }
+      item.card = makeCard(item);
+      item.card.hidden = true;
+      // W szufladzie karta jest zwinięta do linii z numerem i tytułem;
+      // kliknięcie w nagłówek rozwija definicję i wzór.
+      item.card.classList.add("is-collapsed");
+      var head = item.card.querySelector(".lc-dcard-head");
+      head.setAttribute("role", "button");
+      head.setAttribute("tabindex", "0");
+      head.setAttribute("aria-expanded", "false");
+      item.group = group;
+      group.appendChild(item.card);
+    });
+
+    pop = el("div", "lc-ref-pop");
+    pop.hidden = true;
+    pop.setAttribute("role", "dialog");
+    dock = el("div", "lc-pin-dock");
+
+    document.body.appendChild(toggle);
+    document.body.appendChild(drawer);
+    document.body.appendChild(pop);
+    document.body.appendChild(dock);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Postęp
+  // ---------------------------------------------------------------------------
+  // Widać to, co już padło do bieżącego miejsca czytania: wszystkie
+  // wcześniejsze rozdziały i bieżący do najdalszego przewiniętego punktu.
+  // Powrót do wcześniejszego rozdziału chowa karty z dalszych; postępu nie
+  // zapamiętujemy, więc każde otwarcie wykładu zaczyna się od pustej szuflady.
+  function setLevel(n, quiet) {
+    if (showAll) n = anchors.length - 1;
+    if (n === level) return;
+    level = n;
+    var fresh = 0, shown = 0;
+    items.forEach(function (item) {
+      var on = item.idx <= level;
+      if (on && item.card.hidden) {
+        shown += 1;
+        item.card.hidden = false;
+        if (!quiet) { item.card.classList.add("is-new"); fresh += 1; }
+      } else if (!on && !item.card.hidden) {
+        item.card.hidden = true;
+        item.card.classList.remove("is-new");
+      }
+    });
+    listEl.querySelectorAll(".lc-drawer-group").forEach(function (g) {
+      g.hidden = !g.querySelector(".lc-dcard:not([hidden])");
+    });
+    // Wzory składamy dopiero w odsłoniętych kartach: MathJax źle mierzy elementy
+    // z display:none (zamknięta szuflada ma tylko visibility:hidden).
+    if (shown) typeset(listEl);
+    if (fresh && !drawer.classList.contains("is-open")) {
+      newCount += fresh;
+      badge.textContent = "+" + newCount;
+      badge.hidden = false;
+      toggle.classList.remove("is-pulse");
+      void toggle.offsetWidth;
+      toggle.classList.add("is-pulse");
+    }
+    refreshEmpty();
+  }
+
+  function scan(quiet) {
+    var current = document.querySelector(CHAPTER_SEL + "[data-lc-chapter-content]");
+    if (!current || !anchors.length) return;
+    if (current.id !== chapterId) {
+      // Nowy rozdział: punkt wyjścia to ostatnia kotwica przed nim.
+      chapterId = current.id;
+      chapterBest = -1;
+      for (var j = 0; j < anchors.length; j++) {
+        var sec = chapterOf(anchors[j]);
+        if (sec && sec !== current && (current.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_PRECEDING)) chapterBest = j;
+      }
+    }
+    var limit = window.innerHeight * 0.8;
+    for (var i = chapterBest + 1; i < anchors.length; i++) {
+      var a = anchors[i];
+      if (chapterOf(a) !== current) continue;
+      // Kotwica niewidoczna (zwinięty element, ukryty wariant) nie liczy się sama.
+      if (!a.getClientRects().length) continue;
+      if (a.getBoundingClientRect().top < limit) chapterBest = i;
+    }
+    setLevel(chapterBest, quiet);
+  }
+
+  function refreshEmpty() {
+    var any = false;
+    items.forEach(function (item) {
+      var on = !item.card.hidden && (filter === "all" || item.kind === filter);
+      item.card.classList.toggle("is-filtered", !on);
+      if (on) any = true;
+    });
+    listEl.querySelectorAll(".lc-drawer-group").forEach(function (g) {
+      g.classList.toggle("is-filtered", !g.querySelector(".lc-dcard:not([hidden]):not(.is-filtered)"));
+    });
+    emptyEl.hidden = any;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Otwieranie, przypinanie, skok do tekstu
+  // ---------------------------------------------------------------------------
+  function setOpen(open) {
+    drawer.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.classList.toggle("is-open", open);
+    if (open) {
+      // Dymki zaczynają się pod górnym paskiem wykładów, żeby go nie zasłaniać.
+      var bar = document.querySelector(".lc-tabs");
+      drawer.style.top = bar ? Math.round(bar.getBoundingClientRect().bottom) + "px" : "";
+      newCount = 0;
+      badge.hidden = true;
+      var first = listEl.querySelector(".lc-dcard.is-new:not(.is-filtered)");
+      if (first) first.scrollIntoView({ block: "nearest" });
+      // „Nowe” znika przy następnym zamknięciu, nie od razu.
+    } else {
+      listEl.querySelectorAll(".lc-dcard.is-new").forEach(function (c) { c.classList.remove("is-new"); });
+    }
+  }
+
+  function goTo(item) {
+    var anchor = anchors[item.idx];
+    if (!anchor) return;
+    var section = chapterOf(anchor);
+    var switched = !!(section && section.hidden && window.lcGoToChapter);
+    if (switched) window.lcGoToChapter(section.id);
+    if (window.innerWidth < 1200) setOpen(false);
+    hidePop();
+    // Po zmianie rozdziału ryciny przerysowują się (resize po 50 ms) i zmieniają
+    // wysokość treści, więc skaczemy później i bez animacji.
+    setTimeout(function () {
+      anchor.scrollIntoView({ block: "center", behavior: switched ? "auto" : "smooth" });
+      anchor.classList.remove("lc-anchor-flash");
+      void anchor.offsetWidth;
+      anchor.classList.add("lc-anchor-flash");
+    }, switched ? 300 : 80);
+  }
+
+  function pin(item) {
+    var existing = dock.querySelector('[data-lc-item="' + item.ref + '"]');
+    if (existing) { existing.classList.remove("is-flash"); void existing.offsetWidth; existing.classList.add("is-flash"); return; }
+    var card = cloneCard(item, "lc-dcard-pinned");
+    card.querySelector('[data-lc-dact="pin"]').remove();
+    var close = el("button", "lc-dcard-btn", "×");
+    close.type = "button";
+    close.setAttribute("data-lc-dact", "unpin");
+    close.title = "Odepnij";
+    close.setAttribute("aria-label", "Odepnij");
+    card.querySelector(".lc-dcard-actions").appendChild(close);
+    dock.appendChild(card);
+    while (dock.children.length > MAX_PINS) dock.removeChild(dock.firstChild);
+    hidePop();
+    typeset(card);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Dymek dla odnośników w tekście
+  // ---------------------------------------------------------------------------
+  function showPop(ref, anchorEl) {
+    var item = byRef[ref];
+    if (!item) return;
+    popRef = anchorEl;
+    pop.innerHTML = "";
+    pop.appendChild(cloneCard(item, "lc-dcard-pop"));
+    pop.hidden = false;
+    pop.style.visibility = "hidden";
+    typeset(pop, function () { placePop(); pop.style.visibility = ""; });
+  }
+
+  function placePop() {
+    if (!popRef || pop.hidden) return;
+    var r = popRef.getBoundingClientRect();
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var top = r.bottom + 8, left = r.left - 12;
+    if (left + pw > window.innerWidth - 12) left = window.innerWidth - pw - 12;
+    if (top + ph > window.innerHeight - 12) top = r.top - ph - 8;
+    pop.style.left = Math.max(12, left) + "px";
+    pop.style.top = Math.max(12, top) + "px";
+  }
+
+  function hidePop() {
+    pop.hidden = true;
+    popRef = null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Numery wzorów w tekście → odnośniki
+  // ---------------------------------------------------------------------------
+  function linkFormulaRefs(main) {
+    var known = {};
+    items.forEach(function (it) { if (it.kind === "formula") known[it.num] = true; });
+    var re = /\((\d+\.\d+)\)/g;
+    var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!re.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        re.lastIndex = 0;
+        var parent = node.parentElement;
+        if (!parent || parent.closest(NOREF_SEL)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, last = 0, m, frag = null;
+      re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        if (!known[m[1]]) continue;
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var b = el("button", "lc-ref lc-ref-formula");
+        b.type = "button";
+        b.setAttribute("data-lc-ref", "wzor-" + m[1]);
+        b.textContent = m[0];
+        frag.appendChild(b);
+        last = m.index + m[0].length;
+      }
+      if (!frag) return;
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Zdarzenia
+  // ---------------------------------------------------------------------------
+  function bind(main) {
+    toggle.addEventListener("click", function () { setOpen(!drawer.classList.contains("is-open")); });
+    drawer.querySelector(".lc-drawer-close").addEventListener("click", function () { setOpen(false); toggle.focus(); });
+
+    drawer.querySelector(".lc-drawer-filter").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-lc-dfilter]");
+      if (!b) return;
+      filter = b.getAttribute("data-lc-dfilter");
+      this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      refreshEmpty();
+    });
+    drawer.querySelector("[data-lc-dall]").addEventListener("click", function () {
+      showAll = !showAll;
+      this.textContent = showAll ? "Tylko to, co już było" : "Pokaż wszystko";
+      level = null;
+      scan(true);
+    });
+
+    function toggleCard(head) {
+      var card = head.closest(".lc-dcard");
+      var open = card.classList.toggle("is-collapsed") === false;
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) typeset(card);
+    }
+    listEl.addEventListener("click", function (e) {
+      var head = e.target.closest(".lc-dcard-head[role=button]");
+      if (head && !e.target.closest(".lc-dcard-actions, .lc-ref")) toggleCard(head);
+    });
+    listEl.addEventListener("keydown", function (e) {
+      var head = e.target.closest(".lc-dcard-head[role=button]");
+      if (head && e.target === head && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        toggleCard(head);
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      var act = e.target.closest("[data-lc-dact]");
+      if (act) {
+        var card = act.closest("[data-lc-item]");
+        var item = card && byRef[card.getAttribute("data-lc-item")];
+        var what = act.getAttribute("data-lc-dact");
+        if (what === "unpin") card.remove();
+        else if (item && what === "pin") pin(item);
+        else if (item && what === "go") goTo(item);
+        return;
+      }
+      var ref = e.target.closest(".lc-ref[data-lc-ref]");
+      if (ref) {
+        e.preventDefault();
+        if (popRef === ref && !pop.hidden) hidePop();
+        else showPop(ref.getAttribute("data-lc-ref"), ref);
+        return;
+      }
+      if (!pop.hidden && !e.target.closest(".lc-ref-pop")) hidePop();
+      // Kliknięcie poza dymkami szuflady ją zamyka (panel jest przezroczysty,
+      // więc klik między kartami trafia w treść wykładu i też ją zamyka).
+      if (drawer.classList.contains("is-open") &&
+          !e.target.closest(".lc-drawer, .lc-drawer-toggle, .lc-ref-pop, .lc-pin-dock")) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (!pop.hidden) { hidePop(); return; }
+        if (drawer.classList.contains("is-open")) setOpen(false);
+        return;
+      }
+      if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var t = e.target;
+        if (t && (/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || t.isContentEditable)) return;
+        e.preventDefault();
+        setOpen(!drawer.classList.contains("is-open"));
+      }
+    });
+
+    var ticking = false;
+    function onScroll() {
+      if (!pop.hidden) placePop();
+      if (ticking) return;
+      ticking = true;
+      // setTimeout, nie requestAnimationFrame: ten drugi nie działa w karcie
+      // w tle (np. okno rzutnika bez fokusu).
+      setTimeout(function () { ticking = false; scan(); }, 80);
+    }
+    main.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    document.addEventListener("lc:chapter", function () { setTimeout(scan, 60); });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Start
+  // ---------------------------------------------------------------------------
+  function start() {
+    var src = document.getElementById("lc-drawer-data");
+    var main = document.getElementById("lc-main");
+    if (!src || !main) return;
+
+    collect(src, main);
+    if (!items.length) return;
+    build();
+    src.remove();
+    bind(main);
+    // Numer wzoru w tekście dzielimy tylko poza wzorami: przy żywym MathJaksie
+    // (build --no-math) ograniczniki \( \) zostają w jednym węźle tekstu.
+    linkFormulaRefs(main);
+    linkFormulaRefs(listEl);
+
+    scan(true);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();</script>
 <script>
 function lcUpdateTabsScrollState(list) {

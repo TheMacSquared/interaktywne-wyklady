@@ -2704,6 +2704,305 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-ku
 .lc-fa.is-wrapped .lc-fa-note::before {
   content: ""; display: block; width: .7em; height: .7em; margin: 0 auto .35em;
   border-radius: 50%; background: var(--fa-c);
+}
+
+/* ============================================================================
+   Szuflada pojęć i wzorów (shared/lc_drawer.js, lc_drawer() w R)
+   ============================================================================ */
+
+.lc-drawer-toggle {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 880;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5em;
+  padding: 1em .45em;
+  border: 1px solid var(--upwr-rule);
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+  background: var(--upwr-surface);
+  color: var(--upwr-ink-soft);
+  box-shadow: -2px 2px 10px rgba(0, 0, 0, .06);
+  cursor: pointer;
+  font: 600 calc(11px * var(--lc-font-scale))/1 var(--upwr-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.lc-drawer-toggle:hover, .lc-drawer-toggle.is-open { color: var(--upwr-accent); }
+.lc-drawer-toggle-l { writing-mode: vertical-rl; transform: rotate(180deg); }
+.lc-drawer-toggle.is-open { visibility: hidden; }
+.lc-drawer-badge {
+  min-width: 2.1em;
+  padding: .35em .3em;
+  border-radius: 999px;
+  background: var(--upwr-accent);
+  color: var(--upwr-surface);
+  letter-spacing: 0;
+  text-align: center;
+}
+.lc-drawer-toggle.is-pulse { animation: lc-drawer-pulse .9s ease-out 2; }
+@keyframes lc-drawer-pulse {
+  0%   { box-shadow: -2px 2px 10px rgba(0, 0, 0, .06), 0 0 0 0 var(--upwr-accent-tint); }
+  60%  { box-shadow: -2px 2px 10px rgba(0, 0, 0, .06), 0 0 0 10px var(--upwr-accent-tint); }
+  100% { box-shadow: -2px 2px 10px rgba(0, 0, 0, .06), 0 0 0 0 transparent; }
+}
+
+/* Panel bez tła: kliknięcia między dymkami trafiają w treść wykładu. */
+.lc-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  width: min(400px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .6em;
+  padding: 1em 1.1em;
+  pointer-events: none;
+  font-family: var(--upwr-sans);
+  font-size: calc(15px * var(--lc-font-scale));
+  color: var(--upwr-ink);
+  opacity: 0;
+  transform: translateX(24px);
+  visibility: hidden;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+.lc-drawer.is-open {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.lc-drawer-pill {
+  pointer-events: auto;
+  background: var(--upwr-surface);
+  border: 1px solid var(--upwr-rule);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+}
+.lc-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .3em .35em .3em .4em;
+  align-self: flex-end;
+  gap: .6em;
+}
+.lc-drawer-close {
+  width: 1.8em;
+  height: 1.8em;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 1.15em;
+  line-height: 1;
+  color: var(--upwr-ink-subtle);
+  cursor: pointer;
+}
+.lc-drawer-close:hover { color: var(--upwr-ink); background: var(--upwr-surface-sunken); }
+
+.lc-drawer-filter { display: flex; gap: .25em; }
+.lc-drawer-filter button {
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  padding: .25em .8em;
+  font: inherit;
+  font-size: .85em;
+  color: var(--upwr-ink-soft);
+  cursor: pointer;
+}
+.lc-drawer-filter button:hover { color: var(--upwr-ink); }
+.lc-drawer-filter button.is-on {
+  background: var(--upwr-ink);
+  color: var(--upwr-surface);
+}
+
+.lc-drawer-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  /* Miejsce na cienie dymków, żeby overflow ich nie ucinał. */
+  margin: -10px -12px 0;
+  padding: 10px 12px 4px;
+}
+.lc-drawer-list > * { pointer-events: auto; }
+.lc-drawer-group[hidden], .lc-drawer-group.is-filtered,
+.lc-dcard[hidden], .lc-dcard.is-filtered { display: none; }
+.lc-drawer-ch {
+  display: table;
+  margin: .9em 0 .45em auto;
+  padding: .2em .75em;
+  border-radius: 999px;
+  background: var(--upwr-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .10);
+  font: 700 .66em/1.5 var(--upwr-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--upwr-ink-subtle);
+}
+.lc-drawer-group:first-child .lc-drawer-ch { margin-top: 0; }
+.lc-drawer-empty {
+  align-self: flex-end;
+  padding: .5em 1em;
+  border-radius: 10px;
+  font-size: .85em;
+  color: var(--upwr-ink-subtle);
+}
+.lc-drawer-empty[hidden] { display: none; }
+.lc-drawer-foot {
+  align-self: flex-end;
+  display: flex;
+  gap: 1em;
+  padding: .3em .9em;
+  font-size: .78em;
+  color: var(--upwr-ink-subtle);
+}
+.lc-drawer-foot button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--upwr-ink-soft);
+  cursor: pointer;
+}
+.lc-drawer-foot button:hover { color: var(--upwr-accent); }
+
+/* Karta pojęcia albo wzoru */
+.lc-dcard {
+  position: relative;
+  margin: 0 0 .6em;
+  padding: .7em .9em .75em;
+  border: 1px solid var(--upwr-rule);
+  border-left: 3px solid var(--upwr-rule);
+  border-radius: 8px;
+  background: var(--upwr-surface);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+  line-height: 1.5;
+}
+.lc-dcard[data-kind="term"] { border-left-color: var(--upwr-accent); }
+.lc-dcard.is-new { background: var(--upwr-accent-tint); }
+.lc-dcard-head {
+  display: flex;
+  align-items: baseline;
+  gap: .55em;
+}
+.lc-dcard-sym { font-size: 1.05em; }
+.lc-dcard-num {
+  font: 600 .85em var(--upwr-mono);
+  color: var(--upwr-ink-subtle);
+}
+.lc-dcard-name { font-weight: 700; }
+.lc-dcard-actions {
+  margin-left: auto;
+  display: flex;
+  gap: .15em;
+  flex-shrink: 0;
+}
+.lc-dcard-btn {
+  width: 1.8em;
+  height: 1.8em;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--upwr-ink-subtle);
+  font-size: .9em;
+  line-height: 1;
+  cursor: pointer;
+}
+.lc-dcard-btn:hover { background: var(--upwr-surface-sunken); color: var(--upwr-ink); }
+.lc-dcard-def { color: var(--upwr-ink-soft); text-wrap: pretty; }
+.lc-dcard-body { margin-top: .2em; }
+
+/* Zwinięta karta w szufladzie: sam nagłówek, kliknięcie rozwija. */
+.lc-dcard-head[role="button"] { cursor: pointer; margin-bottom: 0; }
+.lc-dcard-head[role="button"]::before {
+  content: "▸";
+  flex-shrink: 0;
+  font-size: .8em;
+  color: var(--upwr-ink-subtle);
+  transition: transform .15s ease;
+}
+.lc-dcard:not(.is-collapsed) > .lc-dcard-head[role="button"]::before { transform: rotate(90deg); }
+.lc-dcard-head[role="button"]:hover .lc-dcard-name { color: var(--upwr-accent); }
+.lc-dcard-head[role="button"]:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 3px; border-radius: 3px; }
+.lc-dcard.is-collapsed { padding-top: .45em; padding-bottom: .45em; }
+.lc-dcard.is-collapsed > .lc-dcard-body { display: none; }
+.lc-dcard-tex { overflow-x: auto; overflow-y: hidden; }
+.lc-dcard-tex .MathJax_Display { margin: .4em 0 0 !important; }
+.lc-dcard-def + .lc-dcard-tex { margin-top: .2em; }
+
+/* Odnośnik w tekście: numer wzoru albo pojęcie z lc_term_ref() */
+.lc-ref {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px dotted var(--upwr-accent);
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.lc-ref:hover, .lc-ref:focus-visible { color: var(--upwr-accent); border-bottom-style: solid; }
+
+/* Dymek z kartą przy odnośniku */
+.lc-ref-pop {
+  position: fixed;
+  z-index: 1000;
+  width: min(380px, calc(100vw - 24px));
+  font-family: var(--upwr-sans);
+  font-size: calc(15px * var(--lc-font-scale));
+  color: var(--upwr-ink);
+}
+.lc-ref-pop[hidden] { display: none; }
+.lc-dcard-pop, .lc-dcard-pinned {
+  margin: 0;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .14);
+  border-color: var(--upwr-rule);
+}
+
+/* Przypięte karty: prawy dolny róg, nad treścią */
+.lc-pin-dock {
+  position: fixed;
+  right: 3.2em;
+  bottom: 1.2em;
+  z-index: 850;
+  display: flex;
+  flex-direction: column;
+  gap: .6em;
+  width: min(360px, calc(100vw - 4.4em));
+  font-family: var(--upwr-sans);
+  font-size: calc(14px * var(--lc-font-scale));
+  color: var(--upwr-ink);
+  pointer-events: none;
+}
+.lc-pin-dock .lc-dcard { pointer-events: auto; }
+.lc-dcard.is-flash, .lc-anchor-flash { animation: lc-anchor-flash 1.6s ease-out; }
+@keyframes lc-anchor-flash {
+  0%, 30% { box-shadow: 0 0 0 4px var(--upwr-accent-tint); background-color: var(--upwr-accent-tint); }
+  100%    { box-shadow: 0 0 0 4px transparent; }
+}
+
+@media print {
+  .lc-drawer, .lc-drawer-toggle, .lc-ref-pop, .lc-pin-dock { display: none !important; }
+}
+
+/* Źródło kart (lc_drawer() w R): w dokumencie tylko na czas składu wzorów przy
+   budowaniu; JS przenosi karty do szuflady i usuwa ten element. */
+.lc-drawer-src {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: 380px;
+  visibility: hidden;
+  font-family: var(--upwr-sans);
 }</style>
   <style>:root {
   color-scheme: light;
@@ -3027,6 +3326,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
   } catch (e) {}
 })();
       </script>
+  
   
   
   
@@ -14881,6 +15181,58 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
       </section>
     </template></main>
   </div>
+  <div id="lc-drawer-data" class="lc-drawer-src" data-lc-noref="" aria-hidden="true">
+    <script type="application/json" class="lc-drawer-formulas">[]</script>
+    <div class="lc-dterm" data-id="unit" data-at="ch1-sec-01" data-name="Jednostka obserwacji">
+      <div class="lc-dcard-def">To, czego dotyczy jeden wiersz danych; od niej zależy, czym jest n. Tu jest nią kurs, a nie prowadzący ani student.</div>
+    </div>
+    <div class="lc-dterm" data-id="independence" data-at="ch1-sec-01" data-name="Niezależność obserwacji">
+      <div class="lc-dcard-def">Założenie, że wartość jednej obserwacji nie niesie informacji o innej. Narusza je to, że cechy prowadzącego powtarzają się we wszystkich jego kursach.</div>
+    </div>
+    <div class="lc-dterm" data-id="goal" data-at="ch1-sec-02" data-name="Cel badania">
+      <div class="lc-dcard-def">Jedno zdanie, które mówi, czego chcemy się dowiedzieć i po co. Pojedyncze pytania badawcze porządkuje jako swoje części; nie odpowie na nie pojedynczy test.</div>
+    </div>
+    <div class="lc-dterm" data-id="trop" data-at="ch1-sec-03" data-name="Trop">
+      <div class="lc-dcard-def">Robocze przypuszczenie o jednym możliwym składniku oceny z ankiety. Żaden trop nie odpowiada na cel samodzielnie.</div>
+    </div>
+    <div class="lc-dterm" data-id="bundle" data-at="ch1-sec-03" data-name="Wiązka tropów">
+      <div class="lc-dcard-def">Zestaw tropów podporządkowanych wspólnemu celowi. Dopiero zestawienie kilku tropów pozwala powiedzieć coś o celu.</div>
+    </div>
+    <div class="lc-dterm" data-id="board" data-at="ch1-sec-04" data-name="Tablica tropów">
+      <div class="lc-dcard-def">Jedna tablica wyników: wiersz to trop z pytaniem, narzędziem, miarą efektu i werdyktem. Pytania zapisuje się w niej przed obejrzeniem wyników.</div>
+    </div>
+    <div class="lc-dterm" data-id="hypothesis" data-at="ch2-sec-01" data-name="Hipoteza badawcza">
+      <div class="lc-dcard-def">Robocze zdanie twierdzące o związku między konkretnymi zmiennymi, które dane mogą wesprzeć albo osłabić. Dotyczy zjawiska; na parę hipotez statystycznych zamienia się ją przy wyborze testu.</div>
+    </div>
+    <div class="lc-dterm" data-id="alternative" data-at="ch2-sec-02" data-name="Alternatywne wyjaśnienie">
+      <div class="lc-dcard-def">Konkurencyjny mechanizm, który dałby ten sam wynik co hipoteza. Jeśli dane nie pozwalają go odróżnić od głównego tropu, zapisujemy to jako ograniczenie.</div>
+    </div>
+    <div class="lc-dterm" data-id="confounder" data-at="ch2-sec-02" data-name="Zmienna zakłócająca">
+      <div class="lc-dcard-def">Zmienna powiązana zarówno z badaną cechą, jak i z wynikiem; może tworzyć albo maskować pozorny związek między nimi.</div>
+    </div>
+    <div class="lc-dterm" data-id="measurement" data-at="ch3-sec-01" data-name="Od pojęcia do zmiennej">
+      <div class="lc-dcard-def">Pojęcie z hipotezy przybliża wskaźnik, a wskaźnik konkretna zmienna w tabeli. Ograniczenie to część pojęcia, której zmienna nie obejmuje, i to, co mierzy przy okazji.</div>
+    </div>
+    <div class="lc-dterm" data-id="multcomp" data-at="ch4-sec-01" data-name="Porównania wielokrotne">
+      <div class="lc-dcard-def">Wiele testów naraz zwiększa ryzyko co najmniej jednego fałszywego alarmu. Dlatego pytania i sposób interpretacji zapisuje się przed obejrzeniem wyników.</div>
+    </div>
+    <div class="lc-dterm" data-id="proposal" data-at="ch4-sec-01" data-name="Konspekt">
+      <div class="lc-dcard-def">Plan badania napisany przed analizą, w czterech częściach: cel badania; zmienne, dane i pomiar; tropy i hipotezy; plan interpretacji. Nie zawiera testów ani wyników.</div>
+    </div>
+    <div class="lc-dterm" data-id="observational" data-at="ch4-sec-02" data-name="Dane obserwacyjne">
+      <div class="lc-dcard-def">Dane zebrane bez ingerencji badacza w przypisanie warunków; pokazują współwystępowanie, nie przyczynę. Niezależnie od wyników nie pozwolą stwierdzić, że cecha prowadzącego powoduje wyższe oceny.</div>
+    </div>
+    <div class="lc-dterm" data-id="verdict" data-at="ch5-sec-01" data-name="Werdykt tropu">
+      <div class="lc-dcard-def">Umowny podział na potrzeby tablicy: „wzmocniony”, gdy p-wartość jest mniejsza niż 0.05, „osłabiony”, gdy nie. Nie jest oceną tropu ani wnioskiem o przyczynie.</div>
+    </div>
+    <div class="lc-dterm" data-id="effect" data-at="ch5-sec-01" data-name="Wielkość efektu">
+      <div class="lc-dcard-def">Praktyczna wielkość różnicy lub związku, niezależna od istotności statystycznej. Przy 463 kursach nawet słaby związek daje małą p-wartość.</div>
+    </div>
+    <div class="lc-dterm" data-id="control_model" data-at="ch7-sec-01" data-name="Model kontrolny">
+      <div class="lc-dcard-def">Regresja wieloraka, w której pozostałe zmienne pełnią rolę zmiennych kontrolnych. Współczynnik przy beauty mówi, o ile średnio różnią się oceny kursów przy takich samych wartościach pozostałych zmiennych.</div>
+      <div class="lc-dcard-tex"><span class="MathJax_Preview" style=""></span><div class="MathJax_SVG_Display" style="text-align: center;"><span class="MathJax_SVG" id="MathJax-Element-3-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot; display=&quot;block&quot;&gt;&lt;mtext&gt;eval&lt;/mtext&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#x03B2;&lt;/mi&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;/msub&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#x03B2;&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;mspace width=&quot;thinmathspace&quot; /&gt;&lt;mtext&gt;beauty&lt;/mtext&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;&amp;#x03B2;&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msub&gt;&lt;mspace width=&quot;thinmathspace&quot; /&gt;&lt;mtext&gt;p&amp;#x142;e&amp;#x107;&lt;/mtext&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mo&gt;&amp;#x2026;&lt;/mo&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mi&gt;&amp;#x03B5;&lt;/mi&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="39.386ex" height="2.781ex" viewBox="0 -896.9 16958 1197.2" role="img" focusable="false" style="vertical-align: -0.697ex;" aria-hidden="true"><defs><path stroke-width="1" id="E3-MJMAIN-3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path><path stroke-width="1" id="E3-MJMATHI-3B2" d="M29 -194Q23 -188 23 -186Q23 -183 102 134T186 465Q208 533 243 584T309 658Q365 705 429 705H431Q493 705 533 667T573 570Q573 465 469 396L482 383Q533 332 533 252Q533 139 448 65T257 -10Q227 -10 203 -2T165 17T143 40T131 59T126 65L62 -188Q60 -194 42 -194H29ZM353 431Q392 431 427 419L432 422Q436 426 439 429T449 439T461 453T472 471T484 495T493 524T501 560Q503 569 503 593Q503 611 502 616Q487 667 426 667Q384 667 347 643T286 582T247 514T224 455Q219 439 186 308T152 168Q151 163 151 147Q151 99 173 68Q204 26 260 26Q302 26 349 51T425 137Q441 171 449 214T457 279Q457 337 422 372Q380 358 347 358H337Q258 358 258 389Q258 396 261 403Q275 431 353 431Z"></path><path stroke-width="1" id="E3-MJMAIN-30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path><path stroke-width="1" id="E3-MJMAIN-2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path><path stroke-width="1" id="E3-MJMAIN-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path stroke-width="1" id="E3-MJMAIN-32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path><path stroke-width="1" id="E3-MJMAIN-2026" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60ZM525 60Q525 84 542 102T585 120Q609 120 627 104T646 61Q646 36 629 18T586 0T543 17T525 60ZM972 60Q972 84 989 102T1032 120Q1056 120 1074 104T1093 61Q1093 36 1076 18T1033 0T990 17T972 60Z"></path><path stroke-width="1" id="E3-MJMATHI-3B5" d="M190 -22Q124 -22 76 11T27 107Q27 174 97 232L107 239L99 248Q76 273 76 304Q76 364 144 408T290 452H302Q360 452 405 421Q428 405 428 392Q428 381 417 369T391 356Q382 356 371 365T338 383T283 392Q217 392 167 368T116 308Q116 289 133 272Q142 263 145 262T157 264Q188 278 238 278H243Q308 278 308 247Q308 206 223 206Q177 206 142 219L132 212Q68 169 68 112Q68 39 201 39Q253 39 286 49T328 72T345 94T362 105Q376 103 376 88Q376 79 365 62T334 26T275 -8T190 -22Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><text direction="ltr" stroke="none" transform="scale(59.661) matrix(1 0 0 -1 0 0)" style="font-size: 14px; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 400; font-style: normal;">eval</text><use xlink:href="#E3-MJMAIN-3D" x="1806" y="0"></use><g transform="translate(2862,0)"><use xlink:href="#E3-MJMATHI-3B2" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E3-MJMAIN-30" x="801" y="-213"></use></g><use xlink:href="#E3-MJMAIN-2B" x="4105" y="0"></use><g transform="translate(5106,0)"><use xlink:href="#E3-MJMATHI-3B2" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E3-MJMAIN-31" x="801" y="-213"></use></g><g transform="translate(6293,0)"><text direction="ltr" stroke="none" transform="scale(59.661) matrix(1 0 0 -1 0 0)" style="font-size: 14px; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 400; font-style: normal;">beauty</text></g><use xlink:href="#E3-MJMAIN-2B" x="9089" y="0"></use><g transform="translate(10090,0)"><use xlink:href="#E3-MJMATHI-3B2" x="0" y="0"></use><use transform="scale(0.707)" xlink:href="#E3-MJMAIN-32" x="801" y="-213"></use></g><g transform="translate(11277,0)"><text direction="ltr" stroke="none" transform="scale(59.661) matrix(1 0 0 -1 0 0)" style="font-size: 14px; font-family: &quot;IBM Plex Sans&quot;, sans-serif; font-weight: 400; font-style: normal;">płeć</text></g><use xlink:href="#E3-MJMAIN-2B" x="13095" y="0"></use><use xlink:href="#E3-MJMAIN-2026" x="14096" y="0"></use><use xlink:href="#E3-MJMAIN-2B" x="15490" y="0"></use><use xlink:href="#E3-MJMATHI-3B5" x="16491" y="0"></use></g></svg><span class="MJX_Assistive_MathML MJX_Assistive_MathML_Block" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mtext>eval</mtext><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mspace width="thinmathspace"></mspace><mtext>beauty</mtext><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><mspace width="thinmathspace"></mspace><mtext>płeć</mtext><mo>+</mo><mo>…</mo><mo>+</mo><mi>ε</mi></math></span></span></div><script type="math/tex; mode=display" id="MathJax-Element-3">\text{eval}=\beta_0+\beta_1\,\text{beauty}+\beta_2\,\text{płeć}+\ldots+\varepsilon</script></div>
+    </div>
+  </div>
 </div>
 
 
@@ -16732,6 +17084,567 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
     }
     render(id);
   });
+})();</script>
+<script>// lc_drawer.js — szuflada pojęć i wzorów
+//
+// Panel z kartami pojęć (treść z lc_drawer() w R) i wzorów numerowanych
+// (elementy z atrybutem data-lc-formula). Strona statyczna nie ma MathJaxa:
+// wzory są złożone przy budowaniu, więc karty pojęć powstają z gotowego HTML-a
+// źródła szuflady, a karty wzorów z klonów wzorów w tekście. Karta pojawia się,
+// gdy czytelnik dojdzie do jej kotwicy (data-lc-anchor); widać to, co padło
+// do bieżącego miejsca czytania (bez zapamiętywania). Numery wzorów w tekście,
+// np. „(7.4)”, stają się odnośnikami: kliknięcie pokazuje kartę w dymku.
+// Karty można przypiąć w rogu ekranu. Skrót klawiszowy: P.
+
+(function () {
+  "use strict";
+
+  var CHAPTER_SEL = "section[data-lc-static-chapter]";
+  var NOREF_SEL = "script,style,textarea,button,a,svg,select,label," +
+    ".MathJax,.MathJax_Display,.MathJax_Preview,.MathJax_SVG,.MathJax_CHTML," +
+    ".lc-formula-num,.lc-dcard-head,[data-lc-noref]";
+  var MAX_PINS = 3;
+
+  var items = [];          // karty w kolejności wykładu
+  var byRef = {};          // "wzor-7.4" / "term:R" -> item
+  var anchors = [];        // kotwice w kolejności dokumentu
+  var anchorIndex = {};    // id kotwicy -> indeks
+  var level = -1;          // karty z kotwicą o indeksie <= level są widoczne
+  var chapterId = null;    // rozdział, w którym liczymy postęp
+  var chapterBest = -1;    // najdalsza kotwica osiągnięta w tym rozdziale
+  var showAll = false;     // „Pokaż wszystko” (do przygotowania zajęć)
+  var drawer, toggle, badge, listEl, emptyEl, pop, dock;
+  var newCount = 0;
+  var filter = "all";
+  var popRef = null;
+
+  // ---------------------------------------------------------------------------
+  // Pomocnicze
+  // ---------------------------------------------------------------------------
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function withMathJax(fn) {
+    if (window.MathJax && MathJax.Hub && MathJax.Hub.Register) fn();
+    else setTimeout(function () { withMathJax(fn); }, 200);
+  }
+
+  function typeset(node, done) {
+    withMathJax(function () {
+      MathJax.Hub.Queue(["Typeset", MathJax.Hub, node]);
+      if (done) MathJax.Hub.Queue(done);
+    });
+  }
+
+  function chapterOf(node) {
+    return node.closest(CHAPTER_SEL);
+  }
+
+  function chapterLabel(section) {
+    if (!section) return "";
+    var nav = document.querySelector('.lc-nav-chapter[data-lc-chapter="' + section.id + '"]');
+    if (!nav) return "";
+    var num = nav.querySelector(".lc-nav-chapter-num");
+    var title = nav.querySelector(".lc-nav-chapter-title");
+    return (num ? num.textContent.trim() + " · " : "") + (title ? title.textContent.trim() : "");
+  }
+
+  // ---------------------------------------------------------------------------
+  // Karta (wspólna dla szuflady, dymka i przypiętych)
+  // ---------------------------------------------------------------------------
+  // Klon złożonego wzoru bez numeru, skryptów i powtórzonych id.
+  function cleanClone(node) {
+    var c = node.cloneNode(true);
+    c.querySelectorAll(".lc-formula-num, script, .MathJax_Preview").forEach(function (x) { x.remove(); });
+    c.removeAttribute("id");
+    // Id wewnątrz SVG zostają: <use> wskazuje ścieżki glifów z <defs>, a kopie są
+    // identyczne z oryginałem, więc powtórzone id niczego nie psują.
+    c.querySelectorAll("[id]").forEach(function (x) { if (!x.closest("svg")) x.removeAttribute("id"); });
+    return c;
+  }
+
+  function makeCard(item, extraClass) {
+    var card = el("article", "lc-dcard" + (extraClass ? " " + extraClass : ""));
+    card.setAttribute("data-lc-item", item.ref);
+    card.setAttribute("data-kind", item.kind);
+    var head = el("div", "lc-dcard-head");
+    if (item.kind === "formula") {
+      head.appendChild(el("span", "lc-dcard-num", "(" + esc(item.num) + ")"));
+    } else {
+      // Pojęcie z numerowanej definicji pokazuje jej numer (jak w tekście).
+      var defNum = /^def-(.+)$/.exec(item.at);
+      if (defNum) head.appendChild(el("span", "lc-dcard-num", "def.&nbsp;" + esc(defNum[1])));
+      if (item.sym) head.appendChild(cleanClone(item.sym));
+    }
+    head.appendChild(el("span", "lc-dcard-name", esc(item.name || "Wzór")));
+    head.appendChild(el("span", "lc-dcard-actions",
+      '<button type="button" class="lc-dcard-btn" data-lc-dact="go" title="Pokaż w tekście" aria-label="Pokaż w tekście">↩</button>' +
+      '<button type="button" class="lc-dcard-btn" data-lc-dact="pin" title="Przypnij w rogu ekranu" aria-label="Przypnij">⌖</button>'));
+    card.appendChild(head);
+    var body = el("div", "lc-dcard-body");
+    if (item.def) body.appendChild(cleanClone(item.def));
+    if (item.tex) {
+      var tex = cleanClone(item.tex);
+      tex.className = "lc-dcard-tex";
+      body.appendChild(tex);
+    }
+    card.appendChild(body);
+    return card;
+  }
+
+  // Dymek i przypięte karty to klony karty z szuflady (już złożonej).
+  function cloneCard(item, extraClass) {
+    var card = cleanClone(item.card);
+    card.hidden = false;
+    card.classList.remove("is-new", "is-filtered", "is-collapsed");
+    var h = card.querySelector(".lc-dcard-head");
+    h.removeAttribute("role"); h.removeAttribute("tabindex"); h.removeAttribute("aria-expanded");
+    if (extraClass) card.classList.add(extraClass);
+    return card;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Zbieranie kart
+  // ---------------------------------------------------------------------------
+  function collect(src, main) {
+    // Kotwice: miejsca wprowadzenia (data-lc-anchor: definicje, wzory, lc_anchor())
+    // oraz nagłówki sekcji lc_h2() (data-lc-section, klucz = id sekcji).
+    anchors = Array.prototype.slice.call(main.querySelectorAll("[data-lc-anchor], [data-lc-section]"));
+    anchors.forEach(function (a, i) {
+      var id = a.getAttribute("data-lc-anchor") || a.getAttribute("data-lc-section");
+      if (!(id in anchorIndex)) anchorIndex[id] = i;
+    });
+
+    var names = {};
+    var json = src.querySelector(".lc-drawer-formulas");
+    try { if (json) names = JSON.parse(json.textContent); } catch (e) { console.warn("[lc_drawer] Złe podpisy wzorów", e); }
+
+    main.querySelectorAll("[data-lc-formula]").forEach(function (node) {
+      var num = node.getAttribute("data-lc-formula");
+      var ref = "wzor-" + num;
+      if (byRef[ref]) return;
+      var tex = node.querySelector(".lc-formula-tex, .lc-fa-tex");
+      if (!tex) return;
+      items.push({ kind: "formula", ref: ref, num: num, name: names[num] || "", tex: tex, at: ref });
+      byRef[ref] = items[items.length - 1];
+    });
+
+    src.querySelectorAll(".lc-dterm").forEach(function (t) {
+      var at = t.getAttribute("data-at"), name = t.getAttribute("data-name");
+      if (!(at in anchorIndex)) {
+        console.warn("[lc_drawer] Pojęcie „" + name + "” ma nieznaną kotwicę: " + at);
+        return;
+      }
+      var item = { kind: "term", ref: "term:" + t.getAttribute("data-id"), name: name, at: at,
+                   sym: t.querySelector(".lc-dcard-sym"), def: t.querySelector(".lc-dcard-def"),
+                   tex: t.querySelector(".lc-dcard-tex") };
+      items.push(item);
+      byRef[item.ref] = item;
+    });
+
+    // Kolejność wykładu; przy wspólnej kotwicy pojęcie przed wzorem.
+    items.forEach(function (it, i) { it.idx = anchorIndex[it.at]; it.order = i; });
+    items.sort(function (a, b) {
+      return (a.idx - b.idx) || ((a.kind === "formula") - (b.kind === "formula")) || (a.order - b.order);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Interfejs
+  // ---------------------------------------------------------------------------
+  function build() {
+    toggle = el("button", "lc-drawer-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-controls", "lc-drawer");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.title = "Pojęcia i wzory (P)";
+    toggle.innerHTML = '<span class="lc-drawer-toggle-l">Pojęcia</span>';
+    badge = el("span", "lc-drawer-badge");
+    badge.hidden = true;
+    toggle.appendChild(badge);
+
+    drawer = el("aside", "lc-drawer");
+    drawer.id = "lc-drawer";
+    drawer.setAttribute("aria-label", "Pojęcia i wzory");
+    // Panel jest przezroczysty: widać tylko pasek filtrów, karty i stopkę,
+    // każde jako osobny dymek nad treścią wykładu.
+    drawer.innerHTML =
+      '<div class="lc-drawer-head lc-drawer-pill">' +
+        '<div class="lc-drawer-filter" role="group" aria-label="Pokaż">' +
+          '<button type="button" data-lc-dfilter="all" class="is-on">Wszystko</button>' +
+          '<button type="button" data-lc-dfilter="term">Pojęcia</button>' +
+          '<button type="button" data-lc-dfilter="formula">Wzory</button>' +
+        '</div>' +
+        '<button type="button" class="lc-drawer-close" aria-label="Zamknij (P)" title="Zamknij (P)">×</button>' +
+      '</div>' +
+      '<div class="lc-drawer-list"></div>' +
+      '<div class="lc-drawer-empty lc-drawer-pill">Karty pojawią się tutaj, gdy pojęcia padną na wykładzie.</div>' +
+      '<div class="lc-drawer-foot lc-drawer-pill">' +
+        '<button type="button" data-lc-dall>Pokaż wszystko</button>' +
+      '</div>';
+    listEl = drawer.querySelector(".lc-drawer-list");
+    emptyEl = drawer.querySelector(".lc-drawer-empty");
+
+    var group = null, groupSection;
+    items.forEach(function (item) {
+      var section = chapterOf(anchors[item.idx]);
+      if (!group || section !== groupSection) {
+        groupSection = section;
+        group = el("div", "lc-drawer-group");
+        group.hidden = true;
+        group.appendChild(el("div", "lc-drawer-ch", esc(chapterLabel(section))));
+        listEl.appendChild(group);
+      }
+      item.card = makeCard(item);
+      item.card.hidden = true;
+      // W szufladzie karta jest zwinięta do linii z numerem i tytułem;
+      // kliknięcie w nagłówek rozwija definicję i wzór.
+      item.card.classList.add("is-collapsed");
+      var head = item.card.querySelector(".lc-dcard-head");
+      head.setAttribute("role", "button");
+      head.setAttribute("tabindex", "0");
+      head.setAttribute("aria-expanded", "false");
+      item.group = group;
+      group.appendChild(item.card);
+    });
+
+    pop = el("div", "lc-ref-pop");
+    pop.hidden = true;
+    pop.setAttribute("role", "dialog");
+    dock = el("div", "lc-pin-dock");
+
+    document.body.appendChild(toggle);
+    document.body.appendChild(drawer);
+    document.body.appendChild(pop);
+    document.body.appendChild(dock);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Postęp
+  // ---------------------------------------------------------------------------
+  // Widać to, co już padło do bieżącego miejsca czytania: wszystkie
+  // wcześniejsze rozdziały i bieżący do najdalszego przewiniętego punktu.
+  // Powrót do wcześniejszego rozdziału chowa karty z dalszych; postępu nie
+  // zapamiętujemy, więc każde otwarcie wykładu zaczyna się od pustej szuflady.
+  function setLevel(n, quiet) {
+    if (showAll) n = anchors.length - 1;
+    if (n === level) return;
+    level = n;
+    var fresh = 0, shown = 0;
+    items.forEach(function (item) {
+      var on = item.idx <= level;
+      if (on && item.card.hidden) {
+        shown += 1;
+        item.card.hidden = false;
+        if (!quiet) { item.card.classList.add("is-new"); fresh += 1; }
+      } else if (!on && !item.card.hidden) {
+        item.card.hidden = true;
+        item.card.classList.remove("is-new");
+      }
+    });
+    listEl.querySelectorAll(".lc-drawer-group").forEach(function (g) {
+      g.hidden = !g.querySelector(".lc-dcard:not([hidden])");
+    });
+    // Wzory składamy dopiero w odsłoniętych kartach: MathJax źle mierzy elementy
+    // z display:none (zamknięta szuflada ma tylko visibility:hidden).
+    if (shown) typeset(listEl);
+    if (fresh && !drawer.classList.contains("is-open")) {
+      newCount += fresh;
+      badge.textContent = "+" + newCount;
+      badge.hidden = false;
+      toggle.classList.remove("is-pulse");
+      void toggle.offsetWidth;
+      toggle.classList.add("is-pulse");
+    }
+    refreshEmpty();
+  }
+
+  function scan(quiet) {
+    var current = document.querySelector(CHAPTER_SEL + "[data-lc-chapter-content]");
+    if (!current || !anchors.length) return;
+    if (current.id !== chapterId) {
+      // Nowy rozdział: punkt wyjścia to ostatnia kotwica przed nim.
+      chapterId = current.id;
+      chapterBest = -1;
+      for (var j = 0; j < anchors.length; j++) {
+        var sec = chapterOf(anchors[j]);
+        if (sec && sec !== current && (current.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_PRECEDING)) chapterBest = j;
+      }
+    }
+    var limit = window.innerHeight * 0.8;
+    for (var i = chapterBest + 1; i < anchors.length; i++) {
+      var a = anchors[i];
+      if (chapterOf(a) !== current) continue;
+      // Kotwica niewidoczna (zwinięty element, ukryty wariant) nie liczy się sama.
+      if (!a.getClientRects().length) continue;
+      if (a.getBoundingClientRect().top < limit) chapterBest = i;
+    }
+    setLevel(chapterBest, quiet);
+  }
+
+  function refreshEmpty() {
+    var any = false;
+    items.forEach(function (item) {
+      var on = !item.card.hidden && (filter === "all" || item.kind === filter);
+      item.card.classList.toggle("is-filtered", !on);
+      if (on) any = true;
+    });
+    listEl.querySelectorAll(".lc-drawer-group").forEach(function (g) {
+      g.classList.toggle("is-filtered", !g.querySelector(".lc-dcard:not([hidden]):not(.is-filtered)"));
+    });
+    emptyEl.hidden = any;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Otwieranie, przypinanie, skok do tekstu
+  // ---------------------------------------------------------------------------
+  function setOpen(open) {
+    drawer.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.classList.toggle("is-open", open);
+    if (open) {
+      // Dymki zaczynają się pod górnym paskiem wykładów, żeby go nie zasłaniać.
+      var bar = document.querySelector(".lc-tabs");
+      drawer.style.top = bar ? Math.round(bar.getBoundingClientRect().bottom) + "px" : "";
+      newCount = 0;
+      badge.hidden = true;
+      var first = listEl.querySelector(".lc-dcard.is-new:not(.is-filtered)");
+      if (first) first.scrollIntoView({ block: "nearest" });
+      // „Nowe” znika przy następnym zamknięciu, nie od razu.
+    } else {
+      listEl.querySelectorAll(".lc-dcard.is-new").forEach(function (c) { c.classList.remove("is-new"); });
+    }
+  }
+
+  function goTo(item) {
+    var anchor = anchors[item.idx];
+    if (!anchor) return;
+    var section = chapterOf(anchor);
+    var switched = !!(section && section.hidden && window.lcGoToChapter);
+    if (switched) window.lcGoToChapter(section.id);
+    if (window.innerWidth < 1200) setOpen(false);
+    hidePop();
+    // Po zmianie rozdziału ryciny przerysowują się (resize po 50 ms) i zmieniają
+    // wysokość treści, więc skaczemy później i bez animacji.
+    setTimeout(function () {
+      anchor.scrollIntoView({ block: "center", behavior: switched ? "auto" : "smooth" });
+      anchor.classList.remove("lc-anchor-flash");
+      void anchor.offsetWidth;
+      anchor.classList.add("lc-anchor-flash");
+    }, switched ? 300 : 80);
+  }
+
+  function pin(item) {
+    var existing = dock.querySelector('[data-lc-item="' + item.ref + '"]');
+    if (existing) { existing.classList.remove("is-flash"); void existing.offsetWidth; existing.classList.add("is-flash"); return; }
+    var card = cloneCard(item, "lc-dcard-pinned");
+    card.querySelector('[data-lc-dact="pin"]').remove();
+    var close = el("button", "lc-dcard-btn", "×");
+    close.type = "button";
+    close.setAttribute("data-lc-dact", "unpin");
+    close.title = "Odepnij";
+    close.setAttribute("aria-label", "Odepnij");
+    card.querySelector(".lc-dcard-actions").appendChild(close);
+    dock.appendChild(card);
+    while (dock.children.length > MAX_PINS) dock.removeChild(dock.firstChild);
+    hidePop();
+    typeset(card);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Dymek dla odnośników w tekście
+  // ---------------------------------------------------------------------------
+  function showPop(ref, anchorEl) {
+    var item = byRef[ref];
+    if (!item) return;
+    popRef = anchorEl;
+    pop.innerHTML = "";
+    pop.appendChild(cloneCard(item, "lc-dcard-pop"));
+    pop.hidden = false;
+    pop.style.visibility = "hidden";
+    typeset(pop, function () { placePop(); pop.style.visibility = ""; });
+  }
+
+  function placePop() {
+    if (!popRef || pop.hidden) return;
+    var r = popRef.getBoundingClientRect();
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var top = r.bottom + 8, left = r.left - 12;
+    if (left + pw > window.innerWidth - 12) left = window.innerWidth - pw - 12;
+    if (top + ph > window.innerHeight - 12) top = r.top - ph - 8;
+    pop.style.left = Math.max(12, left) + "px";
+    pop.style.top = Math.max(12, top) + "px";
+  }
+
+  function hidePop() {
+    pop.hidden = true;
+    popRef = null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Numery wzorów w tekście → odnośniki
+  // ---------------------------------------------------------------------------
+  function linkFormulaRefs(main) {
+    var known = {};
+    items.forEach(function (it) { if (it.kind === "formula") known[it.num] = true; });
+    var re = /\((\d+\.\d+)\)/g;
+    var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!re.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        re.lastIndex = 0;
+        var parent = node.parentElement;
+        if (!parent || parent.closest(NOREF_SEL)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, last = 0, m, frag = null;
+      re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        if (!known[m[1]]) continue;
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var b = el("button", "lc-ref lc-ref-formula");
+        b.type = "button";
+        b.setAttribute("data-lc-ref", "wzor-" + m[1]);
+        b.textContent = m[0];
+        frag.appendChild(b);
+        last = m.index + m[0].length;
+      }
+      if (!frag) return;
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Zdarzenia
+  // ---------------------------------------------------------------------------
+  function bind(main) {
+    toggle.addEventListener("click", function () { setOpen(!drawer.classList.contains("is-open")); });
+    drawer.querySelector(".lc-drawer-close").addEventListener("click", function () { setOpen(false); toggle.focus(); });
+
+    drawer.querySelector(".lc-drawer-filter").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-lc-dfilter]");
+      if (!b) return;
+      filter = b.getAttribute("data-lc-dfilter");
+      this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      refreshEmpty();
+    });
+    drawer.querySelector("[data-lc-dall]").addEventListener("click", function () {
+      showAll = !showAll;
+      this.textContent = showAll ? "Tylko to, co już było" : "Pokaż wszystko";
+      level = null;
+      scan(true);
+    });
+
+    function toggleCard(head) {
+      var card = head.closest(".lc-dcard");
+      var open = card.classList.toggle("is-collapsed") === false;
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) typeset(card);
+    }
+    listEl.addEventListener("click", function (e) {
+      var head = e.target.closest(".lc-dcard-head[role=button]");
+      if (head && !e.target.closest(".lc-dcard-actions, .lc-ref")) toggleCard(head);
+    });
+    listEl.addEventListener("keydown", function (e) {
+      var head = e.target.closest(".lc-dcard-head[role=button]");
+      if (head && e.target === head && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        toggleCard(head);
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      var act = e.target.closest("[data-lc-dact]");
+      if (act) {
+        var card = act.closest("[data-lc-item]");
+        var item = card && byRef[card.getAttribute("data-lc-item")];
+        var what = act.getAttribute("data-lc-dact");
+        if (what === "unpin") card.remove();
+        else if (item && what === "pin") pin(item);
+        else if (item && what === "go") goTo(item);
+        return;
+      }
+      var ref = e.target.closest(".lc-ref[data-lc-ref]");
+      if (ref) {
+        e.preventDefault();
+        if (popRef === ref && !pop.hidden) hidePop();
+        else showPop(ref.getAttribute("data-lc-ref"), ref);
+        return;
+      }
+      if (!pop.hidden && !e.target.closest(".lc-ref-pop")) hidePop();
+      // Kliknięcie poza dymkami szuflady ją zamyka (panel jest przezroczysty,
+      // więc klik między kartami trafia w treść wykładu i też ją zamyka).
+      if (drawer.classList.contains("is-open") &&
+          !e.target.closest(".lc-drawer, .lc-drawer-toggle, .lc-ref-pop, .lc-pin-dock")) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (!pop.hidden) { hidePop(); return; }
+        if (drawer.classList.contains("is-open")) setOpen(false);
+        return;
+      }
+      if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var t = e.target;
+        if (t && (/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || t.isContentEditable)) return;
+        e.preventDefault();
+        setOpen(!drawer.classList.contains("is-open"));
+      }
+    });
+
+    var ticking = false;
+    function onScroll() {
+      if (!pop.hidden) placePop();
+      if (ticking) return;
+      ticking = true;
+      // setTimeout, nie requestAnimationFrame: ten drugi nie działa w karcie
+      // w tle (np. okno rzutnika bez fokusu).
+      setTimeout(function () { ticking = false; scan(); }, 80);
+    }
+    main.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    document.addEventListener("lc:chapter", function () { setTimeout(scan, 60); });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Start
+  // ---------------------------------------------------------------------------
+  function start() {
+    var src = document.getElementById("lc-drawer-data");
+    var main = document.getElementById("lc-main");
+    if (!src || !main) return;
+
+    collect(src, main);
+    if (!items.length) return;
+    build();
+    src.remove();
+    bind(main);
+    // Numer wzoru w tekście dzielimy tylko poza wzorami: przy żywym MathJaksie
+    // (build --no-math) ograniczniki \( \) zostają w jednym węźle tekstu.
+    linkFormulaRefs(main);
+    linkFormulaRefs(listEl);
+
+    scan(true);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();</script>
 <script>
 function lcUpdateTabsScrollState(list) {
