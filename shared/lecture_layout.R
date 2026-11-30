@@ -1694,7 +1694,8 @@ lc_note <- function(label, ..., rule = FALSE, title = NULL) {
 # np. z risk_formula()); pojęcia opisuje wykład listą lc_term().
 #
 # lc_term(): id — klucz dla lc_term_ref(); name — nazwa pojęcia; at — kotwica
-# miejsca wprowadzenia ("def-7.2", "wzor-7.4" albo id z lc_anchor()); def —
+# miejsca wprowadzenia ("def-7.2", "wzor-7.4", id sekcji z lc_h2() albo id
+# z lc_anchor()); def —
 # definicja w jednym, dwóch zdaniach (TeX inline \\( \\) dozwolony); symbol —
 # TeX symbolu w nagłówku karty; tex — opcjonalny wzór pokazywany pod definicją.
 lc_term <- function(id, name, at, def, symbol = NULL, tex = NULL) {

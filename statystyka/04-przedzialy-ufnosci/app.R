@@ -68,6 +68,7 @@ source(file.path(app_dir, "modules", "ch3_srednia.R"),   local = TRUE)
 source(file.path(app_dir, "modules", "ch4_proporcja.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch5_czynniki.R"),  local = TRUE)
 source(file.path(app_dir, "modules", "ch7_cwiczenia.R"), local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"),       local = TRUE)
 
 # ============================================================================
 # UI
@@ -81,6 +82,8 @@ ui <- lecture_page(
   lecture_title = "Przedziały ufności",
   module_label  = "Statystyka",
   chapters      = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer        = przedzialy_drawer,
   # Sceny SVG z grupką spod sali (scenes.js): rozdz. 1–3
   header_extras = tagList(
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),

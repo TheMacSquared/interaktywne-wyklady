@@ -46,6 +46,7 @@ source(file.path(project_root, "R", "risk_math.R"), local = TRUE)
 source(file.path(project_root, "R", "risk_block.R"), local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 source(file.path(app_dir, "modules", "block.R"), local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 lc_apply_ggplot_defaults()
 
@@ -57,6 +58,8 @@ ui <- lecture_page(
   lecture_title = "Warunki zmieniają ocenę",
   module_label = "Analiza ryzyka · Bananpol",
   chapters = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer = warunki_drawer,
   header_extras = tagList(
     # Monty Hall (monty.js) z ryciną lcSF na ECharts: działa bez serwera, także offline.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),

@@ -57,6 +57,7 @@ source(file.path(app_dir, "modules", "ch5_sprawdzenia.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch6_iteracja.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch7_model_kontrolny.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch8_konspekt.R"), local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 header_extras <- tagList(
   # Ryciny liczone w przeglądarce: silnik lcSF na ECharts, rozkłady, testy i ryciny wykładu.
@@ -499,5 +500,7 @@ ui <- lecture_page(
   lecture_title = "Projekt badawczy",
   module_label  = "Statystyka",
   chapters      = .chapters,
+  # Szuflada pojęć (modules/pojecia.R, shared/lc_drawer.js).
+  drawer        = projekt_drawer,
   header_extras = header_extras
 )

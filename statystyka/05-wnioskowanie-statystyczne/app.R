@@ -72,6 +72,7 @@ source(file.path(app_dir, "modules", "ch7_anova.R"),            local = TRUE)
 source(file.path(app_dir, "modules", "ch10_sila_efektu.R"),     local = TRUE)
 source(file.path(app_dir, "modules", "ch_drzewo.R"),            local = TRUE)
 source(file.path(app_dir, "modules", "ch9_cwiczenia.R"),        local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"),             local = TRUE)
 
 # ============================================================================
 # LOKALNE STYLE I JS
@@ -147,5 +148,7 @@ ui <- lecture_page(
   lecture_title = "Testowanie hipotez",
   module_label  = "Statystyka",
   chapters      = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer        = wnioskowanie_drawer,
   header_extras = header_extras
 )

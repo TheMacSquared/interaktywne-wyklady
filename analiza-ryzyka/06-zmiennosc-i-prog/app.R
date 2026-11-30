@@ -53,6 +53,7 @@ for (.f in c("ra", "rb", "rc", "rd", "re", "rf", "rg", "rh", "ri", "rj", "rk", "
 }
 source(file.path(app_dir, "modules", "wykresy.R"), local = TRUE)
 source(file.path(app_dir, "modules", "block.R"), local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 lc_apply_ggplot_defaults()
 
@@ -64,6 +65,8 @@ ui <- lecture_page(
   lecture_title = "Przekroczenie progu",
   module_label = "Analiza ryzyka · Bananpol",
   chapters = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer = prog_drawer,
   # Prototypy punktów stop działają w przeglądarce, bez serwera R: sceny
   # (modules/sceny.js, window.lcZ6) i ryciny lcSF na ECharts; pliki
   # modules/proto_*.js rejestrują sceny i ryciny poszczególnych rozdziałów.

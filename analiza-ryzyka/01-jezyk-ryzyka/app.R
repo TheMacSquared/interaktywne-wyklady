@@ -59,6 +59,7 @@ source(file.path(app_dir, "modules", "helpers.R"), local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 source(file.path(app_dir, "modules", "rysunki.R"), local = TRUE)
 source(file.path(app_dir, "modules", "block.R"),   local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 .chapters <- jezyk_chapters
 
@@ -68,6 +69,8 @@ ui <- lecture_page(
   lecture_title = "Od zagrożenia do prawdopodobieństwa",
   module_label  = "Analiza ryzyka · Bananpol",
   chapters      = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer        = jezyk_drawer,
   header_extras = tagList(
     # Łańcuch, ćwiczenia 1.1–1.2, częstość, Venn i siatka zdarzeń działają w przeglądarce
     # (modules/jezyk.js; ryciny lcSF na ECharts), więc także offline.

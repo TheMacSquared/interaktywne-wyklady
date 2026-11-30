@@ -2842,7 +2842,6 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-ku
   display: flex;
   align-items: baseline;
   gap: .55em;
-  margin-bottom: .2em;
 }
 .lc-dcard-sym { font-size: 1.05em; }
 .lc-dcard-num {
@@ -2869,6 +2868,22 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-ku
 }
 .lc-dcard-btn:hover { background: var(--upwr-surface-sunken); color: var(--upwr-ink); }
 .lc-dcard-def { color: var(--upwr-ink-soft); text-wrap: pretty; }
+.lc-dcard-body { margin-top: .2em; }
+
+/* Zwinięta karta w szufladzie: sam nagłówek, kliknięcie rozwija. */
+.lc-dcard-head[role="button"] { cursor: pointer; margin-bottom: 0; }
+.lc-dcard-head[role="button"]::before {
+  content: "▸";
+  flex-shrink: 0;
+  font-size: .8em;
+  color: var(--upwr-ink-subtle);
+  transition: transform .15s ease;
+}
+.lc-dcard:not(.is-collapsed) > .lc-dcard-head[role="button"]::before { transform: rotate(90deg); }
+.lc-dcard-head[role="button"]:hover .lc-dcard-name { color: var(--upwr-accent); }
+.lc-dcard-head[role="button"]:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 3px; border-radius: 3px; }
+.lc-dcard.is-collapsed { padding-top: .45em; padding-bottom: .45em; }
+.lc-dcard.is-collapsed > .lc-dcard-body { display: none; }
 .lc-dcard-tex { overflow-x: auto; overflow-y: hidden; }
 .lc-dcard-tex .MathJax_Display { margin: .4em 0 0 !important; }
 .lc-dcard-def + .lc-dcard-tex { margin-top: .2em; }

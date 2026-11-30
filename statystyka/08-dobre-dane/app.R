@@ -72,6 +72,7 @@ source(file.path(app_dir, "modules", "ch8_ankieta.R"),        local = TRUE)
 source(file.path(app_dir, "modules", "ch9_laboratorium.R"),   local = TRUE)
 source(file.path(app_dir, "modules", "ch10_studenci.R"),      local = TRUE)
 source(file.path(app_dir, "modules", "ch11_kawiarnia.R"),     local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"),          local = TRUE)
 
 # ============================================================================
 # UI
@@ -86,6 +87,8 @@ ui <- lecture_page(
   lecture_title = "Co czyni dobry zbiór danych?",
   module_label  = "Statystyka",
   chapters      = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer        = jakosc_drawer,
   # PROTOTYP SCENY (2026-10-08): sceny SVG (rozdz. 11, „Zbierz sezon”)
   header_extras = tagList(
     # Ryciny liczone w przeglądarce: silnik lcSF na ECharts i ryciny wykładu.

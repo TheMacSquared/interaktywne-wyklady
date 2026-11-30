@@ -66,6 +66,7 @@ source(file.path(app_dir, "modules", "ch2_dwie_jakosciowe.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch3_grupy.R"),           local = TRUE)
 source(file.path(app_dir, "modules", "ch4_korelacja.R"),       local = TRUE)
 source(file.path(app_dir, "modules", "ch5_pulapki.R"),         local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 .chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui)
 
@@ -75,6 +76,8 @@ ui <- lecture_page(
   lecture_title = "Związki dwóch zmiennych",
   module_label  = "Statystyka",
   chapters      = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer = zwiazki_drawer,
   # Sceny SVG (kontrola drogowa, pensje w branżach, staż a pensja): rozdz. 2–4.
   # ECharts do wykresów rozrzutu (Ryc. 4.3, 4.4, 5.3, 5.4): scatter_charts.js;
   # tabela krzyżowa i pudełka w grupach (Ryc. 2.2, 3.2): survey_charts.js.

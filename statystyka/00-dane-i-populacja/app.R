@@ -56,6 +56,7 @@ source(file.path(app_dir, "modules", "ch3_parametr.R"),       local = TRUE)
 source(file.path(app_dir, "modules", "ch4_przypadek.R"),          local = TRUE)
 source(file.path(app_dir, "modules", "ch5_opis_wnioskowanie.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch7_quiz.R"),           local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 .chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch7_ui)
 
@@ -65,6 +66,8 @@ ui <- lecture_page(
   lecture_title = "Dane i populacja",
   module_label  = "Statystyka",
   chapters      = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer = dane_drawer,
   # Sceny SVG (worek, herbata, latarka): rozdz. 3 i 4
   header_extras = tagList(
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),

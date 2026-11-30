@@ -60,6 +60,7 @@ source(file.path(app_dir, "modules", "stop_krzywa.R"), local = TRUE)
 source(file.path(app_dir, "modules", "stop_prog.R"), local = TRUE)
 source(file.path(app_dir, "modules", "stop_serpuchow_case.R"), local = TRUE)
 source(file.path(app_dir, "modules", "block.R"), local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 lc_apply_ggplot_defaults()
 
@@ -71,6 +72,8 @@ ui <- lecture_page(
   lecture_title = "Alarm i prawda",
   module_label = "Analiza ryzyka · Bananpol",
   chapters = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer = alarm_drawer,
   header_extras = tagList(
     # Detektor (tablica 2×2, drzewo, dwa alarmy, próg, Serpuchów) liczy przeglądarka;
     # ryciny lcSF rysuje ECharts. Działa też offline.

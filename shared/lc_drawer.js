@@ -92,20 +92,25 @@
     var head = el("div", "lc-dcard-head");
     if (item.kind === "formula") {
       head.appendChild(el("span", "lc-dcard-num", "(" + esc(item.num) + ")"));
-    } else if (item.sym) {
-      head.appendChild(cleanClone(item.sym));
+    } else {
+      // Pojęcie z numerowanej definicji pokazuje jej numer (jak w tekście).
+      var defNum = /^def-(.+)$/.exec(item.at);
+      if (defNum) head.appendChild(el("span", "lc-dcard-num", "def.&nbsp;" + esc(defNum[1])));
+      if (item.sym) head.appendChild(cleanClone(item.sym));
     }
     head.appendChild(el("span", "lc-dcard-name", esc(item.name || "Wzór")));
     head.appendChild(el("span", "lc-dcard-actions",
       '<button type="button" class="lc-dcard-btn" data-lc-dact="go" title="Pokaż w tekście" aria-label="Pokaż w tekście">↩</button>' +
       '<button type="button" class="lc-dcard-btn" data-lc-dact="pin" title="Przypnij w rogu ekranu" aria-label="Przypnij">⌖</button>'));
     card.appendChild(head);
-    if (item.def) card.appendChild(cleanClone(item.def));
+    var body = el("div", "lc-dcard-body");
+    if (item.def) body.appendChild(cleanClone(item.def));
     if (item.tex) {
       var tex = cleanClone(item.tex);
       tex.className = "lc-dcard-tex";
-      card.appendChild(tex);
+      body.appendChild(tex);
     }
+    card.appendChild(body);
     return card;
   }
 
@@ -113,7 +118,9 @@
   function cloneCard(item, extraClass) {
     var card = cleanClone(item.card);
     card.hidden = false;
-    card.classList.remove("is-new", "is-filtered");
+    card.classList.remove("is-new", "is-filtered", "is-collapsed");
+    var h = card.querySelector(".lc-dcard-head");
+    h.removeAttribute("role"); h.removeAttribute("tabindex"); h.removeAttribute("aria-expanded");
     if (extraClass) card.classList.add(extraClass);
     return card;
   }
@@ -122,9 +129,11 @@
   // Zbieranie kart
   // ---------------------------------------------------------------------------
   function collect(src, main) {
-    anchors = Array.prototype.slice.call(main.querySelectorAll("[data-lc-anchor]"));
+    // Kotwice: miejsca wprowadzenia (data-lc-anchor: definicje, wzory, lc_anchor())
+    // oraz nagłówki sekcji lc_h2() (data-lc-section, klucz = id sekcji).
+    anchors = Array.prototype.slice.call(main.querySelectorAll("[data-lc-anchor], [data-lc-section]"));
     anchors.forEach(function (a, i) {
-      var id = a.getAttribute("data-lc-anchor");
+      var id = a.getAttribute("data-lc-anchor") || a.getAttribute("data-lc-section");
       if (!(id in anchorIndex)) anchorIndex[id] = i;
     });
 
@@ -210,6 +219,13 @@
       }
       item.card = makeCard(item);
       item.card.hidden = true;
+      // W szufladzie karta jest zwinięta do linii z numerem i tytułem;
+      // kliknięcie w nagłówek rozwija definicję i wzór.
+      item.card.classList.add("is-collapsed");
+      var head = item.card.querySelector(".lc-dcard-head");
+      head.setAttribute("role", "button");
+      head.setAttribute("tabindex", "0");
+      head.setAttribute("aria-expanded", "false");
       item.group = group;
       group.appendChild(item.card);
     });
@@ -446,6 +462,24 @@
       scan(true);
     });
 
+    function toggleCard(head) {
+      var card = head.closest(".lc-dcard");
+      var open = card.classList.toggle("is-collapsed") === false;
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) typeset(card);
+    }
+    listEl.addEventListener("click", function (e) {
+      var head = e.target.closest(".lc-dcard-head[role=button]");
+      if (head && !e.target.closest(".lc-dcard-actions, .lc-ref")) toggleCard(head);
+    });
+    listEl.addEventListener("keydown", function (e) {
+      var head = e.target.closest(".lc-dcard-head[role=button]");
+      if (head && e.target === head && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        toggleCard(head);
+      }
+    });
+
     document.addEventListener("click", function (e) {
       var act = e.target.closest("[data-lc-dact]");
       if (act) {
@@ -465,6 +499,12 @@
         return;
       }
       if (!pop.hidden && !e.target.closest(".lc-ref-pop")) hidePop();
+      // Kliknięcie poza dymkami szuflady ją zamyka (panel jest przezroczysty,
+      // więc klik między kartami trafia w treść wykładu i też ją zamyka).
+      if (drawer.classList.contains("is-open") &&
+          !e.target.closest(".lc-drawer, .lc-drawer-toggle, .lc-ref-pop, .lc-pin-dock")) {
+        setOpen(false);
+      }
     });
 
     document.addEventListener("keydown", function (e) {

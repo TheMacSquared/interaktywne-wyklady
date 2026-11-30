@@ -54,6 +54,7 @@ for (.f in .s8p_groups) {
 }
 source(file.path(app_dir, "modules", "wykresy.R"), local = TRUE)
 source(file.path(app_dir, "modules", "block.R"), local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 lc_apply_ggplot_defaults()
 
@@ -65,6 +66,8 @@ ui <- lecture_page(
   lecture_title = "Niezawodność systemu",
   module_label = "Analiza ryzyka · Bananpol",
   chapters = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer = system_drawer,
   # Prototypy punktów stop działają w przeglądarce, bez serwera R: sceny
   # (modules/sceny.js, window.lcS8) i ryciny lcSF na ECharts; pliki
   # modules/proto_*.js rejestrują sceny i ryciny poszczególnych grup.

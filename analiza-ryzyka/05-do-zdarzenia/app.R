@@ -56,6 +56,7 @@ source(file.path(app_dir, "modules", "stop_proto_planex.R"), local = TRUE)
 source(file.path(app_dir, "modules", "stop_proto_mix.R"), local = TRUE)
 source(file.path(app_dir, "modules", "stop_proto_dostawcy.R"), local = TRUE)
 source(file.path(app_dir, "modules", "block.R"), local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 lc_apply_ggplot_defaults()
 
@@ -67,6 +68,8 @@ ui <- lecture_page(
   lecture_title = "Ile prób do zdarzenia",
   module_label = "Analiza ryzyka · Bananpol",
   chapters = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer = dozd_drawer,
   # Punkty stop (modules/sceny.js) i rozkład geometryczny (modules/wykresy.js, ECharts
   # przez lcSF) działają w przeglądarce, bez serwera R. Punkty stop P7 (nb_chart.js),
   # „Limit, średnia i rezerwa” (plan_chart.js) i P11 (mix_chart.js) też na ECharts;

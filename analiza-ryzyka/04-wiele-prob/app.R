@@ -49,6 +49,7 @@ source(file.path(app_dir, "modules", "stop_proto_wykresy.R"), local = TRUE)
 source(file.path(app_dir, "modules", "stop_proto_sceny.R"), local = TRUE)
 source(file.path(app_dir, "modules", "stop_proto_tabliczka.R"), local = TRUE)
 source(file.path(app_dir, "modules", "block.R"), local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 lc_apply_ggplot_defaults()
 
@@ -60,6 +61,8 @@ ui <- lecture_page(
   lecture_title = "Wiele prób",
   module_label = "Analiza ryzyka · Bananpol",
   chapters = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer = proby_drawer,
   # Zapisy matematyczne w zwykłym tekście (\\( … \\) w akapicie albo punkcie listy)
   # dostają jasne tło z ramką, żeby było je widać na rzutniku. Wzory numerowane
   # i opisy pod nimi stoją w <div>, więc reguła ich nie dotyczy.

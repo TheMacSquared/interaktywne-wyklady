@@ -78,6 +78,7 @@ source(file.path(app_dir, "modules", "ch4_rozrzut.R"),    local = TRUE)
 source(file.path(app_dir, "modules", "ch5_ksztalt.R"),    local = TRUE)
 source(file.path(app_dir, "modules", "ch7_quiz.R"),       local = TRUE)
 source(file.path(app_dir, "modules", "ch8_cwiczenia.R"),  local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 # ============================================================================
 # GLOBAL UI HEADER (CSS, JS, ECharts)
@@ -298,5 +299,7 @@ ui <- lecture_page(
   lecture_title = "Statystyka opisowa",
   module_label  = "Statystyka",
   chapters      = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer = typy_drawer,
   header_extras = app_extras
 )

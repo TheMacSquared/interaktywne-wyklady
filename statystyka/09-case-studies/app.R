@@ -59,6 +59,7 @@ source(file.path(app_dir, "modules", "figures.R"),       local = TRUE)
 source(file.path(app_dir, "modules", "ch1_caschools.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch2_pingwiny.R"),  local = TRUE)
 source(file.path(app_dir, "modules", "ch3_titanic.R"),   local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"),       local = TRUE)
 
 # Style mapy przebiegu analizy i schematu zakłócenia.
 case_extras <- tags$style(HTML("
@@ -117,6 +118,8 @@ ui <- lecture_page(
   lecture_title = "Case studies",
   module_label  = "Statystyka",
   chapters      = .chapters,
+  # Szuflada pojęć (modules/pojecia.R, shared/lc_drawer.js).
+  drawer        = studia_drawer,
   # Ryciny rysuje przeglądarka z opisów policzonych w R (rycina lc_spec silnika lcSF).
   header_extras = tagList(
     case_extras,

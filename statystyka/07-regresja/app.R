@@ -59,6 +59,7 @@ source(file.path(app_dir, "modules", "ch3b_kontekst.R"),   local = TRUE)
 source(file.path(app_dir, "modules", "ch4_porownanie.R"),  local = TRUE)
 source(file.path(app_dir, "modules", "ch5_logistyczna.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch7_cwiczenia.R"),   local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"),        local = TRUE)
 
 # ============================================================================
 # UI
@@ -75,6 +76,8 @@ ui <- lecture_page(
   lecture_title = "Regresja",
   module_label  = "Statystyka",
   chapters      = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer        = regr_drawer,
   header_extras = tagList(
     # Ryciny liczone w przeglądarce: silnik lcSF na ECharts, rozkłady, testy i ryciny wykładu.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),

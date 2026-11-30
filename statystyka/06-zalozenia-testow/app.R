@@ -57,6 +57,7 @@ source(file.path(app_dir, "modules", "ch1_normalnosc.R"),   local = TRUE)
 source(file.path(app_dir, "modules", "ch2_wariancje.R"),    local = TRUE)
 source(file.path(app_dir, "modules", "ch3_chi_fisher.R"),   local = TRUE)
 source(file.path(app_dir, "modules", "ch4_mapa.R"),         local = TRUE)
+source(file.path(app_dir, "modules", "pojecia.R"),        local = TRUE)
 
 # ============================================================================
 # UI
@@ -70,6 +71,8 @@ ui <- lecture_page(
   lecture_title = "Założenia testów",
   module_label  = "Statystyka",
   chapters      = .chapters,
+  # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
+  drawer        = zal_drawer,
   # Scena SVG (dwie zmiany w hali montażowej): rozdz. 2
   header_extras = tagList(
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
