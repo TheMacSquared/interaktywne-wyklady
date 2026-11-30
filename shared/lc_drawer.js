@@ -4,8 +4,8 @@
 // (elementy z atrybutem data-lc-formula). Strona statyczna nie ma MathJaxa:
 // wzory są złożone przy budowaniu, więc karty pojęć powstają z gotowego HTML-a
 // źródła szuflady, a karty wzorów z klonów wzorów w tekście. Karta pojawia się,
-// gdy czytelnik dojdzie do jej kotwicy (data-lc-anchor); postęp jest
-// zapamiętywany w localStorage i nigdy się nie cofa. Numery wzorów w tekście,
+// gdy czytelnik dojdzie do jej kotwicy (data-lc-anchor); widać to, co padło
+// do bieżącego miejsca czytania (bez zapamiętywania). Numery wzorów w tekście,
 // np. „(7.4)”, stają się odnośnikami: kliknięcie pokazuje kartę w dymku.
 // Karty można przypiąć w rogu ekranu. Skrót klawiszowy: P.
 
@@ -22,8 +22,10 @@
   var byRef = {};          // "wzor-7.4" / "term:R" -> item
   var anchors = [];        // kotwice w kolejności dokumentu
   var anchorIndex = {};    // id kotwicy -> indeks
-  var maxSeen = -1;        // indeks najdalszej osiągniętej kotwicy
-  var storeKey = "lc-drawer:" + window.location.pathname;
+  var level = -1;          // karty z kotwicą o indeksie <= level są widoczne
+  var chapterId = null;    // rozdział, w którym liczymy postęp
+  var chapterBest = -1;    // najdalsza kotwica osiągnięta w tym rozdziale
+  var showAll = false;     // „Pokaż wszystko” (do przygotowania zajęć)
   var drawer, toggle, badge, listEl, emptyEl, pop, dock;
   var newCount = 0;
   var filter = "all";
@@ -67,17 +69,6 @@
     var num = nav.querySelector(".lc-nav-chapter-num");
     var title = nav.querySelector(".lc-nav-chapter-title");
     return (num ? num.textContent.trim() + " · " : "") + (title ? title.textContent.trim() : "");
-  }
-
-  function readStore() {
-    try { return window.localStorage.getItem(storeKey); } catch (e) { return null; }
-  }
-
-  function writeStore(value) {
-    try {
-      if (value == null) window.localStorage.removeItem(storeKey);
-      else window.localStorage.setItem(storeKey, value);
-    } catch (e) {}
   }
 
   // ---------------------------------------------------------------------------
@@ -203,7 +194,6 @@
       '<div class="lc-drawer-empty lc-drawer-pill">Karty pojawią się tutaj, gdy pojęcia padną na wykładzie.</div>' +
       '<div class="lc-drawer-foot lc-drawer-pill">' +
         '<button type="button" data-lc-dall>Pokaż wszystko</button>' +
-        '<button type="button" data-lc-dreset>Od początku</button>' +
       '</div>';
     listEl = drawer.querySelector(".lc-drawer-list");
     emptyEl = drawer.querySelector(".lc-drawer-empty");
@@ -238,22 +228,32 @@
   // ---------------------------------------------------------------------------
   // Postęp
   // ---------------------------------------------------------------------------
-  function reveal(upTo, quiet) {
-    if (upTo <= maxSeen) return;
-    maxSeen = upTo;
+  // Widać to, co już padło do bieżącego miejsca czytania: wszystkie
+  // wcześniejsze rozdziały i bieżący do najdalszego przewiniętego punktu.
+  // Powrót do wcześniejszego rozdziału chowa karty z dalszych; postępu nie
+  // zapamiętujemy, więc każde otwarcie wykładu zaczyna się od pustej szuflady.
+  function setLevel(n, quiet) {
+    if (showAll) n = anchors.length - 1;
+    if (n === level) return;
+    level = n;
     var fresh = 0, shown = 0;
     items.forEach(function (item) {
-      if (item.idx <= maxSeen && item.card.hidden) {
+      var on = item.idx <= level;
+      if (on && item.card.hidden) {
         shown += 1;
         item.card.hidden = false;
-        item.group.hidden = false;
         if (!quiet) { item.card.classList.add("is-new"); fresh += 1; }
+      } else if (!on && !item.card.hidden) {
+        item.card.hidden = true;
+        item.card.classList.remove("is-new");
       }
+    });
+    listEl.querySelectorAll(".lc-drawer-group").forEach(function (g) {
+      g.hidden = !g.querySelector(".lc-dcard:not([hidden])");
     });
     // Wzory składamy dopiero w odsłoniętych kartach: MathJax źle mierzy elementy
     // z display:none (zamknięta szuflada ma tylko visibility:hidden).
     if (shown) typeset(listEl);
-    writeStore(anchors[maxSeen] ? anchors[maxSeen].getAttribute("data-lc-anchor") : null);
     if (fresh && !drawer.classList.contains("is-open")) {
       newCount += fresh;
       badge.textContent = "+" + newCount;
@@ -265,38 +265,27 @@
     refreshEmpty();
   }
 
-  function resetProgress() {
-    maxSeen = -1;
-    newCount = 0;
-    badge.hidden = true;
-    items.forEach(function (item) {
-      item.card.hidden = true;
-      item.card.classList.remove("is-new");
-      item.group.hidden = true;
-    });
-    writeStore(null);
-    scan();
-    refreshEmpty();
-  }
-
-  function scan() {
+  function scan(quiet) {
     var current = document.querySelector(CHAPTER_SEL + "[data-lc-chapter-content]");
     if (!current || !anchors.length) return;
-    var limit = window.innerHeight * 0.8;
-    var best = maxSeen;
-    for (var i = maxSeen + 1; i < anchors.length; i++) {
-      var a = anchors[i];
-      var section = chapterOf(a);
-      if (section !== current) {
-        // Kotwice z rozdziałów przed bieżącym uznajemy za przeczytane.
-        if (section && (current.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_PRECEDING)) best = i;
-        continue;
+    if (current.id !== chapterId) {
+      // Nowy rozdział: punkt wyjścia to ostatnia kotwica przed nim.
+      chapterId = current.id;
+      chapterBest = -1;
+      for (var j = 0; j < anchors.length; j++) {
+        var sec = chapterOf(anchors[j]);
+        if (sec && sec !== current && (current.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_PRECEDING)) chapterBest = j;
       }
+    }
+    var limit = window.innerHeight * 0.8;
+    for (var i = chapterBest + 1; i < anchors.length; i++) {
+      var a = anchors[i];
+      if (chapterOf(a) !== current) continue;
       // Kotwica niewidoczna (zwinięty element, ukryty wariant) nie liczy się sama.
       if (!a.getClientRects().length) continue;
-      if (a.getBoundingClientRect().top < limit) best = i;
+      if (a.getBoundingClientRect().top < limit) chapterBest = i;
     }
-    reveal(best);
+    setLevel(chapterBest, quiet);
   }
 
   function refreshEmpty() {
@@ -451,9 +440,11 @@
       refreshEmpty();
     });
     drawer.querySelector("[data-lc-dall]").addEventListener("click", function () {
-      reveal(anchors.length - 1, true);
+      showAll = !showAll;
+      this.textContent = showAll ? "Tylko to, co już było" : "Pokaż wszystko";
+      level = null;
+      scan(true);
     });
-    drawer.querySelector("[data-lc-dreset]").addEventListener("click", resetProgress);
 
     document.addEventListener("click", function (e) {
       var act = e.target.closest("[data-lc-dact]");
@@ -495,7 +486,9 @@
       if (!pop.hidden) placePop();
       if (ticking) return;
       ticking = true;
-      window.requestAnimationFrame(function () { ticking = false; scan(); });
+      // setTimeout, nie requestAnimationFrame: ten drugi nie działa w karcie
+      // w tle (np. okno rzutnika bez fokusu).
+      setTimeout(function () { ticking = false; scan(); }, 80);
     }
     main.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -520,10 +513,7 @@
     linkFormulaRefs(main);
     linkFormulaRefs(listEl);
 
-    var saved = readStore();
-    if (saved && saved in anchorIndex) reveal(anchorIndex[saved], true);
-    refreshEmpty();
-    scan();
+    scan(true);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

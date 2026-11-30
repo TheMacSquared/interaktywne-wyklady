@@ -1689,7 +1689,7 @@ lc_note <- function(label, ..., rule = FALSE, title = NULL) {
 # ============================================================================
 # Panel z krótkimi kartami pojęć i wzorów, które już padły na wykładzie. Karta
 # pojawia się, gdy czytelnik dojdzie do miejsca wprowadzenia (kotwicy
-# `data-lc-anchor`); postęp jest zapamiętywany i nie cofa się. Wzory
+# `data-lc-anchor`); widać to, co padło do bieżącego miejsca czytania. Wzory
 # numerowane zbiera JS sam (atrybuty `data-lc-formula` i `data-lc-tex`,
 # np. z risk_formula()); pojęcia opisuje wykład listą lc_term().
 #
