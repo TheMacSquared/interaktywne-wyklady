@@ -188,21 +188,20 @@
     drawer = el("aside", "lc-drawer");
     drawer.id = "lc-drawer";
     drawer.setAttribute("aria-label", "Pojęcia i wzory");
+    // Panel jest przezroczysty: widać tylko pasek filtrów, karty i stopkę,
+    // każde jako osobny dymek nad treścią wykładu.
     drawer.innerHTML =
-      '<div class="lc-drawer-head">' +
-        '<div><div class="lc-drawer-kicker">To już było</div>' +
-        '<div class="lc-drawer-title">Pojęcia i wzory</div></div>' +
-        '<button type="button" class="lc-drawer-close" aria-label="Zamknij">×</button>' +
-      '</div>' +
-      '<div class="lc-drawer-filter" role="group" aria-label="Pokaż">' +
-        '<button type="button" data-lc-dfilter="all" class="is-on">Wszystko</button>' +
-        '<button type="button" data-lc-dfilter="term">Pojęcia</button>' +
-        '<button type="button" data-lc-dfilter="formula">Wzory</button>' +
+      '<div class="lc-drawer-head lc-drawer-pill">' +
+        '<div class="lc-drawer-filter" role="group" aria-label="Pokaż">' +
+          '<button type="button" data-lc-dfilter="all" class="is-on">Wszystko</button>' +
+          '<button type="button" data-lc-dfilter="term">Pojęcia</button>' +
+          '<button type="button" data-lc-dfilter="formula">Wzory</button>' +
+        '</div>' +
+        '<button type="button" class="lc-drawer-close" aria-label="Zamknij (P)" title="Zamknij (P)">×</button>' +
       '</div>' +
       '<div class="lc-drawer-list"></div>' +
-      '<div class="lc-drawer-empty">Karty pojawią się tutaj, gdy pojęcia padną na wykładzie.</div>' +
-      '<div class="lc-drawer-foot">' +
-        '<span class="lc-drawer-key">Skrót: <kbd>P</kbd></span>' +
+      '<div class="lc-drawer-empty lc-drawer-pill">Karty pojawią się tutaj, gdy pojęcia padną na wykładzie.</div>' +
+      '<div class="lc-drawer-foot lc-drawer-pill">' +
         '<button type="button" data-lc-dall>Pokaż wszystko</button>' +
         '<button type="button" data-lc-dreset>Od początku</button>' +
       '</div>';
@@ -321,6 +320,9 @@
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.classList.toggle("is-open", open);
     if (open) {
+      // Dymki zaczynają się pod górnym paskiem wykładów, żeby go nie zasłaniać.
+      var bar = document.querySelector(".lc-tabs");
+      drawer.style.top = bar ? Math.round(bar.getBoundingClientRect().bottom) + "px" : "";
       newCount = 0;
       badge.hidden = true;
       var first = listEl.querySelector(".lc-dcard.is-new:not(.is-filtered)");
