@@ -19,8 +19,6 @@ system_terms <- list(
   lc_term("rownolegly", "Układ równoległy (redundancja czynna)", at = "def-8.4", symbol = "T_s=\\max_i T_i",
     def = "Działa, dopóki działa co najmniej jedna gałąź; wszystkie gałęzie pracują od początku. Mnożymy zawodności: szereg to iloczyn \\(R\\), układ równoległy to iloczyn \\(1-R\\).",
     tex = "R_p=1-\\prod_{i=1}^{n}(1-R_i)"),
-  lc_term("gardlo", "Wąskie gardło", at = "wzor-8.4",
-    def = "Element leżący samotnie na każdej drodze sukcesu, jak sterownik \\(C\\) w układzie mieszanym. Redundancja innych bloków go nie dotyczy, więc skupia większość pozostałego ryzyka."),
   lc_term("phi", "Funkcja struktury", at = "def-8.5", symbol = "\\varphi(x)",
     def = "Przypisuje wektorowi stanów elementów \\(x = (x_1, \\ldots, x_n)\\), \\(x_i \\in \\{0, 1\\}\\), stan systemu: 1 działa, 0 nie działa. Zapisuje architekturę bez prawdopodobieństw.",
     tex = "R_s=E\\big[\\varphi(X)\\big]"),
