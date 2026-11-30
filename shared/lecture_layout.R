@@ -187,7 +187,8 @@ lecture_page <- function(lecture_id      = NULL,
                          lecture_title   = "",
                          module_label    = "",
                          chapters        = list(),
-                         header_extras   = NULL) {
+                         header_extras   = NULL,
+                         drawer          = NULL) {
 
   # Ustal aktywny moduł na podstawie lecture_id
   current_module <- if (!is.null(lecture_id))
@@ -373,6 +374,8 @@ lecture_page <- function(lecture_id      = NULL,
       includeScript(file.path(shared_root, "lc_dragdrop.js")),
       includeScript(file.path(shared_root, "lc_formula.js")),
       includeScript(file.path(shared_root, "lc_quiz.js")),
+      # Szuflada pojęć: działa tylko, gdy wykład podał `drawer = lc_drawer(...)`.
+      includeScript(file.path(shared_root, "lc_drawer.js")),
       tags$script(HTML("
 function lcUpdateTabsScrollState(list) {
   if (!list) return;
@@ -469,7 +472,8 @@ document.addEventListener('DOMContentLoaded', lcInitTabsScroll);
             )
           })
         )
-      )
+      ),
+      drawer
     )
   )
 }
@@ -1678,6 +1682,64 @@ lc_note <- function(label, ..., rule = FALSE, title = NULL) {
       ...
     )
   )
+}
+
+# ============================================================================
+# Szuflada pojęć (shared/lc_drawer.js)
+# ============================================================================
+# Panel z krótkimi kartami pojęć i wzorów, które już padły na wykładzie. Karta
+# pojawia się, gdy czytelnik dojdzie do miejsca wprowadzenia (kotwicy
+# `data-lc-anchor`); postęp jest zapamiętywany i nie cofa się. Wzory
+# numerowane zbiera JS sam (atrybuty `data-lc-formula` i `data-lc-tex`,
+# np. z risk_formula()); pojęcia opisuje wykład listą lc_term().
+#
+# lc_term(): id — klucz dla lc_term_ref(); name — nazwa pojęcia; at — kotwica
+# miejsca wprowadzenia ("def-7.2", "wzor-7.4" albo id z lc_anchor()); def —
+# definicja w jednym, dwóch zdaniach (TeX inline \\( \\) dozwolony); symbol —
+# TeX symbolu w nagłówku karty; tex — opcjonalny wzór pokazywany pod definicją.
+lc_term <- function(id, name, at, def, symbol = NULL, tex = NULL) {
+  stopifnot(is.character(id), length(id) == 1L, nzchar(id),
+            is.character(at), length(at) == 1L, nzchar(at))
+  list(id = id, name = name, at = at, def = def, symbol = symbol, tex = tex)
+}
+
+# Źródło szuflady w treści strony. formulas: nazwany wektor numer -> krótki
+# podpis karty wzoru, np. c("7.4" = "Hazard"); wzory bez podpisu też trafiają
+# do szuflady, tylko bez nazwy. Treść kart jest zwykłym HTML-em w dokumencie,
+# żeby build statyczny złożył jej wzory razem z resztą strony (na stronie nie
+# ma MathJaxa); JS przenosi ją potem do szuflady. Karty wzorów JS klonuje
+# z już złożonych wzorów w tekście.
+lc_drawer <- function(terms, formulas = NULL) {
+  ids <- vapply(terms, `[[`, character(1), "id")
+  if (anyDuplicated(ids)) {
+    stop("Powtórzone id pojęć w szufladzie: ", paste(unique(ids[duplicated(ids)]), collapse = ", "))
+  }
+  json <- jsonlite::toJSON(as.list(formulas %||% list()), auto_unbox = TRUE)
+  tags$div(
+    id = "lc-drawer-data", class = "lc-drawer-src", `data-lc-noref` = NA,
+    `aria-hidden` = "true",
+    tags$script(type = "application/json", class = "lc-drawer-formulas",
+                HTML(gsub("</", "<\\/", json, fixed = TRUE))),
+    lapply(terms, function(t) {
+      tags$div(
+        class = "lc-dterm", `data-id` = t$id, `data-at` = t$at, `data-name` = t$name,
+        if (!is.null(t$symbol)) tags$span(class = "lc-dcard-sym", paste0("\\(", t$symbol, "\\)")),
+        tags$div(class = "lc-dcard-def", t$def),
+        if (!is.null(t$tex)) tags$div(class = "lc-dcard-tex", paste0("$$", t$tex, "$$"))
+      )
+    })
+  )
+}
+
+# Kotwica wprowadzenia pojęcia w miejscu bez numerowanej definicji ani wzoru.
+lc_anchor <- function(id) {
+  tags$span(class = "lc-anchor", `data-lc-anchor` = id)
+}
+
+# Klikalne odwołanie do karty pojęcia w tekście, np. w treści zadania.
+lc_term_ref <- function(id, label) {
+  tags$button(type = "button", class = "lc-ref lc-ref-term",
+              `data-lc-ref` = paste0("term:", id), label, .noWS = "outside")
 }
 
 # Pułapka: błąd, który student realnie popełnia. Najwyżej jedna na sekcję.

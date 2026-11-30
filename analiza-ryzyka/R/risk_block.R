@@ -320,9 +320,12 @@ risk_practice <- function(practice) {
 
 risk_definition <- function(num, term, text, practice = NULL) {
   # Elementy będące już tagami (np. lista pojęć) wchodzą bez opakowania w <p>.
-  lc_note(paste0("Definicja ", num), title = term,
-    lapply(text, function(x) if (inherits(x, "shiny.tag")) x else tags$p(x)),
-    risk_practice(practice))
+  # data-lc-anchor: miejsce wprowadzenia pojęcia dla szuflady (lc_drawer()).
+  tagAppendAttributes(
+    lc_note(paste0("Definicja ", num), title = term,
+      lapply(text, function(x) if (inherits(x, "shiny.tag")) x else tags$p(x)),
+      risk_practice(practice)),
+    `data-lc-anchor` = paste0("def-", num))
 }
 
 # Wzór z numerem i objaśnieniem symboli. `legend` to nazwany wektor:
@@ -344,9 +347,15 @@ risk_tex_colors <- function(tex, colors) {
 risk_formula <- function(tex, num = NULL, legend = NULL, colors = NULL,
                          notes = NULL, note_colors = NULL, above = NULL,
                          practice = NULL) {
+  # Wzór numerowany trafia do szuflady pojęć (lc_drawer()): numer, kotwica
+  # i TeX bez znaczników ⟦k|…⟧.
+  drawer_attrs <- if (!is.null(num)) list(
+    `data-lc-anchor` = paste0("wzor-", num), `data-lc-formula` = num,
+    `data-lc-tex` = gsub("⟦[0-9]+\\|(.*?)⟧", "\\1", tex, perl = TRUE))
   if (!is.null(notes)) {
     q <- htmltools::tagQuery(lc_formula_annotated(tex, notes, note_colors, above = above))
     if (!is.null(num)) q$find(".lc-fa-tex")$append(tags$div(class = "lc-formula-num", paste0("(", num, ")")))
+    if (!is.null(num)) do.call(q$resetSelected()$filter(".lc-fa")$addAttrs, drawer_attrs)
     return(tagList(q$allTags(), if (!is.null(legend)) risk_formula_legend(legend),
       risk_practice(practice)))
   }
@@ -354,7 +363,7 @@ risk_formula <- function(tex, num = NULL, legend = NULL, colors = NULL,
     tex <- risk_tex_colors(tex, colors)
     if (!is.null(legend)) names(legend) <- risk_tex_colors(names(legend), colors)
   }
-  lc_formula_box(
+  do.call(lc_formula_box, c(drawer_attrs, list(
     class = "lc-formula-numbered",
     tags$div(
       class = "lc-formula-row",
@@ -363,7 +372,7 @@ risk_formula <- function(tex, num = NULL, legend = NULL, colors = NULL,
     ),
     if (!is.null(legend)) risk_formula_legend(legend),
     risk_practice(practice)
-  )
+  )))
 }
 
 risk_formula_legend <- function(legend) {

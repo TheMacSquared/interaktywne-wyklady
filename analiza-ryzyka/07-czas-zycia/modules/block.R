@@ -245,7 +245,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
           note_colors = c("indygo", "bursztyn", "niebo")),
         "Gęstość \\(f(t)\\) pojawia się tu przed formalną definicją; dokładnie zdefiniujemy ją w definicji 7.5, a na razie wystarczy intuicja: \\(f(t)\\) opisuje, jak gęsto awarie skupiają się wokół chwili \\(t\\).",
         "Wzór (7.1) jest ciągłą wersją średniej ważonej: każdy możliwy moment awarii \\(t\\) mnożymy przez jego „wagę” \\(f(t)\\,dt\\) i sumujemy. Wynik jest jedną liczbą. Dwie gęstości o zupełnie różnych kształtach mogą dać tę samą całkę — tak jak dwie klasy o różnym rozkładzie ocen mogą mieć tę samą średnią. Zanim policzymy, dlaczego tak jest, zagłosuj.",
-        risk_vote_panel("c7_vote", "c7_vote_feedback", "Czy ten sam MTTF oznacza takie samo R(1000 h)?", c("Tak" = "yes", "Nie — znaczenie ma cały rozkład" = "distribution", "Tylko dla Weibulla" = "weibull"), full_width = FALSE, correct = "distribution",
+        risk_vote_panel("c7_vote", "c7_vote_feedback", tagList("Czy ten sam ", lc_term_ref("mttf", "MTTF"), " oznacza takie samo ", lc_term_ref("R", "R(1000 h)"), "?"), c("Tak" = "yes", "Nie — znaczenie ma cały rozkład" = "distribution", "Tylko dla Weibulla" = "weibull"), full_width = FALSE, correct = "distribution",
           feedback = list(
             "distribution" = lc_status(lc_verdict(tags$strong("Nie."), type = "ok"),
                                        " Rozkłady o tym samym MTTF mogą mieć odmienne R(t)."),
