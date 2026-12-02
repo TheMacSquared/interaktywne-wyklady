@@ -1,4 +1,4 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa rh: P19, P20, P21A, P21B, P22 ----
+# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa rh: P19, P20, P21A, P22 ----
 #
 #   c7p_19_ui  — Piaskownica „Wanna: suma trzech mechanizmów” (P19): rycina lcSF
 #                c7_wanna (modules/proto_rh.js), suwak nasilenia zużycia, pasy
@@ -7,8 +7,6 @@
 #                c7_jeden_weibull, suwak kształtu β, wanna dla w = 1 na tle.
 #   c7p_21a_ui — Piaskownica „Termin przeglądu na krzywej R(t)” (P21A): rycina c7_termin,
 #                suwak czasu przeglądu i przełącznik wymaganej niezawodności R*.
-#   c7p_21b_ui — Piaskownica „Ryzyko jako pole przed kreską przeglądu” (P21B): rycina
-#                c7_termin_pole, suwak czasu przeglądu.
 #   c7p_22_ui  — Piaskownica „Używany czy nowy na kolejne 500 h?” (P22): rycina
 #                c7_stary_nowy, przełącznik mechanizmu i suwak wieku s.
 # Wymaga: stop_proto_common.R, R/lc_stat_figures.R (lc_sf_figure, lc_sf_slider, lc_sf_value).
@@ -55,19 +53,6 @@ c7p_21a_ui <- c7p_panel("P21A", "piaskownica", "Termin przeglądu na krzywej R(t
 )
 
 # ============================================================================
-# P21B — PIASKOWNICA „RYZYKO JAKO POLE PRZED KRESKĄ PRZEGLĄDU”
-# ============================================================================
-
-c7p_21b_ui <- c7p_panel("P21B", "piaskownica", "Ryzyko jako pole przed kreską przeglądu",
-  lc_sf_figure("c7_termin_pole",
-    control = lc_sf_slider("c7p21b_t", "Czas do przeglądu", 100, 3000, 1000, 50, suffix = " h"),
-    toolbar = lc_readouts(c7p_read("risk", "Ryzyko awarii przed przeglądem", upwr_accent),
-      c7p_read("r", "R(t)"), c7p_read("n", "Na 100 wentylatorów")),
-    ratio = "2.2/1", max_height = "360px", legend = TRUE,
-    after = lc_caption("Jak w wykładzie 06: prawdopodobieństwo to pole pod gęstością. Tu próg stoi na osi czasu, a ryzyko to pole przed kreską."))
-)
-
-# ============================================================================
 # P22 — PIASKOWNICA „UŻYWANY CZY NOWY NA KOLEJNE 500 H?”
 # ============================================================================
 
@@ -82,5 +67,5 @@ c7p_22_ui <- c7p_panel("P22", "piaskownica", "Używany czy nowy na kolejne 500 h
     toolbar = lc_readouts(c7p_read("used", "Używany: +500 h"), c7p_read("new", "Nowy: +500 h"),
       c7p_read("verdict", "Wymiana", upwr_accent)),
     ratio = "2.2/1", max_height = "360px", legend = TRUE,
-    after = lc_caption("Przy stałym hazardzie obie krzywe się pokrywają dla każdego wieku: brak pamięci. Przy wczesnych defektach używany egzemplarz ma najgorsze już za sobą."))
+    after = lc_caption("Ustawienie startowe to przykład 7.11: wentylator po s = 1000 h i kolejne 500 h. Przy zużyciu wymiana podnosi szansę z 0.647 do 0.916; przy stałym hazardzie obie krzywe się pokrywają (0.717): brak pamięci. Przy wczesnych defektach używany egzemplarz ma najgorsze już za sobą."))
 )

@@ -8,8 +8,6 @@
 //                       dla w = 1 i jeden hazard Weibulla przez dno wanny, suwak β.
 //   c7_termin         — Piaskownica „Termin przeglądu na krzywej R(t)” (P21A): R Weibulla
 //                       i wykładniczego, wymaganie R* z przełącznika, terminy i ryzyko.
-//   c7_termin_pole    — Piaskownica „Ryzyko jako pole przed kreską przeglądu” (P21B):
-//                       gęstość Weibulla, pole przed przeglądem i pole po nim.
 //   c7_stary_nowy     — Piaskownica „Używany czy nowy na kolejne 500 h?” (P22): warunkowa
 //                       niezawodność używanego R(s + u) / R(s) względem nowego R(u).
 // Wymaga: stop_proto_common.R, R/lc_stat_figures.R, modules/sceny.js (lcC7.util).
@@ -190,40 +188,6 @@
       }
     },
 
-    c7_termin_pole: {
-      draw: function (v, P, k, state, vals) {
-        var t = Number(vals.c7p21b_t);
-        var f = function (x) { return U.wf(x, WEIB.beta, WEIB.eta); };
-        var X = [0, 4000];
-        var B10 = Math.round(U.wTime(0.9, WEIB.beta, WEIB.eta));
-        state.t = t; state.F = U.wF(t, WEIB.beta, WEIB.eta); state.R = U.wR(t, WEIB.beta, WEIB.eta);
-        return {
-          x: X, y: [0, 0.0006], xLabelEvery: 500,
-          layers: [
-            { type: "line", data: U.fcurve(f, 0, t, 200), fill: P.accent, fillAlpha: 0.4, width: 0 },
-            { type: "line", data: U.fcurve(f, t, X[1], 400), fill: P.szalwia, fillAlpha: 0.25, width: 0 },
-            { type: "line", data: U.fcurve(f, X[0], X[1], 400), color: P.bursztyn, width: 2.6 },
-            { type: "vline", x: B10, from: 0, to: f(B10), color: P.subtle, width: 1.4, dash: [3, 3] },
-            { type: "text", x: B10, y: f(B10), text: "B10 = " + B10 + " h", color: P.soft, align: "left", halo: true },
-            { type: "vline", x: t, color: P.ink, width: 1.8, dash: [6, 4] },
-            { type: "text", x: t, y: "top", text: "przegląd po " + t + " h", color: P.ink, align: "left", mono: true }
-          ],
-          legend: [
-            { text: "zawiedzie przed przeglądem", color: P.accent, box: true },
-            { text: "dotrwa do przeglądu", color: P.szalwia, box: true },
-            { text: "gęstość czasu życia (Weibull β = 2, η = 1693 h)", color: P.bursztyn }
-          ],
-          xName: "Czas do awarii (h)", yName: "Gęstość (1/h)",
-          aria: "Gęstość czasu życia Weibulla z kreską przeglądu po " + t + " godzinach. Pole przed kreską to ryzyko awarii."
-        };
-      },
-      update: function (root, state) {
-        S.setValue(root, "risk", U.fmtP(state.F));
-        S.setValue(root, "r", U.fmtP(state.R));
-        S.setValue(root, "n", Math.round(100 * state.F) + " zawiedzie");
-      }
-    },
-
     c7_stary_nowy: {
       draw: function (v, P, k, state, vals) {
         var s = Number(vals.c7p22_s);
@@ -249,22 +213,29 @@
             { type: "line", data: U.fcurve(function (u) { return U.wR(u, mk.beta, mk.eta); }, X[0], X[1], 300),
               color: P.ref, width: 2, dash: [5, 4] },
             { type: "vline", x: U500, color: P.ink, width: 1.8, dash: [6, 4] },
-            { type: "text", x: U500, y: "top", text: "+500 h", color: P.ink, align: "left", mono: true },
+            { type: "text", x: U500, y: "bottom", text: "+500 h", color: P.ink, align: "left", mono: true },
             { type: "point", x: U500, y: used, color: mk.color, size: 12 },
-            { type: "point", x: U500, y: fresh, color: P.ref, size: 11 }
-          ],
+            { type: "point", x: U500, y: fresh, color: P.ref, size: 11 },
+            // Wynik w miejscu na wykresie (przykład 7.11): wartości przy punktach i różnica między nimi.
+            Math.abs(diff) > 0.01 ? { type: "segs", items: [{ from: [U500, used], to: [U500, fresh] }], color: P.accent, width: 3.2 } : null,
+            { type: "text", x: U500, y: used, text: "używany " + U.fmtP(used), color: mk.color, align: "right", valign: "middle", mono: true, bold: true, halo: true, minW: 480 },
+            { type: "text", x: U500, y: fresh, text: "nowy " + U.fmtP(fresh), color: P.soft, align: "left", valign: "middle", mono: true, bold: true, halo: true, minW: 480 },
+            Math.abs(diff) >= 0.15 ? { type: "text", x: U500, y: (used + fresh) / 2, text: (diff > 0 ? "wymiana: +" : "wymiana: −") + U.fmtP(Math.abs(Number(U.fmtP(fresh)) - Number(U.fmtP(used)))), color: P.accent, align: "left", valign: "middle", mono: true, halo: true, minW: 480 } : null,
+            s === 1000 && vals.c7p22_model !== "early" ? { type: "text", x: X[1], y: "bottom", text: "przykład 7.11", color: P.soft, align: "right", minW: 480 } : null
+          ].filter(Boolean),
           legend: [
             { text: "używany, wiek s", color: mk.color },
             { text: "nowy", color: P.ref, dash: true }
           ],
-          xName: "Dalszy czas pracy (h)", yName: "Szansa dalszej pracy bez awarii",
+          xName: "Dalszy czas pracy (h)", yName: "Szansa przetrwania",
           aria: "Niezawodność warunkowa używanego wentylatora w wieku " + s + " godzin i nowego, na kolejne 500 godzin."
         };
       },
       update: function (root, state) {
         S.setValue(root, "used", U.fmtP(state.used));
         S.setValue(root, "new", U.fmtP(state.fresh));
-        S.setValue(root, "verdict", state.verdict);
+        var d = Number(U.fmtP(state.fresh)) - Number(U.fmtP(state.used));
+        S.setValue(root, "verdict", state.verdict + (Math.abs(d) >= 0.0005 ? " (" + (d > 0 ? "+" : "−") + U.fmtP(Math.abs(d)) + ")" : ""));
       }
     }
   });

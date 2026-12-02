@@ -6,8 +6,6 @@
 //           po parku; cztery funkcje z parku: F(t) i R(t) jako podział
 //           linii, f(t) i h(t) jako awarie w oknie dzielone przez wszystkie nowe
 //           albo przez działające w chwili t, w przeliczeniu na godzinę.
-//   parki — Piaskownica „Trzy parki, jedna średnia” (P17B): trzy parki o tym samym
-//           MTTF i kreska wymaganego czasu pracy z suwaka; liczba działających w każdym parku.
 (function () {
   "use strict";
   var Z = window.lcC7;
@@ -65,7 +63,7 @@
             '<text class="c7p-mono c7p7-halo" x="' + U.fmt(xOf(t) - 6, 1) + '" y="' + (top - 2) + '" font-size="13" text-anchor="end">t = ' + t + " h</text>" +
             '<text class="c7p7-sym c7p-bad c7p7-halo" x="' + U.fmt((xOf(t) + xOf(t1)) / 2, 1) + '" y="' + (top - 2) + '" text-anchor="middle">Δt</text>' +
             brace(0, cfg.n - alive, "", "F(t)") + brace(cfg.n - alive, cfg.n, "is-alive", "R(t)");
-          ui.set("stage", U.svgWrap(W, base + 40, "Park " + cfg.n + " wentylatorów z oknem od " + t + " do " + t1 +
+          ui.set("stage", U.svgWrap(W, base + 40, "Hala: " + cfg.n + " wentylatorów z oknem od " + t + " do " + t1 +
             " godzin: w oknie zawodzi " + fail + ", na początku okna działa " + alive + ".", body));
           sliderOut(ui, "c7p7_t", String(t));
           ui.set("before", (cfg.n - alive) + " z " + cfg.n + " = " + U.fmt(1 - alive / cfg.n, 3));
@@ -73,39 +71,6 @@
           // Gęstość i hazard z parku: te same awarie w oknie, dwa mianowniki, na godzinę.
           ui.set("all", fail + " z " + cfg.n + " na " + cfg.dt + " h ≈ " + (fail / cfg.n / cfg.dt).toFixed(5) + " /h");
           ui.set("alive", alive ? fail + " z " + alive + " na " + cfg.dt + " h ≈ " + (fail / alive / cfg.dt).toFixed(5) + " /h" : "nikt nie działa");
-        }
-      };
-    },
-
-    // ---- P17B -------------------------------------------------------------------
-    parki: function (cfg, ui) {
-      var parks = cfg.models.map(function (m) { return U.park(cfg.n, m.beta, m.eta); });
-      var W = 860, pw = 250, gap = 35, top = 62, dy = 2.6, base = top + cfg.n * dy + 6;
-      return {
-        on: {},
-        render: function () {
-          var t = U.sliderValue(ui.root, "c7p17b_t", 1000), body = "", counts = [];
-          cfg.models.forEach(function (m, j) {
-            var x0 = 20 + j * (pw + gap);
-            function xOf(x) { return x0 + Math.min(x, cfg.tmax) / cfg.tmax * pw; }
-            var alive = parks[j].filter(function (x) { return x > t; }).length;
-            counts.push(alive);
-            body += '<rect class="c7p-fill-' + m.cls + '" x="' + x0 + '" y="6" width="13" height="13" rx="2"/>' +
-              '<text x="' + (x0 + 20) + '" y="17" font-size="14" font-weight="700">' + U.esc(m.name) + "</text>" +
-              parkPaths(parks[j], xOf, top, dy, cfg.tmax, function (i, x) {
-                return "c7p-life-" + m.cls + (x > t ? "" : " c7p-life-dim");
-              }, 1.7) +
-              U.axis(xOf, base, [0, 1000, 2000, 3000], j === 2 ? "czas pracy (h)" : null) +
-              vmark(xOf(t), top - 8, base, null) +
-              '<text class="c7p-mono c7p-ink" x="' + (x0 + pw) + '" y="50" font-size="30" font-weight="700" text-anchor="end">' + alive + "</text>" +
-              '<text class="c7p-mono c7p-subtle" x="' + (x0 + pw - 44) + '" y="50" font-size="12" text-anchor="end">działa ze ' + cfg.n + "</text>";
-          });
-          ui.set("stage", U.svgWrap(W, base + 40, "Trzy parki po " + cfg.n + " wentylatorów o tym samym średnim czasie życia; po " + t +
-            " godzinach działa " + counts.join(", ") + ".", body));
-          sliderOut(ui, "c7p17b_t", String(t));
-          var best = Math.max.apply(null, counts);
-          ui.set("read", "po " + t + " h działa: " + cfg.models.map(function (m, j) { return m.short + " " + counts[j]; }).join("; ") +
-            "; najwięcej: " + cfg.models.filter(function (m, j) { return counts[j] === best; }).map(function (m) { return m.short; }).join(" i "));
         }
       };
     }

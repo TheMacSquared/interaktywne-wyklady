@@ -12,7 +12,7 @@ zycie_quiz <- list(questions = list(
     choices = c("Szansę awarii w najbliższej 0.1 h wśród działających" = "a", "Szansę awarii od uruchomienia do teraz" = "b", "Niezawodność 0.1 h każdego modelu" = "c"), correct = "a",
     explanation = "Dla małego Δt hazard razy Δt przybliża warunkowe prawdopodobieństwo zdarzenia."),
   list(question = "Co opisuje czas do trzeciego zdarzenia jednorodnego procesu Poissona?",
-    choices = c("Zawsze Weibull z β=3" = "a", "Rozkład dwumianowy" = "b", "Erlang, czyli gamma z k=3" = "c"), correct = "c",
+    choices = c("Zawsze Weibull z β=3" = "a", "Rozkład dwumianowy" = "b", "Erlang, czyli gamma z α = 3" = "c"), correct = "c",
     explanation = "Sumujemy trzy niezależne wykładnicze czasy o tej samej intensywności.")
 ))
 zycie_exercises <- list(
@@ -125,7 +125,7 @@ zycie_cumhaz_table <- lc_table(
   data.frame(
     H = c("0.1", "0.7", "1", "2.3"),
     failed = c("około 10%", "około 50%", "około 63%", "około 90%"),
-    name = c("termin B10", "mediana czasu życia", "przy stałym hazardzie: chwila t = MTTF", "prawie cały park")
+    name = c("termin B10", "mediana czasu życia", "przy stałym hazardzie: chwila t = MTTF", "prawie wszystkie wentylatory")
   ),
   cols = list(
     lc_col("H", "Pole pod hazardem H(t)", "row"),
@@ -152,35 +152,19 @@ zycie_direction_table <- lc_table(
   narrow = "cards", prose = TRUE
 )
 
-# Analogia z podróżą: cztery funkcje czasu życia jako droga i prędkość.
-zycie_trip_table <- lc_table(
-  data.frame(
-    fun = c("\\(F(t)\\)", "\\(R(t)\\)", "\\(f(t) = F'(t)\\)", "\\(h(t) = f(t)/R(t)\\)"),
-    trip = c("przejechana część trasy", "część trasy, która została", "prędkość", "prędkość w stosunku do tego, co zostało"),
-    life = c("jaka część wentylatorów już zawiodła", "jaka część jeszcze działa", "w jakim tempie teraz przybywa zepsutych", "w jakim tempie teraz ubywa tych, które jeszcze działają")
-  ),
-  cols = list(
-    lc_col("fun", "Funkcja", "row"),
-    lc_col("trip", "W podróży", "text"),
-    lc_col("life", "Dla parku wentylatorów", "text")
-  ),
-  caption = "Cztery funkcje jako podróż",
-  narrow = "cards", prose = TRUE
-)
-
 # Mapa wykładu: pytania kierownika utrzymania ruchu i rozdziały, które na nie odpowiadają.
 zycie_map_table <- lc_table(
   data.frame(
-    question = c("Którą ofertę kupić, skoro średnie są równe?",
+    question = paste0(1:7, ". ", c("Którą ofertę kupić, skoro średnie są równe?",
                  "Co mówi badanie, w którym połowa wentylatorów jeszcze działa?",
                  "Jak ryzykowna jest najbliższa godzina dla wentylatora, który już pracuje?",
                  "Co, jeśli wentylator się nie starzeje? Ile sztuk trzymać w zapasie?",
                  "Co, jeśli się zużywa?",
                  "Dlaczego psuje się na początku i na końcu życia?",
-                 "Kiedy zaplanować przegląd i czy wymieniać sprawny egzemplarz?"),
+                 "Kiedy zaplanować przegląd i czy wymieniać sprawny egzemplarz?")),
     chapter = c("MTTF", "Obserwacja cenzorowana", "Niezawodność i hazard", "Rozkład wykładniczy i gamma",
                 "Rozkład Weibulla", "Krzywa wannowa", "Czas życia Bq"),
-    tool = c("niezawodność R(t)", "łączny czas pracy", "hazard h(t)", "brak pamięci, czas do k-tej awarii",
+    tool = c("niezawodność R(t)", "łączny czas pracy", "hazard h(t)", "brak pamięci, czas do trzeciej awarii (gamma)",
              "kształt β i skala η", "suma trzech mechanizmów", "termin przeglądu, wymiana"),
     part = c("A", "A", "A", "A", "B", "B", "B")
   ),
@@ -199,15 +183,11 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
     id = "pytania", title = "Pytania o wentylator", hook = "Jeden wentylator, cztery decyzje",
     lead = "Każda decyzja o wentylatorze zależy od tego, jak ryzyko awarii zmienia się z jego wiekiem.",
     intro = c(
-      "W dojrzewalni Bananpolu wentylator pracuje bez przerwy, a jego awaria przerywa kontrolę temperatury w komorze. Kierownik utrzymania ruchu ma dziś na biurku cztery sprawy, a każda dotyczy tego samego urządzenia."
+      "W dojrzewalni Bananpolu wentylator pracuje bez przerwy, a jego awaria przerywa kontrolę temperatury w komorze. Kierownik utrzymania ruchu ma dziś na biurku cztery teczki ze sprawami, a każda dotyczy tego samego urządzenia. Z tych czterech spraw wynika siedem pytań, na które odpowiadają kolejne rozdziały."
     ),
     body = list(
-      tags$ul(
-        tags$li("Dział zakupów przysłał dwie oferty wentylatorów. Obie karty katalogowe podają ten sam średni czas do awarii: 1500 godzin."),
-        tags$li("Laboratorium przysłało protokół z badania ośmiu wentylatorów. Badanie przerwano po 1200 godzinach, a połowa egzemplarzy wciąż działała."),
-        tags$li("Magazynier pyta, ile wentylatorów trzymać w zapasie do następnej dostawy."),
-        tags$li("Do zatwierdzenia czeka plan przeglądów: po ilu godzinach oglądać wentylator i czy wymieniać egzemplarz, który jeszcze działa.")
-      ),
+      # P29A: cztery sprawy na biurku (zastąpiła listę czterech spraw)
+      c7p_get("c7p_29a_ui"),
       "Żadnej z tych spraw nie rozstrzygnie jedna liczba z karty katalogowej. Moment awarii jest losowy w każdym wentylatorze: nikt nie wie, kiedy zepsuje się konkretny egzemplarz. Urządzenia różnią się czym innym — tym, jak ryzyko awarii zmienia się z wiekiem. To pytanie prowadzi przez cały wykład: czy ryzyko awarii jest takie samo przez całe życie wentylatora, czy rośnie w miarę zużycia, czy może maleje, gdy wczesne wady już się ujawniły? Jeśli jest stałe, wiek egzemplarza nie ma znaczenia i wymiana sprawnego niczego nie daje. Jeśli rośnie, każda kolejna godzina jest groźniejsza od poprzedniej, a termin przeglądu staje się najważniejszą decyzją.",
       lc_h3("Mapa wykładu"),
       "Cztery sprawy z biurka rozkładają się na siedem pytań. Każdy rozdział odpowiada na jedno z nich i dokłada jedno narzędzie. Część A to pierwsze spotkanie, część B drugie.",
@@ -221,7 +201,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
   list(
     id = "mttf", title = "MTTF", hook = "Ta sama średnia żywotność, inne ryzyko",
     lead = "Ta sama średnia nie gwarantuje tej samej niezawodności w wymaganym czasie pracy.",
-    intro = "Pierwsze pytanie kierownika: którą ofertę kupić, skoro obie karty podają ten sam średni czas życia? Po roku eksploatacji jeden park maszyn może wyglądać wyraźnie lepiej od drugiego. Średnia nie mówi, jak awarie rozkładają się w czasie — a właśnie od tego zależy, czy element dotrwa do końca okresu pracy.",
+    intro = "Pierwsze pytanie kierownika: którą ofertę kupić, skoro obie karty podają ten sam średni czas życia? Po roku eksploatacji jedna hala wentylatorów może wyglądać wyraźnie lepiej od drugiej. Średnia nie mówi, jak awarie rozkładają się w czasie — a właśnie od tego zależy, czy element dotrwa do końca okresu pracy.",
     sections = list(list(
       id = "srednia", title = "Czym jest MTTF",
       text = "MTTF (mean time to failure) to wartość oczekiwana czasu życia \\(E(T)\\) — jedna liczba z całego rozkładu, dokładnie tak jak \\(E(X) = np\\) w wykładzie o partiach. Dwa rozkłady o tej samej średniej mogą mieć zupełnie różne udziały wczesnych awarii, a dla planu utrzymania liczą się właśnie one.",
@@ -313,6 +293,8 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
       list(
         id = "os-czasu", title = "Błąd: średnia z rejestru awarii",
         body = list(
+          # PROTOTYP P30: trzy rachunki w skrócie, kadry idą z narracją trzech podrozdziałów
+          c7p_get("c7p_30_ui"),
           c(
             "Skąd bierze się ten błąd, skoro na rysunku widać go od razu? Stąd, że analityk rzadko dostaje rysunek. Dostaje rejestr awarii albo listę reklamacji: tabelę, w której są wyłącznie egzemplarze zepsute. Wentylator, który działa, nie ma w niej wiersza. Średnia z kolumny „czas do awarii” jest wtedy naturalnym odruchem i trafia do raportu jako średnia żywotność.",
             "W naszym badaniu rejestr ma cztery wpisy, a średnia z nich to \\(2450/4 = 612.5\\) h. Ta liczba odpowiada na pytanie, ile średnio przepracowały wentylatory, które zdążyły się zepsuć przed końcem badania. O to nikt nie pytał. Jest mniejsza niż czas pracy każdego z czterech egzemplarzy, które wciąż działają, i rośnie, gdy badanie trwa dłużej, choć wentylatory są te same. Nie jest szacunkiem czasu życia, tylko błędem, który trzeba umieć rozpoznać."
@@ -360,11 +342,11 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
             "Przy 1200 h panel pokazuje 612.5 h, około 906 h i 1812.5 h. Przy 800 h awarie są trzy: średnia z rejestru spada do około 487 h, dolna granica do około 683 h, a szacunek \\(1/\\hat\\lambda\\) wynosi 1820 h. Przy 2500 h awarii jest siedem i liczby zbliżają się do siebie: około 1121 h, 1294 h i 1479 h. Prawdziwa średnia to 1368.75 h.",
             "Średnia z rejestru i dolna granica rosną z długością badania, bo dłuższe badanie widzi dłuższe życia; dolna granica zawsze leży bliżej prawdy. Szacunek \\(1/\\hat\\lambda\\) w tych danych wychodzi powyżej prawdziwej średniej i schodzi do niej dopiero, gdy prawie wszystkie wentylatory zawiodą. To cena założenia: tych osiem wentylatorów nie psuje się ze stałym ryzykiem. Żaden z trzech rachunków nie trafia w prawdę, ale tylko pierwszy jest błędem."
           )),
-          "Czy szacunek \\(1/\\hat\\lambda\\) zawsze zawyża? Nie. Kierunek błędu zależy od tego, jak ryzyko awarii zmienia się z wiekiem. Galeria pokazuje to samo badanie, przerwane po 1200 h, w trzech parkach o tej samej średniej 1500 h.",
+          "Czy szacunek \\(1/\\hat\\lambda\\) zawsze zawyża? Nie. Kierunek błędu zależy od tego, jak ryzyko awarii zmienia się z wiekiem. Galeria pokazuje to samo badanie, przerwane po 1200 h, w trzech halach o tej samej średniej 1500 h.",
           # Galeria: trzy parki o tej samej średniej, szacunek (7.2) trafia, zawyża albo zaniża
           c7p_get("c7p_bias_ui"),
           zycie_reading(c(
-            "Przy stałym ryzyku \\(1/\\hat\\lambda\\) wychodzi około 1500 h, czyli trafia. Przy zużyciu wychodzi około 2570 h, a przy wczesnych wadach około 1100 h, choć we wszystkich trzech parkach prawdziwa średnia jest ta sama.",
+            "Przy stałym ryzyku \\(1/\\hat\\lambda\\) wychodzi około 1500 h, czyli trafia. Przy zużyciu wychodzi około 2570 h, a przy wczesnych wadach około 1100 h, choć we wszystkich trzech halach prawdziwa średnia jest ta sama.",
             "Wzór mierzy tempo awarii w oknie badania i zakłada, że potem będzie takie samo. Przy zużyciu badanie widzi tylko spokojny początek życia (16 awarii z 40) i przedłuża go w nieskończoność, więc zawyża. Przy wczesnych wadach widzi najgorszy okres (25 awarii z 40), więc zaniża. Szacunek \\(1/\\hat\\lambda\\) jest dobry dokładnie wtedy, gdy jego założenie jest prawdziwe; jak to sprawdzić i czym go zastąpić, pokaże druga część wykładu."
           )),
           "Wzór (7.2) jest najprostszym przykładem ogólnej zasady: obserwacja cenzorowana wchodzi do analizy z informacją, którą rzeczywiście niesie. Bez założenia o ryzyku niezależnym od wieku robi się to przez funkcję wiarygodności albo estymator Kaplana–Meiera; na tym kursie nie estymujemy parametrów, ale musimy umieć rozpoznać, kiedy ktoś zrobił to źle.",
@@ -429,13 +411,23 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
           zycie_functions_table,
           zycie_note("Jednostki: prawdopodobieństwo a tempo awarii", "\\(F(t)\\) i \\(R(t)\\) są bezwymiarowymi prawdopodobieństwami. Gęstość \\(f(t)\\) i hazard \\(h(t)\\) mają jednostkę 1/h, gdy czas mierzymy w godzinach. Hazard nie jest prawdopodobieństwem i może być większy od 1/h: dopiero \\(h(t)\\,\\Delta t\\) przybliża prawdopodobieństwo awarii w krótkim przedziale, warunkowo dla działającego elementu."),
           lc_h3("Tempo to nie wynik: analogia z prędkością"),
-          "Jednostka „na godzinę” mówi, w jakich jednostkach podajemy tempo, a nie, co się stanie w najbliższej godzinie. Tak samo jest z prędkością: 60 km/h nie znaczy, że za godzinę będziesz 60 km dalej, bo za minutę możesz hamować. To tempo w tej chwili. Gęstość i hazard są takimi chwilowymi tempami, a cała czwórka funkcji ma w podróży swoje odpowiedniki.",
-          zycie_trip_table,
-          "Ostatni wiersz tłumaczy, dlaczego gęstość i hazard się rozjeżdżają. Pod koniec podróży możesz jechać wolno (mała gęstość), ale jeśli zostały ci dwa kilometry, w kilka minut pokonasz dużą część tego, co zostało (duży hazard). I tak jak drogę dostajesz z prędkości dopiero po pomnożeniu przez czas, i to na odcinku, na którym prędkość się nie zmienia, tak prawdopodobieństwo dostajesz dopiero jako \\(f(t)\\,\\Delta t\\) albo \\(h(t)\\,\\Delta t\\) dla krótkiego \\(\\Delta t\\). Przy dużym tempie odcinek musi być krótki: element o hazardzie 2 na godzinę nie zawiedzie w ciągu godziny „z prawdopodobieństwem 2”, tylko około 0.86, a w ciągu minuty około 0.033.",
+          "Jednostka „na godzinę” mówi, w jakich jednostkach podajemy tempo, a nie, co się stanie w najbliższej godzinie. Tak samo jest z prędkością: 60 km/h nie znaczy, że za godzinę będziesz 60 km dalej, bo za minutę możesz hamować. To tempo w tej chwili. Gęstość i hazard są takimi chwilowymi tempami, a cała czwórka funkcji ma w podróży swoje odpowiedniki: przejechana część trasy, część, która została, prędkość i prędkość w stosunku do tego, co zostało.",
+          # P31: cztery funkcje jako podróż (zastąpił tabelę „Cztery funkcje jako podróż”)
+          c7p_get("c7p_31_ui"),
+          "Ostatni kadr tłumaczy, dlaczego gęstość i hazard się rozjeżdżają. Pod koniec podróży możesz jechać wolno (mała gęstość), ale jeśli zostały ci dwa kilometry, w kilka minut pokonasz dużą część tego, co zostało (duży hazard). I tak jak drogę dostajesz z prędkości dopiero po pomnożeniu przez czas, i to na odcinku, na którym prędkość się nie zmienia, tak prawdopodobieństwo dostajesz dopiero jako \\(f(t)\\,\\Delta t\\) albo \\(h(t)\\,\\Delta t\\) dla krótkiego \\(\\Delta t\\). Przy dużym tempie odcinek musi być krótki: element o hazardzie 2 na godzinę nie zawiedzie w ciągu godziny „z prawdopodobieństwem 2”, tylko około 0.86, a w ciągu minuty około 0.033.",
           risk_formula("P(⟦1|t<T\\le t+\\Delta t⟧\\mid ⟦2|T>t⟧)\\approx ⟦3|h(t)⟧\\,⟦4|\\Delta t⟧", num = "7.5",
             notes = list("awaria w najbliższym krótkim przedziale", "warunek: działa w chwili t", "hazard", "długość przedziału"),
             note_colors = c("accent", "szalwia", "terakota", "niebo"), above = c(2, 4)),
-          zycie_note("Granica modelu: pierwsza awaria a naprawy", "Niezawodność \\(R(t)\\) pyta o przetrwanie całego okresu pracy bez awarii. Gotowość pyta, czy funkcja jest dostępna w danej chwili, także po naprawach. Liczba kolejnych awarii na godzinę w systemie naprawialnym opisuje proces zliczający; nie jest automatycznie hazardem czasu do pierwszej awarii. MTTF dotyczy pierwszej awarii, MTBF odstępów między awariami; nie mieszaj tych wielkości."),
+          # Gotowość (przyjęta 2026-12-02) zamiast notki „Granica modelu: pierwsza awaria a naprawy”; wzór bez numeru.
+          lc_h3("Gotowość: element, który się naprawia"),
+          "Niezawodność \\(R(t)\\) pyta o przetrwanie całego wymaganego czasu pracy bez żadnej awarii. Wentylator w dojrzewalni po awarii jest jednak naprawiany i wraca do pracy, więc ma sens także inne pytanie: przez jaką część czasu wentylator działa? Odpowiada na nie gotowość. Gotowość w stanie ustalonym \\(A\\) to udział czasu, w którym element jest sprawny, gdy po każdej awarii następuje naprawa, liczony w długim horyzoncie pracy. Średni czas naprawy oznaczamy MTTR.",
+          risk_formula("⟦1|A⟧=\\frac{⟦2|MTTF⟧}{MTTF+⟦3|MTTR⟧}",
+            notes = list("gotowość: udział czasu działania", "średni czas pracy do awarii", "średni czas naprawy"),
+            note_colors = c("szalwia", "indygo", "accent"), above = 2),
+          "Wentylator oferty A ma \\(MTTF = 1500\\) h. Jeśli naprawa trwa średnio 24 h, gotowość wynosi \\(A = 1500/1524 \\approx 0.984\\): wentylator działa przez około 98.4% czasu. Ten sam wentylator przepracuje wymagane 1000 h bez żadnej awarii tylko z prawdopodobieństwem \\(R(1000) \\approx 0.513\\). Obie liczby są poprawne, bo odpowiadają na różne pytania. Szybszy serwis podnosi gotowość (przy MTTR = 12 h \\(A \\approx 0.992\\)), ale nie zmienia \\(R(t)\\): wentylator psuje się tak samo często.",
+          # P27: scena — praca, naprawa, praca
+          c7p_get("c7p_27_ui"),
+          "Wybór miary zależy od skutków awarii. Gdy krótka przerwa jest uciążliwa, ale nie groźna, opisuje ją gotowość. Gdy jedna awaria w trakcie pracy oznacza stratę, na przykład partię bananów przegrzaną w nocy, liczy się niezawodność w wymaganym czasie pracy. Gotowość nie zastępuje też hazardu: liczba kolejnych awarii na godzinę w systemie naprawialnym opisuje proces zliczający, a nie hazard czasu do pierwszej awarii. MTTF dotyczy pierwszej awarii, MTBF odstępów między awariami; nie mieszaj tych wielkości.",
           risk_example("7.3", "Cztery funkcje w jednej chwili",
             problem = "Wentylator ma wykładniczy czas życia z \\(MTTF = 1500\\) h, czyli \\(R(t) = e^{-t/1500}\\). Oblicz \\(F(1000)\\), \\(R(1000)\\), \\(f(1000)\\) i \\(h(1000)\\). Następnie oszacuj prawdopodobieństwo, że wentylator, który działa po 1000 h, zawiedzie w ciągu najbliższych 10 h.",
             steps = c(
@@ -453,6 +445,8 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
             "Dla \\(t = 1000\\) h panel pokazuje \\(F \\approx 0.487\\), \\(R \\approx 0.513\\), \\(f \\approx 0.000342\\) na godzinę i \\(h \\approx 0.000667\\) na godzinę, jak w przykładzie 7.3. Suma \\(F\\) i \\(R\\) zawsze wynosi 1. Gęstość i hazard mają jednostkę 1/h, dlatego stoją na osobnym wykresie. W modelu A hazard jest poziomą linią, a gęstość zaczyna się w tym samym punkcie i opada razem z \\(R(t)\\), bo \\(f(t) = h(t) \\cdot R(t)\\). W modelu B hazard rośnie od zera.",
             "Najważniejsza obserwacja: gęstość maleje, choć hazard stoi w miejscu. Mniej awarii w okolicy 3000 h nie oznacza, że stare wentylatory są bezpieczniejsze — po prostu mało który dożył tego wieku. O ryzyku dla działającego egzemplarza mówi hazard, nie gęstość."
           )),
+          # P25A: styczna do F(t) przedłużona do jedynki, klamra 1/h(t)
+          c7p_get("c7p_25a_ui"),
           risk_check("c7_chk_gestosc",
             "W modelu wykładniczym gęstość f(t) maleje z czasem. Co to mówi o wentylatorze, który przepracował już 3000 h?",
             c("Jest bezpieczniejszy niż nowy, bo awarie są rzadsze" = "safer", "Ma takie samo chwilowe ryzyko awarii jak nowy" = "same", "Jest bardziej ryzykowny, bo przekroczył MTTF" = "riskier"),
@@ -508,7 +502,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
   ),
   list(
     id = "wykladniczy", title = "Rozkład wykładniczy i gamma", hook = "Urządzenie, które się nie starzeje",
-    lead = "Stały hazard daje model bez pamięci; suma k takich etapów daje rozkład gamma, a dla całkowitego k — Erlanga.",
+    lead = "Stały hazard daje model bez pamięci; suma kilku takich etapów daje rozkład gamma z parametrem kształtu α, a dla całkowitego α — rozkład Erlanga.",
     intro = c(
       "Czwarte pytanie: co, jeśli wentylator się nie starzeje, i ile sztuk trzymać wtedy w zapasie? Najprostsza hipoteza o hazardzie brzmi: jest stały. Element nie dociera się i nie zużywa — psuje się od losowych zaburzeń, które w każdej godzinie są tak samo prawdopodobne. Ta hipoteza wyznacza dokładnie jeden rozkład: wykładniczy, ciągły odpowiednik geometrycznego z wykładu piątego.",
       "Konsekwencją stałego hazardu jest brak pamięci: wentylator pracujący od 1000 godzin ma przed sobą dokładnie taki sam rozkład dalszego życia jak fabrycznie nowy. Jeśli dane pokazują, że stare egzemplarze psują się częściej niż nowe, model wykładniczy jest z góry wykluczony — żaden dobór \\(\\lambda\\) tego nie naprawi."
@@ -571,6 +565,8 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
             "Przy \\(MTTF = 1500\\) h panel pokazuje \\(R(1000\\,\\text{h}) \\approx 0.513\\). Podwojenie MTTF do 3000 h podnosi tę wartość do około 0.717, a \\(MTTF = 4000\\) h daje około 0.779. Przy \\(MTTF = 500\\) h niezawodność w horyzoncie 1000 h spada do 0.135. Kształt krzywej zawsze jest ten sam — zmienia się tylko skala osi czasu, a w chwili \\(t = MTTF\\) krzywa przechodzi przez \\(e^{-1} \\approx 0.368\\).",
             "Ta sztywność jest zaletą i wadą zarazem. Zaletą, bo jedyny parametr szacuje się wprost z danych jako λ̂ ze wzoru (7.2). Wadą, bo model nie ma czym opisać docierania ani zużycia. Jeśli dane pokazują starzenie, trzeba sięgnąć po rodzinę z dodatkowym parametrem kształtu."
           )),
+          # P26: scena — styczna do F(t) zawsze 1500 h dalej (brak pamięci w obrazie)
+          c7p_get("c7p_26_ui"),
           risk_check("c7_chk_pamiec",
             "Wentylator z wykładniczym czasem życia (MTTF = 1500 h) przepracował 2000 h. Ile wynosi oczekiwany dalszy czas jego pracy?",
             c("1500 h" = "full", "0 h — przekroczył już średnią" = "zero", "Około 500 h" = "rest"),
@@ -584,52 +580,57 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
       list(
         id = "gamma", title = "Rozkład gamma i przypadek Erlanga",
         text = c(
-          "W wykładzie piątym czekaliśmy na \\(r\\)-te wykrycie, licząc dyskretne próby; gamma robi to samo w czasie ciągłym. Liczbę zdarzeń, na którą czekamy, oznaczamy tu przez \\(k\\) — to ta sama wielkość co \\(r\\) z wykładu piątego. Model zdarzeń w czasie nazywamy jednorodnym procesem Poissona, gdy zdarzenia pojawiają się pojedynczo, ze stałą intensywnością \\(\\lambda\\), a liczby zdarzeń w rozłącznych odcinkach czasu są niezależne; liczba zdarzeń w przedziale \\([0, t]\\) ma wtedy rozkład Poissona o średniej \\(\\lambda t\\). W jednorodnym procesie Poissona o intensywności \\(\\lambda\\) czas do \\(k\\)-tego zdarzenia jest sumą \\(k\\) niezależnych czasów wykładniczych o tej samej intensywności — tak jak ujemny dwumianowy był sumą \\(k\\) oczekiwań geometrycznych. Ta paralela to nie przypadek, lecz ta sama konstrukcja w dwóch skalach czasu.",
-          "Erlang jest rozkładem gamma o całkowitym parametrze kształtu \\(k\\): sumą \\(k\\) niezależnych etapów o wykładniczych czasach — na przykład czasem do \\(k\\)-tej awarii w jednorodnym procesie Poissona. Ogólny rozkład gamma dopuszcza dowolne \\(k > 0\\). Kształt niecałkowity traci interpretację etapów, ale pozwala modelować hazard rosnący (\\(k > 1\\)) albo malejący (\\(k < 1\\)) i dopasowywać rozkład do danych bez sztucznego zaokrąglania."
+          "W wykładzie piątym czekaliśmy na \\(r\\)-te wykrycie, licząc dyskretne próby; gamma robi to samo w czasie ciągłym. Liczbę zdarzeń, na którą czekamy, oznaczamy tu przez \\(\\alpha\\) — to ta sama wielkość co \\(r\\) z wykładu piątego, a w rozkładzie gamma nazywa się ją parametrem kształtu. Model zdarzeń w czasie nazywamy jednorodnym procesem Poissona, gdy zdarzenia pojawiają się pojedynczo, ze stałą intensywnością \\(\\lambda\\), a liczby zdarzeń w rozłącznych odcinkach czasu są niezależne; liczba zdarzeń w przedziale \\([0, t]\\) ma wtedy rozkład Poissona o średniej \\(\\lambda t\\). W jednorodnym procesie Poissona o intensywności \\(\\lambda\\) czas do zdarzenia numer \\(\\alpha\\) (na przykład do trzeciej awarii: \\(\\alpha = 3\\)) jest sumą \\(\\alpha\\) niezależnych czasów wykładniczych o tej samej intensywności — tak jak ujemny dwumianowy był sumą \\(r\\) oczekiwań geometrycznych. Ta paralela to nie przypadek, lecz ta sama konstrukcja w dwóch skalach czasu.",
+          "Erlang jest rozkładem gamma o całkowitym parametrze kształtu \\(\\alpha\\): sumą \\(\\alpha\\) niezależnych etapów o wykładniczych czasach — na przykład czasem do trzeciej awarii w jednorodnym procesie Poissona, gdy \\(\\alpha = 3\\). Ogólny rozkład gamma dopuszcza dowolne \\(\\alpha > 0\\). Kształt niecałkowity traci interpretację etapów, ale pozwala modelować hazard rosnący (\\(\\alpha > 1\\)) albo malejący (\\(\\alpha < 1\\)) i dopasowywać rozkład do danych bez sztucznego zaokrąglania."
         ),
         body = list(
           # P13: scena magazynu z trzema zapasowymi wentylatorami
           c7p_get("c7p_13_ui"),
           risk_definition("7.8", "Rozkład gamma", c(
-            "Czas \\(T\\) ma rozkład gamma z parametrem kształtu \\(k > 0\\) i intensywnością \\(\\lambda > 0\\), jeśli jego gęstość dana jest wzorem (7.10). Dla całkowitego \\(k\\) rozkład nazywamy rozkładem Erlanga; opisuje on wtedy sumę \\(k\\) niezależnych czasów wykładniczych z parametrem \\(\\lambda\\). Dla \\(k = 1\\) otrzymujemy rozkład wykładniczy."
+            "Czas \\(T\\) ma rozkład gamma z parametrem kształtu \\(\\alpha > 0\\) i intensywnością \\(\\lambda > 0\\), jeśli jego gęstość dana jest wzorem (7.10). Dla całkowitego \\(\\alpha\\) rozkład nazywamy rozkładem Erlanga; opisuje on wtedy czas do zdarzenia numer \\(\\alpha\\), czyli sumę \\(\\alpha\\) niezależnych czasów wykładniczych z parametrem \\(\\lambda\\). Dla \\(\\alpha = 1\\) otrzymujemy rozkład wykładniczy.", "W literaturze spotkasz też zapis z literą \\(k\\). Sugeruje on całkowite \\(\\alpha\\), czyli rozkład Erlanga: czas do \\(k\\)-tej awarii."
           )),
-          risk_formula("f(t)=\\frac{\\lambda^{k}t^{k-1}e^{-\\lambda t}}{⟦1|\\Gamma(k)⟧},\\qquad ⟦2|E(T)=k/\\lambda⟧,\\qquad ⟦3|\\operatorname{Var}(T)=k/\\lambda^{2}⟧", num = "7.10",
+          risk_formula("f(t)=\\frac{\\lambda^{\\alpha}t^{\\alpha-1}e^{-\\lambda t}}{⟦1|\\Gamma(\\alpha)⟧},\\qquad ⟦2|E(T)=\\alpha/\\lambda⟧,\\qquad ⟦3|\\operatorname{Var}(T)=\\alpha/\\lambda^{2}⟧", num = "7.10",
             notes = list("funkcja gamma", "średnia", "wariancja"),
             note_colors = c("wrzos", "indygo", "bursztyn"),
-            legend = c("k" = "parametr kształtu (dla Erlanga: liczba etapów)", "\\lambda" = "intensywność pojedynczego etapu (1/h)")),
-          "Średnia i wariancja wynikają z tego samego rachunku co wzór (5.5): średnia sumy to suma \\(k\\) średnich \\(1/\\lambda\\), a wariancja sumy niezależnych składników to suma \\(k\\) wariancji \\(1/\\lambda^2\\). Do planowania potrzebujemy jednak prawdopodobieństwa, że \\(k\\)-te zdarzenie nastąpi dopiero po chwili \\(t\\). Tu działa ta sama sztuczka, która w wykładzie 05 dała wzór (5.7).",
-          risk_formula("⟦1|P(T_k>t)⟧=⟦2|P(N(t)\\le k-1)⟧=\\sum_{j=0}^{k-1} ⟦3|e^{-\\lambda t}\\frac{(\\lambda t)^{j}}{j!}⟧", num = "7.11",
-            notes = list("k-te zdarzenie po chwili t", "do chwili t mniej niż k zdarzeń", "dokładnie j zdarzeń do chwili t (Poisson)"),
+            legend = c("\\alpha" = "parametr kształtu (dla Erlanga: liczba etapów)", "\\lambda" = "intensywność pojedynczego etapu (1/h)")),
+          # P33: te same trzy pytania w krokach i w czasie (proces Poissona), po wprowadzeniu gammy
+          "Skąd bierze się rozkład gamma? Z tego samego schematu co w wykładzie 05, tylko w czasie ciągłym: te same trzy pytania można zadać o kontrole co krok i o awarie na osi czasu.",
+          c7p_get("c7p_33_ui"),
+          c7po_table,
+          "Rozkład Poissona i proces Poissona to nie to samo. Rozkład Poissona opisuje jedną liczbę: ile awarii przyjdzie w ustalonym okienku czasu. Proces Poissona opisuje całą oś czasu, a z niego biorą się wszystkie trzy rozkłady z prawej kolumny tabeli. Słowo „jednorodny” znaczy, że intensywność \\(\\lambda\\) jest stała w czasie. Proces Poissona powstaje jednak tylko wtedy, gdy odstępy między awariami są wykładnicze, czyli hazard jest stały. Gdyby na stanowisko montować wentylatory oferty B (\\(\\beta = 2\\)), awarie też by się powtarzały, ale tworzyłyby proces odnowy, a nie proces Poissona: ryzyko zależałoby od wieku zamontowanego egzemplarza.",
+          "Średnia i wariancja wynikają z tego samego rachunku co wzór (5.5): średnia sumy to suma \\(\\alpha\\) średnich \\(1/\\lambda\\), a wariancja sumy niezależnych składników to suma \\(\\alpha\\) wariancji \\(1/\\lambda^2\\). Do planowania potrzebujemy jednak prawdopodobieństwa, że zdarzenie numer \\(\\alpha\\) nastąpi dopiero po chwili \\(t\\). Tu działa ta sama sztuczka, która w wykładzie 05 dała wzór (5.7).",
+          risk_formula("⟦1|P(T_\\alpha>t)⟧=⟦2|P(N(t)\\le \\alpha-1)⟧=\\sum_{j=0}^{\\alpha-1} ⟦3|e^{-\\lambda t}\\frac{(\\lambda t)^{j}}{j!}⟧", num = "7.11",
+            notes = list("zdarzenie numer α po chwili t", "do chwili t mniej niż α zdarzeń", "dokładnie j zdarzeń do chwili t (Poisson)"),
             note_colors = c("szalwia", "wrzos", "niebo"), above = 2),
           risk_derivation("wzór (7.11)", c(
-            "Zdarzenie numer \\(k\\) nastąpi po chwili \\(t\\) wtedy i tylko wtedy, gdy do chwili \\(t\\) zdarzeń było mniej niż \\(k\\). To dwa opisy tego samego zdarzenia — jeden w języku czasu oczekiwania, drugi w języku liczby zdarzeń. Dokładnie tak we wzorze (5.7) zamienialiśmy „\\(r\\)-te wykrycie najpóźniej w \\(n\\)-tej kontroli” na „co najmniej \\(r\\) wykryć w \\(n\\) kontrolach”.",
-            "W jednorodnym procesie Poissona \\(N(t)\\) ma rozkład Poissona o średniej \\(\\lambda t\\), więc wystarczy zsumować \\(k\\) pierwszych prawdopodobieństw tego rozkładu."
+            "Zdarzenie numer \\(\\alpha\\) nastąpi po chwili \\(t\\) wtedy i tylko wtedy, gdy do chwili \\(t\\) zdarzeń było mniej niż \\(\\alpha\\). To dwa opisy tego samego zdarzenia — jeden w języku czasu oczekiwania, drugi w języku liczby zdarzeń. Dokładnie tak we wzorze (5.7) zamienialiśmy „\\(r\\)-te wykrycie najpóźniej w \\(n\\)-tej kontroli” na „co najmniej \\(r\\) wykryć w \\(n\\) kontrolach”.",
+            "W jednorodnym procesie Poissona \\(N(t)\\) ma rozkład Poissona o średniej \\(\\lambda t\\), więc wystarczy zsumować \\(\\alpha\\) pierwszych prawdopodobieństw tego rozkładu."
           )),
           risk_example("7.6", "Czy zapas wentylatorów wystarczy?",
-            problem = "W całej hali dojrzewalni awarie wentylatorów (z natychmiastową wymianą) pojawiają się jak jednorodny proces Poissona — średnio jedna na 500 h. Magazyn ma trzy wentylatory zapasowe; zapas wyczerpuje się w chwili trzeciej awarii. Jaki jest średni czas do wyczerpania zapasu i jakie jest prawdopodobieństwo, że zapas nie wyczerpie się przed upływem 1000 h?",
+            problem = "Na jednym stanowisku w dojrzewalni po każdej awarii od razu montuje się nowy wentylator, a awarie pojawiają się jak jednorodny proces Poissona — średnio jedna na 500 h. Magazyn ma trzy wentylatory zapasowe; zapas wyczerpuje się w chwili trzeciej awarii. Jaki jest średni czas do wyczerpania zapasu i jakie jest prawdopodobieństwo, że zapas nie wyczerpie się przed upływem 1000 h?",
             steps = c(
-              "Czas do trzeciej awarii \\(T_3\\) ma rozkład Erlanga z \\(k = 3\\) i \\(\\lambda = 1/500\\) na godzinę. Ze wzoru (7.10): \\(E(T_3) = 3 \\cdot 500 = 1500\\) h, a odchylenie standardowe \\(\\sqrt{3} \\cdot 500 \\approx 866\\) h.",
+              "Czas do trzeciej awarii \\(T_3\\) ma rozkład Erlanga z \\(\\alpha = 3\\) i \\(\\lambda = 1/500\\) na godzinę. Ze wzoru (7.10): \\(E(T_3) = 3 \\cdot 500 = 1500\\) h, a odchylenie standardowe \\(\\sqrt{3} \\cdot 500 \\approx 866\\) h.",
               "Ze wzoru (7.11) z \\(\\lambda t = 1000/500 = 2\\): \\(P(T_3 > 1000) = e^{-2} \\cdot (1 + 2 + 2^2/2) = 5e^{-2} \\approx 0.677\\).",
               "Dla porównania: gdyby zapas był jeden, \\(P(T_1 > 1000) = e^{-2} \\approx 0.135\\)."
             ),
             answer = "Średnio 1500 h; z prawdopodobieństwem około 0.68 zapas wystarczy na 1000 h. Mniej więcej w jednym okresie na trzy trzeba będzie zamówić wentylatory wcześniej — średnia sama nie wystarcza do planu, tak jak w wykładzie 05."
           ),
-          zycie_try("zacznij od \\(k = 1\\) i porównaj kształt z krzywą wykładniczą. Potem ustaw \\(k = 3\\) (przykład 7.6) i \\(k = 8\\). Obserwuj, gdzie leży szczyt gęstości i jak zmienia się jej symetria."),
+          zycie_try("zacznij od \\(\\alpha = 1\\) i porównaj kształt z krzywą wykładniczą. Potem ustaw \\(\\alpha = 3\\) (przykład 7.6) i \\(\\alpha = 8\\). Obserwuj, gdzie leży szczyt gęstości i jak zmienia się jej symetria."),
           # P14: piaskownica kształtu k w przeglądarce
           c7p_get("c7p_14_ui"),
           zycie_reading(c(
-            "Wykres używa skali 500 h, czyli \\(\\lambda = 1/500\\), jak w przykładzie 7.6. Dla \\(k = 1\\) gęstość jest najwyższa w zerze i opada wykładniczo. Dla \\(k = 3\\) szczyt przesuwa się do \\((k - 1) \\cdot 500 = 1000\\) h, a średnia wynosi 1500 h. Dla \\(k = 8\\) średnia to 4000 h, szczyt leży przy 3500 h, a kształt jest wyraźnie bardziej symetryczny — ten sam efekt, który w wykładzie 05 widzieliśmy dla ujemnego dwumianowego przy rosnącym \\(r\\).",
-            "Dla \\(k = 0.5\\) gęstość w pobliżu zera jest bardzo duża: ogólna gamma z \\(k < 1\\) opisuje sytuację, w której wiele awarii zdarza się tuż po uruchomieniu, a hazard maleje. Takiej wartości nie da się czytać jako „pół etapu” — to już tylko parametr kształtu."
+            "Wykres używa skali 500 h, czyli \\(\\lambda = 1/500\\), jak w przykładzie 7.6. Dla \\(\\alpha = 1\\) gęstość jest najwyższa w zerze i opada wykładniczo. Dla \\(\\alpha = 3\\) szczyt przesuwa się do \\((\\alpha - 1) \\cdot 500 = 1000\\) h, a średnia wynosi 1500 h. Dla \\(\\alpha = 8\\) średnia to 4000 h, szczyt leży przy 3500 h, a kształt jest wyraźnie bardziej symetryczny — ten sam efekt, który w wykładzie 05 widzieliśmy dla ujemnego dwumianowego przy rosnącym \\(r\\).",
+            "Dla \\(\\alpha = 0.5\\) gęstość w pobliżu zera jest bardzo duża: ogólna gamma z \\(\\alpha < 1\\) opisuje sytuację, w której wiele awarii zdarza się tuż po uruchomieniu, a hazard maleje. Takiej wartości nie da się czytać jako „pół etapu” — to już tylko parametr kształtu."
           )),
           risk_check("c7_chk_gamma",
-            "Awarie w hali pojawiają się średnio raz na 500 h (proces Poissona). Ile wynosi średni czas do czwartej awarii?",
+            "Na stanowisku z natychmiastową wymianą awarie pojawiają się średnio raz na 500 h (proces Poissona). Ile wynosi średni czas do czwartej awarii?",
             c("500 h" = "one", "2000 h" = "four", "125 h" = "quarter"),
             correct = "four",
             explanation = "Czas do czwartej awarii jest sumą czterech niezależnych czasów wykładniczych o średniej 500 h, więc ze wzoru (7.10) E(T₄) = 4 · 500 = 2000 h.",
-            hints = c(one = "500 h to średni odstęp między kolejnymi awariami. Ile takich odstępów trzeba zsumować?", quarter = "Czekanie na więcej zdarzeń trwa dłużej, nie krócej. Wzór (7.10): E(T) = k/λ.")
+            hints = c(one = "500 h to średni odstęp między kolejnymi awariami. Ile takich odstępów trzeba zsumować?", quarter = "Czekanie na więcej zdarzeń trwa dłużej, nie krócej. Wzór (7.10): E(T) = α/λ.")
           )
         ),
-        takeaway = "Most przez Poissona: przy stałej intensywności, niezależnych przyrostach i pojedynczych zdarzeniach liczba zdarzeń \\(N(t)\\) ma rozkład Poissona o średniej \\(\\lambda t\\). Czas do pierwszego jest wykładniczy, do \\(k\\)-tego — Erlanga. Stała średnia liczba zgłoszeń nie wystarcza, jeśli zgłoszenia przychodzą grupami albo zależą od wcześniejszych."
+        takeaway = "Most przez Poissona: przy stałej intensywności, niezależnych przyrostach i pojedynczych zdarzeniach liczba zdarzeń \\(N(t)\\) ma rozkład Poissona o średniej \\(\\lambda t\\). Czas do pierwszego zdarzenia jest wykładniczy, do zdarzenia numer \\(\\alpha\\) — Erlanga. Stała średnia liczba zgłoszeń nie wystarcza, jeśli zgłoszenia przychodzą grupami albo zależą od wcześniejszych."
       )
     )
   ),
@@ -637,14 +638,14 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
     id = "weibull", title = "Rozkład Weibulla", hook = "Nie każde urządzenie starzeje się tak samo",
     lead = "Parametr β opisuje kierunek zmiany hazardu, η skalę czasu, a ten sam MTTF może kryć różne R(t).",
     intro = c(
-      "Piąte pytanie: co, jeśli wentylator się zużywa? Weibull jest domyślnym językiem inżynierii niezawodności, bo jednym parametrem odpowiada na najważniejsze pytanie diagnostyczne: co dzieje się z hazardem. β < 1 oznacza hazard malejący (wczesne defekty odsiewają się z parku), β = 1 odtwarza rozkład wykładniczy, a β > 1 — hazard rosnący, charakterystyczny dla zużycia.",
+      "Piąte pytanie: co, jeśli wentylator się zużywa? Weibull jest domyślnym językiem inżynierii niezawodności, bo jednym parametrem odpowiada na najważniejsze pytanie diagnostyczne: co dzieje się z hazardem. β < 1 oznacza hazard malejący (egzemplarze z wczesnymi defektami szybko odpadają), β = 1 odtwarza rozkład wykładniczy, a β > 1 — hazard rosnący, charakterystyczny dla zużycia.",
       "Drugi parametr, η, jest czystą skalą czasu: mówi, kiedy rzeczy się dzieją, a nie jak. Przy każdym β niezawodność w chwili t = η wynosi e⁻¹ ≈ 0.37 — to punkt orientacyjny, po którym łatwo czytać wykresy."
     ),
     body = list(
       lc_h2("zycie-czesc-b", "Część B: od starzenia do planu przeglądów"),
       "Tu zaczyna się druga część wykładu. Z części pierwszej potrzebujemy trzech narzędzi: wzoru (7.4), który definiuje hazard jako ryzyko najbliższej chwili dla działającego elementu, wzoru (7.6), który z hipotezy o hazardzie odtwarza niezawodność, oraz wzoru (7.7), który z niezawodności daje MTTF. Rozkład wykładniczy okazał się modelem jednej hipotezy — hazardu stałego — i dlatego nie potrafi opisać ani docierania, ani zużycia.",
       "Druga część odpowiada na pytanie, które w dojrzewalni jest najważniejsze: co zrobić, gdy hazard zmienia się z wiekiem? Zbudujemy model z parametrem kształtu, porównamy urządzenia o tym samym MTTF, rozłożymy krzywą wannową na mechanizmy i zamienimy wszystko w plan przeglądu.",
-      # PROTOTYP P15: scena na otwarcie części B — trzy dzienniki awarii
+      # P15: scena na otwarcie części B — trzy dzienniki awarii
       c7p_get("c7p_15_ui")
     ),
     sections = list(
@@ -692,9 +693,6 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
               narrow = "stack-last"
             )
           ),
-          # PROTOTYP P16B: galeria rodziny Weibulla przy tabeli „Jak czytać β”
-          c7p_variant("P16B — galeria czterech kształtów przy tabeli. Wariant 16A (suwaki) stoi niżej, przy widgecie."),
-          c7p_get("c7p_16b_ui"),
           risk_example("7.7", "Wentylator zużywający się",
             problem = "Wentylator oferty B ma rozkład Weibulla z β = 2 i η = 1693 h. Oblicz R(1000), h(500), h(1000), h(2000), R(1693) oraz MTTF.",
             steps = c(
@@ -705,21 +703,14 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
             ),
             answer = "R(1000) ≈ 0.705; hazard podwaja się przy podwojeniu wieku (0.00035 → 0.00070 → 0.00140 na godzinę); R(1693) ≈ 0.368; MTTF ≈ 1500 h."
           ),
-          zycie_try("zacznij od β = 2 i η = 1700 h (najbliżej oferty B, η = 1693 h, na jaką pozwala suwak). Następnie ustaw β = 1 i η = 1500 h, a potem β = 0.5 i η = 1700 h. Za każdym razem odczytaj kierunek hazardu i R(1000 h) w panelu; na dolnym wykresie zwróć uwagę na przebieg h(t) tuż po uruchomieniu."),
-          risk_sf_panel("Model", "R(t) i h(t) reagują razem", "c7m_weibull",
-            controls = list(lc_sf_slider("c7_beta", "β", .4, 4, 2, .1), lc_sf_slider("c7_eta", "η (h)", 300, 4000, 1700, 50)),
-            reads = list(risk_sf_read("weib_dir", "Kierunek hazardu"), risk_sf_read("weib_r", "R(1000 h)", color = upwr_accent)),
-            # Dwa wykresy jeden pod drugim, jak dawne panele facet_wrap(ncol = 1).
-            body = tagList(
-              tags$div(class = "life-facet", tags$h4("R(t)"), lc_sf_chart(0, "4.4/1", "220px")),
-              tags$div(class = "life-facet", tags$h4("Hazard h(t) [1/h]"), lc_sf_chart(1, "4.4/1", "220px"))
-            )),
-          # PROTOTYP P16A: piaskownica β i η w przeglądarce
-          c7p_variant("P16A — suwaki β i η."),
+          # PROTOTYP P32: styczna coraz bliżej — analog sceny P26 dla oferty B (hazardy z przykładu 7.7)
+          c7p_get("c7p_32_ui"),
+          zycie_try("zacznij od β = 2 i η = 1693 h, czyli oferty B. Następnie ustaw β = 1 i η = 1500 h, a potem β = 0.5 i η = 1693 h. Za każdym razem odczytaj kierunek hazardu, R(1000 h) i h(1000 h) w panelu; na dolnym wykresie zwróć uwagę na przebieg h(t) tuż po uruchomieniu."),
+          # P16A: piaskownica β i η (zastąpiła widget „R(t) i h(t) reagują razem”)
           c7p_get("c7p_16a_ui"),
           zycie_reading(c(
-            "Dla β = 2 i η = 1700 h panel pokazuje hazard rosnący i R(1000 h) ≈ 0.707, blisko 0.705 z przykładu 7.7; dolny wykres to prosta linia wychodząca z zera. Dla β = 1 i η = 1500 h hazard jest poziomy, a R(1000 h) ≈ 0.513 — odtworzyliśmy ofertę A. Dla β = 0.5 (przy η = 1700 h) hazard startuje bardzo wysoko i szybko opada: w chwili 100 h wynosi około 0.0012, a w chwili 1000 h około 0.0004 na godzinę.",
-            "Zmiana η przy stałym β nie zmienia kształtu żadnej krzywej, tylko rozciąga lub ściska oś czasu. To dlatego η nazywa się parametrem skali: dwa parki maszyn o tym samym mechanizmie awarii, ale różnej jakości wykonania, różnią się η, a nie β."
+            "Dla β = 2 i η = 1693 h panel pokazuje hazard rosnący, R(1000 h) ≈ 0.705 i h(1000 h) ≈ 0.000698 na godzinę, jak w przykładzie 7.7; dolny wykres to prosta linia wychodząca z zera. Dla β = 1 i η = 1500 h hazard jest poziomy, a R(1000 h) ≈ 0.513 — odtworzyliśmy ofertę A. Dla β = 0.5 (przy η = 1693 h) hazard startuje bardzo wysoko i szybko opada: w chwili 100 h wynosi około 0.0012, a w chwili 1000 h około 0.00038 na godzinę; R(1000 h) spada do około 0.46.",
+            "Zmiana η przy stałym β nie zmienia kształtu żadnej krzywej, tylko rozciąga lub ściska oś czasu. To dlatego η nazywa się parametrem skali: dwie serie wentylatorów o tym samym mechanizmie awarii, ale różnej jakości wykonania, różnią się η, a nie β."
           )),
           risk_check("c7_chk_beta",
             "Element ma rozkład Weibulla z β = 3. Ile razy wzrośnie jego hazard, gdy wiek wzrośnie dwukrotnie?",
@@ -747,20 +738,9 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
             ),
             answer = "η ≈ 1185, 1500 i 1691 h; R(1000) ≈ 0.41, 0.51 i 0.76. Przy tej samej średniej różnica w niezawodności przy wymaganym czasie pracy 1000 h sięga 35 punktów procentowych."
           ),
-          zycie_try("zacznij od okresu pracy 1000 h i odczytaj trzy wartości R(t) na pionowej linii. Potem przesuwaj wymagany czas pracy w prawo i znajdź moment, w którym krzywa β = 2.5 spada poniżej pozostałych."),
-          risk_sf_panel("Porównanie", "Modele skalibrowane do MTTF=1500 h", "c7m_same_mean", legend = TRUE,
-            controls = lc_sf_slider("c7_mission", "Wymagany czas pracy (h)", 100, 3000, 1000, 50),
-            # Trzy wartości R(t) na linii wymaganego czasu pracy, w kolorach krzywych (przykład 7.8).
-            reads = lapply(seq_along(c7_same_mean_config$shapes), function(i) {
-              lc_readout(paste0("R(t), β = ", c7_same_mean_config$shapes[i]), lc_sf_value(paste0("same_r", i)),
-                         color = upwr_cat_n(3)[i], swatch = TRUE)
-            }),
-            config = c7_same_mean_config),
-          # PROTOTYPY P17A i P17B: ten sam MTTF, inne R(t)
-          c7p_variant("P17A — trzy krzywe z suwakiem wymaganego czasu pracy."),
-          c7p_get("c7p_17a_ui"),
-          c7p_variant("P17B — trzy parki wentylatorów."),
-          c7p_get("c7p_17b_ui"),
+          zycie_try("zacznij od wymaganego czasu pracy 1000 h i odczytaj trzy wartości R(t) na pionowej linii. Przełącz na linie życia: te same liczby to wentylatory, które w każdej z trzech hal sięgają za kreskę. Potem przesuwaj wymagany czas pracy w prawo i znajdź moment, w którym model β = 2.5 traci prowadzenie."),
+          # PROTOTYP P17: ten sam MTTF, inny ranking — krzywe R(t) i linie życia w jednym panelu (zastępuje widget trzech modeli)
+          c7p_get("c7p_17_ui"),
           zycie_reading(c(
             "Dla okresu pracy 1000 h pionowa linia przecina krzywe przy wartościach 0.41 (β = 0.7), 0.51 (β = 1) i 0.76 (β = 2.5), zgodnie z przykładem 7.8. Model zużyciowy przestaje być najlepszy około 1830 h, kiedy jego krzywa przecina krzywą wykładniczą, a około 1940 h spada także poniżej krzywej β = 0.7. Około 2600 h krzywa wykładnicza przecina krzywą β = 0.7 i od tej chwili model z malejącym hazardem jest najlepszy. Przy 3000 h wartości R wynoszą 0.147, 0.135 i zaledwie 0.015.",
             "Mechanizm jest ten sam co w przykładzie 7.1. Model β = 0.7 traci wiele egzemplarzy wcześnie, ale te, które przetrwały, żyją bardzo długo. Model β = 2.5 prawie nie traci egzemplarzy na początku, ale później zużycie dopada wszystkie niemal jednocześnie. Średnie się wyrównują, a niezawodności w wymaganym czasie pracy — nie."
@@ -769,7 +749,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
             "Wentylator ma pracować bez przeglądu przez 3000 h. Który z trzech modeli o MTTF = 1500 h daje najwyższą niezawodność w wymaganym czasie pracy?",
             c("β = 2.5, bo nie ma wczesnych awarii" = "wear", "β = 0.7" = "early", "Wszystkie jednakowo, bo mają ten sam MTTF" = "equal"),
             correct = "early",
-            explanation = "R(3000) wynosi około 0.147 dla β = 0.7, 0.135 dla β = 1 i tylko 0.015 dla β = 2.5. Przy długim okresie pracy zużycie eliminuje prawie cały park, a egzemplarze modelu z malejącym hazardem, które przetrwały start, żyją długo.",
+            explanation = "R(3000) wynosi około 0.147 dla β = 0.7, 0.135 dla β = 1 i tylko 0.015 dla β = 2.5. Przy długim okresie pracy zużycie eliminuje prawie wszystkie wentylatory, a egzemplarze modelu z malejącym hazardem, które przetrwały start, żyją długo.",
             hints = c(wear = "Brak wczesnych awarii pomaga w krótkim okresie pracy. Co dzieje się z hazardem β = 2.5 po 2000 h?", equal = "Wróć do przykładu 7.1: ta sama średnia nie oznacza tego samego R(t).")
           )
         ),
@@ -792,12 +772,16 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
         body = list(
           c(
             "Wentylator w dojrzewalni może zawieść z kilku niezależnych powodów. Wadliwy lut w sterowniku ujawni się zwykle w pierwszych setkach godzin. Przepięcie w sieci może przyjść w dowolnej chwili, niezależnie od wieku. Łożysko wyciera się powoli i jego ryzyko rośnie z każdą godziną. Wentylator działa, dopóki nie zadziała żaden z tych mechanizmów — jego czas życia to najkrótszy z trzech czasów.",
+            "„Awarie losowe” to tylko nazwa: losowe są wszystkie trzy mechanizmy, a tu chodzi o ten, którego hazard jest stały, czyli niezależny od wieku.",
             "Jak z trzech hazardów zrobić jeden? Odpowiedź daje reguła mnożenia dla zdarzeń niezależnych z wykładu 02 i wzór (7.6)."
           ),
-          # PROTOTYP P18: scena trzech zegarów przed wzorem (7.15)
+          # P18: scena trzech zegarów przed wzorem (7.15)
           c7p_get("c7p_18_ui"),
-          risk_formula("R(t)=R_1(t)\\,R_2(t)\\,R_3(t),\\qquad h(t)=h_1(t)+h_2(t)+h_3(t)", num = "7.15",
-            legend = c("R_i(t)" = "niezawodność względem i-tego mechanizmu", "h_i(t)" = "hazard i-tego mechanizmu")),
+          risk_formula("⟦1|R(t)⟧=⟦2|R_1(t)\\,R_2(t)\\,R_3(t)⟧,\\qquad ⟦3|h(t)⟧=⟦4|h_1(t)+h_2(t)+h_3(t)⟧", num = "7.15",
+            notes = list("niezawodność: nie zadziałał żaden mechanizm", "iloczyn niezawodności trzech mechanizmów",
+              "hazard całkowity", "suma hazardów trzech mechanizmów"),
+            note_colors = c("szalwia", "niebo", "terakota", "bursztyn"), above = c(2, 4),
+            legend = c("R_i(t),\\ h_i(t)" = "niezawodność i hazard i-tego mechanizmu")),
           risk_derivation("sumowanie hazardów", c(
             "Czas życia to T = min(T₁, T₂, T₃). Element działa w chwili t wtedy i tylko wtedy, gdy żaden mechanizm jeszcze nie zadziałał, więc przy niezależnych mechanizmach niezawodności się mnożą.",
             "Logarytm iloczynu jest sumą logarytmów, więc ze wzoru (7.6) skumulowane hazardy się sumują. Różniczkując, dostajemy sumę hazardów."
@@ -807,7 +791,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
             "h(t) = H'(t) = h₁(t) + h₂(t) + h₃(t)"
           )),
           "Wzór (7.15) tłumaczy wannę bez żadnej dodatkowej teorii. Wczesne defekty dają składnik malejący, awarie losowe — stały, zużycie — rosnący. Suma najpierw maleje, bo dominuje pierwszy składnik, potem jest prawie płaska, a na końcu rośnie. Każdy składnik z osobna może być Weibullem; suma już nie.",
-          # PROTOTYP P20: jeden Weibull nie zrobi wanny
+          # P20: jeden Weibull nie zrobi wanny
           c7p_get("c7p_20_ui"),
           risk_example("7.9", "Który mechanizm dominuje?",
             problem = "W modelu z widgetu hazardy (w jednostkach względnych) wynoszą: wczesne defekty h₁(t) = 1.2 · e^(-t/350), awarie losowe h₂(t) = 0.12, zużycie h₃(t) = (t/4000)³ przy nasileniu zużycia równym 1. Oblicz trzy składowe i hazard całkowity dla t = 100, 1000 i 3000.",
@@ -819,11 +803,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
             answer = "Na początku dominują wczesne defekty (88% hazardu), w środku — awarie losowe (około 59%), a pod koniec — zużycie (około 78%). Minimum hazardu całkowitego przypada w tym modelu około t ≈ 1310."
           ),
           zycie_try("zacznij od nasilenia zużycia 1 i znajdź na wykresie dno wanny. Następnie ustaw nasilenie 2 i 0.2. Obserwuj, jak zmienia się położenie dna i które ramię wanny reaguje na suwak."),
-          risk_sf_panel("Mechanizmy", "Suma trzech składowych", "c7m_bathtub", legend = TRUE,
-            controls = lc_sf_slider("c7_wear", "Nasilenie zużycia", .2, 2, 1, .1),
-            reads = list(risk_sf_read("bath_t", "Dno wanny"), risk_sf_read("bath_h", "Hazard w dnie")),
-            config = c7_bathtub_config),
-          # PROTOTYP P19: piaskownica wanny w przeglądarce
+          # P19: piaskownica wanny (zastąpiła widget „Suma trzech składowych”)
           c7p_get("c7p_19_ui"),
           zycie_reading(c(
             "Suwak zmienia wyłącznie składową zużycia, więc lewe ramię wanny się nie rusza. Przy nasileniu 1 dno leży około t ≈ 1310, przy nasileniu 2 przesuwa się wcześniej, do około 1160, a przy nasileniu 0.2 — później, do około 1700. Mocniejsze zużycie skraca okres stabilny z prawej strony i podnosi całą prawą część krzywej.",
@@ -857,11 +837,14 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
             "Kierownik utrzymania ruchu formułuje wymaganie: do chwili przeglądu awarii może doznać co najwyżej 10% wentylatorów. W języku funkcji czasu życia to warunek R(t) ≥ 0.90. Zamiast szukać terminu na wykresie metodą prób, możemy odwrócić wzór na niezawodność. W przemyśle taki czas ma własną nazwę."
           ),
           risk_definition("7.10", "Czas życia Bq", c(
-            "Czas życia Bq to chwila, do której zawodzi q procent elementów, czyli rozwiązanie równania F(t) = q/100 albo równoważnie R(t) = 1 - q/100. Najczęściej podaje się B10 — czas, do którego przetrwa 90% egzemplarzy."
+            "Czas życia \\(B_q\\) to chwila, do której zawodzi \\(q\\) procent elementów, czyli rozwiązanie równania \\(F(t) = q/100\\) albo równoważnie \\(R(t) = 1 - q/100\\). Najczęściej podaje się \\(B_{10}\\) — czas, do którego przetrwa 90% egzemplarzy."
           )),
-          risk_formula("t_{R^*}=\\eta\\,\\left(-\\ln R^*\\right)^{1/\\beta}", num = "7.16",
-            legend = c("R^*" = "wymagana niezawodność do chwili przeglądu", "t_{R^*}" = "najpóźniejszy termin przeglądu spełniający wymaganie")),
-          "Wzór (7.16) otrzymujemy, rozwiązując równanie exp[-(t/η)^β] = R* ze wzoru (7.12): logarytmujemy obie strony, mnożymy przez -1 i podnosimy do potęgi 1/β. Dla β = 1 dostajemy t = -MTTF · ln R*, czyli termin w modelu wykładniczym.",
+          lc_note("Skąd litera B?", tags$p("Literę B zwykle odczytuje się od angielskiego bearing, czyli łożysko: miara wywodzi się z norm trwałości łożysk tocznych, gdzie trwałość L10 to czas, który przetrwa 90% łożysk (dziś norma ISO 281), i stamtąd przeszła do całej inżynierii niezawodności. W literaturze niemieckiej spotyka się też odczytanie Brauchbarkeitsdauer, czyli okres przydatności. Statystycznie Bq to po prostu kwantyl rzędu q/100 rozkładu czasu życia.")),
+          "Wymaganie kierownika zapisujemy jako wymaganą niezawodność \\(R^*\\): część wentylatorów, która ma dotrwać do przeglądu. To ta sama informacja co q w definicji 7.10, tylko liczona od strony działających: \\(R^* = 1 - q/100\\), więc dla B10 \\(R^* = 0.90\\). Najpóźniejszy termin przeglądu, który spełnia wymaganie, oznaczamy \\(t_{R^*}\\); jest to dokładnie czas życia Bq. Dla rozkładu Weibulla da się go policzyć wprost.",
+          risk_formula("⟦1|t_{R^*}⟧=B_{100(1-R^*)}=⟦2|\\eta⟧\\,\\left(-\\ln ⟦3|R^*⟧\\right)^{1/⟦4|\\beta⟧}", num = "7.16",
+            notes = list("najpóźniejszy termin przeglądu", "skala Weibulla", "wymagana niezawodność", "kształt Weibulla"),
+            note_colors = c("accent", "niebo", "szalwia", "bursztyn"), above = c(1, 3)),
+          "Wzór (7.16) otrzymujemy, rozwiązując równanie \\(\\exp[-(t/\\eta)^\\beta] = R^*\\) ze wzoru (7.12): logarytmujemy obie strony, mnożymy przez \\(-1\\) i podnosimy do potęgi \\(1/\\beta\\). Dla \\(\\beta = 1\\) dostajemy \\(t_{R^*} = -MTTF \\cdot \\ln R^*\\), czyli termin w modelu wykładniczym.",
           risk_example("7.10", "Termin B10 dla wentylatora",
             problem = "Wentylator ma rozkład Weibulla z β = 2 i η = 1693 h. Wyznacz termin przeglądu, do którego zawiedzie co najwyżej 10% wentylatorów (B10). Powtórz dla 5% oraz dla modelu wykładniczego z MTTF = 1500 h.",
             steps = c(
@@ -871,18 +854,11 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
             ),
             answer = "B10 ≈ 550 h, B5 ≈ 383 h. W modelu wykładniczym o tym samym MTTF B10 wynosi tylko 158 h — ale tam, jak zobaczymy, przegląd z wymianą niczego nie poprawia."
           ),
-          zycie_try("przesuwaj czas do przeglądu i znajdź największą wartość, dla której R(t) nie spada poniżej 0.90. Porównaj ją z wynikiem przykładu 7.10. Potem ustaw 1000 h i odczytaj ryzyko awarii."),
-          risk_sf_panel("Decyzja", "Czy wentylator dotrwa do końca okresu pracy?", "c7m_plan",
-            controls = lc_sf_slider("c7_plan_time", "Czas do przeglądu (h)", 100, 3000, 1000, 50),
-            reads = list(risk_sf_read("plan_r", "R(t)", color = upwr_accent), risk_sf_read("plan_risk", "Ryzyko awarii")),
-            max_height = "300px", full_width = TRUE),
-          # PROTOTYPY P21A i P21B: termin przeglądu
-          c7p_variant("P21A — termin na krzywej R(t)."),
+          zycie_try("przy wymaganiu R* = 0.90 odczytaj termin dla oferty B i porównaj go z wynikiem przykładu 7.10 oraz z terminem dla oferty A. Potem przesuwaj czas do przeglądu, ustaw 1000 h i odczytaj ryzyko awarii; na koniec zmień wymaganie na 0.95 i 0.80."),
+          # P21A: termin przeglądu na krzywej R(t) (zastąpił panel „Decyzja”)
           c7p_get("c7p_21a_ui"),
-          c7p_variant("P21B — ryzyko jako pole pod gęstością przed kreską przeglądu."),
-          c7p_get("c7p_21b_ui"),
           zycie_reading(c(
-            "Suwak ma krok 50 h. Przy 500 h R ≈ 0.916 i wymaganie jest spełnione z zapasem; przy 550 h R ≈ 0.900, o włos poniżej wymagania, bo dokładny termin to 549.5 h. Przy domyślnych 1000 h ryzyko awarii przed przeglądem wynosi około 0.295 — prawie trzy razy więcej, niż dopuszcza kierownik. Przy 1500 h przekracza połowę (0.544).",
+            "Przy R* = 0.90 panel pokazuje termin 550 h dla oferty B (dokładnie 549.5 h, jak w przykładzie 7.10) i tylko 158 h dla oferty A: ta sama średnia, a termin ponad trzy razy krótszy. Przy R* = 0.95 terminy to 383 i 77 h, przy R* = 0.80 — 800 i 335 h. Przy domyślnych 1000 h ryzyko awarii przed przeglądem w ofercie B wynosi około 0.295, prawie trzy razy więcej, niż dopuszcza wymaganie 0.90; przy 1500 h przekracza połowę (0.544).",
             "Zwróć uwagę, jak szybko rośnie ryzyko przy β = 2. Między 500 a 1000 h ryzyko wzrasta z około 0.084 do 0.295, czyli ponad trzykrotnie przy dwukrotnie dłuższym okresie. To bezpośrednia konsekwencja rosnącego hazardu: każda kolejna godzina jest groźniejsza od poprzedniej."
           )
         )
@@ -903,9 +879,10 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
               "Weibull, egzemplarz nowy: R(500) = exp[-(500/1693)²] ≈ 0.916.",
               "Model wykładniczy: z braku pamięci (7.9) oba prawdopodobieństwa są równe e^(-500/1500) ≈ 0.717."
             ),
-            answer = "Przy zużyciu wymiana podnosi szansę przetrwania kolejnych 500 h z 0.647 do 0.916. Przy stałym hazardzie wymiana nie zmienia niczego: 0.717 przed i po."
+            answer = "Przy zużyciu wymiana podnosi szansę przetrwania kolejnych 500 h z 0.647 do 0.916. Przy stałym hazardzie wymiana nie zmienia niczego: 0.717 przed i po. Oba wyniki zobaczysz na wykresie w panelu poniżej."
           ),
-          # PROTOTYP P22: używany a nowy na kolejne 500 h
+          zycie_try("panel startuje od przykładu 7.11. Przełącz zużycie i stały hazard i porównaj wyniki z rozwiązaniem; potem zmieniaj wiek s i sprawdź, kiedy wymiana daje najwięcej, a przy wczesnych defektach — kiedy szkodzi."),
+          # P22: używany a nowy na kolejne 500 h, z wynikiem przykładu 7.11 na wykresie
           c7p_get("c7p_22_ui"),
           risk_check("c7_chk_wymiana",
             "Element ma stały hazard. Co da wymiana sprawnego egzemplarza na nowy po 1000 h pracy?",
@@ -914,7 +891,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
             explanation = "Przy stałym hazardzie niezawodność warunkowa (7.17) nie zależy od wieku s: używany i nowy egzemplarz mają ten sam rozkład dalszego życia. Wymiana kosztuje, a ryzyka nie zmienia.",
             hints = c(helps = "Porównaj wyniki dla modelu wykładniczego w przykładzie 7.11.", worse = "W modelu wykładniczym nie ma wczesnych defektów — hazard jest stały od pierwszej godziny. Ten argument wymagałby hazardu malejącego.")
           ),
-          "Rachunek pokazuje, dlaczego hipoteza o hazardzie musi poprzedzać plan. Jeśli dominującym mechanizmem jest zużycie, wymiana w okolicy B10 realnie obniża ryzyko. Jeśli dominują awarie losowe, lepiej wydać pieniądze na redundancję lub ochronę przed zaburzeniami. Jeśli dominują wczesne defekty, wymiana może wręcz zaszkodzić, bo wprowadza do parku nowe, jeszcze niesprawdzone egzemplarze."
+          "Rachunek pokazuje, dlaczego hipoteza o hazardzie musi poprzedzać plan. Jeśli dominującym mechanizmem jest zużycie, wymiana w okolicy B10 realnie obniża ryzyko. Jeśli dominują awarie losowe, lepiej wydać pieniądze na redundancję lub ochronę przed zaburzeniami. Jeśli dominują wczesne defekty, wymiana może wręcz zaszkodzić, bo wprowadza do hali nowe, jeszcze niesprawdzone egzemplarze."
         )
       )
     ),
@@ -934,12 +911,9 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
           lc_h3("Czas życia, dane i cztery funkcje"),
           "Wykład zaczął się od dwóch wentylatorów o tym samym MTTF (7.1) i różnej niezawodności w horyzoncie 1000 h. Żeby zrozumieć tę różnicę, opisaliśmy czas życia czterema funkcjami: dystrybuantą, niezawodnością i gęstością (7.3) oraz hazardem (7.4), czyli ryzykiem najbliższej chwili dla elementu, który wciąż działa. Skumulowany hazard pozwala przejść od hipotezy o mechanizmie do niezawodności (7.6), a pole pod krzywą niezawodności daje MTTF (7.7). Dane o czasie życia są zwykle cenzorowane i elementów działających nie wolno z nich usuwać; najprostszy szacunek (7.2) wlicza ich czas pracy.",
           lc_h3("Stały hazard i czas oczekiwania"),
-          "Stały hazard wyznacza rozkład wykładniczy (7.8) — ciągłą wersję geometrycznego z wykładu 05 — i jego brak pamięci (7.9), odpowiednik wzoru (5.4). Suma k wykładniczych etapów daje rozkład gamma i Erlanga (7.10), a tożsamość (7.11) łączy czas do k-tego zdarzenia z liczbą zdarzeń Poissona, tak jak wzór (5.7) łączył ujemny dwumianowy z dwumianowym.",
+          "Stały hazard wyznacza rozkład wykładniczy (7.8) — ciągłą wersję geometrycznego z wykładu 05 — i jego brak pamięci (7.9), odpowiednik wzoru (5.4). Suma α wykładniczych etapów daje rozkład gamma i Erlanga (7.10), a tożsamość (7.11) łączy czas do zdarzenia numer α z liczbą zdarzeń Poissona, tak jak wzór (5.7) łączył ujemny dwumianowy z dwumianowym.",
           lc_h3("Starzenie i decyzja o wymianie"),
-          "Część B dodała parametr kształtu. W modelu Weibulla (7.12) kierunek zmiany hazardu (7.13) wyznacza β, a MTTF (7.14) zależy od obu parametrów — dlatego modele o tej samej średniej różnią się niezawodnością w wymaganym czasie pracy. Pełna krzywa wannowa wymaga sumy hazardów kilku mechanizmów (7.15). Plan przeglądu wynika z wymaganej niezawodności (7.16), a o sensie wymiany decyduje niezawodność warunkowa (7.17): przy zużyciu wymiana pomaga, przy stałym hazardzie nic nie zmienia.",
-          # PROTOTYP P23A: domknięcie — karty katalogowe z rozdziału 1 poprawione
-          c7p_variant("P23A — karty katalogowe z rozdziału 1 wracają poprawione."),
-          c7p_get("c7p_23a_ui")
+          "Część B dodała parametr kształtu. W modelu Weibulla (7.12) kierunek zmiany hazardu (7.13) wyznacza β, a MTTF (7.14) zależy od obu parametrów — dlatego modele o tej samej średniej różnią się niezawodnością w wymaganym czasie pracy. Pełna krzywa wannowa wymaga sumy hazardów kilku mechanizmów (7.15). Plan przeglądu wynika z wymaganej niezawodności (7.16), a o sensie wymiany decyduje niezawodność warunkowa (7.17): przy zużyciu wymiana pomaga, przy stałym hazardzie nic nie zmienia."
         )
       ),
       list(
@@ -962,12 +936,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
         ),
         pitfall = "Hazard nie jest prawdopodobieństwem ani gęstością: ma jednostkę „na godzinę”, może być większy od 1, a mało awarii w okolicy 3000 h nie znaczy, że stare egzemplarze są bezpieczne. Malejący hazard całej partii też nie dowodzi, że egzemplarze się poprawiają: wystarczy, że wadliwe sztuki odpadają pierwsze."
       ),
-      list(id = "lista", title = "Pięć pytań", bullets = c("Co rozpoczyna i kończy czas życia?", "Jaki jest wspólny czas pracy?", "Czy obserwacje działające są cenzorowane?", "Czy hazard jest stały, rośnie czy maleje?", "Jak wynik zmienia decyzję utrzymaniową?"),
-        # PROTOTYP P23B: domknięcie — pięć pytań z odpowiedziami dla wentylatora
-        body = list(
-          c7p_variant("P23B — pięć pytań z odpowiedziami dla wentylatora Bananpolu."),
-          c7p_get("c7p_23b_ui")
-        ), widget = risk_assessment_ui("c7", zycie_quiz, zycie_exercises)),
+      list(id = "lista", title = "Pięć pytań", bullets = c("Co rozpoczyna i kończy czas życia?", "Jaki jest wspólny czas pracy?", "Czy obserwacje działające są cenzorowane?", "Czy hazard jest stały, rośnie czy maleje?", "Jak wynik zmienia decyzję utrzymaniową?"), widget = risk_assessment_ui("c7", zycie_quiz, zycie_exercises)),
       list(id = "most", title = "Co dalej", text = "Dotąd badaliśmy pojedynczy element. W następnym wykładzie połączymy funkcje niezawodności R_i(t) kilku elementów w niezawodność całego systemu — i okaże się, że wynik zależy nie tylko od elementów, ale i od architektury.")
     )
   )

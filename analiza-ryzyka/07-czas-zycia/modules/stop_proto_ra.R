@@ -71,7 +71,7 @@ c7p1_frames <- list(
     text = "Dział zakupów porównuje dwie oferty. Obie karty katalogowe podają ten sam średni czas do awarii.",
     read = "MTTF: 1500 h w obu ofertach"),
   list(name = "Sto wentylatorów",
-    text = "Z każdej oferty uruchamiamy sto wentylatorów. Linia to czas pracy jednego egzemplarza, kreska na końcu to awaria.",
+    text = "W hali uruchamiamy jednocześnie sto nowych wentylatorów każdej oferty; zepsutego nikt nie wymienia, więc każda linia to jeden czas życia. Kreska na końcu linii to awaria.",
     read = NULL),
   list(name = "Od najkrótszej",
     text = "Te same linie ułożone od najkrócej do najdłużej żyjącego. Oferta A ma wiele bardzo krótkich i kilka bardzo długich żyć; oferta B trzyma się środka.",

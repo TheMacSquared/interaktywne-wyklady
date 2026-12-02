@@ -9,8 +9,6 @@
 #                po 1000 h → zegar od zera → to samo dla parku, który się zużywa.
 #                Liczby: 143 z 200 i 74 ze 103 (0.72); oferta B: 92 ze 141 (0.65)
 #                wobec 183 z 200 (0.92), jak w przykładach 7.5 i 7.11.
-#   c7p_17b_ui — Piaskownica „Trzy parki, jedna średnia” (P17B): scena parki
-#                (modules/proto_re.js), modele z przykładu 7.8.
 # Wymaga: stop_proto_common.R.
 
 c7pe_css <- tags$style(HTML("
@@ -43,7 +41,7 @@ c7p_7_ui <- tagList(c7pe_css,
       models = list(a = list(beta = 1, eta = c7p_mttf), b = list(beta = c7p_beta, eta = c7p_eta))),
     tags$div(class = "c7p-nav",
       c7pe_slider("c7p7_t", "Początek okna t", 0, 3600, 1000, 100, suffix = " h"),
-      c7p_seg("model", "Park", c("oferta A" = "a", "oferta B" = "b"))),
+      c7p_seg("model", "Hala", c("oferta A" = "a", "oferta B" = "b"))),
     tags$div(class = "c7pe-reads",
       lc_readout("\\(F(t)\\): zawiodło przed t", c7p_out("before")),
       lc_readout("\\(R(t)\\): działa w chwili t", c7p_out("surv")),
@@ -51,7 +49,7 @@ c7p_7_ui <- tagList(c7pe_css,
       lc_readout("\\(h(t)\\): awarie w oknie na działające", c7p_out("alive"), color = upwr_accent)),
     c7p_out("stage"),
     tags$p(class = "c7p-caption",
-      "Linia to jeden wentylator, od najkrócej do najdłużej żyjącego. Klamry po prawej dzielą park na \\(F(t)\\) i \\(R(t)\\). Linie w kolorze akcentu kończą się w oknie \\(\\Delta t = 300\\) h. Te same awarie podzielone przez wszystkie nowe wentylatory dają gęstość, a podzielone przez działające w chwili t dają hazard; obie liczby są w przeliczeniu na godzinę.")))
+      "Linia to jeden wentylator, od najkrócej do najdłużej żyjącego. Klamry po prawej dzielą wentylatory na \\(F(t)\\) i \\(R(t)\\). Linie w kolorze akcentu kończą się w oknie \\(\\Delta t = 300\\) h. Te same awarie podzielone przez wszystkie nowe wentylatory dają gęstość, a podzielone przez działające w chwili t dają hazard; obie liczby są w przeliczeniu na godzinę.")))
 
 # ============================================================================
 # Park w kadrach R: linie od najkrótszej (góra) do najdłuższej (dół), więc obwiednia
@@ -108,7 +106,7 @@ c7p9_svg <- function(step) {
 
 c7p9_frames <- list(
   list(name = "Sto linii życia",
-    text = "Park stu wentylatorów oferty A z rozdziału 1: linia to czas pracy jednego egzemplarza, od najkrótszej do najdłuższej.",
+    text = "Sto wentylatorów oferty A z rozdziału 1: linia to czas pracy jednego egzemplarza, od najkrótszej do najdłuższej.",
     read = NULL),
   list(name = "Obwiednia",
     text = "W każdej chwili t liczymy linie, które sięgają dalej. Ich udział to R(t), a brzeg zamalowanego obszaru to krzywa niezawodności.",
@@ -155,29 +153,29 @@ c7p11_svg <- function(step) {
     paste0(c7pe_park(rest, cls, dim = rest <= c7p11_u), axis("dalszy czas pracy ocalałych (h)"),
       c7pe_rcurve(pars[1], pars[2], "c7pe-ghost"),
       c7p_vmark(c7pe_x(c7p11_u), c7pe_top - 12, c7pe_base, "+500 h"),
-      sprintf('<text class="c7p-subtle" x="%g" y="%g" font-size="13" text-anchor="end">przerywana linia: brzeg nowego parku</text>', c7pe_x0 + c7pe_w, c7pe_top + 4))
+      sprintf('<text class="c7p-subtle" x="%g" y="%g" font-size="13" text-anchor="end">przerywana linia: brzeg dla nowych wentylatorów</text>', c7pe_x0 + c7pe_w, c7pe_top + 4))
   }
-  aria <- c(sprintf("Nowy park 200 wentylatorów: po 500 godzinach działa %d.", cnt[["new"]]),
+  aria <- c(sprintf("Nowa hala, 200 wentylatorów: po 500 godzinach działa %d.", cnt[["new"]]),
     sprintf("Po 1000 godzinach działa %d z 200 wentylatorów.", cnt[["alive"]]),
-    sprintf("Ocalali z zegarem od zera: kolejne 500 godzin przetrwa %d ze %d; kształt jak w nowym parku.", cnt[["later"]], cnt[["alive"]]),
-    sprintf("Park, który się zużywa: kolejne 500 godzin przetrwa %d ze %d ocalałych, mniej niż w nowym parku.", cnt[["later"]], cnt[["alive"]]))[step]
+    sprintf("Ocalali z zegarem od zera: kolejne 500 godzin przetrwa %d ze %d; kształt jak w nowej hali.", cnt[["later"]], cnt[["alive"]]),
+    sprintf("Wentylatory, które się zużywają: kolejne 500 godzin przetrwa %d ze %d ocalałych, mniej niż w nowej hali.", cnt[["later"]], cnt[["alive"]]))[step]
   c7p_svg(860, c7pe_base + 44, aria, body)
 }
 
 c7p11_frames <- local({
   a <- c7p11_cnt$a; b <- c7p11_cnt$b
   list(
-    list(name = "Nowy park",
+    list(name = "Nowa hala",
       text = "Dwieście nowych wentylatorów o stałym hazardzie (oferta A). Zapamiętaj kształt brzegu i udział tych, które przetrwają pierwsze 500 h.",
       read = sprintf("pierwsze 500 h przetrwa %d z 200 = %s", a[["new"]], c7p_num(a[["new"]] / 200, 2))),
     list(name = "Po 1000 h",
-      text = "Mija 1000 h. Część parku zawiodła; zostają ci, którzy wciąż działają.",
+      text = "Mija 1000 h. Część wentylatorów zawiodła; zostają ci, którzy wciąż działają.",
       read = sprintf("po 1000 h działa %d z 200", a[["alive"]])),
     list(name = "Zegar od zera",
-      text = "Bierzemy tylko ocalałych i liczymy im czas od nowa. Brzeg ma ten sam kształt co w nowym parku: wiek niczego nie zmienił.",
+      text = "Bierzemy tylko ocalałych i liczymy im czas od nowa. Brzeg ma ten sam kształt co w nowej hali: wiek niczego nie zmienił.",
       read = sprintf("kolejne 500 h przetrwa %d ze %d = %s", a[["later"]], a[["alive"]], c7p11_frac("a"))),
-    list(name = "Park, który się zużywa",
-      text = "To samo dla oferty B, w której hazard rośnie. Ocaleli po 1000 h wypadają poniżej brzegu nowego parku: ten park pamięta swój wiek.",
+    list(name = "Zużywające się wentylatory",
+      text = "To samo dla oferty B, w której hazard rośnie. Ocaleli po 1000 h wypadają poniżej brzegu nowej hali: te wentylatory pamiętają swój wiek.",
       read = sprintf("kolejne 500 h przetrwa %d ze %d = %s; nowych: %d z 200 = %s", b[["later"]], b[["alive"]], c7p11_frac("b"),
         b[["new"]], c7p_num(b[["new"]] / 200, 2)))
   )
@@ -185,22 +183,3 @@ c7p11_frames <- local({
 
 c7p_11_ui <- tagList(c7pe_css,
   c7p_frames_ui("P11", "pojęcie", "Ocalali wyglądają jak nowi", c7p11_frames, c7p11_svg))
-
-# ============================================================================
-# P17B — PIASKOWNICA „TRZY PARKI, JEDNA ŚREDNIA”
-# ============================================================================
-
-c7p17b_shapes <- c(0.7, 1, 2.5)
-c7p17b_scales <- c7p_mttf / gamma(1 + 1 / c7p17b_shapes)   # 1185, 1500, 1691 h (przykład 7.8)
-
-c7p_17b_ui <- tagList(c7pe_css,
-  c7p_scene_ui("P17B", "piaskownica", "Trzy parki, jedna średnia", "parki",
-    list(n = 100, tmax = 3600, models = list(
-      list(beta = 0.7, eta = c7p17b_scales[1], cls = "c", name = "β = 0.7, hazard maleje", short = "β = 0.7"),
-      list(beta = 1, eta = c7p17b_scales[2], cls = "a", name = "β = 1, hazard stały", short = "β = 1"),
-      list(beta = 2.5, eta = c7p17b_scales[3], cls = "b", name = "β = 2.5, hazard rośnie", short = "β = 2.5"))),
-    tags$div(class = "c7p-nav", c7pe_slider("c7p17b_t", "Wymagany czas pracy", 100, 3500, 1000, 50, suffix = " h")),
-    c7p_out("stage"),
-    tags$p(class = "c7p-read", c7p_out("read")),
-    tags$p(class = "c7p-caption",
-      "Każdy park ma sto wentylatorów i średni czas życia 1500 h, więc zamalowane pola są równe. Kreska wymaganego czasu pracy odcina z każdego inną liczbę linii.")))

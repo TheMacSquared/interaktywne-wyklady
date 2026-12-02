@@ -200,7 +200,7 @@ c7pb_svg <- function() {
   bottom <- top + length(c7pb_calc) * rowh
   ticks <- seq(0, xmax, 1000)
   c7p_svg(860, bottom + 30,
-    sprintf("Trzy parki po %d wentylatorów o średnim czasie życia 1500 godzin, badanie przerwane po 1200 godzinach. Szacunek jeden przez lambda z daszkiem: około %s, %s i %s godzin.",
+    sprintf("Trzy hale po %d wentylatorów o średnim czasie życia 1500 godzin, badanie przerwane po 1200 godzinach. Szacunek jeden przez lambda z daszkiem: około %s, %s i %s godzin.",
       c7pb_n, c7p_num(c7pb_est[[1]], 0), c7p_num(c7pb_est[[2]], 0), c7p_num(c7pb_est[[3]], 0)),
     sprintf('<line class="c7p-limit" x1="%.1f" x2="%.1f" y1="%g" y2="%g"/><text class="c7p-mono" x="%.1f" y="%g" font-size="13" text-anchor="end">koniec badania 1200 h</text>',
       x(c7pc_end), x(c7pc_end), top - 8, bottom - 12, x(c7pc_end) - 6, top - 14),
@@ -213,7 +213,7 @@ c7pb_svg <- function() {
 
 c7p_bias_ui <- figure_panel("Galeria", title = "Kiedy szacunek \\(1/\\hat\\lambda\\) trafia, a kiedy nie", width_mode = "wide",
   c7pc_css, c7p_css, c7pb_css, c7pb_svg(),
-  tags$p("Trzy parki po 40 wentylatorów mają ten sam średni czas życia, 1500 h, i to samo badanie przerwane po 1200 h. Pełna linia to czas pracy widziany w badaniu, przerywana to dalsze życie, którego badanie nie widzi. Niebieski znacznik pokazuje szacunek \\(1/\\hat\\lambda\\) ze wzoru (7.2)."))
+  tags$p("Trzy hale po 40 wentylatorów mają ten sam średni czas życia, 1500 h, i to samo badanie przerwane po 1200 h. Pełna linia to czas pracy widziany w badaniu, przerywana to dalsze życie, którego badanie nie widzi. Niebieski znacznik pokazuje szacunek \\(1/\\hat\\lambda\\) ze wzoru (7.2)."))
 
 # ============================================================================
 # P5 — POJĘCIE „ŁĄCZNY CZAS PRACY”

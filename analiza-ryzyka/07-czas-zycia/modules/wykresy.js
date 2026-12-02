@@ -6,10 +6,6 @@
 //   c7m_functions  — f(t), F(t), R(t), h(t) rozkładu wykładniczego ze wspólną linią czasu
 //   c7m_exp        — R(t) przy stałym hazardzie, sterowane MTTF
 //   c7m_gamma      — Gęstość gamma o kształcie k
-//   c7m_weibull    — R(t) i hazard Weibulla na dwóch wykresach
-//   c7m_same_mean  — Trzy modele Weibulla o tym samym MTTF (skale z R)
-//   c7m_bathtub    — Krzywa wannowa: trzy składowe i suma (dno wanny z R)
-//   c7m_plan       — Termin przeglądu na krzywej R(t)
 //
 // Przedrostek c7m_ odróżnia je od rycin prototypów punktów stop (modules/proto_*.js),
 // które mają już nazwy c7_gamma i c7_weibull.
@@ -133,90 +129,9 @@
     }
   };
 
-  // R(t) u góry, hazard na dole (tak opisuje je tekst). Oś hazardu jest stała
-  // (0–0.004 na godzinę): suwaki zmieniają krzywą, nie skalę; krzywa ponad osią jest ucięta.
-  figures.c7m_weibull = {
-    draw: function (v, P, k, state, vals) {
-      var beta = Number(vals.c7_beta), eta = Number(vals.c7_eta), cols = R.cat(2);
-      var mission = { type: "vline", x: 1000, color: P.ref, width: 1.4, dash: DASH };
-      if (k === 0) {
-        return { x: [0, 5000], y: [0, 1], alignLeft: true,
-          layers: [mission,
-                   { type: "line", data: R.curve(function (t) { return R.weibull(t, beta, eta).reliability; }, 1, 5000, 500), color: cols[0], width: 2.3 },
-                   { type: "point", x: 1000, y: R.weibull(1000, beta, eta).reliability, color: cols[0], size: 11 }],
-          xName: "", yName: "", aria: "Krzywa niezawodności Weibulla sterowana parametrami beta i eta." };
-      }
-      return { x: [0, 5000], y: [0, 0.004], alignLeft: true,
-        layers: [mission,
-                 { type: "line", data: R.curve(function (t) { return R.weibull(t, beta, eta).hazard; }, 1, 5000, 500), color: cols[1], width: 2.3 }],
-        xName: "Czas (h)", yName: "", aria: "Krzywa hazardu Weibulla sterowana parametrami beta i eta." };
-    },
-    update: function (el) {
-      var beta = num(el, "c7_beta"), eta = num(el, "c7_eta");
-      S.setValue(el, "weib_dir", beta < 1 ? "maleje" : beta > 1 ? "rośnie" : "stały");
-      S.setValue(el, "weib_r", R.fmtP(R.weibull(1000, beta, eta).reliability));
-    }
-  };
-
-  figures.c7m_same_mean = {
-    draw: function (v, P, k, state) {
-      var t = Number(v), cfg = state.config, cols = R.cat(3), layers = [];
-      cfg.shapes.forEach(function (b, i) {
-        layers.push({ type: "line", data: R.curve(function (x) { return R.weibull(x, b, cfg.scales[i]).reliability; }, 0, 3500, 400), color: cols[i], width: 2.2 });
-      });
-      layers.push({ type: "vline", x: t, color: P.ref, width: 1.4, dash: DASH });
-      cfg.shapes.forEach(function (b, i) { layers.push({ type: "point", x: t, y: R.weibull(t, b, cfg.scales[i]).reliability, color: cols[i], size: 11 }); });
-      return { x: [0, 3500], y: [0, 1], layers: layers,
-        legend: cfg.shapes.map(function (b, i) { return { color: cols[i], text: "β=" + b }; }),
-        xName: "Czas (h)", yName: "R(t)", aria: "Trzy krzywe Weibulla o tym samym średnim czasie życia i różnych kształtach." };
-    },
-    // Trzy wartości R(t) na linii wymaganego czasu pracy, w kolorach krzywych (przykład 7.8).
-    update: function (el, state, v) {
-      var cfg = state.config;
-      cfg.shapes.forEach(function (b, i) { S.setValue(el, "same_r" + (i + 1), R.fmtP(R.weibull(Number(v), b, cfg.scales[i]).reliability)); });
-    }
-  };
-
   // Stała oś Y: suwak podnosi prawe ramię (przy dużym nasileniu wychodzi ponad oś),
   // lewe stoi w miejscu. Punkt i przerywana kreska: dno wanny.
-  figures.c7m_bathtub = {
-    draw: function (v, P, k, state) {
-      var wear = Number(v), cfg = state.config, cols = R.cat(4), bottom = cfg.bottom[sliderIndex(v, cfg.min, cfg.step)];
-      var parts = [["Wczesne defekty", "early"], ["Losowe awarie", "stable"], ["Zużycie", "wear"], ["Suma", "total"]];
-      var layers = parts.map(function (p, i) {
-        return { type: "line", data: R.curve(function (t) { return bathtub(t, wear)[p[1]]; }, 1, 4000, 500), color: cols[i], width: p[1] === "total" ? 2.9 : 1.6 };
-      });
-      layers.push({ type: "vline", x: bottom.t, from: 0, to: bottom.h, color: P.ink, width: 1.4, dash: DASH });
-      layers.push({ type: "point", x: bottom.t, y: bottom.h, color: P.accent, size: 11 });
-      return { x: [0, 4000], y: [0, 1.4], layers: layers,
-        legend: parts.map(function (p, i) { return { color: cols[i], text: p[0] }; }),
-        xName: "Czas", yName: "Względny hazard", aria: "Krzywa hazardu w kształcie wanny i jej trzy składowe." };
-    },
-    update: function (el, state, v) {
-      var cfg = state.config, bottom = cfg.bottom[sliderIndex(v, cfg.min, cfg.step)];
-      S.setValue(el, "bath_t", bottom.t_text); S.setValue(el, "bath_h", bottom.h_text);
-    }
-  };
-
   // R(t) modelu Weibulla (β = 2, η = 1693 h), wymaganie R = 0.90 i wybrany termin;
   // odcinek w kolorze akcentu to ryzyko awarii 1 − R(t).
-  figures.c7m_plan = {
-    draw: function (v, P) {
-      var t = Number(v), rel = function (x) { return R.weibull(x, 2, 1693).reliability; }, now = rel(t);
-      return { x: [0, 3000], y: [0, 1],
-        layers: [{ type: "segment", from: [t, now], to: [t, 1], color: P.accent, width: 6 },
-                 { type: "line", data: [[0, 0.9], [3000, 0.9]], color: P.ref, width: 1.8, dash: DOT },
-                 { type: "line", data: R.curve(rel, 0, 3000, 400), color: P.secondary, width: 2.4 },
-                 { type: "vline", x: t, from: 0, to: now, color: P.ink, width: 1.4, dash: DASH },
-                 { type: "point", x: t, y: now, color: P.accent, size: 11 }],
-        xName: "Czas do przeglądu (h)", yName: "R(t)",
-        aria: "Krzywa niezawodności Weibulla z wybranym terminem przeglądu, wymaganiem 0.90 i odcinkiem ryzyka awarii przed przeglądem." };
-    },
-    update: function (el, state, v) {
-      var r = R.weibull(Number(v), 2, 1693).reliability;
-      S.setValue(el, "plan_r", R.fmtP(r)); S.setValue(el, "plan_risk", R.fmtP(1 - r));
-    }
-  };
-
   S.register(figures);
 })();

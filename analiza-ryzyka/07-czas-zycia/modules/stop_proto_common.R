@@ -31,10 +31,11 @@ c7p_q <- function(u, beta, eta) eta * (-log(1 - u))^(1 / beta)
 # Park n wentylatorów: czasy życia = kwantyle (i − 0.5)/n, rosnąco.
 c7p_park <- function(n, beta, eta) c7p_q((seq_len(n) - 0.5) / n, beta, eta)
 
-# Punkty stop przyjęte do wykładu (część A, rozdziały 1–4; decyzje 2026-11-24).
+# Punkty stop przyjęte do wykładu (część A, rozdziały 1–4; decyzje 2026-11-24;
+# P15–P22, P25A–P27, P29A i P30–P33 przyjęte 2026-12-02; P23A/P23B odrzucone).
 # P1 stoi po głosowaniu, z pary P2 został P2B, P6 usunięty. Część B (P15–P23) czeka w
 # KOLEJKA-ZATWIERDZANIA.md.
-c7p_accepted <- c(paste0("P", c(1, 3:5, 7:14, 24)), "P2B")
+c7p_accepted <- c(paste0("P", c(1, 3:5, 7:15, 17:20, 22, 24, 26, 27, 30:33)), "P2B", "P16A", "P21A", "P25A", "P29A")
 
 # Panel punktu stop. Prototyp ma złotą plakietkę „Prototyp P4 · piaskownica”;
 # przyjęty (c7p_accepted) jest zwykłą figurą z etykietą rodzaju.

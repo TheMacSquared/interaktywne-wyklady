@@ -8,8 +8,6 @@
 #                mechanizmy z przykładu 7.9 jako trzy zegary; psuje ten, który
 #                zadzwoni pierwszy. Skala czasu: hazardy względne z przykładu
 #                podzielone przez 1000 na godzinę (założenie sceny, bez liczb na obrazie).
-#   c7p_23a_ui — Domknięcie „Karty katalogowe, wersja poprawiona” (P23A): statyczne.
-#   c7p_23b_ui — Domknięcie „Pięć pytań o wentylator” (P23B): statyczne.
 # Wymaga: stop_proto_common.R.
 
 c7pi_css <- tags$style(HTML("
@@ -197,56 +195,3 @@ c7p18_frames <- list(
 
 c7p_18_ui <- tagList(c7pi_css,
   c7p_frames_ui("P18", "scena", "Trzy zegary jednego wentylatora", c7p18_frames, c7p18_svg))
-
-# ============================================================================
-# P23A — DOMKNIĘCIE „KARTY KATALOGOWE, WERSJA POPRAWIONA”
-# ============================================================================
-
-c7p23_p <- function(x) formatC(x, format = "f", digits = 3)
-c7p23_row <- function(label, value, src = NULL) tagList(tags$dt(label),
-  tags$dd(value, if (!is.null(src)) tags$span(class = "c7pi-src", src)))
-
-c7p23_card <- function(name, color, mttf, beta, eta, hazard, hazard_src, verdict) {
-  used <- c7p_R(1500, beta, eta) / c7p_R(1000, beta, eta)
-  tags$section(class = "c7pi-card", style = paste0("--c7pi-color:", color),
-    tags$p(class = "c7pi-kicker", "KARTA KATALOGOWA, WERSJA POPRAWIONA"),
-    tags$h4(name),
-    tags$p(class = "c7pi-old", tags$s(paste0("MTTF ", mttf, " h")), " — sama średnia nie wystarcza"),
-    tags$dl(class = "c7pi-rows",
-      c7p23_row("Hazard", hazard, hazard_src),
-      c7p23_row("R(1000 h)", c7p23_p(c7p_R(1000, beta, eta)), "(7.12)"),
-      c7p23_row("R(3000 h)", c7p23_p(c7p_R(3000, beta, eta)), "(7.12)"),
-      c7p23_row("B10", paste(round(eta * (-log(0.9))^(1 / beta)), "h"), "(7.16)"),
-      c7p23_row("Używany (1000 h): +500 h", c7p23_p(used), "(7.17)"),
-      c7p23_row("Nowy: +500 h", c7p23_p(c7p_R(500, beta, eta)), "(7.12)")),
-    tags$p(class = "c7pi-verdict", tags$strong("Wymiana profilaktyczna:"), " ", verdict))
-}
-
-c7p_23a_ui <- c7p_panel("P23A", "domknięcie", "Karty katalogowe, wersja poprawiona", c7pi_css,
-  tags$div(class = "c7pi-cards",
-    c7p23_card("Wentylator A", "var(--upwr-cat-niebo)", "1500", 1, c7p_mttf, "stały", "(7.8)",
-      "nic nie zmienia; lepiej wydać na redundancję."),
-    c7p23_card("Wentylator B", "var(--upwr-cat-bursztyn)", "1500", c7p_beta, c7p_eta, "rośnie", "(7.13)",
-      "pomaga; termin przed B10.")),
-  lc_caption("Dwie karty z rozdziału 1. Średnie są prawie równe, a każda z pozostałych liczb jest inna; o wyborze decyduje wymagany czas pracy i mechanizm awarii."))
-
-# ============================================================================
-# P23B — DOMKNIĘCIE „PIĘĆ PYTAŃ O WENTYLATOR”
-# ============================================================================
-
-c7p23_q <- function(num, ask, ...) tags$div(class = "c7pi-q",
-  tags$span(class = "c7pi-q-num", num), tags$span(class = "c7pi-q-ask", ask), tags$span(class = "c7pi-q-ans", ...))
-
-c7p_23b_ui <- c7p_panel("P23B", "domknięcie", "Pięć pytań o wentylator Bananpolu", c7pi_css,
-  tags$div(
-    c7p23_q("1", "Co rozpoczyna i kończy czas życia?",
-      "Montaż wentylatora i pierwsza awaria; zegar liczy godziny pracy (definicja 7.1)."),
-    c7p23_q("2", "Jaki jest wspólny czas pracy?",
-      "1000 h do planowego przeglądu: R(1000 h) = 0.513 dla oferty A i 0.705 dla oferty B."),
-    c7p23_q("3", "Czy obserwacje działające są cenzorowane?",
-      "Tak: po 1200 h działały 4 z 8. Szacunek z ich godzinami pracy to 1812.5 h, średnia z samych awarii 612.5 h (7.2)."),
-    c7p23_q("4", "Czy hazard jest stały, rośnie czy maleje?",
-      "Oferta A: stały, bez pamięci (7.9). Oferta B: rośnie, β = 2 (7.13). Pełna wanna to suma trzech mechanizmów (7.15)."),
-    c7p23_q("5", "Jak wynik zmienia decyzję utrzymaniową?",
-      "Oferta B: przegląd z wymianą przed 550 h utrzymuje R ≥ 0.90 (7.16). Oferta A: wymiana sprawnego egzemplarza niczego nie zmienia (7.17).")),
-  width_mode = "text")

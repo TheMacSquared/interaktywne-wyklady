@@ -48,7 +48,7 @@ source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 # Prototypy punktów stop (PUNKTY-STOP-PROPOZYCJA.md): wspólne narzędzia, potem
 # pliki grup; block.R wpina obiekty przez c7p_get().
 source(file.path(app_dir, "modules", "stop_proto_common.R"), local = TRUE)
-.proto_groups <- c("ra", "rb", "rc", "rd", "re", "rf", "rg", "rh", "ri")
+.proto_groups <- c("ra", "rb", "rc", "rd", "re", "rf", "rg", "rh", "ri", "rj", "rk", "rl", "rm", "rn", "ro")
 for (.f in .proto_groups) {
   source(file.path(app_dir, "modules", paste0("stop_proto_", .f, ".R")), local = TRUE)
 }
@@ -82,6 +82,6 @@ ui <- lecture_page(
     includeScript(file.path(project_root, "R", "risk_figures.js")),
     includeScript(file.path(app_dir, "modules", "wykresy.js")),
     # Grupy rc i ri mają tylko kadry policzone w R (bez pliku JS).
-    lapply(c("ra", "rb", "rd", "re", "rf", "rg", "rh"), function(f) includeScript(file.path(app_dir, "modules", paste0("proto_", f, ".js"))))
+    lapply(c("ra", "rb", "rd", "re", "rf", "rg", "rh", "rj"), function(f) includeScript(file.path(app_dir, "modules", paste0("proto_", f, ".js"))))
   )
 )

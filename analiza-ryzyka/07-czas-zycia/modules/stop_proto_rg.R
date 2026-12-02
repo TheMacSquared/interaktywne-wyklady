@@ -36,7 +36,7 @@ c7p_13_ui <- tagList(c7p13_css,
       c7p_seg("model", "Model", c("ukryty" = "off", "pokazany" = "on"))),
     tags$p(class = "c7p-read", c7p_out("model")),
     tags$p(class = "c7p-caption",
-      "Magazynier zaczyna okres z trzema zapasowymi wentylatorami. Kreska to awaria w hali i wydanie jednego wentylatora; trzecia kreska opróżnia magazyn. Dostawa przychodzi po 1000 h: czerwona kropka oznacza okres, w którym zapas skończył się wcześniej.")))
+      "Magazynier zaczyna okres z trzema zapasowymi wentylatorami. Kreska to awaria na stanowisku i wydanie jednego wentylatora na wymianę; trzecia kreska opróżnia magazyn. Dostawa przychodzi po 1000 h: czerwona kropka oznacza okres, w którym zapas skończył się wcześniej.")))
 
 # ============================================================================
 # P24 — SCENA „WENTYLATOR ZA WENTYLATOREM” (rozkład wykładniczy, przed definicją 7.7)

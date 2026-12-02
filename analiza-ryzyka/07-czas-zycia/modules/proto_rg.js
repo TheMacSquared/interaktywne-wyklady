@@ -103,7 +103,7 @@
           ui.set("n", String(N));
           ui.set("ok", ok + " z " + N + " = " + U.fmt(ok / N, 3));
           ui.set("mean", U.fmtH(total / N));
-          ui.set("model", model === "on" ? tx("model", "Model (Erlang, k = 3): zapas wystarczy z prawdopodobieństwem ") + U.fmtP(cfg.p) +
+          ui.set("model", model === "on" ? tx("model", "Model (Erlang, α = 3): zapas wystarczy z prawdopodobieństwem ") + U.fmtP(cfg.p) +
             tx("model2", ", średni czas do trzeciej awarii ") + cfg.k * cfg.gap + " h." : "");
         }
       };

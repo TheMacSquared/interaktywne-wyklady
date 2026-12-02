@@ -1,12 +1,12 @@
-// Prototypy punktów stop wykładu 07, grupa rf: ryciny lcSF dla P14, P16A, P16B, P17A.
+// Prototypy punktów stop wykładu 07, grupa rf: ryciny lcSF dla P14, P16A, P17.
 // Liczby: window.lcDist (gamma) i lcC7.util (Weibull). Kontenery w R: lc_sf_figure()
 // w stop_proto_rf.R.
 //
 //   c7_gamma   — P14: gęstość gamma(k, skala 500 h) z suwaka, pole od 1000 h, kreska
 //                k = 1 (wykładniczy), kreska średniej 500·k, stałe osie.
 //   c7_weibull — P16A: R(t) (wykres 1) i h(t) (wykres 2) Weibulla z suwaków β i η.
-//   c7_rodzina — P16B: cztery kształty β przy η = 1693 h, R(t) i h(t), bez kontrolek.
-//   c7_ranking — P17A: trzy modele o MTTF 1500 h, pasek „kto prowadzi”, suwak wymaganego czasu pracy.
+//   c7_ranking — P17: trzy modele o MTTF 1500 h, suwak wymaganego czasu pracy; przełącznik widoku:
+//                krzywe R(t) z paskiem „kto prowadzi” albo linie życia trzech hal po 100 wentylatorów.
 (function () {
   "use strict";
   var C = window.lcCharts, S = window.lcSF, Z = window.lcC7, D = window.lcDist;
@@ -45,7 +45,7 @@
         var ym = dens(m);
         return {
           x: [0, 6000], y: [0, 0.0021], xLabelEvery: 1000,
-          xName: "Czas do k-tej awarii (h)", yName: "Gęstość (1/h)",
+          xName: "Czas do awarii numer α (h)", yName: "Gęstość (1/h)",
           layers: [
             { type: "line", data: U.fcurve(dens, 1000, 6000, 250), color: P.secondary, width: 0, fill: P.secondary, fillAlpha: 0.25 },
             { type: "line", data: U.fcurve(function (t) { return D.dgamma(t, 1, 500); }, 5, 6000, 250), color: P.ref, width: 1.6, dash: [5, 4] },
@@ -55,11 +55,11 @@
             { type: "text", x: 1000, y: "top", text: "1000 h", color: P.ink, align: "left", mono: true }
           ],
           legend: [
-            { text: "gęstość dla k z suwaka", color: P.secondary },
-            { text: "k = 1 (wykładniczy)", color: P.ref, dash: true },
+            { text: "gęstość dla α z suwaka", color: P.secondary },
+            { text: "α = 1 (wykładniczy)", color: P.ref, dash: true },
             { text: "zapas wystarczy na 1000 h", color: P.secondary, box: true }
           ],
-          aria: "Gęstość czasu do k-tej awarii dla k = " + kk + " z kreską 1000 godzin."
+          aria: "Gęstość rozkładu gamma dla α = " + kk + " z kreską 1000 godzin."
         };
       },
       update: function (root, state) {
@@ -123,40 +123,6 @@
       }
     },
 
-    c7_rodzina: {
-      draw: function (v, P, k) {
-        var eta = 1693, e1 = Math.exp(-1), X = [0, 5000], top = 0.0036;
-        var models = [
-          { beta: 0.5, color: P.terakota, text: "β = 0.5: hazard maleje (wczesne defekty)" },
-          { beta: 1, color: P.niebo, text: "β = 1: hazard stały" },
-          { beta: 2, color: P.bursztyn, text: "β = 2: hazard rośnie liniowo" },
-          { beta: 4, color: P.secondary, text: "β = 4: hazard rośnie coraz szybciej" }
-        ];
-        if (k === 0) {
-          var rl = models.map(function (m) {
-            return { type: "line", data: U.fcurve(function (t) { return U.wR(t, m.beta, eta); }, X[0], X[1]), color: m.color, width: 2.4 };
-          });
-          rl.push({ type: "point", x: eta, y: e1, color: P.ink, size: 12 });
-          rl.push({ type: "text", x: eta, y: e1, text: "t = η: R = 0.37", color: P.soft, align: "left", halo: true });
-          return {
-            x: X, y: [0, 1], xLabelEvery: 1000, alignLeft: true,
-            xName: "Czas pracy (h)", yName: "R(t)",
-            layers: rl,
-            legend: models.map(function (m) { return { text: m.text, color: m.color }; }),
-            aria: "Cztery krzywe niezawodności Weibulla przy skali 1693 godzin, przecinające się w punkcie 0.37."
-          };
-        }
-        return {
-          x: X, y: [0, 0.003], xLabelEvery: 1000, alignLeft: true,
-          xName: "Czas pracy (h)", yName: "h(t) (1/h)",
-          layers: models.map(function (m) {
-            return { type: "line", data: U.fcurve(capped(function (t) { return U.wh(t, m.beta, eta); }, top), 5, X[1], 300), color: m.color, width: 2.4 };
-          }),
-          aria: "Cztery funkcje hazardu Weibulla przy skali 1693 godzin."
-        };
-      }
-    },
-
     c7_ranking: {
       draw: function (v, P, k, state, vals) {
         var t = Number(vals.c7p17_t), X = [0, 3500];
@@ -166,7 +132,32 @@
           { beta: 2.5, color: P.bursztyn, name: "β = 2.5", text: "β = 2.5 (hazard rośnie)" }
         ];
         models.forEach(function (m) { m.eta = 1500 / U.gammaFn(1 + 1 / m.beta); });
-        state.t = t; state.models = models;
+        state.t = t; state.models = models; state.view = vals.c7p17_view === "lines" ? "lines" : "curves";
+        // Widok „Linie życia”: trzy hale po 100 wentylatorów (kwantyle modeli) na tej samej osi czasu;
+        // linia działająca po t w kolorze modelu, zakończona przed t wyblakła. Jak w P1, P9 i P11:
+        // najkrótsze życie na górze pasa, najdłuższe na dole.
+        if (state.view === "lines") {
+          var n = 100, block = 150, lines = [];
+          models.forEach(function (m, j) {
+            var y0 = (2 - j) * block + 4, life = U.park(n, m.beta, m.eta);
+            m.alive = life.filter(function (x) { return x > t; }).length;
+            var items = life.map(function (x, i) {
+              return { from: [0, y0 + n - 1 - i], to: [Math.min(x, X[1]), y0 + n - 1 - i], color: x > t ? m.color : C.alpha(m.color, 0.22) };
+            });
+            lines.push({ type: "segs", items: items, width: 1.3 });
+            // Podpis w odstępie nad pasem (najkrótsze linie u góry pasa są przy lewej krawędzi).
+            lines.push({ type: "text", x: X[1], y: y0 + n + 23, text: m.name + ": działa " + m.alive + " ze 100", color: P.ink, align: "right", valign: "middle", mono: true });
+          });
+          lines.push({ type: "vline", x: t, color: P.ink, width: 1.8, dash: [6, 4] });
+          return {
+            x: X, y: [0, 3 * block], xLabelEvery: 500, hideY: true, noYGrid: true,
+            xName: "Czas pracy (h)", yName: "",
+            layers: lines,
+            legend: models.map(function (m) { return { text: m.text, color: m.color }; }),
+            aria: "Trzy hale po 100 wentylatorów o tym samym MTTF 1500 godzin; po " + t + " godzinach działa " +
+              models.map(function (m) { return m.alive; }).join(", ") + "."
+          };
+        }
         var layers = leadRuns(models, X[1]).filter(function (r) { return r.to > r.from; }).map(function (r) {
           return { type: "rect", x0: r.from, x1: r.to, y0: 0, y1: 0.035, fill: models[r.i].color, alpha: 0.9 };
         });
@@ -174,7 +165,7 @@
           layers.push({ type: "line", data: U.fcurve(function (x) { return U.wR(x, m.beta, m.eta); }, X[0], X[1], 350), color: m.color, width: 2.6 });
         });
         layers.push({ type: "vline", x: t, color: P.ink, width: 1.8, dash: [6, 4] });
-        layers.push({ type: "text", x: t, y: "top", text: "wymagane " + t + " h", color: P.ink, align: "left", mono: true });
+        layers.push({ type: "text", x: t, y: "top", text: "wymagane " + t + " h", color: P.ink, align: t > 1750 ? "right" : "left", mono: true });
         models.forEach(function (m) {
           layers.push({ type: "point", x: t, y: U.wR(t, m.beta, m.eta), color: m.color, size: 11 });
         });
@@ -193,9 +184,11 @@
       },
       update: function (root, state) {
         var t = state.t, ms = state.models;
-        S.setValue(root, "r1", U.fmtP(U.wR(t, ms[0].beta, ms[0].eta)));
-        S.setValue(root, "r2", U.fmtP(U.wR(t, ms[1].beta, ms[1].eta)));
-        S.setValue(root, "r3", U.fmtP(U.wR(t, ms[2].beta, ms[2].eta)));
+        // Ten sam odczyt w obu widokach: R(t) z modelu i liczba działających ze 100 w hali.
+        ms.forEach(function (m, i) {
+          var alive = U.park(100, m.beta, m.eta).filter(function (x) { return x > t; }).length;
+          S.setValue(root, "r" + (i + 1), U.fmtP(U.wR(t, m.beta, m.eta)) + " · " + alive + "/100");
+        });
         S.setValue(root, "best", ms[leader(ms, t)].name);
       }
     }
