@@ -165,14 +165,12 @@ zycie_map_table <- lc_table(
     chapter = c("MTTF", "Obserwacja cenzorowana", "Niezawodność i hazard", "Rozkład wykładniczy i gamma",
                 "Rozkład Weibulla", "Krzywa wannowa", "Czas życia Bq"),
     tool = c("niezawodność R(t)", "łączny czas pracy", "hazard h(t)", "brak pamięci, czas do trzeciej awarii (gamma)",
-             "kształt β i skala η", "suma trzech mechanizmów", "termin przeglądu, wymiana"),
-    part = c("A", "A", "A", "A", "B", "B", "B")
+             "kształt β i skala η", "suma trzech mechanizmów", "termin przeglądu, wymiana")
   ),
   cols = list(
     lc_col("question", "Pytanie kierownika", "row"),
     lc_col("chapter", "Rozdział", "text"),
-    lc_col("tool", "Narzędzie", "text"),
-    lc_col("part", "Część", "text")
+    lc_col("tool", "Narzędzie", "text")
   ),
   caption = "Siedem pytań o jeden wentylator",
   narrow = "cards", prose = TRUE
@@ -190,7 +188,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
       c7p_get("c7p_29a_ui"),
       "Żadnej z tych spraw nie rozstrzygnie jedna liczba z karty katalogowej. Moment awarii jest losowy w każdym wentylatorze: nikt nie wie, kiedy zepsuje się konkretny egzemplarz. Urządzenia różnią się czym innym — tym, jak ryzyko awarii zmienia się z wiekiem. To pytanie prowadzi przez cały wykład: czy ryzyko awarii jest takie samo przez całe życie wentylatora, czy rośnie w miarę zużycia, czy może maleje, gdy wczesne wady już się ujawniły? Jeśli jest stałe, wiek egzemplarza nie ma znaczenia i wymiana sprawnego niczego nie daje. Jeśli rośnie, każda kolejna godzina jest groźniejsza od poprzedniej, a termin przeglądu staje się najważniejszą decyzją.",
       lc_h3("Mapa wykładu"),
-      "Cztery sprawy z biurka rozkładają się na siedem pytań. Każdy rozdział odpowiada na jedno z nich i dokłada jedno narzędzie. Część A to pierwsze spotkanie, część B drugie.",
+      "Cztery sprawy z biurka rozkładają się na siedem pytań. Każdy rozdział odpowiada na jedno z nich i dokłada jedno narzędzie.",
       zycie_map_table,
       lc_h3("Co już umiemy"),
       "Czas do awarii jest zmienną ciągłą, więc cały warsztat poprzedniego wykładu — gęstość, pola, ogony — działa również tutaj. Wraca też wykład 05: czekanie na zdarzenie, które tam liczyliśmy w próbach, tutaj mierzymy w godzinach. Dochodzi jedno nowe pojęcie, które zmieni sposób myślenia o starzeniu: hazard, czyli chwilowe tempo awarii elementu, który wciąż działa.",
@@ -347,7 +345,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
           c7p_get("c7p_bias_ui"),
           zycie_reading(c(
             "Przy stałym ryzyku \\(1/\\hat\\lambda\\) wychodzi około 1500 h, czyli trafia. Przy zużyciu wychodzi około 2570 h, a przy wczesnych wadach około 1100 h, choć we wszystkich trzech halach prawdziwa średnia jest ta sama.",
-            "Wzór mierzy tempo awarii w oknie badania i zakłada, że potem będzie takie samo. Przy zużyciu badanie widzi tylko spokojny początek życia (16 awarii z 40) i przedłuża go w nieskończoność, więc zawyża. Przy wczesnych wadach widzi najgorszy okres (25 awarii z 40), więc zaniża. Szacunek \\(1/\\hat\\lambda\\) jest dobry dokładnie wtedy, gdy jego założenie jest prawdziwe; jak to sprawdzić i czym go zastąpić, pokaże druga część wykładu."
+            "Wzór mierzy tempo awarii w oknie badania i zakłada, że potem będzie takie samo. Przy zużyciu badanie widzi tylko spokojny początek życia (16 awarii z 40) i przedłuża go w nieskończoność, więc zawyża. Przy wczesnych wadach widzi najgorszy okres (25 awarii z 40), więc zaniża. Szacunek \\(1/\\hat\\lambda\\) jest dobry dokładnie wtedy, gdy jego założenie jest prawdziwe; jak to sprawdzić i czym go zastąpić, pokażą rozdziały o rozkładzie Weibulla i krzywej wannowej."
           )),
           "Wzór (7.2) jest najprostszym przykładem ogólnej zasady: obserwacja cenzorowana wchodzi do analizy z informacją, którą rzeczywiście niesie. Bez założenia o ryzyku niezależnym od wieku robi się to przez funkcję wiarygodności albo estymator Kaplana–Meiera; na tym kursie nie estymujemy parametrów, ale musimy umieć rozpoznać, kiedy ktoś zrobił to źle.",
           risk_check("c7_chk_cenzor",
@@ -642,10 +640,9 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
       "Drugi parametr, η, jest czystą skalą czasu: mówi, kiedy rzeczy się dzieją, a nie jak. Przy każdym β niezawodność w chwili t = η wynosi e⁻¹ ≈ 0.37 — to punkt orientacyjny, po którym łatwo czytać wykresy."
     ),
     body = list(
-      lc_h2("zycie-czesc-b", "Część B: od starzenia do planu przeglądów"),
-      "Tu zaczyna się druga część wykładu. Z części pierwszej potrzebujemy trzech narzędzi: wzoru (7.4), który definiuje hazard jako ryzyko najbliższej chwili dla działającego elementu, wzoru (7.6), który z hipotezy o hazardzie odtwarza niezawodność, oraz wzoru (7.7), który z niezawodności daje MTTF. Rozkład wykładniczy okazał się modelem jednej hipotezy — hazardu stałego — i dlatego nie potrafi opisać ani docierania, ani zużycia.",
-      "Druga część odpowiada na pytanie, które w dojrzewalni jest najważniejsze: co zrobić, gdy hazard zmienia się z wiekiem? Zbudujemy model z parametrem kształtu, porównamy urządzenia o tym samym MTTF, rozłożymy krzywą wannową na mechanizmy i zamienimy wszystko w plan przeglądu.",
-      # P15: scena na otwarcie części B — trzy dzienniki awarii
+      "Z dotychczasowych rozdziałów potrzebujemy trzech narzędzi: wzoru (7.4), który definiuje hazard jako ryzyko najbliższej chwili dla działającego elementu, wzoru (7.6), który z hipotezy o hazardzie odtwarza niezawodność, oraz wzoru (7.7), który z niezawodności daje MTTF. Rozkład wykładniczy okazał się modelem jednej hipotezy — hazardu stałego — i dlatego nie potrafi opisać ani docierania, ani zużycia.",
+      "Teraz odpowiemy na pytanie, które w dojrzewalni jest najważniejsze: co zrobić, gdy hazard zmienia się z wiekiem? Zbudujemy model z parametrem kształtu, porównamy urządzenia o tym samym MTTF, rozłożymy krzywą wannową na mechanizmy i zamienimy wszystko w plan przeglądu.",
+      # P15: scena na otwarcie rozdziału o Weibullu — trzy dzienniki awarii
       c7p_get("c7p_15_ui")
     ),
     sections = list(
@@ -913,7 +910,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
           lc_h3("Stały hazard i czas oczekiwania"),
           "Stały hazard wyznacza rozkład wykładniczy (7.8) — ciągłą wersję geometrycznego z wykładu 05 — i jego brak pamięci (7.9), odpowiednik wzoru (5.4). Suma α wykładniczych etapów daje rozkład gamma i Erlanga (7.10), a tożsamość (7.11) łączy czas do zdarzenia numer α z liczbą zdarzeń Poissona, tak jak wzór (5.7) łączył ujemny dwumianowy z dwumianowym.",
           lc_h3("Starzenie i decyzja o wymianie"),
-          "Część B dodała parametr kształtu. W modelu Weibulla (7.12) kierunek zmiany hazardu (7.13) wyznacza β, a MTTF (7.14) zależy od obu parametrów — dlatego modele o tej samej średniej różnią się niezawodnością w wymaganym czasie pracy. Pełna krzywa wannowa wymaga sumy hazardów kilku mechanizmów (7.15). Plan przeglądu wynika z wymaganej niezawodności (7.16), a o sensie wymiany decyduje niezawodność warunkowa (7.17): przy zużyciu wymiana pomaga, przy stałym hazardzie nic nie zmienia."
+          "Model Weibulla dodaje parametr kształtu. W tym modelu (7.12) kierunek zmiany hazardu (7.13) wyznacza β, a MTTF (7.14) zależy od obu parametrów — dlatego modele o tej samej średniej różnią się niezawodnością w wymaganym czasie pracy. Pełna krzywa wannowa wymaga sumy hazardów kilku mechanizmów (7.15). Plan przeglądu wynika z wymaganej niezawodności (7.16), a o sensie wymiany decyduje niezawodność warunkowa (7.17): przy zużyciu wymiana pomaga, przy stałym hazardzie nic nie zmienia."
         )
       ),
       list(
