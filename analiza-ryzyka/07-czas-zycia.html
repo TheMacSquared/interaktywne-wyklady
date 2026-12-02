@@ -4215,7 +4215,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
         </div>
         <p class="lc-p">Żadnej z tych spraw nie rozstrzygnie jedna liczba z karty katalogowej. Moment awarii jest losowy w każdym wentylatorze: nikt nie wie, kiedy zepsuje się konkretny egzemplarz. Urządzenia różnią się czym innym — tym, jak ryzyko awarii zmienia się z wiekiem. To pytanie prowadzi przez cały wykład: czy ryzyko awarii jest takie samo przez całe życie wentylatora, czy rośnie w miarę zużycia, czy może maleje, gdy wczesne wady już się ujawniły? Jeśli jest stałe, wiek egzemplarza nie ma znaczenia i wymiana sprawnego niczego nie daje. Jeśli rośnie, każda kolejna godzina jest groźniejsza od poprzedniej, a termin przeglądu staje się najważniejszą decyzją.</p>
         <h3 class="lc-h3">Mapa wykładu</h3>
-        <p class="lc-p">Cztery sprawy z biurka rozkładają się na siedem pytań. Każdy rozdział odpowiada na jedno z nich i dokłada jedno narzędzie. Część A to pierwsze spotkanie, część B drugie.</p>
+        <p class="lc-p">Cztery sprawy z biurka rozkładają się na siedem pytań. Każdy rozdział odpowiada na jedno z nich i dokłada jedno narzędzie.</p>
         <div class="lc-tbl-block lc-tbl-prose">
           <table class="lc-tbl is-text is-cards" role="table">
             <caption>Siedem pytań o jeden wentylator</caption>
@@ -4224,7 +4224,6 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
                 <th scope="col" role="columnheader">Pytanie kierownika</th>
                 <th scope="col" role="columnheader">Rozdział</th>
                 <th scope="col" role="columnheader">Narzędzie</th>
-                <th scope="col" role="columnheader">Część</th>
               </tr>
             </thead>
             <tbody role="rowgroup">
@@ -4232,43 +4231,36 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
                 <th scope="row" role="rowheader">1. Którą ofertę kupić, skoro średnie są równe?</th>
                 <td role="cell" data-label="Rozdział">MTTF</td>
                 <td role="cell" data-label="Narzędzie">niezawodność R(t)</td>
-                <td role="cell" data-label="Część">A</td>
               </tr>
               <tr role="row">
                 <th scope="row" role="rowheader">2. Co mówi badanie, w którym połowa wentylatorów jeszcze działa?</th>
                 <td role="cell" data-label="Rozdział">Obserwacja cenzorowana</td>
                 <td role="cell" data-label="Narzędzie">łączny czas pracy</td>
-                <td role="cell" data-label="Część">A</td>
               </tr>
               <tr role="row">
                 <th scope="row" role="rowheader">3. Jak ryzykowna jest najbliższa godzina dla wentylatora, który już pracuje?</th>
                 <td role="cell" data-label="Rozdział">Niezawodność i hazard</td>
                 <td role="cell" data-label="Narzędzie">hazard h(t)</td>
-                <td role="cell" data-label="Część">A</td>
               </tr>
               <tr role="row">
                 <th scope="row" role="rowheader">4. Co, jeśli wentylator się nie starzeje? Ile sztuk trzymać w zapasie?</th>
                 <td role="cell" data-label="Rozdział">Rozkład wykładniczy i gamma</td>
                 <td role="cell" data-label="Narzędzie">brak pamięci, czas do trzeciej awarii (gamma)</td>
-                <td role="cell" data-label="Część">A</td>
               </tr>
               <tr role="row">
                 <th scope="row" role="rowheader">5. Co, jeśli się zużywa?</th>
                 <td role="cell" data-label="Rozdział">Rozkład Weibulla</td>
                 <td role="cell" data-label="Narzędzie">kształt β i skala η</td>
-                <td role="cell" data-label="Część">B</td>
               </tr>
               <tr role="row">
                 <th scope="row" role="rowheader">6. Dlaczego psuje się na początku i na końcu życia?</th>
                 <td role="cell" data-label="Rozdział">Krzywa wannowa</td>
                 <td role="cell" data-label="Narzędzie">suma trzech mechanizmów</td>
-                <td role="cell" data-label="Część">B</td>
               </tr>
               <tr role="row">
                 <th scope="row" role="rowheader">7. Kiedy zaplanować przegląd i czy wymieniać sprawny egzemplarz?</th>
                 <td role="cell" data-label="Rozdział">Czas życia Bq</td>
                 <td role="cell" data-label="Narzędzie">termin przeglądu, wymiana</td>
-                <td role="cell" data-label="Część">B</td>
               </tr>
             </tbody>
           </table>
@@ -5209,7 +5201,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
         <div class="lc-note">
           <div class="lc-note-l">Interpretacja</div>
           <div class="lc-note-b">
-            <p>Wzór mierzy tempo awarii w oknie badania i zakłada, że potem będzie takie samo. Przy zużyciu badanie widzi tylko spokojny początek życia (16 awarii z 40) i przedłuża go w nieskończoność, więc zawyża. Przy wczesnych wadach widzi najgorszy okres (25 awarii z 40), więc zaniża. Szacunek <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-73-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mo&gt;/&lt;/mo&gt;&lt;/mrow&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mover&gt;&lt;mi&gt;&amp;#x03BB;&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;&amp;#x005E;&lt;/mo&gt;&lt;/mover&gt;&lt;/mrow&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="3.68ex" height="3.04ex" viewBox="0 -993.6 1584.5 1308.7" role="img" focusable="false" style="vertical-align: -0.732ex;" aria-hidden="true"><defs><path stroke-width="1" id="E73-MJMAIN-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path stroke-width="1" id="E73-MJMAIN-2F" d="M423 750Q432 750 438 744T444 730Q444 725 271 248T92 -240Q85 -250 75 -250Q68 -250 62 -245T56 -231Q56 -221 230 257T407 740Q411 750 423 750Z"></path><path stroke-width="1" id="E73-MJMATHI-3BB" d="M166 673Q166 685 183 694H202Q292 691 316 644Q322 629 373 486T474 207T524 67Q531 47 537 34T546 15T551 6T555 2T556 -2T550 -11H482Q457 3 450 18T399 152L354 277L340 262Q327 246 293 207T236 141Q211 112 174 69Q123 9 111 -1T83 -12Q47 -12 47 20Q47 37 61 52T199 187Q229 216 266 252T321 306L338 322Q338 323 288 462T234 612Q214 657 183 657Q166 657 166 673Z"></path><path stroke-width="1" id="E73-MJMAIN-5E" d="M112 560L249 694L257 686Q387 562 387 560L361 531Q359 532 303 581L250 627L195 580Q182 569 169 557T148 538L140 532Q138 530 125 546L112 560Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E73-MJMAIN-31" x="0" y="0"></use><use xlink:href="#E73-MJMAIN-2F" x="500" y="0"></use><g transform="translate(1001,0)"><use xlink:href="#E73-MJMATHI-3BB" x="0" y="0"></use><use xlink:href="#E73-MJMAIN-5E" x="41" y="243"></use></g></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mrow class="MJX-TeXAtom-ORD"><mo>/</mo></mrow><mrow class="MJX-TeXAtom-ORD"><mover><mi>λ</mi><mo stretchy="false">^</mo></mover></mrow></math></span></span><script type="math/tex" id="MathJax-Element-73">1/\hat\lambda</script> jest dobry dokładnie wtedy, gdy jego założenie jest prawdziwe; jak to sprawdzić i czym go zastąpić, pokaże druga część wykładu.</p>
+            <p>Wzór mierzy tempo awarii w oknie badania i zakłada, że potem będzie takie samo. Przy zużyciu badanie widzi tylko spokojny początek życia (16 awarii z 40) i przedłuża go w nieskończoność, więc zawyża. Przy wczesnych wadach widzi najgorszy okres (25 awarii z 40), więc zaniża. Szacunek <span class="MathJax_Preview" style=""></span><span class="MathJax_SVG" id="MathJax-Element-73-Frame" tabindex="0" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mo&gt;/&lt;/mo&gt;&lt;/mrow&gt;&lt;mrow class=&quot;MJX-TeXAtom-ORD&quot;&gt;&lt;mover&gt;&lt;mi&gt;&amp;#x03BB;&lt;/mi&gt;&lt;mo stretchy=&quot;false&quot;&gt;&amp;#x005E;&lt;/mo&gt;&lt;/mover&gt;&lt;/mrow&gt;&lt;/math&gt;" role="presentation" style="font-size: 100%; display: inline-block; position: relative;"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="3.68ex" height="3.04ex" viewBox="0 -993.6 1584.5 1308.7" role="img" focusable="false" style="vertical-align: -0.732ex;" aria-hidden="true"><defs><path stroke-width="1" id="E73-MJMAIN-31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"></path><path stroke-width="1" id="E73-MJMAIN-2F" d="M423 750Q432 750 438 744T444 730Q444 725 271 248T92 -240Q85 -250 75 -250Q68 -250 62 -245T56 -231Q56 -221 230 257T407 740Q411 750 423 750Z"></path><path stroke-width="1" id="E73-MJMATHI-3BB" d="M166 673Q166 685 183 694H202Q292 691 316 644Q322 629 373 486T474 207T524 67Q531 47 537 34T546 15T551 6T555 2T556 -2T550 -11H482Q457 3 450 18T399 152L354 277L340 262Q327 246 293 207T236 141Q211 112 174 69Q123 9 111 -1T83 -12Q47 -12 47 20Q47 37 61 52T199 187Q229 216 266 252T321 306L338 322Q338 323 288 462T234 612Q214 657 183 657Q166 657 166 673Z"></path><path stroke-width="1" id="E73-MJMAIN-5E" d="M112 560L249 694L257 686Q387 562 387 560L361 531Q359 532 303 581L250 627L195 580Q182 569 169 557T148 538L140 532Q138 530 125 546L112 560Z"></path></defs><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use xlink:href="#E73-MJMAIN-31" x="0" y="0"></use><use xlink:href="#E73-MJMAIN-2F" x="500" y="0"></use><g transform="translate(1001,0)"><use xlink:href="#E73-MJMATHI-3BB" x="0" y="0"></use><use xlink:href="#E73-MJMAIN-5E" x="41" y="243"></use></g></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mrow class="MJX-TeXAtom-ORD"><mo>/</mo></mrow><mrow class="MJX-TeXAtom-ORD"><mover><mi>λ</mi><mo stretchy="false">^</mo></mover></mrow></math></span></span><script type="math/tex" id="MathJax-Element-73">1/\hat\lambda</script> jest dobry dokładnie wtedy, gdy jego założenie jest prawdziwe; jak to sprawdzić i czym go zastąpić, pokażą rozdziały o rozkładzie Weibulla i krzywej wannowej.</p>
           </div>
         </div>
         <p class="lc-p">Wzór (7.2) jest najprostszym przykładem ogólnej zasady: obserwacja cenzorowana wchodzi do analizy z informacją, którą rzeczywiście niesie. Bez założenia o ryzyku niezależnym od wieku robi się to przez funkcję wiarygodności albo estymator Kaplana–Meiera; na tym kursie nie estymujemy parametrów, ale musimy umieć rozpoznać, kiedy ktoś zrobił to źle.</p>
@@ -7081,9 +7073,8 @@ P(T &gt; t) → e^(-λt)   gdy Δ → 0</pre>
         </header>
         <p class="lc-p">Piąte pytanie: co, jeśli wentylator się zużywa? Weibull jest domyślnym językiem inżynierii niezawodności, bo jednym parametrem odpowiada na najważniejsze pytanie diagnostyczne: co dzieje się z hazardem. β &lt; 1 oznacza hazard malejący (egzemplarze z wczesnymi defektami szybko odpadają), β = 1 odtwarza rozkład wykładniczy, a β &gt; 1 — hazard rosnący, charakterystyczny dla zużycia.</p>
         <p class="lc-p">Drugi parametr, η, jest czystą skalą czasu: mówi, kiedy rzeczy się dzieją, a nie jak. Przy każdym β niezawodność w chwili t = η wynosi e⁻¹ ≈ 0.37 — to punkt orientacyjny, po którym łatwo czytać wykresy.</p>
-        <h2 id="zycie-czesc-b" class="lc-h2" data-lc-section="zycie-czesc-b" data-lc-section-num="" data-lc-section-title="Część B: od starzenia do planu przeglądów">Część B: od starzenia do planu przeglądów</h2>
-        <p class="lc-p">Tu zaczyna się druga część wykładu. Z części pierwszej potrzebujemy trzech narzędzi: wzoru (7.4), który definiuje hazard jako ryzyko najbliższej chwili dla działającego elementu, wzoru (7.6), który z hipotezy o hazardzie odtwarza niezawodność, oraz wzoru (7.7), który z niezawodności daje MTTF. Rozkład wykładniczy okazał się modelem jednej hipotezy — hazardu stałego — i dlatego nie potrafi opisać ani docierania, ani zużycia.</p>
-        <p class="lc-p">Druga część odpowiada na pytanie, które w dojrzewalni jest najważniejsze: co zrobić, gdy hazard zmienia się z wiekiem? Zbudujemy model z parametrem kształtu, porównamy urządzenia o tym samym MTTF, rozłożymy krzywą wannową na mechanizmy i zamienimy wszystko w plan przeglądu.</p>
+        <p class="lc-p">Z dotychczasowych rozdziałów potrzebujemy trzech narzędzi: wzoru (7.4), który definiuje hazard jako ryzyko najbliższej chwili dla działającego elementu, wzoru (7.6), który z hipotezy o hazardzie odtwarza niezawodność, oraz wzoru (7.7), który z niezawodności daje MTTF. Rozkład wykładniczy okazał się modelem jednej hipotezy — hazardu stałego — i dlatego nie potrafi opisać ani docierania, ani zużycia.</p>
+        <p class="lc-p">Teraz odpowiemy na pytanie, które w dojrzewalni jest najważniejsze: co zrobić, gdy hazard zmienia się z wiekiem? Zbudujemy model z parametrem kształtu, porównamy urządzenia o tym samym MTTF, rozłożymy krzywą wannową na mechanizmy i zamienimy wszystko w plan przeglądu.</p>
         <style>
   .c7pi-rug { stroke-width: 1.3; fill: none; opacity: .8; }
   .c7pi-bar { stroke: none; }
@@ -8261,7 +8252,7 @@ h(t) = H'(t) = h₁(t) + h₂(t) + h₃(t)</pre>
         <h3 class="lc-h3">Stały hazard i czas oczekiwania</h3>
         <p class="lc-p">Stały hazard wyznacza rozkład wykładniczy (7.8) — ciągłą wersję geometrycznego z wykładu 05 — i jego brak pamięci (7.9), odpowiednik wzoru (5.4). Suma α wykładniczych etapów daje rozkład gamma i Erlanga (7.10), a tożsamość (7.11) łączy czas do zdarzenia numer α z liczbą zdarzeń Poissona, tak jak wzór (5.7) łączył ujemny dwumianowy z dwumianowym.</p>
         <h3 class="lc-h3">Starzenie i decyzja o wymianie</h3>
-        <p class="lc-p">Część B dodała parametr kształtu. W modelu Weibulla (7.12) kierunek zmiany hazardu (7.13) wyznacza β, a MTTF (7.14) zależy od obu parametrów — dlatego modele o tej samej średniej różnią się niezawodnością w wymaganym czasie pracy. Pełna krzywa wannowa wymaga sumy hazardów kilku mechanizmów (7.15). Plan przeglądu wynika z wymaganej niezawodności (7.16), a o sensie wymiany decyduje niezawodność warunkowa (7.17): przy zużyciu wymiana pomaga, przy stałym hazardzie nic nie zmienia.</p>
+        <p class="lc-p">Model Weibulla dodaje parametr kształtu. W tym modelu (7.12) kierunek zmiany hazardu (7.13) wyznacza β, a MTTF (7.14) zależy od obu parametrów — dlatego modele o tej samej średniej różnią się niezawodnością w wymaganym czasie pracy. Pełna krzywa wannowa wymaga sumy hazardów kilku mechanizmów (7.15). Plan przeglądu wynika z wymaganej niezawodności (7.16), a o sensie wymiany decyduje niezawodność warunkowa (7.17): przy zużyciu wymiana pomaga, przy stałym hazardzie nic nie zmienia.</p>
         <h2 id="zycie-sciaga-hazard-zasady" class="lc-h2" data-lc-section="zycie-sciaga-hazard-zasady" data-lc-section-num="" data-lc-section-title="Hazard: zasady kciuka">Hazard: zasady kciuka</h2>
         <p class="lc-p">Sześć reguł, które pozwalają czytać hazard bez liczenia całek. Liczby dotyczą oferty A, czyli hazardu 0.000667 na godzinę.</p>
         <h3 class="lc-h3">Hazard razy krótki czas to szansa awarii</h3>
