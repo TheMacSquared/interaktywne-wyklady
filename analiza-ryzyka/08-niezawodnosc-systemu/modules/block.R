@@ -175,8 +175,9 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             "Niech T_s oznacza czas od uruchomienia do pierwszej chwili, w której system przestaje realizować zdefiniowaną funkcję. Niezawodność systemu na wymagany czas pracy t to prawdopodobieństwo, że system realizuje tę funkcję nieprzerwanie przez cały przedział [0, t].",
             "Definicja ma trzy obowiązkowe składniki: opis funkcji (co jest sukcesem), wymagany czas pracy t oraz warunki pracy, w których podane są niezawodności elementów."
           )),
-          risk_formula("R_s(t)=P(T_s>t)", num = "8.1",
-            legend = c("T_s" = "czas życia systemu — chwila pierwszej utraty funkcji", "t" = "wymagany czas pracy, wspólny dla wszystkich elementów", "R_s(t)" = "niezawodność systemu na wymagany czas pracy t")),
+          risk_formula("⟦1|R_s(t)⟧=P(⟦2|T_s⟧>⟦3|t⟧)", num = "8.1",
+            notes = list("niezawodność systemu", "czas życia systemu: chwila pierwszej utraty funkcji", "wymagany czas pracy, wspólny dla wszystkich elementów"),
+            note_colors = c("szalwia", "indygo", "bursztyn"), above = 2),
           "Wzór (8.1) jest dosłownie tym samym, co definicja niezawodności elementu z wykładu 07, zastosowanym do czasu życia całego systemu. Cała trudność polega na tym, jak T_s zależy od czasów życia elementów — to wyznacza architektura. Zanim ją opiszemy, zobaczmy, co się dzieje, gdy wymagane czasy pracy się nie zgadzają.",
           risk_example("8.2", "Dwa horyzonty w jednej karcie",
             problem = "W dokumentacji wentylator ma R = 0.92 na 1000 h, a czujnik R = 0.95 „na rok pracy ciągłej” (8760 h). System wymaga obu elementów. Oblicz R systemu na wymagany czas pracy 1000 h, zakładając wykładnicze czasy życia, i porównaj z naiwnym iloczynem 0.92 · 0.95.",
@@ -264,8 +265,9 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
           # PROTOTYP P6: osiem stanów szeregu
           s8p_get("s8p_6_ui"),
           "Kombinacja wygrywająca jest dokładnie jedna: wszyscy działają. Skoro system wymaga wszystkich elementów naraz, a awarie są niezależne, prawdopodobieństwa działania mnożą się wzdłuż łańcucha:",
-          risk_formula("R_s=\\prod_{i=1}^{n} R_i", num = "8.2",
-            legend = c("R_i" = "niezawodność i-tego elementu na wspólny czas pracy", "n" = "liczba elementów w szeregu", "R_s" = "niezawodność układu szeregowego")),
+          risk_formula("⟦1|R_s⟧=⟦2|\\prod_{i=1}^{n}⟧ ⟦3|R_i⟧", num = "8.2",
+            notes = list("niezawodność układu szeregowego", "iloczyn po n elementach w szeregu", "niezawodność i-tego elementu na wspólny czas pracy"),
+            note_colors = c("szalwia", "bursztyn", "niebo"), above = 2),
           risk_derivation("iloczyn dla szeregu", c(
             "Sukces systemu to zdarzenie „działa E₁ i działa E₂ i … i działa Eₙ”, czyli przecięcie n zdarzeń. Z wykładu 02 wiemy, że dla zdarzeń niezależnych prawdopodobieństwo przecięcia jest iloczynem prawdopodobieństw. Bez niezależności trzeba by mnożyć prawdopodobieństwa warunkowe: P(E₁) · P(E₂ | E₁) · …, i to one niosą informację o wspólnych zasobach."
           ), lines = c("R_s = P(E₁ ∩ E₂ ∩ … ∩ Eₙ)", "    = P(E₁) · P(E₂) · … · P(Eₙ)     (niezależność)", "    = R₁ · R₂ · … · Rₙ")),
@@ -307,8 +309,10 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
           # PROTOTYP P8: cztery stany układu równoległego
           s8p_get("s8p_8_ui"),
           "Tym razem przegrywająca kombinacja jest jedna — i to jest zaproszenie do triku z dopełnieniem, znanego z wykładu o wielu próbach: zamiast wielu scenariuszy sukcesu liczymy jeden scenariusz porażki.",
-          risk_formula("R_p=1-\\prod_{i=1}^{n}(1-R_i)", num = "8.3",
-            legend = c("1-R_i" = "prawdopodobieństwo awarii i-tej gałęzi w wymaganym czasie pracy", "\\prod_{i}(1-R_i)" = "prawdopodobieństwo, że zawiodą wszystkie gałęzie", "R_p" = "niezawodność układu równoległego")),
+          risk_formula("⟦1|R_p⟧=1-⟦2|\\prod_{i=1}^{n}(1-R_i)⟧", num = "8.3",
+            notes = list("niezawodność układu równoległego", "prawdopodobieństwo, że zawiodą wszystkie gałęzie"),
+            note_colors = c("szalwia", "accent"),
+            legend = c("1-R_i" = "prawdopodobieństwo awarii i-tej gałęzi w wymaganym czasie pracy")),
           "Przy niezależnych gałęziach prawdopodobieństwa awarii się mnożą — dwie gałęzie po R = 0.9 dają awarię systemu 0.1 · 0.1 = 0.01, czyli R = 0.99. Wzór (8.3) jest lustrzanym odbiciem wzoru (8.2): w szeregu mnożymy niezawodności, w układzie równoległym — zawodności. Dlatego dobrze jest zapamiętać regułę „szereg: iloczyn R; równolegle: iloczyn 1 - R”.",
           risk_example("8.4", "Dwa wentylatory w dojrzewalni",
             problem = "Wentylator A ma R = 0.92 na 1000 h, a wentylator B, nowszego typu, R = 0.95. Jeden wentylator wystarcza do utrzymania temperatury. Oblicz R układu dwóch wentylatorów i sprawdź wynik drugą metodą.",
@@ -376,8 +380,10 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
           # PROTOTYP P10: schemat zwija się krok po kroku
           s8p_get("s8p_10_ui"),
           "Trzy kroki redukcji, które właśnie przeszliśmy, składają się w gotowy wzór całego układu:",
-          risk_formula("R_{sys}=R_C\\,[1-(1-R_A)(1-R_B)]", num = "8.4",
-            legend = c("R_C" = "niezawodność sterownika (blok szeregowy)", "R_A, R_B" = "niezawodności wentylatorów", "[1-(1-R_A)(1-R_B)]" = "zastępczy blok równoległy wentylatorów")),
+          risk_formula("⟦1|R_{sys}⟧=⟦2|R_C⟧\\,⟦3|[1-(1-R_A)(1-R_B)]⟧", num = "8.4",
+            notes = list("niezawodność układu", "sterownik (blok szeregowy)", "zastępczy blok równoległy wentylatorów"),
+            note_colors = c("szalwia", "terakota", "niebo"), above = 2,
+            legend = c("R_A, R_B" = "niezawodności wentylatorów")),
           "Nawias kwadratowy to zredukowany blok równoległy wentylatorów; sterownik mnoży go szeregowo.",
           risk_example("8.5", "Chłodzenie ze sterownikiem",
             problem = "Przyjmijmy, że sterownik C ma R = 0.98, a wentylatory — jak w przykładzie 8.4 — 0.92 i 0.95. Oblicz R systemu oraz porównaj je z niezawodnością samego sterownika i z układem, w którym jest tylko wentylator A.",
@@ -398,9 +404,13 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             "Dotąd każde R_i było jedną liczbą dla ustalonego wymaganego czasu pracy. Z wykładu 07 wiemy jednak, że R_i(t) to cała funkcja czasu. Wzory (8.2)–(8.4) obowiązują dla każdego t osobno, więc wystarczy podstawić w nich R_i(t), żeby dostać R_s(t) — krzywą niezawodności całego systemu.",
             "Najprostszy przypadek to elementy o wykładniczych czasach życia, R_i(t) = e^(-λᵢt). Dla szeregu iloczyn wykładników daje znowu wykładnik: szereg elementów wykładniczych ma wykładniczy czas życia z intensywnością równą sumie intensywności. Układ równoległy już tej własności nie ma."
           ),
-          risk_formula("R_s(t)=e^{-(\\lambda_1+\\cdots+\\lambda_n)t},\\qquad MTTF_s=\\frac{1}{\\lambda_1+\\cdots+\\lambda_n}", num = "8.5",
-            legend = c("\\lambda_i" = "intensywność awarii i-tego elementu (1/MTTF_i)", "MTTF_s" = "średni czas do awarii układu szeregowego")),
-          risk_formula("R_p(t)=e^{-\\lambda_A t}+e^{-\\lambda_B t}-e^{-(\\lambda_A+\\lambda_B)t}", num = "8.6",
+          risk_formula("⟦1|R_s(t)⟧=e^{-⟦2|(\\lambda_1+\\cdots+\\lambda_n)⟧t},\\qquad ⟦3|MTTF_s⟧=\\frac{1}{\\lambda_1+\\cdots+\\lambda_n}", num = "8.5",
+            notes = list("niezawodność układu szeregowego", "intensywności awarii się dodają", "średni czas do awarii układu"),
+            note_colors = c("szalwia", "terakota", "indygo"), above = 2,
+            legend = c("\\lambda_i" = "intensywność awarii i-tego elementu (1/MTTF_i)")),
+          risk_formula("⟦1|R_p(t)⟧=⟦2|e^{-\\lambda_A t}+e^{-\\lambda_B t}⟧-⟦3|e^{-(\\lambda_A+\\lambda_B)t}⟧", num = "8.6",
+            notes = list("niezawodność dwóch gałęzi równoległych", "każda gałąź osobno", "obie naraz: odjęte, bo liczone dwa razy"),
+            note_colors = c("szalwia", "niebo", "accent"), above = 2,
             legend = c("\\lambda_A, \\lambda_B" = "intensywności awarii dwóch gałęzi równoległych")),
           risk_derivation("MTTF układu równoległego", c(
             "Średni czas życia to pole pod krzywą niezawodności: MTTF = ∫₀^∞ R(t) dt (wykład 07). Całkując każdy składnik wzoru (8.6) osobno, dostajemy MTTF_p = 1/λ_A + 1/λ_B - 1/(λ_A + λ_B).",
@@ -450,14 +460,20 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             "Wektor stanów systemu złożonego z n elementów to x = (x₁, …, xₙ), gdzie xᵢ = 1, gdy i-ty element działa, i xᵢ = 0, gdy zawiódł. Wektorów stanów jest 2ⁿ.",
             "Funkcja struktury to funkcja φ: {0, 1}ⁿ → {0, 1}, która każdemu wektorowi stanów przypisuje stan systemu: φ(x) = 1, gdy system realizuje funkcję, i φ(x) = 0 w przeciwnym razie."
           )),
-          risk_formula("\\varphi(x_1,\\ldots,x_n)\\in\\{0,1\\},\\qquad x_i\\in\\{0,1\\}"),
+          risk_formula("⟦1|\\varphi(x_1,\\ldots,x_n)⟧\\in\\{0,1\\},\\qquad ⟦2|x_i⟧\\in\\{0,1\\}",
+            notes = list("funkcja struktury: 1, gdy system działa", "stan i-tego elementu: 1 działa, 0 zepsuty"),
+            note_colors = c("szalwia", "niebo")),
           "Dla stanów zero-jedynkowych iloczyn to minimum, a „jedynka minus iloczyn dopełnień” to maksimum. Pozwala to zapisać dwa podstawowe układy bardzo zwięźle:",
-          risk_formula("\\varphi_{szer}(x)=\\prod_{i=1}^{n}x_i=\\min_i x_i,\\qquad \\varphi_{rów}(x)=1-\\prod_{i=1}^{n}(1-x_i)=\\max_i x_i", num = "8.7"),
+          risk_formula("⟦1|\\varphi_{szer}(x)⟧=\\prod_{i=1}^{n}x_i=⟦2|\\min_i x_i⟧,\\qquad ⟦3|\\varphi_{rów}(x)⟧=1-\\prod_{i=1}^{n}(1-x_i)=⟦4|\\max_i x_i⟧", num = "8.7",
+            notes = list("układ szeregowy", "działa, gdy działają wszystkie", "układ równoległy", "działa, gdy działa choć jeden"),
+            note_colors = c("bursztyn", "szalwia", "niebo", "terakota"), above = c(1, 3)),
           c(
             "Teraz dołączamy prawdopodobieństwa. Stany elementów są losowe: Xᵢ = 1 z prawdopodobieństwem Rᵢ. Stan systemu φ(X) jest więc zmienną zero-jedynkową, a jej wartość oczekiwana to prawdopodobieństwo, że wynosi 1. Ta prosta obserwacja łączy logikę z liczbami."
           ),
-          risk_formula("R_s=P\\big(\\varphi(X)=1\\big)=E\\big[\\varphi(X)\\big]=\\sum_{x:\\,\\varphi(x)=1}\\;\\prod_{i=1}^{n}R_i^{x_i}(1-R_i)^{1-x_i}", num = "8.8",
-            legend = c("X" = "losowy wektor stanów elementów", "R_i^{x_i}(1-R_i)^{1-x_i}" = "prawdopodobieństwo, że element i jest w stanie x_i (przy niezależności)")),
+          risk_formula("⟦1|R_s⟧=P\\big(\\varphi(X)=1\\big)=E\\big[\\varphi(X)\\big]=⟦2|\\sum_{x:\\,\\varphi(x)=1}⟧\\;⟦3|\\prod_{i=1}^{n}R_i^{x_i}(1-R_i)^{1-x_i}⟧", num = "8.8",
+            notes = list("niezawodność systemu", "suma po stanach, w których system działa", "prawdopodobieństwo stanu x (elementy niezależne)"),
+            note_colors = c("szalwia", "bursztyn", "niebo"), above = 2,
+            legend = c("X" = "losowy wektor stanów elementów")),
           risk_example("8.7", "Niezawodność z tabeli stanów",
             problem = "Dla układu mieszanego z przykładu 8.5 (R_C = 0.98, R_A = 0.92, R_B = 0.95) wypisz stany, w których φ = 1, i oblicz R_s ze wzoru (8.8). Porównaj z wynikiem redukcji.",
             steps = c(
@@ -483,7 +499,9 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             "Funkcja struktury φ jest monotoniczna, jeśli x ≤ y pociąga φ(x) ≤ φ(y). Element i jest istotny, jeśli istnieje wektor x, dla którego φ(1ᵢ, x) = 1 i φ(0ᵢ, x) = 0. System jest koherentny, jeśli jego funkcja struktury jest monotoniczna i wszystkie elementy są istotne."
           )),
           "Z definicji wynika użyteczne oszacowanie. W systemie koherentnym awaria wszystkich elementów oznacza awarię systemu, a działanie wszystkich — działanie systemu. Stąd każdy system koherentny leży między szeregiem a układem równoległym tych samych elementów:",
-          risk_formula("\\prod_{i=1}^{n}R_i\\;\\le\\;R_s\\;\\le\\;1-\\prod_{i=1}^{n}(1-R_i)", num = "8.9"),
+          risk_formula("⟦1|\\prod_{i=1}^{n}R_i⟧\\;\\le\\;⟦2|R_s⟧\\;\\le\\;⟦3|1-\\prod_{i=1}^{n}(1-R_i)⟧", num = "8.9",
+            notes = list("jakby wszystko w szeregu: dolna granica", "niezawodność systemu", "jakby wszystko równolegle: górna granica"),
+            note_colors = c("accent", "szalwia", "niebo"), above = 2),
           # PROTOTYP P13: te same kafle dla szeregu, układu mieszanego i równoległego
           s8p_get("s8p_13_ui"),
           risk_derivation("oszacowanie (8.9)", c(
@@ -525,8 +543,10 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             "Awaria ze wspólnej przyczyny (CCF, common cause failure) to zdarzenie, które w tym samym czasie powoduje utratę funkcji kilku elementów — zwykle elementów redundantnych. Jej źródłem jest wspólny zasób (zasilanie, sterowanie, chłodzenie), wspólne środowisko (pożar, zalanie, wibracje) albo wspólny błąd ludzki lub projektowy (ta sama pomyłka serwisanta, wada serii)."
           )),
           "Jeśli Z zachodzi z prawdopodobieństwem q i poza nim gałęzie są niezależne, to ze wzoru na prawdopodobieństwo całkowite (wykład 02) dostajemy: R = P(Z̄) · R_niez + P(Z) · 0. Drugi składnik znika, bo po utracie zasilania system nie działa niezależnie od stanu gałęzi.",
-          risk_formula("R=(1-q)R_{bez\\ wspólnej\\ awarii}", num = "8.10",
-            legend = c("q" = "prawdopodobieństwo zdarzenia wspólnego w wymaganym czasie pracy", "R_{bez\\ wspólnej\\ awarii}" = "niezawodność układu obliczona przy niezależnych gałęziach")),
+          risk_formula("⟦1|R⟧=⟦2|(1-q)⟧⟦3|R_{bez\\ wspólnej\\ awarii}⟧", num = "8.10",
+            notes = list("niezawodność z awarią wspólną", "brak zdarzenia wspólnego", "układ obliczony przy niezależnych gałęziach"),
+            note_colors = c("szalwia", "accent", "niebo"), above = 2,
+            legend = c("q" = "prawdopodobieństwo zdarzenia wspólnego w wymaganym czasie pracy")),
           "W języku schematu blokowego wzór (8.10) to nic innego jak dopisanie bloku „zasilanie” szeregowo przed układem równoległym. Wspólna przyczyna przestaje być ukrytą korelacją, a staje się elementem architektury, który da się policzyć, ocenić i poprawić.",
           risk_example("8.8", "Rozdzielnica w dojrzewalni",
             problem = "Wentylatory 0.92 i 0.95 pracują równolegle, a prawdopodobieństwo utraty wspólnego zasilania w wymaganym czasie pracy wynosi q = 0.01. Oblicz R układu i ustal, jaka część ryzyka pochodzi ze wspólnej przyczyny.",
@@ -569,10 +589,13 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             "Jawne zdarzenie wspólne wymaga, żeby przyczynę dało się nazwać i oszacować jej q. Często znamy tylko całkowitą intensywność awarii elementu, a z danych branżowych wiemy, jaka część awarii elementów redundantnych zdarza się „parami”. Tę informację wykorzystuje najpopularniejszy model zależności w analizach niezawodności — model beta-factor.",
             "Intensywność awarii każdego elementu λ dzielimy na dwie części: niezależną, dotyczącą tylko tego elementu, i wspólną, która w tej samej chwili wyłącza wszystkie elementy grupy. Parametr β to udział części wspólnej; w praktyce przyjmuje się zwykle wartości od około 0.01 do 0.1."
           ),
-          risk_formula("\\lambda=\\lambda_N+\\lambda_W,\\qquad \\lambda_W=\\beta\\lambda,\\qquad \\lambda_N=(1-\\beta)\\lambda", num = "8.11",
-            legend = c("\\lambda" = "całkowita intensywność awarii jednego elementu", "\\lambda_N" = "część niezależna", "\\lambda_W" = "część wspólna, wyłączająca całą grupę", "\\beta" = "udział awarii ze wspólnej przyczyny")),
+          risk_formula("⟦1|\\lambda⟧=⟦2|\\lambda_N⟧+⟦3|\\lambda_W⟧,\\qquad \\lambda_W=⟦4|\\beta⟧\\lambda,\\qquad \\lambda_N=(1-\\beta)\\lambda", num = "8.11",
+            notes = list("całkowita intensywność awarii elementu", "część niezależna", "część wspólna: wyłącza całą grupę", "udział awarii ze wspólnej przyczyny"),
+            note_colors = c("terakota", "niebo", "accent", "bursztyn"), above = c(2, 4)),
           "Dla dwóch jednakowych gałęzi równoległych wspólna część działa jak blok szeregowy o niezawodności e^(-βλt), a części niezależne tworzą zwykły układ równoległy. Łącząc wzory (8.3) i (8.10):",
-          risk_formula("R_p(t)=e^{-\\beta\\lambda t}\\Big[1-\\big(1-e^{-(1-\\beta)\\lambda t}\\big)^{2}\\Big]", num = "8.12"),
+          risk_formula("⟦1|R_p(t)⟧=⟦2|e^{-\\beta\\lambda t}⟧\\Big[⟦3|1-\\big(1-e^{-(1-\\beta)\\lambda t}\\big)^{2}⟧\\Big]", num = "8.12",
+            notes = list("dwie gałęzie z awarią wspólną", "brak awarii wspólnej", "para równoległa z awariami niezależnymi"),
+            note_colors = c("szalwia", "accent", "niebo"), above = 2),
           risk_example("8.9", "Ile kosztuje β = 0.1?",
             problem = "Dwa jednakowe wentylatory mają niezawodność 0.92 na 1000 h (model wykładniczy). Oblicz R układu równoległego na 1000 h przy β = 0 i przy β = 0.1.",
             steps = c(
@@ -605,10 +628,13 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
           # PROTOTYP P18: scena na otwarcie rozdziału
           s8p_get("s8p_18_ui"),
           "Dla n jednakowych, niezależnych gałęzi o niezawodności r wzór (8.3) przyjmuje prostą postać, a odwracając go, dostajemy liczbę gałęzi potrzebną do osiągnięcia celu R*:",
-          risk_formula("R_n=1-(1-r)^{n}", num = "8.13",
+          risk_formula("⟦1|R_n⟧=1-⟦2|(1-r)^{n}⟧", num = "8.13",
+            notes = list("niezawodność n gałęzi równoległych", "zawodzą wszystkie n gałęzi"),
+            note_colors = c("szalwia", "accent"),
             legend = c("r" = "niezawodność jednej gałęzi", "n" = "liczba gałęzi równoległych")),
-          risk_formula("n\\ \\ge\\ \\frac{\\ln(1-R^{*})}{\\ln(1-r)}", num = "8.14",
-            legend = c("R^{*}" = "docelowa niezawodność układu")),
+          risk_formula("⟦1|n⟧\\ \\ge\\ \\frac{\\ln(1-⟦2|R^{*}⟧)}{\\ln(1-⟦3|r⟧)}", num = "8.14",
+            notes = list("potrzebna liczba gałęzi", "docelowa niezawodność układu", "niezawodność jednej gałęzi"),
+            note_colors = c("indygo", "szalwia", "niebo"), above = 2),
           "Każda gałąź mnoży ryzyko przez ten sam czynnik 1 - r. Względna korzyść jest więc stała, ale bezwzględna maleje geometrycznie: przy r = 0.9 kolejne gałęzie podnoszą R o 0.09, 0.009, 0.0009 i tak dalej. Jeśli każda gałąź kosztuje tyle samo, koszt jednostki zmniejszonego ryzyka rośnie z każdą gałęzią dziesięciokrotnie.",
           risk_example("8.10", "Cel 0.9999",
             problem = "Gałąź chłodzenia ma r = 0.9. Ile gałęzi potrzeba, żeby układ osiągnął R ≥ 0.9999? Jak zmienia się odpowiedź, jeśli wszystkie gałęzie dzielą zasilanie o q = 0.01?",
@@ -648,7 +674,9 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
         body = list(
           "Między szeregiem a układem równoległym jest cała rodzina pośrednich architektur. Układ k z n działa, gdy działa co najmniej k z n elementów. Szereg to układ n z n, układ równoległy to 1 z n, a typowy przykład pośredni to głosowanie 2 z 3: trzy czujniki temperatury, z których alarm uznajemy, gdy zgłoszą go co najmniej dwa.",
           "Dla n jednakowych, niezależnych elementów o niezawodności r liczba działających elementów ma rozkład dwumianowy z wykładu 04, więc niezawodność układu to suma prawdopodobieństw, że działa k, k + 1, …, n elementów:",
-          risk_formula("R_{k\\,z\\,n}=\\sum_{j=k}^{n}\\binom{n}{j}\\,r^{j}(1-r)^{n-j},\\qquad R_{2\\,z\\,3}=3r^{2}-2r^{3}",
+          risk_formula("⟦1|R_{k\\,z\\,n}⟧=⟦2|\\sum_{j=k}^{n}⟧\\binom{n}{j}\\,r^{j}(1-r)^{n-j},\\qquad ⟦3|R_{2\\,z\\,3}=3r^{2}-2r^{3}⟧",
+            notes = list("działa co najmniej k z n elementów", "suma po liczbie j działających: od k do n", "przykład: dwa z trzech"),
+            note_colors = c("szalwia", "bursztyn", "niebo"), above = 2,
             legend = c("k" = "najmniejsza liczba działających elementów", "n" = "liczba elementów", "r" = "niezawodność jednego elementu")),
           "Dla r = 0.9 układ 2 z 3 ma niezawodność 3 · 0.81 - 2 · 0.729 = 0.972: mniej niż dwa elementy równolegle (0.99), ale więcej niż jeden element. W zamian pojedynczy fałszywy odczyt nie wywołuje alarmu — dlatego głosowanie stosuje się tam, gdzie liczą się oba rodzaje błędów.",
           # PROTOTYP P20: k z n na kaflach stanów
@@ -672,10 +700,11 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             "Pytanie „o ile wzrośnie R systemu, gdy R_i wzrośnie o Δ?” ma dokładną odpowiedź dzięki jednej obserwacji. Rozważmy dwa scenariusze: element i na pewno działa albo na pewno nie działa. Ze wzoru na prawdopodobieństwo całkowite R_s = R_i · R_s(1ᵢ) + (1 - R_i) · R_s(0ᵢ), gdzie R_s(1ᵢ) i R_s(0ᵢ) to niezawodność systemu w tych dwóch scenariuszach. Przy niezależnych elementach żadna z tych dwóch liczb nie zależy od R_i — R_s jest funkcją liniową R_i."
           ),
           risk_definition("8.8", "Istotność Birnbauma", c(
-            "Istotność Birnbauma elementu i to różnica I_B(i) = R_s(1ᵢ) - R_s(0ᵢ): o ile wzrasta niezawodność systemu, gdy element i zmienia się z pewnie zepsutego w pewnie działający. Równoważnie jest to prawdopodobieństwo, że element i jest krytyczny — że pozostałe elementy są w stanie, w którym jego stan rozstrzyga o systemie."
+            "Istotność Birnbauma elementu \\(i\\) to różnica \\(I_B(i) = R_s(1_i) - R_s(0_i)\\): o ile wzrasta niezawodność systemu, gdy element \\(i\\) zmienia się z pewnie zepsutego w pewnie działający. Równoważnie jest to prawdopodobieństwo, że element \\(i\\) jest krytyczny — że pozostałe elementy są w stanie, w którym jego stan rozstrzyga o systemie."
           )),
-          risk_formula("I_B(i)=\\frac{\\partial R_s}{\\partial R_i}=R_s(1_i)-R_s(0_i),\\qquad \\Delta R_s=I_B(i)\\,\\Delta R_i", num = "8.15",
-            legend = c("R_s(1_i)" = "niezawodność systemu, gdy element i na pewno działa", "R_s(0_i)" = "niezawodność systemu, gdy element i na pewno nie działa", "\\Delta R_i" = "poprawa niezawodności elementu i")),
+          risk_formula("⟦1|I_B(i)⟧=⟦2|\\frac{\\partial R_s}{\\partial R_i}⟧=⟦3|R_s(1_i)-R_s(0_i)⟧,\\qquad \\Delta R_s=I_B(i)\\,⟦4|\\Delta R_i⟧", num = "8.15",
+            notes = list("istotność Birnbauma elementu i", "wrażliwość systemu na element i", "system z działającym minus z zepsutym elementem i", "poprawa niezawodności elementu i"),
+            note_colors = c("accent", "bursztyn", "szalwia", "niebo"), above = c(2, 4)),
           "Dla szeregu istotność elementu to iloczyn niezawodności pozostałych elementów, więc największa jest dla elementu najsłabszego — stąd reguła z początku sekcji. Dla gałęzi równoległej istotność zawiera czynnik 1 - R innej gałęzi, bo element jest krytyczny tylko wtedy, gdy jego zastępca już zawiódł.",
           # PROTOTYP P22: kiedy element rozstrzyga
           s8p_get("s8p_22_ui"),
