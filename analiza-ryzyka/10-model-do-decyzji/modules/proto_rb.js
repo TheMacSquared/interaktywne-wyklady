@@ -2,7 +2,7 @@
 // w silniku window.lcI10 (sceny.js). R podaje w data-config okna niesprawności
 // wentylatorów (i10p3_cfg w stop_proto_rb.R); w tym pliku nie ma liczb modelu.
 //
-//   rok — Scena „Awaria to nie niedostępność” (P3): oś roku, paski wentylatorów A i B
+//   rok — Scena „Awaria to nie brak gotowości” (P3): oś roku, paski wentylatorów A i B
 //         oraz układu chłodzenia; suwak wybiera chwilę zapotrzebowania.
 //         Układ jest niedostępny, gdy niesprawne są oba wentylatory naraz
 //         (części wspólne okien A i B).
@@ -80,7 +80,7 @@
             '<line class="i10p-limit" x1="' + U.g(limitX) + '" x2="' + U.g(limitX) + '" y1="32" y2="' + AXIS_Y + '"/>' +
             '<text class="i10p-subtle" x="' + U.g(limitX) + '" y="24" font-size="12" text-anchor="' + anchor + '">zapotrzebowanie</text>';
           ui.set("stage", U.svgWrap(800, H,
-            "Okna niesprawności wentylatorów A i B oraz niedostępności układu w roku; zapotrzebowanie w dniu " + d + ".",
+            "Okna niesprawności wentylatorów A i B oraz braku gotowości układu w roku; zapotrzebowanie w dniu " + d + ".",
             body));
           ui.set("status",
             '<p class="i10p-read">' + U.esc(sentence(d)) + "</p>" +

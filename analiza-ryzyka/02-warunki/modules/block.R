@@ -790,8 +790,8 @@ warunki_block <- list(
           body = list(
             "Warunek P(A | B) = P(A) jest intuicyjny, ale ma dwie wady: wymaga P(B) > 0 i wygląda na niesymetryczny, jakby B wpływało na A, a nie odwrotnie. Dlatego formalna definicja korzysta z reguły iloczynu (2.2): jeśli P(A | B) = P(A), to P(A ∩ B) = P(B) · P(A). Tę równość przyjmujemy za definicję.",
             risk_definition("2.3", "Niezależność zdarzeń", c(
-              "Zdarzenia A i B nazywamy niezależnymi, jeśli spełniają wzór (2.5). W przeciwnym razie nazywamy je zależnymi.",
-              "Dla P(B) > 0 niezależność jest równoważna warunkowi P(A | B) = P(A), a dla P(A) > 0 — warunkowi P(B | A) = P(B)."
+              "Zdarzenia \\(A\\) i \\(B\\) nazywamy niezależnymi, jeśli spełniają wzór (2.5). W przeciwnym razie nazywamy je zależnymi.",
+              "Dla \\(P(B) > 0\\) niezależność jest równoważna warunkowi \\(P(A \\mid B) = P(A)\\), a dla \\(P(A) > 0\\) — warunkowi \\(P(B \\mid A) = P(B)\\)."
             )),
             risk_formula(colors = warunki_event_colors, "P(A\\cap B)=P(A)\\,P(B)", num = "2.5",
               legend = c("P(A\\cap B)" = "prawdopodobieństwo, że oba zdarzenia zachodzą naraz", "P(A)\\,P(B)" = "iloczyn prawdopodobieństw bezwarunkowych")),

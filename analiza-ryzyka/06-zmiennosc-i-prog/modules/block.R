@@ -200,7 +200,7 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
             "Pola pod gęstością rzadko liczymy przez całkowanie. Wygodniej jest raz stablicować pole od lewego końca do każdego punktu — to dystrybuanta, znana z wykładu 04, tym razem dla zmiennej ciągłej. Każde pole przedziału to wtedy różnica dwóch jej wartości."
           ),
           risk_definition("6.2", "Dystrybuanta", c(
-            "Dystrybuantą zmiennej X nazywamy funkcję F(x) = P(X ≤ x), czyli pole pod gęstością na lewo od punktu x. Dystrybuanta rośnie od 0 do 1; prawdopodobieństwo przekroczenia progu c to 1 - F(c)."
+            "Dystrybuantą zmiennej \\(X\\) nazywamy funkcję \\(F(x) = P(X \\le x)\\), czyli pole pod gęstością na lewo od punktu \\(x\\). Dystrybuanta rośnie od 0 do 1; prawdopodobieństwo przekroczenia progu \\(c\\) to \\(1 - F(c)\\)."
           )),
           risk_formula("\\begin{gathered}⟦1|F(x)=P(X\\le x)⟧\\\\ P(a<X\\le b)=⟦2|F(b)-F(a)⟧,\\qquad P(X>c)=⟦3|1-F(c)⟧\\end{gathered}", num = "6.2",
             notes = list("dystrybuanta: pole na lewo od x", "pole między a i b: różnica pól lewych", "przekroczenie progu c: dopełnienie do 1"),

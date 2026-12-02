@@ -3,7 +3,7 @@
 #   i10p_2_ui — Scena „Cztery protokoły okresu pracy” (P2), 5 kadrów policzonych w R:
 #               cztery okresy pracy na osi czasu i zestawienie. Zdarzenia (I, D, S) i werdykt
 #               TOP = I ∩ (D ∪ S) wynikają z flag okresów pracy; liczby z i10p_cfg.
-#   i10p_3_ui — Scena „Awaria to nie niedostępność” (P3), scena JS „rok”
+#   i10p_3_ui — Scena „Awaria to nie brak gotowości” (P3), scena JS „rok”
 #               (modules/proto_rb.js): suwak dnia zapotrzebowania na osi roku,
 #               okna niesprawności z i10p3_cfg (dane scenariusza, nie model).
 #   i10p_4_ui — Scena „Osiem pytań, osiem modeli” (P4), 2 kadry policzone w R:
@@ -151,7 +151,7 @@ i10p_2_ui <- i10p_frames_ui("P2", "przykłady", "Cztery protokoły okresu pracy"
 # Dane scenariusza do sceny „rok” (modules/proto_rb.js), nie model Bananpolu.
 i10p3_cfg <- list(days = 365, day = 68, a = list(c(60, 75), c(200, 230)), b = list(c(215, 222)))
 
-i10p_3_ui <- i10p_scene_ui("P3", "przypadek brzegowy", "Awaria to nie niedostępność", "rok", i10p3_cfg,
+i10p_3_ui <- i10p_scene_ui("P3", "przypadek brzegowy", "Awaria to nie brak gotowości", "rok", i10p3_cfg,
   tags$div(class = "i10p-nav",
     i10p_slider("i10p3_day", "Chwila zapotrzebowania: dzień", 1, i10p3_cfg$days, i10p3_cfg$day, 1)),
   i10p_out("stage"), i10p_out("status"),

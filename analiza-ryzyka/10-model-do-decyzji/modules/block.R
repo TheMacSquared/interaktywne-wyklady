@@ -1,7 +1,7 @@
 # Blok 10: Od modelu do decyzji -----------------------------------------
 
 integracja_quiz <- list(questions = list(
-  list(question = "Czy roczna awaria choć raz oznacza niedostępność podczas zapotrzebowania?", choices = c("Nie, urządzenie mogło zostać naprawione" = "no", "Tak, to ten sam horyzont" = "yes", "Tak, gdy p jest małe" = "rare"), correct = "no", explanation = "Stan podczas zapotrzebowania i awaria w dowolnym momencie roku to różne zdarzenia."),
+  list(question = "Czy roczna awaria choć raz oznacza brak gotowości podczas zapotrzebowania?", choices = c("Nie, urządzenie mogło zostać naprawione" = "no", "Tak, to ten sam horyzont" = "yes", "Tak, gdy p jest małe" = "rare"), correct = "no", explanation = "Stan podczas zapotrzebowania i awaria w dowolnym momencie roku to różne zdarzenia."),
   list(question = "Która liczba z karty detekcji trafia do FTA jako przeoczenie?",
     choices = c("P(I | alarm)" = "a", "FPR" = "b", "1-czułość" = "c"), correct = "c",
     explanation = "Przeoczenie to brak alarmu przy zapotrzebowaniu; posterior odpowiada na inne pytanie."),
@@ -150,19 +150,19 @@ integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chap
       ),
       list(
         id = "granica", title = "Granica modelu",
-        text = "Awaria naprawiona przed zapotrzebowaniem nie jest niedostępnością podczas zapotrzebowania. Gdy potrzeba chłodzenia pojawia się w losowej chwili, trzeba modelować stan systemu w tej chwili oraz dalszą pracę. Nasz okres pracy zaczyna się od ewentualnego zapotrzebowania i nie obejmuje napraw.",
+        text = "Awaria naprawiona przed zapotrzebowaniem nie oznacza braku gotowości (niedostępności) podczas zapotrzebowania. Gdy potrzeba chłodzenia pojawia się w losowej chwili, trzeba modelować stan systemu w tej chwili oraz dalszą pracę. Nasz okres pracy zaczyna się od ewentualnego zapotrzebowania i nie obejmuje napraw.",
         body = list(
           c(
-            "Granica modelu to lista pytań, na które model celowo nie odpowiada. W Bananpolu są trzy takie granice. Po pierwsze, zapotrzebowanie pojawia się tylko na początku okresu pracy, więc wystarcza nam niezawodność R(t) z wykładów 07–08, a nie dostępność układu w losowej chwili. Po drugie, w okresie pracy nie ma napraw, więc awaria jest ostateczna aż do końca okresu pracy. Po trzecie, TOP kończy się na utracie ochrony — dalsze skutki, jak zniszczenie partii czy uraz, wymagają osobnego modelu.",
+            "Granica modelu to lista pytań, na które model celowo nie odpowiada. W Bananpolu są trzy takie granice. Po pierwsze, zapotrzebowanie pojawia się tylko na początku okresu pracy, więc wystarcza nam niezawodność R(t) z wykładów 07–08, a nie gotowość układu w losowej chwili, czyli wielkość A = MTTF/(MTTF + MTTR) z wykładu 07. Po drugie, w okresie pracy nie ma napraw, więc awaria jest ostateczna aż do końca okresu pracy. Po trzecie, TOP kończy się na utracie ochrony — dalsze skutki, jak zniszczenie partii czy uraz, wymagają osobnego modelu.",
             "Każda z tych granic ma konsekwencję liczbową. Gdyby zapotrzebowanie mogło pojawić się w połowie okresu pracy, układ musiałby przetrwać pierwszą połowę bez obciążenia i drugą pod obciążeniem — rachunek wymagałby prawdopodobieństw warunkowych z wykładu 07. Gdyby dopuszczono naprawy, awaria wentylatora A w 200. godzinie mogłaby zostać usunięta przed awarią B. Model bez tych elementów nie jest błędny, ale jego wynik dotyczy tylko sytuacji, którą opisuje."
           ),
-          # PROTOTYP P3: awaria to nie niedostępność
+          # PROTOTYP P3: awaria to nie brak gotowości
           i10p_get("i10p_3_ui"),
           risk_check("i10_chk_granica",
             "Serwisant twierdzi: „w zeszłym roku wentylator A padał dwa razy, więc ochrona była niedostępna”. Czego brakuje, żeby to rozstrzygnąć?",
-            c("Informacji, czy w chwili awarii było zapotrzebowanie i czy przed nim usunięto usterkę" = "state", "Niczego — awaria oznacza niedostępność" = "none", "Liczby awarii wentylatora B" = "b_only"),
+            c("Informacji, czy w chwili awarii było zapotrzebowanie i czy przed nim usunięto usterkę" = "state", "Niczego — awaria oznacza brak gotowości" = "none", "Liczby awarii wentylatora B" = "b_only"),
             correct = "state",
-            explanation = "Niedostępność dotyczy stanu systemu w chwili, gdy ochrona jest potrzebna. Awaria naprawiona przed zapotrzebowaniem nie odbiera ochrony, a awaria A przy sprawnym B nie wyłącza chłodzenia.",
+            explanation = "Brak gotowości dotyczy stanu systemu w chwili, gdy ochrona jest potrzebna. Awaria naprawiona przed zapotrzebowaniem nie odbiera ochrony, a awaria A przy sprawnym B nie wyłącza chłodzenia.",
             hints = c(none = "Czy awaria usunięta przed zapotrzebowaniem odbiera ochronę?", b_only = "Stan B jest ważny, ale nie wystarcza: potrzebny jest też moment zapotrzebowania i historia napraw.")
           )
         ),
@@ -485,7 +485,7 @@ integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chap
         body = list(
           c(
             "Zarząd myśli w latach, nie w okresach pracy. Bananpol wykonuje trzy okresy pracy po 1000 h rocznie. Jeśli przed każdym okresem pracy elementy są odnawiane (Definicja 10.3), a okresy pracy nie wpływają na siebie nawzajem, roczny wynik to schemat Bernoulliego z wykładu 04: trzy niezależne próby, każda z prawdopodobieństwem P(TOP). Pytamy o co najmniej jedno zdarzenie w roku.",
-            "Kusi też inny rachunek: skoro układ ma R_sys na okres pracy, to w roku ma R_sys³, więc „roczne ryzyko” wynosi 1 - R_sys³. Ta liczba istnieje, ale odpowiada na inne pytanie — i jest pułapką, przed którą ostrzega pytanie quizu o rocznej awarii i niedostępności."
+            "Kusi też inny rachunek: skoro układ ma R_sys na okres pracy, to w roku ma R_sys³, więc „roczne ryzyko” wynosi 1 - R_sys³. Ta liczba istnieje, ale odpowiada na inne pytanie — i jest pułapką, przed którą ostrzega pytanie quizu o rocznej awarii i braku gotowości."
           ),
           risk_formula("P_{rok}=1-\\bigl(1-P(TOP)\\bigr)^{3}\\approx 3\\,P(TOP)", num = "10.9",
             legend = c("P(TOP)" = "prawdopodobieństwo utraty ochrony w jednym okresie pracy ze wzoru (10.8)", "3" = "liczba okresów pracy w roku, przy odnowie przed każdym z nich", "P_{rok}" = "prawdopodobieństwo co najmniej jednej utraty ochrony w roku")),
@@ -699,7 +699,7 @@ integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chap
       list(
         id = "obrona", title = "Ściąga i obrona rekomendacji",
         text = "Zespół objaśnia każdy liść i każdą bramkę. Recenzent pyta o brakujący scenariusz, błąd człowieka, zależność i źródło skuteczności działania. Na koniec trzeba nazwać ryzyko pozostałe po interwencji oraz to, czego model nie obejmuje.",
-        bullets = c("Definicje i warunki poprzedzają rachunek", "Model czasu życia zasila system dla tego samego t", "Nie utożsamiamy posterioru z przeoczeniem ani awaryjności z niedostępnością", "Porównujemy opcje w każdym scenariuszu i w budżecie", "Notatka zawiera kryterium, ryzyko po działaniu, właściciela i termin przeglądu"),
+        bullets = c("Definicje i warunki poprzedzają rachunek", "Model czasu życia zasila system dla tego samego t", "Nie utożsamiamy posterioru z przeoczeniem ani awaryjności z brakiem gotowości", "Porównujemy opcje w każdym scenariuszu i w budżecie", "Notatka zawiera kryterium, ryzyko po działaniu, właściciela i termin przeglądu"),
         widget = risk_assessment_ui("i10", integracja_quiz, integracja_exercises)
       )
     )

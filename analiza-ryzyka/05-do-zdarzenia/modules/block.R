@@ -522,7 +522,7 @@ dozd_block <- list(id = "dozd", title = "Ile prób do zdarzenia", chapters = lis
         bullets = c("Pytanie: ile prób do r-tego zdarzenia?", "Model: geometryczny dla r=1, ujemny dwumianowy dla r>1", "Założenia: stałe p i niezależność", "Wynik: rozkład liczby prób", "Interpretacja: zasoby potrzebne do osiągnięcia celu"),
         widget = dozd_sciaga_widget
       ),
-      list(id = "most", title = "Co dalej", text = "Geometryczny i ujemny dwumianowy liczą dyskretne próby. W wykładzie o czasie życia to samo pytanie — jak długo czekamy na zdarzenie — zadamy w czasie ciągłym, a odpowiedzą rozkład wykładniczy i gamma.")
+      list(id = "most", title = "Co dalej", text = "Geometryczny i ujemny dwumianowy liczą dyskretne próby. W wykładzie o czasie życia to samo pytanie — jak długo czekamy na zdarzenie — zadamy w czasie ciągłym, a odpowiedzą rozkład wykładniczy i gamma. Te same trzy pytania przejdą wtedy w odpowiedniki: ile zdarzeń wpadnie do okienka czasu — rozkład Poissona (zamiast dwumianowego), ile czekamy na pierwsze — wykładniczy (zamiast geometrycznego), a na r-te — gamma (zamiast ujemnego dwumianowego).")
     )
   )
 ))
