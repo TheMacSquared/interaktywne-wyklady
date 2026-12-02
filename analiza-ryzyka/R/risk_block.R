@@ -376,17 +376,11 @@ risk_formula <- function(tex, num = NULL, legend = NULL, colors = NULL,
 }
 
 risk_formula_legend <- function(legend) {
-  tags$div(
-    class = "lc-formula-legend",
-    "gdzie: ",
-    tagList(lapply(seq_along(legend), function(i) {
-      tagList(
-        if (i > 1) "; ",
-        paste0("\\(", names(legend)[i], "\\)"), " — ", legend[[i]]
-      )
-    })),
-    "."
-  )
+  # Jeden ciąg tekstu: htmltools wstawia odstępy między dziećmi tagu, przez co
+  # przed średnikami i kropką końcową pojawiała się spacja („wymaganie .”).
+  items <- vapply(seq_along(legend), function(i) paste0(
+    "\\(", htmltools::htmlEscape(names(legend)[i]), "\\) — ", htmltools::htmlEscape(legend[[i]])), "")
+  tags$div(class = "lc-formula-legend", HTML(paste0("gdzie: ", paste(items, collapse = "; "), ".")))
 }
 
 # Przykład z rozwiązaniem krok po kroku. Rozwiązanie jest zwinięte, żeby czytelnik
