@@ -178,7 +178,7 @@ zycie_map_table <- lc_table(
 
 zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = list(
   list(
-    id = "pytania", title = "Pytania o wentylator", hook = "Jeden wentylator, cztery decyzje",
+    id = "pytania", title = "Ryzyko awarii a wiek elementu",
     lead = "Każda decyzja o wentylatorze zależy od tego, jak ryzyko awarii zmienia się z jego wiekiem.",
     intro = c(
       "W dojrzewalni Bananpolu wentylator pracuje bez przerwy, a jego awaria przerywa kontrolę temperatury w komorze. Kierownik utrzymania ruchu ma dziś na biurku cztery teczki ze sprawami, a każda dotyczy tego samego urządzenia. Z tych czterech spraw wynika siedem pytań, na które odpowiadają kolejne rozdziały."
@@ -197,7 +197,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
     )
   ),
   list(
-    id = "mttf", title = "MTTF", hook = "Ta sama średnia żywotność, inne ryzyko",
+    id = "mttf", title = "Funkcja niezawodności i MTTF",
     lead = "Ta sama średnia nie gwarantuje tej samej niezawodności w wymaganym czasie pracy.",
     intro = "Pierwsze pytanie kierownika: którą ofertę kupić, skoro obie karty podają ten sam średni czas życia? Po roku eksploatacji jedna hala wentylatorów może wyglądać wyraźnie lepiej od drugiej. Średnia nie mówi, jak awarie rozkładają się w czasie — a właśnie od tego zależy, czy element dotrwa do końca okresu pracy.",
     sections = list(list(
@@ -268,8 +268,8 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
     ))
   ),
   list(
-    id = "cenzorowanie", title = "Obserwacja cenzorowana", hook = "Działa do dziś — to też jest informacja",
-    lead = "Element nadal działający na końcu badania wnosi informację: jego czas życia jest co najmniej tak długi.",
+    id = "cenzorowanie", title = "Obserwacja cenzorowana",
+    lead = "Działa do dziś — to też jest informacja. Element nadal działający na końcu badania wnosi informację: jego czas życia jest co najmniej tak długi.",
     intro = c(
       "Drugie pytanie kierownika: co mówi badanie, w którym połowa wentylatorów jeszcze działa? Badanie trwałości zakończyło się po 1200 godzinach, a cztery z ośmiu egzemplarzy wciąż pracowały. Ich czas życia nie jest całkiem nieznany — wiemy, że przekroczył 1200 godzin, i ta informacja musi zostać w analizie.",
       "Rozdział ma trzy kroki. Najpierw błąd, który zdarza się w praktyce: średnia liczona z rejestru awarii, w którym działających wentylatorów po prostu nie ma. Potem pierwsza poprawka, która nie wymaga żadnych założeń i daje pewną dolną granicę średniego czasu życia. Na końcu druga poprawka, która daje szacunek MTTF, ale za cenę założenia o tym, jak wentylatory się psują."
@@ -365,8 +365,8 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
     pitfall = "Usunięcie działających elementów z danych systematycznie skraca obraz czasu życia."
   ),
   list(
-    id = "jezyk", title = "Niezawodność i hazard", hook = "„Jak długo” i „czy do jutra” to różne pytania",
-    lead = "Cztery funkcje odpowiadają na różne pytania o ten sam czas życia.",
+    id = "jezyk", title = "Dystrybuanta, gęstość i hazard",
+    lead = "„Jak długo” i „czy do jutra” to różne pytania. Cztery funkcje odpowiadają na różne pytania o ten sam czas życia.",
     intro = "Trzecie pytanie: jak ryzykowna jest najbliższa godzina dla wentylatora, który już pracuje? Odpowiedź wymaga języka czterech funkcji. Brzmią groźnie, ale to cztery spojrzenia na jeden rozkład — znając jedną, można wyprowadzić pozostałe. Nowością jest hazard: dzieli gęstość przez niezawodność, więc pyta o ryzyko najbliższej chwili wśród elementów, które dożyły do t. To warunkowe spojrzenie — mianownik R(t) robi tu dokładnie to, co warunek B w wykładzie drugim.",
     sections = list(
       list(
@@ -499,8 +499,8 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
     )
   ),
   list(
-    id = "wykladniczy", title = "Rozkład wykładniczy i gamma", hook = "Urządzenie, które się nie starzeje",
-    lead = "Stały hazard daje model bez pamięci; suma kilku takich etapów daje rozkład gamma z parametrem kształtu α, a dla całkowitego α — rozkład Erlanga.",
+    id = "wykladniczy", title = "Rozkład wykładniczy i gamma",
+    lead = "Urządzenie, które się nie starzeje. Stały hazard daje model bez pamięci; suma kilku takich etapów daje rozkład gamma z parametrem kształtu α, a dla całkowitego α — rozkład Erlanga.",
     intro = c(
       "Czwarte pytanie: co, jeśli wentylator się nie starzeje, i ile sztuk trzymać wtedy w zapasie? Najprostsza hipoteza o hazardzie brzmi: jest stały. Element nie dociera się i nie zużywa — psuje się od losowych zaburzeń, które w każdej godzinie są tak samo prawdopodobne. Ta hipoteza wyznacza dokładnie jeden rozkład: wykładniczy, ciągły odpowiednik geometrycznego z wykładu piątego.",
       "Konsekwencją stałego hazardu jest brak pamięci: wentylator pracujący od 1000 godzin ma przed sobą dokładnie taki sam rozkład dalszego życia jak fabrycznie nowy. Jeśli dane pokazują, że stare egzemplarze psują się częściej niż nowe, model wykładniczy jest z góry wykluczony — żaden dobór \\(\\lambda\\) tego nie naprawi."
@@ -633,8 +633,8 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
     )
   ),
   list(
-    id = "weibull", title = "Rozkład Weibulla", hook = "Nie każde urządzenie starzeje się tak samo",
-    lead = "Parametr β opisuje kierunek zmiany hazardu, η skalę czasu, a ten sam MTTF może kryć różne R(t).",
+    id = "weibull", title = "Rozkład Weibulla",
+    lead = "Nie każde urządzenie starzeje się tak samo. Parametr β opisuje kierunek zmiany hazardu, η skalę czasu, a ten sam MTTF może kryć różne R(t).",
     intro = c(
       "Piąte pytanie: co, jeśli wentylator się zużywa? Weibull jest domyślnym językiem inżynierii niezawodności, bo jednym parametrem odpowiada na najważniejsze pytanie diagnostyczne: co dzieje się z hazardem. β < 1 oznacza hazard malejący (egzemplarze z wczesnymi defektami szybko odpadają), β = 1 odtwarza rozkład wykładniczy, a β > 1 — hazard rosnący, charakterystyczny dla zużycia.",
       "Drugi parametr, η, jest czystą skalą czasu: mówi, kiedy rzeczy się dzieją, a nie jak. Przy każdym β niezawodność w chwili t = η wynosi e⁻¹ ≈ 0.37 — to punkt orientacyjny, po którym łatwo czytać wykresy."
@@ -755,8 +755,8 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
     )
   ),
   list(
-    id = "wanna", title = "Krzywa wannowa", hook = "Psuje się na początku i na końcu",
-    lead = "Wczesne defekty, okres stabilny i zużycie tworzą trzy składowe hazardu.",
+    id = "wanna", title = "Krzywa wannowa",
+    lead = "Psuje się na początku i na końcu. Wczesne defekty, okres stabilny i zużycie tworzą trzy składowe hazardu.",
     intro = "Szóste pytanie: dlaczego urządzenia psują się na początku i na końcu życia? Podręcznikowa krzywa wannowa — wysoki hazard na początku, płaski środek, wznoszący koniec — bywa błędnie przedstawiana jako „kształt rozkładu Weibulla”. Tymczasem pojedynczy Weibull ma hazard monotoniczny: może odtworzyć jedno ramię wanny, nigdy całą. Wanna powstaje z nałożenia trzech mechanizmów, z których każdy ma własny przebieg i własne lekarstwo.",
     sections = list(
       list(
@@ -820,8 +820,8 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
     pitfall = "Pojedynczy Weibull ma hazard monotoniczny; nie tworzy pełnej krzywej wannowej."
   ),
   list(
-    id = "przeglad", title = "Czas życia Bq", hook = "Wymiana na zapas nie zawsze pomaga",
-    lead = "Czas interwencji wynika z wymaganego R(t), kosztów i mechanizmu awarii.",
+    id = "przeglad", title = "Czas życia Bq i wymiana profilaktyczna",
+    lead = "Wymiana na zapas nie zawsze pomaga. Czas interwencji wynika z wymaganego R(t), kosztów i mechanizmu awarii.",
     intro = c(
       "Siódme pytanie wraca do planu przeglądów z biurka kierownika i brzmi konkretnie: po ilu godzinach zaplanować przegląd wentylatora, żeby ryzyko awarii przed przeglądem pozostało akceptowalne? Suwak poniżej liczy R(t) dla modelu zużyciowego Weibulla (β = 2, η = 1693 h) — przesuwaj czas przeglądu i obserwuj, jak rośnie ryzyko.",
       "Zauważ, że sensowność wymiany profilaktycznej zależy od mechanizmu: przy hazardzie rosnącym wcześniejsza wymiana naprawdę redukuje ryzyko, ale przy stałym hazardzie wymiana sprawnego elementu na nowy niczego nie zmienia — nowy ma dokładnie ten sam hazard co stary. Plan przeglądów bez hipotezy o hazardzie jest strzałem w ciemno."
@@ -895,8 +895,8 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
     decision = "Podaj model, wymagany czas pracy i prawdopodobieństwo dotrwania. Przegląd sam nie odnawia elementu: trzeba określić, co wykrywa i czy prowadzi do wymiany lub naprawy. MTTF samo nie wyznacza harmonogramu."
   ),
   list(
-    id = "sciaga", title = "Ściąga i sprawdzenie", hook = "Najpierw mechanizm, potem termin",
-    lead = "Czas → cenzorowanie → R(t) i h(t) → mechanizm → plan; interpretuj funkcje czasu życia; jedyną estymacją w wykładzie jest λ̂ z danych cenzorowanych (7.2).",
+    id = "sciaga", title = "Ściąga i sprawdzenie",
+    lead = "Najpierw mechanizm, potem termin. Czas → cenzorowanie → R(t) i h(t) → mechanizm → plan; interpretuj funkcje czasu życia; jedyną estymacją w wykładzie jest λ̂ z danych cenzorowanych (7.2).",
     intro = c(
       "Zanim przejdziesz do quizu, sprawdź, czy umiesz odpowiedzieć na pięć pytań poniżej dla dowolnego elementu ze swojego otoczenia — od baterii w laptopie po pasek rozrządu. To one, a nie wzory, są szkieletem analizy czasu życia.",
       "Quiz pyta o interpretacje — zwłaszcza o to, co naprawdę znaczy stały hazard — a ćwiczenia prowadzą od rachunku R(t) przez diagnozę cenzorowania po dobór kształtu Weibulla do mechanizmu."

@@ -76,40 +76,33 @@ TOC wykrywa tylko sekcje tworzone przez `lc_h2()` albo zgodne z atrybutem `data-
 
 ## Nagłówki Rozdziałów
 
-Każdy rozdział ma dwa nagłówki o rozdzielonych rolach. Nie mieszamy ich i nie zamieniamy miejscami.
+Rozdział ma jeden tytuł w stylu podręcznikowym. Ten sam tytuł stoi w sidebarze, na karcie „następny rozdział” i jako duży nagłówek obok numeru; tezę albo zaciekawienie niesie akapit wprowadzający pod nagłówkiem.
 
 | Miejsce | Rola | Źródło w kodzie |
 |---|---|---|
-| Sidebar, karta „następny rozdział” | Tag — lokalizacja pojęciowa | `lecture_chapter(title = )`, `lc_chapter_next(title = )`; w blokach konfiguracyjnych pole `title` |
-| Duży tytuł obok numeru | Hak — zaciekawienie | `lc_chapter_hero(title = )`; w blokach konfiguracyjnych pole `hook` |
-| Pierwsze zdanie leadu | Most — łączy hak z pojęciem | `lc_chapter_hero(lead = )`; pole `lead` |
+| Duży tytuł obok numeru, sidebar, karta „następny rozdział” | Tytuł — nazwy kluczowych pojęć rozdziału | `lc_chapter_hero(title = )`, `lecture_chapter(title = )`, `lc_chapter_next(title = )`; w blokach konfiguracyjnych pole `title` |
+| Akapit pod nagłówkiem | Teza — po co jest rozdział | `lc_chapter_hero(lead = )`; pole `lead` |
 
-Tag:
+Tytuł:
 
-- nazwa pojęcia w brzmieniu z definicji rozdziału (`risk_definition()`), jeśli rozdział ma definicję; w przeciwnym razie termin, który trafia do ściągi;
-- 1–3 słowa, forma rzeczownikowa, bez pytań i bez kropki;
-- rozdziały podsumowujące mają tagi funkcjonalne: „Ściąga”, „Quiz”, „Ćwiczenia” albo „Ściąga i sprawdzenie”;
-- test: student szukający pojęcia przed kolokwium trafia do rozdziału po samym sidebarze.
+- nazywa wprost pojęcia, które rozdział definiuje, w brzmieniu z `risk_definition()` i szuflady pojęć; gdy rozdział wprowadza dwa pojęcia, wymienia oba („Układ mieszany i funkcja struktury”);
+- forma rzeczownikowa, bez pytań, bez kropki i bez dopisków po dwukropku;
+- bez haseł i metafor („Te same części, trzy różne systemy”) oraz bez ogólnych etykiet, z których nie wynika treść („Struktura systemu”, „Założenia modelu”);
+- rozdziały podsumowujące mają tytuł funkcjonalny „Ściąga i sprawdzenie”;
+- test: student szukający pojęcia przed kolokwium trafia do rozdziału po samym tytule.
 
-Hak:
+Akapit wprowadzający (`lead`):
 
-- twierdzenie, nie pytanie; do około 7 słów;
-- każde słowo zrozumiałe przed lekturą rozdziału: konkret z historii Bananpolu (skórka, paleta, alarm, wentylator) albo codzienny język;
-- nie używa terminów wprowadzanych w tym rozdziale ani żargonu matematycznego („mianownik”, „model”, „zdarzenie”);
-- zawiera napięcie lub zaskoczenie, które rozdział rozwiązuje;
-- w blokach konfiguracyjnych kropkę na końcu dopisuje `risk_chapter_from_config()`.
-
-Lead:
-
-- pierwsze zdanie nazywa pojęcie z tagu i wiąże je z sytuacją z haka.
+- może zaczynać się krótkim zdaniem-tezą w codziennym języku („Szansę można znać, zanim coś się stanie.”), o ile kolejne zdanie go nie powtarza;
+- nazywa pojęcie z tytułu i wiąże je z sytuacją z Bananpolu.
 
 Przykład:
 
 ```text
-sidebar:  Przestrzeń zdarzeń
-tytuł:    Szansę można znać, zanim coś się stanie.
-lead:     Nie zawsze potrzebujemy rejestru wypadków. Gdy losujemy paletę do
-          kontroli, […] wystarczy wypisać przestrzeń zdarzeń […]
+tytuł:    Przestrzeń zdarzeń i klasyczna definicja prawdopodobieństwa
+lead:     Szansę można znać, zanim coś się stanie. Nie zawsze potrzebujemy
+          rejestru wypadków. Gdy losujemy paletę do kontroli, […] wystarczy
+          wypisać przestrzeń zdarzeń […]
 ```
 
 ## Zakazane Wzorce

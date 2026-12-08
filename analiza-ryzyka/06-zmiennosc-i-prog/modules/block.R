@@ -81,7 +81,7 @@ prog_map_table <- lc_table(
 
 prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
   list(
-    id = "raport", title = "Raport o łożysku", hook = "Siedem wierszy, każdy do poprawki",
+    id = "raport", title = "Ryzyko przekroczenia progu",
     lead = "Każda poprawka raportu zależy od tego, czy przekroczenia biorą się ze średniej, czy z rozrzutu.",
     intro = c(
       "Na biurko kierownika dojrzewalni trafia raport z oceny ryzyka dla łożyska wentylatora 2. Stoi niżej, w siedmiu wierszach, i wygląda uspokajająco: średnia temperatura 82°C, próg ostrzegawczy 85°C, trzy stopnie zapasu, „w normie”. Każdy jego wiersz jest jednak błędny albo pusty. Przez cały wykład będziemy go poprawiać, wiersz po wierszu; poprawkę zobaczysz na końcu rozdziału, który ją uzasadnia."
@@ -103,10 +103,10 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
     )
   ),
   list(
-    id = "glosowanie", title = "Zmienność a próg", hook = "Średnia w normie, a próg przekroczony",
+    id = "glosowanie", title = "Zmienność a próg",
     # Poprawka raportu z rozdziału 1 (przyjęta 17.11.2026)
     widget = z6p_21_fix(2),
-    lead = "Bez informacji o zmienności średnia nie odpowiada na pytanie o przekroczenie.",
+    lead = "Średnia w normie, a próg przekroczony. Bez informacji o zmienności średnia nie odpowiada na pytanie o przekroczenie.",
     intro = c(
       "Pierwsza poprawka: wiersz 2, poziom ryzyka. Raport ocenia łożysko po samej średniej — 82°C przy progu 85°C, trzy stopnie zapasu, więc „w normie”.",
       "Ten wykład wprowadza zmienne ciągłe i rozkład normalny, ale jego prawdziwym tematem jest zmienność: dlaczego bez miary rozrzutu nie da się odpowiedzieć na żadne pytanie o przekroczenie progu. Zaczynamy od tego, co mówi średnia, a czego nie mówi."
@@ -169,8 +169,8 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
     )
   ),
   list(
-    id = "ciagla", title = "Rozkład normalny", hook = "Dokładnie tej temperatury nie będzie nigdy",
-    lead = "Temperatura nie jest liczbą zdarzeń — wymaga gęstości, a rozkład normalny opisują dwa parametry: μ przesuwa środek, σ rozszerza lub zwęża krzywą.",
+    id = "ciagla", title = "Gęstość i rozkład normalny",
+    lead = "Dokładnie tej temperatury nie będzie nigdy. Temperatura nie jest liczbą zdarzeń — wymaga gęstości, a rozkład normalny opisują dwa parametry: μ przesuwa środek, σ rozszerza lub zwęża krzywą.",
     intro = c(
       "Wiersz 2 raportu poprawiliśmy liczbą 159 na 1000 pomiarów. Ten rozdział buduje model, z którego taką liczbę się liczy: rozkład ciągły i krzywą normalną.",
       "W wykładach o próbach zmienne losowe zliczały zdarzenia: zero, jedna, dwie wady. Temperatura łożyska nie zlicza niczego — może wynieść 82.1°C, 82.14°C albo dowolną wartość pomiędzy. To wymusza zmianę narzędzi: zamiast prawdopodobieństw pojedynczych wartości pracujemy z gęstością, a prawdopodobieństwa czytamy z pól pod krzywą."),
@@ -280,10 +280,10 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
     )
   ),
   list(
-    id = "standaryzacja", title = "Prawdopodobieństwo przekroczenia", hook = "Trzy stopnie zapasu nie chronią łożyska",
+    id = "standaryzacja", title = "Standaryzacja i prawdopodobieństwo przekroczenia",
     # Poprawka raportu z rozdziału 1 (przyjęta 17.11.2026)
     widget = z6p_21_fix(4),
-    lead = "Prawdopodobieństwo przekroczenia to pole pod krzywą ponad progiem; standaryzacja pozwala je policzyć dla każdego rozkładu normalnego.",
+    lead = "Trzy stopnie zapasu nie chronią łożyska. Prawdopodobieństwo przekroczenia to pole pod krzywą ponad progiem; standaryzacja pozwala je policzyć dla każdego rozkładu normalnego.",
     intro = c(
       "Ten rozdział poprawia dwa wiersze raportu: częstość alarmu („16% pomiarów, więc 16% zmian”) i źródło ryzyka („pojedyncze, przypadkowe gorące odczyty”).",
       "Czy 85°C przy średniej 82°C i σ = 3°C to dużo? A 62 bary ciśnienia przy średniej 56 i σ = 2? Porównanie surowych liczb z różnych światów jest niemożliwe — dopóki obu nie przełożymy na wspólną jednostkę: liczbę odchyleń standardowych od średniej.",
@@ -402,10 +402,10 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
     )
   ),
   list(
-    id = "dzialania", title = "Hierarchia interwencji", hook = "Schłodzić, uspokoić albo przesunąć próg",
+    id = "dzialania", title = "Hierarchia interwencji",
     # Poprawka raportu z rozdziału 1 (przyjęta 17.11.2026)
     widget = z6p_21_fix(5),
-    lead = "Chłodzenie przesuwa średnią, stabilizacja zwęża rozkład, zmiana progu przesuwa granicę.",
+    lead = "Schłodzić, uspokoić albo przesunąć próg. Chłodzenie przesuwa średnią, stabilizacja zwęża rozkład, zmiana progu przesuwa granicę.",
     intro = c(
       "Wiersz 6 raportu proponuje podnieść próg do 87°C, bo wtedy przekroczeń będzie mniej. Ten rozdział porównuje to z chłodzeniem i stabilizacją i pokazuje, czym te działania naprawdę się różnią.",
       "Gdy próg leży nad średnią, prawdopodobieństwo przekroczenia można zmniejszyć na cztery sposoby:"
@@ -489,10 +489,10 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
     decision = "Raportuj pole ogona oraz naturalną częstość w ustalonym okresie odniesienia; najpierw redukuj źródło ryzyka, podniesienie progu wymaga uzasadnienia konstrukcyjnego."
   ),
   list(
-    id = "obciazenie", title = "Obciążenie–wytrzymałość", hook = "Nie tylko ciężar się zmienia",
+    id = "obciazenie", title = "Model obciążenie–wytrzymałość",
     # Poprawka raportu z rozdziału 1 (przyjęta 17.11.2026)
     widget = z6p_21_lina,
-    lead = "Awaria zachodzi wtedy, gdy obciążenie L przekracza wytrzymałość S.",
+    lead = "Nie tylko ciężar się zmienia. Awaria zachodzi wtedy, gdy obciążenie L przekracza wytrzymałość S.",
     intro = c(
       "Raport z rozdziału 1 dotyczy łożyska, ale ten sam dział napisał drugi, o linie dźwigu w magazynie. Stoi niżej i, jak tamten, brzmi pewnie: „ryzyko 50%, zerwie się albo się nie zerwie”. Na końcu rozdziału poprawimy go na tym samym szablonie."
     ),
@@ -586,10 +586,10 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
     pitfall = "Pole nakładania dwóch gęstości nie jest prawdopodobieństwem L>S."
   ),
   list(
-    id = "nienormalny", title = "Wykres kwantylowy", hook = "Ta sama średnia, zupełnie inny ogon",
+    id = "nienormalny", title = "Ciężki ogon i wykres kwantylowy",
     # Poprawka raportu z rozdziału 1 (przyjęta 17.11.2026)
     widget = z6p_21_fix(7),
-    lead = "Skośność i ciężki ogon mogą silnie zmienić ryzyko progowe mimo podobnej średniej i odchylenia.",
+    lead = "Ta sama średnia, zupełnie inny ogon. Skośność i ciężki ogon mogą silnie zmienić ryzyko progowe mimo podobnej średniej i odchylenia.",
     intro = c(
       "Wiersz 5 raportu brzmi po prostu: „Model standardowy”. Ten rozdział sprawdza, co kryje się za tym słowem.",
       "Model normalny jest wygodny, ale nie jest prawem przyrody. Ten sam typ łożyska pracuje w dwóch komorach dojrzewalni, z tą samą średnią i tym samym odchyleniem; różni je tylko sposób smarowania. Zanim cokolwiek nazwiemy, sprawdź, jak często w każdej z nich temperatura przekracza 91°C.",
@@ -669,7 +669,7 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
     pitfall = "Dopasowanie środka wykresu nie gwarantuje dobrego opisu ekstremów."
   ),
   list(
-    id = "komunikat", title = "Komunikat o ryzyku", hook = "Wynik ma wskazać, co zrobić",
+    id = "komunikat", title = "Komunikat o ryzyku",
     lead = "Komunikat o ryzyku łączy poziom ryzyka i częstość alarmu, źródło ryzyka i postępowanie z ryzykiem — dopiero wtedy kierownik wie, co zrobić.",
     intro = c(
       "Wszystkie poprawki z rozdziałów 2–7 składamy teraz w jeden raport. Dochodzą dwa wiersze, których wcześniej brakowało: zakres z kryterium decyzji i monitorowanie po wdrożeniu.",
@@ -700,8 +700,8 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
     )
   ),
   list(
-    id = "sprawdzenie", title = "Ściąga i sprawdzenie", hook = "Próg to decyzja, nie tylko liczba",
-    lead = "Pytanie → model → założenia → P(X > c) → działanie; quiz i ćwiczenia łączą wykres, rachunek i sens inżynierski.",
+    id = "sprawdzenie", title = "Ściąga i sprawdzenie",
+    lead = "Próg to decyzja, nie tylko liczba. Pytanie → model → założenia → P(X > c) → działanie; quiz i ćwiczenia łączą wykres, rachunek i sens inżynierski.",
     intro = c(
       "Quiz sprawdza rozumienie mechanizmu — co naprawdę zmniejsza pole ogona — a ćwiczenia prowadzą przez pełny rachunek: od parametrów, przez standaryzację, po naturalną częstość i diagnozę modelu."
     ),

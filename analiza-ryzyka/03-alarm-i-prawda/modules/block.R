@@ -396,8 +396,8 @@ alarm_block <- list(
   id = "alarm", title = "Alarm i prawda",
   chapters = list(
     list(
-      id = "intuicja", title = "Kierunek warunku", hook = "Dobry czujnik nie znaczy pewny alarm",
-      lead = "Odwrócenie warunku potrafi całkowicie zmienić odpowiedź.",
+      id = "intuicja", title = "Kierunek warunku",
+      lead = "Dobry czujnik nie znaczy pewny alarm. Odwrócenie warunku potrafi całkowicie zmienić odpowiedź.",
       intro = "Każdy system ostrzegawczy kończy się na człowieku, który dostaje sygnał i musi zdecydować, czy mu wierzyć. Zaczniemy od najsłynniejszego takiego człowieka, a potem wrócimy do chłodni Bananpolu.",
       sections = list(
         list(
@@ -490,8 +490,8 @@ alarm_block <- list(
       )
     ),
     list(
-      id = "detektor", title = "Czułość i swoistość", hook = "Alarm może się pomylić na dwa sposoby",
-      lead = "Czułość i odsetek fałszywych alarmów opisują dwa różne wiersze tablicy.",
+      id = "detektor", title = "Czułość i swoistość",
+      lead = "Alarm może się pomylić na dwa sposoby. Czułość i odsetek fałszywych alarmów opisują dwa różne wiersze tablicy.",
       intro = c(
         "Zanim policzymy cokolwiek, uporządkujmy słownik. Każda zmiana pracy dojrzewalni kończy się jednym z czterech wyników: awaria z alarmem albo bez, brak awarii z alarmem albo bez. Cała wiedza o detektorze mieści się w tym, jak często trafia do każdej z czterech komórek.",
         "Zwróć uwagę, że czułość i odsetek fałszywych alarmów mają różne mianowniki: pierwsza jest liczona wśród zmian z awarią, drugi wśród zmian bez awarii. Właśnie dlatego nie można ich dodawać, odejmować ani porównywać wprost — to częstości z dwóch różnych światów."
@@ -594,8 +594,8 @@ alarm_block <- list(
       pitfall = "Wysoka czułość nie oznacza, że większość alarmów jest prawdziwa."
     ),
     list(
-      id = "czestosci", title = "Wzór Bayesa", hook = "Dziesięć tysięcy zmian mówi więcej niż procenty",
-      lead = "Zamiast trzech procentów śledzimy konkretne zmiany produkcyjne; wzór porządkuje ten rachunek na końcu.",
+      id = "czestosci", title = "Wartości predykcyjne i wzór Bayesa",
+      lead = "Dziesięć tysięcy zmian mówi więcej niż procenty. Zamiast trzech procentów śledzimy konkretne zmiany produkcyjne; wzór porządkuje ten rachunek na końcu.",
       intro = c(
         "Trzy procenty naraz — częstość bazowa, czułość, FPR — przeciążają intuicję, bo każdy odnosi się do innego mianownika. Naturalne częstości rozbrajają problem: zamiast ułamków wyobrażamy sobie 10 000 konkretnych zmian i śledzimy, ile z nich trafia do każdej grupy.",
         "Dziennik dyżurnego pokazał to na 2000 zmian: 19 prawdziwych i 99 fałszywych telefonów. Zmian bez awarii jest tak dużo, że nawet rzadkie fałszywe alarmy tworzą tłum liczniejszy niż wszystkie prawdziwe alarmy razem wzięte. Teraz ten sam rachunek zapiszemy dla 10 000 zmian i dowolnych parametrów detektora."
@@ -740,7 +740,7 @@ alarm_block <- list(
       )
     ),
     list(
-      id = "baza", title = "Częstość bazowa", hook = "Ten sam alarm znaczy co innego w innej hali",
+      id = "baza", title = "Częstość bazowa i iloraz wiarygodności",
       lead = "Ten sam czujnik daje inną wiarygodność alarmu w innej populacji, a drugi alarm pomaga tylko o tyle, o ile wnosi nową informację.",
       intro = c(
         "Częstość bazowa z definicji 3.3 to P(A): jak często awaria zdarza się w danej hali, zanim zadzwoni telefon — 0.01, czyli 1 zmiana na 100, czyli szanse 1 : 99. Wiarygodność alarmu nie jest cechą czujnika — jest cechą pary: czujnik plus populacja, w której pracuje. Ten sam model detektora zamontowany w hali o rzadkich awariach będzie „krzyczał wilk” znacznie częściej niż w hali, gdzie awarie są powszechne.",
@@ -866,7 +866,7 @@ alarm_block <- list(
       )
     ),
     list(
-      id = "reakcja", title = "Próg reakcji", hook = "Wiedzieć to jeszcze nie działać",
+      id = "reakcja", title = "Próg reakcji",
       lead = "Posterior opisuje przekonanie; decyzja wymaga jeszcze konsekwencji.",
       intro = c(
         "Policzyliśmy: po alarmie szansa awarii wynosi około 16%. Czy wysłać ekipę? Sama liczba nie odpowiada, bo decyzja zależy również od tego, co jest na szali. Wyjazd do fałszywego alarmu kosztuje godzinę pracy ekipy; zignorowanie prawdziwej awarii może kosztować całą partię owoców albo pożar instalacji.",
@@ -937,8 +937,8 @@ alarm_block <- list(
       decision = "Ustal próg reakcji jawnie na podstawie kosztów i wykonalności, nie na podstawie samego posteriora."
     ),
     list(
-      id = "sprawdzenie", title = "Ściąga i sprawdzenie", hook = "Alarm to dopiero początek pytania",
-      lead = "Pytanie → populacja → detektor → posterior → konsekwencje.",
+      id = "sprawdzenie", title = "Ściąga i sprawdzenie",
+      lead = "Alarm to dopiero początek pytania. Pytanie → populacja → detektor → posterior → konsekwencje.",
       intro = "Największym ryzykiem tego wykładu nie jest błąd rachunkowy, lecz odpowiedź na niewłaściwe pytanie. Ściąga porządkuje audyt alarmu od pytania do decyzji; quiz i ćwiczenia sprawdzają, czy odróżniasz kierunki warunkowania bez podpowiedzi.",
       sections = list(list(
         id = "serpuchow-policzony", title = "Serpuchów, policzony",

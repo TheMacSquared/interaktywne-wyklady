@@ -115,8 +115,8 @@ proby_sciaga_widget <- tagList(
 
 proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
   list(
-    id = "jednostka", title = "Próba Bernoulliego", hook = "Jedna kontrola, dwa możliwe wyniki",
-    lead = "Najpierw ustalamy jednostkę ekspozycji i wynik 0/1.",
+    id = "jednostka", title = "Próba Bernoulliego",
+    lead = "Jedna kontrola, dwa możliwe wyniki. Najpierw ustalamy jednostkę ekspozycji i wynik 0/1.",
     intro = c(
       "Nowy dostawca przysłał do Bananpolu partię stu zaworów do instalacji chłodniczej. Zanim policzysz cokolwiek, musisz zdecydować, co jest pojedynczą próbą i jaki wynik uznajesz za zdarzenie — od tej decyzji zależy każda dalsza liczba w analizie.",
       "Dotychczas pytaliśmy o pojedynczą zmianę albo pojedynczy alarm. Dziś zmieniamy skalę: interesuje nas cała seria porównywalnych prób i liczba zdarzeń, które się w niej pojawią. Ale seria jest dobra tylko wtedy, gdy jej elementy naprawdę są porównywalne — dlatego zaczynamy od definicji próby, nie od wzoru."
@@ -199,8 +199,8 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
     )
   ),
   list(
-    id = "bernoulli", title = "Schemat Bernoulliego", hook = "Pojedyncza kontrola zaskakuje, seria już nie",
-    lead = "Pojedyncze wyniki są losowe, choć długookresowa częstość jest stabilna — o ile sytuacja spełnia założenia modelu.",
+    id = "bernoulli", title = "Schemat Bernoulliego",
+    lead = "Pojedyncza kontrola zaskakuje, seria już nie. Pojedyncze wyniki są losowe, choć długookresowa częstość jest stabilna — o ile sytuacja spełnia założenia modelu.",
     intro = c(
       "Serię prób o dwóch wynikach, stałym \\(p\\) i wzajemnej niezależności nazywamy schematem Bernoulliego. To najprostszy generator losowości w tym kursie — i fundament trzech rozkładów, które poznasz w tym i następnym wykładzie.",
       "Uruchom serię kontroli kilka razy. Wzór kropek za każdym razem będzie inny: czasem niesprawne zawory pojawią się parami, czasem długo nie będzie żadnego. Losowość lokalna i stabilność globalna nie wykluczają się — to dwie strony tego samego schematu."
@@ -332,8 +332,8 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
     pitfall = "Duża partia nie naprawia złej definicji próby ani zmiennego \\(p\\)."
   ),
   list(
-    id = "zmienna", title = "Rozkład dwumianowy", hook = "Liczba awarii to suma zer i jedynek",
-    lead = "Funkcja przypisująca wynikom liczby jest pomostem między „co może się zdarzyć” a „ile tego będzie”; suma takich zer i jedynek ma rozkład dwumianowy.",
+    id = "zmienna", title = "Zmienna losowa i rozkład dwumianowy",
+    lead = "Liczba awarii to suma zer i jedynek. Funkcja przypisująca wynikom liczby jest pomostem między „co może się zdarzyć” a „ile tego będzie”; suma takich zer i jedynek ma rozkład dwumianowy.",
     intro = c(
       "W pierwszym wykładzie zdarzenia były zbiorami: podzbiorami przestrzeni wyników. Zbiorów nie da się jednak dodawać ani uśredniać, a inspektor chce właśnie tego — policzyć niesprawne zawory w partii i porównać partie między sobą. Potrzebny jest pomost od zdarzeń do arytmetyki.",
       "Tym pomostem jest zmienna losowa: funkcja, która każdemu wynikowi doświadczenia przypisuje liczbę. Dla jednej kontroli zaworu przypisujemy 1, gdy zawór jest niesprawny, i 0, gdy sprawny. Rozkład zmiennej losowej mówi, które wartości i z jakim prawdopodobieństwem może ona przyjąć — dla pojedynczej próby to najprostszy rozkład tego kursu, rozkład Bernoulliego."
@@ -462,7 +462,7 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
     )
   ),
   list(
-    id = "srednia", title = "Wartość oczekiwana", hook = "Średnia nie mówi, co spotka tę partię",
+    id = "srednia", title = "Wartość oczekiwana i ryzyko skumulowane",
     lead = "np opisuje środek wielu partii, nie wynik jednej konkretnej partii; pytanie o co najmniej jedną wadę liczy się przez zdarzenie przeciwne.",
     intro = c(
       "Ile wad będzie w najbliższej partii stu zaworów przy \\(p = 0.02\\)? Kusząca odpowiedź — „dwie, przecież \\(100 \\cdot 0.02\\) to 2” — jest błędna w sposób, który najlepiej zobaczyć na własne oczy: pojedyncza partia może mieć zero wad, a zdarza się też pięć.",
@@ -607,8 +607,8 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
     )
   ),
   list(
-    id = "decyzja", title = "Plan odbioru", hook = "Zero wad w stu kontrolach to nie zero ryzyka",
-    lead = "Plan kontroli łączy ryzyko partii z regułą akceptacji.",
+    id = "decyzja", title = "Plan odbioru",
+    lead = "Zero wad w stu kontrolach to nie zero ryzyka. Plan kontroli łączy ryzyko partii z regułą akceptacji.",
     intro = c(
       "Rachunek dwumianowy staje się decyzją w planie odbioru partii: losujemy \\(n\\) elementów i akceptujemy dostawę, jeżeli liczba niesprawnych nie przekracza limitu \\(c\\). Para \\((n, c)\\) wyznacza dwie krzywe ryzyka — szansę odrzucenia dobrej partii i szansę przyjęcia złej.",
       "Nie ma planu doskonałego: zaostrzenie limitu chroni magazyn, ale częściej odrzuca przyzwoite dostawy; złagodzenie działa odwrotnie. Dlatego plan kontroli jest decyzją negocjowaną z dostawcą i zapisaną przed pierwszą kontrolą, a nie dobieraną po obejrzeniu wyników."
@@ -703,8 +703,8 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
     decision = "Porównaj kilka jakości partii, zanim wybierzesz \\(n\\) i limit akceptacji."
   ),
   list(
-    id = "sprawdzenie", title = "Ściąga i sprawdzenie", hook = "Najpierw jednostka, potem wzór",
-    lead = "Jednostka → założenia → B(n,p) → co najmniej / co najwyżej k → decyzja.",
+    id = "sprawdzenie", title = "Ściąga i sprawdzenie",
+    lead = "Najpierw jednostka, potem wzór. Jednostka → założenia → B(n,p) → co najmniej / co najwyżej k → decyzja.",
     intro = "Model dwumianowy jest pierwszym „gotowym” rozkładem w kursie i łatwo go nadużyć: wystarczy przeoczyć zmienne \\(p\\) albo zależność prób. Ściąga zbiera pytania i zapisy; quiz oraz ćwiczenia sprawdzają, czy potrafisz zarówno policzyć wynik, jak i zauważyć, kiedy liczyć nie wolno.",
     sections = list(
       list(
