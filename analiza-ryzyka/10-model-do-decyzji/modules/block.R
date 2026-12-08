@@ -63,8 +63,8 @@ integracja_exercises <- list(
 
 integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chapters = list(
   list(
-    id = "teczka", title = "Kontrakt zdarzeń", hook = "Zanim wybierzesz wzór, spisz, co wiesz",
-    lead = "Najpierw opisujemy okres pracy i dostępne dane, potem nazywamy zdarzenia i dopiero wtedy wybieramy model.",
+    id = "teczka", title = "Teczka przypadku i kontrakt zdarzeń",
+    lead = "Zanim wybierzesz wzór, spisz, co wiesz. Najpierw opisujemy okres pracy i dostępne dane, potem nazywamy zdarzenia i dopiero wtedy wybieramy model.",
     intro = c(
       "Bananpol uruchamia partię w komorze. Na początku okresu pracy może wystąpić stan wymagający aktywnego chłodzenia przez cały zadany czas. Ochrona wymaga wykrycia tego stanu i ciągłej pracy układu chłodzenia. Analizujemy utratę wymaganej ochrony termicznej; nie utożsamiamy jej automatycznie z pożarem ani urazem.",
       "Wszystkie liczby są fikcyjne. W tym uproszczonym scenariuszu nie ma napraw w trakcie okresu pracy, a każdy element zaczyna sprawny i nowy. Jeden wentylator wystarcza do wymaganej wydajności; oba pracują, a awaria jednego nie zmienia charakterystyki drugiego.",
@@ -216,7 +216,7 @@ integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chap
     )
   ),
   list(
-    id = "karty", title = "Karty obliczeniowe", hook = "Trzy pytania, trzy różne rachunki",
+    id = "karty", title = "Detekcja, kontrola partii i czas życia",
     lead = "Detekcja, kontrola partii i czas życia: trzy rachunki cząstkowe, każdy z własnym pytaniem i własną pułapką.",
     intro = c(
       "Zanim złożymy układ i drzewo, porządkujemy liczby na trzech kartach. Do końcowego FTA trafią tylko wyniki detekcji i czasu życia; karta kontroli partii pokazuje, jak wnioskować o p z próby, ale nie opisuje żadnego liścia drzewa ochrony termicznej.",
@@ -383,8 +383,8 @@ integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chap
     )
   ),
   list(
-    id = "system", title = "Model układu chłodzenia", hook = "Wszystko składa się w jedno drzewo",
-    lead = "Zasilanie i sterownik są wymagane zawsze, wystarcza jeden z dwóch wentylatorów; inicjacja i niepowodzenie wymaganej ochrony tworzą wspólny scenariusz.",
+    id = "system", title = "Redukcja układu i drzewo błędów",
+    lead = "Wszystko składa się w jedno drzewo. Zasilanie i sterownik są wymagane zawsze, wystarcza jeden z dwóch wentylatorów; inicjacja i niepowodzenie wymaganej ochrony tworzą wspólny scenariusz.",
     intro = "Wentylatory mają R(t) z karty czasu życia. Dla zasilania i sterownika zakładamy wykładniczy czas życia, więc R(t)=R(1000)^(t/1000). Wszystkie elementy liczymy dla wspólnego czasu pracy. Zasilanie jest jawnym wspólnym zasobem obu wentylatorów; poza nim zakładamy niezależność elementów.",
     sections = list(
       list(
@@ -523,8 +523,8 @@ integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chap
     )
   ),
   list(
-    id = "interwencje", title = "Odporność rekomendacji", hook = "Dobra rekomendacja przetrwa zmianę założeń",
-    lead = "Porównujemy efekt, budżet i wykonalność przy tym samym okresie pracy, a każdą interwencję przeliczamy w każdym scenariuszu.",
+    id = "interwencje", title = "Ryzyko po działaniu i odporność rekomendacji",
+    lead = "Dobra rekomendacja przetrwa zmianę założeń. Porównujemy efekt, budżet i wykonalność przy tym samym okresie pracy, a każdą interwencję przeliczamy w każdym scenariuszu.",
     intro = "Lepszy czujnik zmniejsza przeoczenia, ograniczenie źródła ciepła zmniejsza częstość zapotrzebowania, niezależne zasilanie dodaje drugą gałąź zasilania, a dodatkowy wentylator trzecią gałąź chłodzenia. Bazowa redukcja przeoczeń lub inicjacji o 50% jest fikcyjną hipotezą skuteczności działania, wymagającą danych z pilotażu. Nie wynika z samego częstszego przeglądu.",
     sections = list(
       list(
@@ -623,7 +623,7 @@ integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chap
     )
   ),
   list(
-    id = "notatka", title = "Notatka decyzyjna", hook = "Mniej ryzyka to jeszcze nie dość",
+    id = "notatka", title = "Notatka decyzyjna",
     lead = "Mniejsze prawdopodobieństwo nie musi spełniać przyjętego kryterium; rachunek oddajemy wraz z założeniami, skutkami i planem sprawdzenia działania.",
     intro = "Wybierz działanie i demonstracyjny limit dla utraty ochrony w jednym okresie pracy. Notatka sprawdza budżet i najgorszy z rozpatrywanych scenariuszy. Limit służy wyłącznie ćwiczeniu, nie jest normą bezpieczeństwa. Uzgodnienie rzeczywistego kryterium wymaga także oceny skutków i narażenia.",
     sections = list(

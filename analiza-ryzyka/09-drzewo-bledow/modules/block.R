@@ -66,8 +66,8 @@ f9_top_active <- paste0("input.f9_states.indexOf('init') >= 0 && ",
 
 fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = list(
   list(
-    id = "top", title = "Zdarzenie szczytowe", hook = "Najpierw nazwij awarię, której się boisz",
-    lead = "Zdarzenie szczytowe musi opisywać konkretny niepożądany stan, system i horyzont; poziomy drzewa rozdzielają skutek, logikę mechanizmu i zdarzenia bez dalszego rozwijania.",
+    id = "top", title = "Zdarzenie szczytowe",
+    lead = "Najpierw nazwij awarię, której się boisz. Zdarzenie szczytowe musi opisywać konkretny niepożądany stan, system i horyzont; poziomy drzewa rozdzielają skutek, logikę mechanizmu i zdarzenia bez dalszego rozwijania.",
     intro = c(
       "Analiza drzewa błędów (FTA) powstała w latach sześćdziesiątych przy programach rakietowych i lotniczych, a dziś jest standardem wszędzie tam, gdzie pojedyncza awaria ma zbyt poważne skutki, by czekać na dane z wypadków. W Bananpolu użyjemy jej do zdarzenia, które w rejestrach — na szczęście — nie występuje: nieopanowanego pożaru magazynu.",
       "Wszystko zaczyna się od definicji zdarzenia szczytowego. To zdanie, nad którym warto spędzić najwięcej czasu w całej analizie: musi wskazywać konkretny stan, konkretny system i horyzont odniesienia, tak żeby dwie osoby niezależnie potrafiły rozstrzygnąć, czy dane zdarzenie się w nim mieści."
@@ -151,7 +151,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
     )
   ),
   list(
-    id = "konstruktor", title = "Bramki AND i OR", hook = "Czasem wystarczy jedna przyczyna, czasem trzeba dwóch",
+    id = "konstruktor", title = "Bramki AND i OR",
     lead = "Pytanie operacyjne brzmi: czy wystarczy jedna przyczyna, czy potrzebna jest kombinacja? Zbudowaną logikę sprawdzamy, zanim pojawi się jakiekolwiek prawdopodobieństwo.",
     intro = c(
       "Protokół po pożarze magazynu nie pyta, dlaczego doszło do zapłonu — pyta, dlaczego nie udało się go opanować. Drzewo błędów buduje się w tym samym kierunku: od niepożądanego skutku w dół, do kombinacji przyczyn, które musiały wystąpić razem albo z których wystarczyła jedna.",
@@ -264,8 +264,8 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
     )
   ),
   list(
-    id = "rachunek", title = "Rachunek bramka po bramce", hook = "Liczymy od liści do korzenia",
-    lead = "Najpierw liczymy niepowodzenie wymaganych funkcji przy inicjacji, potem ważymy je P(I).",
+    id = "rachunek", title = "Prawdopodobieństwo zdarzenia szczytowego",
+    lead = "Liczymy od liści do korzenia. Najpierw liczymy niepowodzenie wymaganych funkcji przy inicjacji, potem ważymy je P(I).",
     intro = c(
       "Gdy struktura przeszła test logiczny, liczby wchodzą od dołu. Oznaczmy d=P(D | I), s=P(S | I). Zakładamy niezależność detekcji i modułu wykonawczego warunkowo przy inicjacji: P(D ∪ S | I)=1-(1-d)(1-s). Potem stosujemy ogólną regułę iloczynu P(TOP)=P(I)P(D ∪ S | I); ten krok nie wymaga niezależności od I.",
       "Zauważ, że dla rzadkich zdarzeń suma d + s jest dobrym przybliżeniem bramki OR — tutaj 0.13 wobec dokładnego 0.126 — ale to przybliżenie trzeba oznaczyć, a przy większych prawdopodobieństwach przestaje być dopuszczalne. Kurs liczy dokładnie; sumę zostawiamy do szybkich szacunków na marginesie."
@@ -357,8 +357,8 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
     pitfall = "Iloczyn bez warunkowania wymaga niezależności. Ogólna reguła P(A ∩ B)=P(A)P(B | A) jej nie wymaga. W tym przykładzie niezależność przy I przyjęto wewnątrz bramki OR."
   ),
   list(
-    id = "przekroje", title = "Minimalny przekrój", hook = "Najkrótsze drogi do awarii",
-    lead = "Minimalny przekrój wystarcza do TOP, ale żaden jego właściwy podzbiór już nie wystarcza; powtórzone zdarzenie i wspólna przyczyna zmieniają listę przekrojów.",
+    id = "przekroje", title = "Minimalny przekrój",
+    lead = "Najkrótsze drogi do awarii. Minimalny przekrój wystarcza do TOP, ale żaden jego właściwy podzbiór już nie wystarcza; powtórzone zdarzenie i wspólna przyczyna zmieniają listę przekrojów.",
     intro = c(
       "Duże drzewo trudno ogarnąć wzrokiem, ale można je streścić listą minimalnych przekrojów: zestawów zdarzeń wystarczających do TOP, z których nie można usunąć żadnego elementu. Minimalność dotyczy zawierania, a nie najmniejszej liczebności w całym drzewie. Nasze drzewo ma dwa, oba dwuelementowe — i to jest dobra wiadomość: żadna pojedyncza awaria nie wywołuje katastrofy.",
       "Przekroje czyta się jak diagnozę architektury. Przekrój jednoelementowy to pojedynczy punkt awarii — najpilniejszy sygnał do przeprojektowania. Wiele przekrojów współdzielących to samo zdarzenie (u nas: inicjację w obu) wskazuje, gdzie jedna interwencja osłabia kilka scenariuszy naraz."
@@ -527,8 +527,8 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
     )
   ),
   list(
-    id = "ranking", title = "Istotność Birnbauma", hook = "Nie każda poprawa ma tę samą wartość",
-    lead = "Poprawiamy po kolei każdy liść i obserwujemy spadek P(TOP).",
+    id = "ranking", title = "Istotność Birnbauma i istotność krytyczna",
+    lead = "Nie każda poprawa ma tę samą wartość. Poprawiamy po kolei każdy liść i obserwujemy spadek P(TOP).",
     intro = c(
       "Drzewo z liczbami odpowiada wreszcie na pytanie zarządu: co poprawić najpierw? Eksperyment myślowy jest uczciwy — każdemu liściowi po kolei fundujemy tę samą względną redukcję i porównujemy spadek P(TOP). Struktura drzewa sprawia, że identyczna poprawa w różnych miejscach daje różne zyski.",
       "W naszym drzewie inicjacja wchodzi przez AND, więc jej redukcja przenosi się na wynik w pełnej proporcji; zabezpieczenia dzielą się zyskiem wewnątrz bramki OR. Ranking to jednak dopiero pierwsza kolumna tabeli decyzyjnej — obok muszą stanąć koszt i wykonalność, którymi zajmie się ostatni wykład."
@@ -605,8 +605,8 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
     decision = "Ranking jest wskazówką do rozmowy o kosztach i wykonalności, nie automatycznym wyborem."
   ),
   list(
-    id = "granice", title = "Granice drzewa błędów", hook = "Dokładny rachunek nie naprawi złego drzewa",
-    lead = "Drzewo błędów zna tylko te przyczyny, które ktoś przewidział: niekompletnej struktury ani słabych danych nie naprawi żaden rachunek, więc audytujemy jedno i drugie.",
+    id = "granice", title = "Kompletność drzewa i przegląd ekspercki",
+    lead = "Dokładny rachunek nie naprawi złego drzewa. Drzewo błędów zna tylko te przyczyny, które ktoś przewidział: niekompletnej struktury ani słabych danych nie naprawi żaden rachunek, więc audytujemy jedno i drugie.",
     intro = c(
       "Drzewo błędów modeluje tylko te scenariusze, które ktoś przewidział. Przyczyna nieobecna w drzewie ma w rachunku prawdopodobieństwo zero — nie dlatego, że jest niemożliwa, lecz dlatego, że nikt o niej nie pomyślał. Dlatego dojrzała analiza kończy się przeglądem eksperckim, a nie odczytem wyniku.",
       "Druga granica to statyczność: klasyczne FTA opisuje kombinacje stanów, słabiej radzi sobie z sekwencjami i czasem reakcji. Trzecia — jakość danych w liściach: wynik dziedziczy niepewność najsłabszego parametru, co w naszym kursie podkreślamy, oznaczając wszystkie liczby jako fikcyjne."
@@ -649,8 +649,8 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
     )
   ),
   list(
-    id = "sprawdzenie", title = "Ściąga i sprawdzenie", hook = "Najpierw logika, potem liczby",
-    lead = "Zdarzenie szczytowe → bramki → rachunek → przekroje → istotność; quiz i ćwiczenia sprawdzają zarówno logikę drzewa, jak i rachunek.",
+    id = "sprawdzenie", title = "Ściąga i sprawdzenie",
+    lead = "Najpierw logika, potem liczby. Zdarzenie szczytowe → bramki → rachunek → przekroje → istotność; quiz i ćwiczenia sprawdzają zarówno logikę drzewa, jak i rachunek.",
     sections = list(
       list(
         id = "podsumowanie", title = "Podsumowanie",

@@ -91,8 +91,8 @@ s8_reduction_texts <- c("Zdefiniuj sukces: C działa oraz A lub B działa.", "Zr
 
 system_block <- list(id = "system", title = "Niezawodność systemu", chapters = list(
   list(
-    id = "intuicja", title = "Logika sukcesu", hook = "Te same części, trzy różne systemy",
-    lead = "Niezawodność systemu zależy od logiki sukcesu, nie tylko od listy części.",
+    id = "intuicja", title = "Układ szeregowy, równoległy i mieszany",
+    lead = "Te same części, trzy różne systemy. Niezawodność systemu zależy od logiki sukcesu, nie tylko od listy części.",
     intro = c(
       "Nocna awaria chłodzenia dojrzewalni. Rano trzy osoby podają trzy różne wartości niezawodności instalacji — i każda potrafi obronić swoją liczbę. To nie są trzy odpowiedzi dla tego samego systemu, lecz odpowiedzi dla trzech różnych definicji sukcesu.",
       "Do tej pory każdy element — wentylator, czujnik, zasilanie — miał własną niezawodność R(t). Ten wykład skleja te liczby w jedną: niezawodność systemu. Zaskoczenie polega na tym, że wynik zależy od architektury co najmniej tak mocno jak od jakości części."
@@ -155,7 +155,7 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
     )
   ),
   list(
-    id = "definicja", title = "Schemat blokowy", hook = "Najpierw ustal, co znaczy „działa”",
+    id = "definicja", title = "Niezawodność systemu i schemat blokowy",
     lead = "Najpierw definiujemy, co system ma zrobić i przez jak długi czas, a potem rysujemy drogi sukcesu.",
     intro = c(
       "„System działa” to zdanie bez treści, dopóki nie powiemy, co dokładnie ma robić: utrzymywać temperaturę poniżej progu? podnieść alarm w ciągu minuty? pracować bez przerwy przez tysiąc godzin? Każda definicja sukcesu wyznacza inny zbiór wymaganych elementów — i inną liczbę na końcu rachunku.",
@@ -244,8 +244,8 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
     )
   ),
   list(
-    id = "szereg", title = "Układ szeregowy i równoległy", hook = "Jeden słaby element psuje wszystko albo nic",
-    lead = "Szereg działa tylko wtedy, gdy działają wszystkie elementy; redundancję liczymy przez awarię wszystkich gałęzi.",
+    id = "szereg", title = "Układ szeregowy i równoległy",
+    lead = "Jeden słaby element psuje wszystko albo nic. Szereg działa tylko wtedy, gdy działają wszystkie elementy; redundancję liczymy przez awarię wszystkich gałęzi.",
     intro = "Czujnik wykrywa przegrzanie, sterownik przetwarza sygnał, wentylator chłodzi. Wystarczy, że zawiedzie jedno ogniwo, a funkcja chłodzenia znika — to definicja układu szeregowego. Zanim pojawi się wzór, sprawdź w przełączniku stanów, które kombinacje utrzymują system przy życiu.",
     sections = list(
       list(
@@ -357,8 +357,8 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
     )
   ),
   list(
-    id = "mieszany", title = "Funkcja struktury", hook = "Każdy układ da się rozebrać na proste kawałki",
-    lead = "Redukujemy najpierw gałęzie równoległe, potem łączymy wynik z elementem szeregowym, a całą logikę sukcesu zapisujemy jedną funkcją.",
+    id = "mieszany", title = "Układ mieszany i funkcja struktury",
+    lead = "Każdy układ da się rozebrać na proste kawałki. Redukujemy najpierw gałęzie równoległe, potem łączymy wynik z elementem szeregowym, a całą logikę sukcesu zapisujemy jedną funkcją.",
     intro = c(
       "Prawdziwe instalacje rzadko są czystym szeregiem albo czystą redundancją. Chłodzenie dojrzewalni to sterownik (wymagany zawsze) i dwa wentylatory (zastępowalne). Takie układy liczy się przez redukcję: zwiń każdą grupę równoległą do jednego zastępczego bloku, a potem pomnóż powstały szereg.",
       "Redukcja działa także w czasie: podstawiając R_i(t) z wykładu o czasie życia, otrzymujemy krzywą niezawodności całego systemu. Zwróć uwagę na jej położenie — system nigdy nie jest lepszy od najsłabszego wymaganego szeregu, a względna przewaga redundancji topnieje z wymaganym czasem pracy."
@@ -523,8 +523,8 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
     )
   ),
   list(
-    id = "wspolna", title = "Wspólna przyczyna", hook = "Zapas nie pomoże, gdy padnie zasilanie",
-    lead = "Utrata wspólnego zasilania jest osobnym zdarzeniem w architekturze.",
+    id = "wspolna", title = "Awaria ze wspólnej przyczyny",
+    lead = "Zapas nie pomoże, gdy padnie zasilanie. Utrata wspólnego zasilania jest osobnym zdarzeniem w architekturze.",
     intro = c(
       "Obietnica z wykładu drugiego zostaje spełniona: wspólne zasilanie wraca w pełnej skali. Dwa wentylatory na papierze dają R = 0.996 — ale oba wpięte są w tę samą rozdzielnicę. Utrata zasilania wyłącza obie gałęzie naraz, więc nie jest szumem w danych, lecz osobnym zdarzeniem, które trzeba dopisać do architektury.",
       "Model jest prosty: z prawdopodobieństwem q pada wspólny zasób i system nie działa niezależnie od stanu gałęzi; z prawdopodobieństwem 1-q obowiązuje zwykły rachunek redundancji. Krzywa poniżej pokazuje, jak szybko nawet małe q zjada obiecany zysk z drugiego wentylatora."
@@ -615,7 +615,7 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
     pitfall = "Suwak P(utraty wspólnego zasilania) nie zastępuje opisu mechanizmu wspólnej przyczyny."
   ),
   list(
-    id = "redundancja", title = "Redundancja i istotność", hook = "Kolejny zapas daje coraz mniej",
+    id = "redundancja", title = "Redundancja i istotność Birnbauma",
     lead = "Kolejna gałąź poprawia R, lecz wnosi koszt i coraz mniejszy przyrost; ta sama poprawa elementu ma różną wartość w różnych miejscach architektury.",
     intro = c(
       "Skoro drugi wentylator tak pomaga, czemu nie zamontować czterech? Rachunek odpowiada krzywą nasycenia. Przy gałęziach o R = 0.9 pierwsza dodatkowa gałąź obniża zawodność z 0.1 do 0.01, a druga z 0.01 do 0.001. Każda redukuje ryzyko dziesięciokrotnie, ale druga oszczędza w liczbach bezwzględnych już tylko 0.009, podczas gdy koszt każdej gałęzi jest taki sam.",
@@ -747,8 +747,8 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
     )
   ),
   list(
-    id = "sciaga", title = "Ściąga i sprawdzenie", hook = "Najpierw architektura, potem rachunek",
-    lead = "Funkcja → wymagany czas pracy → architektura → zależności → wynik; rachunek ma odzwierciedlać fizyczną architekturę.",
+    id = "sciaga", title = "Ściąga i sprawdzenie",
+    lead = "Najpierw architektura, potem rachunek. Funkcja → wymagany czas pracy → architektura → zależności → wynik; rachunek ma odzwierciedlać fizyczną architekturę.",
     intro = c(
       "Rachunek systemowy sprowadza się do dwóch wzorów i jednej dyscypliny: iloczyn dla szeregu, dopełnienie iloczynu dla redundancji, i bezwzględny wymóg wspólnego czasu pracy oraz jawnych wspólnych przyczyn. Pięć kroków poniżej wystarcza do audytu każdej analizy — własnej i cudzej.",
       "Quiz sprawdza logikę sukcesu i porażki w obu układach, koherentność modelu i rezerwę oczekującą. Ćwiczenia zaczynają się od zapisu funkcji struktury, prowadzą przez rachunek szeregowy, diagnozę wspólnego zasilania i logikę systemu hamulcowego — transfer warsztatu poza chłodnię — a kończą na modelu beta-factor i doborze liczby gałęzi."

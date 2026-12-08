@@ -512,8 +512,8 @@ jezyk_block <- list(
   id = "jezyk", title = "Język ryzyka",
   chapters = list(
     list(
-      id = "sytuacja", title = "Łańcuch ryzyka", hook = "Skórka to jeszcze nie wypadek",
-      lead = "W korytarzu Bananpolu znaleziono skórkę od banana. Brzmi jak
+      id = "sytuacja", title = "Łańcuch ryzyka",
+      lead = "Skórka to jeszcze nie wypadek. W korytarzu Bananpolu znaleziono skórkę od banana. Brzmi jak
         dowcip, ale pozwala precyzyjnie oddzielić zagrożenie, ekspozycję,
         zdarzenie, skutek i zabezpieczenie.",
       sections = list(
@@ -677,8 +677,8 @@ jezyk_block <- list(
       )
     ),
     list(
-      id = "czestosc", title = "Częstość empiryczna", hook = "Jeden miesiąc może kłamać",
-      lead = "Częstość empiryczna, czyli udział zmian z poślizgnięciem w
+      id = "czestosc", title = "Częstość empiryczna",
+      lead = "Jeden miesiąc może kłamać. Częstość empiryczna, czyli udział zmian z poślizgnięciem w
         rejestrze, zmienia się od serii do serii. Stabilny wzorzec
         odsłania dopiero wiele porównywalnych okresów.",
       teaser = "Sprawdzimy, dlaczego jeden miesiąc obserwacji potrafi mylić.",
@@ -846,8 +846,8 @@ jezyk_block <- list(
       )
     ),
     list(
-      id = "przestrzen", title = "Przestrzeń zdarzeń", hook = "Szansę można znać, zanim coś się stanie",
-      lead = "Nie zawsze potrzebujemy rejestru wypadków. Gdy losujemy paletę do
+      id = "przestrzen", title = "Przestrzeń zdarzeń i klasyczna definicja prawdopodobieństwa",
+      lead = "Szansę można znać, zanim coś się stanie. Nie zawsze potrzebujemy rejestru wypadków. Gdy losujemy paletę do
         kontroli, szansę wyznacza sama konstrukcja losowania: wystarczy
         wypisać przestrzeń zdarzeń, czyli wszystkie palety, które mogą
         zostać wybrane, i uzasadnić, że są jednakowo możliwe.",
@@ -1067,8 +1067,8 @@ jezyk_block <- list(
       )
     ),
     list(
-      id = "zbiory", title = "Działania na zdarzeniach", hook = "Skórka lub mokro to nie skórka i mokro",
-      lead = "W raportach bezpieczeństwa słowa „lub”, „i” oraz „nie” zmieniają
+      id = "zbiory", title = "Działania na zdarzeniach i aksjomaty Kołmogorowa",
+      lead = "Skórka lub mokro to nie skórka i mokro. W raportach bezpieczeństwa słowa „lub”, „i” oraz „nie” zmieniają
         to, co liczymy. Na stu kontrolach korytarza Bananpolu zobaczymy
         działania na zdarzeniach: sumę, część wspólną i dopełnienie.",
       teaser = "Przetłumaczymy słowa „lub”, „i” oraz „nie” na działania na zbiorach.",
@@ -1321,8 +1321,8 @@ jezyk_block <- list(
       )
     ),
     list(
-      id = "decyzja", title = "Macierz ryzyka", hook = "Rzadszy wypadek może być groźniejszy",
-      lead = "Dyrektor Bananpolu ma dwa problemy: częste poślizgnięcia i rzadkie
+      id = "decyzja", title = "Macierz ryzyka",
+      lead = "Rzadszy wypadek może być groźniejszy. Dyrektor Bananpolu ma dwa problemy: częste poślizgnięcia i rzadkie
         kolizje z wózkiem. Samo prawdopodobieństwo nie ustali, który jest
         pierwszy, bo liczy się też skutek i horyzont czasowy. Macierz
         ryzyka zestawia te informacje obok siebie.",
@@ -1524,8 +1524,8 @@ jezyk_block <- list(
       )
     ),
     list(
-      id = "sprawdzenie", title = "Ściąga i sprawdzenie", hook = "Najpierw nazwij, potem licz",
-      lead = "Dobra analiza zaczyna się od krótkiej specyfikacji zdarzenia,
+      id = "sprawdzenie", title = "Ściąga i sprawdzenie",
+      lead = "Najpierw nazwij, potem licz. Dobra analiza zaczyna się od krótkiej specyfikacji zdarzenia,
         ekspozycji, okresu i danych. Wzór jest dopiero kolejnym krokiem.",
       teaser = "Zbierzemy cały wykład w jedną mapę pojęć i pytań.",
       sections = list(
