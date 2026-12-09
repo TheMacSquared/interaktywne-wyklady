@@ -111,6 +111,14 @@ Narracja rozdziału: pięć sekcji. 1. „Malejąca korzyść redundancji” (P1
 
 Wykład zatwierdzony w całości; w kodzie nie ma już prototypów do decyzji.
 
+## P27: piaskownica schematów blokowych, do obejrzenia
+
+Pomysł z 9 grudnia 2026: w rozdziale 8 sekcja „Własny schemat blokowy” z panelem
+P27 „Zbuduj własny schemat blokowy” (`modules/stop_proto_rh.R`, `modules/budowniczy.js`).
+Dowolne zagnieżdżenia szeregowo-równoległe do ośmiu bloków, przeciąganie bloków
+(mysz, dotyk), nazwa i R każdego bloku; wyniki: R systemu, ryzyko, istotności
+Birnbauma, drogi sukcesu, przekroje minimalne. Testy logiki: `tests/js/s8_budowniczy.test.js`.
+
 Pliki: `modules/stop_proto_<plik>.R` i `modules/proto_<plik>.js` (grupy rb,
 rc i rd nie mają własnego JS); wspólne narzędzia w `modules/stop_proto_common.R`
 i `modules/sceny.js`.

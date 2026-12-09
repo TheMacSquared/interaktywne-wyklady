@@ -34,7 +34,7 @@ s8p_r_mixed <- s8p_r_c * s8p_r_ab                             # 0.97608
 s8p_accepted <- c("P1", "P2A", "P3", "P4A", "P5A", "P6", "P7", "P8", "P9B",
   "P10", "P11A", "P12", "P13", "P14", "P20",
   "P15", "P16A", "P17", "P25",
-  "P18", "P19B", "P21", "P22", "P23", "P26", "P24B")
+  "P18", "P19B", "P21", "P22", "P23", "P26", "P24B", "P27")
 
 # Panel punktu stop. Prototyp ma złotą plakietkę „Prototyp P4 · piaskownica”;
 # przyjęty (s8p_accepted) jest zwykłą figurą z etykietą rodzaju.
