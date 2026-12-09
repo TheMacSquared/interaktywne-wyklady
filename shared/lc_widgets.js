@@ -461,4 +461,63 @@
     document.addEventListener(type, queueConditionalPanels);
   });
   document.addEventListener('DOMContentLoaded', syncConditionalPanels);
+
+  // --- Odczyty (lc_readouts): bez osieroconego ostatniego odczytu ---
+  // Odczyty płyną w rzędzie i zawijają się, gdy brak miejsca; wtedy wypadało
+  // 3 + 1, 4 + 1 albo 2 + 1. Po zawinięciu stawiamy siatkę o liczbie kolumn
+  // dobranej do liczby odczytów: 4 → 2 × 2, 5 → 3 + 2, 6 → 3 × 2, 3 → jeden rząd.
+  // Jedna kolumna (zawinięcie po każdym odczycie) zostaje bez zmian.
+  function readItems(box) {
+    return Array.prototype.filter.call(box.querySelectorAll('.lc-read'), function(el) {
+      return el.offsetParent !== null && el.closest('.lc-reads') === box;
+    });
+  }
+  function balanceReads(box) {
+    box.classList.remove('is-balanced');
+    box.style.removeProperty('grid-template-columns');
+    var items = readItems(box);
+    var n = items.length;
+    if (n < 3) return;
+    var top0 = items[0].getBoundingClientRect().top;
+    var k = items.filter(function(el) { return Math.abs(el.getBoundingClientRect().top - top0) < 4; }).length;
+    if (k >= n || k < 2) return;
+    var rows = Math.ceil(n / k);
+    var cols = Math.ceil(n / rows);
+    if (n % cols === 1 && cols < n) cols += 1;
+    box.classList.add('is-balanced');
+    box.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
+  }
+  var readsQueue = [];
+  var readsQueued = false;
+  function queueReads(box) {
+    if (readsQueue.indexOf(box) < 0) readsQueue.push(box);
+    if (readsQueued) return;
+    readsQueued = true;
+    requestAnimationFrame(function() {
+      readsQueued = false;
+      var boxes = readsQueue; readsQueue = [];
+      boxes.forEach(balanceReads);
+    });
+  }
+  var readsResize = window.ResizeObserver ? new ResizeObserver(function(entries) {
+    entries.forEach(function(e) { queueReads(e.target); });
+  }) : null;
+  var readsChange = window.MutationObserver ? new MutationObserver(function(records) {
+    records.forEach(function(r) {
+      var box = (r.target.nodeType === 1 ? r.target : r.target.parentNode);
+      box = box && box.closest ? box.closest('.lc-reads') : null;
+      if (box) queueReads(box);
+    });
+  }) : null;
+  function initReads() {
+    document.querySelectorAll('.lc-reads').forEach(function(box) {
+      if (box.hasAttribute('data-lc-balance')) return;
+      box.setAttribute('data-lc-balance', '1');
+      if (readsResize) readsResize.observe(box);
+      if (readsChange) readsChange.observe(box, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+      queueReads(box);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', initReads);
+  window.addEventListener('load', initReads);
 })();

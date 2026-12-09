@@ -94,7 +94,9 @@ f9p_css <- tags$style(HTML("
   .f9p-cell { flex: 1 1 15em; min-width: 0; }
   .f9p-cell > h4 { margin: .2em 0 .1em; font-size: .98em; text-align: center; }
   .f9p-cell > .f9p-note { text-align: center; font-family: var(--upwr-mono); font-size: .92em; margin: 0 0 .4em; }
-  .f9p-row.is-mini .f9p-cell { flex: 0 1 10.5em; }
+  /* Osiem drzewek: zawsze 4 × 2 (flex dawał 3 + 3 + 2 przy dużym tekście); jedna kolumna w wąskim panelu. */
+  .f9p-row.is-mini { display: grid; grid-template-columns: repeat(4, minmax(0, 10.5em)); gap: .6em 1.2em; justify-content: center; }
+  @container lc-fig (max-width: 600px) { .f9p-row.is-mini { grid-template-columns: minmax(0, 1fr); } }
   .f9p-row.is-mini .f9p-cell > h4 { font-family: var(--upwr-mono); font-size: .9em; }
   .f9p-cell.is-hit > h4 { color: var(--upwr-accent); }
 "))

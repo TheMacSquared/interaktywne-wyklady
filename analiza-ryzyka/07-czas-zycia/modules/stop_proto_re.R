@@ -21,7 +21,7 @@ c7pe_css <- tags$style(HTML("
   .c7pe-ghost { stroke: var(--upwr-ink); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
   .c7pe-box { fill: color-mix(in srgb, var(--upwr-ink) 7%, transparent); stroke: var(--upwr-ink); stroke-width: 1.6; stroke-dasharray: 6 4; }
   .c7pe-slider { min-width: min(100%, 16em); flex: 1 1 16em; }
-  .c7pe-reads { display: flex; flex-wrap: wrap; gap: .4em 1.6em; margin: .2em 0 .6em; }
+  .c7pe-reads { margin: .2em 0 .6em; }
 "))
 
 # Suwak sceny (bez Shiny i bez lcSF): odczyt wartości w <output data-for=id>.
@@ -42,7 +42,7 @@ c7p_7_ui <- tagList(c7pe_css,
     tags$div(class = "c7p-nav",
       c7pe_slider("c7p7_t", "Początek okna t", 0, 3600, 1000, 100, suffix = " h"),
       c7p_seg("model", "Hala", c("oferta A" = "a", "oferta B" = "b"))),
-    tags$div(class = "c7pe-reads",
+    tags$div(class = "lc-reads c7pe-reads",
       lc_readout("\\(F(t)\\): zawiodło przed t", c7p_out("before")),
       lc_readout("\\(R(t)\\): działa w chwili t", c7p_out("surv")),
       lc_readout("\\(f(t)\\): awarie w oknie na wszystkie nowe", c7p_out("all")),
