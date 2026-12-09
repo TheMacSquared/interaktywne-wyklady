@@ -101,6 +101,8 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
       ),
       risk_vote_panel("s8_vote", "s8_vote_feedback", "Dwa elementy mają R=0.9. Czy R systemu wynosi 0.81, 0.9 czy 0.99?", c("0.81" = "series", "0.90" = "single", "0.99" = "parallel"),
         feedback = list(".other" = lc_status(
+          # Werdykt-żart z zajęć: najlepsza odpowiedź na pytania prowadzącego.
+          tags$div(style = "font-size:2.6rem;font-weight:800;letter-spacing:.05em;line-height:1.15;margin:.1em 0 .25em;color:var(--upwr-accent)", "TO ZALEŻY"),
           tags$strong("Każda odpowiedź może być poprawna:"),
           " 0.81, gdy potrzebne są oba elementy; 0.90, gdy potrzebny jest tylko jeden z nich; 0.99, gdy wystarczy którykolwiek."
         ))),
