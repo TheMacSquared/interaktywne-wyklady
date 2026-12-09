@@ -1,8 +1,6 @@
-// Prototypy punktów stop wykładu 08, grupa rg (P19A, P19B, P23). Ryciny lcSF
+// Prototypy punktów stop wykładu 08, grupa rg (P19B, P23). Ryciny lcSF
 // liczone w przeglądarce; kontenery w R: lc_sf_figure() w stop_proto_rg.R.
 //
-//   s8_galezie     — „Krzywa nasycenia z sufitem” (P19A): R układu dla n gałęzi
-//                    o niezawodności r; ze wspólnym zasilaniem q sufit 1 − q.
 //   s8_galezie_log — „Ryzyko gałąź po gałęzi” (P19B): ryzyko na osi log10,
 //                    niezależne gałęzie na prostej, wspólne zasilanie: podłoga q.
 //   s8_poprawa     — „Ta sama poprawa, trzy miejsca” (P23): zysk z poprawy
@@ -13,15 +11,12 @@
   if (!C || !S || !Z) return;
   var U = Z.util;
 
-  var N_MAX = 6;                 // liczba gałęzi na osi (P19A, P19B)
+  var N_MAX = 6;                 // liczba gałęzi na osi (P19B)
   var LOG_FLOOR = -6.3;          // najniższa wartość log10 na osi P19B
   var LOG_GOAL = -4;             // log10(0.0001): cel ryzyka, R* = 0.9999
 
   function num(vals, id) { return Number(vals[id]); }
 
-  // R układu z n gałęziami o niezawodności r i wspólnym zasilaniem q (wzór 8.13);
-  // q = 0 daje krzywą bez wspólnej przyczyny.
-  function rSys(r, n, q) { return (1 - q) * (1 - Math.pow(1 - r, n)); }
   // Ryzyko jednej serii gałęzi niezależnych: (1 − r)^n.
   function nRisk(r, n) { return Math.pow(1 - r, n); }
   // log10 ryzyka przycięty do dolnej granicy osi.
@@ -30,46 +25,6 @@
   function gammaGoal(r) { return Math.ceil(Math.log(0.0001) / Math.log(1 - r) - 1e-9); }
 
   S.register({
-    s8_galezie: {
-      draw: function (v, P, k, state, vals) {
-        var n = num(vals, "s8p19a_n"), r = num(vals, "s8p19a_r"), q = num(vals, "s8p19a_q");
-        state.n = n; state.r = r; state.q = q;
-        var main = [], indep = [], ticks = {};
-        for (var i = 1; i <= N_MAX; i++) {
-          ticks[i] = String(i);
-          main.push([i, rSys(r, i, q)]);
-          indep.push([i, rSys(r, i, 0)]);
-        }
-        var layers = [];
-        if (q > 0) layers.push({ type: "line", data: indep, color: P.ref, width: 1.6, dash: [5, 4] });
-        layers.push({ type: "line", data: main, color: P.accent, width: 2.4 });
-        layers.push({ type: "points", data: main, color: P.accent, size: 8 });
-        layers.push({ type: "point", x: n, y: rSys(r, n, q), color: P.secondary, size: 16 });
-        if (q > 0) {
-          var ceil = 1 - q;
-          layers.push({ type: "line", data: [[0.5, ceil], [6.5, ceil]], color: P.ink, width: 1.6, dash: [6, 4] });
-          layers.push({ type: "text", x: 0.6, y: ceil, text: "sufit 1 − q = " + U.fmt(ceil, 2),
-            color: P.ink, align: "left", mono: true, halo: true });
-        }
-        var legend = [{ text: "R układu", color: P.accent }];
-        if (q > 0) legend.push({ text: "bez wspólnej przyczyny", color: P.ref, dash: true });
-        return {
-          x: [0.5, 6.5], y: [0.5, 1.02], xLabels: ticks, xName: "Liczba gałęzi", yName: "R układu",
-          legend: legend, layers: layers,
-          aria: "Niezawodność układu " + n + " gałęzi o niezawodności " + r + (q > 0 ? " ze wspólnym zasilaniem q = " + q : "") +
-            ": " + U.fmtP(rSys(r, n, q)) + "."
-        };
-      },
-      update: function (root, state) {
-        var n = state.n, r = state.r, q = state.q;
-        var rn = rSys(r, n, q), prev = n > 1 ? rSys(r, n - 1, q) : null;
-        S.setValue(root, "rs", U.fmtP(rn));
-        S.setValue(root, "gain", prev == null ? "—" : U.fmtP(rn - prev));
-        S.setValue(root, "risk", U.fmtP(1 - rn));
-        S.setValue(root, "cost", String(n * 100) + " jedn.");
-      }
-    },
-
     s8_galezie_log: {
       draw: function (v, P, k, state, vals) {
         var r = num(vals, "s8p19b_r"), q = num(vals, "s8p19b_q");

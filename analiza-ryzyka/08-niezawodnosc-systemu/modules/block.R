@@ -581,49 +581,22 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
   ),
   list(
     id = "redundancja", title = "Redundancja i istotność Birnbauma",
-    lead = "Kolejna gałąź poprawia R, lecz wnosi koszt i coraz mniejszy przyrost; ta sama poprawa elementu ma różną wartość w różnych miejscach architektury.",
+    lead = "Kolejna gałąź poprawia R coraz mniej, a ta sama poprawa elementu ma różną wartość w różnych miejscach architektury.",
     intro = c(
-      "Skoro drugi wentylator tak pomaga, czemu nie zamontować czterech? Rachunek odpowiada krzywą nasycenia. Przy gałęziach o R = 0.9 pierwsza dodatkowa gałąź obniża zawodność z 0.1 do 0.01, a druga z 0.01 do 0.001. Każda redukuje ryzyko dziesięciokrotnie, ale druga oszczędza w liczbach bezwzględnych już tylko 0.009, podczas gdy koszt każdej gałęzi jest taki sam.",
-      "W praktyce granicę opłacalności wyznaczają dwa czynniki, których krzywa nie pokazuje: wspólne przyczyny (od pewnego momentu to one dominują ryzyko i kolejne gałęzie nie pomagają wcale) oraz koszty pośrednie — miejsce, obsługa, dodatkowe punkty awarii."
+      "Drugi wentylator zmniejszył ryzyko chłodzenia wielokrotnie. Kierownik dojrzewalni pyta więc o rzecz naturalną: skoro dwa pomagają tak bardzo, to czemu nie zamontować czterech? Rozdział odpowiada na to pytanie, a potem na drugie, które pojawia się zaraz po nim: jeśli nie kolejna gałąź, to który element warto poprawić."
     ),
     sections = list(
       list(
         id = "nasycenie", title = "Malejąca korzyść redundancji",
         body = list(
-          # PROTOTYP P18: scena na otwarcie rozdziału
+          # P18: scena na otwarcie rozdziału
           s8p_get("s8p_18_ui"),
-          "Dla n jednakowych, niezależnych gałęzi o niezawodności r wzór (8.3) przyjmuje prostą postać, a odwracając go, dostajemy liczbę gałęzi potrzebną do osiągnięcia celu R*:",
+          "Scena pokazuje regułę, którą dla n jednakowych, niezależnych gałęzi o niezawodności r zapisuje jeden wzór:",
           risk_formula("⟦1|R_n⟧=1-⟦2|(1-r)^{n}⟧", num = "8.13",
             notes = list("niezawodność n gałęzi równoległych", "zawodzą wszystkie n gałęzi"),
             note_colors = c("szalwia", "accent"),
             legend = c("r" = "niezawodność jednej gałęzi", "n" = "liczba gałęzi równoległych")),
-          risk_formula("⟦1|n⟧\\ \\ge\\ \\frac{\\ln(1-⟦2|R^{*}⟧)}{\\ln(1-⟦3|r⟧)}", num = "8.14",
-            notes = list("potrzebna liczba gałęzi", "docelowa niezawodność układu", "niezawodność jednej gałęzi"),
-            note_colors = c("indygo", "szalwia", "niebo"), above = 2),
           "Każda gałąź mnoży ryzyko przez ten sam czynnik 1 - r. Względna korzyść jest więc stała, ale bezwzględna maleje geometrycznie: przy r = 0.9 kolejne gałęzie podnoszą R o 0.09, 0.009, 0.0009 i tak dalej. Jeśli każda gałąź kosztuje tyle samo, koszt jednostki zmniejszonego ryzyka rośnie z każdą gałęzią dziesięciokrotnie.",
-          risk_example("8.10", "Cel 0.9999",
-            problem = "Gałąź chłodzenia ma r = 0.9. Ile gałęzi potrzeba, żeby układ osiągnął R ≥ 0.9999? Jak zmienia się odpowiedź, jeśli wszystkie gałęzie dzielą zasilanie o q = 0.01?",
-            steps = c(
-              "Ze wzoru (8.14): n ≥ ln(0.0001) / ln(0.1) = 4.",
-              "Kontrola ze wzoru (8.13): n = 1, 2, 3, 4 daje R = 0.9; 0.99; 0.999; 0.9999.",
-              "Ze wspólnym zasilaniem (wzór 8.10): R = 0.99 · (1 - 0.1ⁿ), czyli 0.891; 0.9801; 0.98901; 0.989901 — i nigdy nie przekroczy 0.99."
-            ),
-            answer = "Bez wspólnej przyczyny wystarczą 4 gałęzie. Ze wspólnym zasilaniem cel jest nieosiągalny dla dowolnego n; już trzecia gałąź daje tylko około 0.009, a czwarta niecałą jedną tysięczną."
-          ),
-          risk_try("przy R jednej gałęzi 0.9 przesuwaj liczbę gałęzi od 1 do 6 i zapisuj przyrost R po każdym kroku. Potem zmień R gałęzi na 0.6 i powtórz."),
-          risk_sf_panel("Trade-off", "Liczba gałęzi i koszt", "s8m_redundancy",
-            controls = list(lc_sf_slider("s8_branches", "Liczba gałęzi", 1, 6, 2, 1), lc_sf_slider("s8_branch_r", "R jednej gałęzi", .5, .99, .9, .01)),
-            reads = list(risk_sf_read("red_r", "R", color = upwr_accent), risk_sf_read("red_gain", "Przyrost od poprzedniej gałęzi"),
-                         risk_sf_read("red_cost", "Koszt demonstracyjny"))),
-          # PROTOTYPY P19A i P19B: krzywa nasycenia i sufit wspólnej przyczyny
-          s8p_variant("P19A — R na osi liniowej."),
-          s8p_get("s8p_19a_ui"),
-          s8p_variant("P19B — ryzyko na osi logarytmicznej, z celem 0.9999."),
-          s8p_get("s8p_19b_ui"),
-          c(
-            "Przy r = 0.9 krzywa po drugiej gałęzi jest praktycznie pozioma: panel pokazuje R = 0.990 dla dwóch gałęzi i koszt 200 jednostek, a każda następna gałąź dokłada 100 jednostek kosztu za coraz mniej. Przy słabej gałęzi (r = 0.6) krzywa rośnie dłużej, bo pojedyncza gałąź zostawia dużo ryzyka do usunięcia — redundancja najwięcej daje tam, gdzie elementy są słabe.",
-            "Widget zakłada pełną niezależność gałęzi. Po lekturze poprzedniego rozdziału wiemy, że realna krzywa ma sufit na poziomie 1 - q: od chwili, gdy ryzyko bloku równoległego spadnie poniżej ryzyka wspólnej przyczyny, dokładanie gałęzi przestaje mieć sens."
-          ),
           risk_check("s8_chk_nas",
             "Przy r = 0.9 przejście z 2 do 3 gałęzi podnosi R z 0.99 do 0.999. O ile podniesie je przejście z 3 do 4 gałęzi?",
             c("O 0.0009" = "small", "O 0.009, tyle samo co poprzednio" = "same", "O 0.09" = "big"),
@@ -632,33 +605,69 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             hints = c(same = "Stały jest czynnik, przez który mnożymy ryzyko, a nie przyrost R. Policz 1 - 0.1⁴.", big = "0.09 to przyrost przy przejściu z jednej do dwóch gałęzi.")
           )
         ),
-        takeaway = "Przy niezależnych, jednakowych gałęziach każda kolejna redukuje stały ułamek pozostałego ryzyka, lecz coraz mniejszą wartość bezwzględną, a koszt rośnie liniowo. Wielkość korzyści zależy jednak od niezawodności gałęzi i od wspólnych przyczyn: zależne zasilanie potrafi odebrać redundancji większość obiecanego zysku."
+        takeaway = "Każda kolejna gałąź usuwa stały ułamek pozostałego ryzyka, czyli coraz mniejszą wartość bezwzględną, a kosztuje tyle samo."
       ),
       list(
-        id = "transfer", title = "Przykład transferowy: kopie zapasowe",
-        text = "Ta sama krzywa opisuje kopie zapasowe danych. Druga kopia radykalnie zmniejsza ryzyko utraty, trzecia już umiarkowanie — a wszystkie trzy trzymane w tej samej serwerowni dzielą wspólną przyczynę: pożar, zalanie, ransomware. Reguła 3-2-1 (trzy kopie, dwa nośniki, jedna poza lokalizacją) to inżynieria wspólnych przyczyn, nie mnożenie gałęzi.",
-        # PROTOTYP P21: scena z kopiami zapasowymi
-        body = list(s8p_get("s8p_21_ui"))
-      ),
-      list(
-        id = "poprawa", title = "Który element poprawić?",
-        text = c(
-          "Budżet pozwala poprawić jeden element o dwie setne niezawodności. Który wybrać? W szeregu niezależnych elementów o dodatnich R identyczny dopuszczalny przyrost bezwzględny daje największy zysk dla najsłabszego elementu. W układzie mieszanym decyduje także położenie gałęzi. Wartość poprawy zależy od miejsca elementu w architekturze: wzmacnianie gałęzi równoległej, którą i tak ktoś zastępuje, daje ułamek tego, co wzmocnienie wąskiego gardła w szeregu.",
-          "Porównanie poniżej liczy dokładnie to: systemowy zysk z identycznej poprawy w trzech różnych miejscach. To pierwsza wersja analizy wrażliwości, która w wykładzie o drzewach błędów stanie się rankingiem interwencji."
-        ),
+        id = "sufit", title = "Liczba gałęzi i sufit wspólnej przyczyny",
         body = list(
+          "Wzór (8.13) można odwrócić i zapytać, ile gałęzi potrzeba, żeby układ osiągnął docelową niezawodność R*:",
+          risk_formula("⟦1|n⟧\\ \\ge\\ \\frac{\\ln(1-⟦2|R^{*}⟧)}{\\ln(1-⟦3|r⟧)}", num = "8.14",
+            notes = list("potrzebna liczba gałęzi", "docelowa niezawodność układu", "niezawodność jednej gałęzi"),
+            note_colors = c("indygo", "szalwia", "niebo"), above = 2),
+          risk_try("przy R gałęzi 0.9 odczytaj, przy której gałęzi ryzyko schodzi poniżej celu 0.0001. Zmień R gałęzi na 0.6 i sprawdź, czy sześć gałęzi wystarczy. Na koniec włącz wspólne zasilanie q = 0.01."),
+          # P19B: ryzyko na osi logarytmicznej (zastąpiła widget „Trade-off”)
+          s8p_get("s8p_19b_ui"),
           c(
-            "Pytanie „o ile wzrośnie R systemu, gdy R_i wzrośnie o Δ?” ma dokładną odpowiedź dzięki jednej obserwacji. Rozważmy dwa scenariusze: element i na pewno działa albo na pewno nie działa. Ze wzoru na prawdopodobieństwo całkowite R_s = R_i · R_s(1ᵢ) + (1 - R_i) · R_s(0ᵢ), gdzie R_s(1ᵢ) i R_s(0ᵢ) to niezawodność systemu w tych dwóch scenariuszach. Przy niezależnych elementach żadna z tych dwóch liczb nie zależy od R_i — R_s jest funkcją liniową R_i."
+            "Na osi logarytmicznej punkty niezależnych gałęzi leżą na prostej, bo każda gałąź mnoży ryzyko przez tę samą liczbę. Przy r = 0.9 prosta przecina cel przy czwartej gałęzi. Przy słabszej gałęzi (r = 0.6) prosta jest mniej stroma i cel wymaga aż jedenastu gałęzi; redundancja usuwa wtedy dużo ryzyka na każdym kroku, ale do ambitnego celu prowadzi długo.",
+            "Po włączeniu wspólnego zasilania krzywa odrywa się od prostej i wypłaszcza na wysokości q. To sufit zapowiedziany w poprzednim rozdziale: R układu nie przekroczy 1 - q, więc od chwili, gdy ryzyko bloku równoległego spadnie poniżej ryzyka wspólnej przyczyny, dokładanie gałęzi przestaje mieć sens."
           ),
+          risk_example("8.10", "Cel 0.9999",
+            problem = "Gałąź chłodzenia ma r = 0.9. Ile gałęzi potrzeba, żeby układ osiągnął R ≥ 0.9999? Jak zmienia się odpowiedź, jeśli wszystkie gałęzie dzielą zasilanie o q = 0.01?",
+            steps = c(
+              "Ze wzoru (8.14): n ≥ ln(0.0001) / ln(0.1) = 4.",
+              "Kontrola ze wzoru (8.13): n = 1, 2, 3, 4 daje R = 0.9; 0.99; 0.999; 0.9999.",
+              "Ze wspólnym zasilaniem (wzór 8.10): R = 0.99 · (1 - 0.1ⁿ), czyli 0.891; 0.9801; 0.98901; 0.989901 — i nigdy nie przekroczy 0.99."
+            ),
+            answer = "Bez wspólnej przyczyny wystarczą 4 gałęzie. Ze wspólnym zasilaniem cel jest nieosiągalny dla dowolnego n; już trzecia gałąź daje tylko około 0.009, a czwarta niecałą jedną tysięczną."
+          )
+        ),
+        takeaway = "Liczbę gałęzi wyznacza cel i niezawodność jednej gałęzi, ale tylko do sufitu 1 - q. Powyżej niego pomaga wyłącznie ograniczenie wspólnej przyczyny."
+      ),
+      list(
+        id = "transfer", title = "Kopie zapasowe i reguła 3-2-1",
+        body = list(
+          "Ten sam rachunek opisuje kopie zapasowe danych. Druga kopia radykalnie zmniejsza ryzyko utraty, trzecia już umiarkowanie. Co się stanie z trzema kopiami, gdy wszystkie leżą w jednej serwerowni?",
+          # P21: scena z kopiami zapasowymi
+          s8p_get("s8p_21_ui"),
+          "Trzy kopie w jednym miejscu dzielą wspólną przyczynę: pożar, zalanie, ransomware. Reguła 3-2-1 (trzy kopie, dwa nośniki, jedna poza lokalizacją) nie mnoży gałęzi, tylko rozdziela to, co kopie mają wspólnego. To te same trzy sposoby obrony, które zamykały poprzedni rozdział."
+        )
+      ),
+      list(
+        id = "poprawa", title = "Poprawa elementu w układzie szeregowym",
+        body = list(
+          "Skoro kolejna gałąź daje niewiele, budżet można wydać inaczej: poprawić jeden z istniejących elementów. Weźmy szereg Bananpolu (wentylator 0.92, czujnik 0.95, zasilanie 0.98) i poprawę o dwie setne niezawodności. Który element wybrać?",
+          risk_try("zanim spojrzysz na słupki, wskaż element, którego poprawa da najwięcej. Potem obniż R zasilania do 0.90 i sprawdź, czy kolejność się zmieniła."),
+          # P23: ta sama poprawa w trzech miejscach (zastąpiła panel „Porównanie”)
+          s8p_get("s8p_23_ui"),
+          "Przy danych Bananpolu zyski wynoszą 0.0186, 0.0180 i 0.0175: najwięcej daje poprawa wentylatora, choć przewaga jest niewielka, bo wszystkie elementy są dość dobre. Gdy zasilanie spada do 0.90, najcenniejsza staje się poprawa zasilania. W szeregu obowiązuje więc prosta reguła: ta sama poprawa daje najwięcej w najsłabszym elemencie, bo jej zysk to poprawa pomnożona przez iloczyn niezawodności pozostałych."
+        ),
+        takeaway = "W układzie szeregowym ta sama poprawa daje najwięcej w najsłabszym elemencie."
+      ),
+      list(
+        id = "birnbaum", title = "Istotność Birnbauma",
+        body = list(
+          "Czy reguła „popraw najsłabszy” działa także poza szeregiem? W układzie mieszanym najsłabszy jest wentylator A (0.92), a najmocniejszy sterownik C (0.98). Zanim padnie rachunek, warto zobaczyć, w jakich sytuacjach stan każdego z nich w ogóle zmienia wynik systemu.",
+          # P22: kiedy element rozstrzyga
+          s8p_get("s8p_22_ui"),
+          "Sterownik rozstrzyga prawie zawsze, a wentylator A tylko wtedy, gdy B już zawiódł. To samo było widać w panelu „Piętra napraw” w rozdziale 5: naprawa elementu zmienia wynik tylko na niektórych kreskach, a istotność mierzy, jak często system na takiej kresce stoi.",
+          "Rachunek opiera się na jednej obserwacji. Rozważmy dwa scenariusze: element i na pewno działa albo na pewno nie działa. Ze wzoru na prawdopodobieństwo całkowite R_s = R_i · R_s(1ᵢ) + (1 - R_i) · R_s(0ᵢ), gdzie R_s(1ᵢ) i R_s(0ᵢ) to niezawodność systemu w tych dwóch scenariuszach. Przy niezależnych elementach żadna z tych dwóch liczb nie zależy od R_i, więc R_s jest funkcją liniową R_i.",
           risk_definition("8.8", "Istotność Birnbauma", c(
             "Istotność Birnbauma elementu \\(i\\) to różnica \\(I_B(i) = R_s(1_i) - R_s(0_i)\\): o ile wzrasta niezawodność systemu, gdy element \\(i\\) zmienia się z pewnie zepsutego w pewnie działający. Równoważnie jest to prawdopodobieństwo, że element \\(i\\) jest krytyczny — że pozostałe elementy są w stanie, w którym jego stan rozstrzyga o systemie."
           )),
           risk_formula("⟦1|I_B(i)⟧=⟦2|\\frac{\\partial R_s}{\\partial R_i}⟧=⟦3|R_s(1_i)-R_s(0_i)⟧,\\qquad \\Delta R_s=I_B(i)\\,⟦4|\\Delta R_i⟧", num = "8.15",
             notes = list("istotność Birnbauma elementu i", "wrażliwość systemu na element i", "system z działającym minus z zepsutym elementem i", "poprawa niezawodności elementu i"),
             note_colors = c("accent", "bursztyn", "szalwia", "niebo"), above = c(2, 4)),
-          "Dla szeregu istotność elementu to iloczyn niezawodności pozostałych elementów, więc największa jest dla elementu najsłabszego — stąd reguła z początku sekcji. Dla gałęzi równoległej istotność zawiera czynnik 1 - R innej gałęzi, bo element jest krytyczny tylko wtedy, gdy jego zastępca już zawiódł.",
-          # PROTOTYP P22: kiedy element rozstrzyga
-          s8p_get("s8p_22_ui"),
+          "Dla szeregu istotność elementu to iloczyn niezawodności pozostałych elementów, więc największa jest dla elementu najsłabszego; stąd reguła z poprzedniej sekcji. Dla gałęzi równoległej istotność zawiera czynnik 1 - R innej gałęzi, bo element jest krytyczny tylko wtedy, gdy jego zastępca już zawiódł.",
           risk_example("8.11", "Wąskie gardło czy gałąź redundantna?",
             problem = list(
               risk_parts(
@@ -673,25 +682,14 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             steps_type = "a",
             answer = "W szeregu najwięcej daje poprawa najsłabszego wentylatora, choć przewaga jest mała. W układzie mieszanym poprawa sterownika daje około dwudziestokrotnie więcej niż poprawa wentylatora A — tej samej wielkości poprawa ma zupełnie inną wartość w zależności od miejsca w architekturze."
           ),
-          risk_try("odczytaj trzy zyski w panelu i porównaj je z krokiem (a) przykładu 8.11. Zastanów się, jak zmieniłaby się kolejność, gdyby zasilanie miało R = 0.90."),
-          risk_sf_panel("Porównanie", "Spadek ryzyka po poprawie R o 0.02", "s8m_improvement",
-            # Liczby stałe: policzone w R (modules/wykresy.R).
-            reads = list(lc_readout("Wentylator", s8_improvement_config$reads[[1]]), lc_readout("Czujnik", s8_improvement_config$reads[[2]]),
-                         lc_readout("Zasilanie", s8_improvement_config$reads[[3]])),
-            ratio = "3/1", max_height = "260px", config = s8_improvement_config, full_width = TRUE),
-          # PROTOTYP P23: ta sama poprawa w trzech miejscach
-          s8p_get("s8p_23_ui"),
-          c(
-            "Panel pokazuje zyski 0.019, 0.018 i 0.017 — kolejność zgodna z istotnością Birnbauma, bo każdy zysk to 0.02 · I_B. Gdyby zasilanie spadło do 0.90, jego istotność wynosiłaby wciąż 0.874, ale wentylatora i czujnika spadłyby do 0.95 · 0.90 = 0.855 i 0.92 · 0.90 = 0.828 — najcenniejsza stałaby się poprawa zasilania, czyli nowego najsłabszego ogniwa.",
-            "Istotność mówi, ile daje poprawa, ale nie ile kosztuje. Poprawa sterownika z 0.98 do 0.99 może wymagać wymiany na model przemysłowy, a poprawa wentylatora — tylko częstszego serwisu. Dlatego ranking istotności jest punktem wyjścia do decyzji, a nie decyzją."
-          ),
           risk_check("s8_chk_poprawa",
             "W układzie mieszanym (C = 0.98, A = 0.92, B = 0.95) możesz poprawić R jednego elementu o 0.01. Który wybór daje największy wzrost R systemu?",
             c("Sterownik C" = "c", "Wentylator A, bo jest najsłabszy" = "a", "Wentylator B" = "b"),
             correct = "c",
             explanation = "I_B(C) = 0.996, a I_B(A) = 0.049 i I_B(B) = 0.0784. Sterownik jest na każdej drodze sukcesu, a wentylator A jest krytyczny tylko wtedy, gdy B już zawiódł.",
             hints = c(a = "Reguła „popraw najsłabszy” działa w czystym szeregu. Kiedy wentylator A rozstrzyga o systemie?", b = "Wentylator B jest krytyczny tylko wtedy, gdy A już zawiódł. Porównaj z elementem, który jest na każdej drodze.")
-          )
+          ),
+          "Istotność mówi, ile daje poprawa, ale nie ile kosztuje. Poprawa sterownika z 0.98 do 0.99 może wymagać wymiany na model przemysłowy, a poprawa wentylatora tylko częstszego serwisu. Ranking istotności jest punktem wyjścia do decyzji, a nie decyzją; w wykładzie o drzewach błędów stanie się rankingiem interwencji."
         ),
         decision = "Porównuj zmianę wyniku systemowego, koszt i wykonalność; nie wybieraj automatycznie najsłabszego elementu."
       )

@@ -88,16 +88,23 @@ koherentny” (rozdział 5). Dalsze rozdziały mają numery o jeden wyższe.
 
 Narracja rozdziału (uzgodniona 9 grudnia 2026): cztery sekcje. 1. „Awaria ze wspólnej przyczyny i jej źródła” (P15, definicja 8.7, panel kart „Trzy źródła wspólnej przyczyny”). 2. „Zdarzenie wspólne w rachunku niezawodności” (wzór 8.10, P16A, przykład 8.8, pytanie o trzeci wentylator; puenta: ryzyko nie spadnie poniżej q). 3. „Model beta-factor” (P17 przed wzorami, przykład 8.9). 4. „Obrona przed wspólną przyczyną” (panel kart „Trzy sposoby obrony”, zapowiedź sufitu z rozdziału 7). Wstęp zaczyna od 0.996 z rozdziału 3.
 
+## Rozdział 7: wdrożony 9 grudnia 2026, do obejrzenia
+
+| Punkt | Stan |
+|---|---|
+| P18 „Czwarty wentylator” | bez złotej plakietki; otwiera rozdział |
+| P19B „Ryzyko gałąź po gałęzi” | bez złotej plakietki; stoi po wzorze 8.14; zastąpił widget „Trade-off” (rycina `s8m_redundancy` usunięta) |
+| P19A „Krzywa nasycenia z sufitem” | usunięty (obiekt `s8p_19a_ui`, rycina `s8_galezie`) |
+| P21 „Trzy kopie, jedna serwerownia” | bez złotej plakietki; sekcja „Kopie zapasowe i reguła 3-2-1” |
+| P23 „Ta sama poprawa, trzy miejsca” | bez złotej plakietki; otwiera sekcję o poprawie w szeregu; zastąpił panel „Porównanie” (rycina `s8m_improvement` i `s8_improvement_config` usunięte) |
+| P22 „Kiedy element rozstrzyga?” | bez złotej plakietki; otwiera sekcję „Istotność Birnbauma”, przed definicją 8.8 |
+
+Narracja rozdziału: pięć sekcji. 1. „Malejąca korzyść redundancji” (P18, wzór 8.13). 2. „Liczba gałęzi i sufit wspólnej przyczyny” (wzór 8.14, P19B, przykład 8.10). 3. „Kopie zapasowe i reguła 3-2-1” (P21). 4. „Poprawa elementu w układzie szeregowym” (P23: reguła najsłabszego elementu). 5. „Istotność Birnbauma” (P22 jako zwrot: w układzie mieszanym reguła zawodzi; definicja 8.8, wzór 8.15, przykład 8.11; zdanie łączące z panelem „Piętra napraw”).
+
 ## Inwentarz: pozostałe rozdziały, do decyzji
 
 | Rozdz. | Prototyp | Rodzaj | Plik | Decyzja do podjęcia |
 |---|---|---|---|---|
-| 7 | P18 „Czwarty wentylator” | scena | rd | przyjąć / odrzucić; stoi na otwarciu rozdziału |
-| 7 | P19A „Krzywa nasycenia z sufitem” | piaskownica | rg | P19A (oś liniowa) czy P19B (logarytmiczna); zastępuje widget „Trade-off” |
-| 7 | P19B „Ryzyko gałąź po gałęzi” | piaskownica | rg | jak wyżej |
-| 7 | P21 „Trzy kopie, jedna serwerownia” | scena | rc | przyjąć / odrzucić |
-| 7 | P22 „Kiedy element rozstrzyga?” | galeria | rc | przyjąć / odrzucić |
-| 7 | P23 „Ta sama poprawa, trzy miejsca” | piaskownica | rg | zastępuje panel „Porównanie” |
 | 8 | P24A „Pięć kroków na jednym schemacie” | domknięcie (kadry) | rd | P24A, P24B albo oba |
 | 8 | P24B „Pięć kroków i ich wyniki” | domknięcie | rd | jak wyżej |
 

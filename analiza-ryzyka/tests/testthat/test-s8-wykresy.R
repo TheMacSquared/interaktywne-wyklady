@@ -21,13 +21,6 @@ s8_env <- function() {
   env
 }
 
-testthat::test_that("wykład 08: odczyty policzone w R przy budowaniu", {
-  env <- s8_env()
-  imp <- env$s8_improvement_config
-  testthat::expect_equal(imp$text, c("0.0186", "0.0180", "0.0175"))
-  testthat::expect_equal(imp$reads, c("0.019", "0.018", "0.017"))
-})
-
 testthat::test_that("wykład 08: funkcje w przeglądarce dają liczby R", {
   testthat::skip_if(Sys.which("node") == "", "Node.js nie jest dostępny")
   env <- s8_env()
@@ -42,10 +35,6 @@ testthat::test_that("wykład 08: funkcje w przeglądarce dają liczby R", {
       out.series.push(R.fmtP(Z.series([a / 100, b / 100]))); out.parallel.push(R.fmtP(Z.parallel([a / 100, b / 100])));
     }
     out.time = []; for (let t = 100; t <= 3000; t += 50) { const v = Z.timeValues(t); out.time.push([v.a, v.b, v.c, v.system].map(R.fmtP)); }
-    out.red = [];
-    for (let n = 1; n <= 6; n++) for (let r = 50; r <= 99; r += 7) {
-      const d = Z.redundancy(n, r / 100); out.red.push([R.fmtP(d.r), d.gain === null ? "—" : R.fmtP(d.gain), d.cost + " jedn."]);
-    }
     console.log(JSON.stringify(out));', root, root, root))
 
   # Te same liczby co w przeglądarce: k / 100 (seq(.5, 1, .05) różni się o ostatni bit).
@@ -57,10 +46,4 @@ testthat::test_that("wykład 08: funkcje w przeglądarce dają liczby R", {
   ra <- exp(-t / 1800); rb <- exp(-t / 2000); rc <- exp(-t / 2500)
   want <- cbind(ra, rb, rc, rc * (1 - (1 - ra) * (1 - rb)))
   testthat::expect_equal(res$time, unname(apply(want, 2, function(col) vapply(col, env$risk_fmt_p, ""))))
-
-  red <- expand.grid(r = seq(50, 99, 7) / 100, n = 1:6)
-  now <- 1 - (1 - red$r)^red$n
-  testthat::expect_equal(res$red[, 1], vapply(now, env$risk_fmt_p, ""))
-  testthat::expect_equal(res$red[, 2], ifelse(red$n > 1, vapply(now - (1 - (1 - red$r)^(red$n - 1)), env$risk_fmt_p, ""), "—"))
-  testthat::expect_equal(res$red[, 3], paste(red$n * 100, "jedn."))
 })
