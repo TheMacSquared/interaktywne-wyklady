@@ -656,7 +656,7 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
       list(
         id = "birnbaum", title = "Istotność Birnbauma",
         body = list(
-          "Czy reguła „popraw najsłabszy” działa także poza szeregiem? W układzie mieszanym najsłabszy jest wentylator A (0.92), a najmocniejszy sterownik C (0.98). Zanim padnie rachunek, warto zobaczyć, w jakich sytuacjach stan każdego z nich w ogóle zmienia wynik systemu.",
+          "Czy reguła „popraw najsłabszy” działa także poza szeregiem? W układzie mieszanym z rozdziału 4 (sterownik C szeregowo z parą równoległych wentylatorów A i B) najsłabszy jest wentylator A (0.92), a najmocniejszy sterownik C (0.98). Zanim padnie rachunek, warto zobaczyć, w jakich sytuacjach stan każdego z nich w ogóle zmienia wynik systemu.",
           # P22: kiedy element rozstrzyga
           s8p_get("s8p_22_ui"),
           "Sterownik rozstrzyga prawie zawsze, a wentylator A tylko wtedy, gdy B już zawiódł. To samo było widać w panelu „Piętra napraw” w rozdziale 5: naprawa elementu zmienia wynik tylko na niektórych kreskach, a istotność mierzy, jak często system na takiej kresce stoi.",
@@ -680,13 +680,13 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
               "I_B(C) = R_AB = 0.996; I_B(A) = R_C · (1 - R_B) = 0.98 · 0.05 = 0.049; I_B(B) = R_C · (1 - R_A) = 0.98 · 0.08 = 0.0784. Zyski przy Δ = 0.01: sterownik 0.00996; wentylator A 0.00049; wentylator B 0.00078."
             ),
             steps_type = "a",
-            answer = "W szeregu najwięcej daje poprawa najsłabszego wentylatora, choć przewaga jest mała. W układzie mieszanym poprawa sterownika daje około dwudziestokrotnie więcej niż poprawa wentylatora A — tej samej wielkości poprawa ma zupełnie inną wartość w zależności od miejsca w architekturze."
+            answer = "W szeregu najwięcej daje poprawa najsłabszego wentylatora, choć przewaga jest mała. W tym układzie mieszanym poprawa sterownika daje około dwudziestokrotnie więcej niż poprawa wentylatora A — tej samej wielkości poprawa ma zupełnie inną wartość w zależności od miejsca w architekturze."
           ),
           risk_check("s8_chk_poprawa",
-            "W układzie mieszanym (C = 0.98, A = 0.92, B = 0.95) możesz poprawić R jednego elementu o 0.01. Który wybór daje największy wzrost R systemu?",
+            "Sterownik C (0.98) jest połączony szeregowo z parą równoległych wentylatorów A (0.92) i B (0.95), jak w przykładzie 8.5. Możesz poprawić R jednego elementu o 0.01. Który wybór daje największy wzrost R systemu?",
             c("Sterownik C" = "c", "Wentylator A, bo jest najsłabszy" = "a", "Wentylator B" = "b"),
             correct = "c",
-            explanation = "I_B(C) = 0.996, a I_B(A) = 0.049 i I_B(B) = 0.0784. Sterownik jest na każdej drodze sukcesu, a wentylator A jest krytyczny tylko wtedy, gdy B już zawiódł.",
+            explanation = "I_B(C) = 0.996, a I_B(A) = 0.049 i I_B(B) = 0.0784. W tym układzie sterownik jest na każdej drodze sukcesu, a wentylator A jest krytyczny tylko wtedy, gdy B już zawiódł. W innej architekturze kolejność mogłaby być inna: rozstrzyga położenie elementu, a nie sama jego niezawodność.",
             hints = c(a = "Reguła „popraw najsłabszy” działa w czystym szeregu. Kiedy wentylator A rozstrzyga o systemie?", b = "Wentylator B jest krytyczny tylko wtedy, gdy A już zawiódł. Porównaj z elementem, który jest na każdej drodze.")
           ),
           "Istotność mówi, ile daje poprawa, ale nie ile kosztuje. Poprawa sterownika z 0.98 do 0.99 może wymagać wymiany na model przemysłowy, a poprawa wentylatora tylko częstszego serwisu. Ranking istotności jest punktem wyjścia do decyzji, a nie decyzją; w wykładzie o drzewach błędów stanie się rankingiem interwencji."
