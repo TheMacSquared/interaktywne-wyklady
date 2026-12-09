@@ -193,3 +193,21 @@ prostokąty, kafelki, teksty i etykiety, hline/vline/abline, odcinki i strzałki
 pudełka, słupki błędów, wstęgi, gęstość, `facet_wrap()`/`facet_grid()`.
 Nieobsługiwana geometria daje ostrzeżenie przy budowaniu; `coord_flip()` zastąp
 odwróconym mapowaniem (`aes(y = kategoria, x = wartość)`). Wzorzec: wykład 08.
+
+## Wzór z adnotacjami łamany przy „=” (`break_eq`)
+
+`lc_formula_annotated(tex, notes, break_eq = TRUE)` (tylko `side = "below"`)
+składa wzór jednowierszowy w kawałkach zamiast jednego `$$…$$`. Kawałki dzieli
+`.lc_tex_chunks()` przy „=” i `\qquad` z najwyższego poziomu: nie wewnątrz
+`{…}`, `(…)`, `[…]`, `\{…\}`, `\left…\right` ani znaczników `⟦…⟧`; „:=” i
+„x_=” zostają w całości. Wzory z `\begin`, `\\` albo `&` oraz wzory bez „=” i
+`\qquad` składają się po staremu.
+
+Każdy kawałek to `\(\displaystyle …\)` w `span.lc-fa-chunk` (niełamliwy),
+kawałki między `\qquad` tworzą `span.lc-fa-group`. Na wąskim ekranie wiersz
+łamie się najpierw między grupami, potem przy „=”; kawałek po podziale zaczyna
+się od `{}=`. Gdy kawałki stoją w kilku liniach, `lc_formula.js` nadaje
+pudełku `is-wrapped` (opisy bez strzałek, jak przy zawiniętym rzędzie opisów).
+
+Włączone w analizie ryzyka (`risk_formula()`), w statystyce domyślnie
+wyłączone. Testy: `statystyka/tests/testthat/test-formula-chunks.R`.
