@@ -198,10 +198,11 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
       ),
       list(
         id = "check", title = "Kontrakt modelu",
-        text = "Z powyższych rozważań wynika krótka lista warunków, które musi spełnić każda analiza niezawodności systemu, zanim pojawi się pierwsze mnożenie. Warto ją traktować jak kontrakt: jeśli któryś punkt jest niespełniony, liczba na końcu nie ma jasnej interpretacji.",
-        bullets = c("jednoznaczna funkcja systemu", "ten sam horyzont dla wszystkich R_i", "stany elementów adekwatne do funkcji", "jawne zależności i wspólne zasoby"),
-        body = "Trzeci punkt bywa pomijany. Stan „działa / nie działa” musi odnosić się do funkcji: wentylator, który się kręci, ale daje połowę wydajności, dla definicji „utrzymać 14.5 °C w pełnym załadunku” jest w stanie awarii. Czwarty punkt rozwiniemy w rozdziale o wspólnej przyczynie.",
-        pitfall = "Nie wolno mnożyć niezawodności podanych dla różnych wymaganych czasów pracy."
+        text = "Scena i kadry z poprzedniej sekcji składają się na krótką listę pytań, na które każda analiza niezawodności systemu musi odpowiedzieć, zanim pojawi się pierwsze mnożenie. Warto ją traktować jak kontrakt.",
+        body = list(
+          s8p_get("s8p_kontrakt_ui"),
+          "Dwa pierwsze pytania mają już odpowiedź: funkcję rozstrzygnęła scena z czujnikiem, a wymagany czas pracy kadry z dwoma horyzontami. Trzecie bywa pomijane. Stan „działa / nie działa” musi odnosić się do funkcji: wentylator, który się kręci, ale daje połowę wydajności, dla definicji „utrzymać 14.5 °C w pełnym załadunku” jest w stanie awarii. Czwarte rozwiniemy w rozdziale o wspólnej przyczynie."
+        )
       ),
       list(
         id = "schemat", title = "Schemat blokowy systemu",

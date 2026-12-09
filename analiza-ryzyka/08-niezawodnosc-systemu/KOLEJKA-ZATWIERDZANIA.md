@@ -40,6 +40,7 @@ rozdziału 2.
 | P4B „Wspólny czas pracy” | usunięty (obiekt `s8p_4b_ui`, rycina `s8_horyzont`) |
 | P5A „Zepsuj blok, szukaj drogi” | bez złotej plakietki; zastąpił statyczny panel „Trzy architektury tych samych elementów” (usunięty razem z `s8_diagram_svg()`); polecenie „Do zrobienia” przepisane pod klikanie bloków |
 | P5B „Trzy schematy obok siebie” | usunięty (obiekt `s8p_5b_ui`) |
+| Panel „Cztery pytania przed pierwszym mnożeniem” | nowy: statyczny panel w sekcji „Kontrakt modelu” (`s8p_kontrakt_ui`) zamiast listy punktowanej; pułapka o mnożeniu różnych horyzontów usunięta (ten sam wątek ma P4A) |
 
 Tekst rozdziału 2: wstęp w jednym akapicie, ramka „Dane Bananpolu” przed pierwszą
 sekcją, zdanie o minimalnym zbiorze przekrojów skrócone.
