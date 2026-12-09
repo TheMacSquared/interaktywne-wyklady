@@ -1,6 +1,6 @@
 # Wykład 08 — kolejka zatwierdzania prototypów
 
-Stan: 9 grudnia 2026 (rozdział 1 rozstrzygnięty, rozdziały 2–7 czekają). Opis i uzasadnienie w
+Stan: 9 grudnia 2026 (rozdział 1 rozstrzygnięty, rozdział 2 wdrożony do obejrzenia, rozdziały 3–7 czekają). Opis i uzasadnienie w
 [PUNKTY-STOP-PROPOZYCJA.md](PUNKTY-STOP-PROPOZYCJA.md).
 
 Oglądanie (z katalogu repo, osobny port, bez restartu huba):
@@ -31,15 +31,23 @@ funkcji; pytanie o ukryte założenia odsyła do rozdziału o wspólnej przyczyn
 zapowiedź wykładu na końcu rozdziału. Ramka „Dane Bananpolu” przeniesiona do
 rozdziału 2.
 
-## Inwentarz: rozdziały 2–7, do decyzji
+## Rozdział 2: wdrożony 9 grudnia 2026, do obejrzenia
+
+| Punkt | Stan |
+|---|---|
+| P3 „Co znaczy »działa«?” | bez złotej plakietki; otwiera sekcję przed definicją 8.1; 0.902 i 0.857 dopisane do akapitu pod sceną |
+| P4A „Dwa horyzonty na jednej osi czasu” | bez złotej plakietki; stoi przed przykładem 8.2 (obraz przed rachunkiem) |
+| P4B „Wspólny czas pracy” | usunięty (obiekt `s8p_4b_ui`, rycina `s8_horyzont`) |
+| P5A „Zepsuj blok, szukaj drogi” | bez złotej plakietki; zastąpił statyczny panel „Trzy architektury tych samych elementów” (usunięty razem z `s8_diagram_svg()`); polecenie „Do zrobienia” przepisane pod klikanie bloków |
+| P5B „Trzy schematy obok siebie” | usunięty (obiekt `s8p_5b_ui`) |
+
+Tekst rozdziału 2: wstęp w jednym akapicie, ramka „Dane Bananpolu” przed pierwszą
+sekcją, zdanie o minimalnym zbiorze przekrojów skrócone.
+
+## Inwentarz: rozdziały 3–7, do decyzji
 
 | Rozdz. | Prototyp | Rodzaj | Plik | Decyzja do podjęcia |
 |---|---|---|---|---|
-| 2 | P3 „Co znaczy »działa«?” | scena | rd | przyjąć / odrzucić; wynik 0.902 jest nowy |
-| 2 | P4A „Dwa horyzonty na jednej osi czasu” | pojęcie (kadry) | rd | P4A (kadry) czy P4B (suwak) |
-| 2 | P4B „Wspólny czas pracy” | piaskownica | re | jak wyżej |
-| 2 | P5A „Zepsuj blok, szukaj drogi” | piaskownica | rc | P5A (przełącznik) czy P5B (obok siebie); zastępuje widget „Schemat” |
-| 2 | P5B „Trzy schematy obok siebie” | galeria | rc | jak wyżej |
 | 3 | P6 „Osiem stanów, jedna wygrana” | galeria | rb | zastępuje pola wyboru szeregu |
 | 3 | P7 „Długi łańcuch” | piaskownica | ra | przyjąć / odrzucić |
 | 3 | P8 „Cztery stany, jedna przegrana” | galeria | rb | zastępuje pola wyboru układu równoległego |
@@ -77,8 +85,6 @@ i `modules/sceny.js`.
 - P20: napis „2 z 3” w skrzynce głosowania jest mały.
 - P22: dwa schematy obok siebie są pomniejszone; nazwy bloków czytelne,
   liczby R pod nazwami na granicy czytelności.
-- P4B: krzywa wentylatora i krzywa systemu prawie się pokrywają do 2000 h
-  (cecha modelu); napis „karta: 0.95” leży na krzywej czujnika.
 - P9A: prostokąt nie jest kwadratem (proporcje panelu), więc pola są
   proporcjonalne, ale boki mają różne skale.
 - P9A, P9B, P16A: wartość 0.004 pokazuje się jako „0.00400”, tak jak

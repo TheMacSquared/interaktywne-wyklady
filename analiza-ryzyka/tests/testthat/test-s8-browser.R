@@ -28,15 +28,15 @@ testthat::test_that("wykład 08: prototypy punktów stop są wpięte i działaj�
   }, args = list(path = file.path(risk_root, "08-niezawodnosc-systemu")), show = FALSE)
 
   # Każdy punkt stoi raz (P1 po głosowaniu; P2B odrzucony).
-  expected <- c("P1", "P2A", "P3", "P4A", "P4B", "P5A", "P5B", "P6", "P7", "P8", "P9A", "P9B",
+  expected <- c("P1", "P2A", "P3", "P4A", "P5A", "P6", "P7", "P8", "P9A", "P9B",
     "P10", "P11A", "P11B", "P12", "P13", "P14", "P15", "P16A", "P16B", "P17", "P18", "P19A", "P19B",
     "P20", "P21", "P22", "P23", "P24A", "P24B")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
 
   # Sceny: kadry (P1, P3, P4A, P10, P15, P18, P24A), widoki (P2A, P8, P13, P20, P21, P22)
-  # i klikalne schematy (P5A i trzy w P5B).
-  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 7), rep("widoki", 6), rep("uklad", 4))))
+  # i klikalny schemat (P5A).
+  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 7), rep("widoki", 6), "uklad")))
   for (cfg in res$configs[res$scenes == "kadry"]) {
     testthat::expect_gte(length(cfg$frames), 4L)
     for (fr in cfg$frames) testthat::expect_true(grepl("^<svg", fr$svg))
@@ -50,7 +50,7 @@ testthat::test_that("wykład 08: prototypy punktów stop są wpięte i działaj�
       testthat::expect_equal(length(a$views), 2^a$n)
     }
   }
-  testthat::expect_setequal(res$figs, c("s8_lancuch", "s8_horyzont", "s8_kwadrat", "s8_architektury", "s8_czas",
+  testthat::expect_setequal(res$figs, c("s8_lancuch", "s8_kwadrat", "s8_architektury", "s8_czas",
     "s8_przewaga", "s8_wspolna", "s8_sklad", "s8_beta", "s8_galezie", "s8_galezie_log", "s8_poprawa",
     # Pięć głównych wykresów wykładu (dawniej ggplot na serwerze): modules/wykresy.js.
     "s8m_arch", "s8m_time", "s8m_common", "s8m_redundancy", "s8m_improvement"))

@@ -136,11 +136,11 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
       s8p_get("s8p_2a_ui"),
       "Dziennik jest w każdej logice ten sam; zmienia się tylko to, które okresy pracy liczymy jako porażkę. W wariancie (a) system zawodzi w 19 okresach pracy na 100, w wariancie (c) w jednym. Dziewiętnastokrotna różnica ryzyka przy identycznych częściach to najlepszy argument, że architektura jest pełnoprawną zmienną decyzyjną.",
       risk_check("s8_chk_logika",
-        "Ktoś twierdzi, że dwa wentylatory po R = 0.9 dają system o R = 0.99. Jakie założenia przyjął, choć ich nie wypowiedział?",
-        c("Że wystarcza jeden wentylator, a awarie są niezależne" = "both", "Że wentylatory są nowe" = "new", "Że oba muszą działać naraz" = "series"),
+        "Stację pomp obsługują dwie pompy, każda o R = 0.8. W dokumentacji stacja ma R = 0.96. Jakie założenia przyjął autor, choć ich nie wypowiedział?",
+        c("Że wystarcza jedna pompa, a awarie są niezależne" = "both", "Że pompy są nowe" = "new", "Że obie pompy muszą działać naraz" = "series"),
         correct = "both",
-        explanation = "0.99 = 1 - 0.1 · 0.1 wymaga dwóch rzeczy: jeden wentylator wystarcza do funkcji i awarie nie mają wspólnej przyczyny (mnożenie prawdopodobieństw awarii). Do drugiego założenia wrócimy w rozdziale o awarii ze wspólnej przyczyny.",
-        hints = c(new = "Wiek wentylatora jest już zawarty w R = 0.9. Jakie założenie o logice i zależności ukrywa liczba 0.99?", series = "Gdyby oba musiały działać, wynik wynosiłby 0.9 · 0.9 = 0.81.")
+        explanation = "0.96 = 1 - 0.2 · 0.2 wymaga dwóch rzeczy: jedna pompa wystarcza do funkcji i awarie nie mają wspólnej przyczyny (mnożenie prawdopodobieństw awarii). Do drugiego założenia wrócimy w rozdziale o awarii ze wspólnej przyczyny.",
+        hints = c(new = "Wiek pompy jest już zawarty w R = 0.8. Jakie założenie o logice i zależności ukrywa liczba 0.96?", series = "Gdyby obie musiały działać, wynik wynosiłby 0.8 · 0.8 = 0.64.")
       ),
       "Wykład prowadzi przez kolejne kroki tego rachunku: definicję sukcesu i wymaganego czasu pracy, układy szeregowe i równoległe, układy mieszane i ich zapis funkcją struktury, niezawodność w czasie, wspólne przyczyny awarii oraz wybór redundancji i elementu do poprawy."
     )
@@ -149,8 +149,7 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
     id = "definicja", title = "Niezawodność systemu i schemat blokowy",
     lead = "Najpierw definiujemy, co system ma zrobić i przez jak długi czas, a potem rysujemy drogi sukcesu.",
     intro = c(
-      "„System działa” to zdanie bez treści, dopóki nie powiemy, co dokładnie ma robić: utrzymywać temperaturę poniżej progu? podnieść alarm w ciągu minuty? pracować bez przerwy przez tysiąc godzin? Każda definicja sukcesu wyznacza inny zbiór wymaganych elementów — i inną liczbę na końcu rachunku.",
-      "Drugi filar to wspólny czas pracy. Niezawodność 0.92 „na tysiąc godzin” i 0.95 „na rok” nie są liczbami z tej samej analizy; ich iloczyn nie znaczy nic. Zanim pomnożysz cokolwiek, sprowadź wszystkie R_i do jednego horyzontu."
+      "„System działa” to zdanie bez treści, dopóki nie powiemy, co dokładnie ma robić: utrzymywać temperaturę poniżej progu? podnieść alarm w ciągu minuty? pracować bez przerwy przez tysiąc godzin? Każda definicja sukcesu wyznacza inny zbiór wymaganych elementów — i inną liczbę na końcu rachunku."
     ),
     callout = list(
       label = "Dane Bananpolu",
@@ -161,10 +160,10 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
       list(
         id = "sukces", title = "Niezawodność systemu na wymagany czas pracy",
         body = list(
-          # PROTOTYP P3: scena na otwarcie sekcji, przed definicją 8.1
+          # Scena P3 na otwarcie sekcji, przed definicją 8.1
           s8p_get("s8p_3_ui"),
           c(
-            "Definicja sukcesu jest decyzją, a nie faktem technicznym. W dojrzewalni można przyjąć, że chłodzenie działa, gdy temperatura w komorze nie przekracza 14.5 °C (próg przyjęty w przykładzie); ale można też wymagać, żeby dodatkowo działał alarm przekroczenia, bo bez niego awaria wyjdzie na jaw dopiero rano. Druga definicja dołącza do systemu czujnik i kanał alarmowy — i obniża niezawodność, bo wymaga więcej.",
+            "Definicja sukcesu jest decyzją, a nie faktem technicznym. W dojrzewalni można przyjąć, że chłodzenie działa, gdy temperatura w komorze nie przekracza 14.5 °C (próg przyjęty w przykładzie); ale można też wymagać, żeby dodatkowo działał alarm przekroczenia, bo bez niego awaria wyjdzie na jaw dopiero rano. Druga definicja dołącza do systemu czujnik i kanał alarmowy — i obniża niezawodność, bo wymaga więcej: w scenie powyżej z 0.902 do 0.857.",
             "Drugą decyzją jest horyzont. Z wykładu o czasie życia wiemy, że R(t) maleje z czasem, więc bez t liczba nie ma sensu. Dla systemu obowiązuje ta sama zasada: niezawodność systemu to funkcja czasu, a do jednego rachunku wchodzą tylko niezawodności elementów liczone dla tego samego t."
           ),
           risk_definition("8.1", "Niezawodność systemu", c(
@@ -175,6 +174,9 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             notes = list("niezawodność systemu", "czas życia systemu: chwila pierwszej utraty funkcji", "wymagany czas pracy, wspólny dla wszystkich elementów"),
             note_colors = c("szalwia", "indygo", "bursztyn"), above = 2),
           "Wzór (8.1) jest dosłownie tym samym, co definicja niezawodności elementu z wykładu 07, zastosowanym do czasu życia całego systemu. Cała trudność polega na tym, jak T_s zależy od czasów życia elementów — to wyznacza architektura. Zanim ją opiszemy, zobaczmy, co się dzieje, gdy wymagane czasy pracy się nie zgadzają.",
+          # P4A: dwa horyzonty na osi czasu, przed rachunkiem z przykładu 8.2
+          s8p_get("s8p_4a_ui"),
+          "Kadry pokazują regułę; przykład 8.2 zapisuje ten sam rachunek krok po kroku.",
           risk_example("8.2", "Dwa horyzonty w jednej karcie",
             problem = "W dokumentacji wentylator ma R = 0.92 na 1000 h, a czujnik R = 0.95 „na rok pracy ciągłej” (8760 h). System wymaga obu elementów. Oblicz R systemu na wymagany czas pracy 1000 h, zakładając wykładnicze czasy życia, i porównaj z naiwnym iloczynem 0.92 · 0.95.",
             steps = c(
@@ -185,11 +187,6 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             ),
             answer = "Około 0.915, a nie 0.874. Pomieszanie horyzontów zawyżyło ryzyko prawie półtora raza (0.126 zamiast 0.085); przy odwrotnym pomieszaniu równie łatwo je zaniżyć. Przeliczenie wymaga założenia o kształcie R(t) — tu wykładniczego."
           ),
-          # PROTOTYPY P4A i P4B: dwa horyzonty z przykładu 8.2
-          s8p_variant("P4A — kadry na osi czasu."),
-          s8p_get("s8p_4a_ui"),
-          s8p_variant("P4B — piaskownica: wspólny czas pracy na suwaku."),
-          s8p_get("s8p_4b_ui"),
           risk_check("s8_chk_misja",
             "Element A ma R = 0.90 na 500 h, element B ma R = 0.90 na 2000 h. Który jest bardziej niezawodny na wymagany czas pracy 1000 h?",
             c("B, bo na dłuższym horyzoncie ma tę samą niezawodność" = "b", "A i B są jednakowe, bo oba mają 0.90" = "same", "A, bo jego liczba dotyczy krótszego czasu" = "a"),
@@ -217,22 +214,12 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             "Schemat blokowy niezawodności (RBD, reliability block diagram) to graf, w którym każdy element systemu jest blokiem, a linie łączą wejście z wyjściem schematu. System działa wtedy i tylko wtedy, gdy istnieje droga od wejścia do wyjścia przechodząca wyłącznie przez działające bloki.",
             "Schemat zapisuje logikę sukcesu dla ustalonej funkcji, a nie fizyczne połączenia elektryczne czy przepływ powietrza."
           )),
-          risk_try("przełącz kolejno „Szeregowy”, „Równoległy” i „Mieszany”. Dla każdego schematu wskaż, ile bloków musi zawieść, żeby zniknęła ostatnia droga od lewej do prawej."),
-          figure_panel(label = "Schemat", title = "Trzy architektury tych samych elementów", width_mode = "wide",
-            lc_toolbar(selectInput("s8_diagram", "Układ", selectize = FALSE,
-              c("Szeregowy" = "series", "Równoległy" = "parallel", "Mieszany" = "mixed"))),
-            # Trzy schematy narysowane przy budowaniu (modules/wykresy.R); lista wybiera widoczny.
-            lc_variants("s8_diagram", list(
-              series = s8_diagram_svg("series"), parallel = s8_diagram_svg("parallel"), mixed = s8_diagram_svg("mixed"))),
-            lc_caption("Blok to element, linia to wymaganie drogi sukcesu; schemat opisuje logikę niezawodności, nie fizyczne połączenia.")),
-          # PROTOTYPY P5A i P5B: klikalny schemat
-          s8p_variant("P5A — jeden schemat z przełącznikiem architektury."),
+          risk_try("w panelu poniżej przełącz kolejno „Szeregowy”, „Równoległy” i „Mieszany”. Klikaj bloki, żeby je zepsuć, i dla każdego schematu ustal, ile bloków musi zawieść, żeby zgasła lampka."),
+          # P5A: klikalny schemat (zastąpił statyczny rysunek „Trzy architektury tych samych elementów”)
           s8p_get("s8p_5a_ui"),
-          s8p_variant("P5B — trzy schematy obok siebie."),
-          s8p_get("s8p_5b_ui"),
           c(
             "W układzie szeregowym jest jedna droga i przechodzi przez wszystkie bloki, więc wystarczy awaria dowolnego z nich. W układzie równoległym każda gałąź jest osobną drogą; system traci ostatnią drogę dopiero przy awarii obu wentylatorów. W układzie mieszanym sterownik C leży na każdej drodze — jego awaria wystarczy — natomiast wentylatory trzeba „wyłączyć” oba.",
-            "Ta liczba — najmniejszy zbiór elementów, których awaria przerywa wszystkie drogi — wróci w wykładzie o drzewie błędów pod nazwą minimalnego zbioru przekrojów. Już teraz widać, że element leżący samotnie na wszystkich drogach jest kandydatem na wąskie gardło systemu."
+            "Najmniejszy zbiór bloków, których awaria przerywa wszystkie drogi, wróci w wykładzie o drzewie błędów jako minimalny zbiór przekrojów. Blok leżący samotnie na każdej drodze to kandydat na wąskie gardło systemu."
           )
         ),
         pitfall = "Schemat niezawodnościowy nie musi pokrywać się ze schematem instalacji: dwa fizycznie odległe urządzenia mogą tworzyć jeden szereg logiczny."

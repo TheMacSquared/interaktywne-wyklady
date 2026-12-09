@@ -30,8 +30,8 @@ s8p_r_ab <- risk_parallel_reliability(c(s8p_r_a, s8p_r_b))   # 0.996
 s8p_r_mixed <- s8p_r_c * s8p_r_ab                             # 0.97608
 
 # Punkty stop przyjęte (KOLEJKA-ZATWIERDZANIA.md): rozdział 1 — P1 po głosowaniu,
-# z pary P2 został P2A.
-s8p_accepted <- c("P1", "P2A")
+# z pary P2 został P2A; rozdział 2 — P3, P4A, P5A.
+s8p_accepted <- c("P1", "P2A", "P3", "P4A", "P5A")
 
 # Panel punktu stop. Prototyp ma złotą plakietkę „Prototyp P4 · piaskownica”;
 # przyjęty (s8p_accepted) jest zwykłą figurą z etykietą rodzaju.

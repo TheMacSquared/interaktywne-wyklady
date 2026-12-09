@@ -21,20 +21,8 @@ s8_env <- function() {
   env
 }
 
-testthat::test_that("wykład 08: schematy i odczyty policzone w R przy budowaniu", {
+testthat::test_that("wykład 08: odczyty policzone w R przy budowaniu", {
   env <- s8_env()
-  count <- function(svg, tag) lengths(regmatches(svg, gregexpr(paste0("<", tag, " "), svg)))
-  # Liczba bloków i odcinków jak w dawnym wykresie ggplot.
-  expected <- list(series = c(rect = 3, line = 4), parallel = c(rect = 2, line = 10), mixed = c(rect = 3, line = 11))
-  for (kind in names(expected)) {
-    svg <- as.character(env$s8_diagram_svg(kind))
-    testthat::expect_equal(count(svg, "rect"), expected[[kind]][["rect"]], info = kind)
-    testthat::expect_equal(count(svg, "line"), expected[[kind]][["line"]], info = kind)
-    testthat::expect_equal(count(svg, "circle"), 2L, info = kind)
-    testthat::expect_true(grepl("wejście", svg) && grepl("wyjście", svg), info = kind)
-  }
-  testthat::expect_true(grepl("Sterownik C", as.character(env$s8_diagram_svg("mixed"))))
-
   cfg <- env$s8_common_config
   testthat::expect_equal(cfg$base, 0.996)
   testthat::expect_equal(cfg$base_text, "bez wspólnej przyczyny: 0.996")

@@ -1,4 +1,4 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — P2A, P5A, P5B, P21, P22 ---------------
+# PROTOTYPY PUNKTÓW STOP (2026-11-14) — P2A, P5A, P21, P22 ---------------
 #
 #   s8p_2a_ui — Galeria „Sto okresów pracy, trzy logiki” (P2A): najpierw dziennik stu
 #               okresów pracy w kolejności zdarzeń (kratki dwukolorowe: E₁ nad przekątną,
@@ -6,7 +6,6 @@
 #               19, 10 i 1 nieudany okres pracy (przykład 8.1).
 #   s8p_5a_ui — Piaskownica „Zepsuj blok, szukaj drogi” (P5A): klikalny schemat,
 #               trzy architektury pod przełącznikiem.
-#   s8p_5b_ui — to samo, trzy schematy obok siebie (P5B).
 #   s8p_21_ui — Scena „Trzy kopie, jedna serwerownia” (P21): układ kopii × zdarzenie.
 #   s8p_22_ui — Galeria „Kiedy element rozstrzyga?” (P22): istotność Birnbauma
 #               na schemacie układu mieszanego (przykład 8.11).
@@ -92,7 +91,7 @@ s8p_2a_ui <- s8p_views_ui("P2A", "galeria", "Sto okresów pracy, trzy logiki",
   lc_caption("Kratka to jeden okres pracy dwóch elementów o R = 0.9. Logiki porządkują dziennik w cztery grupy; przełącznik zmienia tylko to, które grupy liczą się jako porażka."))
 
 # ============================================================================
-# P5A i P5B — ZEPSUJ BLOK, SZUKAJ DROGI
+# P5A — ZEPSUJ BLOK, SZUKAJ DROGI
 # ============================================================================
 
 s8p5_archs <- list(
@@ -117,13 +116,6 @@ s8p5_keys <- stats::setNames(names(s8p5_archs), vapply(s8p5_archs, function(a) a
 s8p_5a_ui <- s8p_panel("P5A", "piaskownica", "Zepsuj blok, szukaj drogi", s8p_css,
   s8p_rbd_scene_multi(lapply(stats::setNames(nm = names(s8p5_archs)), s8p5_arch), s8p_seg("arch", "Układ", s8p5_keys)),
   lc_caption("Kliknij blok, żeby go zepsuć; drugi klik go naprawia. Linia świeci tam, dokąd da się dojść od wejścia przez działające bloki."))
-
-s8p_5b_ui <- s8p_panel("P5B", "galeria", "Trzy schematy obok siebie", s8p_css,
-  tags$div(class = "s8p-stack", lapply(names(s8p5_archs), function(key) {
-    a <- s8p5_arch(key, h = if (key == "series") 110 else 150)
-    tags$div(tags$h4(s8p5_archs[[key]]$title), s8p_rbd_scene(a$n, a$draw, a$status))
-  })),
-  lc_caption("Kliknij blok, żeby go zepsuć; drugi klik go naprawia. Każdy schemat ma własny stan."))
 
 # ============================================================================
 # P21 — TRZY KOPIE, JEDNA SERWEROWNIA

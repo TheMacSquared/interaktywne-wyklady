@@ -1,7 +1,6 @@
 // Prototypy punktów stop wykładu 08, grupa RE (ryciny lcSF) — ECharts liczony w przeglądarce.
 // Kontenery w R: lc_sf_figure() w stop_proto_re.R.
 //
-//   s8_horyzont     — Piaskownica „Wspólny czas pracy” (P4B): wentylator, czujnik i system w czasie.
 //   s8_kwadrat      — Piaskownica „Kwadrat dwóch elementów” (P9A): pola R₁ × R₂ dla szeregu i równoległego.
 //   s8_architektury — Piaskownica „Te same R, dwa systemy” (P9B): elementy, szereg i układ równoległy.
 //   s8_czas         — Piaskownica „System pod najsłabszym szeregiem” (P11A): wentylatory A, B i sterownik C.
@@ -21,10 +20,6 @@
   // Punkt na krzywej w chwili t.
   function dot(x, y, color, size) { return { type: "point", x: x, y: y, color: color, size: size || 8 }; }
 
-  // Modele P4B: wentylator 0.92 na 1000 h, czujnik 0.95 na 8760 h (wykres pokazuje liczby z karty).
-  function fanR(t) { return Math.pow(0.92, t / 1000); }
-  function sensR(t) { return Math.pow(0.95, t / 8760); }
-
   // Modele P11 (przykład 8.6): MTTF 1800, 2000 i 2500 h.
   function ra(t) { return U.expR(t, 1800); }
   function rb(t) { return U.expR(t, 2000); }
@@ -32,44 +27,6 @@
   function rsys(t) { return rc(t) * (1 - (1 - ra(t)) * (1 - rb(t))); }
 
   S.register({
-    // P4B — wspólny czas pracy. Dwa stałe punkty z karty w różnych chwilach.
-    s8_horyzont: {
-      draw: function (v, P, k, state, vals) {
-        var t = Number(vals.s8p4b_t);
-        state.t = t;
-        var fan = fanR(t), sens = sensR(t), sys = fan * sens;
-        return {
-          x: [0, 9000], y: [0.4, 1.02], xLabelEvery: 1000,
-          layers: [
-            { type: "line", data: curve(fanR, 0, 9000, 50), color: P.secondary, width: 2 },
-            { type: "line", data: curve(sensR, 0, 9000, 50), color: P.szalwia, width: 2 },
-            { type: "line", data: curve(function (x) { return fanR(x) * sensR(x); }, 0, 9000, 50), color: P.accent, width: 3 },
-            { type: "point", x: 1000, y: 0.92, color: P.ink, size: 11 },
-            { type: "point", x: 8760, y: 0.95, color: P.ink, size: 11 },
-            { type: "text", x: 1000, y: 0.92, text: "karta: 0.92", color: P.ink, mono: true, halo: true, align: "left", valign: "middle" },
-            { type: "text", x: 8760, y: 0.95, text: "karta: 0.95", color: P.ink, mono: true, halo: true, align: "right", valign: "middle" },
-            { type: "vline", x: t, color: P.ink, width: 1.5, dash: "dashed" },
-            dot(t, fan, P.secondary, 8),
-            dot(t, sens, P.szalwia, 8),
-            dot(t, sys, P.accent, 9)
-          ],
-          legend: [
-            { text: "wentylator", color: P.secondary },
-            { text: "czujnik", color: P.szalwia },
-            { text: "system (wymaga obu)", color: P.accent }
-          ],
-          xName: "Wymagany czas pracy (h)", yName: "R(t)",
-          aria: "Wentylator " + U.fmt(fan, 3) + ", czujnik " + U.fmt(sens, 3) + ", system " + U.fmt(sys, 3) + " przy t = " + t + " h."
-        };
-      },
-      update: function (root, state) {
-        var t = state.t, fan = fanR(t), sens = sensR(t);
-        S.setValue(root, "fan", U.fmtP(fan));
-        S.setValue(root, "sens", U.fmtP(sens));
-        S.setValue(root, "sys", U.fmtP(fan * sens));
-      }
-    },
-
     // P9A — kwadrat dwóch elementów: pole = prawdopodobieństwo, układ przesuwa tylko działanie systemu.
     s8_kwadrat: {
       draw: function (v, P, k, state, vals) {

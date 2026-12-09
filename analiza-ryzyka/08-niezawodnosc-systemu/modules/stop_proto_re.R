@@ -1,6 +1,5 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — wykład 08, grupa RE: piaskownice z ryciny lcSF ----
 #
-#   s8p_4b_ui  — P4B „Wspólny czas pracy”: wentylator, czujnik i system w czasie (s8_horyzont)
 #   s8p_9a_ui  — P9A „Kwadrat dwóch elementów”: pola R₁ × R₂ dla szeregu i równoległego (s8_kwadrat)
 #   s8p_9b_ui  — P9B „Te same R, dwa systemy”: elementy, szereg i układ równoległy (s8_architektury)
 #   s8p_11a_ui — P11A „System pod najsłabszym szeregiem”: wentylatory A, B i sterownik C (s8_czas)
@@ -8,24 +7,6 @@
 #
 # Rysunki liczy modules/proto_re.js (window.lcSF, ECharts); R tylko składa kontenery,
 # suwaki, przełączniki i odczyty. Wymaga: stop_proto_common.R, R/lc_stat_figures.R.
-
-# ============================================================================
-# P4B — WSPÓLNY CZAS PRACY
-# ============================================================================
-
-s8p_4b_ui <- s8p_panel("P4B", "piaskownica", "Wspólny czas pracy",
-  lc_sf_figure("s8_horyzont",
-    control = list(lc_sf_slider("s8p4b_t", "Wymagany czas pracy t", 200, 8760, 1000, 20, suffix = " h")),
-    toolbar = lc_readouts(
-      s8p_read("fan", "R wentylatora"),
-      s8p_read("sens", "R czujnika"),
-      s8p_read("sys", "R systemu", upwr_accent),
-      s8p_read("naive", "Naiwny iloczyn 0.92 · 0.95", text = "0.874")
-    ),
-    ratio = "2.2/1", max_height = "360px", legend = TRUE,
-    after = lc_caption("Liczby z karty leżą w dwóch różnych chwilach. Mnożyć wolno tylko wartości z jednej pionowej kreski.")
-  )
-)
 
 # ============================================================================
 # P9A — KWADRAT DWÓCH ELEMENTÓW
