@@ -1,4 +1,4 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — kadry: P3, P4A, P10, P15, P18, P24A, P24B ---
+# PROTOTYPY PUNKTÓW STOP (2026-11-14) — kadry: P3, P4A, P10, P15, P18, P24B ---------
 #
 #   s8p_3_ui   — Scena „Co znaczy »działa«?” (P3): ta sama instalacja z dwiema
 #                definicjami sukcesu; najpierw szereg trzech bloków (0.857), potem dwóch (0.902).
@@ -7,7 +7,6 @@
 #   s8p_10_ui  — Pojęcie „Zwijanie schematu” (P10, przykład 8.5).
 #   s8p_15_ui  — Scena „Jedna rozdzielnica” (P15, przykład 8.8).
 #   s8p_18_ui  — Scena „Czwarty wentylator” (P18, wzór 8.13 dla r = 0.9).
-#   s8p_24a_ui — Domknięcie „Pięć kroków na jednym schemacie” (P24A).
 #   s8p_24b_ui — Domknięcie „Pięć kroków i ich wyniki” (P24B, mapa).
 # Wszystkie kadry policzone w R; przełącza je scena „kadry” (modules/sceny.js).
 # Wymaga: stop_proto_common.R.
@@ -284,45 +283,14 @@ s8p18_svg <- function(step) {
 s8p_18_ui <- s8p_frames_ui("P18", "scena", "Czwarty wentylator", s8p18_frames, s8p18_svg)
 
 # ============================================================================
-# P24A i P24B — DOMKNIĘCIE: PIĘĆ KROKÓW
+# P24B — DOMKNIĘCIE: PIĘĆ KROKÓW
 # ============================================================================
 
-# Bloki: 1 = C, 2 = A, 3 = B, 4 = zasilanie (wspólna przyczyna, 1 − q).
-s8p24_lab <- c("Sterownik C", "Wentylator A", "Wentylator B", "Zasilanie")
-s8p24_sub <- s8p_fix(c(s8p_r_c, s8p_r_a, s8p_r_b, 1 - s8p_q), 2)
 s8p24_r <- risk_common_cause_reliability(s8p_r_mixed, s8p_q)          # 0.9663
 # Zysk z poprawy elementu o 0.01 w pełnym układzie (istotność Birnbauma · 0.01).
-s8p24_gain <- 0.01 * c("Sterownik C" = (1 - s8p_q) * s8p_r_ab, "Zasilanie" = s8p_r_mixed,
+s8p24_gain <- 0.01 * c("Sterownik C" = (1 - s8p_q) * s8p_r_ab, "Rozdzielnica" = s8p_r_mixed,
   "Wentylator B" = (1 - s8p_q) * s8p_r_c * (1 - s8p_r_a), "Wentylator A" = (1 - s8p_q) * s8p_r_c * (1 - s8p_r_b))
 s8p24_steps <- c("Zdefiniuj sukces", "Wspólny czas pracy", "Zredukuj etapami", "Wspólne przyczyny", "Wrażliwość")
-s8p24_frames <- list(
-  list(name = s8p24_steps[1], text = "Sukces: komora nie przekracza 14.5 °C. Potrzebny jest sterownik i co najmniej jeden wentylator.", read = "φ = x_C · [1 − (1 − x_A)(1 − x_B)]"),
-  list(name = s8p24_steps[2], text = "Każdy blok dostaje niezawodność na ten sam wymagany czas pracy: 1000 h.", read = "R_C = 0.98 · R_A = 0.92 · R_B = 0.95"),
-  list(name = s8p24_steps[3], text = "Wentylatory zwijamy w jeden blok, potem mnożymy szereg.", read = sprintf("0.98 · 0.996 = %s", s8p_fix(s8p_r_mixed, 3))),
-  list(name = s8p24_steps[4], text = "Wspólne zasilanie dopisujemy jako blok w szeregu przed całym układem.", read = sprintf("0.99 · %s = %s", s8p_fix(s8p_r_mixed, 3), s8p_fix(s8p24_r, 3))),
-  list(name = s8p24_steps[5], text = "Ta sama poprawa o 0.01 jest warta prawie dwadzieścia razy więcej w bloku szeregowym niż w gałęzi z zapasem.",
-    read = sprintf("najwięcej daje: %s", names(s8p24_gain)[which.max(s8p24_gain)]))
-)
-s8p24_svg <- function(step) {
-  rbd <- function(...) s8p_rbd_center(400, 86, labels = s8p24_lab, bw = 128, ...)
-  switch(step,
-    s8p_svg(800, 176, "Schemat: sterownik C w szeregu z równoległymi wentylatorami A i B, bez liczb.", rbd(stages = list(1, c(2, 3)))),
-    s8p_svg(800, 176, "Ten sam schemat z niezawodnościami na 1000 godzin.", rbd(stages = list(1, c(2, 3)), sub = s8p24_sub)),
-    s8p_svg(800, 176, "Schemat po redukcji: sterownik C i blok zastępczy wentylatorów 0.996.",
-      s8p_rbd_center(400, 86, stages = list(1, 2), labels = c("Sterownik C", "A lub B"), sub = c("0.98", "0.996"), mark = 2, bw = 128)),
-    s8p_svg(800, 176, "Schemat z blokiem zasilania w szeregu przed sterownikiem i wentylatorami.",
-      rbd(stages = list(4, 1, c(2, 3)), sub = s8p24_sub, mark = 4)),
-    s8p_svg(800, 176, "Słupki zysku z poprawy każdego elementu o 0.01.",
-      s8p_text(40, 20, "wzrost R systemu po poprawie elementu o 0.01", 12, "s8p-subtle"),
-      paste(vapply(seq_along(s8p24_gain), function(j) { y <- 46 + (j - 1) * 34; w <- 460 * s8p24_gain[[j]] / 0.01; paste0(
-        s8p_text(170, y + 5, names(s8p24_gain)[j], 14, anchor = "end", weight = 600),
-        sprintf('<rect class="s8p-sunken" x="184" y="%g" width="460" height="18" rx="3"/>', y - 9),
-        sprintf('<rect x="184" y="%g" width="%g" height="18" rx="3" fill="%s"/>', y - 9, w, if (j <= 2) "var(--upwr-accent)" else "var(--upwr-ink-subtle)"),
-        s8p_text(656, y + 5, s8p_fix(s8p24_gain[[j]], 5), 14, "s8p-mono")) }, character(1)), collapse = ""))
-  )
-}
-s8p_24a_ui <- s8p_frames_ui("P24A", "domknięcie", "Pięć kroków na jednym schemacie", s8p24_frames, s8p24_svg)
-
 # Mapa: pięć kart w rzędzie, każda z wynikiem kroku.
 s8p24_results <- list(
   c("C oraz", "(A lub B)"), c("wszystkie R", "na 1000 h"),
@@ -341,5 +309,5 @@ s8p_24b_ui <- s8p_panel("P24B", "domknięcie", "Pięć kroków i ich wyniki", s8
       s8p_text(x + 12, 132, s8p24_results[[i]][2], 14, "s8p-mono", weight = if (i %in% 3:4) 700),
       if (i < 5) sprintf('<path d="M%g,84 l10,0 m-4,-4 l4,4 l-4,4" fill="none" stroke="var(--upwr-ink-subtle)" stroke-width="1.6"/>', x + 147) else "") },
       character(1)), collapse = "")),
-  tags$p(class = "s8p-caption", "Układ z wykładu: sterownik C, wentylatory A i B, wspólne zasilanie o q = 0.01. Każdy krok zostawia jeden wynik, a ostatni mówi, gdzie poprawa o 0.01 daje najwięcej.")
+  tags$p(class = "s8p-caption", "Układ z wykładu: sterownik C, wentylatory A i B, wspólna rozdzielnica o q = 0.01. Każdy krok zostawia jeden wynik, a ostatni mówi, gdzie poprawa o 0.01 daje najwięcej.")
 )

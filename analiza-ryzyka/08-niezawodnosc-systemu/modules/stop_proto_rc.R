@@ -236,3 +236,48 @@ s8p22_views <- lapply(c(C = "C", A = "A", B = "B"), function(el) list(svg = s8p2
 s8p_22_ui <- s8p_views_ui("P22", "galeria", "Kiedy element rozstrzyga?",
   s8p_seg("view", "Element w złotej ramce", c("Sterownik C" = "C", "Wentylator A" = "A", "Wentylator B" = "B")),
   s8p22_views)
+
+# ============================================================================
+# P26 — ISTOTNOŚĆ BIRNBAUMA W TRZECH UKŁADACH (porównanie po wzorze 8.15)
+# ============================================================================
+
+# Każdy układ: schemat, a pod nim wiersz na element: istotność i warunek,
+# przy którym element rozstrzyga o systemie.
+s8p26_arch <- list(
+  series = list(stages = list(1, 2, 3), lab = c("Wentylator", "Czujnik", "Zasilanie"), r = c(0.92, 0.95, 0.98),
+    ib = c(0.95 * 0.98, 0.92 * 0.98, 0.92 * 0.95),
+    when = c("gdy działają czujnik i zasilanie", "gdy działają wentylator i zasilanie", "gdy działają wentylator i czujnik"),
+    text = "W układzie szeregowym każdy element rozstrzyga prawie zawsze, bo wystarczy, że działają pozostałe. Istotności są wysokie i zbliżone, a najwyższą ma element najsłabszy."),
+  parallel = list(stages = list(c(1, 2)), lab = c("Wentylator A", "Wentylator B"), r = c(s8p_r_a, s8p_r_b),
+    ib = c(1 - s8p_r_b, 1 - s8p_r_a),
+    when = c("gdy wentylator B stoi", "gdy wentylator A stoi"),
+    text = "W układzie równoległym element rozstrzyga rzadko: tylko wtedy, gdy jego zastępca już stoi. Wyższą istotność ma tu element mocniejszy, bo jego zastępca zawodzi częściej."),
+  mixed = list(stages = s8p22_stages, lab = s8p22_lab, r = c(s8p_r_c, s8p_r_a, s8p_r_b), ib = unname(s8p22_ib),
+    when = c("gdy działa choć jeden wentylator", "gdy sterownik działa, a B stoi", "gdy sterownik działa, a A stoi"),
+    text = "W układzie mieszanym sterownik zachowuje się jak element szeregu, a wentylatory jak para równoległa. Te same trzy urządzenia mają istotności różniące się dwudziestokrotnie.")
+)
+s8p26_svg <- function(a) {
+  n <- length(a$lab); best <- which.max(a$ib)
+  rows <- paste(vapply(seq_len(n), function(j) {
+    y <- 188 + (j - 1) * 32; sel <- j == best
+    paste0(
+      s8p_text(150, y + 5, a$lab[[j]], 14.5, anchor = "end", weight = if (sel) 700),
+      sprintf('<rect class="s8p-sunken" x="164" y="%g" width="280" height="16" rx="3"/>', y - 8),
+      sprintf('<rect x="164" y="%g" width="%g" height="16" rx="3" fill="%s"/>', y - 8, max(280 * a$ib[[j]], 2),
+        if (sel) "var(--upwr-accent)" else "var(--upwr-ink-subtle)"),
+      s8p_text(456, y + 5, s8p_num(a$ib[[j]], 4), 14.5, "s8p-mono", weight = if (sel) 700),
+      s8p_text(530, y + 5, a$when[[j]], 13.5, "s8p-subtle"))
+  }, character(1)), collapse = "")
+  s8p_svg(800, 188 + n * 32, sprintf("Istotności Birnbauma elementów: %s.", paste(a$lab, s8p_num(a$ib, 4), collapse = ", ")),
+    s8p_rbd_center(400, 78, stages = a$stages, labels = a$lab, sub = s8p_fix(a$r, 2), up = rep(TRUE, n), scale = .85, lamp = NULL, bw = 128),
+    s8p_text(164, 166, "istotność Birnbauma", 12, "s8p-subtle"), s8p_text(530, 166, "element rozstrzyga…", 12, "s8p-subtle"),
+    rows)
+}
+s8p26_views <- lapply(s8p26_arch, function(a) {
+  best <- which.max(a$ib)
+  list(svg = s8p26_svg(a), text = a$text,
+    read = sprintf("najwyższa istotność: %s (%s)", a$lab[[best]], s8p_num(a$ib[[best]], 4)))
+})
+s8p_26_ui <- s8p_views_ui("P26", "galeria", "Istotność Birnbauma w trzech układach",
+  s8p_seg("view", "Układ", c("Szeregowy" = "series", "Równoległy" = "parallel", "Mieszany" = "mixed")),
+  s8p26_views)

@@ -97,16 +97,19 @@ Narracja rozdziału (uzgodniona 9 grudnia 2026): cztery sekcje. 1. „Awaria ze 
 | P19A „Krzywa nasycenia z sufitem” | usunięty (obiekt `s8p_19a_ui`, rycina `s8_galezie`) |
 | P21 „Trzy kopie, jedna serwerownia” | bez złotej plakietki; sekcja „Kopie zapasowe i reguła 3-2-1” |
 | P23 „Ta sama poprawa, trzy miejsca” | bez złotej plakietki; otwiera sekcję o poprawie w szeregu; zastąpił panel „Porównanie” (rycina `s8m_improvement` i `s8_improvement_config` usunięte) |
+| P26 „Istotność Birnbauma w trzech układach” | nowy, na prośbę z 9 grudnia; galeria po wzorze 8.15: układ szeregowy, równoległy i mieszany, istotność każdego elementu i warunek, przy którym rozstrzyga |
 | P22 „Kiedy element rozstrzyga?” | bez złotej plakietki; otwiera sekcję „Istotność Birnbauma”, przed definicją 8.8 |
 
 Narracja rozdziału: pięć sekcji. 1. „Malejąca korzyść redundancji” (P18, wzór 8.13). 2. „Liczba gałęzi i sufit wspólnej przyczyny” (wzór 8.14, P19B, przykład 8.10). 3. „Kopie zapasowe i reguła 3-2-1” (P21). 4. „Poprawa elementu w układzie szeregowym” (P23: reguła najsłabszego elementu). 5. „Istotność Birnbauma” (P22 jako zwrot: w układzie mieszanym reguła zawodzi; definicja 8.8, wzór 8.15, przykład 8.11; zdanie łączące z panelem „Piętra napraw”).
 
-## Inwentarz: pozostałe rozdziały, do decyzji
+## Rozdział 8 i całość: zatwierdzone 9 grudnia 2026
 
-| Rozdz. | Prototyp | Rodzaj | Plik | Decyzja do podjęcia |
-|---|---|---|---|---|
-| 8 | P24A „Pięć kroków na jednym schemacie” | domknięcie (kadry) | rd | P24A, P24B albo oba |
-| 8 | P24B „Pięć kroków i ich wyniki” | domknięcie | rd | jak wyżej |
+| Punkt | Stan |
+|---|---|
+| P24B „Pięć kroków i ich wyniki” | bez złotej plakietki; zastąpił listę punktowaną w sekcji „Pięć kroków” |
+| P24A „Pięć kroków na jednym schemacie” | usunięty (obiekt `s8p_24a_ui`) |
+
+Wykład zatwierdzony w całości; w kodzie nie ma już prototypów do decyzji.
 
 Pliki: `modules/stop_proto_<plik>.R` i `modules/proto_<plik>.js` (grupy rb,
 rc i rd nie mają własnego JS); wspólne narzędzia w `modules/stop_proto_common.R`

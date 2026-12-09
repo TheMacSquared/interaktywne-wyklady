@@ -667,7 +667,10 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
           risk_formula("⟦1|I_B(i)⟧=⟦2|\\frac{\\partial R_s}{\\partial R_i}⟧=⟦3|R_s(1_i)-R_s(0_i)⟧,\\qquad \\Delta R_s=I_B(i)\\,⟦4|\\Delta R_i⟧", num = "8.15",
             notes = list("istotność Birnbauma elementu i", "wrażliwość systemu na element i", "system z działającym minus z zepsutym elementem i", "poprawa niezawodności elementu i"),
             note_colors = c("accent", "bursztyn", "szalwia", "niebo"), above = c(2, 4)),
-          "Dla szeregu istotność elementu to iloczyn niezawodności pozostałych elementów, więc największa jest dla elementu najsłabszego; stąd reguła z poprzedniej sekcji. Dla gałęzi równoległej istotność zawiera czynnik 1 - R innej gałęzi, bo element jest krytyczny tylko wtedy, gdy jego zastępca już zawiódł.",
+          "Istotność liczy się osobno dla każdego elementu i zależy od architektury oraz od niezawodności pozostałych elementów, a nie od jego własnej. Te same urządzenia w trzech układach dają trzy różne obrazy:",
+          # P26: istotność w układzie szeregowym, równoległym i mieszanym
+          s8p_get("s8p_26_ui"),
+          "W szeregu istotność elementu to iloczyn niezawodności pozostałych elementów, więc największa jest dla elementu najsłabszego; stąd reguła z poprzedniej sekcji. W układzie równoległym istotność to 1 - R zastępcy, bo element jest krytyczny tylko wtedy, gdy zastępca już zawiódł. Reguła się wtedy odwraca: więcej daje poprawa mocniejszej gałęzi.",
           risk_example("8.11", "Wąskie gardło czy gałąź redundantna?",
             problem = list(
               risk_parts(
@@ -709,18 +712,12 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
           "Wykład zaczął się od obserwacji, że te same części mogą tworzyć systemy o bardzo różnej niezawodności. Dlatego rachunek zaczyna się od definicji: funkcji systemu i wspólnego czasu pracy (8.1). Logikę sukcesu zapisujemy schematem blokowym, a dwa podstawowe układy mają lustrzane wzory — iloczyn niezawodności dla szeregu (8.2) i iloczyn zawodności dla układu równoległego (8.3). Układy mieszane redukujemy etapami (8.4), a w czasie podstawiamy R_i(t): szereg elementów wykładniczych jest wykładniczy (8.5), układ równoległy już nie (8.6).",
           "Funkcja struktury oddziela logikę od liczb (8.7), a niezawodność systemu jest jej wartością oczekiwaną (8.8). Systemy koherentne — monotoniczne i bez zbędnych elementów — leżą zawsze między szeregiem a układem równoległym (8.9). Wszystkie te wzory zakładają niezależność; wspólną przyczynę dopisujemy do architektury jako jawne zdarzenie (8.10) albo przez model beta-factor (8.11)–(8.12). Nawet małe q lub β potrafi zdominować ryzyko układu redundantnego.",
           "Decyzje projektowe wynikają z dwóch ostatnich narzędzi. Liczba gałęzi (8.13)–(8.14) daje malejącą bezwzględną korzyść i ma sufit wyznaczony przez wspólne przyczyny. Istotność Birnbauma (8.15) mówi, ile daje poprawa elementu w konkretnym miejscu architektury — wąskie gardło szeregowe jest zwykle warte więcej niż gałąź redundantna. Ostateczny wybór łączy ten zysk z kosztem i wykonalnością."
-        ),
-        # PROTOTYP P24A: domknięcie w kadrach
-        body = list(
-          s8p_variant("P24A — schemat rośnie krok po kroku."),
-          s8p_get("s8p_24a_ui")
         )
       ),
       list(id = "tabela", title = "Ściąga wzorów", widget = system_sciaga_widget),
-      list(id = "lista", title = "Pięć kroków", bullets = c("Zdefiniuj sukces systemu", "Ustal wspólny czas pracy", "Zredukuj logikę etapami", "Dodaj jawne wspólne przyczyny", "Sprawdź wrażliwość na interwencje"),
-        # PROTOTYP P24B: mapa pięciu kroków z wynikami
+      list(id = "lista", title = "Pięć kroków",
+        # P24B: mapa pięciu kroków z wynikiem każdego kroku (zastąpiła listę punktowaną)
         body = list(
-          s8p_variant("P24B — mapa pięciu kroków z wynikiem każdego kroku."),
           s8p_get("s8p_24b_ui")
         ),
         widget = risk_assessment_ui("s8", system_quiz, system_exercises)),
