@@ -151,7 +151,7 @@ s8p_koh_ui <- figure_panel(label = "System koherentny", title = "Dwa warunki koh
 # ============================================================================
 
 # Osiem stanów ułożonych piętrami według liczby działających elementów; kreska
-# łączy stany różniące się jednym elementem (w górę = naprawa tego elementu).
+# łączy stany różniące się jednym elementem; grot wskazuje w górę (naprawa elementu).
 # Widok „mono”: wszystkie kreski; widok elementu: jego naprawy, grube tam,
 # gdzie naprawa zapala lampkę (element rozstrzyga).
 s8p25_lit <- s8p12_lit("mixed")
@@ -161,7 +161,7 @@ s8p25_pos <- local({
   for (lev in 0:3) {
     idx <- which(n_up == lev)
     # w piętrze kolejność jak w s8p_states: od stanu z działającym C
-    x[idx] <- if (length(idx) == 1) 400 else c(160, 400, 640)[seq_along(idx)]
+    x[idx] <- if (length(idx) == 1) 455 else c(215, 455, 695)[seq_along(idx)]
   }
   list(x = x, y = y)
 })
@@ -181,11 +181,19 @@ s8p25_svg <- function(view) {
   el <- match(view, c("C", "A", "B"))
   edges <- paste(vapply(s8p25_edges, function(g) {
     x1 <- s8p25_pos$x[g$lo]; y1 <- s8p25_pos$y[g$lo]; x2 <- s8p25_pos$x[g$hi]; y2 <- s8p25_pos$y[g$hi] + th
-    style <- if (is.na(el)) 'stroke="var(--upwr-ink-subtle)" stroke-width="1.6"'
-      else if (g$el != el) 'stroke="var(--upwr-rule)" stroke-width="1.2"'
-      else if (g$crit) 'stroke="var(--upwr-sage)" stroke-width="5" stroke-linecap="round"'
-      else 'stroke="var(--upwr-ink-soft)" stroke-width="2" stroke-dasharray="5 5"'
-    sprintf('<line x1="%g" y1="%g" x2="%g" y2="%g" %s/>', x1, y1, x2, y2, style)
+    # kolor, grubość, przerywanie, rozmiar grotu
+    st <- if (is.na(el)) list("var(--upwr-ink-subtle)", 1.6, "", 9)
+      else if (g$el != el) list("var(--upwr-rule)", 1.2, "", 0)
+      else if (g$crit) list("var(--upwr-sage)", 5, "", 15)
+      else list("var(--upwr-ink-soft)", 2, ' stroke-dasharray="5 5"', 10)
+    # Grot na górnym końcu: kreskę czyta się w górę, jako naprawę jednego elementu.
+    len <- sqrt((x2 - x1)^2 + (y2 - y1)^2); ux <- (x2 - x1) / len; uy <- (y2 - y1) / len
+    h <- st[[4]]; bx <- x2 - ux * h; by <- y2 - uy * h
+    paste0(
+      sprintf('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="%g"%s/>', x1, y1,
+        if (h > 0) bx else x2, if (h > 0) by else y2, st[[1]], st[[2]], st[[3]]),
+      if (h > 0) sprintf('<polygon points="%g,%g %g,%g %g,%g" fill="%s"/>', x2, y2,
+        bx - uy * h * .45, by + ux * h * .45, bx + uy * h * .45, by - ux * h * .45, st[[1]]) else "")
   }, character(1)), collapse = "")
   nodes <- paste(vapply(1:8, function(i) {
     x <- s8p25_pos$x[i] - tw / 2; y <- s8p25_pos$y[i]; up <- s8pb_st3[i, ]
@@ -201,14 +209,19 @@ s8p25_svg <- function(view) {
       C = "Naprawy sterownika C: w trzech z czterech zapala się lampka.",
       A = "Naprawy wentylatora A: lampka zapala się w jednej z czterech.",
       B = "Naprawy wentylatora B: lampka zapala się w jednej z czterech.")[[view]],
-    s8p_text(14, 22, "działają wszystkie", 12.5, "s8p-subtle"), s8p_text(14, 452, "nie działa nic", 12.5, "s8p-subtle"),
+    # Oś po lewej: liczba działających elementów na piętrze i kierunek czytania.
+    '<line x1="30" y1="440" x2="30" y2="34" stroke="var(--upwr-ink-soft)" stroke-width="2"/>',
+    '<polygon points="30,18 23,36 37,36" fill="var(--upwr-ink-soft)"/>',
+    '<text x="18" y="240" font-size="13" font-weight="600" text-anchor="middle" transform="rotate(-90 18 240)" style="fill:var(--upwr-ink-soft)">naprawa elementu</text>',
+    paste(vapply(0:3, function(k) s8p_text(42, (3 - k) * 120 + 8 + 47, c("0 działa", "1 działa", "2 działają", "3 działają")[k + 1], 12, "s8p-subtle"),
+      character(1)), collapse = ""),
     edges, nodes)
 }
 s8p25_el_text <- function(e, who, when) sprintf(
-  "Kreski pogrubione i przerywane to naprawy %s przy czterech układach stanów pozostałych elementów. Gruba kreska: naprawa zapala lampkę, czyli stan tego elementu rozstrzyga. Dzieje się tak, %s.", who, when)
+  "Cztery wyróżnione strzałki to naprawy %s przy czterech układach stanów pozostałych elementów. Gruba zielona strzałka: naprawa zapala lampkę, czyli stan tego elementu rozstrzyga. Dzieje się tak, %s.", who, when)
 s8p25_views <- list(
   mono = list(svg = s8p25_svg("mono"),
-    text = "Każda kreska w górę to naprawa jednego elementu. Idąc w górę po dowolnej kresce, nigdy nie przechodzimy z kafla świecącego do zgaszonego: naprawa nie może zaszkodzić. To monotoniczność funkcji struktury.",
+    text = "Czytamy od dołu do góry: każda strzałka to naprawa jednego elementu. Żadna strzałka nie prowadzi z kafla świecącego do zgaszonego, więc naprawa nie może zaszkodzić. To monotoniczność funkcji struktury.",
     read = "12 napraw · żadna nie gasi lampki"),
   C = list(svg = s8p25_svg("C"), text = s8p25_el_text(1, "sterownika C", "gdy działa co najmniej jeden wentylator"),
     read = sprintf("C rozstrzyga w %d z 4 sytuacji", s8p25_crit[1])),
@@ -220,7 +233,7 @@ s8p25_views <- list(
 s8p_25_ui <- s8p_views_ui("P25", "pojęcie", "Piętra napraw: co znaczy „koherentny”",
   s8p_seg("view", "Pokaż", c("Naprawa nie szkodzi" = "mono", "Czy C jest istotny?" = "C", "Czy A?" = "A", "Czy B?" = "B")),
   s8p25_views,
-  lc_caption("System jest koherentny, gdy spełnia oba warunki: żadna naprawa nie gasi lampki i każdy element ma choć jedną grubą kreskę."))
+  lc_caption("System jest koherentny, gdy spełnia oba warunki: żadna strzałka nie gasi lampki i każdy element ma choć jedną grubą strzałkę."))
 
 # ============================================================================
 # P14 — NAPRAWA, KTÓRA GASI SYSTEM (φ = x_A · (1 − x_B))
