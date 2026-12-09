@@ -91,7 +91,10 @@ f9p2_frames <- list(
 f9p2_css <- tags$style(HTML("
   .f9p2 { margin: .4em 0 .6em; }
   .f9p2-old { font-size: 1.25em; font-weight: 600; margin: 0 0 .6em; color: var(--upwr-ink-soft); }
-  .f9p2-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: .6em; }
+  /* Cztery gniazda: 4 w rzędzie, 2 × 2, gdy cztery po 11em się nie mieszczą, jedna kolumna w wąskim (auto-fit dawał 3 + 1). */
+  .f9p2-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6em; }
+  @container lc-fig (max-width: 46em) { .f9p2-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container lc-fig (max-width: 600px) { .f9p2-slots { grid-template-columns: minmax(0, 1fr); } }
   .f9p2-slot { border: 1.5px solid var(--f9p2-c); border-top-width: 5px; border-radius: 5px; padding: .5em .7em; background: var(--upwr-surface); min-height: 5.2em; }
   .f9p2-slot.is-empty { border-style: dashed; border-color: var(--upwr-rule); border-top-width: 1.5px; background: transparent; }
   .f9p2-label { display: block; font-family: var(--upwr-mono); font-size: .8em; text-transform: uppercase; letter-spacing: .05em; color: var(--f9p2-c); }

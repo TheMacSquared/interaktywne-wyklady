@@ -2059,6 +2059,8 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
   .lc-read-swatch{margin-top:.1em}
   .lc-read-value{font-size:1.15em}
 }
+/* Zawinięte odczyty: siatka o kolumnach dobranych do liczby odczytów (lc_widgets.js). */
+.lc-reads.is-balanced{display:grid;align-items:stretch}
 
 /* Suwak (ionRangeSlider): bez siatki i dymka, cienki tor; wartość w etykiecie */
 .lc-slider .irs-grid,.lc-slider .irs-single,.lc-slider .irs-from,.lc-slider .irs-to,.lc-slider .irs-min,.lc-slider .irs-max{display:none!important}

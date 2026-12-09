@@ -8,8 +8,10 @@
 # Fałszywa przyczyna = złoto (jak fałszywe alarmy), niezależność = szałwia.
 
 a3_stop_sources_css <- tags$style(HTML("
-  .a3-zr-row { display: flex; flex-wrap: wrap; gap: 1.2em; justify-content: center; }
-  .a3-zr-card { flex: 1 1 250px; max-width: 360px; min-width: 0; display: flex; flex-direction: column;
+  /* Trzy karty zawsze w jednym rzędzie (flex dawał 2 + 1); jedna kolumna w wąskim panelu. */
+  .a3-zr-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2em; }
+  @container lc-fig (max-width: 600px) { .a3-zr-row { grid-template-columns: minmax(0, 1fr); } }
+  .a3-zr-card { min-width: 0; display: flex; flex-direction: column;
     background: var(--upwr-surface); border: 1px solid var(--upwr-rule); border-radius: 10px; padding: .9em 1em 1em; }
   .a3-zr-head { font: 600 1.05em var(--upwr-sans); color: var(--upwr-ink); margin: 0; }
   .a3-zr-tag { align-self: flex-start; font: 600 .78em var(--upwr-mono); letter-spacing: .02em; margin: .35em 0 .2em;
