@@ -81,12 +81,12 @@ tab8_quiz_html <- function(view = NULL) {
   )
 }
 
-ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Laboratorium", content = tagList(
+ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Błąd w danych a wartość odstająca", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 09 · Co czyni dobry zbiór danych?",
+    kicker = "Rozdział 09 · Badania laboratoryjne",
     num    = "09",
-    title  = "Badania laboratoryjne.",
+    title  = "Błąd w danych a wartość odstająca",
     lead   = "Nie każda wartość odstająca jest błędem. Ten rozdział oddziela
               wartości niemożliwe od rzadkich, ale prawdziwych obserwacji."
   ),
@@ -243,7 +243,7 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Laboratorium", content
 
   lc_chapter_next(
     num = "10",
-    title = "Ankieta studencka",
+    title = "Spójne kodowanie odpowiedzi",
     lead = "Po dwóch zbiorach z usterkami czas na wzorzec: ankietę, której dane
             nadają się do analizy bez czyszczenia.",
     target_id = "ch10"

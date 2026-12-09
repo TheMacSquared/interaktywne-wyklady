@@ -174,14 +174,14 @@ ch10_eta_examples <- list(
 )
 
 ch10_ui <- list(
-  id = "ch-sila-efektu", num = "10", title = "Siła efektu",
+  id = "ch-sila-efektu", num = "10", title = "Wielkość efektu",
   content = tagList(
 
     # --- Chapter hero ---
     lc_chapter_hero(
       kicker = "Rozdział 10 · Testowanie hipotez",
       num    = "10",
-      title  = "Siła efektu.",
+      title  = "Wielkość efektu",
       lead   = "Wynik może być istotny statystycznie i jednocześnie zbyt mały, żeby
                 cokolwiek znaczył w praktyce. Miary siły efektu mówią, jak duża jest
                 różnica albo zależność, a ta informacja nie zmienia się wraz
@@ -581,7 +581,7 @@ ch10_ui <- list(
 
     lc_chapter_next(
       num       = "11",
-      title     = "Drzewo decyzyjne",
+      title     = "Wybór testu statystycznego",
       lead      = "mapa wyboru testu — od typu zmiennych do konkretnego testu.",
       target_id = "ch-drzewo"
     )

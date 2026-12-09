@@ -64,13 +64,13 @@ ch5_flow_diagram <- function() {
 ch5_ui <- list(
   id    = "ch-opis-wnioskowanie",
   num   = "05",
-  title = "Opis i wnioskowanie",
+  title = "Statystyka opisowa i wnioskowanie statystyczne",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 05 · Dane i populacja",
       num    = "05",
-      title  = "Dwa pytania, które zadajemy danym.",
+      title  = "Statystyka opisowa i wnioskowanie statystyczne",
       lead   = "Pierwsze brzmi: jak wyglądają dane, które mamy. Drugie: co z nich
                 wynika dla całej populacji. Odpowiedzią na pierwsze zajmuje się
                 statystyka opisowa, na drugie wnioskowanie statystyczne.

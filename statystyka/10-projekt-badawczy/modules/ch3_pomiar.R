@@ -41,11 +41,11 @@ ch3_construct_maps_ui <- function() {
   div(blocks)
 }
 
-ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Pomiar", content = tagList(
+ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Pojęcie, wskaźnik i zmienna", content = tagList(
   lc_chapter_hero(
     kicker = "Rozdział 03 · Pomiar",
     num = "03",
-    title = "Ocena z ankiety to jeszcze nie jakość nauczania.",
+    title = "Pojęcie, wskaźnik i zmienna",
     lead = "Pojęcie z hipotezy i zmienna w tabeli to dwie różne rzeczy.
             Różnicę między nimi trzeba nazwać przed analizą, bo wraca
             potem we wniosku jako ograniczenie."

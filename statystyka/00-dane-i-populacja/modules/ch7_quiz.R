@@ -19,7 +19,7 @@ ch7_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 06 · Dane i populacja",
       num    = "06",
-      title  = "Quiz.",
+      title  = "Quiz",
       lead   = "Każde pytanie opisuje krótko jedno badanie. Wskaż populację,
                 próbę, parametr, statystykę albo sposób doboru próby. Quiz
                 losuje 10 pytań z puli 20; możesz go powtarzać."

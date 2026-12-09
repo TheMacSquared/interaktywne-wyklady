@@ -69,12 +69,12 @@ tab10_autocorr_info_html <- function(view = NULL) {
                     " (", nrow(lag_df), " par sąsiednich dni z obiema wartościami)."))
 }
 
-ch11_ui <- lecture_chapter(id = "ch11", num = "11", title = "Kawiarnia", content = tagList(
+ch11_ui <- lecture_chapter(id = "ch11", num = "11", title = "Autokorelacja i niezależność obserwacji", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 11 · Co czyni dobry zbiór danych?",
+    kicker = "Rozdział 11 · Kawiarnia studencka",
     num    = "11",
-    title  = "Kawiarnia studencka.",
+    title  = "Autokorelacja i niezależność obserwacji",
     lead   = "Dane dzienne mogą wyglądać jak zwykła tabela, ale ukrywać
               strukturę szeregu czasowego i naruszenie niezależności obserwacji."
   ),

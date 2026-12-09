@@ -27,14 +27,14 @@
 )
 
 ch1_ui <- list(
-  id = "ch-typy", num = "01", title = "Typy danych",
+  id = "ch-typy", num = "01", title = "Zmienne ilościowe i jakościowe",
   content = tagList(
 
     # --- Chapter hero ---
     lc_chapter_hero(
       kicker = "Rozdział 01 · Statystyka opisowa",
       num    = "01",
-      title  = "Typy danych.",
+      title  = "Zmienne ilościowe i jakościowe",
       lead   = "Kody pocztowe są liczbami, a mimo to średnia z nich nic nie znaczy.
                Komputer policzy ją bez protestu, więc to my musimy wiedzieć,
                jakiego rodzaju informację niesie zmienna. Od tego zależy, co wolno
@@ -287,7 +287,7 @@ ch1_ui <- list(
 
     lc_chapter_next(
       num       = "02",
-      title     = "Zmienne jakościowe",
+      title     = "Tabela częstości i dominanta",
       lead      = "Jak podsumować kategorie — są prostsze i stanowią naturalny punkt wyjścia.",
       target_id = "ch-jakosciowe"
     ),

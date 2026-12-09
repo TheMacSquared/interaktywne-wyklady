@@ -253,9 +253,9 @@ ch7_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 06 · Regresja",
       num    = "06",
-      title  = "Ćwiczenia praktyczne.",
-      lead   = "Interpretacja wspolczynnikow, diagnostyka, porownywanie modeli
-                i regresja logistyczna na krotkich zadaniach."
+      title  = "Ćwiczenia",
+      lead   = "Interpretacja współczynników, diagnostyka, porównywanie modeli i
+                regresja logistyczna na krótkich zadaniach."
     ),
 
     lc_h2("ch7-instrukcja", "Jak pracować z zadaniami"),

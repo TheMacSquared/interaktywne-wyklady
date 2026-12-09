@@ -5,13 +5,13 @@
 ch5_ui <- list(
   id    = "ch-logistyczna",
   num   = "05",
-  title = "Regresja logistyczna",
+  title = "Regresja logistyczna i iloraz szans",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 05 · Regresja",
       num   = "05",
-      title  = "Regresja logistyczna.",
+      title  = "Regresja logistyczna i iloraz szans",
       lead   = "Zdał albo nie zdał, kupił albo nie kupił. Gdy wynik ma tylko dwie
                 wartości, prosta przestaje wystarczać. Model ma wtedy mówić,
                 jak prawdopodobne jest zdarzenie, i nigdy nie wychodzić poza

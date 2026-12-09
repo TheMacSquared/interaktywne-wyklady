@@ -232,7 +232,7 @@ ch5_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 07 · Testowanie hipotez",
       num    = "07",
-      title  = "Test χ² niezależności.",
+      title  = "Test χ² niezależności",
       lead   = "Płeć a kierunek studiów, rodzaj opakowania a pleśń, środki ochrony
                 a ciężkość urazu: gdy obie zmienne są jakościowe, ich związek
                 zapisujemy w tabeli liczebności. Test χ² porównuje tę tabelę z tabelą,
@@ -611,7 +611,7 @@ ch5_ui <- list(
 
     lc_chapter_next(
       num       = "08",
-      title     = "Test t dwóch grup",
+      title     = "Test t dla prób niezależnych i zależnych",
       lead      = "porównanie średnich między dwiema grupami — czy różnica jest realna?",
       target_id = "ch-dwie-grupy"
     )

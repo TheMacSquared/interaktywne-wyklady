@@ -99,7 +99,7 @@ ch4_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 04 · Statystyka opisowa",
       num    = "04",
-      title  = "Statystyki rozrzutu.",
+      title  = "Statystyki rozrzutu",
       lead   = "Średnia mówi, gdzie leży środek danych, ale milczy o tym, jak daleko
                 od niego leżą pojedyncze obserwacje. Dwa zbiory z tą samą średnią
                 mogą wyglądać zupełnie inaczej. Różnicę między nimi mierzą
@@ -487,7 +487,7 @@ ch4_ui <- list(
 
     lc_chapter_next(
       num       = "05",
-      title     = "Kształt rozkładu",
+      title     = "Skośność i kurtoza",
       lead      = "dwa rozkłady z tą samą średnią i SD mogą mieć zupełnie inny kształt — asymetrię i ciężkość ogonów.",
       target_id = "ch-ksztalt"
     ),

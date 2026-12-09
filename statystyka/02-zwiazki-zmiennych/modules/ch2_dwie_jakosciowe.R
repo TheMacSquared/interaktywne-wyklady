@@ -5,13 +5,13 @@
 cross_choices <- c("Płeć" = "plec", "Kierunek" = "kierunek", "Grupa krwi" = "grupa_krwi")
 
 ch2_ui <- list(
-  id = "ch-dwie-jakosciowe", num = "02", title = "Dwie jakościowe",
+  id = "ch-dwie-jakosciowe", num = "02", title = "Tabela krzyżowa i rozkład warunkowy",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 02 · Związki dwóch zmiennych",
       num    = "02",
-      title  = "Dwie zmienne jakościowe.",
+      title  = "Tabela krzyżowa i rozkład warunkowy",
       lead   = "Płeć kierowcy i wynik kontroli drogowej to dwie kategorie
                 przypisane tej samej osobie. Żeby sprawdzić, czy idą w parze,
                 wystarczy je razem policzyć, ale liczyć trzeba uważnie."
@@ -152,7 +152,7 @@ ch2_ui <- list(
 
     lc_chapter_next(
       num       = "03",
-      title     = "Ilościowa i jakościowa",
+      title     = "Porównanie grup",
       lead      = "pensje absolwentów w trzech branżach.",
       target_id = "ch-grupy"
     )

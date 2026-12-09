@@ -676,7 +676,7 @@ ch8_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 07 · Statystyka opisowa",
       num    = "07",
-      title  = "Ćwiczenia.",
+      title  = "Ćwiczenia",
       lead   = "Czas na praktykę — trzy bloki zadań w Jamovi: rozpoznawanie
                 typów zmiennych, dobór narzędzi, analiza prawdziwych danych.
                 Planowany czas: 90 minut. Każde zadanie ma ukryte rozwiązanie."

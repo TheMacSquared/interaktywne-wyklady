@@ -87,11 +87,11 @@ ch6_confounder_table_ui <- function() {
   )
 }
 
-ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Wynik nie kończy badania", content = tagList(
+ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Alternatywne wyjaśnienia i zmienne zakłócające", content = tagList(
   lc_chapter_hero(
     kicker = "Rozdział 06 · Iteracja",
     num = "06",
-    title = "Wynik nie kończy badania.",
+    title = "Alternatywne wyjaśnienia i zmienne zakłócające",
     lead = "Pełna tablica tropów to dopiero połowa pracy. Każdy wynik
             z rozdziału 5 może być odbiciem innej zmiennej, a lista tego,
             czego w danych brakuje, jest równie ważna jak lista wyników."

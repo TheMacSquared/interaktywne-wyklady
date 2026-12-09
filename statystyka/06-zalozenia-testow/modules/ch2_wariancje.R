@@ -5,12 +5,12 @@
 ch2_ui <- lecture_chapter(
   id = "ch-wariancje",
   num = "02",
-  title = "Jednorodne wariancje",
+  title = "Jednorodność wariancji i test Welcha",
   content = tagList(
     lc_chapter_hero(
       kicker = "Rozdział 02 · Założenia testów",
       num    = "02",
-      title  = "Jednorodne wariancje.",
+      title  = "Jednorodność wariancji i test Welcha",
       lead   = "Dwie grupy mogą mieć podobne średnie i zupełnie inny rozrzut. Część
                 testów zakłada, że rozrzut jest wszędzie taki sam, ale zwykle mają
                 wariant, który tego założenia nie potrzebuje."
@@ -324,7 +324,7 @@ ch2_ui <- lecture_chapter(
 
     lc_chapter_next(
       num = "03",
-      title = "Założenia χ², Fishera i korelacji",
+      title = "Założenia testu χ², testu Fishera i korelacji",
       lead = "liczebności oczekiwane w tabelach, wybór między χ² a Fisherem i założenia korelacji.",
       target_id = "ch-chi-fisher"
     )

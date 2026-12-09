@@ -37,7 +37,7 @@ ch7_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 06 · Statystyka opisowa",
       num    = "06",
-      title  = "Quiz.",
+      title  = "Quiz",
       lead   = "Przeczytaj opis zmiennej i wybierz jej typ. Każde pytanie ma
                 cztery opcje — dokładnie jedną poprawną. Quiz losuje 15 pytań
                 z puli 75; można go powtarzać wielokrotnie."

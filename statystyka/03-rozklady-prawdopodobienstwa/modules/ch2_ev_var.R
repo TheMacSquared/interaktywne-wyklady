@@ -9,7 +9,7 @@ ch2_ev_var_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 02 · Rozkłady prawdopodobieństwa",
       num    = "02",
-      title  = "Wartość oczekiwana i wariancja.",
+      title  = "Wartość oczekiwana i wariancja",
       lead   = "Rozkład prawdopodobieństwa wymienia wszystkie możliwe wyniki, ale do
                 porównań potrzebny jest krótszy opis. Dane streszczaliśmy średnią
                 i odchyleniem standardowym. Rozkład streszczają ich odpowiedniki:

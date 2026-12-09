@@ -5,13 +5,13 @@
 ch4_ui <- list(
   id    = "ch-porownanie",
   num   = "04",
-  title = "Porównanie modeli",
+  title = "Porównanie modeli i przeuczenie",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 04 · Regresja",
       num    = "04",
-      title  = "Lepsze dopasowanie to jeszcze nie lepszy model.",
+      title  = "Porównanie modeli i przeuczenie",
       lead   = "Każda dodatkowa zmienna poprawia wynik na danych, które model już
                 widział. Porównanie modeli polega na tym, żeby odróżnić poprawę
                 prawdziwą od dopasowania do przypadku."
@@ -314,7 +314,7 @@ ch4_ui <- list(
 
     lc_chapter_next(
       num       = "05",
-      title     = "Regresja logistyczna",
+      title     = "Regresja logistyczna i iloraz szans",
       lead      = "gdy zmienna zależna jest binarna",
       target_id = "ch-logistyczna"
     )

@@ -95,12 +95,12 @@ tab5_scatter_sim_gg <- function(view = NULL) {
     theme_upwr(base_size = 14)
 }
 
-ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Hotel", content = tagList(
+ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Brak zmienności", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 06 · Co czyni dobry zbiór danych?",
+    kicker = "Rozdział 06 · Oceny hotelu boutique",
     num    = "06",
-    title  = "Oceny hotelu boutique.",
+    title  = "Brak zmienności",
     lead   = "Osiemdziesiąt recenzji to rozsądna próba, ale liczba wierszy
               nie pomoże, jeśli zmienne prawie się nie różnią. Bez zmienności
               nie ma czego wyjaśniać ani porównywać."
@@ -316,7 +316,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Hotel", content = tagL
 
   lc_chapter_next(
     num = "07",
-    title = "Wynagrodzenia",
+    title = "Zbiór z różnymi typami zmiennych",
     lead = "Dla porównania duży zbiór, w którym zmienność, liczebność grup
             i kompletność są takie, jak powinny.",
     target_id = "ch7"

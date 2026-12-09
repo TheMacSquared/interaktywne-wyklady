@@ -1057,7 +1057,7 @@ ch7_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 06 · Przedziały ufności",
       num    = "06",
-      title  = "Ćwiczenia praktyczne.",
+      title  = "Ćwiczenia",
       lead   = "Czas zastosować wszystko, co poznaliśmy o przedziałach
                 ufności na rzeczywistych danych."
     ),

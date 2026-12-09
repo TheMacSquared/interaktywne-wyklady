@@ -11,14 +11,14 @@ ch1_pvalue_wrong <- lc_status(
 )
 
 ch1_ui <- list(
-  id = "ch-logika", num = "01", title = "Logika testowania",
+  id = "ch-logika", num = "01", title = "Hipoteza zerowa i alternatywna",
   content = tagList(
 
     # --- Chapter hero ---
     lc_chapter_hero(
       kicker = "Rozdział 01 · Testowanie hipotez",
       num    = "01",
-      title  = "Logika testowania.",
+      title  = "Hipoteza zerowa i alternatywna",
       lead   = "Studenci z telefonem na biurku wypadli w teście koncentracji słabiej
                 niż studenci z telefonem w plecaku. Różnice między grupami powstają
                 jednak także przypadkiem. Test statystyczny sprawdza, czy obserwowana
@@ -119,7 +119,7 @@ ch1_ui <- list(
 
     lc_chapter_next(
       num       = "02",
-      title     = "Od pytania do hipotezy",
+      title     = "Zapis hipotez i test jedno- lub dwustronny",
       lead      = "najpierw nazywamy H₀ i Hₐ, a dopiero potem podejmujemy decyzję.",
       target_id = "ch-hipotezy"
     )
@@ -132,13 +132,13 @@ ch1_ui <- list(
 # ============================================================================
 
 ch1d_ui <- list(
-  id = "ch-decyzja", num = "03", title = "Błędy, p-wartość i decyzja",
+  id = "ch-decyzja", num = "03", title = "Błąd I i II rodzaju, moc testu i p-wartość",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 03 · Testowanie hipotez",
       num    = "03",
-      title  = "Błędy, p-wartość i decyzja.",
+      title  = "Błąd I i II rodzaju, moc testu i p-wartość",
       lead   = "Test kończy się decyzją podjętą na podstawie jednej próby, a taka
                 decyzja może się mylić na dwa sposoby. Częstość obu pomyłek da się
                 kontrolować, a p-wartość prowadzi od danych do werdyktu."

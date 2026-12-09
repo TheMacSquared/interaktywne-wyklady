@@ -137,7 +137,7 @@ ch3_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 03 · Rozkłady prawdopodobieństwa",
       num    = "03",
-      title  = "Rozkłady dyskretne.",
+      title  = "Rozkłady dyskretne",
       lead   = "Rzut kostką, orły w serii rzutów monetą, klienci w sklepie w ciągu
                 godziny, próby do pierwszego sukcesu. Za większością zliczeń stoi
                 jeden z czterech mechanizmów, a każdy z nich ma gotowy wzór
@@ -544,7 +544,7 @@ ch3_ui <- list(
 
     lc_chapter_next(
       num       = "04",
-      title     = "Rozkłady ciągłe",
+      title     = "Funkcja gęstości i dystrybuanta",
       lead      = "gdy zmienna może przyjąć dowolną wartość z pewnego przedziału.",
       target_id = "ch-ciagle"
     )

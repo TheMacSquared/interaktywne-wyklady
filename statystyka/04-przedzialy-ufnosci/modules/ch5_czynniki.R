@@ -56,13 +56,13 @@ ch5_edge_ui <- function(case_id) {
 ch5_ui <- list(
   id    = "ch-czynniki",
   num   = "05",
-  title = "Co wpływa na szerokość?",
+  title = "Szerokość przedziału i planowanie wielkości próby",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 05 · Przedziały ufności",
       num    = "05",
-      title  = "Co wpływa na szerokość przedziału?",
+      title  = "Szerokość przedziału i planowanie wielkości próby",
       lead   = "Szerokość przedziału zależy od trzech rzeczy: liczby obserwacji,
                 zmienności danych i tego, jak dużej pewności żądamy. Realny wpływ
                 mamy głównie na pierwszą z nich, a każde zawężenie przedziału

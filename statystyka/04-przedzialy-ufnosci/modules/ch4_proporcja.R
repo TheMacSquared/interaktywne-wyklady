@@ -253,13 +253,13 @@ ch4_case_ui <- function(case_id) {
 ch4_ui <- list(
   id    = "ch-proporcja",
   num   = "04",
-  title = "Przedział dla proporcji",
+  title = "Przedział ufności dla proporcji",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 04 · Przedziały ufności",
       num    = "04",
-      title  = "Przedział dla proporcji.",
+      title  = "Przedział ufności dla proporcji",
       lead   = "Odsetek zdających, poparcie w sondażu, udział wadliwych sztuk:
                 wiele pytań dotyczy proporcji, a nie średniej. Przedział buduje
                 się tak samo jak dla średniej, inny jest tylko wzór na błąd
@@ -520,7 +520,7 @@ ch4_ui <- list(
 
     lc_chapter_next(
       num       = "05",
-      title     = "Co wpływa na szerokość?",
+      title     = "Szerokość przedziału i planowanie wielkości próby",
       lead      = "co decyduje o szerokości przedziału",
       target_id = "ch-czynniki"
     )

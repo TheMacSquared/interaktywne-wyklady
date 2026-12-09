@@ -98,9 +98,9 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Konspekt pracy badawcz
   lc_chapter_hero(
     kicker = "Rozdział 04 · Konspekt",
     num = "04",
-    title = "Konspekt pracy badawczej.",
-    lead = "Po celu, tropach i pomiarze możemy zapisać pełny plan
-            badania: zmienne, hipotezy, alternatywne wyjaśnienia i sposób interpretacji."
+    title = "Konspekt pracy badawczej",
+    lead = "Konspekt zapisany przed analizą wiąże zmienne, hipotezy i
+            alternatywne wyjaśnienia z celem badania."
   ),
 
   proj_stage_map(current = 4),  # Pasek etapów
@@ -213,7 +213,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Konspekt pracy badawcz
     zakładamy? Konspekt wróci w rozdziale 8, gdzie dopiszemy do niego
     wyniki."),
 
-  lc_chapter_next("05", "Pierwsze sprawdzenia w danych",
+  lc_chapter_next("05", "Werdykt tropu i wielkość efektu",
     "Dopiero teraz wybieramy testy i wykresy, bo mamy pełny konspekt badania.",
     "ch5")
   )

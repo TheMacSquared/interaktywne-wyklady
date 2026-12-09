@@ -11,7 +11,7 @@ ch2_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 02 · Dane i populacja",
       num    = "02",
-      title  = "Zbadaliśmy dwieście osób, a mówimy o milionach.",
+      title  = "Populacja i próba",
       lead   = "Sondaż przed wyborami pyta około tysiąca osób, a wynik podaje
                 się dla całego kraju. Grupę, o której chcemy coś powiedzieć,
                 nazywamy populacją, a tę, którą faktycznie zbadaliśmy, próbą.

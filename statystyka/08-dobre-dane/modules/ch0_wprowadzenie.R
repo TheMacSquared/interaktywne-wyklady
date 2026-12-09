@@ -1,11 +1,11 @@
 # Tab 0: Wprowadzenie — wstęp do wykładu o jakości danych
 
-ch0_ui <- lecture_chapter(id = "ch0", num = "0", title = "Wprowadzenie", content = tagList(
+ch0_ui <- lecture_chapter(id = "ch0", num = "0", title = "Pytanie badawcze a dane", content = tagList(
 
   lc_chapter_hero(
     kicker = "Rozdział 00 · Co czyni dobry zbiór danych?",
     num    = "00",
-    title  = "Od pomysłu do danych.",
+    title  = "Pytanie badawcze a dane",
     lead   = "Dobra analiza zaczyna się przed pierwszym testem: od sprawdzenia,
               czy dane naprawdę odpowiadają na pytanie badawcze i czy da się
               je sensownie analizować."
@@ -61,7 +61,7 @@ ch0_ui <- lecture_chapter(id = "ch0", num = "0", title = "Wprowadzenie", content
 
   lc_chapter_next(
     num = "01",
-    title = "Katalog problemów",
+    title = "Problemy jakości danych",
     lead = "Siedem typowych problemów w danych i to, jak rozpoznać je w tabeli i na wykresie.",
     target_id = "ch1"
   )
