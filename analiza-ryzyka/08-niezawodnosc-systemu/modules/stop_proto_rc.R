@@ -42,19 +42,19 @@ s8p2_log <- local({
   g[order((seq_along(g)^3) %% 101)]
 })
 s8p2_log_svg <- function() {
-  size <- 19; gap <- 4; i <- seq_along(s8p2_log) - 1
+  # 20 kolumn × 5 wierszy na całą szerokość panelu; legenda w jednym wierszu pod spodem.
+  size <- 31; gap <- 6; ncol <- 20; i <- seq_along(s8p2_log) - 1
   cells <- paste(vapply(seq_along(s8p2_log), function(k) s8p2_pair(
-    30 + (i[k] %% 10) * (size + gap), 28 + (i[k] %/% 10) * (size + gap), size, s8p2_log[[k]]), character(1)), collapse = "")
+    33 + (i[k] %% ncol) * (size + gap), 28 + (i[k] %/% ncol) * (size + gap), size, s8p2_log[[k]]), character(1)), collapse = "")
   labs <- c(both = "oba działały", e1 = "stał E₂", e2 = "stał E₁", none = "stały oba")
-  legend <- paste(vapply(seq_along(labs), function(k) { g <- names(labs)[k]; y <- 70 + (k - 1) * 44; paste0(
-    s8p2_pair(330, y - 18, 24, g),
-    s8p_text(370, y, labs[[g]], 16),
-    s8p_text(560, y, s8p2_n[[g]], 18, "s8p-mono", "end", 700)) }, character(1)), collapse = "")
+  legend <- paste(vapply(seq_along(labs), function(k) { g <- names(labs)[k]; x <- 33 + (k - 1) * 190; paste0(
+    s8p2_pair(x, 234, 26, g),
+    s8p_text(x + 62, 253, s8p2_n[[g]], 18, "s8p-mono", "end", 700),
+    s8p_text(x + 72, 253, labs[[g]], 16)) }, character(1)), collapse = "")
   s8p_svg(800, 278, "Dziennik stu okresów pracy w kolejności zdarzeń: w 81 działały oba elementy, w 9 stał E2, w 9 stał E1, w jednym stały oba.",
-    s8p_text(30, 16, "sto okresów pracy po kolei, wiersz po wierszu", 13, "s8p-subtle"),
-    cells,
-    s8p_text(330, 16, "kratka: E₁ nad przekątną, E₂ pod nią", 13, "s8p-subtle"),
-    legend)
+    s8p_text(33, 16, "sto okresów pracy po kolei, wiersz po wierszu", 13, "s8p-subtle"),
+    s8p_text(767, 16, "kratka: E₁ nad przekątną, E₂ pod nią", 13, "s8p-subtle", "end"),
+    cells, legend)
 }
 
 s8p2_svg <- function(key) {
@@ -83,7 +83,7 @@ s8p2_views <- lapply(names(s8p2_logic), function(key) list(svg = s8p2_svg(key), 
 names(s8p2_views) <- names(s8p2_logic)
 s8p2_views <- c(list(log = list(svg = s8p2_log_svg(),
   text = "Dziennik stu okresów pracy dwóch elementów, w kolejności zdarzeń. W kratce E₁ leży nad przekątną, E₂ pod nią: zielona połowa działała, czerwona stała. Żadnej logiki sukcesu jeszcze nie ma.",
-  read = sprintf("oba działały %d · stał E₂ %d · stał E₁ %d · stały oba %d", s8p2_n[["both"]], s8p2_n[["e1"]], s8p2_n[["e2"]], s8p2_n[["none"]]))),
+  read = NULL)),
   s8p2_views)
 
 s8p_2a_ui <- s8p_views_ui("P2A", "galeria", "Sto okresów pracy, trzy logiki",
