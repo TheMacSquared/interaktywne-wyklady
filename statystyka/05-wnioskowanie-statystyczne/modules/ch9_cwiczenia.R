@@ -579,7 +579,7 @@ ch9_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 12 · Testowanie hipotez",
       num    = "12",
-      title  = "Ćwiczenia z danych UPWr.",
+      title  = "Ćwiczenia",
       lead   = "Cztery zestawy danych z kierunków studiów UPWr — zastosuj wszystkie
                 narzędzia z wykładu na danych ze swojej dziedziny:
                 test jednej próby, proporcji, korelację, test t dwóch grup,

@@ -1,8 +1,8 @@
-ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Od konspektu do wniosku", content = tagList(
+ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Wniosek i ograniczenia badania", content = tagList(
   lc_chapter_hero(
     kicker = "Rozdział 08 · Domknięcie projektu",
     num = "08",
-    title = "Od konspektu do wniosku.",
+    title = "Wniosek i ograniczenia badania",
     lead = "Konspekt napisany przed analizą staje się szkieletem raportu.
             Przy każdym tropie dopisujemy wynik, jego skalę, ograniczenie
             i pytanie, które z niego wynika."

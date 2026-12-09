@@ -904,7 +904,7 @@ ch9_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 08 · Rozkłady prawdopodobieństwa",
       num    = "08",
-      title  = "Ćwiczenia.",
+      title  = "Ćwiczenia",
       lead   = "Trzy bloki zadań — od obliczeń przez rozpoznawanie rozkładów
                 po analizę prawdziwych danych. Narzędzie: Jamovi (90 min)."
     ),

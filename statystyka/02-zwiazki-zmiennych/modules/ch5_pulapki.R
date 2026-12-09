@@ -3,13 +3,13 @@
 # ============================================================================
 
 ch5_ui <- list(
-  id = "ch-pulapki", num = "05", title = "Pułapki",
+  id = "ch-pulapki", num = "05", title = "Korelacja pozorna i paradoks Simpsona",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 05 · Związki dwóch zmiennych",
       num    = "05",
-      title  = "Pułapki korelacji.",
+      title  = "Korelacja pozorna i paradoks Simpsona",
       lead   = "Jedna liczba streszcza całą chmurę punktów, więc łatwo
                 ją przecenić. Pięć klasycznych sytuacji pokazuje, kiedy
                 poprawnie policzone r opowiada nieprawdziwą historię."

@@ -5,12 +5,12 @@ tab9_table_html <- function(view = NULL) {
   dd_data_table(round_df(survey_data), page_size = 8)
 }
 
-ch10_ui <- lecture_chapter(id = "ch10", num = "10", title = "Studenci", content = tagList(
+ch10_ui <- lecture_chapter(id = "ch10", num = "10", title = "Spójne kodowanie odpowiedzi", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 10 · Co czyni dobry zbiór danych?",
+    kicker = "Rozdział 10 · Ankieta studencka",
     num    = "10",
-    title  = "Ankieta studencka.",
+    title  = "Spójne kodowanie odpowiedzi",
     lead   = "Zamknięte pytania, spójne kodowanie i wystarczająca liczba
               odpowiedzi sprawiają, że dane nadają się do analizy bez czyszczenia."
   ),
@@ -103,7 +103,7 @@ ch10_ui <- lecture_chapter(id = "ch10", num = "10", title = "Studenci", content 
 
   lc_chapter_next(
     num = "11",
-    title = "Kawiarnia",
+    title = "Autokorelacja i niezależność obserwacji",
     lead = "Ostatni zbiór wygląda równie porządnie, ale jego wiersze to kolejne
             dni, a kolejne dni nie są od siebie niezależne.",
     target_id = "ch11"

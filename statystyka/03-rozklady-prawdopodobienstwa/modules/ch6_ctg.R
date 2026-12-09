@@ -3,13 +3,13 @@
 # ============================================================================
 
 ch6_ui <- list(
-  id = "ch-ctg", num = "06", title = "Centralne Twierdzenie Graniczne",
+  id = "ch-ctg", num = "06", title = "Rozkład próbkowy i centralne twierdzenie graniczne",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 06 · Rozkłady prawdopodobieństwa",
       num    = "06",
-      title  = "Centralne Twierdzenie Graniczne.",
+      title  = "Rozkład próbkowy i centralne twierdzenie graniczne",
       lead   = "Rozkład normalny pojawia się w danych zbyt często, żeby był to przypadek.
                 Wyjaśnia to centralne twierdzenie graniczne: średnia z wielu niezależnych
                 obserwacji ma rozkład bliski normalnemu, nawet gdy pojedyncze obserwacje

@@ -5,17 +5,18 @@
 ch1_ui <- list(
   id    = "ch-estymacja",
   num   = "01",
-  title = "Od próby do populacji",
+  title = "Estymator i błąd standardowy",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 01 · Przedziały ufności",
       num    = "01",
-      title  = "Od próby do populacji.",
-      lead   = "Średniego wzrostu wszystkich studentów nikt nie zmierzy. Mierzymy
-                kilkadziesiąt osób i liczymy z nich jedną liczbę, choć następna grupa
-                dałaby trochę inną. Ten wykład pokazuje, jak z jednej próby powiedzieć,
-                gdzie leży wartość dla wszystkich i z jakim zapasem."
+      title  = "Estymator i błąd standardowy",
+      lead   = "Estymata z jednej próby prawie nigdy nie równa się parametrowi,
+                a błąd standardowy mówi, o ile typowo się od niego różni.
+                Średniego wzrostu wszystkich studentów nikt nie zmierzy.
+                Mierzymy kilkadziesiąt osób i liczymy z nich jedną liczbę, choć
+                następna grupa dałaby trochę inną."
     ),
 
     lc_p("Wykład 03 zakończyliśmy ", gloss("centralne twierdzenie graniczne", "centralnym twierdzeniem granicznym"), ". Pokazało ono,
@@ -225,7 +226,7 @@ ch1_ui <- list(
 
     lc_chapter_next(
       num       = "02",
-      title     = "Idea przedziałów",
+      title     = "Przedział ufności i poziom ufności",
       lead      = "jak skonstruować przedział ufności i co on naprawdę mówi",
       target_id = "ch-idea"
     )

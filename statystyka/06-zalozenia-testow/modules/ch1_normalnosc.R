@@ -28,12 +28,12 @@ ch1_sw_power_config <- list(
 ch1_ui <- lecture_chapter(
   id = "ch-normalnosc",
   num = "01",
-  title = "Normalność rozkładu",
+  title = "Założenie normalności i wykres Q-Q",
   content = tagList(
     lc_chapter_hero(
       kicker = "Rozdział 01 · Założenia testów",
       num    = "01",
-      title  = "Normalność rozkładu.",
+      title  = "Założenie normalności i wykres Q-Q",
       lead   = "Dane z prawdziwych badań prawie nigdy nie układają się w idealny
                 dzwon i nie muszą. Liczy się to, czy ich kształt może zepsuć wnioski
                 z testu, a to najlepiej widać na wykresie."
@@ -354,7 +354,7 @@ ch1_ui <- lecture_chapter(
 
     lc_chapter_next(
       num = "02",
-      title = "Jednorodne wariancje",
+      title = "Jednorodność wariancji i test Welcha",
       lead = "założenie równego rozrzutu między porównywanymi grupami.",
       target_id = "ch-wariancje"
     )

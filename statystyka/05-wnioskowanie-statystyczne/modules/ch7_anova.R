@@ -122,14 +122,14 @@ cas_ch7_sol10_ui <- function() {
 }
 
 ch7_ui <- list(
-  id = "ch-anova", num = "09", title = "ANOVA",
+  id = "ch-anova", num = "09", title = "ANOVA i testy post hoc",
   content = tagList(
 
     # --- Chapter hero ---
     lc_chapter_hero(
       kicker = "Rozdział 09 · Testowanie hipotez",
       num    = "09",
-      title  = "ANOVA.",
+      title  = "ANOVA i testy post hoc",
       lead   = "Trzy grupy to trzy pary do porównania, a każde porównanie to kolejna
                 okazja do fałszywego alarmu. Analiza wariancji sprawdza jednym testem,
                 czy średnie w kilku grupach się różnią, a testy post hoc wskazują,
@@ -522,7 +522,7 @@ ch7_ui <- list(
 
     lc_chapter_next(
       num       = "10",
-      title     = "Siła efektu",
+      title     = "Wielkość efektu",
       lead      = "istotny wynik mówi, że różnica istnieje, ale nie mówi, jak jest duża.",
       target_id = "ch-sila-efektu"
     )

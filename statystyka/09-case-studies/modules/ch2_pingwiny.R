@@ -70,12 +70,12 @@ ch2_gh_table_ui <- function() {
   )
 }
 
-ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Pingwiny", content = tagList(
+ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "ANOVA Welcha i test Games-Howella", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 02 · Studium przypadku",
+    kicker = "Rozdział 02 · Trzy gatunki pingwinów",
     num    = "02",
-    title  = "Trzy gatunki, jedna waga.",
+    title  = "ANOVA Welcha i test Games-Howella",
     lead   = "Gentoo ważą o prawie półtora kilograma więcej niż dwa pozostałe
               gatunki, i to widać od razu. Dużo trudniej powiedzieć coś
               o dwóch gatunkach, które na wykresie wyglądają tak samo."

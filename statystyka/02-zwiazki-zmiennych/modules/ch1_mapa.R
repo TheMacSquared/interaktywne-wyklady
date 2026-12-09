@@ -3,17 +3,17 @@
 # ============================================================================
 
 ch1_ui <- list(
-  id = "ch-mapa", num = "01", title = "Mapa",
+  id = "ch-mapa", num = "01", title = "Związek zmiennych",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 01 · Związki dwóch zmiennych",
       num    = "01",
-      title  = "Jedna zmienna mówi coś o drugiej.",
-      lead   = "Czy mężczyźni częściej dostają mandaty? Czy absolwenci jednej
-                branży zarabiają więcej niż drugiej? Czy pensja rośnie ze stażem?
-                Każde z tych pytań dotyczy dwóch zmiennych naraz, a sposób,
-                w jaki na nie odpowiadamy, zależy od ich typu."
+      title  = "Związek zmiennych",
+      lead   = "Sposób opisu związku dwóch zmiennych zależy od ich typów. Czy
+                mężczyźni częściej dostają mandaty? Czy absolwenci jednej branży
+                zarabiają więcej niż drugiej? Czy pensja rośnie ze stażem? Każde
+                z tych pytań dotyczy innej pary typów i wymaga innego narzędzia."
     ),
 
     lc_p("W wykładzie 01 każdą zmienną opisywaliśmy osobno: liczyliśmy
@@ -78,7 +78,7 @@ ch1_ui <- list(
 
     lc_chapter_next(
       num       = "02",
-      title     = "Dwie zmienne jakościowe",
+      title     = "Tabela krzyżowa i rozkład warunkowy",
       lead      = "kontrola drogowa i tabela krzyżowa.",
       target_id = "ch-dwie-jakosciowe"
     )

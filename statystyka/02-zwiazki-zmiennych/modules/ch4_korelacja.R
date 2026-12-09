@@ -16,13 +16,13 @@ r_formula <- function() {
 ch4_focus <- which.min(abs(tenure_bio$staz - 6))
 
 ch4_ui <- list(
-  id = "ch-korelacja", num = "04", title = "Dwie ilościowe",
+  id = "ch-korelacja", num = "04", title = "Wykres rozrzutu i korelacja Pearsona",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 04 · Związki dwóch zmiennych",
       num    = "04",
-      title  = "Korelacja.",
+      title  = "Wykres rozrzutu i korelacja Pearsona",
       lead   = "Dłuższy staż, wyższa pensja; cieplejszy dzień, więcej sprzedanych
                 lodów. Związek dwóch zmiennych ilościowych najpierw się rysuje,
                 a potem streszcza jedną liczbą: współczynnikiem korelacji."
@@ -183,7 +183,7 @@ ch4_ui <- list(
 
     lc_chapter_next(
       num       = "05",
-      title     = "Pułapki korelacji",
+      title     = "Korelacja pozorna i paradoks Simpsona",
       lead      = "kiedy poprawnie policzone r wprowadza w błąd.",
       target_id = "ch-pulapki"
     )

@@ -3,13 +3,13 @@
 # ============================================================================
 
 ch1_ui <- list(
-  id = "ch-most", num = "01", title = "Od danych do prawdopodobieństwa",
+  id = "ch-most", num = "01", title = "Zmienna losowa i rozkład prawdopodobieństwa",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 01 · Rozkłady prawdopodobieństwa",
       num    = "01",
-      title  = "Od danych do prawdopodobieństwa.",
+      title  = "Zmienna losowa i rozkład prawdopodobieństwa",
       lead   = "Histogram z ankiety opisuje dwustu konkretnych studentów. Żeby
                 powiedzieć coś o następnym, potrzebujemy modelu: reguły, która
                 mówi, jak często pojawia się każdy wynik. Taką regułą jest rozkład

@@ -40,11 +40,11 @@ ch5_bundle_results_ui <- function() {
   div(blocks)
 }
 
-ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Pierwsze sprawdzenia", content = tagList(
+ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Werdykt tropu i wielkość efektu", content = tagList(
   lc_chapter_hero(
     kicker = "Rozdział 05 · Proste testy",
     num = "05",
-    title = "Pierwsze sprawdzenia w danych.",
+    title = "Werdykt tropu i wielkość efektu",
     lead = "Cztery z pięciu tropów przechodzą pierwszy test. Żaden z nich nie
             odpowiada jeszcze na cel badania: test mówi tylko, czy trop ma
             oparcie w danych, a nie, skąd bierze się ocena kursu."
@@ -134,7 +134,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Pierwsze sprawdzenia",
     wiązać się z wiekiem i płcią. Zanim tablica powie coś o celu, trzeba
     sprawdzić, jak tropy na siebie zachodzą."),
 
-  lc_chapter_next("06", "Wynik nie kończy badania",
+  lc_chapter_next("06", "Alternatywne wyjaśnienia i zmienne zakłócające",
     "Tablica jest pełna, ale tropy sprawdzane osobno mogą się nakładać.
      Następny rozdział sprawdza, które zmienne zakłócają główny związek.",
     "ch6")

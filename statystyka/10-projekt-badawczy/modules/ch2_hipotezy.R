@@ -16,11 +16,11 @@ ch2_bundle_ui <- function() {
   tagList(cards)
 }
 
-ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Hipotezy jako tropy", content = tagList(
+ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Hipoteza badawcza i alternatywne wyjaśnienie", content = tagList(
   lc_chapter_hero(
     kicker = "Rozdział 02 · Hipotezy",
     num = "02",
-    title = "Hipotezy jako tropy.",
+    title = "Hipoteza badawcza i alternatywne wyjaśnienie",
     lead = "Hipoteza badawcza to robocze przypuszczenie o związku między
             zmiennymi. Można ją zawęzić, przeformułować albo porzucić, gdy
             dane jej nie wspierają, a każda ma konkurentów, którzy
@@ -100,7 +100,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Hipotezy jako tropy", 
     a w rozdziale 7 doprowadzi do jednego modelu, w którym wszystkie zmienne
     występują razem."),
 
-  lc_chapter_next("03", "Pomiar",
+  lc_chapter_next("03", "Pojęcie, wskaźnik i zmienna",
     "Sprawdzamy, czy pojęcia z hipotez naprawdę mają odpowiedniki w danych.",
     "ch3")
   )

@@ -80,13 +80,13 @@ ch5_lnorm_stat <- function(s) {
 }
 
 ch5_ui <- list(
-  id = "ch-normalny", num = "05", title = "Rozkład normalny",
+  id = "ch-normalny", num = "05", title = "Rozkład normalny i standaryzacja",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 05 · Rozkłady prawdopodobieństwa",
       num    = "05",
-      title  = "Rozkład normalny.",
+      title  = "Rozkład normalny i standaryzacja",
       lead   = "Wzrost, wyniki testów, błędy pomiarowe: wiele zmiennych ma rozkład
                 w kształcie dzwonu. Opisuje go jeden wzór z dwoma parametrami,
                 a każde pytanie o prawdopodobieństwo da się sprowadzić do jednego
@@ -599,7 +599,7 @@ ch5_ui <- list(
 
     lc_chapter_next(
       num       = "06",
-      title     = "Centralne Twierdzenie Graniczne",
+      title     = "Rozkład próbkowy i centralne twierdzenie graniczne",
       lead      = "dlaczego rozkład normalny pojawia się wszędzie w naturze.",
       target_id = "ch-ctg"
     )

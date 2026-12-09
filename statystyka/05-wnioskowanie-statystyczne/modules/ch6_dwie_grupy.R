@@ -183,14 +183,14 @@ ch6_ind_groups <- function(var) {
 }
 
 ch6_ui <- list(
-  id = "ch-dwie-grupy", num = "08", title = "Test t dwóch grup",
+  id = "ch-dwie-grupy", num = "08", title = "Test t dla prób niezależnych i zależnych",
   content = tagList(
 
     # --- Chapter hero ---
     lc_chapter_hero(
       kicker = "Rozdział 08 · Testowanie hipotez",
       num    = "08",
-      title  = "Test t dwóch grup.",
+      title  = "Test t dla prób niezależnych i zależnych",
       lead   = "Średnie dwóch grup w próbie prawie nigdy nie wychodzą identyczne.
                 Test t mierzy różnicę między nimi w błędach standardowych i mówi,
                 czy jest większa, niż mogłoby ją zrobić samo losowanie. Gdy te same
@@ -580,7 +580,7 @@ ch6_ui <- list(
 
     lc_chapter_next(
       num       = "09",
-      title     = "ANOVA",
+      title     = "ANOVA i testy post hoc",
       lead      = "trzy grupy i więcej porównane jednym testem",
       target_id = "ch-anova"
     )

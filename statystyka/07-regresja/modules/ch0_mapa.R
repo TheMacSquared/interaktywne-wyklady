@@ -32,13 +32,13 @@
 ch0_map_ui <- list(
   id = "ch-map",
   num = "00",
-  title = "Mapa wykładu",
+  title = "Korelacja a regresja",
   duration = "5–10 min",
   content = tagList(
     lc_chapter_hero(
       kicker = "Rozdział 00 · Regresja",
       num = "00",
-      title = "Od związku do przewidywania.",
+      title = "Korelacja a regresja",
       lead = paste(
         "Korelacja mówi, że dwie zmienne idą w parze. Regresja mówi, o ile",
         "zmienia się jedna, gdy zmienia się druga, i pozwala tę zmianę przewidzieć."
@@ -117,7 +117,7 @@ ch0_map_ui <- list(
 
     lc_chapter_next(
       num = "01",
-      title = "Regresja liniowa",
+      title = "Regresja liniowa prosta",
       lead = "Zaczynamy od pytania, prostej i interpretacji współczynników.",
       target_id = "ch-liniowa"
     )

@@ -34,12 +34,12 @@ ch3_chi2_ui <- function() {
                          formatC(v, format = "f", digits = 2), ".")))
 }
 
-ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Titanic", content = tagList(
+ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależności i iloraz szans", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 03 · Studium przypadku",
+    kicker = "Rozdział 03 · Titanic",
     num    = "03",
-    title  = "Kto wsiadł do szalup.",
+    title  = "Test χ² niezależności i iloraz szans",
     lead   = "Z załogi przeżył co czwarty, z trzeciej klasy też co czwarty.
               Te same odsetki kryją jednak zupełnie różne historie, bo na
               pokładzie liczyło się przede wszystkim to, kim się było."

@@ -120,14 +120,14 @@
 )
 
 ch2_ui <- list(
-  id = "ch-jakosciowe", num = "02", title = "Zmienne jakościowe",
+  id = "ch-jakosciowe", num = "02", title = "Tabela częstości i dominanta",
   content = tagList(
 
     # --- Chapter hero ---
     lc_chapter_hero(
       kicker = "Rozdział 02 · Statystyka opisowa",
       num    = "02",
-      title  = "Zmienne jakościowe.",
+      title  = "Tabela częstości i dominanta",
       lead   = "Kierunku studiów ani grupy krwi nie da się dodać ani uśrednić.
                 Takie dane można tylko policzyć, ale z samego liczenia da się
                 wyciągnąć zaskakująco dużo: tabelę, wykres i wartość typową."

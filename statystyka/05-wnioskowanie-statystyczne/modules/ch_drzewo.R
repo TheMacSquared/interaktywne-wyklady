@@ -10,16 +10,17 @@ source(file.path(app_dir, "modules", "drzewo_data.R"), local = TRUE)
 # UI
 # ----------------------------------------------------------------------------
 ch_drzewo_ui <- list(
-  id = "ch-drzewo", num = "11", title = "Drzewo decyzyjne",
+  id = "ch-drzewo", num = "11", title = "Wybór testu statystycznego",
   content = tagList(
 
     # --- Chapter hero ---
     lc_chapter_hero(
       kicker = "Rozdział 11 · Testowanie hipotez",
       num    = "11",
-      title  = "Drzewo decyzyjne.",
-      lead   = "„Mam pytanie i dane — jaki test zastosować?” Najpierw sprawdź plan
-                badania, potem przejdź od typu zmiennych i liczby grup do konkretnego testu."
+      title  = "Wybór testu statystycznego",
+      lead   = "Test wynika z planu badania, typu zmiennych i liczby
+                porównywanych grup. Drzewo prowadzi przez te pytania w tej
+                kolejności i kończy się na konkretnym teście."
     ),
 
     tagList(

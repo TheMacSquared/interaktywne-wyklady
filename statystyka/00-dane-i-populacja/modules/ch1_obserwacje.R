@@ -11,7 +11,7 @@ ch1_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 01 · Dane i populacja",
       num    = "01",
-      title  = "Każdy wiersz to ktoś albo coś.",
+      title  = "Obserwacja i zmienna",
       lead   = "Zanim cokolwiek policzymy, trzeba wiedzieć, kogo albo co opisuje
                 jeden wiersz tabeli i co opisuje jedna kolumna. Te dwie rzeczy
                 nazywamy obserwacją i zmienną. Od nich zależy, co znaczy liczba

@@ -125,16 +125,15 @@ ch4_method_card <- function(info) {
 ch4_ui <- lecture_chapter(
   id = "ch-mapa",
   num = "04",
-  title = "Mapa metod",
+  title = "Testy parametryczne i nieparametryczne",
   content = tagList(
     lc_chapter_hero(
       kicker = "Rozdział 04 · Założenia testów",
       num    = "04",
-      title  = "Mapa metod.",
-      lead   = "Każda metoda z wykładu 05 opiera się na innym zestawie założeń
-                i ma inną drogę wyjścia, gdy założenia zawodzą. Ten rozdział
-                zbiera je w jednej mapie, do której można wracać przy każdej
-                analizie."
+      title  = "Testy parametryczne i nieparametryczne",
+      lead   = "Każda metoda ma własne założenia i własną alternatywę na wypadek
+                ich naruszenia. Mapa zbiera je dla wszystkich metod z wykładu
+                05, żeby można było do niej wracać przy każdej analizie."
     ),
 
     lc_h2("ch4-kompletna-mapa", "Kompletna mapa: metoda → założenia → alternatywa"),

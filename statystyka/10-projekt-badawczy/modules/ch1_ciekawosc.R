@@ -29,11 +29,11 @@ ch1_extra_tropy_ui <- function() {
   )
 }
 
-ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Od ciekawości do celu", content = tagList(
+ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i wiązka tropów", content = tagList(
   lc_chapter_hero(
     kicker = "Rozdział 01 · Start badania",
     num = "01",
-    title = "Od ciekawości do celu.",
+    title = "Cel badania i wiązka tropów",
     lead = "Projekt badawczy zaczyna się przed pierwszym testem: od celu
             i od kilku konkurujących wyjaśnień, które razem pozwalają ten
             cel ocenić."
@@ -229,7 +229,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Od ciekawości do celu
     wiązka obejmowała możliwie wszystkie rozsądne wyjaśnienia, a te,
     których nie da się sprawdzić, zapisać jako ograniczenia."),
 
-  lc_chapter_next("02", "Hipotezy jako tropy",
+  lc_chapter_next("02", "Hipoteza badawcza i alternatywne wyjaśnienie",
     "Mamy cel i wiązkę. Teraz każdy trop dostaje postać hipotezy badawczej z alternatywnymi wyjaśnieniami.",
     "ch2")
   )

@@ -5,12 +5,12 @@ tab2_table_html <- function(view = NULL) {
   dd_data_table(round_df(small_data), n = 10)
 }
 
-ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Grupa", content = tagList(
+ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Za mało danych", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 03 · Co czyni dobry zbiór danych?",
+    kicker = "Rozdział 03 · Ankieta na grupie",
     num    = "03",
-    title  = "Ankieta na grupie.",
+    title  = "Za mało danych",
     lead   = "Ten zbiór wygląda jak typowy projekt studencki, ale ma problem,
               którego nie da się naprawić kosmetyką: zbyt małe n."
   ),
@@ -124,7 +124,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Grupa", content = tagL
 
   lc_chapter_next(
     num = "04",
-    title = "Pingwiny",
+    title = "Braki danych",
     lead = "Kolejny zbiór ma kilkaset obserwacji i drobne braki, które
             da się uczciwie obsłużyć.",
     target_id = "ch4"
