@@ -2411,6 +2411,8 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
   .lc-read-swatch{margin-top:.1em}
   .lc-read-value{font-size:1.15em}
 }
+/* Zawinięte odczyty: siatka o kolumnach dobranych do liczby odczytów (lc_widgets.js). */
+.lc-reads.is-balanced{display:grid;align-items:stretch}
 
 /* Suwak (ionRangeSlider): bez siatki i dymka, cienki tor; wartość w etykiecie */
 .lc-slider .irs-grid,.lc-slider .irs-single,.lc-slider .irs-from,.lc-slider .irs-to,.lc-slider .irs-min,.lc-slider .irs-max{display:none!important}
@@ -2954,6 +2956,16 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-formula-box.lc-fa { position: relative; font-size: 1.3em; --fa-param: #8f7d22; }
 html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-kurkuma); }
 .lc-fa-tex { position: relative; z-index: 1; }
+/* Wzór w kawałkach (break_eq): kawałek to niełamliwy blok w wierszu; na wąskim
+   ekranie kolejne kawałki, zaczynające się od „=”, przechodzą do nowej linii.
+   Grupy (od \qquad do \qquad) dzieli odstęp kolumn: znika, gdy grupa
+   przechodzi do nowej linii, więc linia zostaje wyśrodkowana. */
+.lc-fa-tex.lc-fa-breakable {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  column-gap: 2em; margin: 1em 0;
+}
+.lc-fa-group { max-width: 100%; }
+.lc-fa-chunk { display: inline-block; white-space: nowrap; margin: .3em 0; }
 .lc-fa .lc-fa-p1 { color: var(--fa-1); }
 .lc-fa .lc-fa-p2 { color: var(--fa-2); }
 .lc-fa .lc-fa-p3 { color: var(--fa-3); }
@@ -3304,7 +3316,108 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-ku
   width: 380px;
   visibility: hidden;
   font-family: var(--upwr-sans);
-}</style>
+}
+
+/* ============================================================================
+   Tryb focus — powiększenie definicji, zasady, wzoru albo panelu na cały
+   ekran (pod rzutnik). JS: shared/lc_focus.js. Tylko desktop: przyciski
+   i wskazówki istnieją wyłącznie przy myszy i ekranie od 1024 px.
+   Element zostaje w dokumencie; powiększa go `zoom` (--lc-focus-zoom),
+   szerokość układu jest ta sama co w tekście (--lc-focus-w).
+   ============================================================================ */
+
+[data-lc-focusable] { position: relative; }
+
+.lc-focus-btn {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--upwr-rule);
+  border-radius: 2px;
+  background: var(--upwr-surface);
+  color: var(--upwr-ink-subtle);
+  cursor: pointer;
+  transition: color .15s, border-color .15s, opacity .15s;
+}
+.lc-focus-btn svg { width: 15px; height: 15px; }
+.lc-focus-btn .lc-focus-ico-close { display: none; }
+.lc-focus-btn:hover,
+.lc-focus-btn:focus-visible { color: var(--upwr-accent); border-color: var(--upwr-accent); }
+.lc-focus-btn:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .lc-focus-btn { display: inline-flex; }
+  /* Panel: przycisk na górnej krawędzi, naprzeciw plakietki. */
+  [data-lc-focusable="panel"] > .lc-focus-btn { top: -12px; right: 16px; }
+  /* Notka i wzór: przycisk w rogu, widoczny przy najechaniu i z klawiatury. */
+  [data-lc-focusable="text"] > .lc-focus-btn { top: -4px; right: -4px; opacity: 0; }
+  [data-lc-focusable="text"]:hover > .lc-focus-btn,
+  [data-lc-focusable="text"] > .lc-focus-btn:focus-visible { opacity: 1; }
+  [data-lc-focusable="text"]:not(.lc-focus-on) { cursor: zoom-in; }
+  [data-lc-focusable="text"]:not(.lc-focus-on):hover {
+    outline: 1px dashed var(--upwr-rule);
+    outline-offset: 8px;
+  }
+}
+
+/* Stan otwarty. Właściwości popovera z arkusza przeglądarki (ramka, padding,
+   kolor, overflow) nadpisujemy jawnie. */
+.lc-focus-on {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000;
+  box-sizing: border-box;
+  width: var(--lc-focus-w) !important;
+  max-width: none !important;
+  height: fit-content !important;
+  max-height: var(--lc-focus-max-h, none);
+  margin: auto !important;
+  overflow: visible;
+  zoom: var(--lc-focus-zoom, 1);
+  color: var(--upwr-ink);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .18);
+  outline: none;
+}
+.lc-focus-on.lc-focus-scroll { overflow-y: auto; overscroll-behavior: contain; }
+[data-lc-focusable="text"].lc-focus-on {
+  padding: 1.4em 1.8em;
+  border: 1px solid var(--upwr-rule);
+  background: var(--upwr-bg);
+  cursor: zoom-out;
+}
+[data-lc-focusable="panel"].lc-focus-on {
+  padding: 1.5em clamp(.9em, 3.5vw, 2em) 1.2em;
+  background: var(--upwr-surface);
+}
+/* Notka w powiększeniu: etykieta nad treścią, bez kolumny marginesu. */
+.lc-note.lc-focus-on { grid-template-columns: minmax(0, 1fr); gap: .35em; }
+.lc-note.lc-focus-on .lc-note-l { text-align: left; line-height: 1.6; }
+/* Duże litery i justowanie dają dziury między słowami. */
+.lc-note.lc-focus-on .lc-note-b,
+.lc-note.lc-focus-on .lc-note-b * { text-align: left; }
+.lc-focus-on > .lc-focus-btn { opacity: 1; }
+[data-lc-focusable="text"].lc-focus-on > .lc-focus-btn { top: 6px; right: 6px; }
+.lc-focus-on > .lc-focus-btn .lc-focus-ico-open { display: none; }
+.lc-focus-on > .lc-focus-btn .lc-focus-ico-close { display: inline; }
+
+/* Przyciemnione tło pod elementem (który leży w warstwie górnej albo ma
+   z-index wyżej). Na body, nie ::backdrop: pseudoelement ::backdrop
+   w starszych przeglądarkach nie widzi zmiennych --upwr-*. */
+html.lc-focus-open body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: color-mix(in srgb, var(--upwr-bg) 95%, transparent);
+}
+.lc-focus-on::backdrop { background: transparent; }
+html.lc-focus-open .lc-main { overflow: hidden; }
+.lc-focus-ph { visibility: hidden; }</style>
   <style>:root {
   color-scheme: light;
   --upwr-bg:                #f5f0e6;
@@ -3627,6 +3740,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
   } catch (e) {}
 })();
       </script>
+  
   
   
   
@@ -4155,19 +4269,19 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
       <div class="lc-nav-module-label">Statystyka</div>
       <div class="lc-nav-module-title">Statystyka opisowa</div>
       <div class="lc-nav-chapter" data-lc-chapter="ch-typy">
-        <button id="lc__nav_1" class="lc-nav-chapter-btn action-button" type="button" title="Typy danych">
+        <button id="lc__nav_1" class="lc-nav-chapter-btn action-button" type="button" title="Zmienne ilościowe i jakościowe">
           <div class="lc-nav-chapter-inner">
             <span class="lc-nav-chapter-num">01</span>
-            <span class="lc-nav-chapter-title">Typy danych</span>
+            <span class="lc-nav-chapter-title">Zmienne ilościowe i jakościowe</span>
           </div>
         </button>
         <ul class="lc-nav-toc" data-lc-toc-for="ch-typy"></ul>
       </div>
       <div class="lc-nav-chapter" data-lc-chapter="ch-jakosciowe">
-        <button id="lc__nav_2" class="lc-nav-chapter-btn action-button" type="button" title="Zmienne jakościowe">
+        <button id="lc__nav_2" class="lc-nav-chapter-btn action-button" type="button" title="Tabela częstości i dominanta">
           <div class="lc-nav-chapter-inner">
             <span class="lc-nav-chapter-num">02</span>
-            <span class="lc-nav-chapter-title">Zmienne jakościowe</span>
+            <span class="lc-nav-chapter-title">Tabela częstości i dominanta</span>
           </div>
         </button>
         <ul class="lc-nav-toc" data-lc-toc-for="ch-jakosciowe"></ul>
@@ -4191,10 +4305,10 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
         <ul class="lc-nav-toc" data-lc-toc-for="ch-rozrzut"></ul>
       </div>
       <div class="lc-nav-chapter" data-lc-chapter="ch-ksztalt">
-        <button id="lc__nav_5" class="lc-nav-chapter-btn action-button" type="button" title="Kształt rozkładu">
+        <button id="lc__nav_5" class="lc-nav-chapter-btn action-button" type="button" title="Skośność i kurtoza">
           <div class="lc-nav-chapter-inner">
             <span class="lc-nav-chapter-num">05</span>
-            <span class="lc-nav-chapter-title">Kształt rozkładu</span>
+            <span class="lc-nav-chapter-title">Skośność i kurtoza</span>
           </div>
         </button>
         <ul class="lc-nav-toc" data-lc-toc-for="ch-ksztalt"></ul>
@@ -4250,7 +4364,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
           <div class="lc-chapter-kicker">Rozdział 01 · Statystyka opisowa</div>
           <div class="lc-chapter-hero">
             <div class="lc-chapter-num">01</div>
-            <h1 class="lc-chapter-title">Typy danych.</h1>
+            <h1 class="lc-chapter-title">Zmienne ilościowe i jakościowe</h1>
           </div>
           <p class="lc-chapter-lead">Kody pocztowe są liczbami, a mimo to średnia z nich nic nie znaczy.
                Komputer policzy ją bez protestu, więc to my musimy wiedzieć,
@@ -4725,7 +4839,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
           <span class="lc-next-l">Dalej</span>
           <span class="lc-next-t">
             <span class="lc-next-num">02</span>
-            Zmienne jakościowe
+            Tabela częstości i dominanta
           </span>
           <span class="lc-next-lead">Jak podsumować kategorie — są prostsze i stanowią naturalny punkt wyjścia.</span>
         </a>
@@ -4736,7 +4850,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
           <div class="lc-chapter-kicker">Rozdział 02 · Statystyka opisowa</div>
           <div class="lc-chapter-hero">
             <div class="lc-chapter-num">02</div>
-            <h1 class="lc-chapter-title">Zmienne jakościowe.</h1>
+            <h1 class="lc-chapter-title">Tabela częstości i dominanta</h1>
           </div>
           <p class="lc-chapter-lead">Kierunku studiów ani grupy krwi nie da się dodać ani uśrednić.
                 Takie dane można tylko policzyć, ale z samego liczenia da się
@@ -6457,7 +6571,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
           <div class="lc-chapter-kicker">Rozdział 03 · Statystyka opisowa</div>
           <div class="lc-chapter-hero">
             <div class="lc-chapter-num">03</div>
-            <h1 class="lc-chapter-title">Statystyki położenia.</h1>
+            <h1 class="lc-chapter-title">Statystyki położenia</h1>
           </div>
           <p class="lc-chapter-lead">Dwustu wyników nikt nie przeczyta jeden po drugim. Potrzebujemy jednej
                 liczby, która powie, gdzie leży typowa wartość. Średnia, mediana
@@ -7424,7 +7538,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
           <div class="lc-chapter-kicker">Rozdział 04 · Statystyka opisowa</div>
           <div class="lc-chapter-hero">
             <div class="lc-chapter-num">04</div>
-            <h1 class="lc-chapter-title">Statystyki rozrzutu.</h1>
+            <h1 class="lc-chapter-title">Statystyki rozrzutu</h1>
           </div>
           <p class="lc-chapter-lead">Średnia mówi, gdzie leży środek danych, ale milczy o tym, jak daleko
                 od niego leżą pojedyncze obserwacje. Dwa zbiory z tą samą średnią
@@ -9251,7 +9365,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
           <span class="lc-next-l">Dalej</span>
           <span class="lc-next-t">
             <span class="lc-next-num">05</span>
-            Kształt rozkładu
+            Skośność i kurtoza
           </span>
           <span class="lc-next-lead">dwa rozkłady z tą samą średnią i SD mogą mieć zupełnie inny kształt — asymetrię i ciężkość ogonów.</span>
         </a>
@@ -9262,7 +9376,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
           <div class="lc-chapter-kicker">Rozdział 05 · Statystyka opisowa</div>
           <div class="lc-chapter-hero">
             <div class="lc-chapter-num">05</div>
-            <h1 class="lc-chapter-title">Kształt rozkładu.</h1>
+            <h1 class="lc-chapter-title">Skośność i kurtoza</h1>
           </div>
           <p class="lc-chapter-lead">Dwa rozkłady mogą mieć tę samą średnią i to samo odchylenie
                 standardowe, a wyglądać zupełnie inaczej. Położenie i rozrzut
@@ -10453,7 +10567,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
           <div class="lc-chapter-kicker">Rozdział 06 · Statystyka opisowa</div>
           <div class="lc-chapter-hero">
             <div class="lc-chapter-num">06</div>
-            <h1 class="lc-chapter-title">Quiz.</h1>
+            <h1 class="lc-chapter-title">Quiz</h1>
           </div>
           <p class="lc-chapter-lead">Przeczytaj opis zmiennej i wybierz jej typ. Każde pytanie ma
                 cztery opcje — dokładnie jedną poprawną. Quiz losuje 15 pytań
@@ -10510,7 +10624,7 @@ html[data-lc-theme="halloween"] .lc-deko { display: block; }
           <div class="lc-chapter-kicker">Rozdział 07 · Statystyka opisowa</div>
           <div class="lc-chapter-hero">
             <div class="lc-chapter-num">07</div>
-            <h1 class="lc-chapter-title">Ćwiczenia.</h1>
+            <h1 class="lc-chapter-title">Ćwiczenia</h1>
           </div>
           <p class="lc-chapter-lead">Czas na praktykę — trzy bloki zadań w Jamovi: rozpoznawanie
                 typów zmiennych, dobór narzędzi, analiza prawdziwych danych.
@@ -13629,6 +13743,65 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
     document.addEventListener(type, queueConditionalPanels);
   });
   document.addEventListener('DOMContentLoaded', syncConditionalPanels);
+
+  // --- Odczyty (lc_readouts): bez osieroconego ostatniego odczytu ---
+  // Odczyty płyną w rzędzie i zawijają się, gdy brak miejsca; wtedy wypadało
+  // 3 + 1, 4 + 1 albo 2 + 1. Po zawinięciu stawiamy siatkę o liczbie kolumn
+  // dobranej do liczby odczytów: 4 → 2 × 2, 5 → 3 + 2, 6 → 3 × 2, 3 → jeden rząd.
+  // Jedna kolumna (zawinięcie po każdym odczycie) zostaje bez zmian.
+  function readItems(box) {
+    return Array.prototype.filter.call(box.querySelectorAll('.lc-read'), function(el) {
+      return el.offsetParent !== null && el.closest('.lc-reads') === box;
+    });
+  }
+  function balanceReads(box) {
+    box.classList.remove('is-balanced');
+    box.style.removeProperty('grid-template-columns');
+    var items = readItems(box);
+    var n = items.length;
+    if (n < 3) return;
+    var top0 = items[0].getBoundingClientRect().top;
+    var k = items.filter(function(el) { return Math.abs(el.getBoundingClientRect().top - top0) < 4; }).length;
+    if (k >= n || k < 2) return;
+    var rows = Math.ceil(n / k);
+    var cols = Math.ceil(n / rows);
+    if (n % cols === 1 && cols < n) cols += 1;
+    box.classList.add('is-balanced');
+    box.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
+  }
+  var readsQueue = [];
+  var readsQueued = false;
+  function queueReads(box) {
+    if (readsQueue.indexOf(box) < 0) readsQueue.push(box);
+    if (readsQueued) return;
+    readsQueued = true;
+    requestAnimationFrame(function() {
+      readsQueued = false;
+      var boxes = readsQueue; readsQueue = [];
+      boxes.forEach(balanceReads);
+    });
+  }
+  var readsResize = window.ResizeObserver ? new ResizeObserver(function(entries) {
+    entries.forEach(function(e) { queueReads(e.target); });
+  }) : null;
+  var readsChange = window.MutationObserver ? new MutationObserver(function(records) {
+    records.forEach(function(r) {
+      var box = (r.target.nodeType === 1 ? r.target : r.target.parentNode);
+      box = box && box.closest ? box.closest('.lc-reads') : null;
+      if (box) queueReads(box);
+    });
+  }) : null;
+  function initReads() {
+    document.querySelectorAll('.lc-reads').forEach(function(box) {
+      if (box.hasAttribute('data-lc-balance')) return;
+      box.setAttribute('data-lc-balance', '1');
+      if (readsResize) readsResize.observe(box);
+      if (readsChange) readsChange.observe(box, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+      queueReads(box);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', initReads);
+  window.addEventListener('load', initReads);
 })();</script>
 <script>/* ==========================================================================
    lc_drop_match — przypisywanie kart do pól przez przeciąganie i klawiaturę.
@@ -13913,15 +14086,27 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
+  // Pomiary w układzie CSS wzoru. getBoundingClientRect() podaje wymiary po
+  // powiększeniu (CSS zoom, np. tryb focus z lc_focus.js), a szerokości,
+  // marginesy i współrzędne ścieżek wpisujemy w px wewnątrz powiększonego
+  // elementu, gdzie zoom działa jeszcze raz. Dlatego każdy pomiar dzielimy
+  // przez bieżącą skalę wzoru (`scale`, ustawiana na początku draw()).
+  var scale = 1;
+  function rectOf(target) {
+    var r = target.getBoundingClientRect();
+    return { left: r.left / scale, right: r.right / scale, top: r.top / scale,
+      bottom: r.bottom / scale, width: r.width / scale, height: r.height / scale };
+  }
+
   // Prostokąt elementu razem z potomkami: przy ułamku MathJax zgłasza ramkę
   // bez mianownika, więc strzałka zaczynałaby się na nim.
   function fullRect(el) {
-    var r = el.getBoundingClientRect();
+    var r = rectOf(el);
     var box = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
     el.querySelectorAll('*').forEach(function(c) {
       // Puste elementy MathJaxa (rozpórki) sięgają daleko poza znaki: pomijamy.
       if (c.children.length || !c.textContent.trim()) return;
-      var cr = c.getBoundingClientRect();
+      var cr = rectOf(c);
       if (!cr.width || !cr.height) return;
       box.left = Math.min(box.left, cr.left); box.right = Math.max(box.right, cr.right);
       box.top = Math.min(box.top, cr.top); box.bottom = Math.max(box.bottom, cr.bottom);
@@ -13983,7 +14168,7 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
   // możliwie pod swoją częścią, więc proste strzałki są prawie pionowe.
   // w: szerokości opisów zmierzone w układzie domyślnym (szerokość tekstu).
   function placeRow(row, notes, parts, w) {
-    var rr = row.getBoundingClientRect();
+    var rr = rectOf(row);
     var em = parseFloat(getComputedStyle(row).fontSize);
     var targets = parts.map(function(pr) {
       return pr ? pr.left + pr.width / 2 - rr.left : rr.width / 2;
@@ -13999,7 +14184,7 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
     notes.forEach(function(note, i) {
       var pr = parts[i];
       if (!pr) return;
-      var nr = note.getBoundingClientRect();
+      var nr = rectOf(note);
       var x1 = pr.left + pr.width / 2 - br.left;
       var y1 = (dir > 0 ? pr.bottom : pr.top) - br.top + 5 * dir;
       var x2 = nr.left + nr.width / 2 - br.left;
@@ -14011,9 +14196,9 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
   // Opisy na prawo od wzoru, każdy na wysokości swojej części.
   function drawRight(box, svg, notes, parts, br) {
     var col = box.querySelector('.lc-fa-notes:not(.lc-fa-above)');
-    var cr = col.getBoundingClientRect();
+    var cr = rectOf(col);
     var em = parseFloat(getComputedStyle(col).fontSize);
-    var sizes = notes.map(function(n) { return n.getBoundingClientRect().height; });
+    var sizes = notes.map(function(n) { return rectOf(n).height; });
     var targets = parts.map(function(pr) {
       return pr ? pr.top + pr.height / 2 - cr.top : 0;
     });
@@ -14025,7 +14210,7 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
     notes.forEach(function(note, i) {
       var pr = parts[i];
       if (!pr) return;
-      var nr = note.getBoundingClientRect();
+      var nr = rectOf(note);
       addArrow(svg, pr.right - br.left + 6, pr.top + pr.height / 2 - br.top,
         nr.left - br.left - 6, nr.top + nr.height / 2 - br.top,
         'var(--fa-' + note.getAttribute('data-k') + ')');
@@ -14038,8 +14223,11 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
     if (!svg || !notes.length) return;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    var br = box.getBoundingClientRect();
-    if (!br.width) return;
+    // Skala: szerokość na ekranie do szerokości w układzie CSS elementu.
+    var raw = box.getBoundingClientRect();
+    if (!raw.width || !box.offsetWidth) return;
+    scale = raw.width / box.offsetWidth;
+    var br = rectOf(box);
 
     // Najpierw układ domyślny, z niego rozmiary i decyzja o zawijaniu.
     box.classList.remove('is-placed');
@@ -14051,14 +14239,21 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
     var wrapped;
     if (right) {
       // Wąski ekran: CSS stawia kolumnę opisów pod wzorem.
-      var tr = box.querySelector('.lc-fa-tex').getBoundingClientRect();
-      wrapped = rows[0].getBoundingClientRect().top >= tr.bottom - 2;
+      var tr = rectOf(box.querySelector('.lc-fa-tex'));
+      wrapped = rectOf(rows[0]).top >= tr.bottom - 2;
     } else {
       // Któryś rząd opisów zawinięty: strzałki by je przecinały.
       wrapped = rows.some(function(r) {
         var ns = Array.prototype.slice.call(r.querySelectorAll('.lc-fa-note'));
         return ns.some(function(n) { return Math.abs(n.offsetTop - ns[0].offsetTop) > 2; });
       });
+    }
+    // Wzór w kawałkach złamany na kilka linii: strzałki przecinałyby sąsiedni wiersz wzoru.
+    if (!wrapped) {
+      var chunks = box.querySelectorAll('.lc-fa-chunk');
+      for (var c = 1; c < chunks.length; c++) {
+        if (chunks[c].offsetLeft <= chunks[c - 1].offsetLeft) { wrapped = true; break; }
+      }
     }
     box.classList.toggle('is-wrapped', wrapped);
     if (wrapped) return;
@@ -14070,7 +14265,7 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
       return Array.prototype.map.call(r.querySelectorAll('.lc-fa-note'), function(n) {
         var range = document.createRange();
         range.selectNodeContents(n);
-        return Math.min(Math.ceil(range.getBoundingClientRect().width) + 2, 10.5 * em);
+        return Math.min(Math.ceil(rectOf(range).width) + 2, 10.5 * em);
       });
     });
     box.classList.add('is-placed');
@@ -14087,15 +14282,27 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
     // Najpierw ułożenie wszystkich rzędów (zmienia wysokości i przesuwa wzór),
     // dopiero potem pomiar części i strzałki.
     rows.forEach(function(r, i) { placeRow(r, noteSets[i], partsOf(noteSets[i]), widths[i]); });
-    br = box.getBoundingClientRect();
+    br = rectOf(box);
     rows.forEach(function(r, i) {
       linkRow(svg, noteSets[i], partsOf(noteSets[i]), br,
         r.classList.contains('lc-fa-above') ? -1 : 1);
     });
   }
 
+  // Rysowanie zmienia wysokość obserwowanego pudełka, więc odkładamy je do
+  // następnej klatki; wywołane wprost w obserwatorze daje błąd „ResizeObserver loop”.
+  var queued = [], frame = null;
   var observer = window.ResizeObserver ? new ResizeObserver(function(entries) {
-    entries.forEach(function(e) { draw(e.target); });
+    entries.forEach(function(e) {
+      if (queued.indexOf(e.target) < 0) queued.push(e.target);
+    });
+    if (frame !== null) return;
+    frame = requestAnimationFrame(function() {
+      var boxes = queued;
+      queued = [];
+      frame = null;
+      boxes.forEach(draw);
+    });
   }) : null;
 
   function init() {
@@ -14123,6 +14330,15 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
   });
   window.addEventListener('resize', function() {
     document.querySelectorAll('.lc-fa').forEach(draw);
+  });
+  // Tryb focus (lc_focus.js) zmienia skalę wzoru bez zmiany jego rozmiaru
+  // w CSS, więc ResizeObserver tego nie widzi: rysujemy po otwarciu
+  // i zamknięciu powiększenia.
+  document.addEventListener('lc-focus-change', function(e) {
+    var el = e.target;
+    if (!el || !el.querySelectorAll) return;
+    if (el.matches('.lc-fa')) draw(el);
+    el.querySelectorAll('.lc-fa').forEach(draw);
   });
 })();</script>
 <script>// Quiz kafelkowy (lc_tile_quiz() w lecture_layout.R): losuje n pytań z puli,
@@ -14844,6 +15060,295 @@ $(function(){"use strict";var t=function(t){return(t||"ui-id")+"-"+Math.floor(1e
 
     scan(true);
   }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();</script>
+<script>// ============================================================================
+// Tryb focus: powiększenie elementu na cały ekran (pod rzutnik)
+// ============================================================================
+// Kliknięcie definicji, zasady albo wzoru numerowanego, albo przycisk
+// „Powiększ” w rogu panelu (scena, punkt stop, ćwiczenie, rycina) pokazuje
+// ten element na środku ekranu, powiększony tak, by wypełnił ekran. Esc,
+// kliknięcie tła albo przycisk „Zamknij” wraca do tekstu.
+//
+// Element zostaje w swoim miejscu w dokumencie (nie jest klonowany ani
+// przenoszony), więc stan widgetu, wykresy i obsługa zdarzeń działają dalej.
+// Na czas powiększenia wchodzi do warstwy górnej przeglądarki (popover),
+// a powiększa go CSS `zoom` liczony z rozmiaru ekranu: układ widgetu jest ten
+// sam co w tekście, tylko większy. Miejsce w tekście trzyma pusty element
+// o tej samej wysokości, więc strona pod spodem nie przeskakuje.
+//
+// Tylko desktop: mysz (pointer: fine, hover) i ekran od 1024 px. Na telefonie
+// i tablecie nie ma przycisków ani wskazówek, a kliknięcie nic nie robi.
+// Style: sekcja „Tryb focus” w shared_styles.css.
+//
+// Elementy do powiększenia (zewnętrzny wygrywa, gdy jeden leży w drugim):
+//   .lc-figure-panel            panele: sceny, punkty stop, ćwiczenia, ryciny
+//   .lc-stepper                 widget krokowy poza panelem
+//   .lc-note[data-lc-anchor^="def-"]  definicje numerowane
+//   .lc-note-rule               „Zasada”
+//   [data-lc-formula]           wzory numerowane
+//   [data-lc-focus]             dowolny inny element (opt-in w kursie)
+// Panele i widgety krokowe otwiera tylko przycisk (wewnątrz są kontrolki);
+// notki i wzory także kliknięcie w dowolne miejsce poza linkiem i przyciskiem.
+(function () {
+  "use strict";
+
+  var PANEL = ".lc-figure-panel, .lc-stepper";
+  var TEXT = '.lc-note[data-lc-anchor^="def-"], .lc-note-rule, [data-lc-formula], [data-lc-focus]';
+  var TARGET = PANEL + ", " + TEXT;
+  // Tu nie powiększamy: szuflada pojęć, jej źródło, okienka podglądu.
+  var SKIP = ".lc-drawer, .lc-drawer-src, .lc-dpop, .lc-focus-ph";
+  // Kontrolki w notce lub wzorze. Wzory MathJax mają tabindex="0" (menu
+  // MathJaxa), ale nie są kontrolką: kliknięcie wzoru też go powiększa.
+  var INTERACTIVE = "a, button, input, select, textarea, label, summary, details, " +
+    "[role='button'], [tabindex]:not([tabindex='-1']):not(.MathJax_SVG):not(.MathJax):not(mjx-container), .lc-ref";
+  var MAX_ZOOM = 3.2;
+  var desktop = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)");
+
+  var active = null;   // { el, ph, button, prevFocus, hadTabindex }
+
+  function isTarget(el) {
+    if (!el.matches(TARGET) || el.closest(SKIP)) return false;
+    // Tylko najbardziej zewnętrzny cel: wzór w panelu powiększamy z panelem.
+    var parent = el.parentElement && el.parentElement.closest(TARGET);
+    return !parent || !!parent.closest(SKIP);
+  }
+
+  function makeButton() {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "lc-focus-btn";
+    b.setAttribute("data-lc-focus-btn", "");
+    setButtonState(b, false);
+    b.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path class="lc-focus-ico-open" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path>' +
+      '<path class="lc-focus-ico-close" d="M6 6l12 12M18 6L6 18"></path></svg>';
+    return b;
+  }
+
+  function setButtonState(b, open) {
+    var label = open ? "Zamknij powiększenie (Esc)" : "Powiększ na cały ekran";
+    b.setAttribute("aria-label", label);
+    b.setAttribute("title", label);
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  // Przyciski dokładamy raz, przy starcie i po zmianie trybu na desktopowy.
+  // Bez desktopu nie ma przycisków ani klas wskazówek w DOM.
+  function decorate() {
+    if (!desktop.matches) return;
+    document.querySelectorAll(TARGET).forEach(function (el) {
+      if (el.hasAttribute("data-lc-focusable") || !isTarget(el)) return;
+      el.setAttribute("data-lc-focusable", el.matches(PANEL) ? "panel" : "text");
+      el.appendChild(makeButton());
+    });
+  }
+
+  // Zmiana skali elementu bez zmiany jego rozmiaru w CSS: ResizeObserver jej
+  // nie widzi, więc rysunki liczone z pomiarów (strzałki wzorów
+  // w lc_formula.js) dostają zdarzenie, by narysować się od nowa.
+  function notify(el) {
+    var ev;
+    try { ev = new CustomEvent("lc-focus-change", { bubbles: true }); }
+    catch (e) { ev = document.createEvent("Event"); ev.initEvent("lc-focus-change", true, false); }
+    el.dispatchEvent(ev);
+  }
+
+  function availableBox() {
+    var pad = Math.max(24, Math.min(window.innerWidth, window.innerHeight) * 0.04);
+    return { w: window.innerWidth - 2 * pad, h: window.innerHeight - 2 * pad };
+  }
+
+  // Skala: element wypełnia ekran wzdłuż ciaśniejszego wymiaru. Notka
+  // może przy tym dostać węższą kolumnę (krótsze wiersze, więcej
+  // wierszy), jeśli to daje większe litery. Gdy nawet w skali 1 element nie
+  // mieści się w pionie, przewija się w środku.
+  function zoomFor(el, box) {
+    var w = el.offsetWidth, h = el.offsetHeight;
+    if (el.scrollWidth > el.clientWidth + 1) return 0;   // treść się nie mieści
+    return Math.min(box.w / w, box.h / h, MAX_ZOOM);
+  }
+
+  function fit() {
+    if (!active) return;
+    var el = active.el, box = availableBox();
+    el.style.setProperty("--lc-focus-zoom", "1");
+    el.style.removeProperty("--lc-focus-max-h");
+    el.classList.remove("lc-focus-scroll");
+    var widths = [active.width];
+    // Węższa kolumna tylko dla notek: wzór ze znacznikami (lc_formula.js)
+    // układa opisy pod szerokość, którą miał przy ostatnim rysowaniu.
+    if (el.matches(".lc-note")) {
+      [0.85, 0.72, 0.6].forEach(function (f) {
+        if (active.width * f >= 420) widths.push(Math.round(active.width * f));
+      });
+    }
+    var best = { zoom: -1, width: active.width };
+    widths.forEach(function (w) {
+      el.style.setProperty("--lc-focus-w", w + "px");
+      var z = zoomFor(el, box);
+      if (z > best.zoom + 0.02) best = { zoom: z, width: w };
+    });
+    el.style.setProperty("--lc-focus-w", best.width + "px");
+    var zoom = best.zoom;
+    if (!(zoom > 1)) {
+      zoom = Math.min(1, box.w / el.offsetWidth);
+      el.style.setProperty("--lc-focus-max-h", Math.floor(box.h / zoom) + "px");
+      el.classList.add("lc-focus-scroll");
+    }
+    el.style.setProperty("--lc-focus-zoom", String(Math.round(zoom * 1000) / 1000));
+    notify(el);
+  }
+
+  function open(el) {
+    if (active) close();
+    if (!desktop.matches) return;
+    var cs = getComputedStyle(el);
+    var ph = document.createElement("div");
+    ph.className = "lc-focus-ph";
+    ph.setAttribute("aria-hidden", "true");
+    ph.style.height = el.offsetHeight + "px";
+    ph.style.marginTop = cs.marginTop;
+    ph.style.marginBottom = cs.marginBottom;
+    el.parentNode.insertBefore(ph, el);
+
+    active = {
+      el: el, ph: ph,
+      button: el.querySelector(":scope > [data-lc-focus-btn]"),
+      prevFocus: document.activeElement,
+      hadTabindex: el.hasAttribute("tabindex"),
+      width: Math.round(el.getBoundingClientRect().width)
+    };
+    el.style.setProperty("--lc-focus-w", active.width + "px");
+    el.classList.add("lc-focus-on");
+    el.setAttribute("role", el.getAttribute("role") || "dialog");
+    el.setAttribute("aria-modal", "true");
+    if (!active.hadTabindex) el.setAttribute("tabindex", "-1");
+    // Warstwa górna: element nad wszystkim, niezależnie od przodków
+    // (overflow, transform, z-index). Starsze przeglądarki: position: fixed.
+    if (typeof el.showPopover === "function") {
+      el.setAttribute("popover", "manual");
+      try { el.showPopover(); } catch (e) { /* zostaje position: fixed */ }
+    }
+    document.documentElement.classList.add("lc-focus-open");
+    if (active.button) setButtonState(active.button, true);
+    fit();
+    el.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (!active) return;
+    var a = active;
+    active = null;
+    var el = a.el;
+    if (el.hasAttribute("popover")) {
+      try { el.hidePopover(); } catch (e) { /* już ukryty */ }
+      el.removeAttribute("popover");
+    }
+    el.classList.remove("lc-focus-on", "lc-focus-scroll");
+    if (el.getAttribute("role") === "dialog") el.removeAttribute("role");
+    el.removeAttribute("aria-modal");
+    if (!a.hadTabindex) el.removeAttribute("tabindex");
+    ["--lc-focus-w", "--lc-focus-zoom", "--lc-focus-max-h"].forEach(function (p) {
+      el.style.removeProperty(p);
+    });
+    a.ph.remove();
+    notify(el);
+    document.documentElement.classList.remove("lc-focus-open");
+    if (a.button) setButtonState(a.button, false);
+    // Fokus z wnętrza elementu (np. kliknięty wzór MathJaxa) wraca na przycisk,
+    // żeby wzór w tekście nie dostał obwódki.
+    var back = a.prevFocus && document.contains(a.prevFocus) && a.prevFocus !== document.body &&
+      !el.contains(a.prevFocus) ? a.prevFocus : a.button;
+    if (back && typeof back.focus === "function") back.focus({ preventScroll: true });
+  }
+
+  function insideRect(el, x, y) {
+    var r = el.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  }
+
+  // Faza przechwytywania: kliknięcie tła nie może trafić do strony pod spodem.
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest("[data-lc-focus-btn]");
+    if (active) {
+      if (btn && active.el.contains(btn)) {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      // Tło: poza elementem albo na jego ::backdrop (cel = sam element).
+      if (!active.el.contains(e.target) || !insideRect(active.el, e.clientX, e.clientY)) {
+        e.preventDefault(); e.stopPropagation(); close(); return;
+      }
+      // Notkę i wzór zamyka też kliknięcie w treść (bez kontrolek w środku).
+      if (active.el.getAttribute("data-lc-focusable") === "text" &&
+          !e.target.closest(INTERACTIVE) && !hasSelection()) {
+        close();
+      }
+      return;
+    }
+    if (!desktop.matches) return;
+    if (btn) {
+      var host = btn.parentElement;
+      if (host && host.hasAttribute("data-lc-focusable")) {
+        e.preventDefault(); e.stopPropagation(); open(host);
+      }
+      return;
+    }
+    var target = e.target.closest && e.target.closest('[data-lc-focusable="text"]');
+    if (!target || e.target.closest(INTERACTIVE) || hasSelection()) return;
+    open(target);
+  }, true);
+
+  // Zaznaczanie tekstu myszą nie powinno otwierać powiększenia.
+  function hasSelection() {
+    var s = window.getSelection && window.getSelection();
+    return !!(s && !s.isCollapsed && String(s).trim());
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (!active || e.key !== "Escape") return;
+    e.preventDefault();
+    e.stopPropagation();
+    close();
+  }, true);
+
+  var resizeFrame = null;
+  window.addEventListener("resize", function () {
+    if (!active || resizeFrame !== null) return;
+    resizeFrame = requestAnimationFrame(function () { resizeFrame = null; fit(); });
+  });
+
+  // Zmiana okna na wąskie (albo podłączenie ekranu dotykowego) wyłącza tryb.
+  function onModeChange() {
+    if (!desktop.matches) close(); else decorate();
+  }
+  if (desktop.addEventListener) desktop.addEventListener("change", onModeChange);
+  else if (desktop.addListener) desktop.addListener(onModeChange);
+
+  // Treść dokładana później (np. warianty, kroki) dostaje przyciski po
+  // chwili spokoju w DOM; animacje wykresów nie wywołują przeglądu co klatkę.
+  var pending = null;
+  function schedule() {
+    if (pending !== null) clearTimeout(pending);
+    pending = setTimeout(function () { pending = null; decorate(); }, 300);
+  }
+
+  function start() {
+    decorate();
+    if (window.MutationObserver) {
+      new MutationObserver(function (records) {
+        for (var i = 0; i < records.length; i++) {
+          if (records[i].addedNodes.length) { schedule(); return; }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  window.lcFocus = { open: open, close: close };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
