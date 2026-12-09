@@ -1,6 +1,6 @@
 # Wykład 08 — kolejka zatwierdzania prototypów
 
-Stan: 9 grudnia 2026 (rozdział 1 rozstrzygnięty, rozdział 2 przyjęty, rozdział 3 wdrożony do obejrzenia, rozdziały 4–7 czekają). Opis i uzasadnienie w
+Stan: 9 grudnia 2026 (rozdział 1 rozstrzygnięty, rozdziały 2 i 3 przyjęte, dawny rozdział 4 podzielony na dwa i wdrożony do obejrzenia, pozostałe czekają). Opis i uzasadnienie w
 [PUNKTY-STOP-PROPOZYCJA.md](PUNKTY-STOP-PROPOZYCJA.md).
 
 Oglądanie (z katalogu repo, osobny port, bez restartu huba):
@@ -45,7 +45,7 @@ rozdziału 2.
 Tekst rozdziału 2: wstęp w jednym akapicie, ramka „Dane Bananpolu” przed pierwszą
 sekcją, zdanie o minimalnym zbiorze przekrojów skrócone.
 
-## Rozdział 3: wdrożony 9 grudnia 2026, do obejrzenia
+## Decyzje: rozdział 3, 9 grudnia 2026
 
 | Punkt | Stan |
 |---|---|
@@ -58,29 +58,39 @@ sekcją, zdanie o minimalnym zbiorze przekrojów skrócone.
 Tekst rozdziału 3: uwaga o rezerwie oczekującej przeniesiona pod definicję 8.4;
 ostatnia sekcja nazywa się „Porównanie układu szeregowego i równoległego”.
 
-## Inwentarz: rozdziały 4–7, do decyzji
+## Rozdziały 4 i 5: wdrożone 9 grudnia 2026, do obejrzenia
+
+Dawny rozdział 4 „Układ mieszany i funkcja struktury” jest podzielony na
+„Układ mieszany i systemowa R(t)” (rozdział 4) oraz „Funkcja struktury i system
+koherentny” (rozdział 5). Dalsze rozdziały mają numery o jeden wyższe.
+
+| Punkt | Stan |
+|---|---|
+| P10 „Zwijanie schematu” | bez złotej plakietki; otwiera sekcję o redukcji; zastąpił panel kroków bez obrazu |
+| P11A „System pod najsłabszym szeregiem” | bez złotej plakietki; stoi przed wzorami 8.5 i 8.6; zastąpił widget „Czas” (rycina `s8m_time` usunięta) |
+| P11B „Ile daje druga gałąź” | usunięty (obiekt `s8p_11b_ui`, rycina `s8_przewaga`); puenta została w akapicie pod P11A |
+| Panel „Osiem stanów układu mieszanego” | nowy: kafle P12 bez prawdopodobieństw na otwarcie rozdziału 5 (`s8p_12_open_ui`) |
+| P12 „Tabela stanów jako osiem schematów” | bez złotej plakietki; stoi przed przykładem 8.7; nawias stanów to (x_C, x_A, x_B), jak kolejność bloków na schemacie |
+| P13 „Między szeregiem a układem równoległym” | bez złotej plakietki; po oszacowaniu 8.9 |
+| P14 „Naprawa, która gasi system” | bez złotej plakietki |
+| P20 „k z n” | bez złotej plakietki; sekcja „Układ k z n” przeniesiona z rozdziału o redundancji na koniec rozdziału 5 |
+
+## Inwentarz: pozostałe rozdziały, do decyzji
 
 | Rozdz. | Prototyp | Rodzaj | Plik | Decyzja do podjęcia |
 |---|---|---|---|---|
-| 4 | P10 „Zwijanie schematu” | pojęcie (kadry) | rd | zastępuje kroki redukcji bez obrazu |
-| 4 | P11A „System pod najsłabszym szeregiem” | piaskownica | re | P11A czy P11B (jedna puenta); zastępuje widget „Czas” |
-| 4 | P11B „Ile daje druga gałąź” | piaskownica | re | jak wyżej |
-| 4 | P12 „Tabela stanów jako osiem schematów” | pojęcie | rb | przyjąć / odrzucić |
-| 4 | P13 „Między szeregiem a układem równoległym” | galeria | rb | osobno czy jako przełącznik w P12 |
-| 4 | P14 „Naprawa, która gasi system” | przypadek brzegowy | rb | przyjąć / odrzucić |
-| 5 | P15 „Jedna rozdzielnica” | scena | rd | przyjąć / odrzucić; stoi na otwarciu rozdziału |
-| 5 | P16A „Ile zostaje z obietnicy 0.996” | piaskownica | rf | P16A (linia) czy P16B (skład ryzyka); zastępuje widget „Zależność” |
-| 5 | P16B „Z czego składa się ryzyko” | piaskownica | rf | jak wyżej |
-| 5 | P17 „β: awarie własne i wspólne” | piaskownica | rf | przyjąć / odrzucić |
-| 6 | P18 „Czwarty wentylator” | scena | rd | przyjąć / odrzucić; stoi na otwarciu rozdziału |
-| 6 | P19A „Krzywa nasycenia z sufitem” | piaskownica | rg | P19A (oś liniowa) czy P19B (logarytmiczna); zastępuje widget „Trade-off” |
-| 6 | P19B „Ryzyko gałąź po gałęzi” | piaskownica | rg | jak wyżej |
-| 6 | P20 „k z n: od układu równoległego do szeregu” | galeria | rb | przyjąć / odrzucić |
-| 6 | P21 „Trzy kopie, jedna serwerownia” | scena | rc | przyjąć / odrzucić |
-| 6 | P22 „Kiedy element rozstrzyga?” | galeria | rc | przyjąć / odrzucić |
-| 6 | P23 „Ta sama poprawa, trzy miejsca” | piaskownica | rg | zastępuje panel „Porównanie” |
-| 7 | P24A „Pięć kroków na jednym schemacie” | domknięcie (kadry) | rd | P24A, P24B albo oba |
-| 7 | P24B „Pięć kroków i ich wyniki” | domknięcie | rd | jak wyżej |
+| 6 | P15 „Jedna rozdzielnica” | scena | rd | przyjąć / odrzucić; stoi na otwarciu rozdziału |
+| 6 | P16A „Ile zostaje z obietnicy 0.996” | piaskownica | rf | P16A (linia) czy P16B (skład ryzyka); zastępuje widget „Zależność” |
+| 6 | P16B „Z czego składa się ryzyko” | piaskownica | rf | jak wyżej |
+| 6 | P17 „β: awarie własne i wspólne” | piaskownica | rf | przyjąć / odrzucić |
+| 7 | P18 „Czwarty wentylator” | scena | rd | przyjąć / odrzucić; stoi na otwarciu rozdziału |
+| 7 | P19A „Krzywa nasycenia z sufitem” | piaskownica | rg | P19A (oś liniowa) czy P19B (logarytmiczna); zastępuje widget „Trade-off” |
+| 7 | P19B „Ryzyko gałąź po gałęzi” | piaskownica | rg | jak wyżej |
+| 7 | P21 „Trzy kopie, jedna serwerownia” | scena | rc | przyjąć / odrzucić |
+| 7 | P22 „Kiedy element rozstrzyga?” | galeria | rc | przyjąć / odrzucić |
+| 7 | P23 „Ta sama poprawa, trzy miejsca” | piaskownica | rg | zastępuje panel „Porównanie” |
+| 8 | P24A „Pięć kroków na jednym schemacie” | domknięcie (kadry) | rd | P24A, P24B albo oba |
+| 8 | P24B „Pięć kroków i ich wyniki” | domknięcie | rd | jak wyżej |
 
 Pliki: `modules/stop_proto_<plik>.R` i `modules/proto_<plik>.js` (grupy rb,
 rc i rd nie mają własnego JS); wspólne narzędzia w `modules/stop_proto_common.R`

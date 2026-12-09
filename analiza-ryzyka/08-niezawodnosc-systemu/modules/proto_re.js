@@ -3,7 +3,6 @@
 //
 //   s8_architektury — Piaskownica „Te same R, dwa systemy” (P9B): elementy, szereg i układ równoległy.
 //   s8_czas         — Piaskownica „System pod najsłabszym szeregiem” (P11A): wentylatory A, B i sterownik C.
-//   s8_przewaga     — Piaskownica „Ile daje druga gałąź” (P11B): ryzyko bloku wentylatorów z drugą gałęzią.
 (function () {
   "use strict";
   var C = window.lcCharts, S = window.lcSF, Z = window.lcS8;
@@ -98,40 +97,6 @@
         S.setValue(root, "rb", U.fmtP(rb(t)));
         S.setValue(root, "rc", U.fmtP(rc(t)));
         S.setValue(root, "rs", U.fmtP(rsys(t)));
-      }
-    },
-
-    // P11B — ile daje druga gałąź: ryzyko wentylatora A i bloku A/B w czasie.
-    s8_przewaga: {
-      draw: function (v, P, k, state, vals) {
-        var t = Number(vals.s8p11b_t);
-        state.t = t;
-        var single = 1 - ra(t), pair = (1 - ra(t)) * (1 - rb(t));
-        var b = 3000, step = 50;
-        return {
-          x: [0, b], y: [0, 1], xLabelEvery: 500,
-          layers: [
-            { type: "line", data: curve(function (x) { return 1 - ra(x); }, 0, b, step), color: P.secondary, width: 2.2, dash: [5, 4] },
-            { type: "line", data: curve(function (x) { return (1 - ra(x)) * (1 - rb(x)); }, 0, b, step), color: P.accent, width: 3 },
-            { type: "segment", from: [t, pair], to: [t, single], color: P.szalwia, width: 4 },
-            { type: "vline", x: t, color: P.ink, width: 1.5, dash: "dashed" },
-            dot(t, single, P.secondary, 8),
-            dot(t, pair, P.accent, 8)
-          ],
-          legend: [
-            { text: "sam wentylator A", color: P.secondary, dash: true },
-            { text: "wentylatory A i B równolegle", color: P.accent },
-            { text: "ryzyko usunięte przez drugą gałąź", color: P.szalwia, box: true }
-          ],
-          xName: "Czas (h)", yName: "Ryzyko bloku wentylatorów",
-          aria: "Ryzyko wentylatora A " + U.fmt(single, 3) + ", bloku A i B " + U.fmtP(pair) + " przy t = " + t + " h."
-        };
-      },
-      update: function (root, state) {
-        var t = state.t;
-        S.setValue(root, "risk_a", U.fmtP(1 - ra(t)));
-        S.setValue(root, "risk_ab", U.fmtP((1 - ra(t)) * (1 - rb(t))));
-        S.setValue(root, "mult", U.fmt(1 - rb(t), 3));
       }
     }
   });

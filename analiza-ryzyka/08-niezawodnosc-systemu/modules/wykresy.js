@@ -3,7 +3,6 @@
 // window.lcRisk (R/risk_figures.js). Przedrostek s8m_ odróżnia je od rycin
 // prototypów punktów stop (modules/proto_*.js).
 //
-//   s8m_time         — R(t) trzech elementów i systemu mieszanego
 //   s8m_common       — Wspólna przyczyna obniża niezawodność redundancji (odczyt udziału z R)
 //   s8m_redundancy   — R układu równoległego względem liczby gałęzi
 //   s8m_improvement  — Wzrost R szeregu po poprawie jednego elementu (liczby z R)
@@ -37,29 +36,6 @@
   // Słupki kategorii o szerokości w wokół pozycji 1, 2, 3…
   function bars(values, w) { return values.map(function (y, i) { return [i + 1 - w / 2, i + 1 + w / 2, y]; }); }
   function labels(names) { var out = {}; names.forEach(function (n, i) { out[i + 1] = n; }); return out; }
-
-  figures.s8m_time = {
-    draw: function (v, P) {
-      var t = Number(v), cat = R.cat(4);
-      // System w akcencie i grubszą linią; kolejność jak w dawnej legendzie.
-      var parts = [["Sterownik", "c", P.secondary, 2], ["System", "system", P.accent, 3.6],
-                   ["Wentylator A", "a", cat[2], 2], ["Wentylator B", "b", cat[3], 2]];
-      var layers = parts.map(function (p) {
-        return { type: "line", data: R.curve(function (x) { return timeValues(x)[p[1]]; }, 0, 3000, 400), color: p[2], width: p[3] };
-      });
-      layers.push({ type: "vline", x: t, color: P.ref, width: 1.4, dash: DASH });
-      var now = timeValues(t);
-      parts.forEach(function (p) { layers.push({ type: "point", x: t, y: now[p[1]], color: p[2], size: 11 }); });
-      return { x: [0, 3000], y: [0, 1], layers: layers,
-        legend: parts.map(function (p) { return { color: p[2], text: p[0] }; }),
-        xName: "Czas (h)", yName: "R(t)", aria: "Krzywe niezawodności trzech elementów i systemu mieszanego." };
-    },
-    update: function (el, state, v) {
-      var now = timeValues(Number(v));
-      S.setValue(el, "time_a", R.fmtP(now.a)); S.setValue(el, "time_b", R.fmtP(now.b));
-      S.setValue(el, "time_c", R.fmtP(now.c)); S.setValue(el, "time_sys", R.fmtP(now.system));
-    }
-  };
 
   figures.s8m_common = {
     draw: function (v, P, k, state) {

@@ -29,7 +29,7 @@ testthat::test_that("wykład 08: prototypy punktów stop są wpięte i działaj�
 
   # Każdy punkt stoi raz (P1 po głosowaniu; P2B odrzucony).
   expected <- c("P1", "P2A", "P3", "P4A", "P5A", "P6", "P7", "P8", "P9B",
-    "P10", "P11A", "P11B", "P12", "P13", "P14", "P15", "P16A", "P16B", "P17", "P18", "P19A", "P19B",
+    "P10", "P11A", "P12", "P13", "P14", "P15", "P16A", "P16B", "P17", "P18", "P19A", "P19B",
     "P20", "P21", "P22", "P23", "P24A", "P24B")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
@@ -51,9 +51,9 @@ testthat::test_that("wykład 08: prototypy punktów stop są wpięte i działaj�
     }
   }
   testthat::expect_setequal(res$figs, c("s8_lancuch", "s8_architektury", "s8_czas",
-    "s8_przewaga", "s8_wspolna", "s8_sklad", "s8_beta", "s8_galezie", "s8_galezie_log", "s8_poprawa",
-    # Cztery główne wykresy wykładu (dawniej ggplot na serwerze): modules/wykresy.js.
-    "s8m_time", "s8m_common", "s8m_redundancy", "s8m_improvement"))
+    "s8_wspolna", "s8_sklad", "s8_beta", "s8_galezie", "s8_galezie_log", "s8_poprawa",
+    # Trzy główne wykresy wykładu (dawniej ggplot na serwerze): modules/wykresy.js.
+    "s8m_common", "s8m_redundancy", "s8m_improvement"))
   testthat::expect_equal(anyDuplicated(res$ids), 0L)
 
   # Liczby na obrazach zgadzają się z tekstem wykładu.

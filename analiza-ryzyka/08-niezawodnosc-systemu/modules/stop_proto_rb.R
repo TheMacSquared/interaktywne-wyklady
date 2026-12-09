@@ -89,31 +89,36 @@ s8p_8_ui <- s8p_views_ui("P8", "galeria", "Cztery stany, jedna przegrana",
 # P12 i P13 — UKŁAD MIESZANY NA KAFLACH (przykład 8.7, oszacowanie 8.9)
 # ============================================================================
 
-# Bloki: 1 = A, 2 = B, 3 = C; napis stanu w kolejności (x_A, x_B, x_C) jak w przykładzie 8.7.
-s8p12_r <- c(s8p_r_a, s8p_r_b, s8p_r_c)
-s8p12_lab <- c("A", "B", "C")
+# Bloki: 1 = C, 2 = A, 3 = B; napis stanu w kolejności (x_C, x_A, x_B), jak na schemacie i w przykładzie 8.7.
+s8p12_r <- c(s8p_r_c, s8p_r_a, s8p_r_b)
+s8p12_lab <- c("C", "A", "B")
 s8p12_prob <- s8pb_probs(s8pb_st3, s8p12_r)
 s8p12_structs <- list(
-  series = list(stages = list(3, 1, 2), name = "szeregowy"),
-  mixed = list(stages = list(3, c(1, 2)), name = "mieszany"),
-  parallel = list(stages = list(c(3, 1, 2)), name = "równoległy")
+  series = list(stages = list(1, 2, 3), name = "szeregowy"),
+  mixed = list(stages = list(1, c(2, 3)), name = "mieszany"),
+  parallel = list(stages = list(c(1, 2, 3)), name = "równoległy")
 )
 s8p12_lit <- function(key) apply(s8pb_st3, 1, function(up) s8p_rbd_works(s8p12_structs[[key]]$stages, up))
 s8p12_r_of <- function(key) sum(s8p12_prob[s8p12_lit(key)])
-s8p12_svg <- function(key) {
+s8p12_svg <- function(key, probs = s8p12_prob) {
   st <- s8p12_structs[[key]]; lit <- s8p12_lit(key)
   s8p_svg(800, s8pb_height(8),
-    sprintf("Osiem stanów elementów A, B, C dla układu: %s. Lampka świeci w %d kaflach, suma ich prawdopodobieństw to %s.",
+    sprintf("Osiem stanów elementów C, A, B dla układu: %s. Lampka świeci w %d kaflach, suma ich prawdopodobieństw to %s.",
       st$name, sum(lit), s8p_num(sum(s8p12_prob[lit]), 5)),
     s8pb_tiles(s8pb_st3, lit, function(cx, y, up) s8pb_mini(cx, y, st$stages, s8p12_lab, up,
-      scale = if (key == "parallel") .7 else .72), probs = s8p12_prob))
+      scale = if (key == "parallel") .7 else .72), probs = probs))
 }
 
 s8p_12_ui <- s8p_panel("P12", "pojęcie", "Tabela stanów jako osiem schematów", s8p_css,
   s8p12_svg("mixed"),
-  tags$p(class = "s8p-caption", "Sterownik C (0.98) w szeregu z wentylatorami A (0.92) i B (0.95). Nawias to (x_A, x_B, x_C), liczba pod schematem to prawdopodobieństwo stanu. Niezawodność systemu jest sumą liczb ze świecących kafli."),
+  tags$p(class = "s8p-caption", "Sterownik C (0.98) w szeregu z wentylatorami A (0.92) i B (0.95). Nawias to (x_C, x_A, x_B), liczba pod schematem to prawdopodobieństwo stanu. Niezawodność systemu jest sumą liczb ze świecących kafli."),
   tags$p(class = "s8p-read", sprintf("%s = %s", paste(s8p_fix(s8p12_prob[s8p12_lit("mixed")], 5), collapse = " + "), s8p_fix(s8p12_r_of("mixed"), 5)))
 )
+
+# Panel otwierający rozdział o funkcji struktury: te same kafle bez prawdopodobieństw.
+s8p_12_open_ui <- figure_panel(label = "Stany", title = "Osiem stanów układu mieszanego", width_mode = "wide",
+  s8p_css, s8p12_svg("mixed", probs = NULL),
+  lc_caption("Sterownik C w szeregu z wentylatorami A i B. Nawias to stany (x_C, x_A, x_B): 1 działa, 0 zawiódł. Napis w rogu kafla to stan systemu φ."))
 
 s8p13_views <- lapply(names(s8p12_structs), function(key) {
   n <- sum(s8p12_lit(key))

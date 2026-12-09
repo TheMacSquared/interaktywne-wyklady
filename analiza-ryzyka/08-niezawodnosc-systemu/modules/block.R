@@ -85,10 +85,6 @@ system_sciaga_widget <- figure_panel(
   )
 )
 
-# Nazwy kroków redukcji układu mieszanego (kropki lc_step_nav i znacznik opisu).
-s8_reduction_steps <- c("Zdefiniuj sukces", "Zredukuj A/B", "Połącz szeregowo")
-s8_reduction_texts <- c("Zdefiniuj sukces: C działa oraz A lub B działa.", "Zredukuj A/B: R_AB=1-(1-R_A)(1-R_B).", "Połącz szeregowo: R_sys=R_C·R_AB.")
-
 system_block <- list(id = "system", title = "Niezawodność systemu", chapters = list(
   list(
     id = "intuicja", title = "Logika sukcesu systemu",
@@ -321,29 +317,19 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
     )
   ),
   list(
-    id = "mieszany", title = "Układ mieszany i funkcja struktury",
-    lead = "Każdy układ da się rozebrać na proste kawałki. Redukujemy najpierw gałęzie równoległe, potem łączymy wynik z elementem szeregowym, a całą logikę sukcesu zapisujemy jedną funkcją.",
+    id = "mieszany", title = "Układ mieszany i systemowa R(t)",
+    lead = "Każdy układ da się rozebrać na proste kawałki: najpierw gałęzie równoległe, potem szereg. Ta sama redukcja działa dla każdej chwili t.",
     intro = c(
-      "Prawdziwe instalacje rzadko są czystym szeregiem albo czystą redundancją. Chłodzenie dojrzewalni to sterownik (wymagany zawsze) i dwa wentylatory (zastępowalne). Takie układy liczy się przez redukcję: zwiń każdą grupę równoległą do jednego zastępczego bloku, a potem pomnóż powstały szereg.",
-      "Redukcja działa także w czasie: podstawiając R_i(t) z wykładu o czasie życia, otrzymujemy krzywą niezawodności całego systemu. Zwróć uwagę na jej położenie — system nigdy nie jest lepszy od najsłabszego wymaganego szeregu, a względna przewaga redundancji topnieje z wymaganym czasem pracy."
+      "Prawdziwe instalacje rzadko są czystym szeregiem albo czystą redundancją. Chłodzenie dojrzewalni to sterownik (wymagany zawsze) i dwa wentylatory (zastępowalne). Takie układy liczy się przez redukcję: zwiń każdą grupę równoległą do jednego zastępczego bloku, a potem pomnóż powstały szereg."
     ),
     sections = list(
       list(
         id = "redukcja", title = "Redukcja krok po kroku",
         body = list(
-          c(
-            "Redukcja wykorzystuje prostą własność wzorów (8.2) i (8.3): grupa niezależnych elementów połączonych równolegle zachowuje się jak jeden blok o niezawodności R_p, a grupa połączona szeregowo — jak jeden blok o niezawodności R_s. Schemat zwija się więc od środka, aż zostanie jeden blok. Warunek: grupy nie mogą dzielić elementów, bo wtedy ich zastępcze bloki nie są niezależne."
-          ),
-          risk_try("klikaj „Dalej” i przy każdym kroku zapisz, który fragment schematu z poprzedniego rozdziału został właśnie zastąpiony jednym blokiem."),
-          figure_panel(label = "Krok po kroku", title = "Sterownik C oraz wentylatory A/B", lc_toolbar(lc_step_nav("s8_step", s8_reduction_steps, start = 1L)),
-            # Opis kroku wybiera przeglądarka (conditionalPanel bez serwera).
-            lapply(seq_along(s8_reduction_steps), function(k) conditionalPanel(
-              c("input.s8_step <= 1", "input.s8_step == 2", "input.s8_step >= 3")[[k]],
-              lc_step_text(paste0("Krok ", k, " z 3 · ", s8_reduction_steps[[k]]), s8_reduction_texts[[k]]))),
-            full_width = TRUE),
-          # PROTOTYP P10: schemat zwija się krok po kroku
+          # P10: schemat zwija się krok po kroku (zastąpił panel kroków bez obrazu)
           s8p_get("s8p_10_ui"),
-          "Trzy kroki redukcji, które właśnie przeszliśmy, składają się w gotowy wzór całego układu:",
+          "Redukcja wykorzystuje prostą własność wzorów (8.2) i (8.3): grupa niezależnych elementów połączonych równolegle zachowuje się jak jeden blok o niezawodności R_p, a grupa połączona szeregowo — jak jeden blok o niezawodności R_s. Schemat zwija się więc od środka, aż zostanie jeden blok. Warunek: grupy nie mogą dzielić elementów, bo wtedy ich zastępcze bloki nie są niezależne.",
+          "Kroki redukcji z kadrów składają się w gotowy wzór całego układu:",
           risk_formula("⟦1|R_{sys}⟧=⟦2|R_C⟧\\,⟦3|[1-(1-R_A)(1-R_B)]⟧", num = "8.4",
             notes = list("niezawodność układu", "sterownik (blok szeregowy)", "zastępczy blok równoległy wentylatorów"),
             note_colors = c("szalwia", "terakota", "niebo"), above = 2,
@@ -364,10 +350,15 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
       list(
         id = "czas", title = "Systemowa R(t)",
         body = list(
+          "Dotąd każde R_i było jedną liczbą dla ustalonego wymaganego czasu pracy. Z wykładu 07 wiemy jednak, że R_i(t) to cała funkcja czasu. Wzory (8.2)–(8.4) obowiązują dla każdego t osobno, więc wystarczy podstawić w nich R_i(t), żeby dostać R_s(t) — krzywą niezawodności całego systemu. W piaskownicy elementy mają wykładnicze czasy życia: wentylator A — MTTF 1800 h, wentylator B — 2000 h, sterownik — 2500 h (wartości ilustracyjne, inne niż w danych Bananpolu).",
+          risk_try("ustaw wymagany czas pracy na 1000 h i odczytaj R systemu. Potem przesuń suwak na 100 h i na 3000 h; za każdym razem porównaj krzywą systemu z krzywą sterownika i wentylatora A."),
+          # P11A: systemowa R(t) (zastąpiła widget „Czas”)
+          s8p_get("s8p_11a_ui"),
           c(
-            "Dotąd każde R_i było jedną liczbą dla ustalonego wymaganego czasu pracy. Z wykładu 07 wiemy jednak, że R_i(t) to cała funkcja czasu. Wzory (8.2)–(8.4) obowiązują dla każdego t osobno, więc wystarczy podstawić w nich R_i(t), żeby dostać R_s(t) — krzywą niezawodności całego systemu.",
-            "Najprostszy przypadek to elementy o wykładniczych czasach życia, R_i(t) = e^(-λᵢt). Dla szeregu iloczyn wykładników daje znowu wykładnik: szereg elementów wykładniczych ma wykładniczy czas życia z intensywnością równą sumie intensywności. Układ równoległy już tej własności nie ma."
+            "Ta sama redukcja działa w czasie: krzywe elementów i całego systemu muszą używać wspólnego czasu pracy, a krzywa systemu zawsze leży poniżej najsłabszego wymaganego szeregu — tutaj poniżej krzywej sterownika. Przy 1000 h panel pokazuje R systemu 0.558.",
+            "Warto porównać, ile redundancja wentylatorów zmniejsza ryzyko w zależności od t. Prawdopodobieństwo awarii bloku A/B to prawdopodobieństwo awarii A pomnożone przez 1 - R_B(t). Przy 100 h ten mnożnik wynosi około 0.05 — redundancja zmniejsza ryzyko dwudziestokrotnie. Przy 1000 h mnożnik to około 0.39, a przy 3000 h już około 0.78. W długim okresie pracy druga gałąź sama jest prawdopodobnie zepsuta, zanim będzie potrzebna."
           ),
+          "Najprostszy przypadek to właśnie elementy o wykładniczych czasach życia, R_i(t) = e^(-λᵢt). Dla szeregu iloczyn wykładników daje znowu wykładnik: szereg elementów wykładniczych ma wykładniczy czas życia z intensywnością równą sumie intensywności. Układ równoległy już tej własności nie ma.",
           risk_formula("⟦1|R_s(t)⟧=e^{-⟦2|(\\lambda_1+\\cdots+\\lambda_n)⟧t},\\qquad ⟦3|MTTF_s⟧=\\frac{1}{\\lambda_1+\\cdots+\\lambda_n}", num = "8.5",
             notes = list("niezawodność układu szeregowego", "intensywności awarii się dodają", "średni czas do awarii układu"),
             note_colors = c("szalwia", "terakota", "indygo"), above = 2,
@@ -381,7 +372,7 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             "Dla dwóch jednakowych gałęzi (λ_A = λ_B = λ) to 2/λ - 1/(2λ) = 3/(2λ): druga gałąź wydłuża średni czas życia o połowę, a nie dwukrotnie. Hazard układu równoległego nie jest stały — na początku jest bliski zeru, a z czasem rośnie do λ, gdy zostaje jedna gałąź."
           ), lines = c("MTTF_p = ∫ [e^(-λ_A t) + e^(-λ_B t) - e^(-(λ_A+λ_B)t)] dt", "       = 1/λ_A + 1/λ_B - 1/(λ_A + λ_B)", "λ_A = λ_B = λ:  MTTF_p = 3/(2λ)")),
           risk_example("8.6", "R systemu na 1000 h z MTTF elementów",
-            problem = "W widgecie poniżej elementy mają wykładnicze czasy życia: wentylator A — MTTF 1800 h, wentylator B — 2000 h, sterownik — 2500 h (wartości ilustracyjne, inne niż w danych Bananpolu). Oblicz R systemu mieszanego na wymagany czas pracy 1000 h oraz średni czas do awarii systemu.",
+            problem = "Elementy z piaskownicy powyżej mają wykładnicze czasy życia: wentylator A — MTTF 1800 h, wentylator B — 2000 h, sterownik — 2500 h. Oblicz R systemu mieszanego na wymagany czas pracy 1000 h oraz średni czas do awarii systemu.",
             steps = c(
               "R_A(1000) = e^(-1000/1800) ≈ 0.574; R_B(1000) = e^(-0.5) ≈ 0.607; R_C(1000) = e^(-0.4) ≈ 0.670.",
               "Blok równoległy: R_AB = 1 - 0.426 · 0.393 ≈ 0.832.",
@@ -389,20 +380,6 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
               "MTTF: całka z R_C(t) · R_AB(t) = 1/(λ_C + λ_A) + 1/(λ_C + λ_B) - 1/(λ_A + λ_B + λ_C) ≈ 1470.6 h."
             ),
             answer = "R_sys(1000) ≈ 0.558, MTTF systemu ≈ 1470 h. System ma niższą niezawodność niż sam wentylator A (0.574), bo sterownik o R = 0.670 jest wymagany na każdej drodze sukcesu. Dla porównania szereg wszystkich trzech elementów miałby MTTF = 1/(1/1800 + 1/2000 + 1/2500) ≈ 687 h."
-          ),
-          risk_try("ustaw wymagany czas pracy na 1000 h i odczytaj R systemu. Potem przesuń suwak na 100 h i na 3000 h; za każdym razem porównaj krzywą systemu z krzywą sterownika i wentylatora A."),
-          risk_sf_panel("Czas", "Elementy i system mieszany", "s8m_time", legend = TRUE,
-            controls = lc_sf_slider("s8_mission", "Wymagany czas pracy (h)", 100, 3000, 1000, 50),
-            reads = list(risk_sf_read("time_a", "R wentylatora A"), risk_sf_read("time_b", "R wentylatora B"),
-                         risk_sf_read("time_c", "R sterownika"), risk_sf_read("time_sys", "R systemu", color = upwr_accent))),
-          # PROTOTYPY P11A i P11B: systemowa R(t), dwie puenty
-          s8p_variant("P11A — puenta „system leży pod najsłabszym szeregiem”."),
-          s8p_get("s8p_11a_ui"),
-          s8p_variant("P11B — puenta „przewaga redundancji topnieje z wymaganym czasem pracy”."),
-          s8p_get("s8p_11b_ui"),
-          c(
-            "Ta sama redukcja działa w czasie: krzywe elementów i całego systemu muszą używać wspólnego czasu pracy, a krzywa systemu zawsze leży poniżej najsłabszego wymaganego szeregu — tutaj poniżej krzywej sterownika. Przy 1000 h panel pokazuje R systemu 0.558.",
-            "Warto porównać, ile redundancja wentylatorów zmniejsza ryzyko w zależności od t. Prawdopodobieństwo awarii bloku A/B to prawdopodobieństwo awarii A pomnożone przez 1 - R_B(t). Przy 100 h ten mnożnik wynosi około 0.05 — redundancja zmniejsza ryzyko dwudziestokrotnie. Przy 1000 h mnożnik to około 0.39, a przy 3000 h już około 0.78. W długim okresie pracy druga gałąź sama jest prawdopodobnie zepsuta, zanim będzie potrzebna."
           ),
           risk_check("s8_chk_czas",
             "Dwa elementy o wykładniczych czasach życia z intensywnościami λ₁ i λ₂ połączono szeregowo. Jaki rozkład ma czas życia systemu?",
@@ -412,14 +389,20 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             hints = c(prod = "Przy mnożeniu potęg o tej samej podstawie wykładniki się dodają.", notexp = "Rosnący hazard dotyczy układu równoległego. Pomnóż e^(-λ₁t) przez e^(-λ₂t).")
           )
         )
-      ),
+      )
+    )
+  ),
+  list(
+    id = "struktura", title = "Funkcja struktury i system koherentny",
+    lead = "Logikę sukcesu zapisuje jedna funkcja zero-jedynkowa. Prawdopodobieństwa dochodzą do niej osobno.",
+    intro = "Kafle stanów z rozdziału o szeregu i układzie równoległym wykonywały prostą operację: brały stany elementów i zwracały stan systemu. Ta operacja ma nazwę — funkcja struktury φ — i zapisuje architekturę bez ani jednego prawdopodobieństwa. Rozdzielenie logiki (φ) od liczb (R_i) to porządek, który wróci w następnym wykładzie, przy drzewach błędów.",
+    sections = list(
       list(
-        id = "struktura", title = "Stany elementów i stan systemu",
-        text = c(
-          "Checkboksy z poprzednich sekcji wykonywały w tle prostą matematykę: brały wektor stanów elementów i zwracały stan systemu. Ta operacja ma nazwę — funkcja struktury φ — i zapisuje architekturę bez ani jednego prawdopodobieństwa. Rozdzielenie logiki (φ) od liczb (R_i) to porządek, który wróci w następnym wykładzie, przy drzewach błędów.",
-          "Stan elementu i zapisujemy jako x_i: 1 gdy działa, 0 gdy zawiódł. Funkcja struktury φ przypisuje wektorowi stanów elementów stan całego systemu. Przełączniki stanów w rozdziale o układach robiły dokładnie to: dla szeregu φ(x)=x₁x₂⋯xₙ, dla układu równoległego φ(x)=1-(1-x₁)⋯(1-xₙ), a dla naszego układu mieszanego φ(x)=x_C·[1-(1-x_A)(1-x_B)]."
-        ),
+        id = "stany", title = "Wektor stanów i funkcja struktury",
         body = list(
+          # Osiem stanów układu mieszanego bez prawdopodobieństw: sama logika, przed definicją
+          s8p_get("s8p_12_open_ui"),
+          "Stan elementu i zapisujemy jako x_i: 1 gdy działa, 0 gdy zawiódł. Funkcja struktury φ przypisuje wektorowi stanów elementów stan całego systemu. Dla szeregu φ(x)=x₁x₂⋯xₙ, dla układu równoległego φ(x)=1-(1-x₁)⋯(1-xₙ), a dla naszego układu mieszanego φ(x)=x_C·[1-(1-x_A)(1-x_B)].",
           risk_definition("8.5", "Wektor stanów i funkcja struktury", c(
             "Wektor stanów systemu złożonego z n elementów to x = (x₁, …, xₙ), gdzie xᵢ = 1, gdy i-ty element działa, i xᵢ = 0, gdy zawiódł. Wektorów stanów jest 2ⁿ.",
             "Funkcja struktury to funkcja φ: {0, 1}ⁿ → {0, 1}, która każdemu wektorowi stanów przypisuje stan systemu: φ(x) = 1, gdy system realizuje funkcję, i φ(x) = 0 w przeciwnym razie."
@@ -438,25 +421,25 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             notes = list("niezawodność systemu", "suma po stanach, w których system działa", "prawdopodobieństwo stanu x (elementy niezależne)"),
             note_colors = c("szalwia", "bursztyn", "niebo"), above = 2,
             legend = c("X" = "losowy wektor stanów elementów")),
+          # P12: tabela stanów z prawdopodobieństwami, obraz przed rachunkiem
+          s8p_get("s8p_12_ui"),
           risk_example("8.7", "Niezawodność z tabeli stanów",
             problem = "Dla układu mieszanego z przykładu 8.5 (R_C = 0.98, R_A = 0.92, R_B = 0.95) wypisz stany, w których φ = 1, i oblicz R_s ze wzoru (8.8). Porównaj z wynikiem redukcji.",
             steps = c(
-              "φ(x) = x_C · [1 - (1 - x_A)(1 - x_B)] = 1 dla trzech wektorów (x_A, x_B, x_C): (1, 1, 1), (1, 0, 1), (0, 1, 1).",
-              "(1, 1, 1): 0.92 · 0.95 · 0.98 = 0.85652.",
-              "(1, 0, 1): 0.92 · 0.05 · 0.98 = 0.04508.",
-              "(0, 1, 1): 0.08 · 0.95 · 0.98 = 0.07448.",
+              "φ(x) = x_C · [1 - (1 - x_A)(1 - x_B)] = 1 dla trzech wektorów (x_C, x_A, x_B): (1, 1, 1), (1, 1, 0), (1, 0, 1).",
+              "(1, 1, 1): 0.98 · 0.92 · 0.95 = 0.85652.",
+              "(1, 1, 0): 0.98 · 0.92 · 0.05 = 0.04508.",
+              "(1, 0, 1): 0.98 · 0.08 · 0.95 = 0.07448.",
               "Suma: 0.85652 + 0.04508 + 0.07448 = 0.97608."
             ),
             answer = "0.97608 — dokładnie tyle co z redukcji w przykładzie 8.5. Tabela stanów jest wolniejsza, ale działa dla każdej struktury, także takiej, której nie da się zredukować do szeregów i równoległości."
-          ),
-          # PROTOTYP P12: tabela stanów jako osiem schematów
-          s8p_get("s8p_12_ui")
+          )
         )
       ),
       list(
         id = "koherentnosc", title = "System koherentny",
-        text = "Nie każda funkcja zero-jedynkowa opisuje rozsądny system. Wszystkie układy, które dotąd liczyliśmy, mają dwie własności, które inżynier przyjmuje za oczywiste — i które warto nazwać, bo ich naruszenie jest sygnałem błędu w modelu.",
-        bullets = c("naprawa elementu nigdy nie pogarsza stanu systemu — φ jest niemalejąca względem każdego x_i", "każdy element jest istotny — istnieje układ stanów pozostałych elementów, w którym jego stan rozstrzyga o wyniku", "wszystkie układy z tego wykładu: szeregowy, równoległy i mieszany, są koherentne"),
+        text = "Nie każda funkcja zero-jedynkowa opisuje rozsądny system. Wszystkie układy, które dotąd liczyliśmy, mają dwie własności, które inżynier przyjmuje za oczywiste — i które warto nazwać, bo ich naruszenie jest sygnałem błędu w modelu. Układ szeregowy, równoległy i mieszany mają obie.",
+        bullets = c("naprawa elementu nigdy nie pogarsza stanu systemu — φ jest niemalejąca względem każdego x_i", "każdy element jest istotny — istnieje układ stanów pozostałych elementów, w którym jego stan rozstrzyga o wyniku"),
         body = list(
           risk_definition("8.6", "System koherentny", c(
             "Dla wektorów stanów piszemy x ≤ y, gdy xᵢ ≤ yᵢ dla każdego i. Przez (1ᵢ, x) i (0ᵢ, x) oznaczamy wektor x, w którym i-tą współrzędną zastąpiono odpowiednio jedynką i zerem.",
@@ -466,13 +449,13 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
           risk_formula("⟦1|\\prod_{i=1}^{n}R_i⟧\\;\\le\\;⟦2|R_s⟧\\;\\le\\;⟦3|1-\\prod_{i=1}^{n}(1-R_i)⟧", num = "8.9",
             notes = list("jakby wszystko w szeregu: dolna granica", "niezawodność systemu", "jakby wszystko równolegle: górna granica"),
             note_colors = c("accent", "szalwia", "niebo"), above = 2),
-          # PROTOTYP P13: te same kafle dla szeregu, układu mieszanego i równoległego
+          # P13: te same kafle dla szeregu, układu mieszanego i równoległego
           s8p_get("s8p_13_ui"),
           risk_derivation("oszacowanie (8.9)", c(
             "Ponieważ każdy element jest istotny, istnieje stan, w którym φ = 1; z monotoniczności φ(1, …, 1) = 1. Analogicznie istnieje stan z φ = 0, więc φ(0, …, 0) = 0. Jeśli wszystkie xᵢ = 1, to φ(x) = 1 = min xᵢ; w pozostałych przypadkach min xᵢ = 0 ≤ φ(x). Jeśli wszystkie xᵢ = 0, to φ(x) = 0 = max xᵢ; w pozostałych przypadkach max xᵢ = 1 ≥ φ(x).",
             "Mamy więc min xᵢ ≤ φ(x) ≤ max xᵢ dla każdego x. Biorąc wartości oczekiwane i korzystając z (8.7)–(8.8), otrzymujemy (8.9). Dla układu z przykładu 8.7: 0.85652 ≤ 0.97608 ≤ 1 - 0.08 · 0.05 · 0.02 = 0.99992."
           )),
-          # PROTOTYP P14: układ niekoherentny
+          # P14: układ niekoherentny
           s8p_get("s8p_14_ui"),
           risk_check("s8_chk_koh",
             "System dwóch elementów ma funkcję struktury φ(x_A, x_B) = x_A · (1 - x_B). Czy jest koherentny?",
@@ -483,6 +466,20 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
           )
         ),
         pitfall = "Element, którego stan nigdy nie wpływa na φ, łamie koherentność i zwykle sygnalizuje błąd modelu: albo element jest zbędny w schemacie, albo pominęliśmy drogę, na której ma znaczenie."
+      ),
+      list(
+        id = "kzn", title = "Układ k z n",
+        body = list(
+          "Między szeregiem a układem równoległym jest cała rodzina pośrednich architektur. Układ k z n działa, gdy działa co najmniej k z n elementów. Szereg to układ n z n, układ równoległy to 1 z n, a typowy przykład pośredni to głosowanie 2 z 3: trzy czujniki temperatury, z których alarm uznajemy, gdy zgłoszą go co najmniej dwa.",
+          # P20: k z n na kaflach stanów (przeniesiony z rozdziału o redundancji)
+          s8p_get("s8p_20_ui"),
+          "Dla n jednakowych, niezależnych elementów o niezawodności r liczba działających elementów ma rozkład dwumianowy z wykładu 04, więc niezawodność układu to suma prawdopodobieństw, że działa k, k + 1, …, n elementów:",
+          risk_formula("⟦1|R_{k\\,z\\,n}⟧=⟦2|\\sum_{j=k}^{n}⟧\\binom{n}{j}\\,r^{j}(1-r)^{n-j},\\qquad ⟦3|R_{2\\,z\\,3}=3r^{2}-2r^{3}⟧",
+            notes = list("działa co najmniej k z n elementów", "suma po liczbie j działających: od k do n", "przykład: dwa z trzech"),
+            note_colors = c("szalwia", "bursztyn", "niebo"), above = 2,
+            legend = c("k" = "najmniejsza liczba działających elementów", "n" = "liczba elementów", "r" = "niezawodność jednego elementu")),
+          "Dla r = 0.9 układ 2 z 3 ma niezawodność 3 · 0.81 - 2 · 0.729 = 0.972: mniej niż dwa elementy równolegle (0.99), ale więcej niż jeden element. W zamian pojedynczy fałszywy odczyt nie wywołuje alarmu — dlatego głosowanie stosuje się tam, gdzie liczą się oba rodzaje błędów."
+        )
       )
     )
   ),
@@ -632,20 +629,6 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
           )
         ),
         takeaway = "Przy niezależnych, jednakowych gałęziach każda kolejna redukuje stały ułamek pozostałego ryzyka, lecz coraz mniejszą wartość bezwzględną, a koszt rośnie liniowo. Wielkość korzyści zależy jednak od niezawodności gałęzi i od wspólnych przyczyn: zależne zasilanie potrafi odebrać redundancji większość obiecanego zysku."
-      ),
-      list(
-        id = "kzn", title = "Układ k z n",
-        body = list(
-          "Między szeregiem a układem równoległym jest cała rodzina pośrednich architektur. Układ k z n działa, gdy działa co najmniej k z n elementów. Szereg to układ n z n, układ równoległy to 1 z n, a typowy przykład pośredni to głosowanie 2 z 3: trzy czujniki temperatury, z których alarm uznajemy, gdy zgłoszą go co najmniej dwa.",
-          "Dla n jednakowych, niezależnych elementów o niezawodności r liczba działających elementów ma rozkład dwumianowy z wykładu 04, więc niezawodność układu to suma prawdopodobieństw, że działa k, k + 1, …, n elementów:",
-          risk_formula("⟦1|R_{k\\,z\\,n}⟧=⟦2|\\sum_{j=k}^{n}⟧\\binom{n}{j}\\,r^{j}(1-r)^{n-j},\\qquad ⟦3|R_{2\\,z\\,3}=3r^{2}-2r^{3}⟧",
-            notes = list("działa co najmniej k z n elementów", "suma po liczbie j działających: od k do n", "przykład: dwa z trzech"),
-            note_colors = c("szalwia", "bursztyn", "niebo"), above = 2,
-            legend = c("k" = "najmniejsza liczba działających elementów", "n" = "liczba elementów", "r" = "niezawodność jednego elementu")),
-          "Dla r = 0.9 układ 2 z 3 ma niezawodność 3 · 0.81 - 2 · 0.729 = 0.972: mniej niż dwa elementy równolegle (0.99), ale więcej niż jeden element. W zamian pojedynczy fałszywy odczyt nie wywołuje alarmu — dlatego głosowanie stosuje się tam, gdzie liczą się oba rodzaje błędów.",
-          # PROTOTYP P20: k z n na kaflach stanów
-          s8p_get("s8p_20_ui")
-        )
       ),
       list(
         id = "transfer", title = "Przykład transferowy: kopie zapasowe",

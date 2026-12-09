@@ -2,7 +2,6 @@
 #
 #   s8p_9b_ui  — P9B „Te same R, dwa systemy”: elementy, szereg i układ równoległy (s8_architektury)
 #   s8p_11a_ui — P11A „System pod najsłabszym szeregiem”: wentylatory A, B i sterownik C (s8_czas)
-#   s8p_11b_ui — P11B „Ile daje druga gałąź”: ryzyko bloku wentylatorów (s8_przewaga)
 #
 # Rysunki liczy modules/proto_re.js (window.lcSF, ECharts); R tylko składa kontenery,
 # suwaki, przełączniki i odczyty. Wymaga: stop_proto_common.R, R/lc_stat_figures.R.
@@ -43,22 +42,5 @@ s8p_11a_ui <- s8p_panel("P11A", "piaskownica", "System pod najsłabszym szeregie
     ),
     ratio = "2.2/1", max_height = "380px", legend = TRUE,
     after = lc_caption("Sterownik leży na każdej drodze sukcesu, więc system nigdy nie jest od niego lepszy.")
-  )
-)
-
-# ============================================================================
-# P11B — ILE DAJE DRUGA GAŁĄŹ
-# ============================================================================
-
-s8p_11b_ui <- s8p_panel("P11B", "piaskownica", "Ile daje druga gałąź",
-  lc_sf_figure("s8_przewaga",
-    control = list(lc_sf_slider("s8p11b_t", "Wymagany czas pracy",100, 3000, 1000, 50, suffix = " h")),
-    toolbar = lc_readouts(
-      s8p_read("risk_a", "Ryzyko samego A"),
-      s8p_read("risk_ab", "Ryzyko bloku A/B", upwr_accent),
-      s8p_read("mult", "Mnożnik 1 − R_B(t)")
-    ),
-    ratio = "2.2/1", max_height = "380px", legend = TRUE,
-    after = lc_caption("Druga gałąź mnoży ryzyko przez 1 − R_B(t). Im dłuższy wymagany czas pracy, tym bliżej jedynki jest ten mnożnik.")
   )
 )
