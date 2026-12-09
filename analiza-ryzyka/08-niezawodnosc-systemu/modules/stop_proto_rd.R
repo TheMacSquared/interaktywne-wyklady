@@ -1,7 +1,7 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — kadry: P3, P4A, P10, P15, P18, P24A, P24B ---
 #
 #   s8p_3_ui   — Scena „Co znaczy »działa«?” (P3): ta sama instalacja z dwiema
-#                definicjami sukcesu; 0.902 i 0.857.
+#                definicjami sukcesu; najpierw szereg trzech bloków (0.857), potem dwóch (0.902).
 #   s8p_4a_ui  — Pojęcie „Dwa horyzonty na jednej osi czasu” (P4A, przykład 8.2).
 #   s8p_10_ui  — Pojęcie „Zwijanie schematu” (P10, przykład 8.5).
 #   s8p_15_ui  — Scena „Jedna rozdzielnica” (P15, przykład 8.8).
@@ -30,8 +30,8 @@ s8pd_axis_y <- function(y_of, x, ticks, labels = format(ticks)) paste0(
 s8p3_lab <- c("Zasilanie", "Wentylator", "Czujnik")
 s8p3_r <- c(s8p_r_pow, s8p_r_fan, s8p_r_det)
 s8p3_sub <- s8p_fix(s8p3_r, 2)
-s8p3_def_a <- list(1, 2)          # „utrzymać 14.5 °C”
-s8p3_def_b <- list(1, 2, 3)       # „utrzymać i zaalarmować”
+s8p3_def_a <- list(1, 2)          # „utrzymać 14.5 °C” (kadr 3)
+s8p3_def_b <- list(1, 2, 3)       # „utrzymać i zaalarmować” (kadr 2)
 s8p3_ra <- risk_series_reliability(s8p3_r[1:2])   # 0.9016
 s8p3_rb <- risk_series_reliability(s8p3_r)        # 0.85652
 
@@ -44,15 +44,15 @@ s8p3_frames <- list(
   list(name = "Instalacja",
     text = "Chłodzenie komory: zasilanie, wentylator i czujnik temperatury z alarmem. Karta podaje niezawodność każdego elementu na 1000 h.",
     read = NULL),
-  list(name = "Utrzymać temperaturę",
-    text = "Pierwsza definicja wymaga tylko chłodzenia. Na drodze sukcesu stoją zasilanie i wentylator; czujnik zostaje poza schematem.",
-    read = sprintf("R = 0.98 · 0.92 = %s", s8p_fix(s8p3_ra, 3))),
-  list(name = "Utrzymać i zaalarmować",
-    text = "Druga definicja wymaga jeszcze, żeby przekroczenie wyszło na jaw od razu. Do szeregu dochodzi czujnik.",
+  list(name = "Trzy bloki w szeregu",
+    text = "Schemat, który rysuje się odruchowo: wszystkie trzy urządzenia w szeregu. Odpowiada definicji, w której sukces wymaga i chłodzenia, i alarmu.",
     read = sprintf("R = 0.98 · 0.92 · 0.95 = %s", s8p_fix(s8p3_rb, 3))),
+  list(name = "Tylko temperatura",
+    text = "Dla bananów liczy się jednak sama temperatura. Przy takiej definicji czujnik nie stoi na drodze sukcesu i wypada ze schematu, choć nadal wisi w komorze.",
+    read = sprintf("R = 0.98 · 0.92 = %s", s8p_fix(s8p3_ra, 3))),
   list(name = "Ta sama noc",
-    text = "Noc, w której pada tylko czujnik. Według pierwszej definicji system działał, według drugiej zawiódł. Kto wymaga więcej, ma dłuższy szereg.",
-    read = sprintf("%s a %s dla tych samych urządzeń", s8p_fix(s8p3_ra, 3), s8p_fix(s8p3_rb, 3)))
+    text = "Noc, w której pada tylko czujnik. Według schematu z trzema blokami system zawiódł, według schematu z dwoma działał. O schemacie decyduje definicja sukcesu, a nie lista urządzeń.",
+    read = sprintf("%s a %s dla tych samych urządzeń", s8p_fix(s8p3_rb, 3), s8p_fix(s8p3_ra, 3)))
 )
 s8p3_svg <- function(step) {
   def_a <- "komora nie przekracza 14.5 °C"
@@ -66,17 +66,17 @@ s8p3_svg <- function(step) {
         else sprintf('<rect x="%g" y="46" width="14" height="56" rx="7" fill="none" stroke="var(--upwr-ink-soft)" stroke-width="2.4"/><circle cx="%g" cy="108" r="13" fill="var(--upwr-ink-soft)" opacity=".8"/><rect x="%g" y="72" width="6" height="34" fill="var(--upwr-ink-soft)" opacity=".8"/>', x + 73, x + 80, x + 77),
         s8p_text(x + 80, 146, s8p3_lab[i], 15, anchor = "middle", weight = 600),
         s8p_text(x + 80, 164, paste("R =", s8p3_sub[i]), 12.5, "s8p-mono s8p-subtle", "middle")) }, character(1)), collapse = "")),
-    s8p_svg(800, 240, "Definicja pierwsza: szereg zasilanie i wentylator, czujnik poza schematem.",
-      s8p3_card(14, "Sukces:", def_a),
-      s8p_rbd_center(400, 116, stages = s8p3_def_a, labels = s8p3_lab, sub = s8p3_sub, off = 3)),
-    s8p_svg(800, 180, "Definicja druga: szereg zasilanie, wentylator i czujnik.",
+    s8p_svg(800, 180, "Szereg trzech bloków: zasilanie, wentylator i czujnik.",
       s8p3_card(14, "Sukces:", def_b),
       s8p_rbd_center(400, 116, stages = s8p3_def_b, labels = s8p3_lab, sub = s8p3_sub)),
-    s8p_svg(800, 330, "Noc z awarią czujnika: w pierwszej definicji lampka świeci, w drugiej gaśnie.",
-      s8p3_card(10, "Sukces:", def_a),
-      s8p_rbd_center(400, 96, stages = s8p3_def_a, labels = s8p3_lab, sub = s8p3_sub, up = c(TRUE, TRUE, FALSE), lamp = NULL),
-      s8p3_card(170, "Sukces:", def_b),
-      s8p_rbd_center(400, 258, stages = s8p3_def_b, labels = s8p3_lab, sub = s8p3_sub, up = c(TRUE, TRUE, FALSE), lamp = NULL))
+    s8p_svg(800, 240, "Szereg dwóch bloków: zasilanie i wentylator, czujnik poza schematem.",
+      s8p3_card(14, "Sukces:", def_a),
+      s8p_rbd_center(400, 116, stages = s8p3_def_a, labels = s8p3_lab, sub = s8p3_sub, off = 3)),
+    s8p_svg(800, 330, "Noc z awarią czujnika: w schemacie z trzema blokami lampka gaśnie, w schemacie z dwoma świeci.",
+      s8p3_card(10, "Sukces:", def_b),
+      s8p_rbd_center(400, 96, stages = s8p3_def_b, labels = s8p3_lab, sub = s8p3_sub, up = c(TRUE, TRUE, FALSE), lamp = NULL),
+      s8p3_card(170, "Sukces:", def_a),
+      s8p_rbd_center(400, 258, stages = s8p3_def_a, labels = s8p3_lab, sub = s8p3_sub, up = c(TRUE, TRUE, FALSE), lamp = NULL))
   )
 }
 s8p_3_ui <- s8p_frames_ui("P3", "scena", "Co znaczy „działa”?", s8p3_frames, s8p3_svg)

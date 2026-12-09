@@ -163,7 +163,7 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
           # Scena P3 na otwarcie sekcji, przed definicją 8.1
           s8p_get("s8p_3_ui"),
           c(
-            "Definicja sukcesu jest decyzją, a nie faktem technicznym. W dojrzewalni można przyjąć, że chłodzenie działa, gdy temperatura w komorze nie przekracza 14.5 °C (próg przyjęty w przykładzie); ale można też wymagać, żeby dodatkowo działał alarm przekroczenia, bo bez niego awaria wyjdzie na jaw dopiero rano. Druga definicja dołącza do systemu czujnik i kanał alarmowy — i obniża niezawodność, bo wymaga więcej: w scenie powyżej z 0.902 do 0.857.",
+            "Definicja sukcesu jest decyzją, a nie faktem technicznym. W dojrzewalni można wymagać, żeby temperatura w komorze nie przekraczała 14.5 °C (próg przyjęty w przykładzie) i żeby działał alarm przekroczenia, bo bez niego awaria wyjdzie na jaw dopiero rano. Można też przyjąć, że chłodzenie działa, gdy sama temperatura mieści się w progu. Węższa definicja zdejmuje ze schematu czujnik i podnosi niezawodność, bo wymaga mniej: w scenie powyżej z 0.857 do 0.902.",
             "Drugą decyzją jest horyzont. Z wykładu o czasie życia wiemy, że R(t) maleje z czasem, więc bez t liczba nie ma sensu. Dla systemu obowiązuje ta sama zasada: niezawodność systemu to funkcja czasu, a do jednego rachunku wchodzą tylko niezawodności elementów liczone dla tego samego t."
           ),
           risk_definition("8.1", "Niezawodność systemu", c(

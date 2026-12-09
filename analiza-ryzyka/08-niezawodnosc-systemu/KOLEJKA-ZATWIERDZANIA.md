@@ -35,7 +35,7 @@ rozdziału 2.
 
 | Punkt | Stan |
 |---|---|
-| P3 „Co znaczy »działa«?” | bez złotej plakietki; otwiera sekcję przed definicją 8.1; 0.902 i 0.857 dopisane do akapitu pod sceną |
+| P3 „Co znaczy »działa«?” | bez złotej plakietki; otwiera sekcję przed definicją 8.1; kolejność kadrów: najpierw szereg trzech bloków (0.857), potem dwóch (0.902); liczby dopisane do akapitu pod sceną |
 | P4A „Dwa horyzonty na jednej osi czasu” | bez złotej plakietki; stoi przed przykładem 8.2 (obraz przed rachunkiem) |
 | P4B „Wspólny czas pracy” | usunięty (obiekt `s8p_4b_ui`, rycina `s8_horyzont`) |
 | P5A „Zepsuj blok, szukaj drogi” | bez złotej plakietki; zastąpił statyczny panel „Trzy architektury tych samych elementów” (usunięty razem z `s8_diagram_svg()`); polecenie „Do zrobienia” przepisane pod klikanie bloków |
