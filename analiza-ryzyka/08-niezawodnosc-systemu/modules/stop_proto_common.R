@@ -127,10 +127,25 @@ s8p_svg <- function(w, h, aria, ..., max_width = w) {
     paste(unlist(list(...)), collapse = ""), "</svg>"))
 }
 
-# Ponumerowane karty w dwóch kolumnach (panele „Kontrakt modelu”, „Dwa warunki
-# koherentności”). cards: lista list(nagłówek, pytanie albo hasło, przykład).
-s8p_cards_svg <- function(cards, aria) {
+# Ponumerowane karty (panele „Kontrakt modelu”, „Dwa warunki koherentności”,
+# „Trzy źródła wspólnej przyczyny”). cards: lista list(nagłówek, pytanie albo
+# hasło, przykład). cols = 2: numer obok tekstu; cols = 3: węższe karty, numer nad tekstem.
+s8p_cards_svg <- function(cards, aria, cols = 2) {
   n <- length(cards)
+  if (cols == 3) {
+    return(s8p_svg(800, 176, aria,
+      paste(vapply(seq_len(n), function(i) {
+        x <- 20 + (i - 1) * 260; y <- 12; k <- cards[[i]]
+        paste0(
+          sprintf('<rect class="s8p-paper" x="%g" y="%g" width="240" height="152" rx="8"/>', x, y),
+          sprintf('<circle cx="%g" cy="%g" r="17" fill="var(--upwr-accent)"/>', x + 36, y + 36),
+          sprintf('<text x="%g" y="%g" font-size="17" font-weight="700" text-anchor="middle" style="fill:#fff">%d</text>', x + 36, y + 42, i),
+          s8p_text(x + 20, y + 78, k[[1]], 18, weight = 700),
+          s8p_text(x + 20, y + 102, k[[2]], 14),
+          sprintf('<line class="s8p-axis" x1="%g" x2="%g" y1="%g" y2="%g"/>', x + 20, x + 220, y + 116, y + 116),
+          s8p_text(x + 20, y + 137, k[[3]], 13, "s8p-subtle"))
+      }, character(1)), collapse = "")))
+  }
   s8p_svg(800, 12 + ceiling(n / 2) * 146 - 4, aria,
     paste(vapply(seq_len(n), function(i) {
       x <- 20 + ((i - 1) %% 2) * 390; y <- 12 + ((i - 1) %/% 2) * 146; k <- cards[[i]]

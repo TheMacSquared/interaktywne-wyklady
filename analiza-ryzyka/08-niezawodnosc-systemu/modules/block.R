@@ -491,36 +491,37 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
   ),
   list(
     id = "wspolna", title = "Awaria ze wspólnej przyczyny",
-    lead = "Zapas nie pomoże, gdy padnie zasilanie. Utrata wspólnego zasilania jest osobnym zdarzeniem w architekturze.",
+    lead = "Redundancja chroni tylko przed awariami niezależnymi. Wspólną przyczynę trzeba dopisać do modelu jako osobne zdarzenie.",
     intro = c(
-      "Obietnica z wykładu drugiego zostaje spełniona: wspólne zasilanie wraca w pełnej skali. Dwa wentylatory na papierze dają R = 0.996 — ale oba wpięte są w tę samą rozdzielnicę. Utrata zasilania wyłącza obie gałęzie naraz, więc nie jest szumem w danych, lecz osobnym zdarzeniem, które trzeba dopisać do architektury."
+      "W rozdziale 3 dwa wentylatory dały R = 0.996, czyli ryzyko 0.004. Ten wynik opierał się na jednym założeniu: wentylatory zawodzą niezależnie od siebie. W tym rozdziale sprawdzamy, ile zostaje z obietnicy 0.996, gdy to założenie przestaje być prawdziwe."
     ),
     sections = list(
       list(
-        id = "zdarzenie", title = "Wspólna przyczyna jako zdarzenie",
+        id = "zdarzenie", title = "Awaria ze wspólnej przyczyny i jej źródła",
         body = list(
           # P15: scena na otwarcie rozdziału, przed definicją 8.7
           s8p_get("s8p_15_ui"),
-          c(
-            "Wzór (8.3) mnoży prawdopodobieństwa awarii gałęzi, a to wolno zrobić tylko wtedy, gdy awarie są niezależne. W dojrzewalni istnieje co najmniej jeden mechanizm, który tę niezależność łamie: obie gałęzie czerpią prąd z jednej rozdzielnicy. Gdy rozdzielnica pada, oba wentylatory stają w tej samej sekundzie — nie jest to zbieg dwóch awarii, lecz jedna awaria o dwóch skutkach.",
-            "Najczystszym sposobem ujęcia takiej zależności jest wydzielenie jej przyczyny jako osobnego zdarzenia. Zamiast mówić „awarie wentylatorów są skorelowane”, mówimy: istnieje zdarzenie Z (utrata zasilania), które wyłącza obie gałęzie; poza nim gałęzie zawodzą niezależnie."
-          ),
+          "Gdy rozdzielnica pada, oba wentylatory stają w tej samej sekundzie. Nie jest to zbieg dwóch awarii, lecz jedna awaria o dwóch skutkach, a wzór (8.3) jej nie widzi, bo mnoży prawdopodobieństwa tak, jakby gałęzie nie miały ze sobą nic wspólnego.",
           risk_definition("8.7", "Awaria ze wspólnej przyczyny", c(
-            "Awaria ze wspólnej przyczyny (CCF, common cause failure) to zdarzenie, które w tym samym czasie powoduje utratę funkcji kilku elementów — zwykle elementów redundantnych. Jej źródłem jest wspólny zasób (zasilanie, sterowanie, chłodzenie), wspólne środowisko (pożar, zalanie, wibracje) albo wspólny błąd ludzki lub projektowy (ta sama pomyłka serwisanta, wada serii)."
+            "Awaria ze wspólnej przyczyny (CCF, common cause failure) to zdarzenie, które w tym samym czasie powoduje utratę funkcji kilku elementów — zwykle elementów redundantnych."
           )),
-          "Jeśli Z zachodzi z prawdopodobieństwem q i poza nim gałęzie są niezależne, to ze wzoru na prawdopodobieństwo całkowite (wykład 02) dostajemy: R = P(Z̄) · R_niez + P(Z) · 0. Drugi składnik znika, bo po utracie zasilania system nie działa niezależnie od stanu gałęzi.",
+          "Rozdzielnica jest tylko jednym z przykładów. Przy każdej parze elementów redundantnych warto zadać trzy pytania o to, co je łączy.",
+          s8p_get("s8p_zrodla_ui")
+        )
+      ),
+      list(
+        id = "koszt", title = "Zdarzenie wspólne w rachunku niezawodności",
+        body = list(
+          "Zależność najprościej ująć tak, że jej przyczynę wydzielamy jako osobne zdarzenie Z (utrata zasilania) o prawdopodobieństwie q. Jeśli Z zajdzie, system nie działa bez względu na stan gałęzi. Jeśli nie zajdzie, gałęzie zawodzą niezależnie i obowiązuje dotychczasowy rachunek. Ze wzoru na prawdopodobieństwo całkowite (wykład 02) zostaje jeden składnik:",
           risk_formula("⟦1|R⟧=⟦2|(1-q)⟧⟦3|R_{bez\\ wspólnej\\ awarii}⟧", num = "8.10",
             notes = list("niezawodność z awarią wspólną", "brak zdarzenia wspólnego", "układ obliczony przy niezależnych gałęziach"),
             note_colors = c("szalwia", "accent", "niebo"), above = 2,
             legend = c("q" = "prawdopodobieństwo zdarzenia wspólnego w wymaganym czasie pracy")),
-          "W języku schematu blokowego wzór (8.10) to nic innego jak dopisanie bloku „rozdzielnica” szeregowo przed układem równoległym, tak jak w ostatnim kadrze sceny. Wspólna przyczyna przestaje być ukrytą korelacją, a staje się elementem architektury, który da się policzyć, ocenić i poprawić.",
+          "Na schemacie blokowym to dopisanie bloku „Rozdzielnica” szeregowo przed układem równoległym, tak jak w ostatnim kadrze sceny. Wspólna przyczyna przestaje być ukrytą korelacją i staje się elementem architektury, który da się policzyć, ocenić i poprawić.",
           risk_try("zacznij od q = 0 i odczytaj R. Następnie ustaw q = 0.01 (dane Bananpolu) i q = 0.05; porównaj spadek R z ryzykiem 0.004, które obiecywał sam układ równoległy."),
           # P16A: ile zostaje z obietnicy 0.996 (zastąpiła widget „Zależność”)
           s8p_get("s8p_16a_ui"),
-          c(
-            "Linia jest prosta, bo R zależy od q liniowo: każdy punkt procentowy q odbiera prawie cały punkt procentowy niezawodności. Przy q = 0.01 panel pokazuje 0.986, przy q = 0.05 R spada do 0.95 · 0.996 ≈ 0.946 — ryzyko 0.054, trzynaście i pół raza większe niż obiecane 0.004. Przy q = 0.15 zostaje około 0.847.",
-            "Porównaj to z wkładem wentylatorów: poprawa jednego z nich o kilka punktów procentowych zmienia ryzyko bloku równoległego o tysięczne części. Gdy q jest rzędu ryzyka pojedynczej gałęzi, wspólna przyczyna dominuje całą analizę."
-          ),
+          "Linia jest prosta, bo R zależy od q liniowo: każdy punkt procentowy q odbiera prawie cały punkt procentowy niezawodności. Przy q = 0.05 zostaje 0.95 · 0.996 ≈ 0.946, czyli ryzyko 0.054, trzynaście i pół raza większe niż obiecane 0.004. Poprawa jednego wentylatora o kilka punktów procentowych zmienia w tym czasie ryzyko o tysięczne części.",
           risk_example("8.8", "Rozdzielnica w dojrzewalni",
             problem = "Wentylatory 0.92 i 0.95 pracują równolegle, a prawdopodobieństwo utraty wspólnego zasilania w wymaganym czasie pracy wynosi q = 0.01. Oblicz R układu i ustal, jaka część ryzyka pochodzi ze wspólnej przyczyny.",
             steps = c(
@@ -538,15 +539,16 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             explanation = "Blok wentylatorów zmieni ryzyko z 0.004 na 0.0004, ale całość to 1 - 0.99 · (1 - 0.0004) ≈ 0.0104 zamiast 0.01396. Ryzyko nie spadnie poniżej q = 0.01, ile by nie było wentylatorów.",
             hints = c(ten = "Dziesięciokrotnie spada tylko ryzyko bloku wentylatorów. Co z członem (1 - q)?", none = "Blok wentylatorów się poprawia, więc ryzyko nieco spada. Ile najwyżej?")
           )
-        )
+        ),
+        takeaway = "Ryzyko układu nie spadnie poniżej q, ile by nie było gałęzi równoległych."
       ),
       list(
         id = "beta", title = "Model beta-factor",
         body = list(
-          c(
-            "Jawne zdarzenie wspólne wymaga, żeby przyczynę dało się nazwać i oszacować jej q. Często znamy tylko całkowitą intensywność awarii elementu, a z danych branżowych wiemy, jaka część awarii elementów redundantnych zdarza się „parami”. Tę informację wykorzystuje najpopularniejszy model zależności w analizach niezawodności — model beta-factor.",
-            "Intensywność awarii każdego elementu λ dzielimy na dwie części: niezależną, dotyczącą tylko tego elementu, i wspólną, która w tej samej chwili wyłącza wszystkie elementy grupy. Parametr β to udział części wspólnej; w praktyce przyjmuje się zwykle wartości od około 0.01 do 0.1."
-          ),
+          "Jawne zdarzenie wspólne wymaga, żeby przyczynę dało się nazwać i oszacować jej q. Co zrobić, gdy nie umiemy jej wskazać, a z danych branżowych wiemy tylko, że pewna część awarii elementów redundantnych zdarza się parami? Wtedy tę część opisuje się jednym parametrem β.",
+          # P17: beta-factor, obraz przed rachunkiem
+          s8p_get("s8p_17_ui"),
+          "Tak działa model beta-factor, najpopularniejszy model zależności w analizach niezawodności. Intensywność awarii każdego elementu λ dzielimy na część niezależną, dotyczącą tylko tego elementu, i część wspólną, która w tej samej chwili wyłącza wszystkie elementy grupy. Parametr β to udział części wspólnej; w praktyce przyjmuje się zwykle wartości od około 0.01 do 0.1.",
           risk_formula("⟦1|\\lambda⟧=⟦2|\\lambda_N⟧+⟦3|\\lambda_W⟧,\\qquad \\lambda_W=⟦4|\\beta⟧\\lambda,\\qquad \\lambda_N=(1-\\beta)\\lambda", num = "8.11",
             notes = list("całkowita intensywność awarii elementu", "część niezależna", "część wspólna: wyłącza całą grupę", "udział awarii ze wspólnej przyczyny"),
             note_colors = c("terakota", "niebo", "accent", "bursztyn"), above = c(2, 4)),
@@ -554,8 +556,6 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
           risk_formula("⟦1|R_p(t)⟧=⟦2|e^{-\\beta\\lambda t}⟧\\Big[⟦3|1-\\big(1-e^{-(1-\\beta)\\lambda t}\\big)^{2}⟧\\Big]", num = "8.12",
             notes = list("dwie gałęzie z awarią wspólną", "brak awarii wspólnej", "para równoległa z awariami niezależnymi"),
             note_colors = c("szalwia", "accent", "niebo"), above = 2),
-          # P17: beta-factor, obraz przed rachunkiem
-          s8p_get("s8p_17_ui"),
           risk_example("8.9", "Ile kosztuje β = 0.1?",
             problem = "Dwa jednakowe wentylatory mają niezawodność 0.92 na 1000 h (model wykładniczy). Oblicz R układu równoległego na 1000 h przy β = 0 i przy β = 0.1.",
             steps = c(
@@ -566,11 +566,18 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             ),
             answer = "Ryzyko rośnie z 0.0064 do 0.0135 — ponad dwukrotnie — choć każdy wentylator z osobna ma nadal R = 0.92. Dziesięcioprocentowy udział awarii wspólnych wystarcza, by to one stały się głównym składnikiem ryzyka układu."
           ),
-          "Model beta-factor jest przybliżeniem: zakłada, że zdarzenie wspólne wyłącza zawsze wszystkie gałęzie i że β nie zależy od liczby gałęzi. Jego wartość dydaktyczna jest jednak duża — pokazuje, że niezawodności elementów nie wystarczą do policzenia redundancji; potrzebny jest jeszcze jeden parametr opisujący zależność."
+          "Model beta-factor jest przybliżeniem: zakłada, że zdarzenie wspólne wyłącza zawsze wszystkie gałęzie i że β nie zależy od liczby gałęzi. Pokazuje jednak rzecz zasadniczą: niezawodności elementów nie wystarczą do policzenia redundancji, potrzebny jest jeszcze parametr opisujący zależność."
+        )
+      ),
+      list(
+        id = "obrona", title = "Obrona przed wspólną przyczyną",
+        body = list(
+          "Oba modele prowadzą do tego samego wniosku: kolejna taka sama gałąź nie obniża ani q, ani β. Obrona polega na tym, żeby gałęzie miały ze sobą jak najmniej wspólnego, a każde z trzech źródeł ma własną odpowiedź.",
+          s8p_get("s8p_obrona_ui"),
+          "Każdy z tych sposobów kosztuje, więc wraca pytanie o opłacalność. W następnym rozdziale q pojawi się jako sufit: poziom, do którego krzywa niezawodności zbliża się przy kolejnych gałęziach i którego nie przekracza."
         )
       )
-    ),
-    pitfall = "Suwak P(utraty wspólnego zasilania) nie zastępuje opisu mechanizmu wspólnej przyczyny."
+    )
   ),
   list(
     id = "redundancja", title = "Redundancja i istotność Birnbauma",

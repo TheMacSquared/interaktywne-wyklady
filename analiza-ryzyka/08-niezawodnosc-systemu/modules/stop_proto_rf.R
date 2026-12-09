@@ -37,3 +37,23 @@ s8p_17_ui <- s8p_panel("P17", "piaskownica", "β: awarie własne i wspólne",
       s8p_read("s8p17_out_ratio", "Względem niezależnych")),
     legend = TRUE, ratio = "2.2/1", max_height = "340px",
     after = lc_caption("Każdy wentylator ma przez cały czas R = 0.92. Zmienia się tylko to, jaka część jego awarii zdarza się razem z awarią drugiego.")))
+
+# Panele kart rozdziału 6 (statyczne): źródła wspólnej przyczyny i sposoby obrony.
+# Karta k w drugim panelu odpowiada karcie k w pierwszym.
+s8p_zrodla_ui <- figure_panel(label = "Wspólna przyczyna", title = "Trzy źródła wspólnej przyczyny", width_mode = "wide",
+  s8p_css,
+  s8p_cards_svg(list(
+    list("Wspólny zasób", "zasilanie, sterowanie, chłodzenie", "jedna rozdzielnica dla obu"),
+    list("Wspólne środowisko", "pożar, zalanie, wibracje", "oba w jednej zalanej hali"),
+    list("Wspólny błąd", "ludzki albo projektowy", "ta sama pomyłka serwisanta")),
+    "Trzy źródła wspólnej przyczyny: wspólny zasób, wspólne środowisko, wspólny błąd.", cols = 3),
+  lc_caption("Pytanie kontrolne do każdej pary gałęzi: co mają wspólnego oprócz funkcji?"))
+
+s8p_obrona_ui <- figure_panel(label = "Wspólna przyczyna", title = "Trzy sposoby obrony", width_mode = "wide",
+  s8p_css,
+  s8p_cards_svg(list(
+    list("Osobne zasoby", "własne zasilanie każdej gałęzi", "odpowiedź na wspólny zasób"),
+    list("Rozdzielenie fizyczne", "osobne pomieszczenia i trasy", "odpowiedź na środowisko"),
+    list("Różnorodność", "inny typ, inna ekipa serwisu", "odpowiedź na wspólny błąd")),
+    "Trzy sposoby obrony: osobne zasoby, rozdzielenie fizyczne, różnorodność.", cols = 3),
+  lc_caption("Żaden z tych sposobów nie polega na dołożeniu kolejnej takiej samej gałęzi."))

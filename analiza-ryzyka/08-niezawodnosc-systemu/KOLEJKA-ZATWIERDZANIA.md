@@ -84,7 +84,9 @@ koherentny” (rozdział 5). Dalsze rozdziały mają numery o jeden wyższe.
 | P15 „Jedna rozdzielnica” | bez złotej plakietki; otwiera rozdział; dopisany blok nazywa się „Rozdzielnica” (1 − q = 0.99), żeby nie mylił się z zasilaniem 0.98 z karty danych |
 | P16A „Ile zostaje z obietnicy 0.996” | bez złotej plakietki; stoi po wzorze 8.10, przed przykładem 8.8; zastąpił widget „Zależność” (rycina `s8m_common` i `s8_common_config` usunięte) |
 | P16B „Z czego składa się ryzyko” | usunięty (obiekt `s8p_16b_ui`, rycina `s8_sklad`) |
-| P17 „β: awarie własne i wspólne” | bez złotej plakietki; stoi przed przykładem 8.9 |
+| P17 „β: awarie własne i wspólne” | bez złotej plakietki; otwiera sekcję o modelu beta-factor, przed wzorami 8.11 i 8.12 |
+
+Narracja rozdziału (uzgodniona 9 grudnia 2026): cztery sekcje. 1. „Awaria ze wspólnej przyczyny i jej źródła” (P15, definicja 8.7, panel kart „Trzy źródła wspólnej przyczyny”). 2. „Zdarzenie wspólne w rachunku niezawodności” (wzór 8.10, P16A, przykład 8.8, pytanie o trzeci wentylator; puenta: ryzyko nie spadnie poniżej q). 3. „Model beta-factor” (P17 przed wzorami, przykład 8.9). 4. „Obrona przed wspólną przyczyną” (panel kart „Trzy sposoby obrony”, zapowiedź sufitu z rozdziału 7). Wstęp zaczyna od 0.996 z rozdziału 3.
 
 ## Inwentarz: pozostałe rozdziały, do decyzji
 
