@@ -48,7 +48,7 @@ source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 # Prototypy punktów stop (PUNKTY-STOP-PROPOZYCJA.md): wspólne narzędzia, potem
 # pliki grup; block.R wpina obiekty przez s8p_get().
 source(file.path(app_dir, "modules", "stop_proto_common.R"), local = TRUE)
-.s8p_groups <- c("ra", "rb", "rc", "rd", "re", "rf", "rg")
+.s8p_groups <- c("ra", "rb", "rc", "rd", "re", "rf", "rg", "rh")
 for (.f in .s8p_groups) {
   source(file.path(app_dir, "modules", paste0("stop_proto_", .f, ".R")), local = TRUE)
 }
@@ -82,6 +82,8 @@ ui <- lecture_page(
     includeScript(file.path(app_dir, "modules", "wykresy.js")),
     # rb, rc i rd nie mają własnego JS: ich obrazy liczy R, przełącza sceny.js.
     lapply(c("ra", "re", "rf", "rg"), function(f)
-      includeScript(file.path(app_dir, "modules", paste0("proto_", f, ".js"))))
+      includeScript(file.path(app_dir, "modules", paste0("proto_", f, ".js")))),
+    # Piaskownica schematów blokowych (P27, kontener w stop_proto_rh.R).
+    includeScript(file.path(app_dir, "modules", "budowniczy.js"))
   )
 )

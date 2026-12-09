@@ -717,6 +717,15 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
         )
       ),
       list(id = "tabela", title = "Ściąga wzorów", widget = system_sciaga_widget),
+      list(
+        id = "budowniczy", title = "Własny schemat blokowy",
+        body = list(
+          "Wszystkie narzędzia wykładu działają na dowolnym schemacie złożonym z połączeń szeregowych i równoległych. W piaskownicy poniżej można taki schemat ułożyć samodzielnie: przeciągnąć nowy blok na krawędź innego bloku albo całej grupy, nadać mu nazwę i niezawodność, a potem odczytać R systemu, istotność Birnbauma każdego elementu, drogi sukcesu i przekroje minimalne.",
+          risk_try("zacznij od układu mieszanego i sprawdź, czy liczby zgadzają się z przykładami 8.5 i 8.11. Dołóż trzeci wentylator równolegle do pary i odczytaj, o ile spadło ryzyko. Potem dopisz blok „Rozdzielnica” (0.99) szeregowo przed całym układem i zobacz, który element ma teraz największą istotność."),
+          s8p_get("s8p_27_ui"),
+          "Dwie obserwacje warto sprawdzić na własnym schemacie. Element stojący szeregowo z całą resztą tworzy jednoelementowy przekrój i zwykle ma najwyższą istotność. Dołożenie gałęzi równoległej wydłuża przekroje, ale nie pomaga, jeśli wszystkie gałęzie dzielą jeden blok szeregowy."
+        )
+      ),
       list(id = "lista", title = "Pięć kroków",
         # P24B: mapa pięciu kroków z wynikiem każdego kroku (zastąpiła listę punktowaną)
         body = list(
