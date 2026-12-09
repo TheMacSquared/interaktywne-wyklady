@@ -91,33 +91,24 @@ s8_reduction_texts <- c("Zdefiniuj sukces: C działa oraz A lub B działa.", "Zr
 
 system_block <- list(id = "system", title = "Niezawodność systemu", chapters = list(
   list(
-    id = "intuicja", title = "Układ szeregowy, równoległy i mieszany",
+    id = "intuicja", title = "Logika sukcesu systemu",
     lead = "Te same części, trzy różne systemy. Niezawodność systemu zależy od logiki sukcesu, nie tylko od listy części.",
     intro = c(
-      "Nocna awaria chłodzenia dojrzewalni. Rano trzy osoby podają trzy różne wartości niezawodności instalacji — i każda potrafi obronić swoją liczbę. To nie są trzy odpowiedzi dla tego samego systemu, lecz odpowiedzi dla trzech różnych definicji sukcesu.",
+      "Nocna awaria chłodzenia dojrzewalni: staje jeden z dwóch wentylatorów. Czy instalacja zawiodła? Na to pytanie nie da się odpowiedzieć, dopóki nie wiadomo, czego od niej wymagamy.",
       "Do tej pory każdy element — wentylator, czujnik, zasilanie — miał własną niezawodność R(t). Ten wykład skleja te liczby w jedną: niezawodność systemu. Zaskoczenie polega na tym, że wynik zależy od architektury co najmniej tak mocno jak od jakości części."
-    ),
-    callout = list(
-      label = "Dane Bananpolu",
-      text = "Instalacja chłodzenia dojrzewalni: R wentylatora 0.92, R czujnika 0.95, R zasilania 0.98 — wszystkie dla wspólnego czasu pracy 1000 h. P utraty wspólnego zasilania: 0.01. Liczby są fikcyjne.",
-      color = "uwaga"
     ),
     body = list(
       c(
         "W wykładzie o czasie życia niezawodność R(t) była własnością jednego urządzenia: prawdopodobieństwem, że przetrwa do chwili t. Dojrzewalnia bananów nie jest jednak jednym urządzeniem. Chłodzenie to czujnik temperatury, sterownik, wentylatory i zasilanie, a kierownika zmiany interesuje tylko jedno pytanie: czy przez najbliższe tysiąc godzin w komorze utrzyma się właściwa temperatura.",
         "Zanim przejdziemy do wzorów, zatrzymaj się przy najprostszej sytuacji: dwa elementy, każdy o niezawodności 0.9. Ile wynosi niezawodność systemu? Zaznacz odpowiedź, zanim zaczniesz liczyć."
       ),
-      # PROTOTYP P1 (wariant B): scena przed głosowaniem
-      s8p_variant("scena P1 przed głosowaniem (wariant B). Ta sama scena stoi też po głosowaniu (wariant A)."),
-      s8p_get("s8p_1_ui"),
       risk_vote_panel("s8_vote", "s8_vote_feedback", "Dwa elementy mają R=0.9. Czy R systemu wynosi 0.81, 0.9 czy 0.99?", c("0.81" = "series", "0.90" = "single", "0.99" = "parallel"),
         feedback = list(".other" = lc_status(
           tags$strong("Każda odpowiedź może być poprawna:"),
-          " 0.81 dla szeregu, 0.90 dla pojedynczego wymagania i 0.99 dla redundancji równoległej."
+          " 0.81, gdy potrzebne są oba elementy; 0.90, gdy potrzebny jest tylko jeden z nich; 0.99, gdy wystarczy którykolwiek."
         ))),
-      "Pytanie było celowo niedookreślone. Nie powiedzieliśmy, czy system potrzebuje obu elementów, jednego konkretnego, czy któregokolwiek z nich. Każda z trzech liczb jest poprawną odpowiedzią na inne pytanie — i właśnie dlatego lista części wraz z ich niezawodnościami nie wystarcza do obliczenia niezawodności systemu.",
-      # PROTOTYP P1 (wariant A): scena po głosowaniu, przed przykładem 8.1
-      s8p_variant("scena P1 po głosowaniu (wariant A)."),
+      "Pytanie było celowo niedookreślone. Nie powiedzieliśmy, czy system potrzebuje obu elementów, jednego konkretnego, czy któregokolwiek z nich. Każda z trzech liczb jest poprawną odpowiedzią na inne pytanie — i właśnie dlatego lista części wraz z ich niezawodnościami nie wystarcza do obliczenia niezawodności systemu. Te trzy pytania łatwo zobaczyć na jednej nocy w dojrzewalni.",
+      # Scena P1 po głosowaniu, przed przykładem 8.1 (przed głosowaniem zdradzałaby odpowiedź).
       s8p_get("s8p_1_ui"),
       risk_example("8.1", "Trzy logiki sukcesu",
         problem = list(
@@ -136,22 +127,21 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
         steps_type = "a",
         answer = "0.81, 0.90 i 0.99. Te same części dają trzy różne systemy; o wyniku rozstrzyga definicja sukcesu, a nie katalog elementów."
       ),
-      # PROTOTYPY P2A i P2B: sto okresów pracy w trzech logikach
-      s8p_variant("P2A — kratki z przełącznikiem logiki (dokładne liczby z przykładu 8.1)."),
-      s8p_get("s8p_2a_ui"),
-      s8p_variant("P2B — symulacja: okresy pracy dochodzą po kolei."),
-      s8p_get("s8p_2b_ui"),
       c(
-        "Różnica między skrajnymi odpowiedziami jest ogromna, jeśli spojrzeć na ryzyko zamiast na niezawodność: w wariancie (a) system zawodzi w 19 okresach pracy na 100, w wariancie (c) w jednym. Dziewiętnastokrotna różnica ryzyka przy identycznych częściach to najlepszy argument, że architektura jest pełnoprawną zmienną decyzyjną.",
-        "Wykład prowadzi przez kolejne kroki tego rachunku: definicję sukcesu i wymaganego czasu pracy, układy szeregowe i równoległe, układy mieszane i ich zapis funkcją struktury, niezawodność w czasie, wspólne przyczyny awarii oraz wybór redundancji i elementu do poprawy."
+        "Wariant (b) wygląda na sztuczny, ale zdarza się często: urządzenie stoi w tej samej hali, a do badanej funkcji nie należy. O tym, które elementy w ogóle wchodzą do systemu, rozstrzyga definicja funkcji; wrócimy do tego w następnym rozdziale.",
+        "Liczby 0.81, 0.90 i 0.99 wyglądają podobnie. Żeby zobaczyć, jak bardzo się różnią, policz porażki zamiast sukcesów: na stu okresach pracy tych samych dwóch elementów."
       ),
+      # P2A: sto okresów pracy w trzech logikach (dokładne liczby z przykładu 8.1)
+      s8p_get("s8p_2a_ui"),
+      "Kratki są w każdej logice te same; zmienia się tylko to, które liczymy jako porażkę. W wariancie (a) system zawodzi w 19 okresach pracy na 100, w wariancie (c) w jednym. Dziewiętnastokrotna różnica ryzyka przy identycznych częściach to najlepszy argument, że architektura jest pełnoprawną zmienną decyzyjną.",
       risk_check("s8_chk_logika",
         "Ktoś twierdzi, że dwa wentylatory po R = 0.9 dają system o R = 0.99. Jakie założenia przyjął, choć ich nie wypowiedział?",
         c("Że wystarcza jeden wentylator, a awarie są niezależne" = "both", "Że wentylatory są nowe" = "new", "Że oba muszą działać naraz" = "series"),
         correct = "both",
-        explanation = "0.99 = 1 - 0.1 · 0.1 wymaga dwóch rzeczy: jeden wentylator wystarcza do funkcji (logika równoległa) i awarie nie mają wspólnej przyczyny (mnożenie prawdopodobieństw awarii).",
+        explanation = "0.99 = 1 - 0.1 · 0.1 wymaga dwóch rzeczy: jeden wentylator wystarcza do funkcji i awarie nie mają wspólnej przyczyny (mnożenie prawdopodobieństw awarii). Do drugiego założenia wrócimy w rozdziale o awarii ze wspólnej przyczyny.",
         hints = c(new = "Wiek wentylatora jest już zawarty w R = 0.9. Jakie założenie o logice i zależności ukrywa liczba 0.99?", series = "Gdyby oba musiały działać, wynik wynosiłby 0.9 · 0.9 = 0.81.")
-      )
+      ),
+      "Wykład prowadzi przez kolejne kroki tego rachunku: definicję sukcesu i wymaganego czasu pracy, układy szeregowe i równoległe, układy mieszane i ich zapis funkcją struktury, niezawodność w czasie, wspólne przyczyny awarii oraz wybór redundancji i elementu do poprawy."
     )
   ),
   list(
@@ -160,6 +150,11 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
     intro = c(
       "„System działa” to zdanie bez treści, dopóki nie powiemy, co dokładnie ma robić: utrzymywać temperaturę poniżej progu? podnieść alarm w ciągu minuty? pracować bez przerwy przez tysiąc godzin? Każda definicja sukcesu wyznacza inny zbiór wymaganych elementów — i inną liczbę na końcu rachunku.",
       "Drugi filar to wspólny czas pracy. Niezawodność 0.92 „na tysiąc godzin” i 0.95 „na rok” nie są liczbami z tej samej analizy; ich iloczyn nie znaczy nic. Zanim pomnożysz cokolwiek, sprowadź wszystkie R_i do jednego horyzontu."
+    ),
+    callout = list(
+      label = "Dane Bananpolu",
+      text = "Instalacja chłodzenia dojrzewalni: R wentylatora 0.92, R czujnika 0.95, R zasilania 0.98 — wszystkie dla wspólnego czasu pracy 1000 h. P utraty wspólnego zasilania: 0.01. Liczby są fikcyjne.",
+      color = "uwaga"
     ),
     sections = list(
       list(

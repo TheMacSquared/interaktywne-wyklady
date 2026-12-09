@@ -29,9 +29,13 @@ s8p_r_a <- 0.92; s8p_r_b <- 0.95; s8p_r_c <- 0.98
 s8p_r_ab <- risk_parallel_reliability(c(s8p_r_a, s8p_r_b))   # 0.996
 s8p_r_mixed <- s8p_r_c * s8p_r_ab                             # 0.97608
 
-# Panel prototypu: złota plakietka „Prototyp P4 · piaskownica”. Po akceptacji
-# proto = FALSE daje zwykłą figurę z etykietą rodzaju.
-s8p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = TRUE) {
+# Punkty stop przyjęte (KOLEJKA-ZATWIERDZANIA.md): rozdział 1 — P1 po głosowaniu,
+# z pary P2 został P2A.
+s8p_accepted <- c("P1", "P2A")
+
+# Panel punktu stop. Prototyp ma złotą plakietkę „Prototyp P4 · piaskownica”;
+# przyjęty (s8p_accepted) jest zwykłą figurą z etykietą rodzaju.
+s8p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = !(num %in% s8p_accepted)) {
   body <- tags$div(`data-proto` = num, ...)
   if (!proto) return(figure_panel(label = kind, title = title, width_mode = width_mode, body))
   figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,

@@ -80,8 +80,8 @@ ui <- lecture_page(
     lc_sf_styles(),
     includeScript(file.path(project_root, "R", "risk_figures.js")),
     includeScript(file.path(app_dir, "modules", "wykresy.js")),
-    # rb i rd nie mają własnego JS: ich obrazy liczy R, przełącza sceny.js.
-    lapply(c("ra", "rc", "re", "rf", "rg"), function(f)
+    # rb, rc i rd nie mają własnego JS: ich obrazy liczy R, przełącza sceny.js.
+    lapply(c("ra", "re", "rf", "rg"), function(f)
       includeScript(file.path(app_dir, "modules", paste0("proto_", f, ".js"))))
   )
 )

@@ -1,8 +1,7 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — P2A, P2B, P5A, P5B, P21, P22 ---------------
+# PROTOTYPY PUNKTÓW STOP (2026-11-14) — P2A, P5A, P5B, P21, P22 ---------------
 #
 #   s8p_2a_ui — Galeria „Sto okresów pracy, trzy logiki” (P2A): kratki 81 / 9 / 9 / 1
 #               z przełącznikiem logiki; 19, 10 i 1 nieudany okres pracy (przykład 8.1).
-#   s8p_2b_ui — Symulacja „Okres po okresie” (P2B): scena „misje” (modules/proto_rc.js).
 #   s8p_5a_ui — Piaskownica „Zepsuj blok, szukaj drogi” (P5A): klikalny schemat,
 #               trzy architektury pod przełącznikiem.
 #   s8p_5b_ui — to samo, trzy schematy obok siebie (P5B).
@@ -50,22 +49,6 @@ s8p_2a_ui <- s8p_views_ui("P2A", "galeria", "Sto okresów pracy, trzy logiki",
   s8p_seg("view", "Logika sukcesu", c("Oba wymagane" = "series", "Tylko E₁" = "single", "Wystarczy jeden" = "parallel")),
   s8p2_views,
   lc_caption("Kratka to jeden okres pracy dwóch elementów o R = 0.9. Kratki stoją w miejscu; przełącznik zmienia tylko to, które z nich liczą się jako porażka."))
-
-# ============================================================================
-# P2B — OKRES PO OKRESIE (symulacja w przeglądarce)
-# ============================================================================
-
-s8p_2b_ui <- s8p_scene_ui("P2B", "symulacja", "Okres po okresie", "misje",
-  list(r = s8p2_r, seed = 81, exact = list(series = 0.19, single = 0.10, parallel = 0.01)),
-  tags$div(class = "s8p-nav",
-    lc_group("Symuluj okresy pracy", tags$div(class = "lc-seg", role = "group", `aria-label` = "Symuluj okresy pracy",
-      tags$button(type = "button", `data-s8p` = "add", `data-value` = "1", "+1"),
-      tags$button(type = "button", `data-s8p` = "add", `data-value` = "10", "+10"),
-      tags$button(type = "button", `data-s8p` = "add", `data-value` = "100", "+100"),
-      tags$button(type = "button", `data-s8p` = "add", `data-value` = "1000", "+1000"))),
-    s8p_button("clear", "Od nowa", icon = "reset")),
-  s8p_out("stage"), s8p_out("body"),
-  lc_caption("Każda kolumna kratek to jeden okres pracy: te same stany E₁ i E₂ ocenione w trzech logikach. Pasek pokazuje ostatnie 100 okresów pracy; przerywane kreski to 19, 10 i 1 na 100 z przykładu 8.1."))
 
 # ============================================================================
 # P5A i P5B — ZEPSUJ BLOK, SZUKAJ DROGI

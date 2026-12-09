@@ -1,6 +1,6 @@
 # Wykład 08 — kolejka zatwierdzania prototypów
 
-Stan: 14 listopada 2026. Opis i uzasadnienie w
+Stan: 9 grudnia 2026 (rozdział 1 rozstrzygnięty, rozdziały 2–7 czekają). Opis i uzasadnienie w
 [PUNKTY-STOP-PROPOZYCJA.md](PUNKTY-STOP-PROPOZYCJA.md).
 
 Oglądanie (z katalogu repo, osobny port, bez restartu huba):
@@ -13,13 +13,27 @@ Każdy prototyp ma złotą plakietkę „Prototyp Pn · rodzaj” i stoi w miejs
 w którym miałby zostać. Tam, gdzie są warianty, nad panelem jest notka
 „Wariant: …”. Istniejące widgety zostały obok do porównania.
 
-## Inwentarz
+## Decyzje: rozdział 1, 9 grudnia 2026
+
+Przyjęte, bez złotej plakietki (`s8p_accepted` w `modules/stop_proto_common.R`).
+
+| Punkt | Decyzja |
+|---|---|
+| P1 „Nocna awaria, trzy raporty” | przyjęty w wariancie A: stoi po głosowaniu, przed przykładem 8.1 (przed głosowaniem kadr 5 zdradzałby odpowiedź) |
+| P2A „Sto okresów pracy, trzy logiki” | przyjęty; stoi po przykładzie 8.1 |
+| P2B „Okres po okresie” | odrzucony i usunięty (obiekt `s8p_2b_ui`, scena „misje”, plik `modules/proto_rc.js`) |
+
+Tekst rozdziału 1: tytuł „Logika sukcesu systemu”; wstęp stawia pytanie i nie
+zdradza sceny; podpowiedź głosowania bez nazw „szereg” i „redundancja
+równoległa” (padają w rozdziale 2); zdanie o wariancie (b) jako elemencie spoza
+funkcji; pytanie o ukryte założenia odsyła do rozdziału o wspólnej przyczynie;
+zapowiedź wykładu na końcu rozdziału. Ramka „Dane Bananpolu” przeniesiona do
+rozdziału 2.
+
+## Inwentarz: rozdziały 2–7, do decyzji
 
 | Rozdz. | Prototyp | Rodzaj | Plik | Decyzja do podjęcia |
 |---|---|---|---|---|
-| 1 | P1 „Nocna awaria, trzy raporty” | scena | ra | miejsce: przed głosowaniem (B) czy po nim (A); stoi w obu |
-| 1 | P2A „Sto okresów pracy, trzy logiki” | galeria | rc | P2A (dokładne kratki) czy P2B (symulacja) |
-| 1 | P2B „Okres po okresie” | symulacja | rc | jak wyżej |
 | 2 | P3 „Co znaczy »działa«?” | scena | rd | przyjąć / odrzucić; wynik 0.902 jest nowy |
 | 2 | P4A „Dwa horyzonty na jednej osi czasu” | pojęcie (kadry) | rd | P4A (kadry) czy P4B (suwak) |
 | 2 | P4B „Wspólny czas pracy” | piaskownica | re | jak wyżej |
@@ -50,8 +64,8 @@ w którym miałby zostać. Tam, gdzie są warianty, nad panelem jest notka
 | 7 | P24A „Pięć kroków na jednym schemacie” | domknięcie (kadry) | rd | P24A, P24B albo oba |
 | 7 | P24B „Pięć kroków i ich wyniki” | domknięcie | rd | jak wyżej |
 
-Pliki: `modules/stop_proto_<plik>.R` i `modules/proto_<plik>.js` (grupy rb
-i rd nie mają własnego JS); wspólne narzędzia w `modules/stop_proto_common.R`
+Pliki: `modules/stop_proto_<plik>.R` i `modules/proto_<plik>.js` (grupy rb,
+rc i rd nie mają własnego JS); wspólne narzędzia w `modules/stop_proto_common.R`
 i `modules/sceny.js`.
 
 ## Znane słabości
@@ -72,7 +86,6 @@ i `modules/sceny.js`.
   ale na projektorze może zniknąć.
 - P19B: przy r powyżej 0.9 linia niezależnych gałęzi kończy się na dolnej
   krawędzi osi (10⁻⁶); dalsze punkty nie są rysowane.
-- P2B: pierwszy widok jest pusty do pierwszego kliknięcia.
 - P15: w kadrze z kratkami 14 kratek na 1000 jest małych; liczby stoją
   w odczycie.
 - P3: wynik 0.902 i P24: wynik 0.966 nie padają w tekście wykładu.
