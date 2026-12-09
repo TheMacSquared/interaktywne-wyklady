@@ -36,7 +36,7 @@ testthat::test_that("wykład 08: prototypy punktów stop są wpięte i działaj�
 
   # Sceny: kadry (P1, P3, P4A, P10, P15, P18, P24A), widoki (P2A, P8, P13, P20, P21, P22)
   # i klikalny schemat (P5A).
-  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 7), rep("widoki", 6), "uklad")))
+  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 7), rep("widoki", 7), "uklad")))
   for (cfg in res$configs[res$scenes == "kadry"]) {
     testthat::expect_gte(length(cfg$frames), 4L)
     for (fr in cfg$frames) testthat::expect_true(grepl("^<svg", fr$svg))
