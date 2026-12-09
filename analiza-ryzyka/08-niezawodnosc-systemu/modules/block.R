@@ -411,9 +411,12 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             notes = list("funkcja struktury: 1, gdy system działa", "stan i-tego elementu: 1 działa, 0 zepsuty"),
             note_colors = c("szalwia", "niebo")),
           "Dla stanów zero-jedynkowych iloczyn to minimum, a „jedynka minus iloczyn dopełnień” to maksimum. Pozwala to zapisać dwa podstawowe układy bardzo zwięźle:",
-          risk_formula("⟦1|\\varphi_{szer}(x)⟧=\\prod_{i=1}^{n}x_i=⟦2|\\min_i x_i⟧,\\qquad ⟦3|\\varphi_{rów}(x)⟧=1-\\prod_{i=1}^{n}(1-x_i)=⟦4|\\max_i x_i⟧", num = "8.7",
-            notes = list("układ szeregowy", "działa, gdy działają wszystkie", "układ równoległy", "działa, gdy działa choć jeden"),
-            note_colors = c("bursztyn", "szalwia", "niebo", "terakota"), above = c(1, 3)),
+          risk_formula("⟦1|\\varphi_{szer}(x)⟧=\\prod_{i=1}^{n}x_i=⟦2|\\min_i x_i⟧",
+            notes = list("układ szeregowy", "działa, gdy działają wszystkie"),
+            note_colors = c("bursztyn", "szalwia"), above = 1),
+          risk_formula("⟦1|\\varphi_{rów}(x)⟧=1-\\prod_{i=1}^{n}(1-x_i)=⟦2|\\max_i x_i⟧", num = "8.7",
+            notes = list("układ równoległy", "działa, gdy działa choć jeden"),
+            note_colors = c("niebo", "terakota"), above = 1),
           c(
             "Teraz dołączamy prawdopodobieństwa. Stany elementów są losowe: Xᵢ = 1 z prawdopodobieństwem Rᵢ. Stan systemu φ(X) jest więc zmienną zero-jedynkową, a jej wartość oczekiwana to prawdopodobieństwo, że wynosi 1. Ta prosta obserwacja łączy logikę z liczbami."
           ),
