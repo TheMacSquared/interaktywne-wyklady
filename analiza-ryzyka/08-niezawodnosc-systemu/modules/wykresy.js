@@ -3,7 +3,6 @@
 // window.lcRisk (R/risk_figures.js). Przedrostek s8m_ odróżnia je od rycin
 // prototypów punktów stop (modules/proto_*.js).
 //
-//   s8m_arch         — Te same R, inny system: słupki dwóch elementów i systemu
 //   s8m_time         — R(t) trzech elementów i systemu mieszanego
 //   s8m_common       — Wspólna przyczyna obniża niezawodność redundancji (odczyt udziału z R)
 //   s8m_redundancy   — R układu równoległego względem liczby gałęzi
@@ -38,28 +37,6 @@
   // Słupki kategorii o szerokości w wokół pozycji 1, 2, 3…
   function bars(values, w) { return values.map(function (y, i) { return [i + 1 - w / 2, i + 1 + w / 2, y]; }); }
   function labels(names) { var out = {}; names.forEach(function (n, i) { out[i + 1] = n; }); return out; }
-
-  function archValue(el) {
-    var r = [num(el, "s8_r1"), num(el, "s8_r2")];
-    return el.querySelector("#s8_arch").value === "series" ? series(r) : parallel(r);
-  }
-  figures.s8m_arch = {
-    draw: function (v, P, k, state, vals) {
-      var r1 = Number(vals.s8_r1), r2 = Number(vals.s8_r2);
-      var sys = vals.s8_arch === "series" ? series([r1, r2]) : parallel([r1, r2]);
-      var all = bars([r1, r2, sys], 0.65);
-      // Elementy w kolorze kontekstu, system w akcencie.
-      var layers = [{ type: "bins", data: all.slice(0, 2), color: P.secondary, stroke: P.surface },
-                    { type: "bins", data: all.slice(2), color: P.accent, stroke: P.surface }];
-      [r1, r2, sys].forEach(function (y, i) { layers.push({ type: "text", x: i + 1, y: y, text: R.fixed(y, 3), color: P.ink, mono: true }); });
-      return { x: [0.4, 3.6], y: [0, 1.08], layers: layers, xLabels: labels(["Element 1", "Element 2", "System"]),
-        xName: "", yName: "Niezawodność", aria: "Słupki niezawodności dwóch elementów i systemu dla wybranej architektury." };
-    },
-    update: function (el) {
-      var r = archValue(el);
-      S.setValue(el, "arch_r", R.fmtP(r)); S.setValue(el, "arch_risk", R.fmtP(1 - r));
-    }
-  };
 
   figures.s8m_time = {
     draw: function (v, P) {

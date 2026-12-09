@@ -230,25 +230,17 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
   list(
     id = "szereg", title = "Układ szeregowy i równoległy",
     lead = "Jeden słaby element psuje wszystko albo nic. Szereg działa tylko wtedy, gdy działają wszystkie elementy; redundancję liczymy przez awarię wszystkich gałęzi.",
-    intro = "Czujnik wykrywa przegrzanie, sterownik przetwarza sygnał, wentylator chłodzi. Wystarczy, że zawiedzie jedno ogniwo, a funkcja chłodzenia znika — to definicja układu szeregowego. Zanim pojawi się wzór, sprawdź w przełączniku stanów, które kombinacje utrzymują system przy życiu.",
+    intro = "Czujnik wykrywa przegrzanie, sterownik przetwarza sygnał, wentylator chłodzi. Wystarczy, że zawiedzie jedno ogniwo, a funkcja chłodzenia znika. Zanim pojawi się wzór, policz na kaflach poniżej, w ilu stanach trzech elementów system działa.",
     sections = list(
       list(
         id = "szereg", title = "Wszystkie muszą działać",
         body = list(
+          # P6: osiem stanów szeregu, obraz przed definicją
+          s8p_get("s8p_6_ui"),
           risk_definition("8.3", "Układ szeregowy", c(
             "Układ n elementów jest szeregowy, jeśli działa wtedy i tylko wtedy, gdy działają wszystkie elementy. Równoważnie: awaria dowolnego elementu jest awarią systemu, a czas życia systemu to T_s = min(T₁, …, Tₙ)."
           )),
-          risk_try("odznaczaj po jednym elemencie, potem po dwa. Policz, ile z ośmiu możliwych kombinacji stanów daje „System działa”."),
-          figure_panel(label = "Stany", title = "Wszystkie muszą działać", checkboxGroupInput("s8_series_states", "Działające elementy", choices = c("Czujnik" = "sensor", "Sterownik" = "controller", "Wentylator" = "fan"), selected = c("sensor", "controller", "fan")),
-            # Werdykt wybiera przeglądarka z zaznaczonych pól (conditionalPanel bez serwera).
-            conditionalPanel("input.s8_series_states.length == 3", lc_status(
-              lc_verdict(tags$strong("System działa."), type = "ok"), " Układ szeregowy wymaga wszystkich elementów.")),
-            conditionalPanel("input.s8_series_states.length < 3", lc_status(
-              lc_verdict(tags$strong("System nie działa."), type = "warning"), " Układ szeregowy wymaga wszystkich elementów.")),
-            full_width = TRUE),
-          # PROTOTYP P6: osiem stanów szeregu
-          s8p_get("s8p_6_ui"),
-          "Kombinacja wygrywająca jest dokładnie jedna: wszyscy działają. Skoro system wymaga wszystkich elementów naraz, a awarie są niezależne, prawdopodobieństwa działania mnożą się wzdłuż łańcucha:",
+          "Kombinacja wygrywająca jest dokładnie jedna: działają wszystkie trzy elementy. Skoro system wymaga wszystkich elementów naraz, a awarie są niezależne, prawdopodobieństwa działania mnożą się wzdłuż łańcucha:",
           risk_formula("⟦1|R_s⟧=⟦2|\\prod_{i=1}^{n}⟧ ⟦3|R_i⟧", num = "8.2",
             notes = list("niezawodność układu szeregowego", "iloczyn po n elementach w szeregu", "niezawodność i-tego elementu na wspólny czas pracy"),
             note_colors = c("szalwia", "bursztyn", "niebo"), above = 2),
@@ -256,7 +248,7 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
             "Sukces systemu to zdarzenie „działa E₁ i działa E₂ i … i działa Eₙ”, czyli przecięcie n zdarzeń. Z wykładu 02 wiemy, że dla zdarzeń niezależnych prawdopodobieństwo przecięcia jest iloczynem prawdopodobieństw. Bez niezależności trzeba by mnożyć prawdopodobieństwa warunkowe: P(E₁) · P(E₂ | E₁) · …, i to one niosą informację o wspólnych zasobach."
           ), lines = c("R_s = P(E₁ ∩ E₂ ∩ … ∩ Eₙ)", "    = P(E₁) · P(E₂) · … · P(Eₙ)     (niezależność)", "    = R₁ · R₂ · … · Rₙ")),
           "Iloczyn liczb mniejszych od jedności maleje z każdym czynnikiem, więc długie szeregi są bezlitosne: dziesięć elementów po R = 0.95 daje systemowe R ≈ 0.60. W układzie szeregowym system jest co najwyżej tak niezawodny jak najsłabszy element — a dotkliwość tej straty rośnie z długością łańcucha.",
-          # PROTOTYP P7: długi łańcuch
+          # P7: długi łańcuch
           s8p_get("s8p_7_ui"),
           risk_example("8.3", "Ile ogniw zmieści się w łańcuchu?",
             problem = "Linia sterowania chłodzeniem składa się z jednakowych, niezależnych modułów, każdy o R = 0.99 na wymagany czas pracy 1000 h. System wymaga wszystkich modułów. Ilu modułów można użyć, żeby R systemu nie spadło poniżej 0.90? Porównaj wynik dokładny z przybliżeniem R_s ≈ 1 - Σ(1 - R_i).",
@@ -279,20 +271,15 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
       ),
       list(
         id = "rownolegle", title = "Układ równoległy",
-        text = "Dwa wentylatory pracują równocześnie, ale jeden wystarcza do wymaganej wydajności. Zakładamy, że awaria jednego nie zmienia obciążenia ani charakterystyki drugiego. Rezerwa oczekująca na uruchomienie to inny model: trzeba uwzględnić stan podczas oczekiwania i niezawodność przełącznika. System równoległy działa, dopóki działa co najmniej jedna gałąź, więc zawodzi tylko wtedy, gdy zawiodą wszystkie naraz. Przełącz stany gałęzi i znajdź jedyną kombinację, która kładzie system.",
+        text = "Dwa wentylatory pracują równocześnie, ale jeden wystarcza do wymaganej wydajności. Układ działa, dopóki działa co najmniej jedna gałąź. Znajdź na kaflach jedyny stan, który kładzie system.",
         body = list(
+          # P8: cztery stany dwóch wentylatorów, obraz przed definicją
+          s8p_get("s8p_8_ui"),
           risk_definition("8.4", "Układ równoległy (redundancja czynna)", c(
             "Układ n elementów jest równoległy, jeśli działa wtedy i tylko wtedy, gdy działa co najmniej jeden element. Wszystkie gałęzie pracują od początku okresu pracy (redundancja czynna, gorąca), a czas życia systemu to T_s = max(T₁, …, Tₙ)."
           )),
-          figure_panel(label = "Stany", title = "Co najmniej jedna gałąź musi działać", checkboxGroupInput("s8_parallel_states", "Działające wentylatory", choices = c("A" = "a", "B" = "b"), selected = c("a", "b")),
-            conditionalPanel("input.s8_parallel_states.length >= 1", lc_status(
-              lc_verdict(tags$strong("System działa."), type = "ok"), " Wystarcza co najmniej jedna gałąź.")),
-            conditionalPanel("input.s8_parallel_states.length < 1", lc_status(
-              lc_verdict(tags$strong("System nie działa."), type = "warning"), " Wystarcza co najmniej jedna gałąź.")),
-            full_width = TRUE),
-          # PROTOTYP P8: cztery stany układu równoległego
-          s8p_get("s8p_8_ui"),
-          "Tym razem przegrywająca kombinacja jest jedna — i to jest zaproszenie do triku z dopełnieniem, znanego z wykładu o wielu próbach: zamiast wielu scenariuszy sukcesu liczymy jeden scenariusz porażki.",
+          "Definicja zakłada, że awaria jednego wentylatora nie zmienia obciążenia ani charakterystyki drugiego. Rezerwa oczekująca na uruchomienie to inny model: trzeba w nim uwzględnić stan podczas oczekiwania i niezawodność przełącznika.",
+          "Na kaflach przegrywająca kombinacja jest jedna — i to jest zaproszenie do triku z dopełnieniem, znanego z wykładu o wielu próbach: zamiast wielu scenariuszy sukcesu liczymy jeden scenariusz porażki.",
           risk_formula("⟦1|R_p⟧=1-⟦2|\\prod_{i=1}^{n}(1-R_i)⟧", num = "8.3",
             notes = list("niezawodność układu równoległego", "prawdopodobieństwo, że zawiodą wszystkie gałęzie"),
             note_colors = c("szalwia", "accent"),
@@ -318,25 +305,18 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
         pitfall = "Wzór 1-∏(1-R_i) zakłada niezależność awarii gałęzi; wspólna przyczyna potrafi zniweczyć redundancję."
       ),
       list(
-        id = "przelacznik", title = "Przełącznik architektury",
-        text = "Ten widget to eksperyment kontrolowany: dwa elementy o ustalonych niezawodnościach i jeden przełącznik logiki. Zanim klikniesz, oszacuj: o ile system równoległy będzie lepszy od szeregowego przy R₁ = 0.92 i R₂ = 0.95? Potem sprawdź, jak różnica reaguje na pogorszenie jednego z elementów.",
+        id = "przelacznik", title = "Porównanie układu szeregowego i równoległego",
+        text = "Piaskownica poniżej to eksperyment kontrolowany: dwa elementy o ustalonych niezawodnościach i oba układy obok siebie. Zanim spojrzysz na słupki, oszacuj: o ile układ równoległy będzie lepszy od szeregowego przy R₁ = 0.92 i R₂ = 0.95? Potem sprawdź, jak różnica reaguje na pogorszenie jednego z elementów.",
         body = list(
-          risk_try("przy domyślnych suwakach przełącz układ z szeregowego na równoległy. Potem obniż R₂ do 0.60 i znów porównaj oba układy."),
-          risk_sf_panel("Architektura", "Te same R, inny system", "s8m_arch",
-            controls = list(selectInput("s8_arch", "Układ", selectize = FALSE, c("Szeregowy" = "series", "Równoległy" = "parallel")),
-                            lc_sf_slider("s8_r1", "R₁", .5, 1, .92, .01), lc_sf_slider("s8_r2", "R₂", .5, 1, .95, .01)),
-            reads = list(risk_sf_read("arch_r", "R systemu", color = upwr_accent), risk_sf_read("arch_risk", "Ryzyko systemu"))),
-          # PROTOTYPY P9A i P9B: te same R, dwie architektury naraz
-          s8p_variant("P9A — kwadrat czterech pól."),
-          s8p_get("s8p_9a_ui"),
-          s8p_variant("P9B — słupki obu architektur naraz."),
+          risk_try("przy domyślnych suwakach porównaj słupek szeregu ze słupkiem układu równoległego. Potem obniż R₂ do 0.60 i porównaj je jeszcze raz."),
+          # P9B: te same R, dwie architektury naraz (zastąpiła widget „Architektura” z listą wyboru)
           s8p_get("s8p_9b_ui"),
           c(
             "Przy domyślnych wartościach układ szeregowy daje 0.874 — mniej niż którykolwiek element — a równoległy 0.996 — więcej niż którykolwiek element. Słupek systemu zawsze leży poniżej najniższego słupka elementu w szeregu i powyżej najwyższego w układzie równoległym.",
             "Po obniżeniu R₂ do 0.60 szereg spada do 0.92 · 0.60 = 0.552, a układ równoległy tylko do 1 - 0.08 · 0.40 = 0.968. Szereg jest wrażliwy na każdy słaby element, redundancja maskuje słabą gałąź, dopóki druga jest dobra. Ta asymetria zadecyduje w ostatnim rozdziale o tym, który element opłaca się poprawiać."
           )
         ),
-        takeaway = "Suwaki się nie zmieniły — zmieniła się tylko logika sukcesu. To najważniejsza obserwacja tego wykładu: lista części nie wyznacza niezawodności, dopóki nie powiemy, które z nich naprawdę muszą działać razem."
+        takeaway = "Oba słupki systemu powstają z tych samych dwóch elementów — różni je tylko logika sukcesu. To najważniejsza obserwacja tego wykładu: lista części nie wyznacza niezawodności, dopóki nie powiemy, które z nich naprawdę muszą działać razem."
       )
     )
   ),

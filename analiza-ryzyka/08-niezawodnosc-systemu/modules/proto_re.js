@@ -1,7 +1,6 @@
 // Prototypy punktów stop wykładu 08, grupa RE (ryciny lcSF) — ECharts liczony w przeglądarce.
 // Kontenery w R: lc_sf_figure() w stop_proto_re.R.
 //
-//   s8_kwadrat      — Piaskownica „Kwadrat dwóch elementów” (P9A): pola R₁ × R₂ dla szeregu i równoległego.
 //   s8_architektury — Piaskownica „Te same R, dwa systemy” (P9B): elementy, szereg i układ równoległy.
 //   s8_czas         — Piaskownica „System pod najsłabszym szeregiem” (P11A): wentylatory A, B i sterownik C.
 //   s8_przewaga     — Piaskownica „Ile daje druga gałąź” (P11B): ryzyko bloku wentylatorów z drugą gałęzią.
@@ -27,43 +26,6 @@
   function rsys(t) { return rc(t) * (1 - (1 - ra(t)) * (1 - rb(t))); }
 
   S.register({
-    // P9A — kwadrat dwóch elementów: pole = prawdopodobieństwo, układ przesuwa tylko działanie systemu.
-    s8_kwadrat: {
-      draw: function (v, P, k, state, vals) {
-        var r1 = Number(vals.s8p9a_r1), r2 = Number(vals.s8p9a_r2), par = v === "parallel";
-        state.r1 = r1; state.r2 = r2; state.par = par;
-        // [x0, x1, y0, y1]: oba działają, tylko E₂, tylko E₁, oba zawodzą
-        var both = [0, r1, 0, r2], onlyE2 = [r1, 1, 0, r2], onlyE1 = [0, r1, r2, 1], none = [r1, 1, r2, 1];
-        var works = par ? [both, onlyE2, onlyE1] : [both];
-        var fails = par ? [none] : [onlyE2, onlyE1, none];
-        return {
-          x: [0, 1], y: [0, 1],
-          layers: [
-            { type: "rects", items: works, fill: P.szalwia, alpha: 0.45 },
-            { type: "rects", items: fails, fill: P.accent, alpha: 0.55 },
-            { type: "vline", x: r1, color: P.ink, width: 1.5 },
-            { type: "line", data: [[0, r2], [1, r2]], color: P.ink, width: 1.5 },
-            { type: "text", x: r1 / 2, y: r2 / 2, text: "oba działają " + U.fmtP(r1 * r2), color: P.ink, mono: true, halo: true, valign: "middle" }
-          ],
-          legend: [
-            { text: "system działa", color: P.szalwia, box: true },
-            { text: "system zawodzi", color: P.accent, box: true }
-          ],
-          xName: "Element 1: działa na szerokości R₁",
-          yName: "Element 2: działa na wysokości R₂",
-          aria: "Kwadrat jednostkowy podzielony liniami R₁ = " + r1 + " i R₂ = " + r2 + "; " +
-            (par ? "układ równoległy" : "układ szeregowy") + "."
-        };
-      },
-      update: function (root, state) {
-        var r1 = state.r1, r2 = state.r2;
-        S.setValue(root, "both", U.fmtP(r1 * r2));
-        S.setValue(root, "one", U.fmtP(r1 * (1 - r2) + (1 - r1) * r2));
-        S.setValue(root, "none", U.fmtP((1 - r1) * (1 - r2)));
-        S.setValue(root, "sys", U.fmtP(state.par ? 1 - (1 - r1) * (1 - r2) : r1 * r2));
-      }
-    },
-
     // P9B — te same R w dwóch systemach: słupki elementów, szeregu i równoległego.
     s8_architektury: {
       draw: function (v, P, k, state, vals) {

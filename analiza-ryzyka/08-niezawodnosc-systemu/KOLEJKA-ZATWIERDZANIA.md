@@ -1,6 +1,6 @@
 # Wykład 08 — kolejka zatwierdzania prototypów
 
-Stan: 9 grudnia 2026 (rozdział 1 rozstrzygnięty, rozdział 2 wdrożony do obejrzenia, rozdziały 3–7 czekają). Opis i uzasadnienie w
+Stan: 9 grudnia 2026 (rozdział 1 rozstrzygnięty, rozdział 2 przyjęty, rozdział 3 wdrożony do obejrzenia, rozdziały 4–7 czekają). Opis i uzasadnienie w
 [PUNKTY-STOP-PROPOZYCJA.md](PUNKTY-STOP-PROPOZYCJA.md).
 
 Oglądanie (z katalogu repo, osobny port, bez restartu huba):
@@ -31,7 +31,7 @@ funkcji; pytanie o ukryte założenia odsyła do rozdziału o wspólnej przyczyn
 zapowiedź wykładu na końcu rozdziału. Ramka „Dane Bananpolu” przeniesiona do
 rozdziału 2.
 
-## Rozdział 2: wdrożony 9 grudnia 2026, do obejrzenia
+## Decyzje: rozdział 2, 9 grudnia 2026
 
 | Punkt | Stan |
 |---|---|
@@ -45,15 +45,23 @@ rozdziału 2.
 Tekst rozdziału 2: wstęp w jednym akapicie, ramka „Dane Bananpolu” przed pierwszą
 sekcją, zdanie o minimalnym zbiorze przekrojów skrócone.
 
-## Inwentarz: rozdziały 3–7, do decyzji
+## Rozdział 3: wdrożony 9 grudnia 2026, do obejrzenia
+
+| Punkt | Stan |
+|---|---|
+| P6 „Osiem stanów, jedna wygrana” | bez złotej plakietki; otwiera sekcję o szeregu przed definicją 8.3; zastąpił pola wyboru „Wszystkie muszą działać” |
+| P7 „Długi łańcuch” | bez złotej plakietki; stoi po wzorze 8.2, przed przykładem 8.3 |
+| P8 „Cztery stany, jedna przegrana” | bez złotej plakietki; otwiera sekcję o układzie równoległym przed definicją 8.4; zastąpił pola wyboru |
+| P9B „Te same R, dwa systemy” | bez złotej plakietki; zastąpił widget „Architektura” z listą wyboru (rycina `s8m_arch` usunięta) |
+| P9A „Kwadrat dwóch elementów” | usunięty (obiekt `s8p_9a_ui`, rycina `s8_kwadrat`) |
+
+Tekst rozdziału 3: uwaga o rezerwie oczekującej przeniesiona pod definicję 8.4;
+ostatnia sekcja nazywa się „Porównanie układu szeregowego i równoległego”.
+
+## Inwentarz: rozdziały 4–7, do decyzji
 
 | Rozdz. | Prototyp | Rodzaj | Plik | Decyzja do podjęcia |
 |---|---|---|---|---|
-| 3 | P6 „Osiem stanów, jedna wygrana” | galeria | rb | zastępuje pola wyboru szeregu |
-| 3 | P7 „Długi łańcuch” | piaskownica | ra | przyjąć / odrzucić |
-| 3 | P8 „Cztery stany, jedna przegrana” | galeria | rb | zastępuje pola wyboru układu równoległego |
-| 3 | P9A „Kwadrat dwóch elementów” | piaskownica | re | P9A (pola) czy P9B (słupki); zastępuje widget „Architektura” |
-| 3 | P9B „Te same R, dwa systemy” | piaskownica | re | jak wyżej |
 | 4 | P10 „Zwijanie schematu” | pojęcie (kadry) | rd | zastępuje kroki redukcji bez obrazu |
 | 4 | P11A „System pod najsłabszym szeregiem” | piaskownica | re | P11A czy P11B (jedna puenta); zastępuje widget „Czas” |
 | 4 | P11B „Ile daje druga gałąź” | piaskownica | re | jak wyżej |
@@ -86,9 +94,7 @@ i `modules/sceny.js`.
 - P20: napis „2 z 3” w skrzynce głosowania jest mały.
 - P22: dwa schematy obok siebie są pomniejszone; nazwy bloków czytelne,
   liczby R pod nazwami na granicy czytelności.
-- P9A: prostokąt nie jest kwadratem (proporcje panelu), więc pola są
-  proporcjonalne, ale boki mają różne skale.
-- P9A, P9B, P16A: wartość 0.004 pokazuje się jako „0.00400”, tak jak
+- P9B, P16A: wartość 0.004 pokazuje się jako „0.00400”, tak jak
   formatuje `risk_fmt_p()` w całym kursie.
 - P16B: pasek ryzyka wentylatorów (0.004) ma kilka pikseli; taka jest puenta,
   ale na projektorze może zniknąć.
