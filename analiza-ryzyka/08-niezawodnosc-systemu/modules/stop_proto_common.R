@@ -29,9 +29,16 @@ s8p_r_a <- 0.92; s8p_r_b <- 0.95; s8p_r_c <- 0.98
 s8p_r_ab <- risk_parallel_reliability(c(s8p_r_a, s8p_r_b))   # 0.996
 s8p_r_mixed <- s8p_r_c * s8p_r_ab                             # 0.97608
 
-# Panel prototypu: złota plakietka „Prototyp P4 · piaskownica”. Po akceptacji
-# proto = FALSE daje zwykłą figurę z etykietą rodzaju.
-s8p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = TRUE) {
+# Punkty stop przyjęte (KOLEJKA-ZATWIERDZANIA.md): rozdział 1 — P1 po głosowaniu,
+# z pary P2 został P2A; rozdział 2 — P3, P4A, P5A.
+s8p_accepted <- c("P1", "P2A", "P3", "P4A", "P5A", "P6", "P7", "P8", "P9B",
+  "P10", "P11A", "P12", "P13", "P14", "P20",
+  "P15", "P16A", "P17", "P25",
+  "P18", "P19B", "P21", "P22", "P23", "P26", "P24B")
+
+# Panel punktu stop. Prototyp ma złotą plakietkę „Prototyp P4 · piaskownica”;
+# przyjęty (s8p_accepted) jest zwykłą figurą z etykietą rodzaju.
+s8p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = !(num %in% s8p_accepted)) {
   body <- tags$div(`data-proto` = num, ...)
   if (!proto) return(figure_panel(label = kind, title = title, width_mode = width_mode, body))
   figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,
@@ -119,6 +126,39 @@ s8p_svg <- function(w, h, aria, ..., max_width = w) {
   HTML(paste0(sprintf('<svg class="s8p-svg" style="max-width:%dpx" viewBox="0 0 %d %d" role="img" aria-label="%s">',
       as.integer(max_width), as.integer(w), as.integer(h), aria),
     paste(unlist(list(...)), collapse = ""), "</svg>"))
+}
+
+# Ponumerowane karty (panele „Kontrakt modelu”, „Dwa warunki koherentności”,
+# „Trzy źródła wspólnej przyczyny”). cards: lista list(nagłówek, pytanie albo
+# hasło, przykład). cols = 2: numer obok tekstu; cols = 3: węższe karty, numer nad tekstem.
+s8p_cards_svg <- function(cards, aria, cols = 2) {
+  n <- length(cards)
+  if (cols == 3) {
+    return(s8p_svg(800, 176, aria,
+      paste(vapply(seq_len(n), function(i) {
+        x <- 20 + (i - 1) * 260; y <- 12; k <- cards[[i]]
+        paste0(
+          sprintf('<rect class="s8p-paper" x="%g" y="%g" width="240" height="152" rx="8"/>', x, y),
+          sprintf('<circle cx="%g" cy="%g" r="17" fill="var(--upwr-accent)"/>', x + 36, y + 36),
+          sprintf('<text x="%g" y="%g" font-size="17" font-weight="700" text-anchor="middle" style="fill:#fff">%d</text>', x + 36, y + 42, i),
+          s8p_text(x + 20, y + 78, k[[1]], 18, weight = 700),
+          s8p_text(x + 20, y + 102, k[[2]], 14),
+          sprintf('<line class="s8p-axis" x1="%g" x2="%g" y1="%g" y2="%g"/>', x + 20, x + 220, y + 116, y + 116),
+          s8p_text(x + 20, y + 137, k[[3]], 13, "s8p-subtle"))
+      }, character(1)), collapse = "")))
+  }
+  s8p_svg(800, 12 + ceiling(n / 2) * 146 - 4, aria,
+    paste(vapply(seq_len(n), function(i) {
+      x <- 20 + ((i - 1) %% 2) * 390; y <- 12 + ((i - 1) %/% 2) * 146; k <- cards[[i]]
+      paste0(
+        sprintf('<rect class="s8p-paper" x="%g" y="%g" width="370" height="130" rx="8"/>', x, y),
+        sprintf('<circle cx="%g" cy="%g" r="19" fill="var(--upwr-accent)"/>', x + 40, y + 42),
+        sprintf('<text x="%g" y="%g" font-size="19" font-weight="700" text-anchor="middle" style="fill:#fff">%d</text>', x + 40, y + 49, i),
+        s8p_text(x + 76, y + 38, k[[1]], 19, weight = 700),
+        s8p_text(x + 76, y + 66, k[[2]], 15.5),
+        sprintf('<line class="s8p-axis" x1="%g" x2="%g" y1="%g" y2="%g"/>', x + 76, x + 346, y + 84, y + 84),
+        s8p_text(x + 76, y + 108, k[[3]], 13.5, "s8p-subtle"))
+    }, character(1)), collapse = ""))
 }
 
 # Liczba z kropką dziesiętną, bez końcowych zer (do tekstów i SVG).

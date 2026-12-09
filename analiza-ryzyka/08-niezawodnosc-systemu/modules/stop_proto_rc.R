@@ -1,11 +1,11 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — P2A, P2B, P5A, P5B, P21, P22 ---------------
+# PROTOTYPY PUNKTÓW STOP (2026-11-14) — P2A, P5A, P21, P22 ---------------
 #
-#   s8p_2a_ui — Galeria „Sto okresów pracy, trzy logiki” (P2A): kratki 81 / 9 / 9 / 1
-#               z przełącznikiem logiki; 19, 10 i 1 nieudany okres pracy (przykład 8.1).
-#   s8p_2b_ui — Symulacja „Okres po okresie” (P2B): scena „misje” (modules/proto_rc.js).
+#   s8p_2a_ui — Galeria „Sto okresów pracy, trzy logiki” (P2A): najpierw dziennik stu
+#               okresów pracy w kolejności zdarzeń (kratki dwukolorowe: E₁ nad przekątną,
+#               E₂ pod nią), potem kratki 81 / 9 / 9 / 1 z przełącznikiem logiki;
+#               19, 10 i 1 nieudany okres pracy (przykład 8.1).
 #   s8p_5a_ui — Piaskownica „Zepsuj blok, szukaj drogi” (P5A): klikalny schemat,
 #               trzy architektury pod przełącznikiem.
-#   s8p_5b_ui — to samo, trzy schematy obok siebie (P5B).
 #   s8p_21_ui — Scena „Trzy kopie, jedna serwerownia” (P21): układ kopii × zdarzenie.
 #   s8p_22_ui — Galeria „Kiedy element rozstrzyga?” (P22): istotność Birnbauma
 #               na schemacie układu mieszanego (przykład 8.11).
@@ -25,50 +25,73 @@ s8p2_logic <- list(
 )
 s8p2_failed <- function(key) sum(s8p2_n[s8p2_logic[[key]]$fail])
 
+# Stan pary (E₁, E₂) w każdej grupie i kratka dwukolorowa: trójkąt nad przekątną to E₁,
+# pod przekątną E₂; zielony działał, czerwony stał.
+s8p2_state <- list(both = c(TRUE, TRUE), e1 = c(TRUE, FALSE), e2 = c(FALSE, TRUE), none = c(FALSE, FALSE))
+s8p2_pair <- function(x, y, size, group) {
+  cls <- ifelse(s8p2_state[[group]], "s8p-cell-ok", "s8p-cell-bad")
+  d <- size - 1.5
+  sprintf('<path class="%s" d="M%g,%g h%g l%g,%g z"/><path class="%s" d="M%g,%g v%g h%g z"/>',
+    cls[1], x, y, d, -d, d, cls[2], x + size, y + 1.5, d, -d)
+}
+# Dziennik: te same sto okresów pracy w stałej, nieuporządkowanej kolejności
+# (i³ mod 101 jest permutacją 1..100, więc obraz nie zależy od generatora losowego).
+s8p2_log <- local({
+  g <- rep(names(s8p2_n), s8p2_n)
+  g[order((seq_along(g)^3) %% 101)]
+})
+s8p2_log_svg <- function() {
+  # 20 kolumn × 5 wierszy na całą szerokość panelu; legenda w jednym wierszu pod spodem.
+  size <- 31; gap <- 6; ncol <- 20; i <- seq_along(s8p2_log) - 1
+  cells <- paste(vapply(seq_along(s8p2_log), function(k) s8p2_pair(
+    33 + (i[k] %% ncol) * (size + gap), 28 + (i[k] %/% ncol) * (size + gap), size, s8p2_log[[k]]), character(1)), collapse = "")
+  labs <- c(both = "oba działały", e1 = "stał E₂", e2 = "stał E₁", none = "stały oba")
+  legend <- paste(vapply(seq_along(labs), function(k) { g <- names(labs)[k]; x <- 33 + (k - 1) * 190; paste0(
+    s8p2_pair(x, 234, 26, g),
+    s8p_text(x + 62, 253, s8p2_n[[g]], 18, "s8p-mono", "end", 700),
+    s8p_text(x + 72, 253, labs[[g]], 16)) }, character(1)), collapse = "")
+  s8p_svg(800, 278, "Dziennik stu okresów pracy w kolejności zdarzeń: w 81 działały oba elementy, w 9 stał E2, w 9 stał E1, w jednym stały oba.",
+    s8p_text(33, 16, "sto okresów pracy po kolei, wiersz po wierszu", 13, "s8p-subtle"),
+    s8p_text(767, 16, "kratka: E₁ nad przekątną, E₂ pod nią", 13, "s8p-subtle", "end"),
+    cells, legend)
+}
+
 s8p2_svg <- function(key) {
   lg <- s8p2_logic[[key]]
   cls <- function(g) if (g %in% lg$fail) "s8p-cell-bad" else "s8p-cell-ok"
   cols <- c(both = 9, e1 = 1, e2 = 1, none = 1)
   xs <- c(both = 30, e1 = 256, e2 = 326, none = 396)
-  heads <- c(both = "oba działają", e1 = "tylko E₁", e2 = "tylko E₂", none = "żaden")
+  heads <- c(both = "oba działały", e1 = "stał E₂", e2 = "stał E₁", none = "stały oba")
   groups <- paste(vapply(names(s8p2_n), function(g) paste0(
+    s8p2_pair(xs[[g]] + cols[[g]] * 10 - 9, -16, 14, g),
     s8p_text(xs[[g]] + cols[[g]] * 10 - 2, 28, heads[[g]], 13, "s8p-subtle", "middle"),
     s8p_cells(stats::setNames(s8p2_n[[g]], cls(g)), cols[[g]], xs[[g]], 42, size = 16, gap = 4),
     s8p_text(xs[[g]] + cols[[g]] * 10 - 2, 244, s8p2_n[[g]], 15, "s8p-mono", "middle", 700)
   ), character(1)), collapse = "")
-  s8p_svg(800, 256, sprintf("Sto okresów pracy w czterech grupach: 81, 9, 9 i 1. W tej logice nieudanych jest %d.", s8p2_failed(key)),
+  # Treść przesunięta o 22 w dół: nad nagłówkiem grupy stoi jej kratka z dziennika.
+  s8p_svg(800, 278, sprintf("Sto okresów pracy w czterech grupach: 81, 9, 9 i 1. W tej logice nieudanych jest %d.", s8p2_failed(key)),
+    '<g transform="translate(0,22)">',
     groups,
     s8p_rbd(lg$stages, c("E₁", "E₂"), x = 480, y = 80, scale = .85, lamp = NULL),
     s8p_text(480, 190, s8p2_failed(key), 54, "s8p-mono s8p-bad", weight = 700),
-    s8p_text(480 + if (s8p2_failed(key) > 9) 76 else 44, 190, "na 100 nieudanych okresów pracy", 15, "s8p-subtle"))
+    s8p_text(480 + if (s8p2_failed(key) > 9) 76 else 44, 190, "na 100 nieudanych okresów pracy", 15, "s8p-subtle"),
+    '</g>')
 }
 s8p2_views <- lapply(names(s8p2_logic), function(key) list(svg = s8p2_svg(key), text = s8p2_logic[[key]]$text,
   read = sprintf("R = %s", s8p_fix(1 - s8p2_failed(key) / 100, 2))))
 names(s8p2_views) <- names(s8p2_logic)
+s8p2_views <- c(list(log = list(svg = s8p2_log_svg(),
+  text = "Dziennik stu okresów pracy dwóch elementów, w kolejności zdarzeń. W kratce E₁ leży nad przekątną, E₂ pod nią: zielona połowa działała, czerwona stała. Żadnej logiki sukcesu jeszcze nie ma.",
+  read = NULL)),
+  s8p2_views)
 
 s8p_2a_ui <- s8p_views_ui("P2A", "galeria", "Sto okresów pracy, trzy logiki",
-  s8p_seg("view", "Logika sukcesu", c("Oba wymagane" = "series", "Tylko E₁" = "single", "Wystarczy jeden" = "parallel")),
+  s8p_seg("view", "Widok", c("Dziennik" = "log", "Oba wymagane" = "series", "Tylko E₁" = "single", "Wystarczy jeden" = "parallel")),
   s8p2_views,
-  lc_caption("Kratka to jeden okres pracy dwóch elementów o R = 0.9. Kratki stoją w miejscu; przełącznik zmienia tylko to, które z nich liczą się jako porażka."))
+  lc_caption("Kratka to jeden okres pracy dwóch elementów o R = 0.9. Logiki porządkują dziennik w cztery grupy; przełącznik zmienia tylko to, które grupy liczą się jako porażka."))
 
 # ============================================================================
-# P2B — OKRES PO OKRESIE (symulacja w przeglądarce)
-# ============================================================================
-
-s8p_2b_ui <- s8p_scene_ui("P2B", "symulacja", "Okres po okresie", "misje",
-  list(r = s8p2_r, seed = 81, exact = list(series = 0.19, single = 0.10, parallel = 0.01)),
-  tags$div(class = "s8p-nav",
-    lc_group("Symuluj okresy pracy", tags$div(class = "lc-seg", role = "group", `aria-label` = "Symuluj okresy pracy",
-      tags$button(type = "button", `data-s8p` = "add", `data-value` = "1", "+1"),
-      tags$button(type = "button", `data-s8p` = "add", `data-value` = "10", "+10"),
-      tags$button(type = "button", `data-s8p` = "add", `data-value` = "100", "+100"),
-      tags$button(type = "button", `data-s8p` = "add", `data-value` = "1000", "+1000"))),
-    s8p_button("clear", "Od nowa", icon = "reset")),
-  s8p_out("stage"), s8p_out("body"),
-  lc_caption("Każda kolumna kratek to jeden okres pracy: te same stany E₁ i E₂ ocenione w trzech logikach. Pasek pokazuje ostatnie 100 okresów pracy; przerywane kreski to 19, 10 i 1 na 100 z przykładu 8.1."))
-
-# ============================================================================
-# P5A i P5B — ZEPSUJ BLOK, SZUKAJ DROGI
+# P5A — ZEPSUJ BLOK, SZUKAJ DROGI
 # ============================================================================
 
 s8p5_archs <- list(
@@ -94,22 +117,36 @@ s8p_5a_ui <- s8p_panel("P5A", "piaskownica", "Zepsuj blok, szukaj drogi", s8p_cs
   s8p_rbd_scene_multi(lapply(stats::setNames(nm = names(s8p5_archs)), s8p5_arch), s8p_seg("arch", "Układ", s8p5_keys)),
   lc_caption("Kliknij blok, żeby go zepsuć; drugi klik go naprawia. Linia świeci tam, dokąd da się dojść od wejścia przez działające bloki."))
 
-s8p_5b_ui <- s8p_panel("P5B", "galeria", "Trzy schematy obok siebie", s8p_css,
-  tags$div(class = "s8p-stack", lapply(names(s8p5_archs), function(key) {
-    a <- s8p5_arch(key, h = if (key == "series") 110 else 150)
-    tags$div(tags$h4(s8p5_archs[[key]]$title), s8p_rbd_scene(a$n, a$draw, a$status))
-  })),
-  lc_caption("Kliknij blok, żeby go zepsuć; drugi klik go naprawia. Każdy schemat ma własny stan."))
-
 # ============================================================================
 # P21 — TRZY KOPIE, JEDNA SERWEROWNIA
 # ============================================================================
 
 # Kopie: nośnik podłączony do sieci (online) i miejsce (site = w serwerowni).
 s8p21_setups <- list(
-  same = list(sub = rep("dysk · serwerownia", 3), online = c(TRUE, TRUE, TRUE), site = c(TRUE, TRUE, TRUE)),
-  rule = list(sub = c("dysk · serwerownia", "taśma · serwerownia", "dysk · inne miasto"), online = c(TRUE, FALSE, TRUE), site = c(TRUE, TRUE, FALSE))
+  same = list(sub = rep("dysk", 3), online = c(TRUE, TRUE, TRUE), site = c(TRUE, TRUE, TRUE)),
+  rule = list(sub = c("dysk", "dysk zewnętrzny", "chmura"), online = c(TRUE, FALSE, TRUE), site = c(TRUE, TRUE, FALSE))
 )
+s8p21_setups$same$icon <- rep("disk", 3)
+s8p21_setups$rule$icon <- c("disk", "ext", "cloud")
+# Ikona nośnika (pole 28 × 24 wokół cx, cy): dysk, dysk zewnętrzny z odłączonym kablem, chmura.
+s8p21_icon <- function(kind, cx, cy, up = TRUE) {
+  col <- if (up) "var(--upwr-ink-soft)" else "var(--upwr-accent)"
+  body <- switch(kind,
+    disk = paste0('<ellipse cx="0" cy="-7" rx="10" ry="4"/><path d="M-10,-7 V7 A10,4 0 0 0 10,7 V-7"/>',
+      '<path d="M-10,0 A10,4 0 0 0 10,0"/>'),
+    ext = paste0('<rect x="-12" y="-9" width="17" height="18" rx="3"/><circle cx="-3.5" cy="4" r="1.3"/><path d="M-8,-4.5 H1"/>',
+      '<path d="M9,-9 V-3 M7,-3 H11 V1 H7 Z M8,1 V3 M10,1 V3"/>'),
+    cloud = '<path d="M-8,8 H8 A5.5,5.5 0 0 0 9,-3 A7,7 0 0 0 -4.5,-5.5 A5,5 0 0 0 -10,-1 A4.6,4.6 0 0 0 -8,8 Z"/>')
+  sprintf('<g transform="translate(%g,%g)" fill="none" stroke="%s" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">%s</g>', cx, cy, col, body)
+}
+# Mała szafa serwerowa przy podpisie ramki.
+s8p21_rack <- function(x, y) sprintf(paste0('<g transform="translate(%g,%g)" fill="none" stroke="var(--upwr-ink-subtle)" stroke-width="1.4">',
+  '<rect x="0" y="-12" width="11" height="13" rx="1.5"/><path d="M2.5,-8.5 H8.5 M2.5,-5.5 H8.5 M2.5,-2.5 H8.5"/></g>'), x, y)
+# Mały domek przy podpisie drugiego miejsca.
+s8p21_house <- function(x, y) sprintf(paste0('<g transform="translate(%g,%g)" fill="none" stroke="var(--upwr-ink-subtle)" stroke-width="1.4" stroke-linejoin="round">',
+  '<path d="M0,-6 L6.5,-12.5 L13,-6 M2,-7.5 V1 H11 V-7.5"/></g>'), x, y)
+s8p21_frame <- function(x, w, top, bottom) sprintf('<rect x="%g" y="%g" width="%g" height="%g" rx="10" fill="none" stroke="var(--upwr-ink-subtle)" stroke-width="1.4" stroke-dasharray="6 5"/>',
+  x, top, w, bottom - top)
 # Które kopie przeżywają zdarzenie.
 s8p21_up <- function(setup, event) {
   s <- s8p21_setups[[setup]]
@@ -120,24 +157,27 @@ s8p21_text <- list(
     disk = "Pada dysk z kopią 1. Pozostałe dwie kopie tego nie odczuwają: to awaria niezależna.",
     fire = "Pożar serwerowni niszczy wszystkie trzy kopie naraz. Trzy gałęzie miały jedną wspólną przyczynę.",
     ransom = "Ransomware szyfruje wszystko, co jest podłączone do sieci: trzy dyski naraz."),
-  rule = c(none = "Trzy kopie, dwa rodzaje nośnika, jedna poza serwerownią. Liczba gałęzi ta sama.",
+  rule = c(none = "Trzy kopie, różne nośniki, jedna poza serwerownią. Liczba gałęzi ta sama.",
     disk = "Pada dysk z kopią 1. Pozostałe dwie kopie tego nie odczuwają: to awaria niezależna.",
-    fire = "Pożar niszczy obie kopie w serwerowni. Kopia w innym mieście zostaje.",
-    ransom = "Ransomware szyfruje oba dyski podłączone do sieci. Taśma leży odłączona na półce i zostaje.")
+    fire = "Pożar niszczy obie kopie w serwerowni. Kopia w chmurze, w innym mieście, zostaje.",
+    ransom = "Ransomware szyfruje dysk i kopię w chmurze, bo obie są podłączone do sieci. Dysk zewnętrzny leży odłączony w szafie i zostaje.")
 )
 s8p21_svg <- function(setup, event) {
   s <- s8p21_setups[[setup]]; up <- s8p21_up(setup, event)
   ok <- any(up)
   # geometria jak w s8p_rbd(): blok j na wysokości y + (j − 2)·(bh + vgap), lewa krawędź x + lead + pad
-  x <- 190; y <- 122; bw <- 190; bh <- 48; vgap <- 16
-  inside <- which(s$site); top <- y + (min(inside) - 2) * (bh + vgap) - bh / 2 - 14
-  bottom <- y + (max(inside) - 2) * (bh + vgap) + bh / 2 + 14
-  s8p_svg(800, 250, sprintf("Trzy kopie zapasowe jako układ równoległy. %s", if (ok) "Dane ocalały." else "Dane utracone."),
-    sprintf('<rect x="%g" y="%g" width="%g" height="%g" rx="10" fill="none" stroke="var(--upwr-ink-subtle)" stroke-width="1.4" stroke-dasharray="6 5"/>',
-      x + 30 + 24 - 16, top, bw + 32, bottom - top),
-    s8p_text(x + 30 + 24 - 16, top - 6, "serwerownia", 12, "s8p-subtle"),
-    s8p_rbd(list(c(1, 2, 3)), paste("Kopia", 1:3), sub = s$sub, up = up, x = x, y = y, bw = bw, lamp = "dane"),
-    s8p_chip(590, 128, if (ok) "dane ocalały" else "dane utracone", if (ok) "ok" else "bad", w = 170))
+  x <- 170; y <- 126; bw <- 220; bh <- 48; vgap <- 24; pad <- 9
+  fx <- x + 30 + 24 - 16; fw <- bw + 32
+  edge <- function(j, side) y + (j - 2) * (bh + vgap) + side * (bh / 2 + pad)
+  inside <- which(s$site); outside <- which(!s$site)
+  s8p_svg(800, 262, sprintf("Trzy kopie zapasowe jako układ równoległy. %s", if (ok) "Dane ocalały." else "Dane utracone."),
+    s8p21_frame(fx, fw, edge(min(inside), -1), edge(max(inside), 1)),
+    s8p21_rack(fx, edge(min(inside), -1) - 6), s8p_text(fx + 16, edge(min(inside), -1) - 6, "serwerownia", 12, "s8p-subtle"),
+    if (length(outside)) paste0(s8p21_frame(fx, fw, edge(min(outside), -1), edge(max(outside), 1)),
+      s8p21_house(fx, edge(max(outside), 1) + 15), s8p_text(fx + 18, edge(max(outside), 1) + 15, "inne miasto", 12, "s8p-subtle")),
+    s8p_rbd(list(c(1, 2, 3)), paste("Kopia", 1:3), sub = s$sub, up = up, x = x, y = y, bw = bw, vgap = vgap, lamp = "dane"),
+    paste(vapply(1:3, function(j) s8p21_icon(s$icon[[j]], x + 30 + 24 + 26, y + (j - 2) * (bh + vgap), up[[j]]), character(1)), collapse = ""),
+    s8p_chip(600, 132, if (ok) "dane ocalały" else "dane utracone", if (ok) "ok" else "bad", w = 170))
 }
 s8p21_views <- list()
 for (.setup in names(s8p21_setups)) for (.event in c("none", "disk", "fire", "ransom")) {
@@ -196,3 +236,48 @@ s8p22_views <- lapply(c(C = "C", A = "A", B = "B"), function(el) list(svg = s8p2
 s8p_22_ui <- s8p_views_ui("P22", "galeria", "Kiedy element rozstrzyga?",
   s8p_seg("view", "Element w złotej ramce", c("Sterownik C" = "C", "Wentylator A" = "A", "Wentylator B" = "B")),
   s8p22_views)
+
+# ============================================================================
+# P26 — ISTOTNOŚĆ BIRNBAUMA W TRZECH UKŁADACH (porównanie po wzorze 8.15)
+# ============================================================================
+
+# Każdy układ: schemat, a pod nim wiersz na element: istotność i warunek,
+# przy którym element rozstrzyga o systemie.
+s8p26_arch <- list(
+  series = list(stages = list(1, 2, 3), lab = c("Wentylator", "Czujnik", "Zasilanie"), r = c(0.92, 0.95, 0.98),
+    ib = c(0.95 * 0.98, 0.92 * 0.98, 0.92 * 0.95),
+    when = c("gdy działają czujnik i zasilanie", "gdy działają wentylator i zasilanie", "gdy działają wentylator i czujnik"),
+    text = "W układzie szeregowym każdy element rozstrzyga prawie zawsze, bo wystarczy, że działają pozostałe. Istotności są wysokie i zbliżone, a najwyższą ma element najsłabszy."),
+  parallel = list(stages = list(c(1, 2)), lab = c("Wentylator A", "Wentylator B"), r = c(s8p_r_a, s8p_r_b),
+    ib = c(1 - s8p_r_b, 1 - s8p_r_a),
+    when = c("gdy wentylator B stoi", "gdy wentylator A stoi"),
+    text = "W układzie równoległym element rozstrzyga rzadko: tylko wtedy, gdy jego zastępca już stoi. Wyższą istotność ma tu element mocniejszy, bo jego zastępca zawodzi częściej."),
+  mixed = list(stages = s8p22_stages, lab = s8p22_lab, r = c(s8p_r_c, s8p_r_a, s8p_r_b), ib = unname(s8p22_ib),
+    when = c("gdy działa choć jeden wentylator", "gdy sterownik działa, a B stoi", "gdy sterownik działa, a A stoi"),
+    text = "W układzie mieszanym sterownik zachowuje się jak element szeregu, a wentylatory jak para równoległa. Te same trzy urządzenia mają istotności różniące się dwudziestokrotnie.")
+)
+s8p26_svg <- function(a) {
+  n <- length(a$lab); best <- which.max(a$ib)
+  rows <- paste(vapply(seq_len(n), function(j) {
+    y <- 188 + (j - 1) * 32; sel <- j == best
+    paste0(
+      s8p_text(150, y + 5, a$lab[[j]], 14.5, anchor = "end", weight = if (sel) 700),
+      sprintf('<rect class="s8p-sunken" x="164" y="%g" width="280" height="16" rx="3"/>', y - 8),
+      sprintf('<rect x="164" y="%g" width="%g" height="16" rx="3" fill="%s"/>', y - 8, max(280 * a$ib[[j]], 2),
+        if (sel) "var(--upwr-accent)" else "var(--upwr-ink-subtle)"),
+      s8p_text(456, y + 5, s8p_num(a$ib[[j]], 4), 14.5, "s8p-mono", weight = if (sel) 700),
+      s8p_text(530, y + 5, a$when[[j]], 13.5, "s8p-subtle"))
+  }, character(1)), collapse = "")
+  s8p_svg(800, 188 + n * 32, sprintf("Istotności Birnbauma elementów: %s.", paste(a$lab, s8p_num(a$ib, 4), collapse = ", ")),
+    s8p_rbd_center(400, 78, stages = a$stages, labels = a$lab, sub = s8p_fix(a$r, 2), up = rep(TRUE, n), scale = .85, lamp = NULL, bw = 128),
+    s8p_text(164, 166, "istotność Birnbauma", 12, "s8p-subtle"), s8p_text(530, 166, "element rozstrzyga…", 12, "s8p-subtle"),
+    rows)
+}
+s8p26_views <- lapply(s8p26_arch, function(a) {
+  best <- which.max(a$ib)
+  list(svg = s8p26_svg(a), text = a$text,
+    read = sprintf("najwyższa istotność: %s (%s)", a$lab[[best]], s8p_num(a$ib[[best]], 4)))
+})
+s8p_26_ui <- s8p_views_ui("P26", "galeria", "Istotność Birnbauma w trzech układach",
+  s8p_seg("view", "Układ", c("Szeregowy" = "series", "Równoległy" = "parallel", "Mieszany" = "mixed")),
+  s8p26_views)

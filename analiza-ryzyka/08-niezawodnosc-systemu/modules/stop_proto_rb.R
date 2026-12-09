@@ -7,6 +7,7 @@
 #   s8p_12_ui — „Tabela stanów jako osiem schematów” (układ mieszany, przykład 8.7)
 #   s8p_13_ui — „Między szeregiem a układem równoległym” (oszacowanie 8.9)
 #   s8p_14_ui — „Naprawa, która gasi system” (układ niekoherentny)
+#   s8p_25_ui — „Piętra napraw” (system koherentny: monotoniczność i istotność na ośmiu stanach)
 #   s8p_20_ui — „k z n na kaflach” (trzy czujniki, r = 0.9)
 # Wszystko liczone w R; przełączniki obsługuje scena „widoki” (modules/sceny.js).
 # Wymaga: stop_proto_common.R.
@@ -89,31 +90,36 @@ s8p_8_ui <- s8p_views_ui("P8", "galeria", "Cztery stany, jedna przegrana",
 # P12 i P13 — UKŁAD MIESZANY NA KAFLACH (przykład 8.7, oszacowanie 8.9)
 # ============================================================================
 
-# Bloki: 1 = A, 2 = B, 3 = C; napis stanu w kolejności (x_A, x_B, x_C) jak w przykładzie 8.7.
-s8p12_r <- c(s8p_r_a, s8p_r_b, s8p_r_c)
-s8p12_lab <- c("A", "B", "C")
+# Bloki: 1 = C, 2 = A, 3 = B; napis stanu w kolejności (x_C, x_A, x_B), jak na schemacie i w przykładzie 8.7.
+s8p12_r <- c(s8p_r_c, s8p_r_a, s8p_r_b)
+s8p12_lab <- c("C", "A", "B")
 s8p12_prob <- s8pb_probs(s8pb_st3, s8p12_r)
 s8p12_structs <- list(
-  series = list(stages = list(3, 1, 2), name = "szeregowy"),
-  mixed = list(stages = list(3, c(1, 2)), name = "mieszany"),
-  parallel = list(stages = list(c(3, 1, 2)), name = "równoległy")
+  series = list(stages = list(1, 2, 3), name = "szeregowy"),
+  mixed = list(stages = list(1, c(2, 3)), name = "mieszany"),
+  parallel = list(stages = list(c(1, 2, 3)), name = "równoległy")
 )
 s8p12_lit <- function(key) apply(s8pb_st3, 1, function(up) s8p_rbd_works(s8p12_structs[[key]]$stages, up))
 s8p12_r_of <- function(key) sum(s8p12_prob[s8p12_lit(key)])
-s8p12_svg <- function(key) {
+s8p12_svg <- function(key, probs = s8p12_prob) {
   st <- s8p12_structs[[key]]; lit <- s8p12_lit(key)
   s8p_svg(800, s8pb_height(8),
-    sprintf("Osiem stanów elementów A, B, C dla układu: %s. Lampka świeci w %d kaflach, suma ich prawdopodobieństw to %s.",
+    sprintf("Osiem stanów elementów C, A, B dla układu: %s. Lampka świeci w %d kaflach, suma ich prawdopodobieństw to %s.",
       st$name, sum(lit), s8p_num(sum(s8p12_prob[lit]), 5)),
     s8pb_tiles(s8pb_st3, lit, function(cx, y, up) s8pb_mini(cx, y, st$stages, s8p12_lab, up,
-      scale = if (key == "parallel") .7 else .72), probs = s8p12_prob))
+      scale = if (key == "parallel") .7 else .72), probs = probs))
 }
 
 s8p_12_ui <- s8p_panel("P12", "pojęcie", "Tabela stanów jako osiem schematów", s8p_css,
   s8p12_svg("mixed"),
-  tags$p(class = "s8p-caption", "Sterownik C (0.98) w szeregu z wentylatorami A (0.92) i B (0.95). Nawias to (x_A, x_B, x_C), liczba pod schematem to prawdopodobieństwo stanu. Niezawodność systemu jest sumą liczb ze świecących kafli."),
+  tags$p(class = "s8p-caption", "Sterownik C (0.98) w szeregu z wentylatorami A (0.92) i B (0.95). Nawias to (x_C, x_A, x_B), liczba pod schematem to prawdopodobieństwo stanu. Niezawodność systemu jest sumą liczb ze świecących kafli."),
   tags$p(class = "s8p-read", sprintf("%s = %s", paste(s8p_fix(s8p12_prob[s8p12_lit("mixed")], 5), collapse = " + "), s8p_fix(s8p12_r_of("mixed"), 5)))
 )
+
+# Panel otwierający rozdział o funkcji struktury: te same kafle bez prawdopodobieństw.
+s8p_12_open_ui <- figure_panel(label = "Stany", title = "Osiem stanów układu mieszanego", width_mode = "wide",
+  s8p_css, s8p12_svg("mixed", probs = NULL),
+  lc_caption("Sterownik C w szeregu z wentylatorami A i B. Nawias to stany (x_C, x_A, x_B): 1 działa, 0 zawiódł. Napis w rogu kafla to stan systemu φ."))
 
 s8p13_views <- lapply(names(s8p12_structs), function(key) {
   n <- sum(s8p12_lit(key))
@@ -130,6 +136,104 @@ names(s8p13_views) <- names(s8p12_structs)
 s8p_13_ui <- s8p_views_ui("P13", "galeria", "Między szeregiem a układem równoległym",
   s8p_seg("view", "Układ tych samych elementów", c("Szeregowy" = "series", "Mieszany" = "mixed", "Równoległy" = "parallel"), selected = "series"),
   s8p13_views)
+
+# Panel „Dwa warunki koherentności” (rozdział 5): statyczne karty przed panelem P25.
+s8p_koh_ui <- figure_panel(label = "System koherentny", title = "Dwa warunki koherentności", width_mode = "wide",
+  s8p_css,
+  s8p_cards_svg(list(
+    list("Monotoniczność", "Naprawa nigdy nie szkodzi.", "φ nie maleje, gdy element zaczyna działać"),
+    list("Istotność", "Każdy element kiedyś rozstrzyga.", "jest sytuacja, w której jego stan zmienia wynik")),
+    "Dwa warunki koherentności: monotoniczność i istotność każdego elementu."),
+  lc_caption("Układ szeregowy, równoległy i mieszany spełniają oba warunki. Naruszenie któregoś zwykle oznacza błąd w modelu."))
+
+# ============================================================================
+# P25 — PIĘTRA NAPRAW (system koherentny na ośmiu stanach układu mieszanego)
+# ============================================================================
+
+# Osiem stanów ułożonych piętrami według liczby działających elementów; kreska
+# łączy stany różniące się jednym elementem; grot wskazuje w górę (naprawa elementu).
+# Widok „mono”: wszystkie kreski; widok elementu: jego naprawy, grube tam,
+# gdzie naprawa zapala lampkę (element rozstrzyga).
+s8p25_lit <- s8p12_lit("mixed")
+s8p25_pos <- local({
+  n_up <- rowSums(s8pb_st3)
+  x <- numeric(8); y <- (3 - n_up) * 120 + 8
+  for (lev in 0:3) {
+    idx <- which(n_up == lev)
+    # w piętrze kolejność jak w s8p_states: od stanu z działającym C
+    x[idx] <- if (length(idx) == 1) 455 else c(215, 455, 695)[seq_along(idx)]
+  }
+  list(x = x, y = y)
+})
+s8p25_edges <- local({
+  out <- list()
+  for (i in 1:8) for (j in 1:8) {
+    d <- which(s8pb_st3[i, ] != s8pb_st3[j, ])
+    if (length(d) == 1 && s8pb_st3[i, d] && !s8pb_st3[j, d]) {
+      out[[length(out) + 1]] <- list(hi = i, lo = j, el = d, crit = s8p25_lit[i] && !s8p25_lit[j])
+    }
+  }
+  out
+})
+s8p25_crit <- vapply(1:3, function(e) sum(vapply(s8p25_edges, function(g) g$el == e && g$crit, logical(1))), 0)
+s8p25_svg <- function(view) {
+  tw <- 170; th <- 84
+  el <- match(view, c("C", "A", "B"))
+  edges <- paste(vapply(s8p25_edges, function(g) {
+    x1 <- s8p25_pos$x[g$lo]; y1 <- s8p25_pos$y[g$lo]; x2 <- s8p25_pos$x[g$hi]; y2 <- s8p25_pos$y[g$hi] + th
+    # kolor, grubość, przerywanie, rozmiar grotu
+    st <- if (is.na(el)) list("var(--upwr-ink-subtle)", 1.6, "", 9)
+      else if (g$el != el) list("var(--upwr-rule)", 1.2, "", 0)
+      else if (g$crit) list("var(--upwr-sage)", 5, "", 15)
+      else list("var(--upwr-ink-soft)", 2, ' stroke-dasharray="5 5"', 10)
+    # Grot na górnym końcu: kreskę czyta się w górę, jako naprawę jednego elementu.
+    len <- sqrt((x2 - x1)^2 + (y2 - y1)^2); ux <- (x2 - x1) / len; uy <- (y2 - y1) / len
+    h <- st[[4]]; bx <- x2 - ux * h; by <- y2 - uy * h
+    paste0(
+      sprintf('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="%g"%s/>', x1, y1,
+        if (h > 0) bx else x2, if (h > 0) by else y2, st[[1]], st[[2]], st[[3]]),
+      if (h > 0) sprintf('<polygon points="%g,%g %g,%g %g,%g" fill="%s"/>', x2, y2,
+        bx - uy * h * .45, by + ux * h * .45, bx + uy * h * .45, by - ux * h * .45, st[[1]]) else "")
+  }, character(1)), collapse = "")
+  nodes <- paste(vapply(1:8, function(i) {
+    x <- s8p25_pos$x[i] - tw / 2; y <- s8p25_pos$y[i]; up <- s8pb_st3[i, ]
+    paste0(
+      sprintf('<rect class="s8p-tile %s" x="%g" y="%g" width="%g" height="%g" rx="8"/>', if (s8p25_lit[i]) "is-lit" else "is-out", x, y, tw, th),
+      s8p_text(x + 10, y + 20, sprintf("(%s)", paste(as.integer(up), collapse = ", ")), 12.5, "s8p-mono s8p-subtle"),
+      s8p_text(x + tw - 10, y + 20, if (s8p25_lit[i]) "φ = 1" else "φ = 0", 12.5,
+        paste("s8p-mono", if (s8p25_lit[i]) "s8p-ok" else "s8p-bad"), "end", 700),
+      s8pb_mini(s8p25_pos$x[i], y + th / 2 + 12, s8p12_structs$mixed$stages, s8p12_lab, up, scale = .62))
+  }, character(1)), collapse = "")
+  s8p_svg(800, 460, c(
+      mono = "Osiem stanów układu mieszanego piętrami: na górze działają wszystkie elementy, na dole żaden. Kreski łączą stany różniące się jednym elementem.",
+      C = "Naprawy sterownika C: w trzech z czterech zapala się lampka.",
+      A = "Naprawy wentylatora A: lampka zapala się w jednej z czterech.",
+      B = "Naprawy wentylatora B: lampka zapala się w jednej z czterech.")[[view]],
+    # Oś po lewej: liczba działających elementów na piętrze i kierunek czytania.
+    '<line x1="30" y1="440" x2="30" y2="34" stroke="var(--upwr-ink-soft)" stroke-width="2"/>',
+    '<polygon points="30,18 23,36 37,36" fill="var(--upwr-ink-soft)"/>',
+    '<text x="18" y="240" font-size="13" font-weight="600" text-anchor="middle" transform="rotate(-90 18 240)" style="fill:var(--upwr-ink-soft)">naprawa elementu</text>',
+    paste(vapply(0:3, function(k) s8p_text(42, (3 - k) * 120 + 8 + 47, c("0 działa", "1 działa", "2 działają", "3 działają")[k + 1], 12, "s8p-subtle"),
+      character(1)), collapse = ""),
+    edges, nodes)
+}
+s8p25_el_text <- function(e, who, when) sprintf(
+  "Cztery wyróżnione strzałki to naprawy %s przy czterech układach stanów pozostałych elementów. Gruba zielona strzałka: naprawa zapala lampkę, czyli stan tego elementu rozstrzyga. Dzieje się tak, %s.", who, when)
+s8p25_views <- list(
+  mono = list(svg = s8p25_svg("mono"),
+    text = "Czytamy od dołu do góry: każda strzałka to naprawa jednego elementu. Żadna strzałka nie prowadzi z kafla świecącego do zgaszonego, więc naprawa nie może zaszkodzić. To monotoniczność funkcji struktury.",
+    read = "12 napraw · żadna nie gasi lampki"),
+  C = list(svg = s8p25_svg("C"), text = s8p25_el_text(1, "sterownika C", "gdy działa co najmniej jeden wentylator"),
+    read = sprintf("C rozstrzyga w %d z 4 sytuacji", s8p25_crit[1])),
+  A = list(svg = s8p25_svg("A"), text = s8p25_el_text(2, "wentylatora A", "gdy sterownik działa, a wentylator B stoi"),
+    read = sprintf("A rozstrzyga w %d z 4 sytuacji", s8p25_crit[2])),
+  B = list(svg = s8p25_svg("B"), text = s8p25_el_text(3, "wentylatora B", "gdy sterownik działa, a wentylator A stoi"),
+    read = sprintf("B rozstrzyga w %d z 4 sytuacji", s8p25_crit[3]))
+)
+s8p_25_ui <- s8p_views_ui("P25", "pojęcie", "Piętra napraw: co znaczy „koherentny”",
+  s8p_seg("view", "Pokaż", c("Naprawa nie szkodzi" = "mono", "Czy C jest istotny?" = "C", "Czy A?" = "A", "Czy B?" = "B")),
+  s8p25_views,
+  lc_caption("System jest koherentny, gdy spełnia oba warunki: żadna strzałka nie gasi lampki i każdy element ma choć jedną grubą strzałkę."))
 
 # ============================================================================
 # P14 — NAPRAWA, KTÓRA GASI SYSTEM (φ = x_A · (1 − x_B))

@@ -27,16 +27,16 @@ testthat::test_that("wykład 08: prototypy punktów stop są wpięte i działaj�
     )
   }, args = list(path = file.path(risk_root, "08-niezawodnosc-systemu")), show = FALSE)
 
-  # P1 stoi dwa razy (przed głosowaniem i po nim), pozostałe po razie.
-  expected <- c("P1", "P1", "P2A", "P2B", "P3", "P4A", "P4B", "P5A", "P5B", "P6", "P7", "P8", "P9A", "P9B",
-    "P10", "P11A", "P11B", "P12", "P13", "P14", "P15", "P16A", "P16B", "P17", "P18", "P19A", "P19B",
-    "P20", "P21", "P22", "P23", "P24A", "P24B")
+  # Każdy punkt stoi raz (P1 po głosowaniu; P2B odrzucony).
+  expected <- c("P1", "P2A", "P3", "P4A", "P5A", "P6", "P7", "P8", "P9B",
+    "P10", "P11A", "P12", "P25", "P13", "P14", "P15", "P16A", "P17", "P18", "P19B",
+    "P20", "P21", "P22", "P23", "P26", "P24B")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
 
-  # Sceny: kadry (P1 ×2, P3, P4A, P10, P15, P18, P24A), widoki (P2A, P8, P13, P20, P21, P22),
-  # klikalne schematy (P5A i trzy w P5B) oraz jedna losowa.
-  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 8), rep("widoki", 6), rep("uklad", 4), "misje")))
+  # Sceny: kadry (P1, P3, P4A, P10, P15, P18, P24A), widoki (P2A, P8, P13, P20, P21, P22)
+  # i klikalny schemat (P5A).
+  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 6), rep("widoki", 8), "uklad")))
   for (cfg in res$configs[res$scenes == "kadry"]) {
     testthat::expect_gte(length(cfg$frames), 4L)
     for (fr in cfg$frames) testthat::expect_true(grepl("^<svg", fr$svg))
@@ -50,10 +50,8 @@ testthat::test_that("wykład 08: prototypy punktów stop są wpięte i działaj�
       testthat::expect_equal(length(a$views), 2^a$n)
     }
   }
-  testthat::expect_setequal(res$figs, c("s8_lancuch", "s8_horyzont", "s8_kwadrat", "s8_architektury", "s8_czas",
-    "s8_przewaga", "s8_wspolna", "s8_sklad", "s8_beta", "s8_galezie", "s8_galezie_log", "s8_poprawa",
-    # Pięć głównych wykresów wykładu (dawniej ggplot na serwerze): modules/wykresy.js.
-    "s8m_arch", "s8m_time", "s8m_common", "s8m_redundancy", "s8m_improvement"))
+  testthat::expect_setequal(res$figs, c("s8_lancuch", "s8_architektury", "s8_czas",
+    "s8_wspolna", "s8_beta", "s8_galezie_log", "s8_poprawa"))
   testthat::expect_equal(anyDuplicated(res$ids), 0L)
 
   # Liczby na obrazach zgadzają się z tekstem wykładu.
@@ -66,7 +64,7 @@ testthat::test_that("wykład 08: prototypy punktów stop są wpięte i działaj�
   testthat::expect_equal(res$p24, 0.99 * 0.97608)
   testthat::expect_equal(res$works, c(TRUE, FALSE, FALSE))
 
-  for (s in c("lcS8", "window.lcSF", "echarts/6.1.0/echarts.min.js", "s8_lancuch", "misje", "s8_beta", "s8_galezie_log")) {
+  for (s in c("lcS8", "window.lcSF", "echarts/6.1.0/echarts.min.js", "s8_lancuch", "s8_beta", "s8_galezie_log")) {
     testthat::expect_true(grepl(s, res$head, fixed = TRUE), info = s)
   }
 })

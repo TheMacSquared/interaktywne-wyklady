@@ -1,12 +1,12 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — kadry: P3, P4A, P10, P15, P18, P24A, P24B ---
+# PROTOTYPY PUNKTÓW STOP (2026-11-14) — kadry: P3, P4A, P10, P15, P18, P24B ---------
 #
 #   s8p_3_ui   — Scena „Co znaczy »działa«?” (P3): ta sama instalacja z dwiema
-#                definicjami sukcesu; 0.902 i 0.857.
+#                definicjami sukcesu; najpierw szereg trzech bloków (0.857), potem dwóch (0.902).
+#   s8p_kontrakt_ui — statyczny panel „Cztery pytania przed pierwszym mnożeniem” (rozdział 2).
 #   s8p_4a_ui  — Pojęcie „Dwa horyzonty na jednej osi czasu” (P4A, przykład 8.2).
 #   s8p_10_ui  — Pojęcie „Zwijanie schematu” (P10, przykład 8.5).
 #   s8p_15_ui  — Scena „Jedna rozdzielnica” (P15, przykład 8.8).
 #   s8p_18_ui  — Scena „Czwarty wentylator” (P18, wzór 8.13 dla r = 0.9).
-#   s8p_24a_ui — Domknięcie „Pięć kroków na jednym schemacie” (P24A).
 #   s8p_24b_ui — Domknięcie „Pięć kroków i ich wyniki” (P24B, mapa).
 # Wszystkie kadry policzone w R; przełącza je scena „kadry” (modules/sceny.js).
 # Wymaga: stop_proto_common.R.
@@ -30,8 +30,8 @@ s8pd_axis_y <- function(y_of, x, ticks, labels = format(ticks)) paste0(
 s8p3_lab <- c("Zasilanie", "Wentylator", "Czujnik")
 s8p3_r <- c(s8p_r_pow, s8p_r_fan, s8p_r_det)
 s8p3_sub <- s8p_fix(s8p3_r, 2)
-s8p3_def_a <- list(1, 2)          # „utrzymać 14.5 °C”
-s8p3_def_b <- list(1, 2, 3)       # „utrzymać i zaalarmować”
+s8p3_def_a <- list(1, 2)          # „utrzymać 14.5 °C” (kadr 3)
+s8p3_def_b <- list(1, 2, 3)       # „utrzymać i zaalarmować” (kadr 2)
 s8p3_ra <- risk_series_reliability(s8p3_r[1:2])   # 0.9016
 s8p3_rb <- risk_series_reliability(s8p3_r)        # 0.85652
 
@@ -44,15 +44,15 @@ s8p3_frames <- list(
   list(name = "Instalacja",
     text = "Chłodzenie komory: zasilanie, wentylator i czujnik temperatury z alarmem. Karta podaje niezawodność każdego elementu na 1000 h.",
     read = NULL),
-  list(name = "Utrzymać temperaturę",
-    text = "Pierwsza definicja wymaga tylko chłodzenia. Na drodze sukcesu stoją zasilanie i wentylator; czujnik zostaje poza schematem.",
-    read = sprintf("R = 0.98 · 0.92 = %s", s8p_fix(s8p3_ra, 3))),
-  list(name = "Utrzymać i zaalarmować",
-    text = "Druga definicja wymaga jeszcze, żeby przekroczenie wyszło na jaw od razu. Do szeregu dochodzi czujnik.",
+  list(name = "Trzy bloki w szeregu",
+    text = "Schemat, który rysuje się odruchowo: wszystkie trzy urządzenia w szeregu. Odpowiada definicji, w której sukces wymaga i chłodzenia, i alarmu.",
     read = sprintf("R = 0.98 · 0.92 · 0.95 = %s", s8p_fix(s8p3_rb, 3))),
+  list(name = "Tylko temperatura",
+    text = "Dla bananów liczy się jednak sama temperatura. Przy takiej definicji czujnik nie stoi na drodze sukcesu i wypada ze schematu, choć nadal wisi w komorze.",
+    read = sprintf("R = 0.98 · 0.92 = %s", s8p_fix(s8p3_ra, 3))),
   list(name = "Ta sama noc",
-    text = "Noc, w której pada tylko czujnik. Według pierwszej definicji system działał, według drugiej zawiódł. Kto wymaga więcej, ma dłuższy szereg.",
-    read = sprintf("%s a %s dla tych samych urządzeń", s8p_fix(s8p3_ra, 3), s8p_fix(s8p3_rb, 3)))
+    text = "Noc, w której pada tylko czujnik. Według schematu z trzema blokami system zawiódł, według schematu z dwoma działał. O schemacie decyduje definicja sukcesu, a nie lista urządzeń.",
+    read = sprintf("%s a %s dla tych samych urządzeń", s8p_fix(s8p3_rb, 3), s8p_fix(s8p3_ra, 3)))
 )
 s8p3_svg <- function(step) {
   def_a <- "komora nie przekracza 14.5 °C"
@@ -66,20 +66,34 @@ s8p3_svg <- function(step) {
         else sprintf('<rect x="%g" y="46" width="14" height="56" rx="7" fill="none" stroke="var(--upwr-ink-soft)" stroke-width="2.4"/><circle cx="%g" cy="108" r="13" fill="var(--upwr-ink-soft)" opacity=".8"/><rect x="%g" y="72" width="6" height="34" fill="var(--upwr-ink-soft)" opacity=".8"/>', x + 73, x + 80, x + 77),
         s8p_text(x + 80, 146, s8p3_lab[i], 15, anchor = "middle", weight = 600),
         s8p_text(x + 80, 164, paste("R =", s8p3_sub[i]), 12.5, "s8p-mono s8p-subtle", "middle")) }, character(1)), collapse = "")),
-    s8p_svg(800, 240, "Definicja pierwsza: szereg zasilanie i wentylator, czujnik poza schematem.",
-      s8p3_card(14, "Sukces:", def_a),
-      s8p_rbd_center(400, 116, stages = s8p3_def_a, labels = s8p3_lab, sub = s8p3_sub, off = 3)),
-    s8p_svg(800, 180, "Definicja druga: szereg zasilanie, wentylator i czujnik.",
+    s8p_svg(800, 180, "Szereg trzech bloków: zasilanie, wentylator i czujnik.",
       s8p3_card(14, "Sukces:", def_b),
       s8p_rbd_center(400, 116, stages = s8p3_def_b, labels = s8p3_lab, sub = s8p3_sub)),
-    s8p_svg(800, 330, "Noc z awarią czujnika: w pierwszej definicji lampka świeci, w drugiej gaśnie.",
-      s8p3_card(10, "Sukces:", def_a),
-      s8p_rbd_center(400, 96, stages = s8p3_def_a, labels = s8p3_lab, sub = s8p3_sub, up = c(TRUE, TRUE, FALSE), lamp = NULL),
-      s8p3_card(170, "Sukces:", def_b),
-      s8p_rbd_center(400, 258, stages = s8p3_def_b, labels = s8p3_lab, sub = s8p3_sub, up = c(TRUE, TRUE, FALSE), lamp = NULL))
+    s8p_svg(800, 240, "Szereg dwóch bloków: zasilanie i wentylator, czujnik poza schematem.",
+      s8p3_card(14, "Sukces:", def_a),
+      s8p_rbd_center(400, 116, stages = s8p3_def_a, labels = s8p3_lab, sub = s8p3_sub, off = 3)),
+    s8p_svg(800, 330, "Noc z awarią czujnika: w schemacie z trzema blokami lampka gaśnie, w schemacie z dwoma świeci.",
+      s8p3_card(10, "Sukces:", def_b),
+      s8p_rbd_center(400, 96, stages = s8p3_def_b, labels = s8p3_lab, sub = s8p3_sub, up = c(TRUE, TRUE, FALSE), lamp = NULL),
+      s8p3_card(170, "Sukces:", def_a),
+      s8p_rbd_center(400, 258, stages = s8p3_def_a, labels = s8p3_lab, sub = s8p3_sub, up = c(TRUE, TRUE, FALSE), lamp = NULL))
   )
 }
 s8p_3_ui <- s8p_frames_ui("P3", "scena", "Co znaczy „działa”?", s8p3_frames, s8p3_svg)
+
+# Panel „Kontrakt modelu” (rozdział 2): cztery warunki analizy jako karty 2 × 2.
+# Statyczny obraz do omówienia po scenie P3 i kadrach P4A.
+s8p_kontrakt <- list(
+  list("Funkcja", "Z czego składa się system?", "z czujnikiem czy bez: zależy, co ma robić"),
+  list("Wymagany czas pracy", "Na jak długo?", "wszystkie niezawodności na te same 1000 h"),
+  list("Stany elementów", "Co znaczy „działa” dla elementu?", "wentylator na pół wydajności: działa czy nie?"),
+  list("Zależności", "Co elementy mają wspólnego?", "jedna rozdzielnica dla obu wentylatorów")
+)
+s8p_kontrakt_svg <- s8p_cards_svg(s8p_kontrakt,
+  "Cztery warunki analizy: funkcja, wymagany czas pracy, stany elementów, zależności.")
+s8p_kontrakt_ui <- figure_panel(label = "Kontrakt modelu", title = "Cztery pytania przed pierwszym mnożeniem",
+  width_mode = "wide", s8p_css, s8p_kontrakt_svg,
+  lc_caption("Jeśli na któreś pytanie nie ma odpowiedzi, liczba na końcu rachunku nie ma jasnej interpretacji."))
 
 # ============================================================================
 # P4A — DWA HORYZONTY NA JEDNEJ OSI CZASU (przykład 8.2)
@@ -186,7 +200,7 @@ s8p_10_ui <- s8p_frames_ui("P10", "pojęcie", "Zwijanie schematu", s8p10_frames,
 
 s8p15_r <- risk_common_cause_reliability(s8p_r_ab, s8p_q)     # 0.98604
 s8p15_n <- 1000
-s8p15_pow <- round(s8p15_n * s8p_q)                           # 10 okresów pracy: zasilanie
+s8p15_pow <- round(s8p15_n * s8p_q)                           # 10 okresów pracy: rozdzielnica (wspólne zasilanie)
 s8p15_fans0 <- round(s8p15_n * (1 - s8p_r_ab))                # 4 okresy pracy: oba wentylatory (obietnica)
 s8p15_fans <- round(s8p15_n * (1 - s8p_q) * (1 - s8p_r_ab))   # 4 okresy pracy (3.96)
 # Tysiąc okresów pracy w kratkach 100 × 10.
@@ -212,21 +226,21 @@ s8p15_frames <- list(
     read = sprintf("nieudane: %d na 1000", s8p15_fans0)),
   list(name = "Hala", text = "W hali oba wentylatory są wpięte w jedną rozdzielnicę. Na schemacie jej nie było.", read = NULL),
   list(name = "Awaria", text = "Rozdzielnica pada i oba wentylatory stają w tej samej sekundzie. To nie zbieg dwóch awarii, tylko jedna awaria o dwóch skutkach.", read = NULL),
-  list(name = "Brakujący blok", text = "Dopisujemy zasilanie jako blok w szeregu. Na tysiąc okresów pracy 10 kończy utrata zasilania, a 4 awaria obu wentylatorów.",
+  list(name = "Brakujący blok", text = "Dopisujemy rozdzielnicę jako blok w szeregu: jej niezawodność to 1 − q = 0.99. Na tysiąc okresów pracy 10 kończy awaria rozdzielnicy, a 4 awaria obu wentylatorów.",
     read = sprintf("nieudane: %d na 1000 · R = 0.99 · 0.996 = %s", s8p15_pow + s8p15_fans, s8p_fix(s8p15_r, 3)))
 )
 s8p15_svg <- function(step) {
-  lab <- c("Wentylator A", "Wentylator B", "Zasilanie"); sub <- c("0.92", "0.95", "0.99")
+  lab <- c("Wentylator A", "Wentylator B", "Rozdzielnica"); sub <- c("0.92", "0.95", "0.99")
   switch(step,
     s8p_svg(800, 280, "Schemat równoległy dwóch wentylatorów i tysiąc okresów pracy, z których cztery są nieudane.",
       s8p_rbd_center(400, 84, stages = list(c(1, 2)), labels = lab, sub = sub, bw = 132),
       s8p15_grid(196, c("s8p-cell-bad" = s8p15_fans0, "s8p-cell-ok" = s8p15_n - s8p15_fans0), "tysiąc okresów pracy · burgund: stają oba wentylatory")),
     s8p_svg(800, 218, "Hala: rozdzielnica zasila kablami oba wentylatory.", s8p15_hall(TRUE)),
     s8p_svg(800, 218, "Rozdzielnica pada, oba wentylatory stoją.", s8p15_hall(FALSE)),
-    s8p_svg(800, 280, "Schemat z blokiem zasilania w szeregu przed wentylatorami i tysiąc okresów pracy, z których czternaście jest nieudanych.",
+    s8p_svg(800, 280, "Schemat z blokiem rozdzielnicy w szeregu przed wentylatorami i tysiąc okresów pracy, z których czternaście jest nieudanych.",
       s8p_rbd_center(400, 84, stages = list(3, c(1, 2)), labels = lab, sub = sub, mark = 3, bw = 132),
       s8p15_grid(196, c("s8p-cell-alt" = s8p15_pow, "s8p-cell-bad" = s8p15_fans, "s8p-cell-ok" = s8p15_n - s8p15_pow - s8p15_fans),
-        "tysiąc okresów pracy · złote: pada zasilanie · burgund: stają oba wentylatory"))
+        "tysiąc okresów pracy · złote: pada rozdzielnica · burgund: stają oba wentylatory"))
   )
 }
 s8p_15_ui <- s8p_frames_ui("P15", "scena", "Jedna rozdzielnica", s8p15_frames, s8p15_svg)
@@ -239,13 +253,13 @@ s8p18_r <- 0.9
 s8p18_n <- 10000
 s8p18_fail <- round(s8p18_n * (1 - s8p18_r)^(1:4))      # 1000, 100, 10, 1
 s8p18_saved <- -diff(s8p18_fail)                         # 900, 90, 9
-s8p18_cost <- 100
+s8p18_cost <- 10000                                    # cena wentylatora w zł
 s8p18_row <- function(k) {
   y <- 54 + (k - 1) * 72; w <- 300 * s8p18_fail[k] / s8p18_fail[1]
   paste0(
     if (k > 1) sprintf('<line class="s8p-rule" x1="10" x2="790" y1="%g" y2="%g"/>', y - 36, y - 36) else "",
     paste(vapply(seq_len(k), function(j) s8p_fan(34 + (j - 1) * 50, y, 20), character(1)), collapse = ""),
-    s8p_text(238, y + 5, sprintf("%d jedn.", k * s8p18_cost), 14, "s8p-mono s8p-subtle"),
+    s8p_text(238, y + 5, sprintf("%d tys. zł", k * s8p18_cost / 1000), 14, "s8p-mono s8p-subtle"),
     sprintf('<rect class="s8p-sunken" x="330" y="%g" width="300" height="18" rx="3"/>', y - 9),
     sprintf('<rect class="s8p-cell-bad" x="330" y="%g" width="%g" height="18" rx="2"/>', y - 9, max(w, 1.2)),
     s8p_text(330 + max(w, 1.2) + 8, y + 5, s8p18_fail[k], 15, "s8p-mono s8p-bad", weight = 700),
@@ -253,12 +267,12 @@ s8p18_row <- function(k) {
       s8p_text(790, y + 16, "okresów pracy", 12, "s8p-subtle", "end")) else "")
 }
 s8p18_frames <- list(
-  list(name = "Jeden wentylator", text = "Gałąź chłodzenia ma niezawodność 0.9. Na 10 000 okresów pracy zawodzi tysiąc.", read = "koszt 100 jedn. · nieudane 1000 na 10 000"),
-  list(name = "Drugi", text = "Kierownik dokłada drugi wentylator za kolejne 100 jednostek. Nieudanych okresów pracy jest dziesięć razy mniej.", read = "koszt 200 jedn. · nieudane 100 na 10 000"),
-  list(name = "Trzeci", text = "Trzeci znowu zmniejsza ryzyko dziesięciokrotnie. Ratuje jednak już tylko 90 okresów pracy.", read = "koszt 300 jedn. · nieudane 10 na 10 000"),
-  list(name = "Czwarty", text = "Czwarty ratuje 9 okresów pracy. Kosztuje tyle samo co drugi, który uratował 900.", read = "koszt 400 jedn. · nieudane 1 na 10 000"),
+  list(name = "Jeden wentylator", text = "Wentylator kosztuje 10 tys. zł i ma niezawodność 0.9. Na 10 000 okresów pracy zawodzi tysiąc.", read = "koszt 10 tys. zł · nieudane 1000 na 10 000"),
+  list(name = "Drugi", text = "Kierownik dokłada drugi wentylator za kolejne 10 tys. zł. Nieudanych okresów pracy jest dziesięć razy mniej.", read = "koszt 20 tys. zł · nieudane 100 na 10 000"),
+  list(name = "Trzeci", text = "Trzeci znowu zmniejsza ryzyko dziesięciokrotnie. Ratuje jednak już tylko 90 okresów pracy.", read = "koszt 30 tys. zł · nieudane 10 na 10 000"),
+  list(name = "Czwarty", text = "Czwarty ratuje 9 okresów pracy. Kosztuje tyle samo co drugi, który uratował 900.", read = "koszt 40 tys. zł · nieudane 1 na 10 000"),
   list(name = "Rachunek", text = "Cena jednego uratowanego okresu pracy rośnie z każdym wentylatorem dziesięć razy. Względna korzyść jest stała, bezwzględna znika.",
-    read = sprintf("cena uratowanego okresu pracy: %s jedn.", paste(s8p_num(s8p18_cost / s8p18_saved, 2), collapse = " → ")))
+    read = sprintf("cena uratowanego okresu pracy: %s zł", paste(round(s8p18_cost / s8p18_saved), collapse = " → ")))
 )
 s8p18_svg <- function(step) {
   k <- min(step, 4)
@@ -269,45 +283,14 @@ s8p18_svg <- function(step) {
 s8p_18_ui <- s8p_frames_ui("P18", "scena", "Czwarty wentylator", s8p18_frames, s8p18_svg)
 
 # ============================================================================
-# P24A i P24B — DOMKNIĘCIE: PIĘĆ KROKÓW
+# P24B — DOMKNIĘCIE: PIĘĆ KROKÓW
 # ============================================================================
 
-# Bloki: 1 = C, 2 = A, 3 = B, 4 = zasilanie (wspólna przyczyna, 1 − q).
-s8p24_lab <- c("Sterownik C", "Wentylator A", "Wentylator B", "Zasilanie")
-s8p24_sub <- s8p_fix(c(s8p_r_c, s8p_r_a, s8p_r_b, 1 - s8p_q), 2)
 s8p24_r <- risk_common_cause_reliability(s8p_r_mixed, s8p_q)          # 0.9663
 # Zysk z poprawy elementu o 0.01 w pełnym układzie (istotność Birnbauma · 0.01).
-s8p24_gain <- 0.01 * c("Sterownik C" = (1 - s8p_q) * s8p_r_ab, "Zasilanie" = s8p_r_mixed,
+s8p24_gain <- 0.01 * c("Sterownik C" = (1 - s8p_q) * s8p_r_ab, "Rozdzielnica" = s8p_r_mixed,
   "Wentylator B" = (1 - s8p_q) * s8p_r_c * (1 - s8p_r_a), "Wentylator A" = (1 - s8p_q) * s8p_r_c * (1 - s8p_r_b))
 s8p24_steps <- c("Zdefiniuj sukces", "Wspólny czas pracy", "Zredukuj etapami", "Wspólne przyczyny", "Wrażliwość")
-s8p24_frames <- list(
-  list(name = s8p24_steps[1], text = "Sukces: komora nie przekracza 14.5 °C. Potrzebny jest sterownik i co najmniej jeden wentylator.", read = "φ = x_C · [1 − (1 − x_A)(1 − x_B)]"),
-  list(name = s8p24_steps[2], text = "Każdy blok dostaje niezawodność na ten sam wymagany czas pracy: 1000 h.", read = "R_C = 0.98 · R_A = 0.92 · R_B = 0.95"),
-  list(name = s8p24_steps[3], text = "Wentylatory zwijamy w jeden blok, potem mnożymy szereg.", read = sprintf("0.98 · 0.996 = %s", s8p_fix(s8p_r_mixed, 3))),
-  list(name = s8p24_steps[4], text = "Wspólne zasilanie dopisujemy jako blok w szeregu przed całym układem.", read = sprintf("0.99 · %s = %s", s8p_fix(s8p_r_mixed, 3), s8p_fix(s8p24_r, 3))),
-  list(name = s8p24_steps[5], text = "Ta sama poprawa o 0.01 jest warta prawie dwadzieścia razy więcej w bloku szeregowym niż w gałęzi z zapasem.",
-    read = sprintf("najwięcej daje: %s", names(s8p24_gain)[which.max(s8p24_gain)]))
-)
-s8p24_svg <- function(step) {
-  rbd <- function(...) s8p_rbd_center(400, 86, labels = s8p24_lab, bw = 128, ...)
-  switch(step,
-    s8p_svg(800, 176, "Schemat: sterownik C w szeregu z równoległymi wentylatorami A i B, bez liczb.", rbd(stages = list(1, c(2, 3)))),
-    s8p_svg(800, 176, "Ten sam schemat z niezawodnościami na 1000 godzin.", rbd(stages = list(1, c(2, 3)), sub = s8p24_sub)),
-    s8p_svg(800, 176, "Schemat po redukcji: sterownik C i blok zastępczy wentylatorów 0.996.",
-      s8p_rbd_center(400, 86, stages = list(1, 2), labels = c("Sterownik C", "A lub B"), sub = c("0.98", "0.996"), mark = 2, bw = 128)),
-    s8p_svg(800, 176, "Schemat z blokiem zasilania w szeregu przed sterownikiem i wentylatorami.",
-      rbd(stages = list(4, 1, c(2, 3)), sub = s8p24_sub, mark = 4)),
-    s8p_svg(800, 176, "Słupki zysku z poprawy każdego elementu o 0.01.",
-      s8p_text(40, 20, "wzrost R systemu po poprawie elementu o 0.01", 12, "s8p-subtle"),
-      paste(vapply(seq_along(s8p24_gain), function(j) { y <- 46 + (j - 1) * 34; w <- 460 * s8p24_gain[[j]] / 0.01; paste0(
-        s8p_text(170, y + 5, names(s8p24_gain)[j], 14, anchor = "end", weight = 600),
-        sprintf('<rect class="s8p-sunken" x="184" y="%g" width="460" height="18" rx="3"/>', y - 9),
-        sprintf('<rect x="184" y="%g" width="%g" height="18" rx="3" fill="%s"/>', y - 9, w, if (j <= 2) "var(--upwr-accent)" else "var(--upwr-ink-subtle)"),
-        s8p_text(656, y + 5, s8p_fix(s8p24_gain[[j]], 5), 14, "s8p-mono")) }, character(1)), collapse = ""))
-  )
-}
-s8p_24a_ui <- s8p_frames_ui("P24A", "domknięcie", "Pięć kroków na jednym schemacie", s8p24_frames, s8p24_svg)
-
 # Mapa: pięć kart w rzędzie, każda z wynikiem kroku.
 s8p24_results <- list(
   c("C oraz", "(A lub B)"), c("wszystkie R", "na 1000 h"),
@@ -326,5 +309,5 @@ s8p_24b_ui <- s8p_panel("P24B", "domknięcie", "Pięć kroków i ich wyniki", s8
       s8p_text(x + 12, 132, s8p24_results[[i]][2], 14, "s8p-mono", weight = if (i %in% 3:4) 700),
       if (i < 5) sprintf('<path d="M%g,84 l10,0 m-4,-4 l4,4 l-4,4" fill="none" stroke="var(--upwr-ink-subtle)" stroke-width="1.6"/>', x + 147) else "") },
       character(1)), collapse = "")),
-  tags$p(class = "s8p-caption", "Układ z wykładu: sterownik C, wentylatory A i B, wspólne zasilanie o q = 0.01. Każdy krok zostawia jeden wynik, a ostatni mówi, gdzie poprawa o 0.01 daje najwięcej.")
+  tags$p(class = "s8p-caption", "Układ z wykładu: sterownik C, wentylatory A i B, wspólna rozdzielnica o q = 0.01. Każdy krok zostawia jeden wynik, a ostatni mówi, gdzie poprawa o 0.01 daje najwięcej.")
 )

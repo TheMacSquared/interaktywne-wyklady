@@ -4,6 +4,7 @@
 #              noc w komorze → raport serwisanta (szereg) → kierowniczki zmiany
 #              (układ równoległy) → automatyka (jeden element) → trzy liczby
 #              0.81 / 0.99 / 0.90 z przykładu 8.1.
+#   s8p_1_open_ui — pierwszy kadr sceny P1 jako statyczny panel na otwarcie rozdziału 1.
 #   s8p_7_ui — Piaskownica „Długi łańcuch” (P7): rycina lcSF s8_lancuch
 #              (modules/proto_ra.js), R systemu jako Rⁿ, próg 0.90 z przykładu 8.3.
 # Wymaga: stop_proto_common.R, R/lc_stat_figures.R.
@@ -98,6 +99,12 @@ s8p1_svg <- function(step) {
 }
 
 s8p_1_ui <- s8p_frames_ui("P1", "scena", "Nocna awaria, trzy raporty", s8p1_frames, s8p1_svg)
+
+# Panel otwierający rozdział 1: pierwszy kadr sceny jako obraz statyczny, żeby
+# wprowadzenie miało co pokazać. Ten sam kadr wraca potem w scenie.
+s8p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Dojrzewalnia, 02:40", width_mode = "wide",
+  s8p_css, s8p1_svg(1),
+  lc_caption("Komorę chłodzą dwa wentylatory. E₂ staje, E₁ pracuje dalej. Czy instalacja chłodzenia zawiodła?"))
 
 # ============================================================================
 # P7 — PIASKOWNICA „DŁUGI ŁAŃCUCH”
