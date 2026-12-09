@@ -651,45 +651,62 @@ lc_formula_box <- function(...) {
 # zamiast wymuszać przewijanie w poziomie. Opisy tracą wtedy strzałki (jak przy
 # zawiniętym rzędzie opisów).
 
-# Dzieli TeX na kawałki przy „=” i \\qquad z najwyższego poziomu (poza {…}, (…),
-# […] i znacznikami ⟦…⟧). Zwraca listę list(tex, gap); gap = kawałek po \\qquad.
+# Dzieli TeX na kawałki przy „=” i \\qquad z najwyższego poziomu: poza {…}, (…),
+# […], \\{…\\}, \\left…\\right i znacznikami ⟦…⟧. „:=” i „x_=” zostają w całości.
+# Zwraca listę list(tex, gap); gap = kawałek po \\qquad (początek nowej grupy).
 .lc_tex_chunks <- function(tex) {
-  if (grepl("\\\\begin|\\\\\\\\|&", tex)) return(list(list(tex = tex, gap = FALSE)))
+  whole <- list(list(tex = tex, gap = FALSE))
+  if (grepl("\\\\begin|\\\\\\\\|&", tex)) return(whole)
   ch <- strsplit(tex, "")[[1]]
   n <- length(ch)
+  is_letter <- function(x) grepl("^[A-Za-z]$", x)
   cuts <- integer(); gaps <- integer()
-  brace <- 0L; paren <- 0L; mark <- 0L
+  depth <- 0L; mark <- 0L
+  prev <- ""                                  # ostatni znak poza spacją
   i <- 1L
   while (i <= n) {
     c <- ch[[i]]
     if (c == "\\") {
-      rest <- substr(tex, i, min(n, i + 6L))
-      if (brace == 0L && paren == 0L && mark == 0L && startsWith(rest, "\\qquad")) {
-        gaps <- c(gaps, i); i <- i + 6L; next
+      j <- i + 1L
+      if (j <= n && is_letter(ch[[j]])) { while (j <= n && is_letter(ch[[j]])) j <- j + 1L }
+      else j <- j + 1L
+      cmd <- paste(ch[(i + 1L):min(n, j - 1L)], collapse = "")
+      if (cmd == "qquad" && depth == 0L && mark == 0L) gaps <- c(gaps, i)
+      else if (cmd %in% c("left", "{")) depth <- depth + 1L
+      else if (cmd %in% c("right", "}")) depth <- max(0L, depth - 1L)
+      if (cmd %in% c("left", "right") && j <= n) {
+        # ogranicznik po \\left / \\right: jeden znak albo polecenie (\\{, \\langle)
+        if (ch[[j]] == "\\") {
+          j <- j + 1L
+          if (j <= n && is_letter(ch[[j]])) { while (j <= n && is_letter(ch[[j]])) j <- j + 1L }
+          else j <- j + 1L
+        } else j <- j + 1L
       }
-      i <- i + 2L; next                       # \{, \}, \( i polecenia: pomijamy znak po ukośniku
+      prev <- "\\"; i <- j; next
     }
-    if (c == "{") brace <- brace + 1L
-    else if (c == "}") brace <- max(0L, brace - 1L)
-    else if (c == "(" || c == "[") paren <- paren + 1L
-    else if (c == ")" || c == "]") paren <- max(0L, paren - 1L)
+    if (c %in% c("{", "(", "[")) depth <- depth + 1L
+    else if (c %in% c("}", ")", "]")) depth <- max(0L, depth - 1L)
     else if (c == "⟦") mark <- mark + 1L
     else if (c == "⟧") mark <- max(0L, mark - 1L)
-    else if (c == "=" && brace == 0L && paren == 0L && mark == 0L && i > 1L) cuts <- c(cuts, i)
+    else if (c == "=" && depth == 0L && mark == 0L && i > 1L && !prev %in% c(":", "<", ">", "!", "=", "_", "^"))
+      cuts <- c(cuts, i)
+    if (!grepl("^\\s$", c)) prev <- c
     i <- i + 1L
   }
-  if (!length(cuts) && !length(gaps)) return(list(list(tex = tex, gap = FALSE)))
+  if (!length(cuts) && !length(gaps)) return(whole)
   starts <- sort(c(1L, cuts, gaps))
   ends <- c(starts[-1] - 1L, n)
   out <- list()
+  gap_next <- FALSE
   for (k in seq_along(starts)) {
     piece <- substr(tex, starts[[k]], ends[[k]])
-    gap <- starts[[k]] %in% gaps
-    if (gap) piece <- sub("^\\\\qquad", "", piece)
+    if (starts[[k]] %in% gaps) { piece <- sub("^\\\\qquad", "", piece); gap_next <- TRUE }
     if (!nzchar(trimws(piece))) next
-    if (startsWith(piece, "=")) piece <- paste0("{}", piece)
-    out[[length(out) + 1L]] <- list(tex = piece, gap = gap)
+    if (grepl("^\\s*=", piece)) piece <- paste0("{}", trimws(piece, "left"))
+    out[[length(out) + 1L]] <- list(tex = piece, gap = gap_next && length(out) > 0L)
+    gap_next <- FALSE
   }
+  if (length(out) < 2L) return(whole)
   out
 }
 
@@ -722,7 +739,7 @@ lc_formula_annotated <- function(tex, notes, colors = NULL,
     # a dopiero gdy grupa się nie mieści, przy „=” w jej środku.
     group_id <- cumsum(vapply(chunks, function(ch) ch$gap, logical(1))) + 1L
     tags$div(class = "lc-fa-tex lc-fa-breakable", lapply(unique(group_id), function(g) {
-      tags$span(class = paste("lc-fa-group", if (g > 1L) "lc-fa-group-gap"), .noWS = c("outside", "inside"),
+      tags$span(class = "lc-fa-group", .noWS = c("outside", "inside"),
         lapply(chunks[group_id == g], function(ch) tags$span(class = "lc-fa-chunk", .noWS = "outside",
           paste0("\\(\\displaystyle ", mark_parts(ch$tex), "\\)"))))
     }))

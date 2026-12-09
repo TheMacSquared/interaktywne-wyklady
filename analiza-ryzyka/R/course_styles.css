@@ -267,6 +267,9 @@
   position: absolute; right: 0; top: 50%; transform: translateY(-50%);
   font-size: .77em; font-family: var(--upwr-sans);
 }
+/* Wzór w kawałkach: miejsce na numer po obu stronach (wzór zostaje na środku),
+   żeby kawałki łamały się przed numerem, a nie pod nim. */
+.lc-fa-tex.lc-fa-breakable:has(> .lc-formula-num) { padding: 0 2.6em; }
 
 /* Lista definicji w treści */
 .lc-def-list{margin:.3em 0 .6em;padding-left:1.3em}
