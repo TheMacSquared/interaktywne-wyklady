@@ -254,13 +254,13 @@ s8p18_r <- 0.9
 s8p18_n <- 10000
 s8p18_fail <- round(s8p18_n * (1 - s8p18_r)^(1:4))      # 1000, 100, 10, 1
 s8p18_saved <- -diff(s8p18_fail)                         # 900, 90, 9
-s8p18_cost <- 100
+s8p18_cost <- 10000                                    # cena wentylatora w zł
 s8p18_row <- function(k) {
   y <- 54 + (k - 1) * 72; w <- 300 * s8p18_fail[k] / s8p18_fail[1]
   paste0(
     if (k > 1) sprintf('<line class="s8p-rule" x1="10" x2="790" y1="%g" y2="%g"/>', y - 36, y - 36) else "",
     paste(vapply(seq_len(k), function(j) s8p_fan(34 + (j - 1) * 50, y, 20), character(1)), collapse = ""),
-    s8p_text(238, y + 5, sprintf("%d jedn.", k * s8p18_cost), 14, "s8p-mono s8p-subtle"),
+    s8p_text(238, y + 5, sprintf("%d tys. zł", k * s8p18_cost / 1000), 14, "s8p-mono s8p-subtle"),
     sprintf('<rect class="s8p-sunken" x="330" y="%g" width="300" height="18" rx="3"/>', y - 9),
     sprintf('<rect class="s8p-cell-bad" x="330" y="%g" width="%g" height="18" rx="2"/>', y - 9, max(w, 1.2)),
     s8p_text(330 + max(w, 1.2) + 8, y + 5, s8p18_fail[k], 15, "s8p-mono s8p-bad", weight = 700),
@@ -268,12 +268,12 @@ s8p18_row <- function(k) {
       s8p_text(790, y + 16, "okresów pracy", 12, "s8p-subtle", "end")) else "")
 }
 s8p18_frames <- list(
-  list(name = "Jeden wentylator", text = "Gałąź chłodzenia ma niezawodność 0.9. Na 10 000 okresów pracy zawodzi tysiąc.", read = "koszt 100 jedn. · nieudane 1000 na 10 000"),
-  list(name = "Drugi", text = "Kierownik dokłada drugi wentylator za kolejne 100 jednostek. Nieudanych okresów pracy jest dziesięć razy mniej.", read = "koszt 200 jedn. · nieudane 100 na 10 000"),
-  list(name = "Trzeci", text = "Trzeci znowu zmniejsza ryzyko dziesięciokrotnie. Ratuje jednak już tylko 90 okresów pracy.", read = "koszt 300 jedn. · nieudane 10 na 10 000"),
-  list(name = "Czwarty", text = "Czwarty ratuje 9 okresów pracy. Kosztuje tyle samo co drugi, który uratował 900.", read = "koszt 400 jedn. · nieudane 1 na 10 000"),
+  list(name = "Jeden wentylator", text = "Wentylator kosztuje 10 tys. zł i ma niezawodność 0.9. Na 10 000 okresów pracy zawodzi tysiąc.", read = "koszt 10 tys. zł · nieudane 1000 na 10 000"),
+  list(name = "Drugi", text = "Kierownik dokłada drugi wentylator za kolejne 10 tys. zł. Nieudanych okresów pracy jest dziesięć razy mniej.", read = "koszt 20 tys. zł · nieudane 100 na 10 000"),
+  list(name = "Trzeci", text = "Trzeci znowu zmniejsza ryzyko dziesięciokrotnie. Ratuje jednak już tylko 90 okresów pracy.", read = "koszt 30 tys. zł · nieudane 10 na 10 000"),
+  list(name = "Czwarty", text = "Czwarty ratuje 9 okresów pracy. Kosztuje tyle samo co drugi, który uratował 900.", read = "koszt 40 tys. zł · nieudane 1 na 10 000"),
   list(name = "Rachunek", text = "Cena jednego uratowanego okresu pracy rośnie z każdym wentylatorem dziesięć razy. Względna korzyść jest stała, bezwzględna znika.",
-    read = sprintf("cena uratowanego okresu pracy: %s jedn.", paste(s8p_num(s8p18_cost / s8p18_saved, 2), collapse = " → ")))
+    read = sprintf("cena uratowanego okresu pracy: %s zł", paste(round(s8p18_cost / s8p18_saved), collapse = " → ")))
 )
 s8p18_svg <- function(step) {
   k <- min(step, 4)
