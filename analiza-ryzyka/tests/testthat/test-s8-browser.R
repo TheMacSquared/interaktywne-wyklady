@@ -29,7 +29,7 @@ testthat::test_that("wykład 08: prototypy punktów stop są wpięte i działaj�
 
   # Każdy punkt stoi raz (P1 po głosowaniu; P2B odrzucony).
   expected <- c("P1", "P2A", "P3", "P4A", "P5A", "P6", "P7", "P8", "P9B",
-    "P10", "P11A", "P12", "P13", "P14", "P15", "P16A", "P17", "P18", "P19A", "P19B",
+    "P10", "P11A", "P12", "P25", "P13", "P14", "P15", "P16A", "P17", "P18", "P19A", "P19B",
     "P20", "P21", "P22", "P23", "P24A", "P24B")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)

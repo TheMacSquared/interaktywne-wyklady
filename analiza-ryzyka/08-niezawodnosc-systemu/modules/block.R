@@ -444,6 +444,8 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
         text = "Nie każda funkcja zero-jedynkowa opisuje rozsądny system. Wszystkie układy, które dotąd liczyliśmy, mają dwie własności, które inżynier przyjmuje za oczywiste — i które warto nazwać, bo ich naruszenie jest sygnałem błędu w modelu. Układ szeregowy, równoległy i mieszany mają obie.",
         bullets = c("naprawa elementu nigdy nie pogarsza stanu systemu — φ jest niemalejąca względem każdego x_i", "każdy element jest istotny — istnieje układ stanów pozostałych elementów, w którym jego stan rozstrzyga o wyniku"),
         body = list(
+          # P25: obie własności na piętrach stanów, przed definicją 8.6
+          s8p_get("s8p_25_ui"),
           risk_definition("8.6", "System koherentny", c(
             "Dla wektorów stanów piszemy x ≤ y, gdy xᵢ ≤ yᵢ dla każdego i. Przez (1ᵢ, x) i (0ᵢ, x) oznaczamy wektor x, w którym i-tą współrzędną zastąpiono odpowiednio jedynką i zerem.",
             "Funkcja struktury φ jest monotoniczna, jeśli x ≤ y pociąga φ(x) ≤ φ(y). Element i jest istotny, jeśli istnieje wektor x, dla którego φ(1ᵢ, x) = 1 i φ(0ᵢ, x) = 0. System jest koherentny, jeśli jego funkcja struktury jest monotoniczna i wszystkie elementy są istotne."
