@@ -3,7 +3,6 @@
 // window.lcRisk (R/risk_figures.js). Przedrostek s8m_ odróżnia je od rycin
 // prototypów punktów stop (modules/proto_*.js).
 //
-//   s8m_common       — Wspólna przyczyna obniża niezawodność redundancji (odczyt udziału z R)
 //   s8m_redundancy   — R układu równoległego względem liczby gałęzi
 //   s8m_improvement  — Wzrost R szeregu po poprawie jednego elementu (liczby z R)
 //
@@ -36,26 +35,6 @@
   // Słupki kategorii o szerokości w wokół pozycji 1, 2, 3…
   function bars(values, w) { return values.map(function (y, i) { return [i + 1 - w / 2, i + 1 + w / 2, y]; }); }
   function labels(names) { var out = {}; names.forEach(function (n, i) { out[i + 1] = n; }); return out; }
-
-  figures.s8m_common = {
-    draw: function (v, P, k, state) {
-      var q = Number(v), base = state.config.base;
-      return { x: [0, 0.15], y: [0.84, 1],
-        layers: [{ type: "line", data: [[0, base], [0.15, 0.85 * base]], color: P.accent, width: 2.4 },
-                 // Obietnica samego układu równoległego (przykład 8.4) jako linia odniesienia.
-                 { type: "line", data: [[0, base], [0.15, base]], color: P.ref, width: 1.4, dash: DASH },
-                 { type: "text", x: 0.15, y: base, text: state.config.base_text, color: P.ref, align: "right" },
-                 { type: "point", x: q, y: (1 - q) * base, color: P.secondary, size: 11 }],
-        xName: "P(wspólnej awarii)", yName: "R systemu",
-        aria: "Malejąca niezawodność układu redundantnego wraz ze wzrostem wspólnej przyczyny." };
-    },
-    update: function (el, state, v) {
-      var q = Number(v), r = (1 - q) * state.config.base;
-      S.setValue(el, "common_r", R.fmtP(r)); S.setValue(el, "common_risk", R.fmtP(1 - r));
-      // Część ryzyka, która pochodzi ze zdarzenia wspólnego (przykład 8.8: 0.72).
-      S.setValue(el, "common_share", state.config.share[Math.round(q / state.config.step)]);
-    }
-  };
 
   figures.s8m_redundancy = {
     draw: function (v, P, k, state, vals) {

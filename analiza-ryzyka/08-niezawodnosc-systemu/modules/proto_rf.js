@@ -1,10 +1,8 @@
-// Prototypy punktów stop wykładu 08, grupa rf (P16A, P16B, P17). Ryciny lcSF liczone
+// Prototypy punktów stop wykładu 08, grupa rf (P16A, P17). Ryciny lcSF liczone
 // w przeglądarce; kontenery w R: lc_sf_figure() w stop_proto_rf.R.
 //
 //   s8_wspolna — piaskownica „Ile zostaje z obietnicy 0.996” (P16A): R(q) = (1 − q)·0.996
 //                (wzór 8.10), trójkąt straty między obietnicą a linią R(q).
-//   s8_sklad   — piaskownica „Z czego składa się ryzyko” (P16B): ryzyko w polach
-//                skumulowanych; na dole awaria obu wentylatorów, na górze wspólne zasilanie.
 //   s8_beta    — piaskownica „β: awarie własne i wspólne” (P17): beta-factor (wzór 8.12),
 //                R(β) = U.betaR(β, λt), λt = −ln 0.92; część wspólna 1 − exp(−β·λt).
 (function () {
@@ -76,39 +74,6 @@
         S.setValue(root, "s8p16a_out_risk", U.fmtP(o.risk));
         S.setValue(root, "s8p16a_out_share", pct(o.share));
         S.setValue(root, "s8p16a_out_ratio", times(o.risk / RISK_IND, 1));
-      }
-    },
-
-    // P16B: ryzyko w dwóch polach skumulowanych, awaria obu wentylatorów na dole.
-    s8_sklad: {
-      draw: function (v, P, k, state, vals) {
-        var q = Number(vals.s8p16b_q), o = p16(q);
-        state.q = q; state.o = o;
-        var riskAt = function (x) { return p16(x).risk; };
-        var bothAt = function (x) { return p16(x).both; };
-        return {
-          x: [0, Q_MAX], y: [0, 0.16], xLabelEvery: 0.05,
-          xName: "q", yName: "Ryzyko układu",
-          layers: [
-            { type: "line", data: line2(riskAt, 0, Q_MAX), color: P.accent, width: 2.4,
-              fill: P.accent, fillAlpha: 0.4 },
-            { type: "line", data: line2(bothAt, 0, Q_MAX), color: P.secondary, width: 2,
-              fill: P.secondary, fillAlpha: 0.85 },
-            { type: "vline", x: q, color: P.ink, width: 1.4, dash: [5, 4] },
-            { type: "point", x: q, y: o.risk, color: P.accent, size: 10 }
-          ],
-          legend: [{ text: "wspólne zasilanie", color: P.accent, box: true },
-                   { text: "awaria obu wentylatorów", color: P.secondary, box: true }],
-          aria: "Ryzyko układu przy q = " + U.fmtP(q) + ": razem " + U.fmtP(o.risk) +
-            ", z tego awaria obu wentylatorów " + U.fmtP(o.both) + "."
-        };
-      },
-      update: function (root, state) {
-        var o = state.o;
-        S.setValue(root, "s8p16b_out_q", U.fmtP(state.q));
-        S.setValue(root, "s8p16b_out_both", U.fmtP(o.both));
-        S.setValue(root, "s8p16b_out_risk", U.fmtP(o.risk));
-        S.setValue(root, "s8p16b_out_share", pct(o.share));
       }
     },
 

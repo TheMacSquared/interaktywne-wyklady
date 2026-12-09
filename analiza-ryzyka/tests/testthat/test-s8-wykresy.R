@@ -23,12 +23,6 @@ s8_env <- function() {
 
 testthat::test_that("wykład 08: odczyty policzone w R przy budowaniu", {
   env <- s8_env()
-  cfg <- env$s8_common_config
-  testthat::expect_equal(cfg$base, 0.996)
-  testthat::expect_equal(cfg$base_text, "bez wspólnej przyczyny: 0.996")
-  testthat::expect_length(cfg$share, 31)
-  testthat::expect_equal(cfg$share[c(1, 3)], c("0%", "72%"))    # suwak 0 i 0.01 (przykład 8.8)
-
   imp <- env$s8_improvement_config
   testthat::expect_equal(imp$text, c("0.0186", "0.0180", "0.0175"))
   testthat::expect_equal(imp$reads, c("0.019", "0.018", "0.017"))

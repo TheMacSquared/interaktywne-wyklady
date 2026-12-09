@@ -58,7 +58,7 @@ sekcją, zdanie o minimalnym zbiorze przekrojów skrócone.
 Tekst rozdziału 3: uwaga o rezerwie oczekującej przeniesiona pod definicję 8.4;
 ostatnia sekcja nazywa się „Porównanie układu szeregowego i równoległego”.
 
-## Rozdziały 4 i 5: wdrożone 9 grudnia 2026, do obejrzenia
+## Decyzje: rozdziały 4 i 5, 9 grudnia 2026
 
 Dawny rozdział 4 „Układ mieszany i funkcja struktury” jest podzielony na
 „Układ mieszany i systemowa R(t)” (rozdział 4) oraz „Funkcja struktury i system
@@ -75,14 +75,19 @@ koherentny” (rozdział 5). Dalsze rozdziały mają numery o jeden wyższe.
 | P14 „Naprawa, która gasi system” | bez złotej plakietki |
 | P20 „k z n” | bez złotej plakietki; sekcja „Układ k z n” przeniesiona z rozdziału o redundancji na koniec rozdziału 5 |
 
+## Rozdział 6: wdrożony 9 grudnia 2026, do obejrzenia
+
+| Punkt | Stan |
+|---|---|
+| P15 „Jedna rozdzielnica” | bez złotej plakietki; otwiera rozdział; dopisany blok nazywa się „Rozdzielnica” (1 − q = 0.99), żeby nie mylił się z zasilaniem 0.98 z karty danych |
+| P16A „Ile zostaje z obietnicy 0.996” | bez złotej plakietki; stoi po wzorze 8.10, przed przykładem 8.8; zastąpił widget „Zależność” (rycina `s8m_common` i `s8_common_config` usunięte) |
+| P16B „Z czego składa się ryzyko” | usunięty (obiekt `s8p_16b_ui`, rycina `s8_sklad`) |
+| P17 „β: awarie własne i wspólne” | bez złotej plakietki; stoi przed przykładem 8.9 |
+
 ## Inwentarz: pozostałe rozdziały, do decyzji
 
 | Rozdz. | Prototyp | Rodzaj | Plik | Decyzja do podjęcia |
 |---|---|---|---|---|
-| 6 | P15 „Jedna rozdzielnica” | scena | rd | przyjąć / odrzucić; stoi na otwarciu rozdziału |
-| 6 | P16A „Ile zostaje z obietnicy 0.996” | piaskownica | rf | P16A (linia) czy P16B (skład ryzyka); zastępuje widget „Zależność” |
-| 6 | P16B „Z czego składa się ryzyko” | piaskownica | rf | jak wyżej |
-| 6 | P17 „β: awarie własne i wspólne” | piaskownica | rf | przyjąć / odrzucić |
 | 7 | P18 „Czwarty wentylator” | scena | rd | przyjąć / odrzucić; stoi na otwarciu rozdziału |
 | 7 | P19A „Krzywa nasycenia z sufitem” | piaskownica | rg | P19A (oś liniowa) czy P19B (logarytmiczna); zastępuje widget „Trade-off” |
 | 7 | P19B „Ryzyko gałąź po gałęzi” | piaskownica | rg | jak wyżej |

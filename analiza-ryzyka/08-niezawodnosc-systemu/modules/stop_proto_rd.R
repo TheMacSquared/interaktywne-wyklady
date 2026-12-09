@@ -211,7 +211,7 @@ s8p_10_ui <- s8p_frames_ui("P10", "pojęcie", "Zwijanie schematu", s8p10_frames,
 
 s8p15_r <- risk_common_cause_reliability(s8p_r_ab, s8p_q)     # 0.98604
 s8p15_n <- 1000
-s8p15_pow <- round(s8p15_n * s8p_q)                           # 10 okresów pracy: zasilanie
+s8p15_pow <- round(s8p15_n * s8p_q)                           # 10 okresów pracy: rozdzielnica (wspólne zasilanie)
 s8p15_fans0 <- round(s8p15_n * (1 - s8p_r_ab))                # 4 okresy pracy: oba wentylatory (obietnica)
 s8p15_fans <- round(s8p15_n * (1 - s8p_q) * (1 - s8p_r_ab))   # 4 okresy pracy (3.96)
 # Tysiąc okresów pracy w kratkach 100 × 10.
@@ -237,21 +237,21 @@ s8p15_frames <- list(
     read = sprintf("nieudane: %d na 1000", s8p15_fans0)),
   list(name = "Hala", text = "W hali oba wentylatory są wpięte w jedną rozdzielnicę. Na schemacie jej nie było.", read = NULL),
   list(name = "Awaria", text = "Rozdzielnica pada i oba wentylatory stają w tej samej sekundzie. To nie zbieg dwóch awarii, tylko jedna awaria o dwóch skutkach.", read = NULL),
-  list(name = "Brakujący blok", text = "Dopisujemy zasilanie jako blok w szeregu. Na tysiąc okresów pracy 10 kończy utrata zasilania, a 4 awaria obu wentylatorów.",
+  list(name = "Brakujący blok", text = "Dopisujemy rozdzielnicę jako blok w szeregu: jej niezawodność to 1 − q = 0.99. Na tysiąc okresów pracy 10 kończy awaria rozdzielnicy, a 4 awaria obu wentylatorów.",
     read = sprintf("nieudane: %d na 1000 · R = 0.99 · 0.996 = %s", s8p15_pow + s8p15_fans, s8p_fix(s8p15_r, 3)))
 )
 s8p15_svg <- function(step) {
-  lab <- c("Wentylator A", "Wentylator B", "Zasilanie"); sub <- c("0.92", "0.95", "0.99")
+  lab <- c("Wentylator A", "Wentylator B", "Rozdzielnica"); sub <- c("0.92", "0.95", "0.99")
   switch(step,
     s8p_svg(800, 280, "Schemat równoległy dwóch wentylatorów i tysiąc okresów pracy, z których cztery są nieudane.",
       s8p_rbd_center(400, 84, stages = list(c(1, 2)), labels = lab, sub = sub, bw = 132),
       s8p15_grid(196, c("s8p-cell-bad" = s8p15_fans0, "s8p-cell-ok" = s8p15_n - s8p15_fans0), "tysiąc okresów pracy · burgund: stają oba wentylatory")),
     s8p_svg(800, 218, "Hala: rozdzielnica zasila kablami oba wentylatory.", s8p15_hall(TRUE)),
     s8p_svg(800, 218, "Rozdzielnica pada, oba wentylatory stoją.", s8p15_hall(FALSE)),
-    s8p_svg(800, 280, "Schemat z blokiem zasilania w szeregu przed wentylatorami i tysiąc okresów pracy, z których czternaście jest nieudanych.",
+    s8p_svg(800, 280, "Schemat z blokiem rozdzielnicy w szeregu przed wentylatorami i tysiąc okresów pracy, z których czternaście jest nieudanych.",
       s8p_rbd_center(400, 84, stages = list(3, c(1, 2)), labels = lab, sub = sub, mark = 3, bw = 132),
       s8p15_grid(196, c("s8p-cell-alt" = s8p15_pow, "s8p-cell-bad" = s8p15_fans, "s8p-cell-ok" = s8p15_n - s8p15_pow - s8p15_fans),
-        "tysiąc okresów pracy · złote: pada zasilanie · burgund: stają oba wentylatory"))
+        "tysiąc okresów pracy · złote: pada rozdzielnica · burgund: stają oba wentylatory"))
   )
 }
 s8p_15_ui <- s8p_frames_ui("P15", "scena", "Jedna rozdzielnica", s8p15_frames, s8p15_svg)

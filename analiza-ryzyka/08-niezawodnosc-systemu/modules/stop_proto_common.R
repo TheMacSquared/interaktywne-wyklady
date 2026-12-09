@@ -32,7 +32,8 @@ s8p_r_mixed <- s8p_r_c * s8p_r_ab                             # 0.97608
 # Punkty stop przyjęte (KOLEJKA-ZATWIERDZANIA.md): rozdział 1 — P1 po głosowaniu,
 # z pary P2 został P2A; rozdział 2 — P3, P4A, P5A.
 s8p_accepted <- c("P1", "P2A", "P3", "P4A", "P5A", "P6", "P7", "P8", "P9B",
-  "P10", "P11A", "P12", "P13", "P14", "P20")
+  "P10", "P11A", "P12", "P13", "P14", "P20",
+  "P15", "P16A", "P17")
 
 # Panel punktu stop. Prototyp ma złotą plakietkę „Prototyp P4 · piaskownica”;
 # przyjęty (s8p_accepted) jest zwykłą figurą z etykietą rodzaju.
