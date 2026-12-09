@@ -33,14 +33,16 @@ s8p_9b_ui <- s8p_panel("P9B", "piaskownica", "Te same R, dwa systemy",
 
 s8p_11a_ui <- s8p_panel("P11A", "piaskownica", "System pod najsłabszym szeregiem",
   lc_sf_figure("s8_czas",
-    control = list(lc_sf_slider("s8p11a_t", "Wymagany czas pracy",100, 3000, 1000, 50, suffix = " h")),
+    control = list(
+      lc_segmented("s8p11a_view", "Pokaż", c("Niezawodność R(t)" = "r", "Awarie 1 − R(t)" = "f")),
+      lc_sf_slider("s8p11a_t", "Wymagany czas pracy",100, 3000, 1000, 50, suffix = " h")),
     toolbar = lc_readouts(
-      s8p_read("ra", "R wentylatora A"),
-      s8p_read("rb", "R wentylatora B"),
-      s8p_read("rc", "R sterownika C"),
-      s8p_read("rs", "R systemu", upwr_accent)
+      s8p_read("ra", "Wentylator A"),
+      s8p_read("rb", "Wentylator B"),
+      s8p_read("rc", "Sterownik C"),
+      s8p_read("rs", "System", upwr_accent)
     ),
     ratio = "2.2/1", max_height = "380px", legend = TRUE,
-    after = lc_caption("Sterownik leży na każdej drodze sukcesu, więc system nigdy nie jest od niego lepszy.")
+    after = lc_caption("Sterownik leży na każdej drodze sukcesu, więc system nigdy nie jest od niego lepszy. Przełącznik pokazuje te same krzywe jako niezawodność albo jako prawdopodobieństwo awarii.")
   )
 )

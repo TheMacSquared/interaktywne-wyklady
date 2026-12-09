@@ -62,23 +62,27 @@
     s8_czas: {
       draw: function (v, P, k, state, vals) {
         var t = Number(vals.s8p11a_t);
-        state.t = t;
+        // Widok: niezawodność R(t) albo prawdopodobieństwo awarii 1 − R(t).
+        var fail = vals.s8p11a_view === "f";
+        function g(f) { return fail ? function (x) { return 1 - f(x); } : f; }
+        var fa = g(ra), fb = g(rb), fc = g(rc), fs = g(rsys);
+        state.t = t; state.fail = fail;
         var b = 3000, step = 50;
         // pole między krzywą sterownika (w przód) a krzywą systemu (w tył)
-        var upper = curve(rc, 0, b, step), lower = curve(rsys, 0, b, step).reverse();
+        var upper = curve(fc, 0, b, step), lower = curve(fs, 0, b, step).reverse();
         return {
           x: [0, b], y: [0, 1.05], xLabelEvery: 500,
           layers: [
             { type: "polygon", points: upper.concat(lower), fill: C.alpha(P.accent, 0.12) },
-            { type: "line", data: curve(ra, 0, b, step), color: P.niebo, width: 1.8 },
-            { type: "line", data: curve(rb, 0, b, step), color: P.szalwia, width: 1.8 },
-            { type: "line", data: curve(rc, 0, b, step), color: P.secondary, width: 2.2 },
-            { type: "line", data: curve(rsys, 0, b, step), color: P.accent, width: 3.2 },
+            { type: "line", data: curve(fa, 0, b, step), color: P.niebo, width: 1.8 },
+            { type: "line", data: curve(fb, 0, b, step), color: P.szalwia, width: 1.8 },
+            { type: "line", data: curve(fc, 0, b, step), color: P.secondary, width: 2.2 },
+            { type: "line", data: curve(fs, 0, b, step), color: P.accent, width: 3.2 },
             { type: "vline", x: t, color: P.ink, width: 1.5, dash: "dashed" },
-            dot(t, ra(t), P.niebo, 8),
-            dot(t, rb(t), P.szalwia, 8),
-            dot(t, rc(t), P.secondary, 8),
-            dot(t, rsys(t), P.accent, 9)
+            dot(t, fa(t), P.niebo, 8),
+            dot(t, fb(t), P.szalwia, 8),
+            dot(t, fc(t), P.secondary, 8),
+            dot(t, fs(t), P.accent, 9)
           ],
           legend: [
             { text: "wentylator A", color: P.niebo },
@@ -86,17 +90,18 @@
             { text: "sterownik C", color: P.secondary },
             { text: "system", color: P.accent }
           ],
-          xName: "Czas (h)", yName: "R(t)",
-          aria: "Niezawodność w chwili " + t + " h: A " + U.fmt(ra(t), 3) + ", B " + U.fmt(rb(t), 3) +
-            ", C " + U.fmt(rc(t), 3) + ", system " + U.fmt(rsys(t), 3) + "."
+          xName: "Czas (h)", yName: fail ? "Prawdopodobieństwo awarii 1 − R(t)" : "R(t)",
+          aria: (fail ? "Prawdopodobieństwo awarii do chwili " : "Niezawodność w chwili ") + t + " h: A " + U.fmt(fa(t), 3) + ", B " + U.fmt(fb(t), 3) +
+            ", C " + U.fmt(fc(t), 3) + ", system " + U.fmt(fs(t), 3) + "."
         };
       },
       update: function (root, state) {
         var t = state.t;
-        S.setValue(root, "ra", U.fmtP(ra(t)));
-        S.setValue(root, "rb", U.fmtP(rb(t)));
-        S.setValue(root, "rc", U.fmtP(rc(t)));
-        S.setValue(root, "rs", U.fmtP(rsys(t)));
+        function show(r) { return U.fmtP(state.fail ? 1 - r : r); }
+        S.setValue(root, "ra", show(ra(t)));
+        S.setValue(root, "rb", show(rb(t)));
+        S.setValue(root, "rc", show(rc(t)));
+        S.setValue(root, "rs", show(rsys(t)));
       }
     }
   });
