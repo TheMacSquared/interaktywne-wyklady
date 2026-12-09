@@ -56,6 +56,20 @@ Kanoniczne komponenty:
 
 TOC wykrywa tylko sekcje tworzone przez `lc_h2()` albo zgodne z atrybutem `data-lc-section`.
 
+### Tryb focus (rzutnik)
+
+Na desktopie (mysz, ekran od 1024 px) wybrane elementy można powiększyć na cały
+ekran: kliknięcie definicji numerowanej (`.lc-note` z `data-lc-anchor="def-…"`),
+„Zasady” (`lc_note(rule = TRUE)`) albo wzoru numerowanego (`data-lc-formula`)
+oraz przycisk w prawym górnym rogu panelu (`figure_panel()`, także sceny
+i punkty stop) albo widgetu krokowego poza panelem. Esc, kliknięcie tła albo
+przycisk „Zamknij” wraca do tekstu. Na telefonie i tablecie nie ma przycisków
+ani wskazówek. Element zostaje w dokumencie i działa dalej (kroki, suwaki,
+wykresy); powiększa go `zoom`, więc układ jest ten sam co w tekście. Inny
+element można dołączyć atrybutem `data-lc-focus`. Kod: `shared/lc_focus.js`,
+style: sekcja „Tryb focus” w `shared_styles.css`. Wykład niczego nie musi
+deklarować.
+
 `gloss("hasło", "forma w tekście")` owija pierwsze wprowadzenie kluczowego terminu w każdym rozdziale, nie każde wystąpienie. Hasło musi istnieć w `.GLOSSARY` (`R/glossary.R`), drugi argument to forma odmieniona. Statyczne ramki `lc_feedback()` w UI (np. Problem / Zasada / Werdykt, ściągi) traktujemy jak narrację. Nie owijaj terminów w nagłówkach, przyciskach, quizach, etykietach wykresów ani w tekstach generowanych po stronie serwera (dynamiczny feedback, `renderUI()`).
 
 ## Zakazane Wzorce

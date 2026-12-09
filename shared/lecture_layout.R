@@ -376,6 +376,8 @@ lecture_page <- function(lecture_id      = NULL,
       includeScript(file.path(shared_root, "lc_quiz.js")),
       # Szuflada pojęć: działa tylko, gdy wykład podał `drawer = lc_drawer(...)`.
       includeScript(file.path(shared_root, "lc_drawer.js")),
+      # Tryb focus (rzutnik): powiększenie definicji, zasad, wzorów i paneli.
+      includeScript(file.path(shared_root, "lc_focus.js")),
       tags$script(HTML("
 function lcUpdateTabsScrollState(list) {
   if (!list) return;
