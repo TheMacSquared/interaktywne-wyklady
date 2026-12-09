@@ -124,18 +124,18 @@ s8p_5a_ui <- s8p_panel("P5A", "piaskownica", "Zepsuj blok, szukaj drogi", s8p_cs
 # Kopie: nośnik podłączony do sieci (online) i miejsce (site = w serwerowni).
 s8p21_setups <- list(
   same = list(sub = rep("dysk", 3), online = c(TRUE, TRUE, TRUE), site = c(TRUE, TRUE, TRUE)),
-  rule = list(sub = c("dysk", "taśma", "chmura"), online = c(TRUE, FALSE, TRUE), site = c(TRUE, TRUE, FALSE))
+  rule = list(sub = c("dysk", "dysk zewnętrzny", "chmura"), online = c(TRUE, FALSE, TRUE), site = c(TRUE, TRUE, FALSE))
 )
 s8p21_setups$same$icon <- rep("disk", 3)
-s8p21_setups$rule$icon <- c("disk", "tape", "cloud")
-# Ikona nośnika (pole 28 × 24 wokół cx, cy): dysk, kaseta z taśmą, chmura.
+s8p21_setups$rule$icon <- c("disk", "ext", "cloud")
+# Ikona nośnika (pole 28 × 24 wokół cx, cy): dysk, dysk zewnętrzny z odłączonym kablem, chmura.
 s8p21_icon <- function(kind, cx, cy, up = TRUE) {
   col <- if (up) "var(--upwr-ink-soft)" else "var(--upwr-accent)"
   body <- switch(kind,
     disk = paste0('<ellipse cx="0" cy="-7" rx="10" ry="4"/><path d="M-10,-7 V7 A10,4 0 0 0 10,7 V-7"/>',
       '<path d="M-10,0 A10,4 0 0 0 10,0"/>'),
-    tape = paste0('<rect x="-13" y="-9" width="26" height="18" rx="3"/><circle cx="-5.5" cy="-1" r="3.2"/><circle cx="5.5" cy="-1" r="3.2"/>',
-      '<path d="M-7,9 L-5,5 H5 L7,9"/>'),
+    ext = paste0('<rect x="-12" y="-9" width="17" height="18" rx="3"/><circle cx="-3.5" cy="4" r="1.3"/><path d="M-8,-4.5 H1"/>',
+      '<path d="M9,-9 V-3 M7,-3 H11 V1 H7 Z M8,1 V3 M10,1 V3"/>'),
     cloud = '<path d="M-8,8 H8 A5.5,5.5 0 0 0 9,-3 A7,7 0 0 0 -4.5,-5.5 A5,5 0 0 0 -10,-1 A4.6,4.6 0 0 0 -8,8 Z"/>')
   sprintf('<g transform="translate(%g,%g)" fill="none" stroke="%s" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">%s</g>', cx, cy, col, body)
 }
@@ -160,7 +160,7 @@ s8p21_text <- list(
   rule = c(none = "Trzy kopie, różne nośniki, jedna poza serwerownią. Liczba gałęzi ta sama.",
     disk = "Pada dysk z kopią 1. Pozostałe dwie kopie tego nie odczuwają: to awaria niezależna.",
     fire = "Pożar niszczy obie kopie w serwerowni. Kopia w chmurze, w innym mieście, zostaje.",
-    ransom = "Ransomware szyfruje dysk i kopię w chmurze, bo obie są podłączone do sieci. Taśma leży odłączona na półce i zostaje.")
+    ransom = "Ransomware szyfruje dysk i kopię w chmurze, bo obie są podłączone do sieci. Dysk zewnętrzny leży odłączony w szafie i zostaje.")
 )
 s8p21_svg <- function(setup, event) {
   s <- s8p21_setups[[setup]]; up <- s8p21_up(setup, event)
