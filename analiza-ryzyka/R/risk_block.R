@@ -353,7 +353,7 @@ risk_formula <- function(tex, num = NULL, legend = NULL, colors = NULL,
     `data-lc-anchor` = paste0("wzor-", num), `data-lc-formula` = num,
     `data-lc-tex` = gsub("⟦[0-9]+\\|(.*?)⟧", "\\1", tex, perl = TRUE))
   if (!is.null(notes)) {
-    q <- htmltools::tagQuery(lc_formula_annotated(tex, notes, note_colors, above = above))
+    q <- htmltools::tagQuery(lc_formula_annotated(tex, notes, note_colors, above = above, break_eq = TRUE))
     if (!is.null(num)) q$find(".lc-fa-tex")$append(tags$div(class = "lc-formula-num", paste0("(", num, ")")))
     if (!is.null(num)) do.call(q$resetSelected()$filter(".lc-fa")$addAttrs, drawer_attrs)
     return(tagList(q$allTags(), if (!is.null(legend)) risk_formula_legend(legend),

@@ -169,6 +169,13 @@
         return ns.some(function(n) { return Math.abs(n.offsetTop - ns[0].offsetTop) > 2; });
       });
     }
+    // Wzór w kawałkach złamany na kilka linii: strzałki przecinałyby sąsiedni wiersz wzoru.
+    if (!wrapped) {
+      var chunks = box.querySelectorAll('.lc-fa-chunk');
+      for (var c = 1; c < chunks.length; c++) {
+        if (chunks[c].offsetLeft <= chunks[c - 1].offsetLeft) { wrapped = true; break; }
+      }
+    }
     box.classList.toggle('is-wrapped', wrapped);
     if (wrapped) return;
 
@@ -203,8 +210,20 @@
     });
   }
 
+  // Rysowanie zmienia wysokość obserwowanego pudełka, więc odkładamy je do
+  // następnej klatki; wywołane wprost w obserwatorze daje błąd „ResizeObserver loop”.
+  var queued = [], frame = null;
   var observer = window.ResizeObserver ? new ResizeObserver(function(entries) {
-    entries.forEach(function(e) { draw(e.target); });
+    entries.forEach(function(e) {
+      if (queued.indexOf(e.target) < 0) queued.push(e.target);
+    });
+    if (frame !== null) return;
+    frame = requestAnimationFrame(function() {
+      var boxes = queued;
+      queued = [];
+      frame = null;
+      boxes.forEach(draw);
+    });
   }) : null;
 
   function init() {

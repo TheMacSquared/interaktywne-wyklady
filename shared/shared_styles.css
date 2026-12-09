@@ -2602,6 +2602,16 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-formula-box.lc-fa { position: relative; font-size: 1.3em; --fa-param: #8f7d22; }
 html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-kurkuma); }
 .lc-fa-tex { position: relative; z-index: 1; }
+/* Wzór w kawałkach (break_eq): kawałek to niełamliwy blok w wierszu; na wąskim
+   ekranie kolejne kawałki, zaczynające się od „=”, przechodzą do nowej linii.
+   Grupy (od \qquad do \qquad) dzieli odstęp kolumn: znika, gdy grupa
+   przechodzi do nowej linii, więc linia zostaje wyśrodkowana. */
+.lc-fa-tex.lc-fa-breakable {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  column-gap: 2em; margin: 1em 0;
+}
+.lc-fa-group { max-width: 100%; }
+.lc-fa-chunk { display: inline-block; white-space: nowrap; margin: .3em 0; }
 .lc-fa .lc-fa-p1 { color: var(--fa-1); }
 .lc-fa .lc-fa-p2 { color: var(--fa-2); }
 .lc-fa .lc-fa-p3 { color: var(--fa-3); }
