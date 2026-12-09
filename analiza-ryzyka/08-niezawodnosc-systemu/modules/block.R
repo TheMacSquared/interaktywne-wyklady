@@ -645,11 +645,11 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
       list(
         id = "poprawa", title = "Poprawa elementu w układzie szeregowym",
         body = list(
-          "Skoro kolejna gałąź daje niewiele, budżet można wydać inaczej: poprawić jeden z istniejących elementów. Weźmy szereg Bananpolu (wentylator 0.92, czujnik 0.95, zasilanie 0.98) i poprawę o dwie setne niezawodności. Który element wybrać?",
-          risk_try("zanim spojrzysz na słupki, wskaż element, którego poprawa da najwięcej. Potem obniż R zasilania do 0.90 i sprawdź, czy kolejność się zmieniła."),
+          "Skoro kolejna gałąź daje niewiele, budżet można wydać inaczej: poprawić jeden z istniejących elementów. Weźmy szereg Bananpolu (wentylator 0.92, czujnik 0.95, zasilanie 0.98). Budżet wystarcza na podniesienie niezawodności jednego elementu o 0.02: wentylatora z 0.92 do 0.94 albo czujnika z 0.95 do 0.97, albo zasilania z 0.98 do 1.00. Pozostałe dwa elementy zostają bez zmian. Który wariant najbardziej podniesie R całego szeregu?",
+          risk_try("zanim spojrzysz na słupki, wskaż wariant, który da najwięcej. Potem obniż obecne R zasilania do 0.90 i sprawdź, czy kolejność się zmieniła."),
           # P23: ta sama poprawa w trzech miejscach (zastąpiła panel „Porównanie”)
           s8p_get("s8p_23_ui"),
-          "Przy danych Bananpolu zyski wynoszą 0.0186, 0.0180 i 0.0175: najwięcej daje poprawa wentylatora, choć przewaga jest niewielka, bo wszystkie elementy są dość dobre. Gdy zasilanie spada do 0.90, najcenniejsza staje się poprawa zasilania. W szeregu obowiązuje więc prosta reguła: ta sama poprawa daje najwięcej w najsłabszym elemencie, bo jej zysk to poprawa pomnożona przez iloczyn niezawodności pozostałych."
+          "Rachunek jednego wariantu jest krótki. Po poprawie wentylatora szereg ma R = 0.94 · 0.95 · 0.98 zamiast 0.92 · 0.95 · 0.98, więc rośnie o 0.02 · 0.95 · 0.98 = 0.0186: poprawa pomnożona przez iloczyn niezawodności pozostałych elementów. Dla czujnika i zasilania wychodzi 0.0180 i 0.0175. Najwięcej daje więc poprawa najsłabszego elementu, bo to on ma najmocniejszą resztę; przewaga jest tu niewielka, bo wszystkie elementy są dość dobre. Gdy obecne R zasilania spada do 0.90, najcenniejsza staje się poprawa zasilania."
         ),
         takeaway = "W układzie szeregowym ta sama poprawa daje najwięcej w najsłabszym elemencie."
       ),

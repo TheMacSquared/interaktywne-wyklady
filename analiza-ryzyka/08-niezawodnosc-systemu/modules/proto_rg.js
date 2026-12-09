@@ -81,39 +81,48 @@
     s8_poprawa: {
       draw: function (v, P, k, state, vals) {
         var R = [num(vals, "s8p23_r1"), num(vals, "s8p23_r2"), num(vals, "s8p23_r3")];
-        var names = ["wentylator", "czujnik", "zasilanie"];
-        // Zysk z poprawy o 0.02 elementu i: 0.02 · iloczyn R pozostałych (wzór 8.15).
-        var birn = R.map(function (_, i) {
+        var names = ["wentylator", "czujnik", "zasilanie"], caps = ["Wentylator", "Czujnik", "Zasilanie"];
+        var D = 0.02;
+        // Wariant i: R elementu i rośnie o 0.02, pozostałe bez zmian. Zysk szeregu to
+        // 0.02 · iloczyn niezawodności pozostałych elementów.
+        var rest = R.map(function (_, i) {
           var p = 1;
           R.forEach(function (x, j) { if (j !== i) p *= x; });
           return p;
         });
-        var gains = birn.map(function (b) { return 0.02 * b; });
+        var gains = rest.map(function (b) { return D * b; });
         var best = 0;
         gains.forEach(function (g, i) { if (g > gains[best]) best = i; });
         var rs = R[0] * R[1] * R[2];
-        state.rs = rs; state.best = best; state.birn = birn[best];
+        state.rs = rs; state.best = best; state.after = rs + gains[best];
         state.names = names;
-        var others = [], top = [], texts = [];
+        var others = [], top = [], texts = [], labels = {};
         gains.forEach(function (g, i) {
-          var bin = [i + 1 - 0.3, i + 1 + 0.3, g];
+          var bin = [i + 1 - 0.4, i + 1 + 0.4, g];
           (i === best ? top : others).push(bin);
-          texts.push({ type: "text", x: i + 1, y: g, text: U.fmt(g, 4), color: P.ink, mono: true, halo: true });
+          var o = R.filter(function (_, j) { return j !== i; });
+          labels[i + 1] = caps[i] + "\n" + U.fmt(R[i], 2) + " → " + U.fmt(R[i] + D, 2);
+          texts.push({ type: "text", x: i + 1, y: g, text: "R szeregu +" + U.fmt(g, 4), color: P.ink, bold: i === best, halo: true });
+          texts.push({ type: "text", x: i + 1, y: g * 0.62, valign: "middle", text: "pozostałe bez zmian", color: "#fff", size: 0.9, minW: 520 });
+          texts.push({ type: "text", x: i + 1, y: g * 0.42, valign: "middle",
+            text: U.fmt(o[0], 2) + " · " + U.fmt(o[1], 2) + " = " + U.fmt(rest[i], 3), color: "#fff", bold: true, minW: 520 });
         });
-        var layers = [{ type: "bins", data: others, color: P.secondary, alpha: 0.75 }];
+        var layers = [{ type: "bins", data: others, color: P.secondary, alpha: 0.9 }];
         layers.push({ type: "bins", data: top, color: P.accent });
         return {
-          x: [0.4, 3.6], y: [0, 0.022],
-          xLabels: { 1: "Wentylator", 2: "Czujnik", 3: "Zasilanie" }, noXGrid: true,
-          yName: "Wzrost R systemu po poprawie o 0.02",
+          x: [0.4, 3.6], y: [0, 0.023],
+          xLabels: labels, noXGrid: true,
+          xName: "Wariant: R którego elementu rośnie o 0.02",
+          yName: "Wzrost R szeregu",
           layers: layers.concat(texts),
-          aria: "Zysk z poprawy o 0.02 w trzech elementach szeregu; najwięcej daje " + names[best] + " (" + U.fmt(gains[best], 4) + ")."
+          aria: "Trzy warianty poprawy R jednego elementu szeregu o 0.02; najwięcej daje " + names[best] +
+            " (wzrost R szeregu o " + U.fmt(gains[best], 4) + ")."
         };
       },
       update: function (root, state) {
         S.setValue(root, "rs", U.fmtP(state.rs));
         S.setValue(root, "best", state.names[state.best]);
-        S.setValue(root, "birn", U.fmt(state.birn, 3));
+        S.setValue(root, "after", U.fmtP(state.after));
       }
     }
   });

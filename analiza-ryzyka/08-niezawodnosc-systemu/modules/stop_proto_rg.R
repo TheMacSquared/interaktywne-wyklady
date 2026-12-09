@@ -34,16 +34,16 @@ s8p_19b_ui <- s8p_panel("P19B", "piaskownica", "Ryzyko gałąź po gałęzi",
 s8p_23_ui <- s8p_panel("P23", "piaskownica", "Ta sama poprawa, trzy miejsca",
   lc_sf_figure("s8_poprawa",
     control = list(
-      lc_sf_slider("s8p23_r1", "R wentylatora", 0.8, 0.98, 0.92, 0.01),
-      lc_sf_slider("s8p23_r2", "R czujnika", 0.8, 0.98, 0.95, 0.01),
-      lc_sf_slider("s8p23_r3", "R zasilania", 0.8, 0.98, 0.98, 0.01)
+      lc_sf_slider("s8p23_r1", "R wentylatora teraz", 0.8, 0.98, 0.92, 0.01),
+      lc_sf_slider("s8p23_r2", "R czujnika teraz", 0.8, 0.98, 0.95, 0.01),
+      lc_sf_slider("s8p23_r3", "R zasilania teraz", 0.8, 0.98, 0.98, 0.01)
     ),
     toolbar = lc_readouts(
-      s8p_read("rs", "R szeregu", upwr_accent),
-      s8p_read("best", "Najwięcej daje"),
-      s8p_read("birn", "Istotność Birnbauma")
+      s8p_read("rs", "R szeregu teraz"),
+      s8p_read("best", "Najwięcej daje poprawa"),
+      s8p_read("after", "R szeregu po tej poprawie", upwr_accent)
     ),
-    ratio = "2.4/1", max_height = "340px",
-    after = lc_caption("Każdy słupek to ta sama poprawa o 0.02 w innym miejscu szeregu. Najwyższy jest zawsze słupek najsłabszego elementu.")
+    ratio = "2.2/1", max_height = "380px",
+    after = lc_caption("Każdy słupek to osobny wariant: R jednego elementu rośnie o 0.02, pozostałe zostają bez zmian. Wzrost R szeregu to 0.02 razy iloczyn niezawodności pozostałych elementów, dlatego najwięcej daje poprawa najsłabszego.")
   )
 )
