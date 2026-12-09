@@ -82,13 +82,23 @@
     });
   }
 
+  // Zmiana skali elementu bez zmiany jego rozmiaru w CSS: ResizeObserver jej
+  // nie widzi, więc rysunki liczone z pomiarów (strzałki wzorów
+  // w lc_formula.js) dostają zdarzenie, by narysować się od nowa.
+  function notify(el) {
+    var ev;
+    try { ev = new CustomEvent("lc-focus-change", { bubbles: true }); }
+    catch (e) { ev = document.createEvent("Event"); ev.initEvent("lc-focus-change", true, false); }
+    el.dispatchEvent(ev);
+  }
+
   function availableBox() {
     var pad = Math.max(24, Math.min(window.innerWidth, window.innerHeight) * 0.04);
     return { w: window.innerWidth - 2 * pad, h: window.innerHeight - 2 * pad };
   }
 
   // Skala: element wypełnia ekran wzdłuż ciaśniejszego wymiaru. Notka
-  // i wzór mogą przy tym dostać węższą kolumnę (krótsze wiersze, więcej
+  // może przy tym dostać węższą kolumnę (krótsze wiersze, więcej
   // wierszy), jeśli to daje większe litery. Gdy nawet w skali 1 element nie
   // mieści się w pionie, przewija się w środku.
   function zoomFor(el, box) {
@@ -104,7 +114,9 @@
     el.style.removeProperty("--lc-focus-max-h");
     el.classList.remove("lc-focus-scroll");
     var widths = [active.width];
-    if (el.getAttribute("data-lc-focusable") === "text") {
+    // Węższa kolumna tylko dla notek: wzór ze znacznikami (lc_formula.js)
+    // układa opisy pod szerokość, którą miał przy ostatnim rysowaniu.
+    if (el.matches(".lc-note")) {
       [0.85, 0.72, 0.6].forEach(function (f) {
         if (active.width * f >= 420) widths.push(Math.round(active.width * f));
       });
@@ -123,6 +135,7 @@
       el.classList.add("lc-focus-scroll");
     }
     el.style.setProperty("--lc-focus-zoom", String(Math.round(zoom * 1000) / 1000));
+    notify(el);
   }
 
   function open(el) {
@@ -178,10 +191,13 @@
       el.style.removeProperty(p);
     });
     a.ph.remove();
+    notify(el);
     document.documentElement.classList.remove("lc-focus-open");
     if (a.button) setButtonState(a.button, false);
-    var back = a.prevFocus && document.contains(a.prevFocus) && a.prevFocus !== document.body
-      ? a.prevFocus : a.button;
+    // Fokus z wnętrza elementu (np. kliknięty wzór MathJaxa) wraca na przycisk,
+    // żeby wzór w tekście nie dostał obwódki.
+    var back = a.prevFocus && document.contains(a.prevFocus) && a.prevFocus !== document.body &&
+      !el.contains(a.prevFocus) ? a.prevFocus : a.button;
     if (back && typeof back.focus === "function") back.focus({ preventScroll: true });
   }
 

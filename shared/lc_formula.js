@@ -7,15 +7,27 @@
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
+  // Pomiary w układzie CSS wzoru. getBoundingClientRect() podaje wymiary po
+  // powiększeniu (CSS zoom, np. tryb focus z lc_focus.js), a szerokości,
+  // marginesy i współrzędne ścieżek wpisujemy w px wewnątrz powiększonego
+  // elementu, gdzie zoom działa jeszcze raz. Dlatego każdy pomiar dzielimy
+  // przez bieżącą skalę wzoru (`scale`, ustawiana na początku draw()).
+  var scale = 1;
+  function rectOf(target) {
+    var r = target.getBoundingClientRect();
+    return { left: r.left / scale, right: r.right / scale, top: r.top / scale,
+      bottom: r.bottom / scale, width: r.width / scale, height: r.height / scale };
+  }
+
   // Prostokąt elementu razem z potomkami: przy ułamku MathJax zgłasza ramkę
   // bez mianownika, więc strzałka zaczynałaby się na nim.
   function fullRect(el) {
-    var r = el.getBoundingClientRect();
+    var r = rectOf(el);
     var box = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
     el.querySelectorAll('*').forEach(function(c) {
       // Puste elementy MathJaxa (rozpórki) sięgają daleko poza znaki: pomijamy.
       if (c.children.length || !c.textContent.trim()) return;
-      var cr = c.getBoundingClientRect();
+      var cr = rectOf(c);
       if (!cr.width || !cr.height) return;
       box.left = Math.min(box.left, cr.left); box.right = Math.max(box.right, cr.right);
       box.top = Math.min(box.top, cr.top); box.bottom = Math.max(box.bottom, cr.bottom);
@@ -77,7 +89,7 @@
   // możliwie pod swoją częścią, więc proste strzałki są prawie pionowe.
   // w: szerokości opisów zmierzone w układzie domyślnym (szerokość tekstu).
   function placeRow(row, notes, parts, w) {
-    var rr = row.getBoundingClientRect();
+    var rr = rectOf(row);
     var em = parseFloat(getComputedStyle(row).fontSize);
     var targets = parts.map(function(pr) {
       return pr ? pr.left + pr.width / 2 - rr.left : rr.width / 2;
@@ -93,7 +105,7 @@
     notes.forEach(function(note, i) {
       var pr = parts[i];
       if (!pr) return;
-      var nr = note.getBoundingClientRect();
+      var nr = rectOf(note);
       var x1 = pr.left + pr.width / 2 - br.left;
       var y1 = (dir > 0 ? pr.bottom : pr.top) - br.top + 5 * dir;
       var x2 = nr.left + nr.width / 2 - br.left;
@@ -105,9 +117,9 @@
   // Opisy na prawo od wzoru, każdy na wysokości swojej części.
   function drawRight(box, svg, notes, parts, br) {
     var col = box.querySelector('.lc-fa-notes:not(.lc-fa-above)');
-    var cr = col.getBoundingClientRect();
+    var cr = rectOf(col);
     var em = parseFloat(getComputedStyle(col).fontSize);
-    var sizes = notes.map(function(n) { return n.getBoundingClientRect().height; });
+    var sizes = notes.map(function(n) { return rectOf(n).height; });
     var targets = parts.map(function(pr) {
       return pr ? pr.top + pr.height / 2 - cr.top : 0;
     });
@@ -119,7 +131,7 @@
     notes.forEach(function(note, i) {
       var pr = parts[i];
       if (!pr) return;
-      var nr = note.getBoundingClientRect();
+      var nr = rectOf(note);
       addArrow(svg, pr.right - br.left + 6, pr.top + pr.height / 2 - br.top,
         nr.left - br.left - 6, nr.top + nr.height / 2 - br.top,
         'var(--fa-' + note.getAttribute('data-k') + ')');
@@ -132,8 +144,11 @@
     if (!svg || !notes.length) return;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    var br = box.getBoundingClientRect();
-    if (!br.width) return;
+    // Skala: szerokość na ekranie do szerokości w układzie CSS elementu.
+    var raw = box.getBoundingClientRect();
+    if (!raw.width || !box.offsetWidth) return;
+    scale = raw.width / box.offsetWidth;
+    var br = rectOf(box);
 
     // Najpierw układ domyślny, z niego rozmiary i decyzja o zawijaniu.
     box.classList.remove('is-placed');
@@ -145,8 +160,8 @@
     var wrapped;
     if (right) {
       // Wąski ekran: CSS stawia kolumnę opisów pod wzorem.
-      var tr = box.querySelector('.lc-fa-tex').getBoundingClientRect();
-      wrapped = rows[0].getBoundingClientRect().top >= tr.bottom - 2;
+      var tr = rectOf(box.querySelector('.lc-fa-tex'));
+      wrapped = rectOf(rows[0]).top >= tr.bottom - 2;
     } else {
       // Któryś rząd opisów zawinięty: strzałki by je przecinały.
       wrapped = rows.some(function(r) {
@@ -164,7 +179,7 @@
       return Array.prototype.map.call(r.querySelectorAll('.lc-fa-note'), function(n) {
         var range = document.createRange();
         range.selectNodeContents(n);
-        return Math.min(Math.ceil(range.getBoundingClientRect().width) + 2, 10.5 * em);
+        return Math.min(Math.ceil(rectOf(range).width) + 2, 10.5 * em);
       });
     });
     box.classList.add('is-placed');
@@ -181,7 +196,7 @@
     // Najpierw ułożenie wszystkich rzędów (zmienia wysokości i przesuwa wzór),
     // dopiero potem pomiar części i strzałki.
     rows.forEach(function(r, i) { placeRow(r, noteSets[i], partsOf(noteSets[i]), widths[i]); });
-    br = box.getBoundingClientRect();
+    br = rectOf(box);
     rows.forEach(function(r, i) {
       linkRow(svg, noteSets[i], partsOf(noteSets[i]), br,
         r.classList.contains('lc-fa-above') ? -1 : 1);
@@ -217,5 +232,14 @@
   });
   window.addEventListener('resize', function() {
     document.querySelectorAll('.lc-fa').forEach(draw);
+  });
+  // Tryb focus (lc_focus.js) zmienia skalę wzoru bez zmiany jego rozmiaru
+  // w CSS, więc ResizeObserver tego nie widzi: rysujemy po otwarciu
+  // i zamknięciu powiększenia.
+  document.addEventListener('lc-focus-change', function(e) {
+    var el = e.target;
+    if (!el || !el.querySelectorAll) return;
+    if (el.matches('.lc-fa')) draw(el);
+    el.querySelectorAll('.lc-fa').forEach(draw);
   });
 })();
