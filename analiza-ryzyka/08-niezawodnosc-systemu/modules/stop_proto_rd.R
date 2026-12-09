@@ -85,7 +85,7 @@ s8p_3_ui <- s8p_frames_ui("P3", "scena", "Co znaczy „działa”?", s8p3_frames
 # Panel „Kontrakt modelu” (rozdział 2): cztery warunki analizy jako karty 2 × 2.
 # Statyczny obraz do omówienia po scenie P3 i kadrach P4A.
 s8p_kontrakt <- list(
-  list("Funkcja", "Co system ma zrobić?", "sama temperatura czy także alarm"),
+  list("Funkcja", "Z czego składa się system?", "z czujnikiem czy bez: zależy, co ma robić"),
   list("Wymagany czas pracy", "Na jak długo?", "wszystkie niezawodności na te same 1000 h"),
   list("Stany elementów", "Co znaczy „działa” dla elementu?", "wentylator na pół wydajności: działa czy nie?"),
   list("Zależności", "Co elementy mają wspólnego?", "jedna rozdzielnica dla obu wentylatorów")
