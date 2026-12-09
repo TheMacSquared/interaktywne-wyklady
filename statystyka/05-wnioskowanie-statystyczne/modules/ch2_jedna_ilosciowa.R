@@ -199,7 +199,7 @@ ch2_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 04 · Testowanie hipotez",
       num    = "04",
-      title  = "Test t jednej próby.",
+      title  = "Test t jednej próby",
       lead   = "Test t jednej próby sprawdza, czy średnia w populacji może być
                 równa wartości referencyjnej. Korzysta z tych samych składników
                 co przedział ufności dla średniej: średniej z próby, błędu
@@ -528,7 +528,7 @@ ch2_ui <- list(
 
     lc_chapter_next(
       num       = "05",
-      title     = "Test proporcji",
+      title     = "Test dwumianowy",
       lead      = "ta sama logika dla odsetka zamiast średniej.",
       target_id = "ch-jedna-jakosciowa"
     )

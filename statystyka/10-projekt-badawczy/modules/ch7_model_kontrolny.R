@@ -2,7 +2,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
   lc_chapter_hero(
     kicker = "Rozdział 07 · Stabilność efektu",
     num = "07",
-    title = "Cała wiązka w jednym modelu.",
+    title = "Model kontrolny",
     lead = "Związek atrakcyjności z oceną kursu przetrwa uwzględnienie płci,
             wieku, typu kursu i odsetka odpowiedzi, i to prawie bez zmiany.
             Między prowadzącymi ocenianymi jako mało i bardzo atrakcyjni
@@ -171,7 +171,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
     prowadzącego. To granica, której ten zbiór nie przekroczy, i trzeba
     ją zapisać we wniosku."),
 
-  lc_chapter_next("08", "Od konspektu do wniosku",
+  lc_chapter_next("08", "Wniosek i ograniczenia badania",
     "Wracamy do konspektu i dopisujemy, co wyniki zmieniły w interpretacji celu.",
     "ch8")
   )

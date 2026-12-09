@@ -2,7 +2,7 @@ ch0_ui <- lecture_chapter(id = "ch0", num = "0", title = "Dzień Dobroci dla Stu
   lc_chapter_hero(
     kicker = "Rozdział 00 · Dzień Dobroci dla Studenta",
     num = "00",
-    title = "Dzień Dobroci dla Studenta.",
+    title = "Dzień Dobroci dla Studenta",
     lead = "Z okazji Dnia Dobroci dla Studenta uruchamiamy specjalne losowanie nagród
             dydaktycznych. Regulamin jest prosty: klikamy, wierzymy w los,
             a potem sprawdzamy, co los wie o statystyce."
@@ -56,7 +56,7 @@ ch0_ui <- lecture_chapter(id = "ch0", num = "0", title = "Dzień Dobroci dla Stu
       To piękna hipoteza. Bardzo szkoda, że zaraz spotka się z danymi.")
   ),
 
-  lc_chapter_next("01", "Od ciekawości do celu",
+  lc_chapter_next("01", "Cel badania i wiązka tropów",
     "Po rozgrzewce wracamy do prawdziwego projektu badawczego.",
     "ch1")
   )

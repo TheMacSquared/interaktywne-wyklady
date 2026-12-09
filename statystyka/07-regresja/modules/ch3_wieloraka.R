@@ -5,13 +5,13 @@
 ch3_ui <- list(
   id    = "ch-wieloraka",
   num   = "03",
-  title = "Regresja wieloraka",
+  title = "Regresja wieloraka i współliniowość",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 03 · Regresja",
       num   = "03",
-      title  = "Regresja wieloraka.",
+      title  = "Regresja wieloraka i współliniowość",
       lead   = "Drugi predyktor w modelu zmienia znaczenie pierwszego. Współczynnik
                 dochodu w danych o szkołach z Kalifornii maleje prawie czterokrotnie,
                 gdy obok dochodu pojawia się odsetek uczniów z dotacją do obiadu."
@@ -263,7 +263,7 @@ ch3_ui <- list(
 
     lc_chapter_next(
       num       = "03B",
-      title     = "Kontekst i interakcje",
+      title     = "Zmienna wskaźnikowa i interakcja",
       lead      = "pominięta zmienna, predyktor jakościowy i interakcje",
       target_id = "ch-3b"
     )

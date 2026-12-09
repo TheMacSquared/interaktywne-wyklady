@@ -29,12 +29,12 @@ tab6_hist_gg <- function(view = NULL) {
   }
 }
 
-ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Wynagrodzenia", content = tagList(
+ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Zbiór z różnymi typami zmiennych", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 07 · Co czyni dobry zbiór danych?",
+    kicker = "Rozdział 07 · Wynagrodzenia w USA",
     num    = "07",
-    title  = "Wynagrodzenia w USA.",
+    title  = "Zbiór z różnymi typami zmiennych",
     lead   = "Duży, kompletny zbiór z mieszanką zmiennych ilościowych
               i jakościowych to materiał, na którym można przeprowadzić
               niemal każdą analizę z tego kursu."
@@ -164,7 +164,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Wynagrodzenia", conten
 
   lc_chapter_next(
     num = "08",
-    title = "Formularz rejestracyjny",
+    title = "Źle zdefiniowana zmienna",
     lead = "Zbiór może mieć sensowną liczbę osób i ciekawe pytania, a mimo
             to nie nadawać się do analizy, bo pytania zadano tak, że
             odpowiedzi nie da się policzyć.",

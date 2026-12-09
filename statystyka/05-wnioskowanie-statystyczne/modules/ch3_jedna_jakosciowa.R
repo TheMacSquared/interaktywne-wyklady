@@ -186,14 +186,14 @@ ch3_b1_config <- list(scenarios = lapply(ch3_scenario_params, `[`,
   c("p0", "p_true", "success_label", "failure_label", "alt_1s")))
 
 ch3_ui <- list(
-  id = "ch-jedna-jakosciowa", num = "05", title = "Test proporcji",
+  id = "ch-jedna-jakosciowa", num = "05", title = "Test dwumianowy",
   content = tagList(
 
     # --- Chapter hero ---
     lc_chapter_hero(
       kicker = "Rozdział 05 · Testowanie hipotez",
       num    = "05",
-      title  = "Test proporcji.",
+      title  = "Test dwumianowy",
       lead   = "Odsetek zdających, udział wadliwych sztuk, kiełkowalność nasion:
                 wiele hipotez dotyczy proporcji, a nie średniej. Liczba sukcesów
                 w próbie ma wtedy znany rozkład, więc p-wartość można policzyć
@@ -593,7 +593,7 @@ ch3_ui <- list(
 
     lc_chapter_next(
       num       = "06",
-      title     = "Korelacja",
+      title     = "Test korelacji Pearsona",
       lead      = "związek między dwiema zmiennymi ilościowymi.",
       target_id = "ch-korelacja"
     )

@@ -73,13 +73,13 @@
 ch2_ui <- list(
   id    = "ch-jakosc",
   num   = "02",
-  title = "Jakość modelu",
+  title = "Reszty, R² i RMSE",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 02 · Regresja",
       num    = "02",
-      title  = "Jakość modelu.",
+      title  = "Reszty, R² i RMSE",
       lead   = "Prostą można dopasować do każdej chmury punktów, także takiej,
                 która wcale nie układa się wzdłuż prostej. O jakości modelu
                 mówi dopiero to, co po nim zostaje: reszty, odsetek wyjaśnionej
@@ -561,7 +561,7 @@ ch2_ui <- list(
 
     lc_chapter_next(
       num       = "03",
-      title     = "Regresja wieloraka",
+      title     = "Regresja wieloraka i współliniowość",
       lead      = "wiele zmiennych objaśniających naraz",
       target_id = "ch-wieloraka"
     )

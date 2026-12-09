@@ -198,15 +198,17 @@ cat7_table_html <- function(view = NULL) {
   }
 }
 
-ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Katalog", content = tagList(
+ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości danych", content = tagList(
 
   lc_chapter_hero(
     kicker = "Rozdział 01 · Co czyni dobry zbiór danych?",
     num    = "01",
-    title  = "Katalog problemów.",
-    lead   = "Siedem typowych usterek, które potrafią zepsuć analizę:
-              za mało danych, brak zmienności, błędy, niejasne zmienne,
-              braki, brak niezależności i zła struktura."
+    title  = "Problemy jakości danych",
+    lead   = "Część problemów z danymi da się naprawić, ale zbyt mała próba albo
+              brak zmienności przekreślają zbiór niezależnie od metody. Siedem
+              typowych usterek, które potrafią zepsuć analizę: za mało danych,
+              brak zmienności, błędy, niejasne zmienne, braki, brak
+              niezależności i zła struktura."
   ),
 
   lc_h2("ch1-sec-01", "Katalog problemów w danych"),
@@ -638,7 +640,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Katalog", content = ta
 
   lc_chapter_next(
     num = "02",
-    title = "Szkoły w Kalifornii",
+    title = "Zbiór bez krytycznych problemów",
     lead = "Katalog sprawdzimy na dziesięciu zbiorach danych, zaczynając od wzorcowego.",
     target_id = "ch2"
   )

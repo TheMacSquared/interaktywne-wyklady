@@ -62,12 +62,12 @@ ch3b_dummy_diagram <- function(interaction = FALSE) {
 ch3b_ui <- list(
   id = "ch-3b",
   num = "03B",
-  title = "Kontekst i interakcje",
+  title = "Zmienna wskaźnikowa i interakcja",
   content = tagList(
     lc_chapter_hero(
       kicker = "Rozdział 03B · Regresja",
       num = "03B",
-      title = "Jedna linia może ukrywać trzy różne historie.",
+      title = "Zmienna wskaźnikowa i interakcja",
       lead = paste(
         "Pingwiny trzech gatunków różnią się budową ciała. Linia dopasowana",
         "do wszystkich naraz potrafi wskazać kierunek, którego nie ma",
@@ -288,7 +288,7 @@ ch3b_ui <- list(
 
     lc_chapter_next(
       num = "04",
-      title = "Porównywanie modeli",
+      title = "Porównanie modeli i przeuczenie",
       lead = "Różnica w dopasowaniu musi uzasadnić dodatkową złożoność.",
       target_id = "ch-porownanie"
     )

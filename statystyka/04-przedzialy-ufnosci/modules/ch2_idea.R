@@ -44,13 +44,13 @@ ch2_quiz_ui <- function() {
 ch2_ui <- list(
   id    = "ch-idea",
   num   = "02",
-  title = "Idea przedziałów",
+  title = "Przedział ufności i poziom ufności",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 02 · Przedziały ufności",
       num    = "02",
-      title  = "Idea przedziałów.",
+      title  = "Przedział ufności i poziom ufności",
       lead   = "Estymata punktowa zmienia się z próby na próbę. Przedział ufności
                 dokłada do niej zakres niepewności, a poziom ufności mówi, jak często
                 metoda, która go wyznacza, trafia w prawdziwą wartość."
@@ -277,7 +277,7 @@ ch2_ui <- list(
 
     lc_chapter_next(
       num       = "03",
-      title     = "Przedział dla średniej",
+      title     = "Przedział ufności dla średniej",
       lead      = "wzór x̄ ± t·s/√n i jak go liczyć",
       target_id = "ch-srednia"
     )

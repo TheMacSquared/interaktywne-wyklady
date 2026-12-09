@@ -3,14 +3,14 @@
 # ============================================================================
 
 ch2h_ui <- list(
-  id = "ch-hipotezy", num = "02", title = "Od pytania do hipotezy",
+  id = "ch-hipotezy", num = "02", title = "Zapis hipotez i test jedno- lub dwustronny",
   content = tagList(
 
     # --- Chapter hero ---
     lc_chapter_hero(
       kicker = "Rozdział 02 · Testowanie hipotez",
       num    = "02",
-      title  = "Od pytania do hipotezy.",
+      title  = "Zapis hipotez i test jedno- lub dwustronny",
       lead   = "Test statystyczny nie odpowiada na pytanie zadane potocznie. Najpierw
                 trzeba je zamienić na dwie przeciwstawne hipotezy o parametrze
                 populacji, a od tej zamiany zależy, co test w ogóle może wykazać."
@@ -336,7 +336,7 @@ ch2h_ui <- list(
 
     lc_chapter_next(
       num       = "03",
-      title     = "Błędy, p-wartość i decyzja",
+      title     = "Błąd I i II rodzaju, moc testu i p-wartość",
       lead      = "jak przejść od H₀ i Hₐ do formalnego werdyktu.",
       target_id = "ch-decyzja"
     )

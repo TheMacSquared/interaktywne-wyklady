@@ -103,12 +103,12 @@ ch1_model_comparison_ui <- function() {
   )
 }
 
-ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "CASchools", content = tagList(
+ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca i zmienna kontrolna", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 01 · Studium przypadku",
+    kicker = "Rozdział 01 · Mniejsze klasy w Kalifornii",
     num    = "01",
-    title  = "Mniejsze klasy w Kalifornii.",
+    title  = "Zmienna zakłócająca i zmienna kontrolna",
     lead   = "Pierwszy wykres obiecuje 2.3 punktu więcej za każdego ucznia mniej
               na nauczyciela. Gdy porównamy okręgi o podobnej zamożności,
               z tej obietnicy zostaje mniej więcej jedna czwarta, i to z dużą

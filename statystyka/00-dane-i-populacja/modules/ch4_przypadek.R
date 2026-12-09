@@ -5,17 +5,18 @@
 ch4_ui <- list(
   id    = "ch-przypadek",
   num   = "04",
-  title = "Przypadek czy wzorzec?",
+  title = "Wynik z próby a przypadek",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 04 · Dane i populacja",
       num    = "04",
-      title  = "Czy ona naprawdę to potrafi?",
-      lead   = "Pani twierdzi, że czuje, czy do filiżanki wlano najpierw mleko,
-                czy herbatę. Trafia dziewięć razy na dziesięć. Czy to dowód
-                umiejętności, czy zwykłe szczęście? Odpowiedź nie wymaga żadnego
-                wzoru, tylko tłumu ludzi, którzy zgadują."
+      title  = "Wynik z próby a przypadek",
+      lead   = "Dobry wynik niczego nie dowodzi, dopóki nie wiemy, jak często
+                taki wynik daje sam przypadek. Pani twierdzi, że czuje, czy do
+                filiżanki wlano najpierw mleko, czy herbatę, i trafia dziewięć
+                razy na dziesięć. Czy to umiejętność, czy szczęście, rozstrzyga
+                porównanie z tłumem ludzi, którzy zgadują."
     ),
 
     lc_p("W poprzednim rozdziale p̂ zmieniało się od garści do garści. To samo
@@ -91,7 +92,7 @@ ch4_ui <- list(
 
     lc_chapter_next(
       num       = "05",
-      title     = "Opis i wnioskowanie",
+      title     = "Statystyka opisowa i wnioskowanie statystyczne",
       lead      = "dwa zadania statystyki i mapa kursu",
       target_id = "ch-opis-wnioskowanie"
     )

@@ -39,12 +39,12 @@ tab4_agg_result_html <- function(view = NULL) {
   )
 }
 
-ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Tarantino", content = tagList(
+ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Jednostka obserwacji i agregacja", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 05 · Co czyni dobry zbiór danych?",
+    kicker = "Rozdział 05 · Filmy Tarantino",
     num    = "05",
-    title  = "Filmy Tarantino.",
+    title  = "Jednostka obserwacji i agregacja",
     lead   = "Ciekawy temat nie wystarczy. Prawie dwa tysiące wierszy może
               oznaczać zaledwie siedem obserwacji, jeśli każdy wiersz
               opisuje zdarzenie, a nie jednostkę, którą chcemy porównywać."
@@ -188,7 +188,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Tarantino", content = 
 
   lc_chapter_next(
     num = "06",
-    title = "Hotel",
+    title = "Brak zmienności",
     lead = "Zbiór może mieć rozsądną liczbę obserwacji i właściwą strukturę,
             a mimo to nie nadawać się do analizy, bo jego zmienne prawie
             się nie różnią.",

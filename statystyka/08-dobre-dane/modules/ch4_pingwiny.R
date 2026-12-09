@@ -35,12 +35,12 @@ tab3_boxplot_gg <- function(view = NULL) {
     theme(legend.position = "none")
 }
 
-ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Pingwiny", content = tagList(
+ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Braki danych", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 04 · Co czyni dobry zbiór danych?",
+    kicker = "Rozdział 04 · Pingwiny z Antarktydy",
     num    = "04",
-    title  = "Pingwiny z Antarktydy.",
+    title  = "Braki danych",
     lead   = "Dobry zbiór nie musi być idealny. Ważne, żeby braki i ograniczenia
               były jawne, małe i możliwe do uzasadnienia."
   ),
@@ -162,7 +162,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Pingwiny", content = t
 
   lc_chapter_next(
     num = "05",
-    title = "Filmy Tarantino",
+    title = "Jednostka obserwacji i agregacja",
     lead = "Następny zbiór ma prawie dwa tysiące wierszy, ale wiersz nie
             jest w nim jednostką, którą chcemy porównywać.",
     target_id = "ch5"

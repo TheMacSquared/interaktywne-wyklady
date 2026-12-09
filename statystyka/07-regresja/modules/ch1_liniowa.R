@@ -46,7 +46,7 @@ ch1_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 01 · Regresja",
       num    = "01",
-      title  = "Regresja liniowa prosta.",
+      title  = "Regresja liniowa prosta",
       lead   = "Korelacja mówi, jak ściśle dwie zmienne trzymają się prostej, ale nie
                 mówi, o ile zmienia się jedna, gdy rośnie druga. Regresja zamienia
                 chmurę punktów w równanie prostej. Z niego odczytamy tempo zmian
@@ -702,7 +702,7 @@ ch1_ui <- list(
 
     lc_chapter_next(
       num       = "02",
-      title     = "Jakość modelu",
+      title     = "Reszty, R² i RMSE",
       lead      = "reszty, R², RMSE — diagnostyka pojedynczego modelu",
       target_id = "ch-jakosc"
     )

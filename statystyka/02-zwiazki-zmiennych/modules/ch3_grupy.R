@@ -9,13 +9,13 @@ ch3_num_choices <- c("Wzrost (cm)" = "wzrost", "Waga (kg)" = "waga",
 ch3_grp_choices <- c("Płeć" = "plec", "Kierunek" = "kierunek", "Rok studiów" = "rok_studiow")
 
 ch3_ui <- list(
-  id = "ch-grupy", num = "03", title = "Ilościowa i jakościowa",
+  id = "ch-grupy", num = "03", title = "Porównanie grup",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 03 · Związki dwóch zmiennych",
       num    = "03",
-      title  = "Liczby w grupach.",
+      title  = "Porównanie grup",
       lead   = "Pensja to liczba, branża to kategoria. Czy branża mówi coś
                 o pensji, sprawdzamy, porównując rozkłady pensji w kolejnych
                 branżach: ich środki, rozrzut i to, jak bardzo na siebie
@@ -119,7 +119,7 @@ ch3_ui <- list(
 
     lc_chapter_next(
       num       = "04",
-      title     = "Dwie zmienne ilościowe",
+      title     = "Wykres rozrzutu i korelacja Pearsona",
       lead      = "staż, pensja i współczynnik korelacji.",
       target_id = "ch-korelacja"
     )

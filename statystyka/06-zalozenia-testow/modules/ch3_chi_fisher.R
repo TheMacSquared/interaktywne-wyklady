@@ -5,12 +5,12 @@
 ch3_ui <- lecture_chapter(
   id = "ch-chi-fisher",
   num = "03",
-  title = "Założenia χ², Fishera i korelacji",
+  title = "Założenia testu χ², testu Fishera i korelacji",
   content = tagList(
     lc_chapter_hero(
       kicker = "Rozdział 03 · Założenia testów",
       num    = "03",
-      title  = "Założenia χ², Fishera i korelacji.",
+      title  = "Założenia testu χ², testu Fishera i korelacji",
       lead   = "Test χ² nie wymaga normalności ani równych wariancji, ale opiera się
                 na przybliżeniu, które przy małych liczebnościach może zawieść.
                 Test Fishera tego przybliżenia nie potrzebuje, za to płaci ostrożnością.
@@ -257,7 +257,7 @@ ch3_ui <- lecture_chapter(
 
     lc_chapter_next(
       num = "04",
-      title = "Mapa metod",
+      title = "Testy parametryczne i nieparametryczne",
       lead = "szybkie przejście od metody do założeń i alternatyw.",
       target_id = "ch-mapa"
     )

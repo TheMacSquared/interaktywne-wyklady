@@ -11,7 +11,7 @@ ch3_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 03 · Dane i populacja",
       num    = "03",
-      title  = "Liczba, której nie znamy, i liczba, którą mamy.",
+      title  = "Parametr i statystyka",
       lead   = "Odsetek studentów, którzy zdali egzamin, to dla całego wydziału jedna,
                 konkretna liczba, ale zwykle nikt jej nie zna. Z próby
                 liczymy jej odpowiednik i ta liczba za każdym razem wychodzi
@@ -188,7 +188,7 @@ ch3_ui <- list(
 
     lc_chapter_next(
       num       = "04",
-      title     = "Przypadek czy wzorzec?",
+      title     = "Wynik z próby a przypadek",
       lead      = "czy to, co widać w próbie, widać też w populacji",
       target_id = "ch-przypadek"
     )

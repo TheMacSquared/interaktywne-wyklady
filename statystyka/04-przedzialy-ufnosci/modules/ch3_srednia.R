@@ -456,13 +456,13 @@ ch3_comp_figure <- function(key) {
 ch3_ui <- list(
   id    = "ch-srednia",
   num   = "03",
-  title = "Przedział dla średniej",
+  title = "Przedział ufności dla średniej",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 03 · Przedziały ufności",
       num    = "03",
-      title  = "Przedział dla średniej.",
+      title  = "Przedział ufności dla średniej",
       lead   = "Przedział dla średniej składa się z trzech liczb: średniej z próby,
                 błędu standardowego i wartości krytycznej. Gdy odchylenie
                 standardowe populacji trzeba oszacować z danych, wartość krytyczną
@@ -815,7 +815,7 @@ ch3_ui <- list(
 
     lc_chapter_next(
       num       = "04",
-      title     = "Przedział dla proporcji",
+      title     = "Przedział ufności dla proporcji",
       lead      = "CI dla odsetków: Wald, Wilson, Clopper-Pearson",
       target_id = "ch-proporcja"
     )

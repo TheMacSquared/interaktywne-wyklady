@@ -180,14 +180,14 @@ ch4_r1_config <- list(scenarios = lapply(ch4_scenario_params, function(par) {
 }))
 
 ch4_ui <- list(
-  id = "ch-korelacja", num = "06", title = "Korelacja",
+  id = "ch-korelacja", num = "06", title = "Test korelacji Pearsona",
   content = tagList(
 
     # --- Chapter hero ---
     lc_chapter_hero(
       kicker = "Rozdział 06 · Testowanie hipotez",
       num    = "06",
-      title  = "Korelacja.",
+      title  = "Test korelacji Pearsona",
       lead   = "Więcej snu, lepsza ocena; cieplejszy dzień, więcej sprzedanych lodów.
                 Współczynnik korelacji z wykładu 02 streszcza taki związek
                 w próbie jedną liczbą. Test mówi, czy da się go odróżnić

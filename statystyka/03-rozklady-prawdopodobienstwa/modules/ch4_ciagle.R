@@ -67,13 +67,13 @@ ch4_exp_stat <- function(s) {
 }
 
 ch4_ui <- list(
-  id = "ch-ciagle", num = "04", title = "Rozkłady ciągłe",
+  id = "ch-ciagle", num = "04", title = "Funkcja gęstości i dystrybuanta",
   content = tagList(
 
     lc_chapter_hero(
       kicker = "Rozdział 04 · Rozkłady prawdopodobieństwa",
       num    = "04",
-      title  = "Rozkłady ciągłe.",
+      title  = "Funkcja gęstości i dystrybuanta",
       lead   = "Wzrost, czas oczekiwania czy dochód mogą przyjąć dowolną wartość
                 z przedziału. Dla takich zmiennych pojedyncza wartość ma
                 prawdopodobieństwo zero, a prawdopodobieństwo przedziału
@@ -442,7 +442,7 @@ ch4_ui <- list(
 
     lc_chapter_next(
       num       = "05",
-      title     = "Rozkład normalny",
+      title     = "Rozkład normalny i standaryzacja",
       lead      = "królowa rozkładów — dlaczego pojawia się wszędzie.",
       target_id = "ch-normalny"
     )

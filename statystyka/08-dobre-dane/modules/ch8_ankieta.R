@@ -91,12 +91,12 @@ tab7b_table_html <- function(view = NULL) {
   }
 }
 
-ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Formularz", content = tagList(
+ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Źle zdefiniowana zmienna", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 08 · Co czyni dobry zbiór danych?",
+    kicker = "Rozdział 08 · Formularz rejestracyjny",
     num    = "08",
-    title  = "Formularz rejestracyjny.",
+    title  = "Źle zdefiniowana zmienna",
     lead   = "Źle zaprojektowane pytania tworzą dane, których nie da się
               po prostu naprawić jednym kliknięciem w analizie."
   ),
@@ -268,7 +268,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Formularz", content = 
 
   lc_chapter_next(
     num = "09",
-    title = "Badania laboratoryjne",
+    title = "Błąd w danych a wartość odstająca",
     lead = "Formularz psuł dane już na etapie pytań. W badaniach laboratoryjnych
             pytania są dobre, a błędy pojawiają się przy przepisywaniu wyników.",
     target_id = "ch9"

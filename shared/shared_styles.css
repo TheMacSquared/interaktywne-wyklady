@@ -2959,3 +2959,104 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-ku
   visibility: hidden;
   font-family: var(--upwr-sans);
 }
+
+/* ============================================================================
+   Tryb focus — powiększenie definicji, zasady, wzoru albo panelu na cały
+   ekran (pod rzutnik). JS: shared/lc_focus.js. Tylko desktop: przyciski
+   i wskazówki istnieją wyłącznie przy myszy i ekranie od 1024 px.
+   Element zostaje w dokumencie; powiększa go `zoom` (--lc-focus-zoom),
+   szerokość układu jest ta sama co w tekście (--lc-focus-w).
+   ============================================================================ */
+
+[data-lc-focusable] { position: relative; }
+
+.lc-focus-btn {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--upwr-rule);
+  border-radius: 2px;
+  background: var(--upwr-surface);
+  color: var(--upwr-ink-subtle);
+  cursor: pointer;
+  transition: color .15s, border-color .15s, opacity .15s;
+}
+.lc-focus-btn svg { width: 15px; height: 15px; }
+.lc-focus-btn .lc-focus-ico-close { display: none; }
+.lc-focus-btn:hover,
+.lc-focus-btn:focus-visible { color: var(--upwr-accent); border-color: var(--upwr-accent); }
+.lc-focus-btn:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .lc-focus-btn { display: inline-flex; }
+  /* Panel: przycisk na górnej krawędzi, naprzeciw plakietki. */
+  [data-lc-focusable="panel"] > .lc-focus-btn { top: -12px; right: 16px; }
+  /* Notka i wzór: przycisk w rogu, widoczny przy najechaniu i z klawiatury. */
+  [data-lc-focusable="text"] > .lc-focus-btn { top: -4px; right: -4px; opacity: 0; }
+  [data-lc-focusable="text"]:hover > .lc-focus-btn,
+  [data-lc-focusable="text"] > .lc-focus-btn:focus-visible { opacity: 1; }
+  [data-lc-focusable="text"]:not(.lc-focus-on) { cursor: zoom-in; }
+  [data-lc-focusable="text"]:not(.lc-focus-on):hover {
+    outline: 1px dashed var(--upwr-rule);
+    outline-offset: 8px;
+  }
+}
+
+/* Stan otwarty. Właściwości popovera z arkusza przeglądarki (ramka, padding,
+   kolor, overflow) nadpisujemy jawnie. */
+.lc-focus-on {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000;
+  box-sizing: border-box;
+  width: var(--lc-focus-w) !important;
+  max-width: none !important;
+  height: fit-content !important;
+  max-height: var(--lc-focus-max-h, none);
+  margin: auto !important;
+  overflow: visible;
+  zoom: var(--lc-focus-zoom, 1);
+  color: var(--upwr-ink);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .18);
+  outline: none;
+}
+.lc-focus-on.lc-focus-scroll { overflow-y: auto; overscroll-behavior: contain; }
+[data-lc-focusable="text"].lc-focus-on {
+  padding: 1.4em 1.8em;
+  border: 1px solid var(--upwr-rule);
+  background: var(--upwr-bg);
+  cursor: zoom-out;
+}
+[data-lc-focusable="panel"].lc-focus-on {
+  padding: 1.5em clamp(.9em, 3.5vw, 2em) 1.2em;
+  background: var(--upwr-surface);
+}
+/* Notka w powiększeniu: etykieta nad treścią, bez kolumny marginesu. */
+.lc-note.lc-focus-on { grid-template-columns: minmax(0, 1fr); gap: .35em; }
+.lc-note.lc-focus-on .lc-note-l { text-align: left; line-height: 1.6; }
+/* Duże litery i justowanie dają dziury między słowami. */
+.lc-note.lc-focus-on .lc-note-b,
+.lc-note.lc-focus-on .lc-note-b * { text-align: left; }
+.lc-focus-on > .lc-focus-btn { opacity: 1; }
+[data-lc-focusable="text"].lc-focus-on > .lc-focus-btn { top: 6px; right: 6px; }
+.lc-focus-on > .lc-focus-btn .lc-focus-ico-open { display: none; }
+.lc-focus-on > .lc-focus-btn .lc-focus-ico-close { display: inline; }
+
+/* Przyciemnione tło pod elementem (który leży w warstwie górnej albo ma
+   z-index wyżej). Na body, nie ::backdrop: pseudoelement ::backdrop
+   w starszych przeglądarkach nie widzi zmiennych --upwr-*. */
+html.lc-focus-open body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: color-mix(in srgb, var(--upwr-bg) 95%, transparent);
+}
+.lc-focus-on::backdrop { background: transparent; }
+html.lc-focus-open .lc-main { overflow: hidden; }
+.lc-focus-ph { visibility: hidden; }

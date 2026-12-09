@@ -113,7 +113,7 @@ ch8_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 07 · Rozkłady prawdopodobieństwa",
       num    = "07",
-      title  = "Quiz.",
+      title  = "Quiz",
       lead   = "Ćwiczenie: rozpoznawanie rozkładów w praktyce."
     ),
 

@@ -145,7 +145,7 @@ ch3_ui <- list(
     lc_chapter_hero(
       kicker = "Rozdział 03 · Statystyka opisowa",
       num    = "03",
-      title  = "Statystyki położenia.",
+      title  = "Statystyki położenia",
       lead   = "Dwustu wyników nikt nie przeczyta jeden po drugim. Potrzebujemy jednej
                 liczby, która powie, gdzie leży typowa wartość. Średnia, mediana
                 i percentyle robią to na różne sposoby i każda z nich ma słabe miejsca."

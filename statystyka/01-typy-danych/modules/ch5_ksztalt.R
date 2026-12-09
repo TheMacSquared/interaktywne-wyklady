@@ -144,14 +144,14 @@ ch5_skew_notes <- function() {
 .ch5_full_vars <- c("wzrost", "srednia_ocen", "czas_dojazdu", "waga")
 
 ch5_ui <- list(
-  id = "ch-ksztalt", num = "05", title = "Kształt rozkładu",
+  id = "ch-ksztalt", num = "05", title = "Skośność i kurtoza",
   content = tagList(
 
     # --- Chapter hero ---
     lc_chapter_hero(
       kicker = "Rozdział 05 · Statystyka opisowa",
       num    = "05",
-      title  = "Kształt rozkładu.",
+      title  = "Skośność i kurtoza",
       lead   = "Dwa rozkłady mogą mieć tę samą średnią i to samo odchylenie
                 standardowe, a wyglądać zupełnie inaczej. Położenie i rozrzut
                 to nie wszystko: liczy się też to, czy rozkład jest symetryczny

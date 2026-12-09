@@ -39,14 +39,14 @@ tab1_scatter_plot_gg <- function(view = NULL) {
     theme_upwr(base_size = 14)
 }
 
-ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Szkoły", content = tagList(
+ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Zbiór bez krytycznych problemów", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 02 · Co czyni dobry zbiór danych?",
+    kicker = "Rozdział 02 · Szkoły w Kalifornii",
     num    = "02",
-    title  = "Szkoły w Kalifornii.",
-    lead   = "Zaczynamy od wzorcowego zbioru: dużo obserwacji, jasne zmienne
-              i realne pytania badawcze."
+    title  = "Zbiór bez krytycznych problemów",
+    lead   = "Dużo obserwacji, jasno zdefiniowane zmienne i realne pytania
+              badawcze pozwalają przejść do analizy bez naprawiania danych."
   ),
 
   lc_h2("ch2-sec-01", "Opis"),
@@ -198,7 +198,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Szkoły", content = ta
 
   lc_chapter_next(
     num = "03",
-    title = "Ankieta na grupie",
+    title = "Za mało danych",
     lead = "Następny zbiór ma poprawne zmienne, ale za mało obserwacji,
             żeby cokolwiek z nich wynikało.",
     target_id = "ch3"
