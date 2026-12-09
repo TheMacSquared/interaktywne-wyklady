@@ -154,6 +154,13 @@
         return ns.some(function(n) { return Math.abs(n.offsetTop - ns[0].offsetTop) > 2; });
       });
     }
+    // Wzór w kawałkach złamany na kilka linii: strzałki przecinałyby sąsiedni wiersz wzoru.
+    if (!wrapped) {
+      var chunks = box.querySelectorAll('.lc-fa-chunk');
+      for (var c = 1; c < chunks.length; c++) {
+        if (chunks[c].offsetLeft <= chunks[c - 1].offsetLeft) { wrapped = true; break; }
+      }
+    }
     box.classList.toggle('is-wrapped', wrapped);
     if (wrapped) return;
 
