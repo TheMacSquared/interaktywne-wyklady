@@ -20,7 +20,8 @@ Przyjęte, bez złotej plakietki (`s8p_accepted` w `modules/stop_proto_common.R`
 | Punkt | Decyzja |
 |---|---|
 | P1 „Nocna awaria, trzy raporty” | przyjęty w wariancie A: stoi po głosowaniu, przed przykładem 8.1 (przed głosowaniem kadr 5 zdradzałby odpowiedź) |
-| P2A „Sto okresów pracy, trzy logiki” | przyjęty; stoi po przykładzie 8.1 |
+| P2A „Sto okresów pracy, trzy logiki” | przyjęty; stoi po przykładzie 8.1; pierwszy widok to „Dziennik”: sto okresów pracy w kolejności zdarzeń, kratki dwukolorowe (E₁ nad przekątną, E₂ pod nią), dopiero potem trzy logiki |
+| Panel „Dojrzewalnia, 02:40” | nowy: pierwszy kadr sceny P1 jako statyczny obraz na otwarcie rozdziału (`s8p_1_open_ui`) |
 | P2B „Okres po okresie” | odrzucony i usunięty (obiekt `s8p_2b_ui`, scena „misje”, plik `modules/proto_rc.js`) |
 
 Tekst rozdziału 1: tytuł „Logika sukcesu systemu”; wstęp stawia pytanie i nie

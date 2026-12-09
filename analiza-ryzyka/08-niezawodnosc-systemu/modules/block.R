@@ -94,12 +94,13 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
     id = "intuicja", title = "Logika sukcesu systemu",
     lead = "Te same części, trzy różne systemy. Niezawodność systemu zależy od logiki sukcesu, nie tylko od listy części.",
     intro = c(
-      "Nocna awaria chłodzenia dojrzewalni: staje jeden z dwóch wentylatorów. Czy instalacja zawiodła? Na to pytanie nie da się odpowiedzieć, dopóki nie wiadomo, czego od niej wymagamy.",
-      "Do tej pory każdy element — wentylator, czujnik, zasilanie — miał własną niezawodność R(t). Ten wykład skleja te liczby w jedną: niezawodność systemu. Zaskoczenie polega na tym, że wynik zależy od architektury co najmniej tak mocno jak od jakości części."
+      "Nocna awaria chłodzenia dojrzewalni: staje jeden z dwóch wentylatorów. Czy instalacja zawiodła? Na to pytanie nie da się odpowiedzieć, dopóki nie wiadomo, czego od niej wymagamy."
     ),
     body = list(
+      # Panel otwierający: pierwszy kadr sceny P1 jako obraz do wprowadzenia.
+      s8p_get("s8p_1_open_ui"),
       c(
-        "W wykładzie o czasie życia niezawodność R(t) była własnością jednego urządzenia: prawdopodobieństwem, że przetrwa do chwili t. Dojrzewalnia bananów nie jest jednak jednym urządzeniem. Chłodzenie to czujnik temperatury, sterownik, wentylatory i zasilanie, a kierownika zmiany interesuje tylko jedno pytanie: czy przez najbliższe tysiąc godzin w komorze utrzyma się właściwa temperatura.",
+        "W wykładzie o czasie życia niezawodność R(t) była własnością jednego urządzenia: prawdopodobieństwem, że przetrwa do chwili t. Dojrzewalnia bananów nie jest jednak jednym urządzeniem. Chłodzenie to czujnik temperatury, sterownik, wentylatory i zasilanie, a kierownika zmiany interesuje tylko jedno pytanie: czy przez najbliższe tysiąc godzin w komorze utrzyma się właściwa temperatura. Ten wykład skleja niezawodności elementów w jedną liczbę: niezawodność systemu.",
         "Zanim przejdziemy do wzorów, zatrzymaj się przy najprostszej sytuacji: dwa elementy, każdy o niezawodności 0.9. Ile wynosi niezawodność systemu? Zaznacz odpowiedź, zanim zaczniesz liczyć."
       ),
       risk_vote_panel("s8_vote", "s8_vote_feedback", "Dwa elementy mają R=0.9. Czy R systemu wynosi 0.81, 0.9 czy 0.99?", c("0.81" = "series", "0.90" = "single", "0.99" = "parallel"),
@@ -129,11 +130,11 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
       ),
       c(
         "Wariant (b) wygląda na sztuczny, ale zdarza się często: urządzenie stoi w tej samej hali, a do badanej funkcji nie należy. O tym, które elementy w ogóle wchodzą do systemu, rozstrzyga definicja funkcji; wrócimy do tego w następnym rozdziale.",
-        "Liczby 0.81, 0.90 i 0.99 wyglądają podobnie. Żeby zobaczyć, jak bardzo się różnią, policz porażki zamiast sukcesów: na stu okresach pracy tych samych dwóch elementów."
+        "Liczby 0.81, 0.90 i 0.99 wyglądają podobnie. Żeby zobaczyć, jak bardzo się różnią, policz porażki zamiast sukcesów. Poniżej dziennik stu okresów pracy tych samych dwóch elementów; najpierw obejrzyj go bez żadnej logiki, potem przełączaj logiki."
       ),
-      # P2A: sto okresów pracy w trzech logikach (dokładne liczby z przykładu 8.1)
+      # P2A: dziennik stu okresów pracy, potem trzy logiki (dokładne liczby z przykładu 8.1)
       s8p_get("s8p_2a_ui"),
-      "Kratki są w każdej logice te same; zmienia się tylko to, które liczymy jako porażkę. W wariancie (a) system zawodzi w 19 okresach pracy na 100, w wariancie (c) w jednym. Dziewiętnastokrotna różnica ryzyka przy identycznych częściach to najlepszy argument, że architektura jest pełnoprawną zmienną decyzyjną.",
+      "Dziennik jest w każdej logice ten sam; zmienia się tylko to, które okresy pracy liczymy jako porażkę. W wariancie (a) system zawodzi w 19 okresach pracy na 100, w wariancie (c) w jednym. Dziewiętnastokrotna różnica ryzyka przy identycznych częściach to najlepszy argument, że architektura jest pełnoprawną zmienną decyzyjną.",
       risk_check("s8_chk_logika",
         "Ktoś twierdzi, że dwa wentylatory po R = 0.9 dają system o R = 0.99. Jakie założenia przyjął, choć ich nie wypowiedział?",
         c("Że wystarcza jeden wentylator, a awarie są niezależne" = "both", "Że wentylatory są nowe" = "new", "Że oba muszą działać naraz" = "series"),
