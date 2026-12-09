@@ -644,8 +644,56 @@ lc_formula_box <- function(...) {
 # dla wzorów wielowierszowych; części numeruj wtedy od góry do dołu).
 # above: numery opisów stawianych nad wzorem (tylko side = "below"); przy
 # długich wzorach na przemian góra/dół daje opisom więcej miejsca.
+# break_eq: wzór jednowierszowy składany w kawałkach dzielonych przy „=”
+# (i przy \\qquad); na wąskim ekranie kolejne kawałki przechodzą do nowej linii
+# zamiast wymuszać przewijanie w poziomie. Opisy tracą wtedy strzałki (jak przy
+# zawiniętym rzędzie opisów).
+
+# Dzieli TeX na kawałki przy „=” i \\qquad z najwyższego poziomu (poza {…}, (…),
+# […] i znacznikami ⟦…⟧). Zwraca listę list(tex, gap); gap = kawałek po \\qquad.
+.lc_tex_chunks <- function(tex) {
+  if (grepl("\\\\begin|\\\\\\\\|&", tex)) return(list(list(tex = tex, gap = FALSE)))
+  ch <- strsplit(tex, "")[[1]]
+  n <- length(ch)
+  cuts <- integer(); gaps <- integer()
+  brace <- 0L; paren <- 0L; mark <- 0L
+  i <- 1L
+  while (i <= n) {
+    c <- ch[[i]]
+    if (c == "\\") {
+      rest <- substr(tex, i, min(n, i + 6L))
+      if (brace == 0L && paren == 0L && mark == 0L && startsWith(rest, "\\qquad")) {
+        gaps <- c(gaps, i); i <- i + 6L; next
+      }
+      i <- i + 2L; next                       # \{, \}, \( i polecenia: pomijamy znak po ukośniku
+    }
+    if (c == "{") brace <- brace + 1L
+    else if (c == "}") brace <- max(0L, brace - 1L)
+    else if (c == "(" || c == "[") paren <- paren + 1L
+    else if (c == ")" || c == "]") paren <- max(0L, paren - 1L)
+    else if (c == "⟦") mark <- mark + 1L
+    else if (c == "⟧") mark <- max(0L, mark - 1L)
+    else if (c == "=" && brace == 0L && paren == 0L && mark == 0L && i > 1L) cuts <- c(cuts, i)
+    i <- i + 1L
+  }
+  if (!length(cuts) && !length(gaps)) return(list(list(tex = tex, gap = FALSE)))
+  starts <- sort(c(1L, cuts, gaps))
+  ends <- c(starts[-1] - 1L, n)
+  out <- list()
+  for (k in seq_along(starts)) {
+    piece <- substr(tex, starts[[k]], ends[[k]])
+    gap <- starts[[k]] %in% gaps
+    if (gap) piece <- sub("^\\\\qquad", "", piece)
+    if (!nzchar(trimws(piece))) next
+    if (startsWith(piece, "=")) piece <- paste0("{}", piece)
+    out[[length(out) + 1L]] <- list(tex = piece, gap = gap)
+  }
+  out
+}
+
 lc_formula_annotated <- function(tex, notes, colors = NULL,
-                                 side = c("below", "right"), above = NULL) {
+                                 side = c("below", "right"), above = NULL,
+                                 break_eq = FALSE) {
   side <- match.arg(side)
   n <- length(notes)
   stopifnot(all(above %in% seq_len(n)), side == "below" || is.null(above))
@@ -659,8 +707,26 @@ lc_formula_annotated <- function(tex, notes, colors = NULL,
                        paste0("var(--upwr-cat-", colors, ")")))
   stopifnot(all(colors %in% c("accent", "param") | colors %in% names(upwr_cat)))
 
-  tex <- gsub("⟦([0-9]+)\\|(.*?)⟧", "\\\\class{lc-fa-p\\1}{\\2}", tex, perl = TRUE)
-  stopifnot(!grepl("⟦|⟧", tex))
+  chunks <- if (break_eq && side == "below") .lc_tex_chunks(tex) else list(list(tex = tex, gap = FALSE))
+  mark_parts <- function(x) {
+    x <- gsub("⟦([0-9]+)\\|(.*?)⟧", "\\\\class{lc-fa-p\\1}{\\2}", x, perl = TRUE)
+    stopifnot(!grepl("⟦|⟧", x))
+    x
+  }
+  tex_tag <- if (length(chunks) > 1) {
+    # Kawałki stoją bez odstępu między sobą (.noWS): przeglądarka i tak może złamać
+    # wiersz między blokami, a odstęp wokół „=” daje sam TeX ({}=). Kawałki od
+    # \\qquad do \\qquad tworzą grupę: wiersz łamie się najpierw między grupami,
+    # a dopiero gdy grupa się nie mieści, przy „=” w jej środku.
+    group_id <- cumsum(vapply(chunks, function(ch) ch$gap, logical(1))) + 1L
+    tags$div(class = "lc-fa-tex lc-fa-breakable", lapply(unique(group_id), function(g) {
+      tags$span(class = paste("lc-fa-group", if (g > 1L) "lc-fa-group-gap"), .noWS = c("outside", "inside"),
+        lapply(chunks[group_id == g], function(ch) tags$span(class = "lc-fa-chunk", .noWS = "outside",
+          paste0("\\(\\displaystyle ", mark_parts(ch$tex), "\\)"))))
+    }))
+  } else {
+    tags$div(class = "lc-fa-tex", paste0("$$", mark_parts(tex), "$$"))
+  }
 
   note_tags <- lapply(seq_len(n), function(k) {
     note <- notes[[k]]
@@ -679,7 +745,7 @@ lc_formula_annotated <- function(tex, notes, colors = NULL,
     class = paste("lc-formula-box lc-fa", if (side == "right") "lc-fa-right"),
     style = paste0("--fa-", seq_len(n), ":", color_var, collapse = ";"),
     if (length(above)) tags$div(class = "lc-fa-notes lc-fa-above", note_tags[above]),
-    tags$div(class = "lc-fa-tex", paste0("$$", tex, "$$")),
+    tex_tag,
     tags$div(class = "lc-fa-notes", note_tags[setdiff(seq_len(n), above)]),
     tags$svg(class = "lc-fa-links", `aria-hidden` = "true")
   ))
