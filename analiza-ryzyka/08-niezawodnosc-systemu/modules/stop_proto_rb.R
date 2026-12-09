@@ -137,6 +137,15 @@ s8p_13_ui <- s8p_views_ui("P13", "galeria", "Między szeregiem a układem równo
   s8p_seg("view", "Układ tych samych elementów", c("Szeregowy" = "series", "Mieszany" = "mixed", "Równoległy" = "parallel"), selected = "series"),
   s8p13_views)
 
+# Panel „Dwa warunki koherentności” (rozdział 5): statyczne karty przed panelem P25.
+s8p_koh_ui <- figure_panel(label = "System koherentny", title = "Dwa warunki koherentności", width_mode = "wide",
+  s8p_css,
+  s8p_cards_svg(list(
+    list("Monotoniczność", "Naprawa nigdy nie szkodzi.", "φ nie maleje, gdy element zaczyna działać"),
+    list("Istotność", "Każdy element kiedyś rozstrzyga.", "jest sytuacja, w której jego stan zmienia wynik")),
+    "Dwa warunki koherentności: monotoniczność i istotność każdego elementu."),
+  lc_caption("Układ szeregowy, równoległy i mieszany spełniają oba warunki. Naruszenie któregoś zwykle oznacza błąd w modelu."))
+
 # ============================================================================
 # P25 — PIĘTRA NAPRAW (system koherentny na ośmiu stanach układu mieszanego)
 # ============================================================================

@@ -441,9 +441,10 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
       ),
       list(
         id = "koherentnosc", title = "System koherentny",
-        text = "Nie każda funkcja zero-jedynkowa opisuje rozsądny system. Wszystkie układy, które dotąd liczyliśmy, mają dwie własności, które inżynier przyjmuje za oczywiste — i które warto nazwać, bo ich naruszenie jest sygnałem błędu w modelu. Układ szeregowy, równoległy i mieszany mają obie.",
-        bullets = c("naprawa elementu nigdy nie pogarsza stanu systemu — φ jest niemalejąca względem każdego x_i", "każdy element jest istotny — istnieje układ stanów pozostałych elementów, w którym jego stan rozstrzyga o wyniku"),
+        text = "Nie każda funkcja zero-jedynkowa opisuje rozsądny system. Wszystkie układy, które dotąd liczyliśmy, mają dwie własności, które inżynier przyjmuje za oczywiste — i które warto nazwać.",
         body = list(
+          # Dwa warunki jako karty (zamiast listy punktowanej), potem P25
+          s8p_get("s8p_koh_ui"),
           # P25: obie własności na piętrach stanów, przed definicją 8.6
           s8p_get("s8p_25_ui"),
           risk_definition("8.6", "System koherentny", c(

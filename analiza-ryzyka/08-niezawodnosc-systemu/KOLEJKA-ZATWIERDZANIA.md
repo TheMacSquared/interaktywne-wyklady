@@ -73,6 +73,7 @@ koherentny” (rozdział 5). Dalsze rozdziały mają numery o jeden wyższe.
 | P12 „Tabela stanów jako osiem schematów” | bez złotej plakietki; stoi przed przykładem 8.7; nawias stanów to (x_C, x_A, x_B), jak kolejność bloków na schemacie |
 | P13 „Między szeregiem a układem równoległym” | bez złotej plakietki; po oszacowaniu 8.9 |
 | P14 „Naprawa, która gasi system” | bez złotej plakietki |
+| Panel „Dwa warunki koherentności” | nowy: karty zamiast listy punktowanej (`s8p_koh_ui`, wspólny pomocnik `s8p_cards_svg()` z panelem kontraktu) |
 | P25 „Piętra napraw: co znaczy »koherentny«” | nowy (na prośbę z 9 grudnia): osiem stanów piętrami, kreska = naprawa jednego elementu; widoki „Naprawa nie szkodzi” i istotność C, A, B; stoi przed definicją 8.6 |
 | P20 „k z n” | bez złotej plakietki; sekcja „Układ k z n” przeniesiona z rozdziału o redundancji na koniec rozdziału 5 |
 

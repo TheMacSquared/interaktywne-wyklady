@@ -127,6 +127,24 @@ s8p_svg <- function(w, h, aria, ..., max_width = w) {
     paste(unlist(list(...)), collapse = ""), "</svg>"))
 }
 
+# Ponumerowane karty w dwóch kolumnach (panele „Kontrakt modelu”, „Dwa warunki
+# koherentności”). cards: lista list(nagłówek, pytanie albo hasło, przykład).
+s8p_cards_svg <- function(cards, aria) {
+  n <- length(cards)
+  s8p_svg(800, 12 + ceiling(n / 2) * 146 - 4, aria,
+    paste(vapply(seq_len(n), function(i) {
+      x <- 20 + ((i - 1) %% 2) * 390; y <- 12 + ((i - 1) %/% 2) * 146; k <- cards[[i]]
+      paste0(
+        sprintf('<rect class="s8p-paper" x="%g" y="%g" width="370" height="130" rx="8"/>', x, y),
+        sprintf('<circle cx="%g" cy="%g" r="19" fill="var(--upwr-accent)"/>', x + 40, y + 42),
+        sprintf('<text x="%g" y="%g" font-size="19" font-weight="700" text-anchor="middle" style="fill:#fff">%d</text>', x + 40, y + 49, i),
+        s8p_text(x + 76, y + 38, k[[1]], 19, weight = 700),
+        s8p_text(x + 76, y + 66, k[[2]], 15.5),
+        sprintf('<line class="s8p-axis" x1="%g" x2="%g" y1="%g" y2="%g"/>', x + 76, x + 346, y + 84, y + 84),
+        s8p_text(x + 76, y + 108, k[[3]], 13.5, "s8p-subtle"))
+    }, character(1)), collapse = ""))
+}
+
 # Liczba z kropką dziesiętną, bez końcowych zer (do tekstów i SVG).
 s8p_num <- function(x, digits = 3) format(round(x, digits), nsmall = 0, scientific = FALSE, trim = TRUE)
 # Stała liczba miejsc (np. 0.990).

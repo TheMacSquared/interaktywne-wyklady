@@ -90,18 +90,8 @@ s8p_kontrakt <- list(
   list("Stany elementów", "Co znaczy „działa” dla elementu?", "wentylator na pół wydajności: działa czy nie?"),
   list("Zależności", "Co elementy mają wspólnego?", "jedna rozdzielnica dla obu wentylatorów")
 )
-s8p_kontrakt_svg <- s8p_svg(800, 300, "Cztery warunki analizy: funkcja, wymagany czas pracy, stany elementów, zależności.",
-  paste(vapply(1:4, function(i) {
-    x <- 20 + ((i - 1) %% 2) * 390; y <- 12 + ((i - 1) %/% 2) * 146; k <- s8p_kontrakt[[i]]
-    paste0(
-      sprintf('<rect class="s8p-paper" x="%g" y="%g" width="370" height="130" rx="8"/>', x, y),
-      sprintf('<circle cx="%g" cy="%g" r="19" fill="var(--upwr-accent)"/>', x + 40, y + 42),
-      sprintf('<text x="%g" y="%g" font-size="19" font-weight="700" text-anchor="middle" style="fill:#fff">%d</text>', x + 40, y + 49, i),
-      s8p_text(x + 76, y + 38, k[[1]], 19, weight = 700),
-      s8p_text(x + 76, y + 66, k[[2]], 15.5),
-      sprintf('<line class="s8p-axis" x1="%g" x2="%g" y1="%g" y2="%g"/>', x + 76, x + 346, y + 84, y + 84),
-      s8p_text(x + 76, y + 108, k[[3]], 13.5, "s8p-subtle"))
-  }, character(1)), collapse = ""))
+s8p_kontrakt_svg <- s8p_cards_svg(s8p_kontrakt,
+  "Cztery warunki analizy: funkcja, wymagany czas pracy, stany elementów, zależności.")
 s8p_kontrakt_ui <- figure_panel(label = "Kontrakt modelu", title = "Cztery pytania przed pierwszym mnożeniem",
   width_mode = "wide", s8p_css, s8p_kontrakt_svg,
   lc_caption("Jeśli na któreś pytanie nie ma odpowiedzi, liczba na końcu rachunku nie ma jasnej interpretacji."))
