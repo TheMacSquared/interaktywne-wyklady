@@ -180,6 +180,6 @@
 .pg-sv-head { fill: var(--upwr-ink-subtle); fill-opacity: .55; }
 .pg-sv-head.is-hi { fill: var(--upwr-accent); fill-opacity: .85; }
 .pg-sv-row { fill: color-mix(in srgb, var(--upwr-rule) 60%, transparent); }
-.pg-sv-ball { fill: var(--upwr-cat-bursztyn); stroke: var(--upwr-ink-soft); stroke-width: 1; }
-.pg-sv-seam { fill: none; stroke: var(--upwr-ink-soft); stroke-width: 1; }
+.pg-sv-ball { fill: var(--upwr-surface); stroke: var(--upwr-ink-soft); stroke-width: 1; }
+.pg-sv-seam { fill: none; stroke: var(--upwr-cat-indygo); stroke-width: 1.4; }
 .pg-sv-day { fill: var(--upwr-surface); stroke: var(--upwr-rule); stroke-width: 1.2; }
