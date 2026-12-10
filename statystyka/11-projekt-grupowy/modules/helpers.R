@@ -116,3 +116,13 @@ pg_styles <- tags$style(HTML("
   }
   .pg-prompt-b { white-space: pre-wrap; }
 "))
+
+
+# Link do pobrania pliku z katalogu modułów, osadzonego w stronie (data URI),
+# bo strona statyczna nie ma serwera ani osobnych plików.
+pg_download <- function(file, label, mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
+  path <- file.path(app_dir, "modules", file)
+  b64 <- gsub("\\s", "", jsonlite::base64_enc(readBin(path, "raw", file.size(path))))
+  tags$p(class = "pg-download",
+    tags$a(href = paste0("data:", mime, ";base64,", b64), download = file, label))
+}

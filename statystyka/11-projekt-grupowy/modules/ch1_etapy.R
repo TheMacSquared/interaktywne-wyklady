@@ -66,7 +66,8 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
       hipotezy     = "Do każdego pytania badawczego hipotezy, które planujecie sprawdzić, by móc odpowiedzieć na to pytanie; wystarczy zwykłe zdanie, które wskazuje konkretne zmienne.",
       plan         = "Dla każdej hipotezy: które zmienne zestawiamy, co z czym porównujemy i jakim wykresem to pokażemy.",
       ograniczenia = "Czego dane nie mierzą, jakie są braki i alternatywne wyjaśnienia."
-    ))
+    )),
+    pg_download("karta-projektu.docx", "Pobierz kartę projektu (Word)")
   ),
 
   lc_p("Kolejne rozdziały omawiają pola karty po kolei. Rozdział 2 dotyczy
