@@ -139,8 +139,8 @@ pg_fig_answers <- figure_panel(label = "Ryc. 2.1", width_mode = "text",
 # --- P4, Ryc. 2.2: pytania przed wyborem tematu (lista na rzutnik) -------------
 
 pg_topic_questions <- list(
-  list(head = "Poza studiami", color = "indygo",
-       text = "Czym członkowie zespołu zajmują się poza studiami: sport, muzyka, gry, praca, wolontariat, region, z którego pochodzą?"),
+  list(head = "Zainteresowania", color = "indygo",
+       text = "Co naprawdę interesuje członków zespołu, na studiach albo poza nimi: przedmiot, który was wciągnął, sport, muzyka, gry, praca, wolontariat, region, z którego pochodzicie?"),
   list(head = "Wiedza", color = "niebo",
        text = "Gdzie macie wiedzę, której nie ma przeciętna osoba?"),
   list(head = "Spór", color = "szalwia",
