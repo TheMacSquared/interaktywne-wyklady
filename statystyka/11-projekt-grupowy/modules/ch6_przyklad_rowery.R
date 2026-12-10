@@ -261,6 +261,8 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Przykład B: rowery i 
     z temperaturą, jak i z liczbą przejazdów, więc jest zmienną
     zakłócającą."),
 
+  pg_fig_season,
+
   lc_p("Drugim źródłem zakłóceń jest kalendarz. W dni robocze rowerem dojeżdża
     się do pracy i na uczelnię, w weekendy jeździ się rekreacyjnie. Jeśli
     w zbiorze jest więcej deszczowych sobót niż deszczowych wtorków,
@@ -280,7 +282,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Przykład B: rowery i 
   lc_h2("ch6-sec-05", "Karta projektu"),
 
   figure_panel(
-    label = "Ryc. 6.3",
+    label = "Ryc. 6.4",
     title = "Karta projektu: ruch rowerowy i pogoda",
     pg_karta(c(
       temat        = "Jak opad, temperatura i wiatr wiążą się z dzienną liczbą przejazdów rowerowych w mieście, po uwzględnieniu pory roku i kalendarza.",

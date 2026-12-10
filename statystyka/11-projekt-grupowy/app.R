@@ -42,6 +42,7 @@ source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
 # ============================================================================
 
 source(file.path(app_dir, "modules", "helpers.R"),            local = TRUE)
+source(file.path(app_dir, "modules", "panels.R"),             local = TRUE)
 source(file.path(app_dir, "modules", "ch1_etapy.R"),          local = TRUE)
 source(file.path(app_dir, "modules", "ch2_zrodla.R"),         local = TRUE)
 source(file.path(app_dir, "modules", "ch3_hipotezy.R"),       local = TRUE)
@@ -59,5 +60,10 @@ ui <- lecture_page(
   lecture_title = "Projekt grupowy",
   module_label  = "Statystyka",
   chapters      = .chapters,
-  header_extras = pg_styles
+  header_extras = tagList(
+    pg_styles,
+    # Style paneli narracyjnych (modules/panels.R).
+    tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "panels.css"), warn = FALSE),
+                          collapse = "\n")))
+  )
 )

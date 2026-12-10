@@ -15,6 +15,17 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
 
   lc_h2("ch1-sec-01", "Sześć etapów projektu"),
 
+  lc_p("Zacznijmy od końca. Na ostatnich zajęciach każda grupa pokazuje
+    wyniki i odpowiada na pytania prowadzącego. Jedno z takich pytań
+    dotyczy wymyślonego projektu o rowerach i pogodzie, do którego wrócimy
+    jeszcze kilka razy."),
+
+  pg_fig_defense,
+
+  lc_p("Na to pytanie nie odpowiada ani test, ani wykres. Odpowiada wiedza
+    o zjawisku, którą grupa zdobywa, zanim zacznie liczyć: przy wyborze
+    tematu i danych. Dlatego pierwsza część projektu jest najważniejsza."),
+
   lc_p("Projekt grupowy przechodzi tę samą drogę co analizy z wykładu 09,
     z jedną różnicą: pytanie i dane wybieracie sami. Grupa wybiera temat,
     znajduje i przygotowuje zbiór danych, formułuje hipotezy, wykonuje
@@ -22,7 +33,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     wyników przed prowadzącym i resztą roku."),
 
   figure_panel(
-    label = "Ryc. 1.1",
+    label = "Ryc. 1.2",
     title = "Etapy projektu grupowego",
     pg_stage_map()
   ),
@@ -44,7 +55,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     analizą są później punktem odniesienia na obronie."),
 
   figure_panel(
-    label = "Ryc. 1.2",
+    label = "Ryc. 1.3",
     title = "Pola karty projektu",
     pg_karta(c(
       temat        = "Jedno zdanie: jakie zjawisko badamy i czego chcemy się dowiedzieć.",

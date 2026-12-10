@@ -42,16 +42,16 @@ ch2_sources <- data.frame(
   stringsAsFactors = FALSE
 )
 
-# Trzy zbiory kandydujące do oceny w Ryc. 2.2.
+# Trzy zbiory kandydujące do oceny w Ryc. 2.5 (cztery pytania z Ryc. 2.4).
 ch2_candidates <- list(
   wiki = list(
     label = "Tabela z Wikipedii",
     opis  = "Tabela z artykułu o gospodarce: PKB na mieszkańca i oczekiwana długość życia dla 27 krajów Unii Europejskiej w jednym roku.",
     ocena = c(
-      "Dokumentacja: częściowa; trzeba dotrzeć do źródła, z którego tabela pochodzi.",
-      "Jednostka obserwacji: kraj, jasna.",
-      "Liczba obserwacji: 27, za mało, by porównywać grupy krajów.",
-      "Zmienne: dwie liczbowe, brak zmiennych grupujących i kontrolnych."
+      "Skąd jest: z tabeli w artykule; trzeba dotrzeć do źródła, z którego pochodzi.",
+      "Co jest wierszem: kraj; tylko 27 wierszy, za mało, by porównywać grupy krajów.",
+      "Czy mierzy to, o co pytam: dwie zmienne liczbowe, brak zmiennych grupujących i kontrolnych.",
+      "Ile pracy: mało, ale z takiej tabeli niewiele wyniknie."
     ),
     werdykt = "Nie w tej postaci. Ten sam temat da się zrealizować na danych Eurostatu dla regionów (NUTS 2) albo dla wielu lat, z kilkoma dodatkowymi zmiennymi.",
     type = "warning"
@@ -60,11 +60,10 @@ ch2_candidates <- list(
     label = "Powiaty z BDL",
     opis  = "Zbiór, który grupa musi zbudować sama z kilku tabel Banku Danych Lokalnych: dla każdego z 380 powiatów stopa bezrobocia, wynagrodzenie, odsetek osób w wieku poprodukcyjnym, liczba lekarzy na 10 tys. mieszkańców, typ powiatu (ziemski albo grodzki).",
     ocena = c(
-      "Dokumentacja: pełna, definicje zmiennych w BDL.",
-      "Jednostka obserwacji: powiat w jednym roku.",
-      "Liczba obserwacji: 380, wystarczająca.",
-      "Zmienne: kilka liczbowych i jedna jakościowa; da się porównać grupy i zbudować model.",
-      "Nakład pracy: duży; każda zmienna to osobna tabela, często z innego roku, do połączenia po kodzie TERYT."
+      "Skąd jest: statystyka publiczna, definicje zmiennych w BDL.",
+      "Co jest wierszem: powiat w jednym roku; 380 wierszy, wystarczy.",
+      "Czy mierzy to, o co pytam: kilka zmiennych liczbowych i jedna jakościowa; da się porównać grupy i zbudować model.",
+      "Ile pracy: dużo; każda zmienna to osobna tabela, często z innego roku, do połączenia po kodzie TERYT."
     ),
     werdykt = "Nadaje się, ale kosztem dużej pracy przed analizą. Przed wyborem warto oszacować, ile czasu zajmie zbudowanie bazy, i sprawdzić, czy podobny zbiór nie istnieje już w gotowej postaci.",
     type = "warning"
@@ -73,10 +72,10 @@ ch2_candidates <- list(
     label = "Zbiór z Kaggle bez opisu",
     opis  = "Plik student_performance.csv: 10 000 studentów, godziny nauki, sen, obecność, wynik egzaminu. Opis zbioru ma dwa zdania i nie podaje, kto zebrał dane.",
     ocena = c(
-      "Dokumentacja: brak informacji o sposobie zebrania danych.",
-      "Jednostka obserwacji: student, jasna.",
-      "Liczba obserwacji: duża, ale okrągła liczba i brak braków danych są podejrzane.",
-      "Zmienne: atrakcyjne, ale nie wiadomo, czy są pomiarami, czy zostały wygenerowane."
+      "Skąd jest: nie wiadomo; brak informacji o sposobie zebrania danych.",
+      "Co jest wierszem: student; 10 000 wierszy, ale okrągła liczba i brak braków danych są podejrzane.",
+      "Czy mierzy to, o co pytam: zmienne atrakcyjne, ale nie wiadomo, czy są pomiarami, czy zostały wygenerowane.",
+      "Ile pracy: mało, i właśnie dlatego łatwo się skusić."
     ),
     werdykt = "Nie bez sprawdzenia pochodzenia. Wiele takich zbiorów to dane syntetyczne: zależności zostały w nie wpisane przez autora, więc ich testowanie niczego nie mówi o studentach.",
     type = "danger"
@@ -114,7 +113,10 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     tylko metod, ale przede wszystkim znaczenia wyników: dlaczego wynik
     jest taki, a nie inny, czego się spodziewaliście, co mogło go zakłócić,
     co sprawdzilibyście w następnej kolejności. Grupa, która wybrała zbiór
-    tylko dlatego, że się nadawał, odpowiada na takie pytania ogólnikami."),
+    tylko dlatego, że się nadawał, odpowiada na takie pytania ogólnikami.
+    Wróćmy do pytania z obrony z rozdziału 1."),
+
+  pg_fig_answers,
 
   lc_p("Zespół zainteresowany tematem ma przewagę na każdym etapie. Łatwiej
     stawia pytania, bo zna zjawisko i wie, o co warto zapytać. Szybciej
@@ -154,10 +156,16 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
   lc_p("Źródła różnią się nie tylko wiarygodnością, ale też tym, ile pracy
     wymagają, zanim powstanie z nich baza do analizy. Agregatory w rodzaju
     Kaggle dają szybki dostęp do gotowych tabel, ale ich jakość jest bardzo
-    różna. Poniższa lista nie jest wyczerpująca; jest punktem wyjścia."),
+    różna. Rycina zestawia trzy rodzaje źródeł według tego, ile pracy
+    dzieli je od analizy."),
+
+  pg_fig_sources,
+
+  lc_p("Tabela poniżej wymienia konkretne źródła. Nie jest wyczerpująca;
+    jest punktem wyjścia."),
 
   figure_panel(
-    label = "Ryc. 2.1",
+    label = "Ryc. 2.3",
     title = "Wybrane źródła danych",
     lc_table(
       ch2_sources,
@@ -192,8 +200,12 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
   lc_h2("ch2-sec-03", "Kryteria wyboru zbioru"),
 
   lc_p("Przed wpisaniem zbioru do karty projektu warto odpowiedzieć na
-    siedem pytań. Odpowiedź „nie wiem” na którekolwiek z nich oznacza, że
+    cztery pytania. Odpowiedź „nie wiem” na którekolwiek z nich oznacza, że
     trzeba wrócić do dokumentacji albo poszukać innego źródła."),
+
+  pg_fig_criteria,
+
+  lc_p("Za każdym pytaniem stoi kilka bardziej szczegółowych."),
 
   tags$ol(
     tags$li(b_("Pochodzenie."), " Kto zebrał dane, kiedy i w jaki sposób? Czy jest opis zmiennych z jednostkami?"),
@@ -212,8 +224,8 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     " zależy, co oznacza średnia i czy wiersze są od siebie niezależne."),
 
   figure_panel(
-    label = "Ryc. 2.2",
-    title = "Ocena trzech zbiorów kandydujących",
+    label = "Ryc. 2.5",
+    title = "Ocena trzech zbiorów kandydujących według czterech pytań",
     lc_toolbar(
       lc_segmented("ch2_candidate", "Zbiór", choices = c(
         "Tabela z Wikipedii"       = "wiki",

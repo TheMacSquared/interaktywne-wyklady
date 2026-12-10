@@ -84,34 +84,25 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
 
   lc_h2("ch4-sec-02", "Plan dla jednej hipotezy"),
 
-  lc_p("Każda hipoteza z karty dostaje w planie pięć elementów. Na przykład
-    dla hipotezy z rozdziału 3 o lekarzach i zgonach niemowląt w powiatach:"),
+  lc_p("Każda hipoteza z karty dostaje w planie pięć elementów: samą
+    hipotezę, zmienne z typami, wykres, metodę i zmienne kontrolne. Rycina
+    przechodzi przez nie po kolei dla hipotezy z rozdziału 3 o lekarzach
+    i zgonach niemowląt w powiatach. Dane na wykresie są wymyślone, ale
+    układ jest typowy dla danych o powiatach."),
 
-  lc_table(
-    data.frame(
-      element = c("Hipoteza", "Zmienne", "Porównanie i wykres", "Metoda", "Zmienne kontrolne"),
-      tresc = c(
-        "Powiaty z większą liczbą lekarzy na 10 tys. mieszkańców mają niższy współczynnik zgonów niemowląt.",
-        "Liczba lekarzy na 10 tys. mieszkańców (ilościowa) i zgony niemowląt na 1000 urodzeń żywych (ilościowa).",
-        "Kierunek i siła związku; wykres rozrzutu z rozróżnieniem powiatów ziemskich i grodzkich.",
-        "Korelacja Spearmana, bo rozkład zgonów niemowląt w małych powiatach jest silnie skośny; potem regresja wieloraka.",
-        "Typ powiatu (w miastach na prawach powiatu jest więcej lekarzy, bo są tam szpitale), wynagrodzenie."
-      ),
-      stringsAsFactors = FALSE
-    ),
-    cols = list(
-      lc_col("element", "Element planu", "row"),
-      lc_col("tresc", "Treść", "text")
-    ),
-    narrow = "cards", prose = TRUE, label = "Plan dla jednej hipotezy"
-  ),
+  pg_fig_plan,
 
-  lc_p("Ostatni wiersz jest najważniejszy. Lekarze pracują tam, gdzie są
-    szpitale, a szpitale są głównie w miastach. Jeśli w miastach z innych
-    powodów, na przykład z powodu wyższych dochodów, zgonów niemowląt jest
-    mniej, prosta korelacja pokaże związek, który w części albo w całości
-    wynika z typu powiatu. Ten mechanizm
-    znamy z przykładu szkół w Kalifornii (wykład 09, rozdział 1)."),
+  lc_p("Do kroku 4 plan wygląda na zakończony: związek jest wyraźny,
+    a korelacja Spearmana (wybrana, bo rozkład zgonów niemowląt w małych
+    powiatach jest silnie skośny) potwierdza hipotezę. Ostatni kadr zmienia
+    obraz. Lekarze pracują tam, gdzie są szpitale, a szpitale są głównie
+    w miastach. Jeśli w miastach z innych powodów, na przykład z powodu
+    wyższych dochodów, zgonów niemowląt jest mniej, prosta korelacja pokaże
+    związek, który w części albo w całości wynika z typu powiatu. Ten
+    mechanizm znamy z przykładu szkół w Kalifornii (wykład 09, rozdział 1).
+    W planie zapisujemy więc od razu zmienną kontrolną i sposób jej
+    uwzględnienia: porównanie w obrębie typów powiatu albo regresję
+    wieloraką."),
 
   lc_h2("ch4-sec-03", "Ograniczenia i ryzyka"),
 

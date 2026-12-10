@@ -81,9 +81,9 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
     odpowiedzi na pytanie się spodziewamy. W wykładzie 10 przeszliśmy tę
     drogę na zbiorze ocen zajęć."),
 
-  figure_panel(
-    label = "Ryc. 3.1",
-    title = "Cztery poziomy ogólności na dwóch przykładach",
+  pg_fig_ladder,
+
+  lc_more("Cztery poziomy w tabeli: funkcja w karcie i dwa przykłady",
     lc_table(
       data.frame(
         poziom = c("Obszar badawczy", "Cel badania", "Pytanie badawcze", "Hipoteza badawcza"),
