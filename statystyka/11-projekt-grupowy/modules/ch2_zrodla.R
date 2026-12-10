@@ -42,7 +42,7 @@ ch2_sources <- data.frame(
   stringsAsFactors = FALSE
 )
 
-# Trzy zbiory kandydujące do oceny w Ryc. 2.5 (cztery pytania z Ryc. 2.4).
+# Trzy zbiory kandydujące do oceny w Ryc. 2.7 (cztery pytania z Ryc. 2.6).
 ch2_candidates <- list(
   wiki = list(
     label = "Tabela z Wikipedii",
@@ -127,12 +127,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
 
   lc_p("Przy szukaniu tematu pomagają pytania do samych siebie."),
 
-  tags$ul(
-    tags$li("Czym członkowie zespołu zajmują się poza studiami: sport, muzyka, gry, praca, wolontariat, region, z którego pochodzą?"),
-    tags$li("Gdzie macie wiedzę, której nie ma przeciętna osoba?"),
-    tags$li("O czym spieracie się ze znajomymi i jakie popularne przekonanie chcielibyście sprawdzić?"),
-    tags$li("Czy potrafilibyście przez dziesięć minut rozmawiać o tym zjawisku, zanim zobaczycie jakiekolwiek dane?")
-  ),
+  pg_fig_topic,
 
   lc_note("Zasada", rule = TRUE,
     "Wybieramy temat, o którym zespół potrafi rozmawiać i chce się czegoś
@@ -145,6 +140,8 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     prowadzi od danych do pytania: grupa znajduje zbiór z dziedziny, którą
     zna, siada nad nim i zaczyna dostrzegać kolejne pytania. Obie drogi są
     poprawne, jeśli prowadzą do zjawiska, które zespół rozumie."),
+
+  pg_fig_routes,
 
   lc_p("Pierwszy pomysł to zwykle obszar badawczy, na przykład „ceny mieszkań”
     albo „muzyka w serwisach strumieniowych”. To dobry punkt wyjścia do
@@ -165,7 +162,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     jest punktem wyjścia."),
 
   figure_panel(
-    label = "Ryc. 2.3",
+    label = "Ryc. 2.5",
     title = "Wybrane źródła danych",
     lc_table(
       ch2_sources,
@@ -224,7 +221,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     " zależy, co oznacza średnia i czy wiersze są od siebie niezależne."),
 
   figure_panel(
-    label = "Ryc. 2.5",
+    label = "Ryc. 2.7",
     title = "Ocena trzech zbiorów kandydujących według czterech pytań",
     lc_toolbar(
       lc_segmented("ch2_candidate", "Zbiór", choices = c(
@@ -257,6 +254,8 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     tags$li("Policzcie ", gloss("braki danych", "braki danych"), " w każdej zmiennej i zapiszcie, co z nimi robicie."),
     tags$li("Sprawdźcie, czy po łączeniu tabel liczba wierszy jest taka, jakiej się spodziewaliście.")
   ),
+
+  pg_fig_prep,
 
   lc_recap(
     "Temat wybieramy według zainteresowań zespołu; to zrozumienie tematu decyduje o jakości pytań i obrony.",

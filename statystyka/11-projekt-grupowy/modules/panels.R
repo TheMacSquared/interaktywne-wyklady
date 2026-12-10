@@ -8,8 +8,11 @@
 #
 #   pg_fig_defense   Ryc. 1.1  Obrona projektu                    kadr otwierający (P1)
 #   pg_fig_answers   Ryc. 2.1  Jedno pytanie, dwie odpowiedzi      kadry, powrót sceny (P3)
-#   pg_fig_sources   Ryc. 2.2  Ile pracy dzieli źródło od analizy  zestawienie (P5)
-#   pg_fig_criteria  Ryc. 2.4  Cztery pytania o zbiór              karty (P6)
+#   pg_fig_topic     Ryc. 2.2  Pytania przed wyborem tematu        karty (P4)
+#   pg_fig_routes    Ryc. 2.3  Dwie drogi do tematu                schemat (P4a)
+#   pg_fig_sources   Ryc. 2.4  Ile pracy dzieli źródło od analizy  zestawienie (P5)
+#   pg_fig_criteria  Ryc. 2.6  Cztery pytania o zbiór              karty (P6)
+#   pg_fig_prep      Ryc. 2.8  Folder projektu                     kadry (P6a)
 #   pg_fig_ladder    Ryc. 3.1  Drabina ogólności                   schemat z przełącznikiem (P7)
 #   pg_fig_plan      Ryc. 4.2  Od hipotezy do planu                kadry z wykresem (P9)
 #   pg_fig_season    Ryc. 6.3  Temperatura, pora roku, kalendarz   kadry z wykresem (P14)
@@ -133,7 +136,54 @@ pg_fig_answers <- figure_panel(label = "Ryc. 2.1", width_mode = "text",
   )
 )
 
-# --- P5, Ryc. 2.2: ile pracy dzieli źródło od analizy (zestawienie) ------------
+# --- P4, Ryc. 2.2: pytania przed wyborem tematu (karty) ------------------------
+
+pg_topic_cards <- list(
+  list(head = "Poza studiami", q = "sport, muzyka, gry, praca, wolontariat, region",
+       ex = "„gramy w amatorskiej lidze siatkówki”", color = "indygo"),
+  list(head = "Wiedza, której inni nie mają", q = "gdzie wiecie więcej niż przeciętna osoba",
+       ex = "„pracuję w serwisie rowerowym”", color = "niebo"),
+  list(head = "Spór ze znajomymi", q = "popularne przekonanie do sprawdzenia",
+       ex = "„gospodarze wygrywają częściej”", color = "szalwia"),
+  list(head = "Dziesięć minut rozmowy", q = "o zjawisku, zanim zobaczycie dane",
+       ex = "bez wykresu, z własnej wiedzy", color = "bursztyn")
+)
+
+pg_fig_topic <- figure_panel(label = "Ryc. 2.2", width_mode = "text",
+  title = "Pytania przed wyborem tematu",
+  pg_cards(pg_topic_cards, cols = 4),
+  lc_caption("Temat, przy którym zespół odpowiada na wszystkie cztery, zwykle wytrzymuje pytania na obronie.")
+)
+
+# --- P4a, Ryc. 2.3: dwie drogi do tematu (schemat) -----------------------------
+
+.pg_route <- function(head, nodes, col) {
+  tags$div(class = "pg-route", style = paste0("--pg-c:", .pg_color(col), ";"),
+    tags$span(class = "pg-route-h", head),
+    tags$ol(class = "pg-route-nodes",
+      lapply(nodes, function(n) tags$li(class = "pg-node",
+        tags$span(class = "pg-node-l", n[1]),
+        tags$span(class = "pg-node-t", n[2]))))
+  )
+}
+
+pg_fig_routes <- figure_panel(label = "Ryc. 2.3", width_mode = "text",
+  title = "Dwie drogi do tematu",
+  tags$div(class = "pg-routes",
+    .pg_route("Od pytania do danych", list(
+      c("pomysł", "czy przy większej liczbie lekarzy ludzie żyją dłużej?"),
+      c("szukanie", "dane o powiatach: lekarze, długość życia"),
+      c("zbiór", "tabela, która odpowiada na pytanie")), "indygo"),
+    .pg_route("Od danych do pytania", list(
+      c("zbiór", "wyniki meczów ligi, którą oglądacie"),
+      c("przegląd", "zmienne: gospodarz, frekwencja, kartki, pogoda"),
+      c("pytania", "kolejne pomysły przy każdej zmiennej")), "szalwia"),
+    tags$div(class = "pg-goal", "Zjawisko, które zespół rozumie")
+  ),
+  lc_caption("Kolejność kroków jest różna, cel ten sam.")
+)
+
+# --- P5, Ryc. 2.4: ile pracy dzieli źródło od analizy (zestawienie) ------------
 
 .pg_source_card <- function(head, form, work, warn, level, col) {
   tags$div(class = "pg-src", style = paste0("--pg-c:", .pg_color(col), ";"),
@@ -145,7 +195,7 @@ pg_fig_answers <- figure_panel(label = "Ryc. 2.1", width_mode = "text",
     tags$span(class = "pg-src-x", warn))
 }
 
-pg_fig_sources <- figure_panel(label = "Ryc. 2.2", width_mode = "text",
+pg_fig_sources <- figure_panel(label = "Ryc. 2.4", width_mode = "text",
   title = "Ile pracy dzieli źródło od analizy",
   tags$div(class = "pg-srcs",
     .pg_source_card("Badania i repozytoria", "wiersz = obserwacja, słownik zmiennych",
@@ -158,7 +208,7 @@ pg_fig_sources <- figure_panel(label = "Ryc. 2.2", width_mode = "text",
   lc_caption("Wiarygodność to nie wszystko: liczy się też czas, który zostanie na analizę.")
 )
 
-# --- P6, Ryc. 2.4: cztery pytania o zbiór (karty) ------------------------------
+# --- P6, Ryc. 2.6: cztery pytania o zbiór (karty) ------------------------------
 
 pg_criteria_cards <- list(
   list(head = "Skąd jest?", q = "kto zebrał, jak, na jakiej licencji",
@@ -171,9 +221,44 @@ pg_criteria_cards <- list(
        ex = "12 tabel GUS z różnych lat", color = "terakota")
 )
 
-pg_fig_criteria <- figure_panel(label = "Ryc. 2.4", width_mode = "text",
+pg_fig_criteria <- figure_panel(label = "Ryc. 2.6", width_mode = "text",
   title = "Cztery pytania o zbiór",
   pg_cards(pg_criteria_cards, cols = 4)
+)
+
+# --- P6a, Ryc. 2.8: folder projektu (kadry) ------------------------------------
+
+.pg_file <- function(name, note = NULL, depth = 0, cls = "") {
+  tags$li(class = paste("pg-file", cls), style = sprintf("--pg-d:%d;", depth),
+    tags$span(class = "pg-file-n", name),
+    if (!is.null(note)) tags$span(class = "pg-file-x", note))
+}
+
+pg_fig_prep <- figure_panel(label = "Ryc. 2.8", width_mode = "text",
+  title = "Folder projektu po przygotowaniu danych",
+  lc_step_widget("pg_prep",
+    steps = c("Surowe pliki", "Skrypt", "Słownik", "Braki", "Liczba wierszy"),
+    body = tags$ul(class = "pg-tree",
+      .pg_file("projekt-rowery/"),
+      .pg_file("dane_surowe/", depth = 1),
+      .pg_file("liczniki_2023.csv", "bez zmian", depth = 2),
+      .pg_file("pogoda_imgw_2023.csv", "bez zmian", depth = 2),
+      .pg_file("ZRODLA.txt", "adresy, data pobrania", depth = 2),
+      .pg_file("przygotowanie.R", "łączenie, nazwy, nowe zmienne", depth = 1, cls = "pg-f2"),
+      .pg_file("dzien.csv", "tabela do analizy: 365 wierszy", depth = 1, cls = "pg-f2"),
+      .pg_file("slownik_zmiennych.csv", "nazwa, opis, typ, jednostka, źródło", depth = 1, cls = "pg-f3"),
+      .pg_file("braki.txt", "przejazdy: 12 dni bez danych (awaria licznika), pomijamy", depth = 1, cls = "pg-f4"),
+      .pg_file("kontrola.txt", "przed połączeniem 365 dni, po połączeniu 365", depth = 1, cls = "pg-f5")
+    ),
+    texts = list(
+      "Surowe pliki leżą osobno i nikt ich nie edytuje. Obok zapisane są adresy i data pobrania.",
+      "Każda zmiana danych jest w skrypcie. Uruchomiony od nowa daje tę samą tabelę.",
+      "Słownik opisuje każdą kolumnę tabeli do analizy.",
+      "Braki są policzone i opisane razem z decyzją, co z nimi robicie.",
+      "Liczba dni po połączeniu się zgadza. Wynik 8 760 oznaczałby, że jedna z tabel miała wiersze godzinowe."
+    )
+  ),
+  lc_caption("Przykład B z rozdziału 6, uproszczony do jednego roku.")
 )
 
 # --- P7, Ryc. 3.1: drabina ogólności (schemat z przełącznikiem) ----------------
