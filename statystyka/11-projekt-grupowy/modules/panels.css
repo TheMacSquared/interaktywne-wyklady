@@ -124,21 +124,19 @@
 .pg-fit.is-jesien { stroke: var(--upwr-cat-terakota); } .pg-lab.is-jesien { fill: var(--upwr-cat-terakota); }
 .pg-lab.is-free-lab { fill: var(--upwr-ink); }
 
-/* P4a: dwie drogi do tematu */
-.pg-routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
-.pg-route { display: flex; flex-direction: column; gap: 8px; }
-.pg-route-h { font: 600 13px var(--upwr-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--pg-c); }
-.pg-route-nodes { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
-.pg-node { position: relative; display: flex; flex-direction: column; gap: 2px; background: var(--upwr-surface);
-  border-left: 5px solid var(--pg-c); border-radius: 0 8px 8px 0; padding: 8px 12px; }
-.pg-node:not(:last-child)::after { content: "↓"; position: absolute; left: 14px; bottom: -21px;
-  font-size: 16px; line-height: 1; color: var(--upwr-ink-subtle); }
-.pg-node-l { font: 600 12px var(--upwr-mono); color: var(--upwr-ink-subtle); }
-.pg-node-t { font-size: calc(15.5px * var(--lc-font-scale, 1)); line-height: 1.3; color: var(--upwr-ink); }
-.pg-goal { grid-column: 1 / -1; text-align: center; font-weight: 700; font-size: calc(17px * var(--lc-font-scale, 1));
-  color: var(--upwr-ink); padding: 12px 14px; border: 2px solid var(--upwr-accent); border-radius: 8px;
+/* P4a: dwie drogi do tematu, historie */
+.pg-story { display: grid; gap: 12px; }
+.pg-story-who { font: 600 13px var(--upwr-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--upwr-accent); }
+.pg-story-frames { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pg-story-f { display: flex; flex-direction: column; gap: 6px; background: var(--upwr-surface);
+  border: 1px solid var(--upwr-rule); border-top: 4px solid var(--upwr-cat-indygo); border-radius: 0 0 8px 8px; padding: 12px 14px; }
+.pg-story-f:last-child { border-top-color: var(--upwr-accent); }
+.pg-story-n { font: 600 13px var(--upwr-mono); color: var(--upwr-ink-subtle); }
+.pg-story-t { font-size: calc(16.5px * var(--lc-font-scale, 1)); line-height: 1.4; color: var(--upwr-ink); }
+.pg-story-moral { margin: 0; padding: 10px 14px; font-weight: 600; font-size: calc(17px * var(--lc-font-scale, 1));
+  color: var(--upwr-ink); border-left: 4px solid var(--upwr-accent);
   background: color-mix(in srgb, var(--upwr-accent) 8%, var(--upwr-surface)); }
-@media (max-width: 600px) { .pg-routes { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .pg-story-frames { grid-template-columns: 1fr; } }
 
 /* P6a: folder projektu */
 .pg-tree { list-style: none; margin: 0; padding: 12px 14px; display: grid; gap: 6px;

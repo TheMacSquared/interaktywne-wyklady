@@ -9,7 +9,7 @@
 #   pg_fig_defense   Ryc. 1.1  Obrona projektu                    kadr otwierający (P1)
 #   pg_fig_answers   Ryc. 2.1  Jedno pytanie, dwie odpowiedzi      kadry, powrót sceny (P3)
 #   pg_fig_topic     Ryc. 2.2  Pytania przed wyborem tematu        lista (P4)
-#   pg_fig_routes    Ryc. 2.3  Dwie drogi do tematu                schemat (P4a)
+#   pg_fig_routes    Ryc. 2.3  Dwie drogi do tematu                dwa slajdy z historiami (P4a)
 #   pg_fig_sources   Ryc. 2.4  Ile pracy dzieli źródło od analizy  zestawienie (P5)
 #   pg_fig_criteria  Ryc. 2.6  Cztery pytania o zbiór              karty (P6)
 #   pg_fig_prep      Ryc. 2.8  Folder projektu                     kadry (P6a)
@@ -163,32 +163,54 @@ pg_fig_topic <- figure_panel(label = "Ryc. 2.2", width_mode = "text",
   )
 )
 
-# --- P4a, Ryc. 2.3: dwie drogi do tematu (schemat) -----------------------------
+# --- P4a, Ryc. 2.3: dwie drogi do tematu (dwa slajdy z historiami) -----------
 
-.pg_route <- function(head, nodes, col) {
-  tags$div(class = "pg-route", style = paste0("--pg-c:", .pg_color(col), ";"),
-    tags$span(class = "pg-route-h", head),
-    tags$ol(class = "pg-route-nodes",
-      lapply(nodes, function(n) tags$li(class = "pg-node",
-        tags$span(class = "pg-node-l", n[1]),
-        tags$span(class = "pg-node-t", n[2]))))
+pg_routes_stories <- list(
+  pomysl = list(
+    who = "Grupa 2 · od pomysłu do danych",
+    frames = list(
+      c("Pomysł", "Kuba pochodzi z małego powiatu, w którym do specjalisty jeździ się godzinę. Grupa pyta: czy tam, gdzie lekarzy jest mniej, zdrowie mieszkańców jest gorsze?"),
+      c("Szukanie", "Liczbę lekarzy w powiatach znajdują szybko. Długość życia jest jednak podawana tylko dla województw, czyli dla szesnastu obserwacji."),
+      c("Zmiana miary", "Szukają miary zdrowia dostępnej dla powiatów i trafiają na współczynnik zgonów niemowląt. Pytanie się zawęża, ale zjawisko zostaje to samo."),
+      c("Wiedza o temacie", "Grupa od razu widzi problem: w miastach na prawach powiatu są szpitale, więc lekarzy jest tam więcej z innego powodu. Typ powiatu trafia do tabeli jako zmienna kontrolna.")
+    ),
+    moral = "Dane zmieniły pytanie, ale nie temat. Grupa wie, dlaczego każda zmienna jest w tabeli."
+  ),
+  dane = list(
+    who = "Grupa 5 · od danych do pytań",
+    frames = list(
+      c("Zbiór", "Ania gra w siatkówkę i cała grupa ogląda ligę. Znajdują zbiór wszystkich meczów z kilku sezonów: data, gospodarz, wynik w setach, frekwencja, faza rozgrywek."),
+      c("Pierwsze pytania", "Siadają nad tabelą. Czy gospodarze wygrywają częściej? Czy przy pełnej hali przewaga gospodarzy jest większa?"),
+      c("Wiedza z boiska", "Ania zauważa, że w fazie play-off mecze odbywają się co dwa, trzy dni. Z kolumny z datą liczą dni od poprzedniego meczu i pytają, czy zmęczona drużyna częściej przegrywa tie-breaki."),
+      c("Kolejne pytania", "Przy każdej zmiennej pojawia się nowy pomysł. Do karty projektu wybierają te pytania, o których potrafią dyskutować.")
+    ),
+    moral = "Pytania wyrosły z danych, ale to wiedza zespołu podpowiedziała te najciekawsze."
+  )
+)
+
+.pg_story <- function(st) {
+  tags$div(class = "pg-story",
+    tags$span(class = "pg-story-who", st$who),
+    tags$ol(class = "pg-story-frames",
+      lapply(seq_along(st$frames), function(i) {
+        fr <- st$frames[[i]]
+        tags$li(class = "pg-story-f",
+          tags$span(class = "pg-story-n", sprintf("%d · %s", i, fr[1])),
+          tags$span(class = "pg-story-t", fr[2]))
+      })),
+    tags$p(class = "pg-story-moral", st$moral)
   )
 }
 
 pg_fig_routes <- figure_panel(label = "Ryc. 2.3", width_mode = "text",
   title = "Dwie drogi do tematu",
-  tags$div(class = "pg-routes",
-    .pg_route("Od pytania do danych", list(
-      c("pomysł", "czy przy większej liczbie lekarzy ludzie żyją dłużej?"),
-      c("szukanie", "dane o powiatach: lekarze, długość życia"),
-      c("zbiór", "tabela, która odpowiada na pytanie")), "indygo"),
-    .pg_route("Od danych do pytania", list(
-      c("zbiór", "wyniki meczów ligi, którą oglądacie"),
-      c("przegląd", "zmienne: gospodarz, frekwencja, kartki, pogoda"),
-      c("pytania", "kolejne pomysły przy każdej zmiennej")), "szalwia"),
-    tags$div(class = "pg-goal", "Zjawisko, które zespół rozumie")
+  lc_toolbar(
+    lc_segmented("pg_routes", "Droga", choices = c(
+      "Od pomysłu do danych" = "pomysl",
+      "Od danych do pytań"   = "dane"), selected = "pomysl")
   ),
-  lc_caption("Kolejność kroków jest różna, cel ten sam.")
+  lc_variants("pg_routes", lapply(pg_routes_stories, .pg_story)),
+  lc_caption("Historie są wymyślone. Obie grupy kończą przy zjawisku, które rozumieją.")
 )
 
 # --- P5, Ryc. 2.4: ile pracy dzieli źródło od analizy (zestawienie) ------------
