@@ -75,7 +75,7 @@ pg_karta <- function(values, label = "Karta projektu") {
 pg_prompt <- function(text, label = "Polecenie") {
   tags$div(class = "pg-prompt",
     tags$div(class = "pg-prompt-l", label),
-    tags$pre(class = "lc-code-block pg-prompt-b", tags$code(text))
+    tags$pre(class = "lc-code-block pg-prompt-b", tags$code(text), .noWS = c("after-begin", "before-end"))
   )
 }
 

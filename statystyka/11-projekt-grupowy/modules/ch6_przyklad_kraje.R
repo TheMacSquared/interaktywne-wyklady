@@ -30,7 +30,7 @@ ch6_wb_wide <- data.frame(
                            "Europa i Azja Środkowa", "Ameryka Północna", "Europa i Azja Środkowa"),
   grupa_dochodowa      = c("wysoki", "wysoki", "niższy średni", "wysoki", "wysoki", "wyższy średni"),
   pkb_pc_ppp           = c(43270, 44690, 5340, 33840, 65120, 12150),
-  wydatki_zdrowie_pc   = c("3 310", "3 450", "210", "2 330", "10 920", "brak"),
+  wydatki_zdrowie_pc   = c("3310", "3450", "210", "2330", "10920", "brak"),
   ludnosc_miejska_proc = c(74.1, 81.4, 51.2, 60.0, 82.5, 58.3),
   woda_pitna_proc      = c(99.6, 99.9, 20.0, 99.2, 97.6, 81.0),
   stringsAsFactors = FALSE
