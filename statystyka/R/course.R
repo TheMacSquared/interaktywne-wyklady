@@ -34,7 +34,8 @@
     "regresja"                    = "regresja",
     "dobre-dane"                  = "dane",
     "case-studies"                = "case",
-    "projekt-badawczy"            = "projekt"
+    "projekt-badawczy"            = "projekt",
+    "projekt-grupowy"             = "projekt"
   ),
 
   # chapter_mode "single": rozdział wstawiany do strony przy wejściu.

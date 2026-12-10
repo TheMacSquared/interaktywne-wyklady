@@ -21,8 +21,9 @@ Student potrafi opisać dane, odczytać niepewność wyniku, wybrać podstawową
 | 08 | [Dobre dane](08-dobre-dane/) | Ocenić, czy dane odpowiadają na pytanie. |
 | 09 | [Case studies](09-case-studies/) | Prześledzić pełne analizy od pytania do wniosku: szkoły w Kalifornii (regresja), pingwiny (porównanie grup), Titanic (wynik 0/1). |
 | 10 | [Projekt badawczy](10-projekt-badawczy/) | Sformułować własne pytanie, zaplanować analizę i przedstawić wniosek. |
+| 11 | [Projekt grupowy](11-projekt-grupowy/) | Przygotować kartę projektu grupowego: temat, zbiór danych, pytania i hipotezy, wstępny plan analizy. |
 
-Numeracja porządkuje materiały, nie narzuca jedenastu osobnych spotkań. Przy ograniczonej liczbie godzin fragmenty „Dobrych danych” i „Projektu badawczego” można wplatać we wcześniejsze przykłady. Rozbudowane aplikacje są także materiałem do pracy własnej.
+Numeracja porządkuje materiały, nie narzuca dwunastu osobnych spotkań. Przy ograniczonej liczbie godzin fragmenty „Dobrych danych” i „Projektu badawczego” można wplatać we wcześniejsze przykłady. Rozbudowane aplikacje są także materiałem do pracy własnej.
 
 ## Jak używać na zajęciach
 
