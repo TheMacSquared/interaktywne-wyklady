@@ -17,7 +17,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
 
   lc_p("Zacznijmy od końca. Na ostatnich zajęciach każda grupa pokazuje
     wyniki i odpowiada na pytania prowadzącego. Jedno z takich pytań
-    dotyczy wymyślonego projektu o rowerach i pogodzie, do którego wrócimy
+    dotyczy wymyślonego projektu o zdrowiu i zamożności krajów, do którego wrócimy
     jeszcze kilka razy."),
 
   pg_fig_defense,

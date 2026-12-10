@@ -15,7 +15,7 @@
 #   pg_fig_prep      Ryc. 2.8  Folder projektu                     kadry (P6a)
 #   pg_fig_ladder    Ryc. 3.1  Drabina ogólności                   schemat z przełącznikiem (P7)
 #   pg_fig_plan      Ryc. 4.2  Od hipotezy do planu                kadry z wykresem (P9)
-#   pg_fig_season    Ryc. 6.3  Temperatura, pora roku, kalendarz   kadry z wykresem (P14)
+#   pg_fig_countries Ryc. 6.3  Zamożność a długość życia          kadry z wykresem (P14)
 
 # --- Wspólne klocki ------------------------------------------------------------
 # Kolor panelu: nazwa z palety kategorii (szalwia, indygo…), „accent” albo kolor CSS.
@@ -45,7 +45,8 @@ pg_cards <- function(cards, cols = length(cards)) {
 # Wykres rozrzutu jako SVG. pts: data.frame(x, y, cls); lines: lista list(x1, y1, x2, y2, cls);
 # labels: lista list(x, y, text, cls, anchor). Współrzędne danych przeliczane na piksele.
 pg_scatter_svg <- function(pts, xlim, ylim, xticks, yticks, xlab, ylab, aria,
-                           lines = list(), labels = list(), r = 4.2) {
+                           lines = list(), labels = list(), r = 4.2, xlabels = NULL) {
+  if (is.null(xlabels)) xlabels <- sub("^-", "−", trimws(format(xticks, big.mark = " ")))
   W <- 640; H <- 330; L <- 64; R <- 18; T <- 18; B <- 52
   sx <- function(x) L + (x - xlim[1]) / diff(xlim) * (W - L - R)
   sy <- function(y) H - B - (y - ylim[1]) / diff(ylim) * (H - T - B)
@@ -53,7 +54,7 @@ pg_scatter_svg <- function(pts, xlim, ylim, xticks, yticks, xlab, ylab, aria,
     sprintf('<line class="pg-ax" x1="%d" x2="%d" y1="%d" y2="%d"/>', L, W - R, H - B, H - B),
     sprintf('<line class="pg-ax" x1="%d" x2="%d" y1="%d" y2="%d"/>', L, L, T, H - B),
     sprintf('<line class="pg-grid" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/>', L, W - R, sy(yticks), sy(yticks)),
-    sprintf('<text class="pg-tick" x="%.1f" y="%d" text-anchor="middle">%s</text>', sx(xticks), H - B + 20, sub("^-", "−", trimws(format(xticks, big.mark = " ")))),
+    sprintf('<text class="pg-tick" x="%.1f" y="%d" text-anchor="middle">%s</text>', sx(xticks), H - B + 20, xlabels),
     sprintf('<text class="pg-tick" x="%d" y="%.1f" text-anchor="end">%s</text>', L - 8, sy(yticks) + 5, sub("^-", "−", trimws(format(yticks, big.mark = " ")))),
     sprintf('<text class="pg-axlab" x="%.1f" y="%d" text-anchor="middle">%s</text>', (L + W - R) / 2, H - 8, xlab),
     sprintf('<text class="pg-axlab" x="%d" y="%d" text-anchor="start">%s</text>', L + 6, T + 12, ylab)
@@ -78,16 +79,16 @@ pg_scatter_svg <- function(pts, xlim, ylim, xticks, yticks, xlab, ylab, aria,
 .pg_defense_slide <- function() {
   tags$div(class = "pg-slide",
     tags$span(class = "pg-slide-k", "Slajd 7 · grupa 3"),
-    tags$span(class = "pg-slide-t", "Dni z opadem: o ile mniej przejazdów?"),
+    tags$span(class = "pg-slide-t", "Wydatki na zdrowie a długość życia"),
     tags$div(class = "pg-bars",
       tags$div(class = "pg-bar-row",
-        tags$span(class = "pg-bar-l", "dni robocze"),
-        tags$span(class = "pg-bar", tags$i(style = "width:34%;")),
-        tags$span(class = "pg-bar-v", "−17%")),
+        tags$span(class = "pg-bar-l", "niskie wydatki"),
+        tags$span(class = "pg-bar", tags$i(style = "width:62%;")),
+        tags$span(class = "pg-bar-v", "69 lat")),
       tags$div(class = "pg-bar-row is-hi",
-        tags$span(class = "pg-bar-l", "weekendy"),
-        tags$span(class = "pg-bar", tags$i(style = "width:76%;")),
-        tags$span(class = "pg-bar-v", "−38%"))
+        tags$span(class = "pg-bar-l", "wysokie wydatki"),
+        tags$span(class = "pg-bar", tags$i(style = "width:80%;")),
+        tags$span(class = "pg-bar-v", "78 lat"))
     ),
     tags$span(class = "pg-slide-s", "test Manna-Whitneya, p < 0.01")
   )
@@ -99,7 +100,7 @@ pg_scatter_svg <- function(pts, xlim, ylim, xticks, yticks, xlab, ylab, aria,
     tags$span(class = "pg-bubble-t", text))
 }
 
-pg_defense_question <- "„Dlaczego w weekendy deszcz zniechęca bardziej niż we wtorek?”"
+pg_defense_question <- "„Czy to zasługa wydatków na zdrowie, czy po prostu zamożności tych krajów?”"
 
 pg_fig_defense <- figure_panel(label = "Ryc. 1.1", width_mode = "text",
   title = "Ostatnie zajęcia: obrona projektu",
@@ -123,14 +124,14 @@ pg_fig_answers <- figure_panel(label = "Ryc. 2.1", width_mode = "text",
           .pg_bubble("Grupa A", "„Tak wyszło w danych. Różnica jest istotna, p < 0.01.”", "is-a"),
           tags$span(class = "pg-ans-tag pg-f4", "powtarza wynik")),
         tags$div(class = "pg-ans-col pg-f3",
-          .pg_bubble("Grupa B", "„W tygodniu rower to dojazd do pracy: jedzie się mimo deszczu. W weekend jedzie się dla przyjemności, a deszcz ją odbiera. Sprawdzilibyśmy to na licznikach przy trasach rekreacyjnych.”", "is-b"),
+          .pg_bubble("Grupa B", "„Bogatsze kraje więcej wydają na zdrowie, ale mają też czystą wodę, lepsze odżywianie i edukację. Porównalibyśmy kraje o podobnym PKB: zobaczymy, ile różnicy zostaje dla samych wydatków.”", "is-b"),
           tags$span(class = "pg-ans-tag pg-f4", "wyjaśnia, proponuje następny krok"))
       )
     ),
     texts = list(
       "Pytanie z obrony z rozdziału 1. Obie grupy policzyły to samo i dostały ten sam wynik.",
       "Grupa A wybrała zbiór, bo nadawał się do analizy. Odpowiada tym, co już jest na slajdzie.",
-      "Grupa B jeździ na rowerach. Zna zjawisko, więc ma mechanizm, alternatywę i pomysł na sprawdzenie.",
+      "Grupa B interesuje się zdrowiem publicznym. Zna zjawisko, więc widzi alternatywne wyjaśnienie i ma pomysł, jak je sprawdzić.",
       "Różnicy nie zrobił test ani zbiór, tylko zrozumienie tematu."
     )
   )
@@ -336,26 +337,26 @@ pg_fig_prep <- figure_panel(label = "Ryc. 2.8", width_mode = "text",
   lc_step_widget("pg_prep",
     steps = c("Surowe pliki", "Skrypt", "Słownik", "Braki", "Liczba wierszy"),
     body = tags$ul(class = "pg-tree",
-      .pg_file("projekt-rowery/"),
+      .pg_file("projekt-kraje/"),
       .pg_file("dane_surowe/", depth = 1),
-      .pg_file("liczniki_2023.csv", "bez zmian", depth = 2),
-      .pg_file("pogoda_imgw_2023.csv", "bez zmian", depth = 2),
+      .pg_file("wdi_bank_swiatowy.csv", "bez zmian", depth = 2),
+      .pg_file("who_dlugosc_zycia.csv", "bez zmian", depth = 2),
       .pg_file("ZRODLA.txt", "adresy, data pobrania", depth = 2),
       .pg_file("przygotowanie.R", "łączenie, nazwy, nowe zmienne", depth = 1, cls = "pg-f2"),
-      .pg_file("dzien.csv", "tabela do analizy: 365 wierszy", depth = 1, cls = "pg-f2"),
+      .pg_file("kraje_2019.csv", "tabela do analizy: wiersz to kraj", depth = 1, cls = "pg-f2"),
       .pg_file("slownik_zmiennych.csv", "nazwa, opis, typ, jednostka, źródło", depth = 1, cls = "pg-f3"),
-      .pg_file("braki.txt", "przejazdy: 12 dni bez danych (awaria licznika), pomijamy", depth = 1, cls = "pg-f4"),
-      .pg_file("kontrola.txt", "przed połączeniem 365 dni, po połączeniu 365", depth = 1, cls = "pg-f5")
+      .pg_file("braki.txt", "wydatki na zdrowie: 9 krajów bez danych, zostają jako braki", depth = 1, cls = "pg-f4"),
+      .pg_file("kontrola.txt", "liczba krajów przed połączeniem i po nim, lista niedopasowanych", depth = 1, cls = "pg-f5")
     ),
     texts = list(
       "Surowe pliki leżą osobno i nikt ich nie edytuje. Obok zapisane są adresy i data pobrania.",
       "Każda zmiana danych jest w skrypcie. Uruchomiony od nowa daje tę samą tabelę.",
       "Słownik opisuje każdą kolumnę tabeli do analizy.",
       "Braki są policzone i opisane razem z decyzją, co z nimi robicie.",
-      "Liczba dni po połączeniu się zgadza. Wynik 8 760 oznaczałby, że jedna z tabel miała wiersze godzinowe."
+      "Liczba krajów po połączeniu się zgadza, a kraje bez dopasowania są wypisane z nazwy. Trzy razy więcej wierszy oznaczałoby, że w danych WHO zostały osobne wiersze dla płci."
     )
   ),
-  lc_caption("Przykład B z rozdziału 6, uproszczony do jednego roku.")
+  lc_caption("Przykład B z rozdziału 6.")
 )
 
 # --- P7, Ryc. 3.1: drabina ogólności (schemat z przełącznikiem) ----------------
@@ -364,10 +365,10 @@ pg_ladder_levels <- c("Obszar badawczy", "Cel badania", "Pytanie badawcze", "Hip
 pg_ladder_steps  <- c("+ zjawisko", "+ zmienne i porównanie", "+ oczekiwany wynik")
 
 pg_ladder_examples <- list(
-  rowery = c("Transport w mieście",
-             "Jak pogoda wiąże się z ruchem rowerowym",
-             "Czy w dni z opadem jest mniej przejazdów?",
-             "W dni z opadem przejazdów jest mniej niż w dni bez opadu"),
+  kraje = c("Zdrowie na świecie",
+            "Jak zamożność kraju wiąże się z długością życia",
+            "Czy w krajach o wyższym PKB na mieszkańca ludzie żyją dłużej?",
+            "W krajach o wyższym PKB na mieszkańca oczekiwana długość życia jest wyższa"),
   muzyka = c("Muzyka w serwisach strumieniowych",
              "Jakie cechy utworu współwystępują z popularnością",
              "Czy utwory z oznaczeniem explicit różnią się popularnością?",
@@ -391,8 +392,8 @@ pg_ladder_examples <- list(
 pg_fig_ladder <- figure_panel(label = "Ryc. 3.1", width_mode = "text",
   title = "Drabina ogólności",
   lc_toolbar(
-    lc_segmented("pg_ladder", "Przykład", choices = c("Rowery" = "rowery", "Muzyka" = "muzyka"),
-                 selected = "rowery")
+    lc_segmented("pg_ladder", "Przykład", choices = c("Kraje" = "kraje", "Muzyka" = "muzyka"),
+                 selected = "kraje")
   ),
   lc_variants("pg_ladder", lapply(pg_ladder_examples, .pg_ladder)),
   lc_caption("Każdy szczebel w dół dokłada jedną decyzję. Do analizy potrzebne są dwa najniższe.")
@@ -466,67 +467,59 @@ pg_fig_plan <- figure_panel(label = "Ryc. 4.2", width_mode = "text",
   )
 )
 
-# --- P14, Ryc. 6.4: temperatura, pora roku, kalendarz (kadry) ----------------
+# --- P14, Ryc. 6.3: kraj jako jednostka obserwacji (kadry z wykresem) --------
 
-# Dane wymyślone: 1096 dni (2022–2024). Liczba przejazdów zależy głównie od pory
-# roku (długość dnia, wakacje), słabo od temperatury w obrębie pory roku
-# i wyraźnie od tego, czy dzień jest wolny.
-pg_season_data <- local({
-  set.seed(2024)
-  days <- seq(as.Date("2022-01-01"), as.Date("2024-12-31"), by = "day")
-  doy <- as.integer(format(days, "%j"))
-  m <- as.integer(format(days, "%m"))
-  season <- c("zima", "zima", "wiosna", "wiosna", "wiosna", "lato", "lato", "lato",
-              "jesień", "jesień", "jesień", "zima")[m]
-  wave <- -cos(2 * pi * (doy - 15) / 365)
-  temp <- 8.5 + 10 * wave + rnorm(length(days), 0, 3.2)
-  season_level <- c(zima = 2200, wiosna = 5200, lato = 7400, `jesień` = 4300)[season]
-  wd <- as.integer(format(days, "%u"))
-  free <- wd >= 6
-  temp_dev <- temp - stats::ave(temp, season)
-  rides <- season_level + 55 * temp_dev - ifelse(free, 1600, 0) + rnorm(length(days), 0, 650)
-  data.frame(temp = temp, rides = pmax(rides, 200), season = season, free = free)
+# Dane wymyślone: 185 krajów. Długość życia rośnie z logarytmem PKB na mieszkańca;
+# liczba ludności bardzo zróżnicowana (dwa kraje powyżej miliarda).
+pg_countries_data <- local({
+  set.seed(1911)
+  n <- 185
+  lg <- pmin(pmax(rnorm(n, 4.05, 0.48), 2.95), 5.05)
+  life <- pmin(pmax(55 + 13 * (lg - 2.9) + rnorm(n, 0, 3), 50), 85.5)
+  pop <- pmin(pmax(exp(rnorm(n, 2.3, 1.7)), 0.05), 330)
+  pop[order(-lg)[c(60, 110)]] <- c(1400, 1370)
+  data.frame(gdp = 10^lg, lg = lg, life = life, pop = pop)
 })
 
-pg_season_r <- with(pg_season_data, c(
-  all = stats::cor(temp, rides),
-  within = mean(vapply(split(seq_along(temp), season),
-    function(i) stats::cor(temp[i], rides[i]), numeric(1)))))
+pg_countries_r <- with(pg_countries_data, c(
+  raw = stats::cor(gdp, life), log = stats::cor(lg, life)))
 
-.pg_season_svg <- function() {
-  d <- pg_season_data
-  key <- c(zima = "zima", wiosna = "wiosna", lato = "lato", `jesień` = "jesien")
-  pts <- data.frame(x = d$temp, y = d$rides,
-    cls = paste0("is-", key[d$season], ifelse(d$free, " is-free", "")))
-  fits <- lapply(names(key), function(s) {
-    i <- d$season == s
-    .pg_fit_line(d$temp[i], d$rides[i], paste0("is-", key[[s]], " pg-f2"),
-                 xr = stats::quantile(d$temp[i], c(0.05, 0.95)))
-  })
-  pg_scatter_svg(pts, xlim = c(-12, 30), ylim = c(0, 11000), xticks = seq(-10, 30, 10),
-    yticks = seq(0, 10000, 2500), xlab = "średnia temperatura dnia (°C)", ylab = "przejazdy w ciągu dnia",
-    aria = "Wykres rozrzutu 1096 dni: temperatura i liczba przejazdów; w całym zbiorze silny związek dodatni, w obrębie pór roku słaby; dni wolne leżą niżej",
-    lines = c(list(.pg_fit_line(d$temp, d$rides, "is-all pg-f1only")), fits),
-    labels = list(
-      list(x = -11, y = 10300, text = "zima", cls = "is-zima pg-f2"),
-      list(x = -4, y = 10300, text = "wiosna", cls = "is-wiosna pg-f2"),
-      list(x = 5, y = 10300, text = "lato", cls = "is-lato pg-f2"),
-      list(x = 12, y = 10300, text = "jesień", cls = "is-jesien pg-f2"),
-      list(x = 20, y = 10300, text = "○ dzień wolny", cls = "is-free-lab pg-f3")),
-    r = 3)
+.pg_countries_svg <- function(mode) {
+  d <- pg_countries_data
+  common <- list(ylim = c(48, 88), yticks = seq(50, 85, 5), ylab = "oczekiwana długość życia (lata)")
+  if (mode == "raw") {
+    pg_scatter_svg(data.frame(x = d$gdp, y = d$life, cls = ""), xlim = c(0, 115000),
+      ylim = common$ylim, xticks = seq(0, 100000, 25000), yticks = common$yticks,
+      xlab = "PKB na mieszkańca (dolary)", ylab = common$ylab,
+      aria = "Wykres rozrzutu 185 krajów: długość życia szybko rośnie przy niskim PKB i wypłaszcza się przy wysokim")
+  } else {
+    r <- if (mode == "pop") 2.2 + 2.4 * sqrt(d$pop) / 3 else 4.2
+    pts <- data.frame(x = d$lg, y = d$life, cls = if (mode == "pop") "is-pop" else "")
+    if (mode == "pop") pts <- pts[order(-d$pop), ]
+    pg_scatter_svg(pts, xlim = c(2.85, 5.15), ylim = common$ylim, xticks = 3:5,
+      xlabels = c("1 000", "10 000", "100 000"), yticks = common$yticks,
+      xlab = "PKB na mieszkańca (dolary, skala logarytmiczna)", ylab = common$ylab,
+      aria = if (mode == "pop") "Ten sam wykres, wielkość punktu to liczba ludności kraju"
+             else "Ten sam wykres z PKB na skali logarytmicznej: punkty układają się wzdłuż prostej",
+      lines = if (mode == "log") list(.pg_fit_line(d$lg, d$life, "is-all")) else list(),
+      r = if (mode == "pop") r[order(-d$pop)] else r)
+  }
 }
 
-pg_fig_season <- figure_panel(label = "Ryc. 6.3", width_mode = "text",
-  title = "Temperatura a przejazdy: cały zbiór, pory roku, dni wolne",
-  lc_step_widget("pg_season",
-    steps = c("Cały zbiór", "Pory roku", "Dni wolne"),
-    body = tags$div(class = "pg-season", .pg_season_svg()),
+pg_fig_countries <- figure_panel(label = "Ryc. 6.3", width_mode = "text",
+  title = "Zamożność a długość życia w 185 krajach",
+  lc_step_widget("pg_countries",
+    steps = c("Cały zbiór", "Skala logarytmiczna", "Liczba ludności"),
+    body = tags$div(class = "pg-cstack",
+      tags$div(class = "pg-s1", .pg_countries_svg("raw")),
+      tags$div(class = "pg-s2", .pg_countries_svg("log")),
+      tags$div(class = "pg-s3", .pg_countries_svg("pop"))),
     texts = list(
-      sprintf("1096 dni w jednej chmurze: im cieplej, tym więcej przejazdów, r = %s. Dane są wymyślone.",
-              lc_fmt(pg_season_r[["all"]], 2)),
-      sprintf("Te same dni w kolorach pór roku. W obrębie jednej pory roku związek jest dużo słabszy, średnio r = %s: większość związku to sezonowość.",
-              lc_fmt(pg_season_r[["within"]], 2)),
-      "Puste kółka to dni wolne. Leżą niżej przy każdej temperaturze, więc kalendarz trzeba uwzględnić tak samo jak porę roku."
+      sprintf("Każdy punkt to kraj. Długość życia szybko rośnie przy niskim PKB i wypłaszcza się przy wysokim: związek jest silny, ale nie liniowy, r = %s. Dane są wymyślone.",
+              lc_fmt(pg_countries_r[["raw"]], 2)),
+      sprintf("Na skali logarytmicznej każda kreska oznacza dziesięć razy wyższy PKB. Ten sam związek układa się wzdłuż prostej, r = %s. Przy zmiennych dochodowych logarytm często upraszcza opis.",
+              lc_fmt(pg_countries_r[["log"]], 2)),
+      "Wielkość punktu to liczba ludności. W analizie na poziomie krajów każdy kraj liczy się tak samo, niezależnie od liczby mieszkańców, a wnioski dotyczą krajów, nie pojedynczych osób."
     )
   )
 )

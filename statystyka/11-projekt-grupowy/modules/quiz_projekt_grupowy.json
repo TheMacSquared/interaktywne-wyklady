@@ -54,16 +54,16 @@
     },
     {
       "id": 5,
-      "scenario": "Grupa porównuje liczbę przejazdów rowerowych w dni ciepłe i chłodne na danych z całego roku.",
+      "scenario": "Grupa sprawdza na danych o krajach, czy wyższe wydatki na zdrowie wiążą się z dłuższym życiem.",
       "question": "Jaka zmienna najbardziej zakłóca to porównanie?",
       "options": [
-        "Numer licznika.",
-        "Pora roku.",
-        "Nazwa stacji pogodowej.",
+        "Kod ISO kraju.",
+        "PKB na mieszkańca.",
+        "Nazwa kraju w danych WHO.",
         "Rok pobrania danych."
       ],
       "correct": 2,
-      "explanation": "Pora roku wiąże się z temperaturą i z liczbą przejazdów (długość dnia, wakacje). Porównanie trzeba prowadzić w obrębie miesięcy albo uwzględnić miesiąc w modelu."
+      "explanation": "Bogatsze kraje więcej wydają na zdrowie i z wielu innych powodów żyją dłużej. Porównanie trzeba prowadzić w obrębie grup dochodowych albo z PKB jako zmienną kontrolną."
     },
     {
       "id": 6,

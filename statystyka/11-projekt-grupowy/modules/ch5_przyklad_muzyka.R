@@ -239,7 +239,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Przykład A: popularno
       (wykład 07).")
   ),
 
-  lc_chapter_next("06", "Łączenie źródeł danych, agregacja i sezonowość",
+  lc_chapter_next("06", "Łączenie źródeł danych, klucz i jednostka obserwacji",
     "Drugi przykład: projekt, który sam buduje zbiór z dwóch źródeł.",
     "ch6")
 ))

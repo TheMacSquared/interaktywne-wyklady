@@ -48,7 +48,7 @@ source(file.path(app_dir, "modules", "ch2_zrodla.R"),         local = TRUE)
 source(file.path(app_dir, "modules", "ch3_hipotezy.R"),       local = TRUE)
 source(file.path(app_dir, "modules", "ch4_plan.R"),           local = TRUE)
 source(file.path(app_dir, "modules", "ch5_przyklad_muzyka.R"), local = TRUE)
-source(file.path(app_dir, "modules", "ch6_przyklad_rowery.R"), local = TRUE)
+source(file.path(app_dir, "modules", "ch6_przyklad_kraje.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch7_model_jezykowy.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch8_quiz.R"),           local = TRUE)
 
