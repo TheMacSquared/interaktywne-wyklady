@@ -63,7 +63,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
       jednostka    = "Co jest jednym wierszem tabeli i ile jest wierszy po przygotowaniu danych.",
       zmienne      = "Zmienne potrzebne do hipotez, z typem (wykład 01) i jednostką pomiaru.",
       pytania      = "Pytania podporządkowane celowi; ich liczba zależy od tematu i od tego, co zespół zauważy w danych.",
-      hipotezy     = "Do każdego pytania przypuszczenie, jakiego wyniku się spodziewacie, zapisane zwykłym zdaniem; wystarczy, że wskazuje konkretne zmienne.",
+      hipotezy     = "Do każdego pytania badawczego hipotezy, które planujecie sprawdzić, by móc odpowiedzieć na to pytanie; wystarczy zwykłe zdanie, które wskazuje konkretne zmienne.",
       plan         = "Dla każdej hipotezy: które zmienne zestawiamy, co z czym porównujemy i jakim wykresem to pokażemy.",
       ograniczenia = "Czego dane nie mierzą, jakie są braki i alternatywne wyjaśnienia."
     ))
