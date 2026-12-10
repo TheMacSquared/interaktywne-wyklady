@@ -206,7 +206,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
 
   tags$ol(
     tags$li(b_("Pochodzenie."), " Kto zebrał dane, kiedy i w jaki sposób? Czy jest opis zmiennych z jednostkami?"),
-    tags$li(b_("Jednostka obserwacji."), " Co jest jednym wierszem: osoba, gmina, mecz, dzień, utwór? Czy każdy obiekt występuje raz?"),
+    tags$li(b_("Jednostka obserwacji."), " Co jest jednym wierszem: osoba, gmina, mecz, pies, kurs? Czy każdy obiekt występuje raz?"),
     tags$li(b_("Liczba obserwacji."), " Czy wierszy jest dość, by porównywać grupy? Orientacyjnie co najmniej sto, a w każdej porównywanej grupie co najmniej kilkadziesiąt."),
     tags$li(b_("Zmienne."), " Czy są zmienne ilościowe i jakościowe, a wśród nich takie, które mogą pełnić rolę zmiennych kontrolnych?"),
     tags$li(b_("Zgodność z pytaniem."), " Czy zmienne mierzą to, o co pytamy, czy tylko coś podobnego?"),

@@ -117,6 +117,12 @@
 .lc-stepper:not([data-lc-step="1"]) .pg-s1,
 .lc-stepper:not([data-lc-step="2"]) .pg-s2,
 .lc-stepper:not([data-lc-step="3"]) .pg-s3 { opacity: 0; visibility: hidden; }
+.pg-pt.is-hi { fill: var(--upwr-cat-bursztyn); fill-opacity: .7; }
+.pg-pt.is-lo { fill: var(--upwr-cat-niebo); fill-opacity: .7; }
+.pg-fit.is-hi { stroke: var(--upwr-cat-bursztyn); } .pg-lab.is-hi { fill: var(--upwr-cat-bursztyn); }
+.pg-fit.is-lo { stroke: var(--upwr-cat-niebo); }    .pg-lab.is-lo { fill: var(--upwr-cat-niebo); }
+.pg-pt.is-dim { fill-opacity: .15; }
+.pg-pt.is-grp { fill: var(--upwr-accent); fill-opacity: 1; stroke: var(--upwr-surface); stroke-width: 1; }
 .pg-pt.is-pop { fill: var(--upwr-cat-niebo); fill-opacity: .45; stroke: var(--upwr-surface); stroke-width: .8; }
 
 /* P4a: dwie drogi do tematu, historie */

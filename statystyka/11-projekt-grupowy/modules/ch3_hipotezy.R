@@ -100,10 +100,10 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
           "Powiaty z większą liczbą lekarzy na 10 tys. mieszkańców mają niższy współczynnik zgonów niemowląt."
         ),
         przyklad_b = c(
-          "Muzyka w serwisach strumieniowych.",
-          "Ustalić, jakie cechy utworu współwystępują z jego bieżącą popularnością.",
-          "Czy utwory z oznaczeniem treści dla dorosłych różnią się popularnością od pozostałych?",
-          "Utwory z oznaczeniem treści dla dorosłych mają wyższą medianę popularności niż pozostałe."
+          "Adopcje zwierząt ze schronisk.",
+          "Ustalić, jakie cechy psa i jego ogłoszenia współwystępują z czasem oczekiwania na adopcję.",
+          "Czy psy, które w ogłoszeniu mają więcej zdjęć, czekają na adopcję krócej?",
+          "Psy z większą liczbą zdjęć w ogłoszeniu mają krótszy czas do adopcji."
         ),
         stringsAsFactors = FALSE
       ),
@@ -111,7 +111,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
         lc_col("poziom", "Poziom", "row"),
         lc_col("funkcja", "Funkcja w karcie", "text"),
         lc_col("przyklad_a", "Przykład: zdrowie", "text"),
-        lc_col("przyklad_b", "Przykład: muzyka", "text")
+        lc_col("przyklad_b", "Przykład: schronisko", "text")
       ),
       narrow = "cards", prose = TRUE, label = "Cztery poziomy ogólności"
     )

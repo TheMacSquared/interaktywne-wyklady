@@ -15,7 +15,7 @@
 #   pg_fig_prep      Ryc. 2.8  Folder projektu                     kadry (P6a)
 #   pg_fig_ladder    Ryc. 3.1  Drabina ogólności                   schemat z przełącznikiem (P7)
 #   pg_fig_plan      Ryc. 4.2  Od hipotezy do planu                kadry z wykresem (P9)
-#   pg_fig_countries Ryc. 6.3  Zamożność a długość życia          kadry z wykresem (P14)
+#   pg_fig_courses   Ryc. 6.3  Obecność a wynik końcowy           kadry z wykresem (P14)
 
 # --- Wspólne klocki ------------------------------------------------------------
 # Kolor panelu: nazwa z palety kategorii (szalwia, indygo…), „accent” albo kolor CSS.
@@ -79,18 +79,18 @@ pg_scatter_svg <- function(pts, xlim, ylim, xticks, yticks, xlab, ylab, aria,
 .pg_defense_slide <- function() {
   tags$div(class = "pg-slide",
     tags$span(class = "pg-slide-k", "Slajd 7 · grupa 3"),
-    tags$span(class = "pg-slide-t", "Wydatki na zdrowie a długość życia"),
+    tags$span(class = "pg-slide-t", "Tryb kursu a ukończenie kursu"),
     tags$div(class = "pg-bars",
       tags$div(class = "pg-bar-row",
-        tags$span(class = "pg-bar-l", "niskie wydatki"),
+        tags$span(class = "pg-bar-l", "online"),
         tags$span(class = "pg-bar", tags$i(style = "width:62%;")),
-        tags$span(class = "pg-bar-v", "69 lat")),
+        tags$span(class = "pg-bar-v", "62%")),
       tags$div(class = "pg-bar-row is-hi",
-        tags$span(class = "pg-bar-l", "wysokie wydatki"),
-        tags$span(class = "pg-bar", tags$i(style = "width:80%;")),
-        tags$span(class = "pg-bar-v", "78 lat"))
+        tags$span(class = "pg-bar-l", "stacjonarne"),
+        tags$span(class = "pg-bar", tags$i(style = "width:81%;")),
+        tags$span(class = "pg-bar-v", "81%"))
     ),
-    tags$span(class = "pg-slide-s", "test Manna-Whitneya, p < 0.01")
+    tags$span(class = "pg-slide-s", "odsetek osób, które ukończyły kurs; test chi-kwadrat, p < 0.01")
   )
 }
 
@@ -100,7 +100,7 @@ pg_scatter_svg <- function(pts, xlim, ylim, xticks, yticks, xlab, ylab, aria,
     tags$span(class = "pg-bubble-t", text))
 }
 
-pg_defense_question <- "„Czy to zasługa wydatków na zdrowie, czy po prostu zamożności tych krajów?”"
+pg_defense_question <- "„Czy to wina trybu online, czy tego, kto wybiera kursy online?”"
 
 pg_fig_defense <- figure_panel(label = "Ryc. 1.1", width_mode = "text",
   title = "Ostatnie zajęcia: obrona projektu",
@@ -124,14 +124,14 @@ pg_fig_answers <- figure_panel(label = "Ryc. 2.1", width_mode = "text",
           .pg_bubble("Grupa A", "„Tak wyszło w danych. Różnica jest istotna, p < 0.01.”", "is-a"),
           tags$span(class = "pg-ans-tag pg-f4", "powtarza wynik")),
         tags$div(class = "pg-ans-col pg-f3",
-          .pg_bubble("Grupa B", "„Bogatsze kraje więcej wydają na zdrowie, ale mają też czystą wodę, lepsze odżywianie i edukację. Porównalibyśmy kraje o podobnym PKB: zobaczymy, ile różnicy zostaje dla samych wydatków.”", "is-b"),
+          .pg_bubble("Grupa B", "„Online częściej zapisują się osoby pracujące, które mają mniej czasu. Porównalibyśmy osoby z tym samym celem nauki i podobnym testem wstępnym: zobaczymy, ile różnicy zostaje dla samego trybu.”", "is-b"),
           tags$span(class = "pg-ans-tag pg-f4", "wyjaśnia, proponuje następny krok"))
       )
     ),
     texts = list(
       "Pytanie z obrony z rozdziału 1. Obie grupy policzyły to samo i dostały ten sam wynik.",
       "Grupa A wybrała zbiór, bo nadawał się do analizy. Odpowiada tym, co już jest na slajdzie.",
-      "Grupa B interesuje się zdrowiem publicznym. Zna zjawisko, więc widzi alternatywne wyjaśnienie i ma pomysł, jak je sprawdzić.",
+      "Grupa B sama uczy się języków na kursach. Zna zjawisko, więc widzi alternatywne wyjaśnienie i ma pomysł, jak je sprawdzić.",
       "Różnicy nie zrobił test ani zbiór, tylko zrozumienie tematu."
     )
   )
@@ -312,9 +312,9 @@ pg_criteria_cards <- list(
   list(head = "Skąd jest?", q = "kto zebrał, jak, na jakiej licencji",
        ex = "zbiór bez opisu: nie wiadomo", color = "indygo"),
   list(head = "Co jest wierszem?", q = "jednostka obserwacji, liczba wierszy",
-       ex = "utwór czy utwór w gatunku?", color = "niebo"),
+       ex = "kursant czy kurs?", color = "niebo"),
   list(head = "Czy mierzy to, o co pytam?", q = "zmienne i ich definicje",
-       ex = "popularność ≠ liczba odtworzeń", color = "szalwia"),
+       ex = "dni w schronisku ≠ czas do adopcji", color = "szalwia"),
   list(head = "Ile pracy?", q = "droga do jednej tabeli",
        ex = "12 tabel GUS z różnych lat", color = "terakota")
 )
@@ -337,23 +337,23 @@ pg_fig_prep <- figure_panel(label = "Ryc. 2.8", width_mode = "text",
   lc_step_widget("pg_prep",
     steps = c("Surowe pliki", "Skrypt", "Słownik", "Braki", "Liczba wierszy"),
     body = tags$ul(class = "pg-tree",
-      .pg_file("projekt-kraje/"),
+      .pg_file("projekt-kursy/"),
       .pg_file("dane_surowe/", depth = 1),
-      .pg_file("wdi_bank_swiatowy.csv", "bez zmian", depth = 2),
-      .pg_file("who_dlugosc_zycia.csv", "bez zmian", depth = 2),
-      .pg_file("ZRODLA.txt", "adresy, data pobrania", depth = 2),
+      .pg_file("kursanci.csv", "bez zmian", depth = 2),
+      .pg_file("kursy.csv", "bez zmian", depth = 2),
+      .pg_file("ZRODLA.txt", "od kogo i kiedy, zgoda na wykorzystanie", depth = 2),
       .pg_file("przygotowanie.R", "łączenie, nazwy, nowe zmienne", depth = 1, cls = "pg-f2"),
-      .pg_file("kraje_2019.csv", "tabela do analizy: wiersz to kraj", depth = 1, cls = "pg-f2"),
+      .pg_file("kursanci_kursy.csv", "tabela do analizy: wiersz to kursant", depth = 1, cls = "pg-f2"),
       .pg_file("slownik_zmiennych.csv", "nazwa, opis, typ, jednostka, źródło", depth = 1, cls = "pg-f3"),
-      .pg_file("braki.txt", "wydatki na zdrowie: 9 krajów bez danych, zostają jako braki", depth = 1, cls = "pg-f4"),
-      .pg_file("kontrola.txt", "liczba krajów przed połączeniem i po nim, lista niedopasowanych", depth = 1, cls = "pg-f5")
+      .pg_file("braki.txt", "test końcowy: brak u osób, które zrezygnowały; zostają", depth = 1, cls = "pg-f4"),
+      .pg_file("kontrola.txt", "liczba kursantów przed połączeniem i po nim, lista niedopasowanych", depth = 1, cls = "pg-f5")
     ),
     texts = list(
       "Surowe pliki leżą osobno i nikt ich nie edytuje. Obok zapisane są adresy i data pobrania.",
       "Każda zmiana danych jest w skrypcie. Uruchomiony od nowa daje tę samą tabelę.",
       "Słownik opisuje każdą kolumnę tabeli do analizy.",
       "Braki są policzone i opisane razem z decyzją, co z nimi robicie.",
-      "Liczba krajów po połączeniu się zgadza, a kraje bez dopasowania są wypisane z nazwy. Trzy razy więcej wierszy oznaczałoby, że w danych WHO zostały osobne wiersze dla płci."
+      "Liczba kursantów po połączeniu się zgadza, a osoby bez dopasowania są wypisane. Więcej wierszy niż kursantów oznaczałoby, że któryś kurs występuje w tabeli kursów dwa razy."
     )
   ),
   lc_caption("Przykład B z rozdziału 6.")
@@ -365,14 +365,14 @@ pg_ladder_levels <- c("Obszar badawczy", "Cel badania", "Pytanie badawcze", "Hip
 pg_ladder_steps  <- c("+ zjawisko", "+ zmienne i porównanie", "+ oczekiwany wynik")
 
 pg_ladder_examples <- list(
-  kraje = c("Zdrowie na świecie",
-            "Jak zamożność kraju wiąże się z długością życia",
-            "Czy w krajach o wyższym PKB na mieszkańca ludzie żyją dłużej?",
-            "W krajach o wyższym PKB na mieszkańca oczekiwana długość życia jest wyższa"),
-  muzyka = c("Muzyka w serwisach strumieniowych",
-             "Jakie cechy utworu współwystępują z popularnością",
-             "Czy utwory z oznaczeniem explicit różnią się popularnością?",
-             "Utwory z oznaczeniem explicit mają wyższą medianę popularności")
+  kursy = c("Nauka języków obcych",
+            "Jak tryb kursu wiąże się z jego ukończeniem",
+            "Czy kursanci kursów online rzadziej kończą kurs niż kursanci kursów stacjonarnych?",
+            "Odsetek osób, które ukończyły kurs, jest niższy w kursach online niż w stacjonarnych"),
+  schronisko = c("Adopcje zwierząt ze schronisk",
+                 "Jakie cechy psa wiążą się z czasem oczekiwania na adopcję",
+                 "Czy psy o czarnym umaszczeniu czekają na adopcję dłużej niż psy jasne?",
+                 "Mediana czasu do adopcji jest wyższa dla psów czarnych niż dla psów jasnych")
 )
 
 .pg_ladder <- function(ex) {
@@ -392,8 +392,8 @@ pg_ladder_examples <- list(
 pg_fig_ladder <- figure_panel(label = "Ryc. 3.1", width_mode = "text",
   title = "Drabina ogólności",
   lc_toolbar(
-    lc_segmented("pg_ladder", "Przykład", choices = c("Kraje" = "kraje", "Muzyka" = "muzyka"),
-                 selected = "kraje")
+    lc_segmented("pg_ladder", "Przykład", choices = c("Kursy" = "kursy", "Schronisko" = "schronisko"),
+                 selected = "kursy")
   ),
   lc_variants("pg_ladder", lapply(pg_ladder_examples, .pg_ladder)),
   lc_caption("Każdy szczebel w dół dokłada jedną decyzję. Do analizy potrzebne są dwa najniższe.")
@@ -467,59 +467,64 @@ pg_fig_plan <- figure_panel(label = "Ryc. 4.2", width_mode = "text",
   )
 )
 
-# --- P14, Ryc. 6.3: kraj jako jednostka obserwacji (kadry z wykresem) --------
+# --- P14, Ryc. 6.3: zmienna kontrolna i obserwacje zależne (kadry z wykresem) --
 
-# Dane wymyślone: 185 krajów. Długość życia rośnie z logarytmem PKB na mieszkańca;
-# liczba ludności bardzo zróżnicowana (dwa kraje powyżej miliarda).
-pg_countries_data <- local({
-  set.seed(1911)
-  n <- 185
-  lg <- pmin(pmax(rnorm(n, 4.05, 0.48), 2.95), 5.05)
-  life <- pmin(pmax(55 + 13 * (lg - 2.9) + rnorm(n, 0, 3), 50), 85.5)
-  pop <- pmin(pmax(exp(rnorm(n, 2.3, 1.7)), 0.05), 330)
-  pop[order(-lg)[c(60, 110)]] <- c(1400, 1370)
-  data.frame(gdp = 10^lg, lg = lg, life = life, pop = pop)
+# Dane wymyślone: 300 kursantów w 25 grupach po 12 osób. Wynik końcowy zależy
+# głównie od testu wstępnego, słabiej od obecności, i ma wspólny składnik grupy.
+pg_courses_data <- local({
+  set.seed(2311)
+  g <- rep(1:25, each = 12)
+  start <- pmin(pmax(rnorm(300, 55, 15), 10), 95)
+  obec <- pmin(pmax(60 + 0.35 * (start - 55) + rnorm(300, 0, 13), 30), 100)
+  ce <- rnorm(25, 0, 6)[g]
+  fin <- pmin(pmax(15 + 0.6 * start + 0.18 * (obec - 70) + ce + rnorm(300, 0, 6), 5), 100)
+  data.frame(obec = obec, fin = fin, hi = start >= 55, g = g)
 })
 
-pg_countries_r <- with(pg_countries_data, c(
-  raw = stats::cor(gdp, life), log = stats::cor(lg, life)))
+pg_courses_r <- with(pg_courses_data, c(
+  all = stats::cor(obec, fin),
+  lo = stats::cor(obec[!hi], fin[!hi]),
+  hi = stats::cor(obec[hi], fin[hi])))
 
-.pg_countries_svg <- function(mode) {
-  d <- pg_countries_data
-  common <- list(ylim = c(48, 88), yticks = seq(50, 85, 5), ylab = "oczekiwana długość życia (lata)")
-  if (mode == "raw") {
-    pg_scatter_svg(data.frame(x = d$gdp, y = d$life, cls = ""), xlim = c(0, 115000),
-      ylim = common$ylim, xticks = seq(0, 100000, 25000), yticks = common$yticks,
-      xlab = "PKB na mieszkańca (dolary)", ylab = common$ylab,
-      aria = "Wykres rozrzutu 185 krajów: długość życia szybko rośnie przy niskim PKB i wypłaszcza się przy wysokim")
-  } else {
-    r <- if (mode == "pop") 2.2 + 2.4 * sqrt(d$pop) / 3 else 4.2
-    pts <- data.frame(x = d$lg, y = d$life, cls = if (mode == "pop") "is-pop" else "")
-    if (mode == "pop") pts <- pts[order(-d$pop), ]
-    pg_scatter_svg(pts, xlim = c(2.85, 5.15), ylim = common$ylim, xticks = 3:5,
-      xlabels = c("1 000", "10 000", "100 000"), yticks = common$yticks,
-      xlab = "PKB na mieszkańca (dolary, skala logarytmiczna)", ylab = common$ylab,
-      aria = if (mode == "pop") "Ten sam wykres, wielkość punktu to liczba ludności kraju"
-             else "Ten sam wykres z PKB na skali logarytmicznej: punkty układają się wzdłuż prostej",
-      lines = if (mode == "log") list(.pg_fit_line(d$lg, d$life, "is-all")) else list(),
-      r = if (mode == "pop") r[order(-d$pop)] else r)
-  }
+.pg_courses_svg <- function(mode) {
+  d <- pg_courses_data
+  cls <- switch(mode,
+    all = rep("", nrow(d)),
+    start = ifelse(d$hi, "is-hi", "is-lo"),
+    group = ifelse(d$g == 7, "is-grp", "is-dim"))
+  lines <- switch(mode,
+    all = list(.pg_fit_line(d$obec, d$fin, "is-all")),
+    start = list(.pg_fit_line(d$obec[!d$hi], d$fin[!d$hi], "is-lo"),
+                 .pg_fit_line(d$obec[d$hi], d$fin[d$hi], "is-hi")),
+    group = list())
+  labels <- if (mode == "start") list(
+    list(x = 32, y = 97, text = "test wstępny ≥ 55", cls = "is-hi"),
+    list(x = 32, y = 89, text = "test wstępny < 55", cls = "is-lo")) else list()
+  ord <- if (mode == "group") order(d$g == 7) else seq_len(nrow(d))
+  pg_scatter_svg(data.frame(x = d$obec, y = d$fin, cls = cls)[ord, ],
+    xlim = c(28, 102), ylim = c(0, 100), xticks = seq(30, 100, 10), yticks = seq(0, 100, 20),
+    xlab = "obecność na zajęciach (%)", ylab = "wynik testu końcowego (0–100)",
+    aria = switch(mode,
+      all = "Wykres rozrzutu 300 kursantów: wyższa obecność, wyższy wynik końcowy",
+      start = "Ten sam wykres w podziale na wynik testu wstępnego: w obrębie grup związek słabszy",
+      group = "Ten sam wykres z wyróżnioną jedną grupą kursową; jej wyniki są do siebie podobne"),
+    lines = lines, labels = labels, r = 3.6)
 }
 
-pg_fig_countries <- figure_panel(label = "Ryc. 6.3", width_mode = "text",
-  title = "Zamożność a długość życia w 185 krajach",
-  lc_step_widget("pg_countries",
-    steps = c("Cały zbiór", "Skala logarytmiczna", "Liczba ludności"),
+pg_fig_courses <- figure_panel(label = "Ryc. 6.3", width_mode = "text",
+  title = "Obecność a wynik końcowy w 25 grupach kursowych",
+  lc_step_widget("pg_courses",
+    steps = c("Cały zbiór", "Test wstępny", "Jedna grupa"),
     body = tags$div(class = "pg-cstack",
-      tags$div(class = "pg-s1", .pg_countries_svg("raw")),
-      tags$div(class = "pg-s2", .pg_countries_svg("log")),
-      tags$div(class = "pg-s3", .pg_countries_svg("pop"))),
+      tags$div(class = "pg-s1", .pg_courses_svg("all")),
+      tags$div(class = "pg-s2", .pg_courses_svg("start")),
+      tags$div(class = "pg-s3", .pg_courses_svg("group"))),
     texts = list(
-      sprintf("Każdy punkt to kraj. Długość życia szybko rośnie przy niskim PKB i wypłaszcza się przy wysokim: związek jest silny, ale nie liniowy, r = %s. Dane są wymyślone.",
-              lc_fmt(pg_countries_r[["raw"]], 2)),
-      sprintf("Na skali logarytmicznej każda kreska oznacza dziesięć razy wyższy PKB. Ten sam związek układa się wzdłuż prostej, r = %s. Przy zmiennych dochodowych logarytm często upraszcza opis.",
-              lc_fmt(pg_countries_r[["log"]], 2)),
-      "Wielkość punktu to liczba ludności. W analizie na poziomie krajów każdy kraj liczy się tak samo, niezależnie od liczby mieszkańców, a wnioski dotyczą krajów, nie pojedynczych osób."
+      sprintf("Każdy punkt to kursant. Im wyższa obecność, tym wyższy wynik testu końcowego, r = %s. Dane są wymyślone.",
+              lc_fmt(pg_courses_r[["all"]], 2)),
+      sprintf("Kolor to wynik testu wstępnego. Osoby, które zaczynały z wyższego poziomu, częściej chodzą na zajęcia i mają wyższe wyniki. W obrębie obu grup związek obecności z wynikiem jest słabszy: r = %s i %s. Test wstępny jest zmienną kontrolną.",
+              lc_fmt(pg_courses_r[["lo"]], 2), lc_fmt(pg_courses_r[["hi"]], 2)),
+      "Wyróżnione punkty to jedna grupa kursowa: ten sam lektor, te same zajęcia. Wyniki osób z jednej grupy są do siebie podobne, więc kursanci nie są od siebie całkiem niezależni."
     )
   )
 )

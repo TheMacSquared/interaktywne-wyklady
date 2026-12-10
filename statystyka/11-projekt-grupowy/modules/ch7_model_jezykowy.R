@@ -40,18 +40,17 @@ przygotowujemy projekt grupowy: wybieramy temat, znajdujemy publicznie dostępny
 zbiór danych, formułujemy hipotezy i sprawdzamy je metodami z kursu
 (porównania grup, tabele krzyżowe, korelacja, regresja).
 
-Nasz temat: dlaczego oczekiwana długość życia różni się między krajami i jaką
-rolę obok zamożności odgrywają wydatki na zdrowie i dostęp do lekarzy.
-Chcemy sprawdzić między innymi, czy wśród krajów o podobnym PKB na mieszkańca
-te, które więcej wydają na zdrowie, mają dłuższe życie.
+Nasz temat: od czego zależy, jak długo psy czekają w schroniskach
+na adopcję. Chcemy sprawdzić między innymi, czy starsze i większe psy
+czekają dłużej oraz czy ma znaczenie liczba zdjęć w ogłoszeniu.
 
-Szukamy publicznie dostępnych danych, w których dla jak największej liczby
-krajów znajdziemy: oczekiwaną długość życia, PKB na mieszkańca, wydatki
-na zdrowie i liczbę lekarzy. Dla każdego źródła podaj:
-- instytucję i nazwę bazy albo portalu,
-- które z tych zmiennych zawiera i na jakim poziomie (kraj, region),
-- w jakiej postaci można pobrać dane i czy trzeba je łączyć z innym źródłem,
-- jak oznaczone są kraje (nazwa, kod).
+Szukamy danych, w których dla wielu psów znajdziemy: wiek, wielkość,
+datę przyjęcia i datę adopcji, a najlepiej także informacje z ogłoszenia
+adopcyjnego. Dla każdego źródła podaj:
+- kto publikuje dane (schronisko, gmina, organizacja) i nazwę zbioru,
+- które z tych zmiennych zawiera i co jest w nim jednym wierszem,
+- w jakiej postaci można pobrać dane albo czy trzeba o nie poprosić,
+- czy trzeba je łączyć z innym źródłem.
 
 Nie proponuj innych tematów ani pytań badawczych. Jeśli nie masz pewności,
 że dany zbiór istnieje albo zawiera daną zmienną, napisz to wprost.
