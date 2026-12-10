@@ -6,7 +6,7 @@
 pg_stages <- list(
   list(num = "1", name = "Temat",            sub = "zjawisko i cel badania"),
   list(num = "2", name = "Zbiór danych",     sub = "źródło, pobranie, przygotowanie"),
-  list(num = "3", name = "Hipotezy i plan",  sub = "pytania, zmienne, metody"),
+  list(num = "3", name = "Hipotezy i plan",  sub = "pytania, zmienne, porównania"),
   list(num = "4", name = "Analiza",          sub = "opis, wykresy, testy, modele"),
   list(num = "5", name = "Prezentacja",      sub = "wynik w kontekście pytania"),
   list(num = "6", name = "Obrona",           sub = "pytania i ograniczenia")

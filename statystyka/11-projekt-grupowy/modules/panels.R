@@ -14,7 +14,7 @@
 #   pg_fig_criteria  Ryc. 2.6  Cztery pytania o zbiór              karty (P6)
 #   pg_fig_prep      Ryc. 2.8  Folder projektu                     kadry (P6a)
 #   pg_fig_ladder    Ryc. 3.1  Drabina ogólności                   schemat z przełącznikiem (P7)
-#   pg_fig_plan      Ryc. 4.2  Od hipotezy do planu                kadry z wykresem (P9)
+#   pg_fig_hypotheses Ryc. 4.1 Od pytania do hipotez i planu       schemat z przełącznikiem (P9)
 #   pg_fig_courses   Ryc. 6.3  Obecność a wynik końcowy           kadry z wykresem (P14)
 
 # --- Wspólne klocki ------------------------------------------------------------
@@ -399,72 +399,63 @@ pg_fig_ladder <- figure_panel(label = "Ryc. 3.1", width_mode = "text",
   lc_caption("Każdy szczebel w dół dokłada jedną decyzję. Do analizy potrzebne są dwa najniższe.")
 )
 
-# --- P9, Ryc. 4.2: od hipotezy do planu, z wykresem (kadry) -------------------
+# --- P9, Ryc. 4.1: od pytania ogólnego do hipotez szczegółowych (schemat) ------
 
-# Dane wymyślone: 66 powiatów grodzkich i 120 ziemskich. W grodzkich więcej lekarzy
-# (szpitale) i nieco mniej zgonów niemowląt; w obrębie grup związek słaby.
-pg_plan_data <- local({
-  set.seed(1107)
-  n_g <- 66; n_z <- 120
-  x_g <- pmin(pmax(rnorm(n_g, 62, 14), 30), 95)
-  x_z <- pmin(pmax(rnorm(n_z, 17, 5.5), 6), 34)
-  y_g <- pmin(pmax(3.1 - 0.004 * (x_g - 62) + rnorm(n_g, 0, 0.75), 0.8), 7.5)
-  y_z <- pmin(pmax(4.4 - 0.012 * (x_z - 17) + rnorm(n_z, 0, 0.95), 0.8), 7.5)
-  data.frame(x = c(x_g, x_z), y = c(y_g, y_z),
-             typ = rep(c("grodzki", "ziemski"), c(n_g, n_z)))
-})
-
-pg_plan_r <- with(pg_plan_data, c(
-  all = stats::cor(x, y, method = "spearman"),
-  grodzki = stats::cor(x[typ == "grodzki"], y[typ == "grodzki"], method = "spearman"),
-  ziemski = stats::cor(x[typ == "ziemski"], y[typ == "ziemski"], method = "spearman")))
-
-.pg_plan_svg <- function() {
-  d <- pg_plan_data
-  pts <- data.frame(x = d$x, y = d$y, cls = paste0("is-", d$typ))
-  g <- d$typ == "grodzki"
-  pg_scatter_svg(pts, xlim = c(0, 100), ylim = c(0, 8), xticks = seq(0, 100, 20), yticks = 0:4 * 2,
-    xlab = "lekarze na 10 tys. mieszkańców", ylab = "zgony niemowląt na 1000 urodzeń",
-    aria = "Wykres rozrzutu powiatów: lekarze na 10 tysięcy mieszkańców i zgony niemowląt; w całym zbiorze związek ujemny, w obrębie powiatów grodzkich i ziemskich prawie płaski",
-    lines = list(
-      .pg_fit_line(d$x, d$y, "is-all pg-f4only"),
-      .pg_fit_line(d$x[g], d$y[g], "is-grodzki pg-f5"),
-      .pg_fit_line(d$x[!g], d$y[!g], "is-ziemski pg-f5")),
-    labels = list(
-      list(x = 70, y = 7.3, text = "powiaty grodzkie", cls = "is-grodzki pg-f5"),
-      list(x = 4, y = 7.3, text = "powiaty ziemskie", cls = "is-ziemski pg-f5")))
-}
-
-.pg_slot <- function(n, head, value, sub = NULL, cls = "") {
-  tags$div(class = paste("pg-slot", cls),
-    tags$span(class = "pg-slot-l", paste(n, "·", head)),
-    tags$span(class = "pg-slot-v", value),
-    if (!is.null(sub)) tags$span(class = "pg-slot-s", sub))
-}
-
-pg_fig_plan <- figure_panel(label = "Ryc. 4.2", width_mode = "text",
-  title = "Od hipotezy do planu: lekarze i zgony niemowląt",
-  lc_step_widget("pg_plan",
-    steps = c("Hipoteza", "Zmienne", "Wykres", "Metoda", "Zmienna kontrolna"),
-    body = tags$div(class = "pg-plan",
-      tags$p(class = "pg-plan-h", "„Powiaty z większą liczbą lekarzy mają niższy współczynnik zgonów niemowląt.”"),
-      tags$div(class = "pg-slots",
-        .pg_slot(2, "Zmienne", "lekarze · zgony", "obie ilościowe", "pg-f2"),
-        .pg_slot(3, "Wykres", "rozrzut", "jeden punkt = powiat", "pg-f3"),
-        .pg_slot(4, "Metoda", sprintf("Spearman: %s", lc_fmt(pg_plan_r[["all"]], 2)), "rozkład zgonów skośny", "pg-f4"),
-        .pg_slot(5, "Kontrola", "typ powiatu",
-          sprintf("w grupach: %s i %s", lc_fmt(pg_plan_r[["grodzki"]], 2), lc_fmt(pg_plan_r[["ziemski"]], 2)), "pg-f5")
-      ),
-      tags$div(class = "pg-f3", .pg_plan_svg())
-    ),
-    texts = list(
-      "Hipoteza z karty projektu. Jeszcze nic nie liczymy.",
-      "Obie zmienne są ilościowe, a jednostką obserwacji jest powiat. To wyznacza resztę planu.",
-      "Dwie zmienne ilościowe: wykres rozrzutu. Każdy punkt to jeden powiat. Dane są wymyślone.",
-      "Związek jest wyraźny i ujemny. Gdyby plan kończył się tutaj, hipoteza by się potwierdziła.",
-      "Powiaty grodzkie mają szpitale, więc i więcej lekarzy. W obrębie każdego typu związek prawie znika."
+pg_hyp_examples <- list(
+  schronisko = list(
+    q = "Od czego zależy, jak długo pies czeka w schronisku na adopcję?",
+    h = list(
+      list(a = "cechy psa", t = "Starsze psy czekają na adopcję dłużej.",
+           v = "wiek i czas do adopcji", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
+      list(a = "cechy psa", t = "Duże psy czekają dłużej niż małe psy w tym samym wieku.",
+           v = "wielkość, czas do adopcji, wiek", k = "różnica między grupami", w = "wykres pudełkowy"),
+      list(a = "ogłoszenie", t = "Psy z większą liczbą zdjęć w ogłoszeniu czekają krócej.",
+           v = "liczba zdjęć i czas do adopcji", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
+      list(a = "historia psa", t = "Psy wymagające leczenia rzadziej znajdują dom do końca roku.",
+           v = "stan zdrowia i wynik pobytu", k = "związek dwóch cech jakościowych", w = "wykres słupkowy procentów")
+    )
+  ),
+  kursy = list(
+    q = "Co sprzyja ukończeniu kursu językowego?",
+    h = list(
+      list(a = "kursant", t = "Osoby, które częściej chodzą na zajęcia, częściej kończą kurs.",
+           v = "obecność i ukończenie kursu", k = "różnica między grupami", w = "wykres pudełkowy"),
+      list(a = "kursant", t = "Osoby uczące się do egzaminu częściej kończą kurs niż uczące się dla podróży.",
+           v = "cel nauki i ukończenie kursu", k = "związek dwóch cech jakościowych", w = "wykres słupkowy procentów"),
+      list(a = "kurs", t = "Kursanci kursów online rzadziej kończą kurs niż kursanci stacjonarni.",
+           v = "tryb i ukończenie kursu", k = "związek dwóch cech jakościowych", w = "wykres słupkowy procentów"),
+      list(a = "kurs", t = "W mniejszych grupach odsetek ukończeń jest wyższy.",
+           v = "liczebność grupy i odsetek ukończeń (kurs)", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu")
     )
   )
+)
+
+.pg_hyp_tree <- function(ex) {
+  cols <- c("indygo", "niebo", "szalwia", "bursztyn")
+  tags$div(class = "pg-htree",
+    tags$div(class = "pg-hq", tags$span(class = "pg-hq-l", "Pytanie ogólne"), tags$span(class = "pg-hq-t", ex$q)),
+    tags$ol(class = "pg-hlist",
+      lapply(seq_along(ex$h), function(i) {
+        h <- ex$h[[i]]
+        tags$li(class = "pg-h", style = paste0("--pg-c:", .pg_color(cols[i]), ";"),
+          tags$span(class = "pg-h-a", sprintf("H%d · %s", i, h$a)),
+          tags$span(class = "pg-h-t", h$t),
+          tags$dl(class = "pg-h-plan",
+            tags$dt("zmienne"), tags$dd(h$v),
+            tags$dt("porównanie"), tags$dd(h$k),
+            tags$dt("wykres"), tags$dd(h$w)))
+      }))
+  )
+}
+
+pg_fig_hypotheses <- figure_panel(label = "Ryc. 4.1", width_mode = "text",
+  title = "Od pytania ogólnego do hipotez i wstępnego planu",
+  lc_toolbar(
+    lc_segmented("pg_hyp", "Przykład", choices = c("Schronisko" = "schronisko", "Kursy" = "kursy"),
+                 selected = "schronisko")
+  ),
+  lc_variants("pg_hyp", lapply(pg_hyp_examples, .pg_hyp_tree)),
+  lc_caption("Każda hipoteza zawęża pytanie do kilku zmiennych. Plan mówi tylko, co z czym porównać i jak to pokazać.")
 )
 
 # --- P14, Ryc. 6.3: zmienna kontrolna i obserwacje zależne (kadry z wykresem) --

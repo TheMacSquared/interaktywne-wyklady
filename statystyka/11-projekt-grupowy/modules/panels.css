@@ -193,3 +193,20 @@
 .pg-sv-wide .pg-sv-t { font-size: 13px; }
 .pg-story-text p { margin: 0 0 8px; font-size: calc(17px * var(--lc-font-scale, 1)); line-height: 1.5; color: var(--upwr-ink); }
 .pg-story-text p:last-child { margin-bottom: 0; }
+
+/* P9: od pytania ogólnego do hipotez */
+.pg-htree { display: grid; gap: 14px; }
+.pg-hq { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border: 2px solid var(--upwr-accent);
+  border-radius: 8px; background: color-mix(in srgb, var(--upwr-accent) 8%, var(--upwr-surface)); }
+.pg-hq-l { font: 600 12px var(--upwr-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--upwr-accent); }
+.pg-hq-t { font-weight: 700; font-size: calc(19px * var(--lc-font-scale, 1)); line-height: 1.3; color: var(--upwr-ink); }
+.pg-hlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pg-h { display: flex; flex-direction: column; gap: 6px; background: var(--upwr-surface); border-top: 5px solid var(--pg-c);
+  border-radius: 0 0 8px 8px; padding: 10px 14px 12px; }
+.pg-h-a { font: 600 13px var(--upwr-mono); color: var(--pg-c); }
+.pg-h-t { font-weight: 600; font-size: calc(16.5px * var(--lc-font-scale, 1)); line-height: 1.35; color: var(--upwr-ink); }
+.pg-h-plan { margin: 4px 0 0; padding-top: 6px; border-top: 1px dashed var(--upwr-rule);
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 10px; font-size: 14px; }
+.pg-h-plan dt { font: 600 12.5px var(--upwr-mono); color: var(--upwr-ink-subtle); }
+.pg-h-plan dd { margin: 0; color: var(--upwr-ink-soft); }
+@media (max-width: 640px) { .pg-hlist { grid-template-columns: 1fr; } }

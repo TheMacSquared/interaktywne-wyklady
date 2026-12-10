@@ -7,8 +7,8 @@
       "options": [
         "Obszar badawczy; następny krok to cel badania, który wskazuje konkretne zjawisko i dane.",
         "Hipoteza badawcza; można przejść do analizy.",
-        "Pytanie badawcze; można od razu wybrać test.",
-        "Plan analizy; trzeba dobrać test."
+        "Pytanie badawcze; można przejść do analizy.",
+        "Plan analizy; można pobierać dane."
       ],
       "correct": 1,
       "explanation": "To obszar badawczy: dobry punkt wyjścia do szukania danych. W polu tematu potrzebny jest cel badania, np. sprawdzić, czy odsetek młodzieży deklarującej poczucie osamotnienia różni się między krajami o różnym poziomie bezrobocia młodych."
@@ -94,15 +94,15 @@
     {
       "id": 8,
       "scenario": "Hipoteza: „Studenci mieszkający w akademiku mają wyższą średnią ocen niż studenci dojeżdżający”. Średnia ocen jest ilościowa, miejsce zamieszkania ma dwie kategorie.",
-      "question": "Jaki plan analizy pasuje do tej hipotezy?",
+      "question": "Jaki wstępny plan analizy pasuje do tej hipotezy?",
       "options": [
-        "Wykres rozrzutu i korelacja Pearsona.",
-        "Tabela krzyżowa i test χ².",
-        "Wykres pudełkowy i test t Welcha albo test Manna-Whitneya.",
-        "Regresja logistyczna."
+        "Związek dwóch zmiennych ilościowych; wykres rozrzutu.",
+        "Związek dwóch cech jakościowych; wykres słupkowy procentów.",
+        "Różnica między dwiema grupami pod względem zmiennej ilościowej; wykres pudełkowy.",
+        "Opis jednej zmiennej; histogram."
       ],
       "correct": 3,
-      "explanation": "Zmienna ilościowa porównywana między dwiema grupami: wykres pudełkowy i porównanie dwóch grup (wykłady 05 i 06)."
+      "explanation": "Zmienna ilościowa porównywana między dwiema grupami to różnica między grupami; pokazuje ją wykres pudełkowy. Metodę dobierzecie przy analizie."
     },
     {
       "id": 9,
