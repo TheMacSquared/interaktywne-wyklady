@@ -166,10 +166,11 @@ sprawdzić. Nie przepisuj karty od nowa, tylko wypunktuj problemy.
      jest zmyślona. Jedyną ochroną jest samodzielne otwarcie źródła."
   ),
 
-  lc_note("Uwaga",
-    "W karcie projektu warto krótko zapisać, do czego grupa korzystała
-     z modelu językowego. Na obronie łatwiej wtedy odpowiedzieć na pytanie,
-     skąd wziął się pomysł albo dane."
+  lc_note("Wymaganie",
+    "Jeśli grupa korzystała z modelu językowego, do projektu dołącza zapis
+     rozmowy z modelem (eksport rozmowy albo link do niej). W karcie
+     projektu krótko zapisujecie, do czego model był używany. Na obronie
+     łatwiej wtedy odpowiedzieć na pytanie, skąd wziął się pomysł albo dane."
   ),
 
   lc_recap(
@@ -178,7 +179,8 @@ sprawdzić. Nie przepisuj karty od nowa, tylko wypunktuj problemy.
     "Za treść pracy i jej zrozumienie odpowiadają studenci.",
     "Polecenie zawiera kontekst projektu, oczekiwaną postać odpowiedzi i zakazy.",
     "Rozmowę prowadzimy etapami, a decyzje po każdym etapie podejmuje grupa.",
-    "Każde źródło wskazane przez model otwieramy i sprawdzamy samodzielnie."
+    "Każde źródło wskazane przez model otwieramy i sprawdzamy samodzielnie.",
+    "Do projektu dołączamy zapis rozmowy z modelem językowym."
   ),
 
   lc_chapter_next("08", "Quiz",
