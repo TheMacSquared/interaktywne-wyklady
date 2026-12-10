@@ -15,6 +15,13 @@
 #   pg_fig_season    Ryc. 6.3  Temperatura, pora roku, kalendarz   kadry z wykresem (P14)
 
 # --- Wspólne klocki ------------------------------------------------------------
+# Kolor panelu: nazwa z palety kategorii (szalwia, indygo…), „accent” albo kolor CSS.
+.pg_color <- function(x) {
+  if (x %in% names(upwr_cat)) return(sprintf("var(--upwr-cat-%s, %s)", x, upwr_cat[[x]]))
+  if (identical(x, "accent")) return(sprintf("var(--upwr-accent, %s)", upwr_accent))
+  .lc_css_color(x)
+}
+
 
 # Karty-hasła: lista list(head, q, ex) albo list(head, q, ex, color).
 pg_cards <- function(cards, cols = length(cards)) {
@@ -22,7 +29,7 @@ pg_cards <- function(cards, cols = length(cards)) {
     lapply(seq_along(cards), function(i) {
       cd <- cards[[i]]
       col <- cd$color %||% "accent"
-      tags$div(class = "pg-card", style = paste0("--pg-c:", .lc_css_color(col), ";"),
+      tags$div(class = "pg-card", style = paste0("--pg-c:", .pg_color(col), ";"),
         tags$span(class = "pg-card-n", i),
         tags$span(class = "pg-card-h", cd$head),
         if (!is.null(cd$q)) tags$span(class = "pg-card-q", cd$q),
@@ -43,8 +50,8 @@ pg_scatter_svg <- function(pts, xlim, ylim, xticks, yticks, xlab, ylab, aria,
     sprintf('<line class="pg-ax" x1="%d" x2="%d" y1="%d" y2="%d"/>', L, W - R, H - B, H - B),
     sprintf('<line class="pg-ax" x1="%d" x2="%d" y1="%d" y2="%d"/>', L, L, T, H - B),
     sprintf('<line class="pg-grid" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/>', L, W - R, sy(yticks), sy(yticks)),
-    sprintf('<text class="pg-tick" x="%.1f" y="%d" text-anchor="middle">%s</text>', sx(xticks), H - B + 20, format(xticks, big.mark = " ")),
-    sprintf('<text class="pg-tick" x="%d" y="%.1f" text-anchor="end">%s</text>', L - 8, sy(yticks) + 5, format(yticks, big.mark = " ")),
+    sprintf('<text class="pg-tick" x="%.1f" y="%d" text-anchor="middle">%s</text>', sx(xticks), H - B + 20, sub("^-", "−", trimws(format(xticks, big.mark = " ")))),
+    sprintf('<text class="pg-tick" x="%d" y="%.1f" text-anchor="end">%s</text>', L - 8, sy(yticks) + 5, sub("^-", "−", trimws(format(yticks, big.mark = " ")))),
     sprintf('<text class="pg-axlab" x="%.1f" y="%d" text-anchor="middle">%s</text>', (L + W - R) / 2, H - 8, xlab),
     sprintf('<text class="pg-axlab" x="%d" y="%d" text-anchor="start">%s</text>', L + 6, T + 12, ylab)
   )
@@ -129,7 +136,7 @@ pg_fig_answers <- figure_panel(label = "Ryc. 2.1", width_mode = "text",
 # --- P5, Ryc. 2.2: ile pracy dzieli źródło od analizy (zestawienie) ------------
 
 .pg_source_card <- function(head, form, work, warn, level, col) {
-  tags$div(class = "pg-src", style = paste0("--pg-c:", .lc_css_color(col), ";"),
+  tags$div(class = "pg-src", style = paste0("--pg-c:", .pg_color(col), ";"),
     tags$span(class = "pg-src-h", head),
     tags$span(class = "pg-src-f", form),
     tags$div(class = "pg-meter", `aria-label` = paste("praca przed analizą:", work),
@@ -189,7 +196,7 @@ pg_ladder_examples <- list(
   cols <- c("grafit", "indygo", "niebo", "accent")
   tags$ol(class = "pg-ladder",
     lapply(seq_along(pg_ladder_levels), function(i) {
-      tags$li(class = "pg-rung", style = paste0("--pg-c:", .lc_css_color(cols[i]), ";",
+      tags$li(class = "pg-rung", style = paste0("--pg-c:", .pg_color(cols[i]), ";",
                                                 "--pg-indent:", (i - 1) * 6, "%;"),
         tags$span(class = "pg-rung-l", pg_ladder_levels[i]),
         tags$span(class = "pg-rung-t", ex[i]),
