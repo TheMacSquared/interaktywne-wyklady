@@ -50,9 +50,8 @@ source(file.path(app_dir, "modules", "ch4_plan.R"),           local = TRUE)
 source(file.path(app_dir, "modules", "ch5_przyklad_schronisko.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch6_przyklad_kursy.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch7_model_jezykowy.R"), local = TRUE)
-source(file.path(app_dir, "modules", "ch8_quiz.R"),           local = TRUE)
 
-.chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch6_ui, ch7_ui, ch8_ui)
+.chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch6_ui, ch7_ui)
 
 ui <- lecture_page(
   lecture_id    = "projekt-grupowy",

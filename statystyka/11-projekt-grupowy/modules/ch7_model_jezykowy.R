@@ -181,9 +181,5 @@ sprawdzić. Nie przepisuj karty od nowa, tylko wypunktuj problemy.
     "Rozmowę prowadzimy etapami, a decyzje po każdym etapie podejmuje grupa.",
     "Każde źródło wskazane przez model otwieramy i sprawdzamy samodzielnie.",
     "Do projektu dołączamy zapis rozmowy z modelem językowym."
-  ),
-
-  lc_chapter_next("08", "Quiz",
-    "Sprawdź, czy potrafisz ocenić zbiór danych i hipotezę.",
-    "ch8")
+  )
 ))
