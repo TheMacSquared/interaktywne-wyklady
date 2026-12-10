@@ -9,7 +9,7 @@
 #   pg_fig_defense   Ryc. 1.1  Obrona projektu                    kadr otwierający (P1)
 #   pg_fig_answers   Ryc. 2.1  Jedno pytanie, dwie odpowiedzi      kadry, powrót sceny (P3)
 #   pg_fig_topic     Ryc. 2.2  Pytania przed wyborem tematu        lista (P4)
-#   pg_fig_routes    Ryc. 2.3  Dwie drogi do tematu                dwa slajdy z historiami (P4a)
+#   pg_fig_routes    Ryc. 2.3  Dwie drogi do tematu                dwa slajdy z ogólną narracją (P4a)
 #   pg_fig_sources   Ryc. 2.4  Ile pracy dzieli źródło od analizy  zestawienie (P5)
 #   pg_fig_criteria  Ryc. 2.6  Cztery pytania o zbiór              karty (P6)
 #   pg_fig_prep      Ryc. 2.8  Folder projektu                     kadry (P6a)
@@ -165,7 +165,7 @@ pg_fig_topic <- figure_panel(label = "Ryc. 2.2", width_mode = "text",
 
 # --- P4a, Ryc. 2.3: dwie drogi do tematu (dwa slajdy z historiami) -----------
 
-# Proste ilustracje kadrów: statyczny SVG 240×120 w stylu postaci z wykładu 04
+# Proste ilustracje: statyczny SVG w stylu postaci z wykładu 04
 # (głowa-koło, tułów-zaokrąglony prostokąt, kolory z palety kategorii).
 .sv <- function(...) paste0(...)
 .sv_person <- function(x, base, h = 46, w = 16, cls = "") {
@@ -174,8 +174,8 @@ pg_fig_topic <- figure_panel(label = "Ryc. 2.2", width_mode = "text",
       sprintf('<rect class="pg-sv-man %s" x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f"/>',
               cls, x - w / 2, base - h + 2 * r + 1, w, h - 2 * r - 1, w * 0.3))
 }
-.sv_bubble <- function(x, y, txt, w = 22) {
-  .sv(sprintf('<rect class="pg-sv-bub" x="%.1f" y="%.1f" width="%.1f" height="18" rx="9"/>', x - w / 2, y - 13, w),
+.sv_bubble <- function(x, y, txt, w = 22, cls = "") {
+  .sv(sprintf('<rect class="pg-sv-bub %s" x="%.1f" y="%.1f" width="%.1f" height="18" rx="9"/>', cls, x - w / 2, y - 13, w),
       sprintf('<text class="pg-sv-bubt" x="%.1f" y="%.1f" text-anchor="middle">%s</text>', x, y, txt))
 }
 .sv_text <- function(x, y, txt, anchor = "middle", cls = "") {
@@ -216,84 +216,56 @@ pg_fig_topic <- figure_panel(label = "Ryc. 2.2", width_mode = "text",
     '<line class="pg-sv-floor" x1="8" x2="232" y1="104" y2="104"/>', paste0(...), '</svg>'))
 }
 
-pg_story_art <- list(
-  pomysl = list(
-    .sv_wrap("Dom w małym powiecie, daleko szpital, droga zajmuje godzinę",
-      .sv_house(34, 104), .sv_person(68, 104, cls = "is-actor"), .sv_bubble(68, 42, "?"),
-      '<line class="pg-sv-road" x1="88" x2="176" y1="98" y2="98"/>',
-      .sv_text(132, 88, "1 h"), .sv_hospital(204, 104)),
-    .sv_wrap("Wiele powiatów z liczbą lekarzy i tylko szesnaście województw z długością życia",
-      .sv_grid(14, 22, 96, 12, 6.5, cls = "is-ok"), .sv_text(56, 117, "powiaty: lekarze"),
-      .sv_grid(150, 30, 16, 4, 13, 3, cls = "is-warn"), .sv_text(181, 117, "16 województw")),
-    .sv_wrap("Długość życia skreślona, w jej miejsce zgony niemowląt dla powiatów",
-      '<rect class="pg-sv-chip is-off" x="10" y="22" width="96" height="26" rx="13"/>',
-      .sv_text(58, 39, "długość życia", cls = "is-off"),
-      '<line class="pg-sv-strike" x1="16" x2="100" y1="35" y2="35"/>',
-      '<path class="pg-sv-arrow" d="M112 35H128M122 29L128 35L122 41"/>',
-      '<rect class="pg-sv-chip is-on" x="134" y="22" width="98" height="26" rx="13"/>',
-      .sv_text(183, 39, "zgony niemowląt", cls = "is-on"),
-      .sv_grid(150, 60, 48, 12, 4.5, cls = "is-ok"), .sv_text(183, 117, "powiaty")),
-    .sv_wrap("Miasto ze szpitalem i wieloma lekarzami, wieś z jednym lekarzem",
-      .sv_hospital(48, 104, 52, 70),
-      paste(vapply(0:3, function(i) .sv_person(88 + i * 12, 104, 30, 9, "is-doc"), ""), collapse = ""),
-      .sv_text(64, 22, "grodzki"),
-      .sv_house(176, 104, 30, 22), .sv_person(206, 104, 30, 9, "is-doc"), .sv_text(186, 46, "ziemski"),
-      .sv_bubble(140, 40, "!"))
-  ),
-  dane = list(
-    .sv_wrap("Osoba z piłką siatkową i tabela meczów",
-      .sv_person(40, 104, cls = "is-actor"), .sv_ball(62, 52),
-      .sv_table(92, 22, 6, 6, 23, 9, hi = 1:6)),
-    .sv_wrap("Trzy osoby nad tabelą z pytaniami",
-      .sv_table(70, 58, 4, 3, 25, 8, hi = 2),
-      .sv_person(36, 104, cls = "is-actor"), .sv_person(196, 104), .sv_person(220, 104, 40, 14),
-      .sv_bubble(36, 40, "?"), .sv_bubble(196, 40, "?")),
-    .sv_wrap("Kalendarz z meczami co dwa, trzy dni",
-      paste(vapply(0:13, function(i) sprintf('<rect class="pg-sv-day" x="%.1f" y="%.1f" width="26" height="22" rx="3"/>',
-        20 + (i %% 7) * 30, 24 + (i %/% 7) * 30), ""), collapse = ""),
-      paste(vapply(c(0, 3, 5, 8, 10), function(i) .sv_ball(33 + (i %% 7) * 30, 35 + (i %/% 7) * 30, 7), ""), collapse = ""),
-      .sv_text(120, 97, "mecz co 2–3 dni")),
-    .sv_wrap("Tabela z pytaniem nad każdą kolumną, dwie kolumny wybrane",
-      .sv_table(30, 50, 6, 3, 30, 8, hi = c(2, 5)),
-      paste(vapply(0:5, function(i) .sv_bubble(44 + i * 30, 36, "?", 18), ""), collapse = ""))
-  )
-)
+.sv_wrap_w <- function(aria, ...) {
+  HTML(paste0('<svg class="pg-sv pg-sv-wide" viewBox="0 0 480 160" role="img" aria-label="', aria, '">',
+    '<line class="pg-sv-floor" x1="10" x2="470" y1="132" y2="132"/>', paste0(...), '</svg>'))
+}
+.sv_arrow_w <- function(x1, x2, y) {
+  sprintf('<path class="pg-sv-arrow" d="M%.1f %.1fH%.1fM%.1f %.1fL%.1f %.1fL%.1f %.1f"/>',
+          x1, y, x2, x2 - 8, y - 7, x2, y, x2 - 8, y + 7)
+}
+.sv_group <- function(xs, base = 132, h = 50) {
+  paste(vapply(seq_along(xs), function(i) .sv_person(xs[i], base, h - (i %% 2) * 6, 17,
+    if (i == 1) "is-actor" else ""), ""), collapse = "")
+}
 
 pg_routes_stories <- list(
   pomysl = list(
-    who = "Grupa 2 · od pomysłu do danych",
-    frames = list(
-      c("Pomysł", "Kuba pochodzi z małego powiatu, w którym do specjalisty jeździ się godzinę. Grupa pyta: czy tam, gdzie lekarzy jest mniej, zdrowie mieszkańców jest gorsze?"),
-      c("Szukanie", "Liczbę lekarzy w powiatach znajdują szybko. Długość życia jest jednak podawana tylko dla województw, czyli dla szesnastu obserwacji."),
-      c("Zmiana miary", "Szukają miary zdrowia dostępnej dla powiatów i trafiają na współczynnik zgonów niemowląt. Pytanie się zawęża, ale zjawisko zostaje to samo."),
-      c("Wiedza o temacie", "Grupa od razu widzi problem: w miastach na prawach powiatu są szpitale, więc lekarzy jest tam więcej z innego powodu. Typ powiatu trafia do tabeli jako zmienna kontrolna.")
-    ),
-    moral = "Dane zmieniły pytanie, ale nie temat. Grupa wie, dlaczego każda zmienna jest w tabeli."
+    title = "Najpierw pomysł, potem dane",
+    art = .sv_wrap_w("Grupa z pytaniem o zjawisko szuka wśród wielu zbiorów danych tego, który na nie odpowie",
+      .sv_group(c(44, 72, 100)), .sv_bubble(72, 44, "pytanie", 70),
+      .sv_text(72, 152, "zjawisko i pytanie"),
+      .sv_arrow_w(140, 200, 90),
+      .sv_table(228, 52, 4, 5, 14, 7), .sv_table(300, 52, 4, 5, 14, 7, hi = 1:4), .sv_table(372, 52, 4, 5, 14, 7),
+      '<circle class="pg-sv-lens" cx="328" cy="74" r="30"/><line class="pg-sv-lens-h" x1="350" y1="96" x2="368" y2="114"/>',
+      .sv_text(330, 152, "dane, które na nie odpowiedzą")),
+    text = c(
+      "Grupa zaczyna od zjawiska, które ją ciekawi, i od pytania, które sobie o nim zadaje. Dopiero potem szuka danych, które pozwolą na nie odpowiedzieć.",
+      "Dane rzadko pasują do pytania idealnie. Czasem trzeba zmienić miarę, zawęzić pytanie albo dołożyć drugie źródło. Znajomość tematu pozwala ocenić, czy po takiej zmianie nadal pytamy o to samo zjawisko."
+    )
   ),
   dane = list(
-    who = "Grupa 5 · od danych do pytań",
-    frames = list(
-      c("Zbiór", "Ania gra w siatkówkę i cała grupa ogląda ligę. Znajdują zbiór wszystkich meczów z kilku sezonów: data, gospodarz, wynik w setach, frekwencja, faza rozgrywek."),
-      c("Pierwsze pytania", "Siadają nad tabelą. Czy gospodarze wygrywają częściej? Czy przy pełnej hali przewaga gospodarzy jest większa?"),
-      c("Wiedza z boiska", "Ania zauważa, że w fazie play-off mecze odbywają się co dwa, trzy dni. Z kolumny z datą liczą dni od poprzedniego meczu i pytają, czy zmęczona drużyna częściej przegrywa tie-breaki."),
-      c("Kolejne pytania", "Przy każdej zmiennej pojawia się nowy pomysł. Do karty projektu wybierają te pytania, o których potrafią dyskutować.")
-    ),
-    moral = "Pytania wyrosły z danych, ale to wiedza zespołu podpowiedziała te najciekawsze."
+    title = "Najpierw dane, potem pytania",
+    art = .sv_wrap_w("Grupa przegląda zbiór z dziedziny, którą zna, i przy zmiennych pojawia się wiele pytań",
+      .sv_table(30, 40, 6, 7, 20, 8, hi = 1:6),
+      .sv_text(88, 152, "zbiór z dziedziny, którą znacie"),
+      .sv_arrow_w(170, 230, 90),
+      .sv_group(c(300, 328, 356)),
+      .sv_bubble(262, 52, "?"), .sv_bubble(300, 30, "?"), .sv_bubble(346, 22, "?", 22, "is-pick"),
+      .sv_bubble(390, 40, "?"), .sv_bubble(430, 70, "?"), .sv_bubble(410, 104, "?"),
+      .sv_text(350, 152, "pytania i wybór najciekawszych")),
+    text = c(
+      "Grupa trafia na zbiór z dziedziny, którą zna i lubi. Przegląda zmienne i przy wielu z nich pojawiają się pytania, których wcześniej nie miała.",
+      "Pytań szybko jest więcej, niż da się sprawdzić. Wiedza o temacie podpowiada, które są ciekawe, a które trywialne, i o których zespół potrafi rzeczowo dyskutować."
+    )
   )
 )
 
-.pg_story <- function(st, art) {
+.pg_story <- function(st) {
   tags$div(class = "pg-story",
-    tags$span(class = "pg-story-who", st$who),
-    tags$ol(class = "pg-story-frames",
-      lapply(seq_along(st$frames), function(i) {
-        fr <- st$frames[[i]]
-        tags$li(class = "pg-story-f",
-          art[[i]],
-          tags$span(class = "pg-story-n", sprintf("%d · %s", i, fr[1])),
-          tags$span(class = "pg-story-t", fr[2]))
-      })),
-    tags$p(class = "pg-story-moral", st$moral)
+    tags$span(class = "pg-story-who", st$title),
+    st$art,
+    tags$div(class = "pg-story-text", lapply(st$text, tags$p))
   )
 }
 
@@ -301,11 +273,11 @@ pg_fig_routes <- figure_panel(label = "Ryc. 2.3", width_mode = "text",
   title = "Dwie drogi do tematu",
   lc_toolbar(
     lc_segmented("pg_routes", "Droga", choices = c(
-      "Od pomysłu do danych" = "pomysl",
-      "Od danych do pytań"   = "dane"), selected = "pomysl")
+      "Najpierw pomysł" = "pomysl",
+      "Najpierw dane"   = "dane"), selected = "pomysl")
   ),
-  lc_variants("pg_routes", Map(.pg_story, pg_routes_stories, pg_story_art)),
-  lc_caption("Historie są wymyślone. Obie grupy kończą przy zjawisku, które rozumieją.")
+  lc_variants("pg_routes", lapply(pg_routes_stories, .pg_story)),
+  lc_caption("Obie drogi są poprawne, jeśli kończą się przy zjawisku, które zespół rozumie.")
 )
 
 # --- P5, Ryc. 2.4: ile pracy dzieli źródło od analizy (zestawienie) ------------

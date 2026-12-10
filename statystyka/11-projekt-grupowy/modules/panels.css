@@ -183,3 +183,12 @@
 .pg-sv-ball { fill: var(--upwr-surface); stroke: var(--upwr-ink-soft); stroke-width: 1; }
 .pg-sv-seam { fill: none; stroke: var(--upwr-cat-indygo); stroke-width: 1.4; }
 .pg-sv-day { fill: var(--upwr-surface); stroke: var(--upwr-rule); stroke-width: 1.2; }
+
+/* P4a: wersja ogólna, jeden obraz i narracja na slajd */
+.pg-sv-wide { max-height: none; max-width: 720px; margin: 4px auto 6px; }
+.pg-sv-lens { fill: color-mix(in srgb, var(--upwr-surface) 35%, transparent); stroke: var(--upwr-ink-soft); stroke-width: 3; }
+.pg-sv-lens-h { stroke: var(--upwr-ink-soft); stroke-width: 6; stroke-linecap: round; }
+.pg-sv-bub.is-pick { fill: color-mix(in srgb, var(--upwr-accent) 18%, var(--upwr-surface)); stroke: var(--upwr-accent); stroke-width: 2; }
+.pg-sv-wide .pg-sv-t { font-size: 13px; }
+.pg-story-text p { margin: 0 0 8px; font-size: calc(17px * var(--lc-font-scale, 1)); line-height: 1.5; color: var(--upwr-ink); }
+.pg-story-text p:last-child { margin-bottom: 0; }
