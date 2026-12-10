@@ -77,6 +77,87 @@ przystankiem.
 całości. Mapa postawiona na otwarciu (spis kroków, schemat etapów) to
 nawigacja, nie punkt stop; jeśli ma być przystankiem, wraca na końcu jako
 domknięcie, np. z wynikiem każdego kroku.
+Inaczej jest z kadrem otwierającym (niżej): to obraz sytuacji z pytaniem,
+nie spis treści, więc jest przystankiem już na otwarciu.
+
+## Gęstość i panele narracyjne
+
+Rodzaje opisują obrazy, przy których sala coś odkrywa. Wykłady statystyka 05
+(testowanie hipotez, listopad 2026) i analiza ryzyka 08 (niezawodność
+systemu, grudzień 2026) pokazały, że przystanków potrzeba więcej: także
+tam, gdzie nic się nie odkrywa, ale prowadzący opowiada. Bez obrazu rzutnik
+pokazuje wtedy ścianę tekstu.
+
+### Dwa sposoby użycia wykładu
+
+Ten sam wykład służy prowadzącemu na zajęciach (rzutnik, prowadzący
+dopowiada) i studentowi, który czyta sam w domu (komputer, telefon).
+Panel jest zbudowany pod pierwszy sposób: pokazuje hasła, a resztę mówi
+prowadzący. Dla czytającego samodzielnie jest wsparciem, nie narracją.
+
+Dlatego panel **uzupełnia tekst, a nie go zastępuje**. Tekst wokół panelu
+musi czytać się jako pełna narracja także bez prowadzącego. Wykład złożony
+z samych paneli byłby nieczytelny w domu, a panel, który miałby nieść całą
+narrację, zamieniłby się w tekst w ramce. Znika tylko dosłowne powtórzenie:
+lista albo tabela, którą panel pokazuje tymi samymi słowami, pod warunkiem
+że akapit obok nadal mówi, na co patrzeć i co z tego wynika (zasada
+z 19.11.2026: powtórzenie panelu znika, rozwinięcie zostaje).
+
+### Gęstość
+
+- Przystanek przydaje się w każdym miejscu, w którym prowadzący mówi dłużej
+  przy samym tekście: wprowadzenie w problem, lista warunków albo kroków,
+  analogia, procedura, przejście od wyniku do wniosku, porównanie dwóch–trzech
+  rzeczy.
+- Reguła orientacyjna: każda sekcja ma obraz, przy którym można stanąć,
+  a rozdział nie otwiera się samym tekstem.
+- Przykład: rozdział 02 wykładu statystyka 05 („Od pytania do hipotezy”)
+  miał jedną rycinę na siedem sekcji; po zmianach ma sześć paneli, a tekst
+  sekcji został jako rozwinięcie.
+
+### Panel narracyjny
+
+**Panel narracyjny** to obraz bez liczenia i bez odkrywania, który pokazuje
+na rzutniku to, o czym prowadzący właśnie opowiada. Jest punktem stop: ma
+jedną puentę wypowiadaną jednym zdaniem. Rodzaj wynika z puenty jak zawsze:
+karty i przepisy to zwykle pojęcie, kadr otwierający to fragment sceny,
+mapa wyników to domknięcie. Na plakietce może stać nazwa treści zamiast
+rodzaju („Sytuacja”, „Schemat”, „Zestawienie”, „Kontrakt modelu”).
+
+Formy, które się sprawdziły:
+
+| Forma | Kiedy | Przykłady |
+|---|---|---|
+| Kadr otwierający | otwarcie rozdziału, wprowadzenie w problem | „Dojrzewalnia, 02:40” (analiza ryzyka 08, rozdz. 1): pierwszy kadr sceny P1 jako statyczny obraz z pytaniem w podpisie, scena wraca później; „Osiem stanów układu mieszanego” (rozdz. 5): kafle P12 bez prawdopodobieństw |
+| Karty zamiast listy | lista warunków, źródeł, sposobów | „Cztery pytania przed pierwszym mnożeniem”, „Dwa warunki koherentności”, „Trzy źródła wspólnej przyczyny” i „Trzy sposoby obrony” (karta k odpowiada karcie k) w analizie ryzyka 08; pomocnik `s8p_cards_svg()` |
+| Kadry z odsłanianiem | analogia, procedura, droga od wyniku do wniosku | statystyka 05: eksperyment z telefonem (Ryc. 1.1), sąd i test zamiast tabeli analogii (Ryc. 1.3), rozbiór pytania (Ryc. 2.2), od p-wartości do zdania w raporcie (Ryc. 3.8) |
+| Zestawienie albo schemat | porównanie dwóch–trzech rzeczy, słownik na jednym obrazie | przepis na parę hipotez (statystyka 05, Ryc. 2.3); „Słownik estymacji na jednym obrazie”, „Trzy poziomy ufności, trzy ceny” (statystyka 04); „Pięć kroków i ich wyniki” jako domknięcie (analiza ryzyka 08) |
+
+Zasady wykonania:
+
+- **Hasła, nie zdania.** Na panelu stoją hasła, liczby i krótkie pytania.
+  Pełne zdanie najwyżej w podpisie albo w tekście kroku (1–2 krótkie
+  zdania). Karta ma hasło, pytanie albo opis i przykład z wykładu.
+- **Czytelność z rzutnika.** Najwyżej około 4 kart albo 6 kadrów, duże
+  napisy. Panel w `figure_panel()` ma przycisk trybu focus.
+- **Pytanie przed odpowiedzią.** Panel otwierający stawia pytanie i nie
+  zdradza odpowiedzi. Scena P1 w analizie ryzyka 08 stoi po głosowaniu,
+  bo przed nim jej ostatni kadr zdradzałby wynik; wstęp rozdziału nie
+  opowiada sceny.
+- **Ten sam świat.** Panel używa obiektów, kolorów i liczb ze scen i tekstu
+  wykładu (kadr otwierający to pierwszy kadr sceny, kolory grup jak na
+  rycinach z danymi).
+- **Prosta technika.** Statyczny SVG składany w R, `lc_step_widget()`
+  z odsłanianiem przez CSS, `lc_variants()`; własny JS tylko wtedy, gdy
+  panel naprawdę coś liczy.
+- **Bez nadmiaru.** Dwa panele z tą samą puentą: zostaje jeden (statystyka 05:
+  z 5M, 5N i 5R zostały dwa). Panel, który dokłada niuans albo niczego nie
+  porządkuje, odpada (5Z „za dużo niuansu naraz”, 5U i 5V „niepotrzebne”).
+  Uzasadnienia i wyprowadzenia, które student czyta sam, zostają tekstem.
+
+Przy planowaniu propozycja punktów stop dla wykładu wypisuje także miejsca
+bez obrazu (jak diagnoza w `analiza-ryzyka/08-niezawodnosc-systemu/PUNKTY-STOP-PROPOZYCJA.md`)
+i panele narracyjne do nich.
 
 ## Poza punktami stop
 

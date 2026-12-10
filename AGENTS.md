@@ -221,6 +221,9 @@ i opowiada. Rodzaje (scena, piaskownica, galeria, symulacja, przypadek,
 pojęcie, przykłady) i momenty (wprowadzenie, przypadek brzegowy, domknięcie) są
 zdefiniowane w `PUNKTY-STOP.md`. Gdy polecenie mówi „tu potrzebuję
 piaskownicy” albo „galeria do …”, chodzi o te znaczenia.
+Ten sam plik opisuje gęstość przystanków i panele narracyjne (obraz na
+rzutnik tam, gdzie prowadzący opowiada); panel uzupełnia tekst wykładu,
+nie zastępuje go, bo wykład czytają też studenci samodzielnie.
 
 ## Sceny
 
