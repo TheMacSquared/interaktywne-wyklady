@@ -1,0 +1,160 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "scenario": "Grupa wpisała do karty w polu tematu: „Zdrowie psychiczne młodzieży w Europie”.",
+      "question": "Na jakim poziomie ogólności jest to sformułowanie i jaki jest następny krok?",
+      "options": [
+        "Obszar badawczy; następny krok to cel badania, który wskazuje konkretne zjawisko i dane.",
+        "Hipoteza badawcza; można przejść do analizy.",
+        "Pytanie badawcze; trzeba dopisać kierunek.",
+        "Plan analizy; trzeba dobrać test."
+      ],
+      "correct": 1,
+      "explanation": "To obszar badawczy: dobry punkt wyjścia do szukania danych. W polu tematu potrzebny jest cel badania, np. sprawdzić, czy odsetek młodzieży deklarującej poczucie osamotnienia różni się między krajami o różnym poziomie bezrobocia młodych."
+    },
+    {
+      "id": 2,
+      "scenario": "Zbiór z agregatora ma 10 000 wierszy, żadnych braków danych i bardzo silne zależności między zmiennymi. Opis nie mówi, kto zebrał dane.",
+      "question": "Jak ocenić ten zbiór?",
+      "options": [
+        "Jest idealny, bo nie ma braków danych.",
+        "Może być syntetyczny; bez potwierdzenia pochodzenia nie nadaje się do projektu.",
+        "Nadaje się, jeśli usuniemy połowę wierszy.",
+        "Nadaje się, bo duża próba gwarantuje poprawne wnioski."
+      ],
+      "correct": 2,
+      "explanation": "Okrągła liczba wierszy, brak braków i zbyt silne zależności to typowe sygnały danych wygenerowanych. Zależności w takich danych wpisał autor, więc ich testowanie nic nie mówi o rzeczywistości."
+    },
+    {
+      "id": 3,
+      "scenario": "Hipoteza w karcie: „Wysokość wynagrodzeń wpływa na liczbę urodzeń w powiatach”.",
+      "question": "Co jest głównym problemem tego sformułowania?",
+      "options": [
+        "Brak zmiennej zależnej.",
+        "Powiatów jest za mało.",
+        "Język przyczynowy i brak kierunku przy danych obserwacyjnych.",
+        "Hipoteza jest zbyt konkretna."
+      ],
+      "correct": 3,
+      "explanation": "Na danych obserwacyjnych piszemy o współwystępowaniu, a hipoteza powinna mówić, czy spodziewamy się związku dodatniego, czy ujemnego."
+    },
+    {
+      "id": 4,
+      "scenario": "W zbiorze utworów muzycznych ten sam utwór występuje w kilku wierszach, bo przypisano go do kilku gatunków.",
+      "question": "Co trzeba ustalić przed liczeniem średniej popularności?",
+      "options": [
+        "Nic, powtórzenia się znoszą.",
+        "Jednostkę obserwacji: utwór czy utwór w gatunku, i usunąć powtórzenia albo porównywać wewnątrz gatunków.",
+        "Wyłącznie medianę zamiast średniej.",
+        "Liczbę gatunków w zbiorze."
+      ],
+      "correct": 2,
+      "explanation": "Powtórzone wiersze zawyżają wagę utworów, które trafiają do wielu gatunków, i naruszają niezależność obserwacji."
+    },
+    {
+      "id": 5,
+      "scenario": "Grupa porównuje liczbę przejazdów rowerowych w dni ciepłe i chłodne na danych z całego roku.",
+      "question": "Jaka zmienna najbardziej zakłóca to porównanie?",
+      "options": [
+        "Numer licznika.",
+        "Pora roku.",
+        "Nazwa stacji pogodowej.",
+        "Rok pobrania danych."
+      ],
+      "correct": 2,
+      "explanation": "Pora roku wiąże się z temperaturą i z liczbą przejazdów (długość dnia, wakacje). Porównanie trzeba prowadzić w obrębie miesięcy albo uwzględnić miesiąc w modelu."
+    },
+    {
+      "id": 6,
+      "scenario": "Model językowy podał nazwę zbioru, adres strony i listę kolumn, które idealnie pasują do hipotezy grupy.",
+      "question": "Co grupa powinna zrobić?",
+      "options": [
+        "Wpisać źródło do karty, bo odpowiedź jest szczegółowa.",
+        "Zapytać model jeszcze raz, czy jest pewien.",
+        "Otworzyć adres, pobrać zbiór i sprawdzić kolumny w dokumentacji.",
+        "Poprosić model o wygenerowanie tych danych."
+      ],
+      "correct": 3,
+      "explanation": "Szczegółowość nie świadczy o prawdziwości. Model może połączyć fragmenty prawdziwych źródeł w opis zbioru, który nie istnieje. Ponowne pytanie nie jest weryfikacją."
+    },
+    {
+      "id": 7,
+      "scenario": "Hipoteza: „Kobiety i mężczyźni różnią się pod wieloma względami”.",
+      "question": "Dlaczego to nie jest dobra hipoteza badawcza?",
+      "options": [
+        "Jest zbyt kontrowersyjna.",
+        "Nie wskazuje zmiennych ani kierunku i żaden wynik jej nie podważy.",
+        "Dotyczy zmiennej jakościowej.",
+        "Wymaga regresji logistycznej."
+      ],
+      "correct": 2,
+      "explanation": "Zdanie prawdziwe niezależnie od danych niczego nie sprawdza. Hipoteza musi wskazywać konkretną zmienną i kierunek różnicy."
+    },
+    {
+      "id": 8,
+      "scenario": "Hipoteza: „Studenci mieszkający w akademiku mają wyższą średnią ocen niż studenci dojeżdżający”. Średnia ocen jest ilościowa, miejsce zamieszkania ma dwie kategorie.",
+      "question": "Jaki plan analizy pasuje do tej hipotezy?",
+      "options": [
+        "Wykres rozrzutu i korelacja Pearsona.",
+        "Tabela krzyżowa i test χ².",
+        "Wykres pudełkowy i test t Welcha albo test Manna-Whitneya.",
+        "Regresja logistyczna."
+      ],
+      "correct": 3,
+      "explanation": "Zmienna ilościowa porównywana między dwiema grupami: wykres pudełkowy i porównanie dwóch grup (wykłady 05 i 06)."
+    },
+    {
+      "id": 9,
+      "scenario": "Grupa ma dane dla 27 krajów z jednego roku i chce porównać kraje o wysokim i niskim PKB pod względem trzech zmiennych.",
+      "question": "Jak najlepiej poprawić zbiór?",
+      "options": [
+        "Zostawić 27 krajów, bo to cała populacja Unii.",
+        "Przejść na regiony (np. NUTS 2) albo dołożyć wiele lat, żeby zwiększyć liczbę obserwacji.",
+        "Powielić wiersze, żeby było ich więcej.",
+        "Usunąć zmienne, żeby test był prostszy."
+      ],
+      "correct": 2,
+      "explanation": "27 obserwacji podzielonych na grupy to bardzo mało. Regiony albo panel lat dają więcej obserwacji; przy kilku latach trzeba pamiętać, że obserwacje tego samego kraju nie są niezależne."
+    },
+    {
+      "id": 10,
+      "scenario": "Po pierwszych wykresach grupa zauważyła ciekawy związek, którego nie było w karcie, i chce zastąpić nim jedną z hipotez.",
+      "question": "Jak postąpić?",
+      "options": [
+        "Zastąpić hipotezę bez słowa, bo wynik jest ciekawszy.",
+        "Zrezygnować z nowego związku.",
+        "Dopisać nowy związek jako analizę eksploracyjną i zaznaczyć, że powstał po obejrzeniu danych.",
+        "Zmienić datę w karcie."
+      ],
+      "correct": 3,
+      "explanation": "Zmiana planu jest dopuszczalna, ale trzeba ją zapisać. Związek znaleziony w danych wymaga ostrożniejszej interpretacji niż hipoteza zapisana przed analizą."
+    },
+    {
+      "id": 11,
+      "scenario": "Grupa znalazła zbiór, który spełnia wszystkie kryteria techniczne: ma tysiące obserwacji i zmienne różnych typów. Nikt w zespole nie interesuje się jednak jego tematem i nie zna tej dziedziny.",
+      "question": "Co jest największym ryzykiem takiego wyboru?",
+      "options": [
+        "Brak zrozumienia tematu utrudni stawianie pytań, interpretację wyników i dyskusję na obronie.",
+        "Zbyt duża liczba obserwacji.",
+        "Testy statystyczne nie zadziałają na nieznanym temacie.",
+        "Nie ma żadnego ryzyka, liczy się tylko zbiór."
+      ],
+      "correct": 1,
+      "explanation": "Zbiór nadający się do analizy łatwo znaleźć. Na obronie pytania dotyczą znaczenia wyników, a na nie dobrze odpowiada tylko zespół, który rozumie zjawisko. Lepiej poszukać zbioru w dziedzinie bliskiej zespołowi."
+    },
+    {
+      "id": 12,
+      "scenario": "Grupa chce zbudować bazę z dwunastu tabel GUS: każda zmienna w osobnej tabeli, część z 2021 roku, część z 2023 roku, w różnym podziale terytorialnym.",
+      "question": "Jak ocenić ten plan?",
+      "options": [
+        "To najlepszy wybór, bo dane GUS są zawsze gotowe do analizy.",
+        "Dane są wiarygodne, ale przygotowanie bazy może zabrać więcej czasu niż analiza; trzeba to oszacować albo poszukać zbioru w gotowej postaci.",
+        "Należy wziąć tylko jedną tabelę i nie łączyć danych.",
+        "Lata nie mają znaczenia, można je łączyć dowolnie."
+      ],
+      "correct": 2,
+      "explanation": "Statystyka publiczna publikuje głównie zestawienia. Łączenie wielu tabel z różnych lat i poziomów podziału jest pracochłonne i podatne na błędy, a główny cel projektu to analiza."
+    }
+  ]
+}
