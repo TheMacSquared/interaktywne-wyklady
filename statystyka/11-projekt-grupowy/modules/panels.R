@@ -498,8 +498,8 @@ pg_courses_r <- with(pg_courses_data, c(
                  .pg_fit_line(d$obec[d$hi], d$fin[d$hi], "is-hi")),
     group = list())
   labels <- if (mode == "start") list(
-    list(x = 32, y = 97, text = "test wstępny ≥ 55", cls = "is-hi"),
-    list(x = 32, y = 89, text = "test wstępny < 55", cls = "is-lo")) else list()
+    list(x = 99, y = 20, text = "test wstępny ≥ 55", cls = "is-hi", anchor = "end"),
+    list(x = 99, y = 11, text = "test wstępny < 55", cls = "is-lo", anchor = "end")) else list()
   ord <- if (mode == "group") order(d$g == 7) else seq_len(nrow(d))
   pg_scatter_svg(data.frame(x = d$obec, y = d$fin, cls = cls)[ord, ],
     xlim = c(28, 102), ylim = c(0, 100), xticks = seq(30, 100, 10), yticks = seq(0, 100, 20),
