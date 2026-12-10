@@ -131,7 +131,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
   lc_recap(
     "Każda pozycja karty jest wypełniona i nie zawiera ogólników.",
     "Zbiór danych jest pobrany i otwarty, a liczba obserwacji sprawdzona.",
-    "Każda hipoteza ma kierunek, zmienne z danych i alternatywne wyjaśnienie.",
+    "Każde pytanie jest konkretne, a każda hipoteza wskazuje zmienne z danych i ma alternatywne wyjaśnienie.",
     "Każda hipoteza ma przypisany wykres i metodę.",
     "Ograniczenia i ryzyka są zapisane.",
     label = "Lista kontrolna przed oddaniem karty"

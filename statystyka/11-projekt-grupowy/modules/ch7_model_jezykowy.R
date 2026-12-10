@@ -154,8 +154,8 @@ opisie może utrudnić sprawdzenie hipotezy: [hipoteza]?
 [wklejony opis zmiennych]"),
 
   lc_h3("Krytyka karty projektu", num = "4"),
-  pg_prompt("Oto nasza karta projektu. Wskaż hipotezy, które są zbyt ogólne,
-nie mają kierunku albo używają języka przyczynowego. Do każdej hipotezy podaj
+  pg_prompt("Oto nasza karta projektu. Wskaż pytania i hipotezy, które są zbyt ogólne,
+nie wskazują zmiennych z danych albo używają języka przyczynowego. Do każdej hipotezy podaj
 co najmniej jedno alternatywne wyjaśnienie i zmienną, która pozwoliłaby je
 sprawdzić. Nie przepisuj karty od nowa, tylko wypunktuj problemy.
 

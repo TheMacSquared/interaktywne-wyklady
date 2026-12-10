@@ -9,7 +9,7 @@ ch3_examples <- list(
     problem   = c(
       "Nie wiadomo, jakie zmienne mierzą „sport” i „zdrowie”.",
       "Słowo „wpływa” zapowiada wniosek przyczynowy, którego dane ankietowe nie uzasadnią.",
-      "Brak kierunku i grup do porównania."
+      "Nie wiadomo, jakie grupy porównujemy."
     ),
     poprawiona = "Wśród respondentów ankiety osoby deklarujące aktywność fizyczną co najmniej trzy razy w tygodniu częściej oceniają swoje zdrowie jako dobre lub bardzo dobre niż osoby, które takiej aktywności nie deklarują.",
     alternatywa = "Wiek: młodsze osoby są częściej aktywne i częściej zdrowe. Zły stan zdrowia może też utrudniać aktywność, czyli zależność może biec w drugą stronę."
@@ -61,10 +61,10 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
     title  = "Obszar badawczy, cel badania, pytanie i hipoteza badawcza",
     lead   = "Obszar badawczy, cel badania, pytanie badawcze i hipoteza
               badawcza to kolejne poziomy ogólności tego samego projektu.
-              Najbardziej konkretna jest hipoteza: zdanie twierdzące o związku
-              wskazanych zmiennych, z kierunkiem, które dane mogą wesprzeć
-              albo osłabić i które zawsze ma konkurenta w postaci
-              alternatywnego wyjaśnienia."
+              Najbardziej konkretna jest hipoteza: zdanie o związku albo
+              różnicy wskazanych zmiennych, które dane mogą wesprzeć albo
+              osłabić i które zawsze ma konkurenta w postaci alternatywnego
+              wyjaśnienia."
   ),
 
   pg_stage_map(current = 3),
@@ -91,7 +91,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
           "Wskazuje dziedzinę i źródła, w których szukamy tematu i danych.",
           "Mówi, czego chcemy się dowiedzieć i po co; spina pytania w jedną historię.",
           "Wskazuje zmienne i porównanie, na które odpowiadają dane.",
-          "Mówi, jakiego wyniku się spodziewamy, z kierunkiem."
+          "Mówi, jakiego wyniku się spodziewamy: że jest różnica lub związek, a jeśli mamy powód, to w którą stronę."
         ),
         przyklad_a = c(
           "Zdrowie i ochrona zdrowia w Polsce.",
@@ -123,8 +123,8 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
     badania, w polu pytań pytania badawcze, w polu hipotez hipotezy.
     Rozpoznanie poziomu własnego sformułowania podpowiada, co jest
     następnym krokiem: od obszaru do celu prowadzi wybór zjawiska, od celu
-    do pytania wskazanie zmiennych, od pytania do hipotezy określenie
-    kierunku."),
+    do pytania wskazanie zmiennych, od pytania do hipotezy zapisanie, jakiego
+    wyniku się spodziewamy."),
 
   lc_p("Liczba pytań nie jest z góry ustalona. Zwykle rośnie razem ze
     znajomością tematu i danych: grupa, która siada nad zbiorem i rozumie
@@ -135,14 +135,24 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
 
   lc_h2("ch3-sec-02", "Cechy dobrej hipotezy"),
 
-  lc_p("Hipoteza nadaje się do projektu, gdy spełnia pięć warunków."),
+  lc_p("Na etapie karty hipotezy nie muszą być zapisane formalnie. Ważne,
+    żeby pytania były konkretne, a przypuszczenia dało się sprawdzić na
+    danych. Pomagają w tym cztery wskazówki."),
 
   tags$ol(
     tags$li(b_("Konkretne zmienne."), " Każde pojęcie w zdaniu ma odpowiednik w danych: „zdrowie” to samoocena zdrowia w ankiecie albo współczynnik zgonów, a nie ogólne pojęcie."),
-    tags$li(b_("Kierunek."), " Hipoteza mówi, która grupa ma wyższe wartości albo czy związek jest dodatni, czy ujemny."),
     tags$li(b_("Sprawdzalność."), " Istnieje wynik, który by ją osłabił. Zdanie prawdziwe niezależnie od danych nie jest hipotezą."),
     tags$li(b_("Ostrożny język."), " Na ", gloss("dane obserwacyjne", "danych obserwacyjnych"), " piszemy „współwystępuje”, „jest wyższy w grupie”, „jest związany”, a nie „wpływa” czy „powoduje” (wykład 07)."),
     tags$li(b_("Alternatywne wyjaśnienie."), " Do każdej hipotezy zapisujemy co najmniej jedno inne wyjaśnienie tego samego wyniku i sprawdzamy, czy dane pozwalają je ocenić.")
+  ),
+
+  lc_note("Uwaga",
+    p("Hipoteza nie musi mieć kierunku. „Średnie wynagrodzenie różni się
+      między powiatami ziemskimi i grodzkimi” to hipoteza dwustronna:
+      spodziewamy się różnicy, ale nie przesądzamy, w którą stronę.
+      „W powiatach grodzkich średnie wynagrodzenie jest wyższe” to hipoteza
+      jednostronna. Obie są poprawne; kierunek zapisujemy wtedy, gdy mamy
+      powód, by się go spodziewać.")
   ),
 
   lc_note("Zasada", rule = TRUE,

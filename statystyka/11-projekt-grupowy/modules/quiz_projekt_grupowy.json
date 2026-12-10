@@ -7,7 +7,7 @@
       "options": [
         "Obszar badawczy; następny krok to cel badania, który wskazuje konkretne zjawisko i dane.",
         "Hipoteza badawcza; można przejść do analizy.",
-        "Pytanie badawcze; trzeba dopisać kierunek.",
+        "Pytanie badawcze; można od razu wybrać test.",
         "Plan analizy; trzeba dobrać test."
       ],
       "correct": 1,
@@ -33,11 +33,11 @@
       "options": [
         "Brak zmiennej zależnej.",
         "Powiatów jest za mało.",
-        "Język przyczynowy i brak kierunku przy danych obserwacyjnych.",
+        "Język przyczynowy przy danych obserwacyjnych.",
         "Hipoteza jest zbyt konkretna."
       ],
       "correct": 3,
-      "explanation": "Na danych obserwacyjnych piszemy o współwystępowaniu, a hipoteza powinna mówić, czy spodziewamy się związku dodatniego, czy ujemnego."
+      "explanation": "Na danych obserwacyjnych piszemy o współwystępowaniu, np. „w powiatach o wyższych wynagrodzeniach liczba urodzeń na 1000 mieszkańców jest inna niż w pozostałych”. Kierunek można dopisać, jeśli mamy powód, by się go spodziewać, ale nie jest wymagany."
     },
     {
       "id": 4,
@@ -84,12 +84,12 @@
       "question": "Dlaczego to nie jest dobra hipoteza badawcza?",
       "options": [
         "Jest zbyt kontrowersyjna.",
-        "Nie wskazuje zmiennych ani kierunku i żaden wynik jej nie podważy.",
+        "Nie wskazuje żadnej konkretnej zmiennej i żaden wynik jej nie podważy.",
         "Dotyczy zmiennej jakościowej.",
         "Wymaga regresji logistycznej."
       ],
       "correct": 2,
-      "explanation": "Zdanie prawdziwe niezależnie od danych niczego nie sprawdza. Hipoteza musi wskazywać konkretną zmienną i kierunek różnicy."
+      "explanation": "Zdanie prawdziwe niezależnie od danych niczego nie sprawdza. Hipoteza musi wskazywać konkretną zmienną, np. „kobiety i mężczyźni różnią się deklarowanym czasem snu”."
     },
     {
       "id": 8,
