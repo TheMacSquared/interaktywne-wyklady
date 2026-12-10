@@ -411,8 +411,8 @@ pg_hyp_examples <- list(
            v = "wielkość, czas do adopcji, wiek", k = "różnica między grupami", w = "wykres pudełkowy"),
       list(a = "ogłoszenie", t = "Psy z większą liczbą zdjęć w ogłoszeniu czekają krócej.",
            v = "liczba zdjęć i czas do adopcji", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
-      list(a = "historia psa", t = "Psy wymagające leczenia rzadziej znajdują dom do końca roku.",
-           v = "stan zdrowia i wynik pobytu", k = "związek dwóch cech jakościowych", w = "wykres słupkowy procentów")
+      list(a = "historia psa", t = "Psy wymagające leczenia czekają na adopcję dłużej.",
+           v = "stan zdrowia i czas do adopcji", k = "różnica między grupami", w = "wykres pudełkowy")
     )
   ),
   kursy = list(
