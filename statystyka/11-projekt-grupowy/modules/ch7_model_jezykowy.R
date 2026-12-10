@@ -82,8 +82,8 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model językowy w szuk
   lc_p("Model nie wybiera za grupę metod ani testów i nie analizuje za nią
     wyników. Te decyzje podejmuje zespół na podstawie tego, czego nauczył
     się na zajęciach. Za wszystko, co ostatecznie trafi do pracy,
-    i za zrozumienie tego odpowiadają studenci. Na obronie pytania dotyczą
-    właśnie tego, dlaczego wybraliście daną metodę i co oznacza wynik."),
+    i za zrozumienie tego odpowiadają studenci. Na obronie pytania mogą dotyczyć
+    między innymi tego, dlaczego wybraliście daną metodę i co oznacza wynik."),
 
   lc_h2("ch7-sec-02", "Kontekst w poleceniu"),
 
