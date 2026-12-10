@@ -181,14 +181,6 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Przykład A: adopcje w
     dla psów adoptowanych. Psy odebrane przez właścicieli opisuje osobno, a psy
     nadal czekające zostawia w zbiorze jako osobną kategorię wyniku."),
 
-  lc_warn("Pułapka",
-    "Psy, które pod koniec roku nadal są w schronisku, to często te, które
-     najtrudniej znajdują dom. Jeśli grupa po prostu je pominie, średni
-     czas do adopcji wyjdzie krótszy, a różnice między psami młodymi
-     i starymi mniejsze, niż są naprawdę. To ograniczenie trzeba zapisać
-     w karcie i uwzględnić w interpretacji."
-  ),
-
   lc_p("Podobnej uwagi wymagają predyktory. Wiek psa w rejestrze jest
     oszacowany przez weterynarza, a ocena zachowania pochodzi od jednej
     osoby. Hipoteza mówi o tym, co zmienne naprawdę mierzą: o wieku
@@ -213,7 +205,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Przykład A: adopcje w
       pytania      = "1. Czy starsze psy czekają na adopcję dłużej? 2. Czy duże psy czekają dłużej niż małe, także przy podobnym wieku? 3. Czy psy o czarnym umaszczeniu czekają dłużej niż jasne? 4. Czy psy wymagające leczenia rzadziej znajdują dom do końca roku? 5. Czy wyższa ocena zachowania wiąże się z krótszym czekaniem? 6. Czy ogłoszenia z większą liczbą zdjęć i dłuższym opisem wiążą się z szybszą adopcją? 7. Czy psy oddane przez właścicieli różnią się czasem oczekiwania od znalezionych?",
       hipotezy     = "H1: starsze psy czekają na adopcję dłużej. H2: duże psy czekają dłużej niż małe w tej samej grupie wieku. H3: czas oczekiwania psów czarnych różni się od czasu psów jasnych. H4: psy wymagające leczenia częściej są nadal w schronisku 31 grudnia. H5: wyższa ocena zachowania współwystępuje z krótszym czekaniem. H6: więcej zdjęć w ogłoszeniu współwystępuje z krótszym czekaniem, także przy podobnym wieku i wielkości.",
       plan         = "H1, H5: wykres rozrzutu, korelacja Spearmana. H2, H3: wykresy pudełkowe, test Manna-Whitneya, porównania w grupach wieku. H4: tabela krzyżowa, test chi-kwadrat. H6: regresja z wiekiem i wielkością jako zmiennymi kontrolnymi. Pytanie 7: wykres pudełkowy według powodu przyjęcia.",
-      ograniczenia = "Jedno schronisko i jeden rok; psy nadal czekające pod koniec roku nie mają pełnego czasu do adopcji; wiek szacowany; ocena zachowania od jednej osoby; liczba zdjęć mogła rosnąć, gdy pies czekał długo."
+      ograniczenia = "Jedno schronisko i jeden rok; wiek szacowany; ocena zachowania od jednej osoby; liczba zdjęć mogła rosnąć, gdy pies czekał długo."
     ), label = "Karta projektu: adopcje w schronisku")
   ),
 
