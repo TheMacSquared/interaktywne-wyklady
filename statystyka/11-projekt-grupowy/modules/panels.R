@@ -248,7 +248,7 @@ pg_routes_stories <- list(
     title = "Najpierw dane, potem pytania",
     art = .sv_wrap_w("Grupa przegląda zbiór z dziedziny, którą zna, i przy zmiennych pojawia się wiele pytań",
       .sv_table(30, 40, 6, 7, 20, 8, hi = 1:6),
-      .sv_text(88, 152, "zbiór z dziedziny, którą znacie"),
+      .sv_text(112, 152, "zbiór z dziedziny, którą znacie"),
       .sv_arrow_w(170, 230, 90),
       .sv_group(c(300, 328, 356)),
       .sv_bubble(262, 52, "?"), .sv_bubble(300, 30, "?"), .sv_bubble(346, 22, "?", 22, "is-pick"),
