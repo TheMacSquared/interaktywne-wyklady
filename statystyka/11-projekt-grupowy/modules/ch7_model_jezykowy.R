@@ -151,6 +151,7 @@ sprawdzić. Nie przepisuj karty od nowa, tylko wypunktuj problemy.
     zanim trafi do karty projektu."),
 
   tags$ol(
+    tags$li("Link jest bezpieczny: zanim go otworzycie, sprawdźcie, czy prowadzi do znanej domeny instytucji, a nie do podobnie brzmiącego adresu. Nie pobieramy plików do uruchomienia, tylko pliki z danymi."),
     tags$li("Adres otwiera się i prowadzi na stronę instytucji, którą wskazał model."),
     tags$li("Zbiór o tej nazwie istnieje i można go pobrać."),
     tags$li("Zbiór zawiera zmienne potrzebne do hipotez, na właściwym poziomie (osoba, gmina, kraj) i za właściwy rok."),
