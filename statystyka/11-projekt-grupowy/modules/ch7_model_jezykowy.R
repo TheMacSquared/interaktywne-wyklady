@@ -2,37 +2,6 @@
 # Rozdział 7: Polecenie dla modelu językowego i weryfikacja źródeł
 # ============================================================================
 
-ch7_tasks <- data.frame(
-  zadanie = c(
-    "Wybór tematu i pytań badawczych",
-    "Lista zmiennych potrzebnych do pytań",
-    "Wskazanie instytucji i typów źródeł",
-    "Słowa kluczowe do wyszukiwania, także po angielsku",
-    "Wyjaśnienie dokumentacji zbioru",
-    "Krytyka hipotez i alternatywne wyjaśnienia",
-    "Kod do pobrania i łączenia tabel",
-    "Konkretne liczby i statystyki „z pamięci”",
-    "Wygenerowanie danych do projektu"
-  ),
-  ocena = c(
-    "nie", "dobrze", "dobrze, ze sprawdzeniem", "dobrze",
-    "dobrze, ze sprawdzeniem", "dobrze", "dobrze, ze sprawdzeniem",
-    "nie", "nie"
-  ),
-  uwagi = c(
-    "To zadanie zespołu: temat i pytania wynikają z waszych zainteresowań i to o nie będzie pytał prowadzący na obronie.",
-    "Model podpowiada, jakie zmienne i na jakim poziomie są potrzebne do pytań, które już macie.",
-    "Każdą nazwę zbioru i adres trzeba otworzyć i potwierdzić.",
-    "Ułatwia korzystanie z wyszukiwarek zbiorów i repozytoriów.",
-    "Porównujemy odpowiedź z tekstem dokumentacji.",
-    "Model łatwo wskazuje zmienne zakłócające, o których grupa nie pomyślała.",
-    "Kod uruchamiamy i sprawdzamy liczbę wierszy po każdym kroku.",
-    "Model może podać liczbę, która brzmi wiarygodnie, a nie ma źródła.",
-    "Dane wygenerowane zawierają tylko te zależności, które ktoś w nie wpisał."
-  ),
-  stringsAsFactors = FALSE
-)
-
 ch7_prompt_general <- "Znajdź mi ciekawą bazę danych na projekt ze statystyki."
 
 ch7_prompt_context <- "Jesteśmy trzyosobową grupą studentów drugiego roku. Na zajęciach ze statystyki
@@ -85,9 +54,10 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model językowy w szuk
     kicker = "Rozdział 07 · Sztuczna inteligencja",
     num    = "07",
     title  = "Polecenie dla modelu językowego i weryfikacja źródeł",
-    lead   = "Model językowy pomaga znaleźć dane do tematu, który zespół już
-              wybrał: podsuwa źródła i słowa kluczowe, objaśnia dokumentację
-              i krytykuje hipotezy. Tematu ani pytań za zespół nie wybiera.
+    lead   = "Model językowy wspiera szukanie danych do tematu, który zespół
+              już wybrał, podsuwa pomysły i pomaga zrozumieć dokumentację
+              oraz wyniki. Nie wybiera za zespół tematu, metod ani testów i nie
+              analizuje za niego wyników.
               Potrafi przy tym z pełnym przekonaniem podać zbiór, adres
               albo liczbę, które nie istnieją. Jakość odpowiedzi zależy od
               kontekstu w poleceniu, a każde wskazane źródło grupa sprawdza
@@ -102,19 +72,18 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model językowy w szuk
     do wyszukiwarki, a nawet wtedy może źle streścić to, co znalazł. Dlatego
     nadaje się do pracy z pomysłami i tekstem, a nie jako źródło faktów."),
 
-  figure_panel(
-    label = "Ryc. 7.1",
-    title = "Zadania w pierwszej części projektu",
-    lc_table(
-      ch7_tasks,
-      cols = list(
-        lc_col("zadanie", "Zadanie", "row"),
-        lc_col("ocena", "Czy korzystać z modelu", "text"),
-        lc_col("uwagi", "Uwagi", "text")
-      ),
-      narrow = "cards", prose = TRUE, label = "Zadania dla modelu językowego"
-    )
-  ),
+  lc_p("Model dobrze sprawdza się w pracy odtwórczej, we wspieraniu
+    szukania i jako źródło inspiracji. Może podsunąć instytucje, które
+    publikują dane, słowa kluczowe do wyszukiwarki albo pytania, o których
+    zespół nie pomyślał. Pomaga też zrozumieć dokumentację zbioru i wyniki,
+    które grupa już policzyła, na przykład wytłumaczyć, co oznacza dany
+    współczynnik."),
+
+  lc_p("Model nie wybiera za grupę metod ani testów i nie analizuje za nią
+    wyników. Te decyzje podejmuje zespół na podstawie tego, czego nauczył
+    się na zajęciach. Za wszystko, co ostatecznie trafi do pracy,
+    i za zrozumienie tego odpowiadają studenci. Na obronie pytania dotyczą
+    właśnie tego, dlaczego wybraliście daną metodę i co oznacza wynik."),
 
   lc_h2("ch7-sec-02", "Kontekst w poleceniu"),
 
@@ -125,7 +94,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model językowy w szuk
     robić. Porównajcie dwa polecenia."),
 
   figure_panel(
-    label = "Ryc. 7.2",
+    label = "Ryc. 7.1",
     title = "To samo pytanie z kontekstem i bez",
     lc_toolbar(
       lc_segmented("ch7_prompt", "Polecenie", choices = c(
@@ -204,7 +173,8 @@ sprawdzić. Nie przepisuj karty od nowa, tylko wypunktuj problemy.
 
   lc_recap(
     "Temat i pytania wybiera zespół; model pomaga szukać do nich danych.",
-    "Model językowy pomaga w pracy z tekstem, nie jest źródłem faktów.",
+    "Model wspiera szukanie, inspiruje i pomaga zrozumieć wyniki; nie wybiera testów i nie analizuje wyników za zespół.",
+    "Za treść pracy i jej zrozumienie odpowiadają studenci.",
     "Polecenie zawiera kontekst projektu, oczekiwaną postać odpowiedzi i zakazy.",
     "Rozmowę prowadzimy etapami, a decyzje po każdym etapie podejmuje grupa.",
     "Każde źródło wskazane przez model otwieramy i sprawdzamy samodzielnie."
