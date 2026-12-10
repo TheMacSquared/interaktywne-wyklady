@@ -8,7 +8,7 @@
 #
 #   pg_fig_defense   Ryc. 1.1  Obrona projektu                    kadr otwierający (P1)
 #   pg_fig_answers   Ryc. 2.1  Jedno pytanie, dwie odpowiedzi      kadry, powrót sceny (P3)
-#   pg_fig_topic     Ryc. 2.2  Pytania przed wyborem tematu        karty (P4)
+#   pg_fig_topic     Ryc. 2.2  Pytania przed wyborem tematu        lista (P4)
 #   pg_fig_routes    Ryc. 2.3  Dwie drogi do tematu                schemat (P4a)
 #   pg_fig_sources   Ryc. 2.4  Ile pracy dzieli źródło od analizy  zestawienie (P5)
 #   pg_fig_criteria  Ryc. 2.6  Cztery pytania o zbiór              karty (P6)
@@ -136,23 +136,31 @@ pg_fig_answers <- figure_panel(label = "Ryc. 2.1", width_mode = "text",
   )
 )
 
-# --- P4, Ryc. 2.2: pytania przed wyborem tematu (karty) ------------------------
+# --- P4, Ryc. 2.2: pytania przed wyborem tematu (lista na rzutnik) -------------
 
-pg_topic_cards <- list(
-  list(head = "Poza studiami", q = "sport, muzyka, gry, praca, wolontariat, region",
-       ex = "„gramy w amatorskiej lidze siatkówki”", color = "indygo"),
-  list(head = "Wiedza, której inni nie mają", q = "gdzie wiecie więcej niż przeciętna osoba",
-       ex = "„pracuję w serwisie rowerowym”", color = "niebo"),
-  list(head = "Spór ze znajomymi", q = "popularne przekonanie do sprawdzenia",
-       ex = "„gospodarze wygrywają częściej”", color = "szalwia"),
-  list(head = "Dziesięć minut rozmowy", q = "o zjawisku, zanim zobaczycie dane",
-       ex = "bez wykresu, z własnej wiedzy", color = "bursztyn")
+pg_topic_questions <- list(
+  list(head = "Poza studiami", color = "indygo",
+       text = "Czym członkowie zespołu zajmują się poza studiami: sport, muzyka, gry, praca, wolontariat, region, z którego pochodzą?"),
+  list(head = "Wiedza", color = "niebo",
+       text = "Gdzie macie wiedzę, której nie ma przeciętna osoba?"),
+  list(head = "Spór", color = "szalwia",
+       text = "O czym spieracie się ze znajomymi i jakie popularne przekonanie chcielibyście sprawdzić?"),
+  list(head = "Rozmowa bez danych", color = "bursztyn",
+       text = "Czy potrafilibyście przez dziesięć minut rozmawiać o tym zjawisku, zanim zobaczycie jakiekolwiek dane?")
 )
 
 pg_fig_topic <- figure_panel(label = "Ryc. 2.2", width_mode = "text",
   title = "Pytania przed wyborem tematu",
-  pg_cards(pg_topic_cards, cols = 4),
-  lc_caption("Temat, przy którym zespół odpowiada na wszystkie cztery, zwykle wytrzymuje pytania na obronie.")
+  tags$ol(class = "pg-qlist",
+    lapply(seq_along(pg_topic_questions), function(i) {
+      q <- pg_topic_questions[[i]]
+      tags$li(class = "pg-q", style = paste0("--pg-c:", .pg_color(q$color), ";"),
+        tags$span(class = "pg-q-n", i),
+        tags$div(class = "pg-q-b",
+          tags$span(class = "pg-q-h", q$head),
+          tags$span(class = "pg-q-t", q$text)))
+    })
+  )
 )
 
 # --- P4a, Ryc. 2.3: dwie drogi do tematu (schemat) -----------------------------
