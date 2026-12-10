@@ -165,6 +165,100 @@ pg_fig_topic <- figure_panel(label = "Ryc. 2.2", width_mode = "text",
 
 # --- P4a, Ryc. 2.3: dwie drogi do tematu (dwa slajdy z historiami) -----------
 
+# Proste ilustracje kadrów: statyczny SVG 240×120 w stylu postaci z wykładu 04
+# (głowa-koło, tułów-zaokrąglony prostokąt, kolory z palety kategorii).
+.sv <- function(...) paste0(...)
+.sv_person <- function(x, base, h = 46, w = 16, cls = "") {
+  r <- w * 0.36
+  .sv(sprintf('<circle class="pg-sv-man %s" cx="%.1f" cy="%.1f" r="%.1f"/>', cls, x, base - h + r, r),
+      sprintf('<rect class="pg-sv-man %s" x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f"/>',
+              cls, x - w / 2, base - h + 2 * r + 1, w, h - 2 * r - 1, w * 0.3))
+}
+.sv_bubble <- function(x, y, txt, w = 22) {
+  .sv(sprintf('<rect class="pg-sv-bub" x="%.1f" y="%.1f" width="%.1f" height="18" rx="9"/>', x - w / 2, y - 13, w),
+      sprintf('<text class="pg-sv-bubt" x="%.1f" y="%.1f" text-anchor="middle">%s</text>', x, y, txt))
+}
+.sv_text <- function(x, y, txt, anchor = "middle", cls = "") {
+  sprintf('<text class="pg-sv-t %s" x="%.1f" y="%.1f" text-anchor="%s">%s</text>', cls, x, y, anchor, txt)
+}
+.sv_grid <- function(x, y, n, cols, size, gap = 1.5, cls = "") {
+  i <- seq_len(n) - 1
+  paste(sprintf('<rect class="pg-sv-cell %s" x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="1"/>', cls,
+    x + (i %% cols) * (size + gap), y + (i %/% cols) * (size + gap), size, size), collapse = "")
+}
+.sv_house <- function(x, base, w = 34, h = 26, cls = "") {
+  .sv(sprintf('<rect class="pg-sv-bld %s" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>', cls, x - w / 2, base - h, w, h),
+      sprintf('<path class="pg-sv-roof %s" d="M%.1f %.1fL%.1f %.1fL%.1f %.1fZ"/>', cls,
+              x - w / 2 - 4, base - h, x, base - h - 16, x + w / 2 + 4, base - h))
+}
+.sv_hospital <- function(x, base, w = 44, h = 58) {
+  .sv(sprintf('<rect class="pg-sv-bld" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>', x - w / 2, base - h, w, h),
+      sprintf('<rect class="pg-sv-cross" x="%.1f" y="%.1f" width="6" height="18"/>', x - 3, base - h + 8),
+      sprintf('<rect class="pg-sv-cross" x="%.1f" y="%.1f" width="18" height="6"/>', x - 9, base - h + 14))
+}
+.sv_table <- function(x, y, cols, rows, cw = 22, rh = 9, hi = integer(0)) {
+  cells <- c()
+  for (j in seq_len(cols)) {
+    cells <- c(cells, sprintf('<rect class="pg-sv-head%s" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>',
+      if (j %in% hi) " is-hi" else "", x + (j - 1) * cw, y, cw - 1.5, rh))
+    for (k in seq_len(rows)) cells <- c(cells, sprintf('<rect class="pg-sv-row" x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>',
+      x + (j - 1) * cw, y + k * (rh + 1.5), cw - 1.5, rh))
+  }
+  paste(cells, collapse = "")
+}
+.sv_ball <- function(x, y, r = 9) {
+  .sv(sprintf('<circle class="pg-sv-ball" cx="%.1f" cy="%.1f" r="%.1f"/>', x, y, r),
+      sprintf('<path class="pg-sv-seam" d="M%.1f %.1fQ%.1f %.1f %.1f %.1fM%.1f %.1fQ%.1f %.1f %.1f %.1f"/>',
+              x - r, y, x, y - r * 0.4, x + r * 0.6, y - r * 0.8, x - r * 0.5, y + r * 0.85, x, y, x + r, y))
+}
+.sv_wrap <- function(aria, ...) {
+  HTML(paste0('<svg class="pg-sv" viewBox="0 0 240 120" role="img" aria-label="', aria, '">',
+    '<line class="pg-sv-floor" x1="8" x2="232" y1="104" y2="104"/>', paste0(...), '</svg>'))
+}
+
+pg_story_art <- list(
+  pomysl = list(
+    .sv_wrap("Dom w małym powiecie, daleko szpital, droga zajmuje godzinę",
+      .sv_house(34, 104), .sv_person(68, 104, cls = "is-actor"), .sv_bubble(68, 42, "?"),
+      '<line class="pg-sv-road" x1="88" x2="176" y1="98" y2="98"/>',
+      .sv_text(132, 88, "1 h"), .sv_hospital(204, 104)),
+    .sv_wrap("Wiele powiatów z liczbą lekarzy i tylko szesnaście województw z długością życia",
+      .sv_grid(14, 22, 96, 12, 6.5, cls = "is-ok"), .sv_text(56, 112, "powiaty: lekarze"),
+      .sv_grid(150, 30, 16, 4, 13, 3, cls = "is-warn"), .sv_text(181, 112, "16 województw")),
+    .sv_wrap("Długość życia skreślona, w jej miejsce zgony niemowląt dla powiatów",
+      '<rect class="pg-sv-chip is-off" x="10" y="22" width="96" height="26" rx="13"/>',
+      .sv_text(58, 39, "długość życia", cls = "is-off"),
+      '<line class="pg-sv-strike" x1="16" x2="100" y1="35" y2="35"/>',
+      '<path class="pg-sv-arrow" d="M112 35H128M122 29L128 35L122 41"/>',
+      '<rect class="pg-sv-chip is-on" x="134" y="22" width="98" height="26" rx="13"/>',
+      .sv_text(183, 39, "zgony niemowląt", cls = "is-on"),
+      .sv_grid(150, 60, 48, 12, 4.5, cls = "is-ok"), .sv_text(183, 112, "powiaty")),
+    .sv_wrap("Miasto ze szpitalem i wieloma lekarzami, wieś z jednym lekarzem",
+      .sv_hospital(48, 104, 52, 70),
+      paste(vapply(0:3, function(i) .sv_person(88 + i * 12, 104, 30, 9, "is-doc"), ""), collapse = ""),
+      .sv_text(64, 22, "grodzki"),
+      .sv_house(176, 104, 30, 22), .sv_person(206, 104, 30, 9, "is-doc"), .sv_text(186, 46, "ziemski"),
+      .sv_bubble(140, 40, "!"))
+  ),
+  dane = list(
+    .sv_wrap("Osoba z piłką siatkową i tabela meczów",
+      .sv_person(40, 104, cls = "is-actor"), .sv_ball(62, 52),
+      .sv_table(92, 22, 6, 6, 23, 9, hi = 1:6)),
+    .sv_wrap("Trzy osoby nad tabelą z pytaniami",
+      .sv_table(70, 58, 4, 3, 25, 8, hi = 2),
+      .sv_person(36, 104, cls = "is-actor"), .sv_person(196, 104), .sv_person(220, 104, 40, 14),
+      .sv_bubble(36, 40, "?"), .sv_bubble(196, 40, "?")),
+    .sv_wrap("Kalendarz z meczami co dwa, trzy dni",
+      paste(vapply(0:13, function(i) sprintf('<rect class="pg-sv-day" x="%.1f" y="%.1f" width="26" height="22" rx="3"/>',
+        20 + (i %% 7) * 30, 24 + (i %/% 7) * 30), ""), collapse = ""),
+      paste(vapply(c(0, 3, 5, 8, 10), function(i) .sv_ball(33 + (i %% 7) * 30, 35 + (i %/% 7) * 30, 7), ""), collapse = ""),
+      .sv_text(120, 97, "mecz co 2–3 dni")),
+    .sv_wrap("Tabela z pytaniem nad każdą kolumną, dwie kolumny wybrane",
+      .sv_table(30, 50, 6, 3, 30, 8, hi = c(2, 5)),
+      paste(vapply(0:5, function(i) .sv_bubble(44 + i * 30, 36, "?", 18), ""), collapse = ""))
+  )
+)
+
 pg_routes_stories <- list(
   pomysl = list(
     who = "Grupa 2 · od pomysłu do danych",
@@ -188,13 +282,14 @@ pg_routes_stories <- list(
   )
 )
 
-.pg_story <- function(st) {
+.pg_story <- function(st, art) {
   tags$div(class = "pg-story",
     tags$span(class = "pg-story-who", st$who),
     tags$ol(class = "pg-story-frames",
       lapply(seq_along(st$frames), function(i) {
         fr <- st$frames[[i]]
         tags$li(class = "pg-story-f",
+          art[[i]],
           tags$span(class = "pg-story-n", sprintf("%d · %s", i, fr[1])),
           tags$span(class = "pg-story-t", fr[2]))
       })),
@@ -209,7 +304,7 @@ pg_fig_routes <- figure_panel(label = "Ryc. 2.3", width_mode = "text",
       "Od pomysłu do danych" = "pomysl",
       "Od danych do pytań"   = "dane"), selected = "pomysl")
   ),
-  lc_variants("pg_routes", lapply(pg_routes_stories, .pg_story)),
+  lc_variants("pg_routes", Map(.pg_story, pg_routes_stories, pg_story_art)),
   lc_caption("Historie są wymyślone. Obie grupy kończą przy zjawisku, które rozumieją.")
 )
 
