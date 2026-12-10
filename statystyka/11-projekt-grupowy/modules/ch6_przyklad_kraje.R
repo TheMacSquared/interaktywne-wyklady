@@ -21,30 +21,8 @@ ch6_levels <- list(
   )
 )
 
-# Tabele przed połączeniem i po nim (Ryc. 6.2). Wartości wymyślone,
-# układ kolumn wzorowany na eksporcie z DataBank Banku Światowego i z WHO GHO.
-ch6_wb_raw <- data.frame(
-  country_name = c("Poland", "Poland", "Czechia", "Czechia", "Korea, Rep.", "Korea, Rep.",
-                   "Kosovo", "Kosovo", "Euro area", "World"),
-  country_code = c("POL", "POL", "CZE", "CZE", "KOR", "KOR", "XKX", "XKX", "EMU", "WLD"),
-  series_name  = rep(c("GDP per capita, PPP (current international $)",
-                       "Current health expenditure per capita, PPP (current international $)"), 5),
-  yr2018       = c("31 520", "2 210", "40 850", "3 120", "42 960", "3 290", "11 380", "..", "47 610", "16 640"),
-  yr2019       = c("33 840", "2 330", "43 270", "3 310", "44 690", "3 450", "12 150", "..", "49 380", "17 550"),
-  stringsAsFactors = FALSE
-)
-
-ch6_who_raw <- data.frame(
-  IndicatorCode       = rep("WHOSIS_000001", 9),
-  ParentLocation      = c(rep("Europe", 6), rep("Western Pacific", 3)),
-  Location            = c(rep("Poland", 3), rep("Czechia", 3), rep("Republic of Korea", 3)),
-  SpatialDimValueCode = c(rep("POL", 3), rep("CZE", 3), rep("KOR", 3)),
-  Period              = rep(2019, 9),
-  Dim1                = rep(c("Both sexes", "Male", "Female"), 3),
-  FactValueNumeric    = c(78.3, 74.5, 82.1, 79.4, 76.4, 82.3, 83.2, 80.2, 86.1),
-  stringsAsFactors = FALSE
-)
-
+# Tabele przed połączeniem i po nim (Ryc. 6.2). Wartości wymyślone; obie tabele
+# pobrane już w postaci „jeden kraj w wierszu” dla roku 2019.
 ch6_wb_wide <- data.frame(
   iso3                 = c("CZE", "KOR", "NGA", "POL", "USA", "XKX"),
   kraj                 = c("Czechia", "Korea, Rep.", "Nigeria", "Poland", "United States", "Kosovo"),
@@ -55,6 +33,16 @@ ch6_wb_wide <- data.frame(
   wydatki_zdrowie_pc   = c("3 310", "3 450", "210", "2 330", "10 920", "brak"),
   ludnosc_miejska_proc = c(74.1, 81.4, 51.2, 60.0, 82.5, 58.3),
   woda_pitna_proc      = c(99.6, 99.9, 20.0, 99.2, 97.6, 81.0),
+  stringsAsFactors = FALSE
+)
+
+ch6_who <- data.frame(
+  iso3                  = c("CZE", "KOR", "NGA", "POL", "USA"),
+  kraj_who              = c("Czechia", "Republic of Korea", "Nigeria", "Poland", "United States of America"),
+  dlugosc_zycia         = c(79.4, 83.2, 62.6, 78.3, 78.5),
+  lekarze_10tys         = c(41.2, 24.8, 3.8, 33.7, 26.1),
+  szczepienia_dtp3_proc = c(96, 98, 57, 90, 94),
+  umieralnosc_niemowlat = c(2.4, 2.7, 74.2, 3.8, 5.6),
   stringsAsFactors = FALSE
 )
 
@@ -76,28 +64,6 @@ ch6_merged <- data.frame(
 
 ch6_merge_views <- list(
   bank = tagList(
-    lc_table(ch6_wb_raw, cols = list(
-      lc_col("country_name", "Country Name", "row"),
-      lc_col("country_code", "Country Code", "text"),
-      lc_col("series_name", "Series Name", "text"),
-      lc_col("yr2018", "2018 [YR2018]", "text"),
-      lc_col("yr2019", "2019 [YR2019]", "text")
-    ), scroll = TRUE, sticky_first = TRUE, label = "Bank Światowy: plik pobrany z DataBank"),
-    lc_caption("Źródło 1. Wiersz to kraj i wskaźnik, a lata są w kolumnach. Brak wartości zapisano jako „..”. Wśród krajów są agregaty: „Euro area” i „World” nie są krajami.")
-  ),
-  who = tagList(
-    lc_table(ch6_who_raw, cols = list(
-      lc_col("Location", "Location", "row"),
-      lc_col("IndicatorCode", "IndicatorCode", "text"),
-      lc_col("ParentLocation", "ParentLocation", "text"),
-      lc_col("SpatialDimValueCode", "SpatialDimValueCode", "text"),
-      lc_col("Period", "Period", "text"),
-      lc_col("Dim1", "Dim1", "text"),
-      lc_col("FactValueNumeric", "FactValueNumeric", digits = 1)
-    ), scroll = TRUE, sticky_first = TRUE, label = "WHO: oczekiwana długość życia"),
-    lc_caption("Źródło 2. Wiersz to kraj, rok i płeć: każdy kraj ma trzy wiersze. Nazwy krajów różnią się od nazw Banku Światowego („Republic of Korea” i „Korea, Rep.”), ale kody ISO są te same.")
-  ),
-  bank_szeroki = tagList(
     lc_table(ch6_wb_wide, cols = list(
       lc_col("iso3", "iso3", "row"),
       lc_col("kraj", "kraj", "text"),
@@ -107,8 +73,19 @@ ch6_merge_views <- list(
       lc_col("wydatki_zdrowie_pc", "wydatki_zdrowie_pc", "text"),
       lc_col("ludnosc_miejska_proc", "ludnosc_miejska_proc", digits = 1),
       lc_col("woda_pitna_proc", "woda_pitna_proc", digits = 1)
-    ), scroll = TRUE, sticky_first = TRUE, label = "Bank Światowy po przekształceniu"),
-    lc_caption("Po przekształceniu: wiersz to kraj w 2019 roku, wskaźniki w kolumnach, agregaty usunięte, „..” zamienione na brak. Region i grupę dochodową dołączono z pliku z opisem krajów.")
+    ), scroll = TRUE, sticky_first = TRUE, label = "Bank Światowy, rok 2019"),
+    lc_caption("Źródło 1. Wiersz to kraj w 2019 roku. Kosowo ma kod XKX, a jego wydatki na zdrowie to brak danych.")
+  ),
+  who = tagList(
+    lc_table(ch6_who, cols = list(
+      lc_col("iso3", "iso3", "row"),
+      lc_col("kraj_who", "kraj_who", "text"),
+      lc_col("dlugosc_zycia", "dlugosc_zycia", digits = 1),
+      lc_col("lekarze_10tys", "lekarze_10tys", digits = 1),
+      lc_col("szczepienia_dtp3_proc", "szczepienia_dtp3_proc", digits = 0),
+      lc_col("umieralnosc_niemowlat", "umieralnosc_niemowlat", digits = 1)
+    ), scroll = TRUE, sticky_first = TRUE, label = "WHO, rok 2019"),
+    lc_caption("Źródło 2. Wiersz to kraj w 2019 roku. Nazwy krajów różnią się od nazw Banku Światowego („Republic of Korea” i „Korea, Rep.”), ale kody ISO są te same. Kosowa w tej tabeli nie ma.")
   ),
   polaczone = tagList(
     lc_table(ch6_merged, cols = list(
@@ -199,41 +176,37 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Przykład B: kraje św
 
   lc_h2("ch6-sec-03", "Tabele przed połączeniem i po nim"),
 
-  lc_p("Przełącznik pokazuje oba pliki w postaci, w jakiej trafiają do grupy,
-    tabelę Banku Światowego po przekształceniu i zbiór wynikowy. Wartości
-    są wymyślone, ale układ kolumn odpowiada plikom pobranym z obu źródeł."),
+  lc_p("Oba źródła pozwalają pobrać tabelę, w której wierszem jest kraj
+    w wybranym roku. Przełącznik pokazuje obie tabele i zbiór wynikowy.
+    Wartości są wymyślone."),
 
   figure_panel(
     label = "Ryc. 6.2",
-    title = "Od dwóch plików do jednego zbioru",
+    title = "Od dwóch tabel do jednego zbioru",
     lc_toolbar(
       lc_segmented("ch6_merge", "Tabela", choices = c(
-        "Bank Światowy (plik)"   = "bank",
-        "WHO (plik)"             = "who",
-        "Bank Światowy (kraje)"  = "bank_szeroki",
-        "Po połączeniu"          = "polaczone"
+        "Bank Światowy" = "bank",
+        "WHO"           = "who",
+        "Po połączeniu" = "polaczone"
       ), selected = "bank")
     ),
     lc_variants("ch6_merge", ch6_merge_views)
   ),
 
-  lc_p("Między plikami źródłowymi a zbiorem wynikowym są cztery kroki. Każdy
-    z nich trzeba zapisać w skrypcie albo w opisie przygotowania danych."),
+  lc_p("Połączenie wymaga trzech decyzji. Każdą z nich trzeba zapisać
+    w skrypcie albo w opisie przygotowania danych."),
 
   tags$ol(
-    tags$li(b_("Przekształcenie."), " W pliku Banku Światowego wskaźniki są w wierszach, a lata w kolumnach. Wybieramy rok 2019 i przenosimy każdy wskaźnik do osobnej kolumny, tak by wierszem był kraj. Wartości „..” zamieniamy na braki danych."),
-    tags$li(b_("Agregaty."), " Usuwamy wiersze, które nie są krajami: świat, regiony, grupy dochodowe, strefę euro. Rozpoznamy je po tym, że w pliku z opisem krajów nie mają przypisanego regionu."),
     tags$li(b_("Wspólny klucz."), " Tabele łączymy po kolumnie, która w obu znaczy to samo. Nazwy krajów się różnią („Korea, Rep.” i „Republic of Korea”), dlatego kluczem jest trzyliterowy kod ISO."),
-    tags$li(b_("Łączenie i kontrola."), " Zaczynamy od listy krajów z Banku Światowego i dołączamy do niej dane WHO. Po połączeniu sprawdzamy liczbę wierszy, wypisujemy kraje bez dopasowania i sprawdzamy, czy brakuje ich losowo.")
+    tags$li(b_("Łączenie."), " Zaczynamy od listy krajów z jednej tabeli i dołączamy do niej drugą. Kraj, którego brakuje w drugim źródle, zostaje w zbiorze z brakami danych, zamiast zniknąć bez śladu."),
+    tags$li(b_("Kontrola."), " Po połączeniu sprawdzamy liczbę wierszy i wypisujemy kraje bez dopasowania.")
   ),
 
   lc_warn("Pułapka",
-    "W pliku WHO każdy kraj ma trzy wiersze: dla obu płci łącznie, dla
-     mężczyzn i dla kobiet. Jeśli grupa połączy tabele bez wybrania
-     wiersza „Both sexes”, każdy kraj pojawi się w zbiorze trzy razy,
-     a średnie i korelacje będą liczone na potrojonych danych. Dlatego
-     przed łączeniem sprawdzamy, czy klucz jest w każdej tabeli
-     jednoznaczny."
+    "Jeśli w jednej z tabel kraj występuje więcej niż raz, na przykład
+     osobno dla każdego roku, połączenie zwielokrotni wiersze. Dlatego
+     przed łączeniem sprawdzamy, czy każdy kod ISO występuje w tabeli
+     dokładnie raz."
   ),
 
   lc_p("Braki danych po połączeniu nie rozkładają się losowo. Częściej
@@ -272,7 +245,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Przykład B: kraje św
     pg_karta(c(
       temat        = "Dlaczego oczekiwana długość życia różni się między krajami i jaką rolę obok zamożności odgrywają wydatki na zdrowie, dostęp do lekarzy i szczepienia.",
       zrodlo       = "World Development Indicators Banku Światowego (databank.worldbank.org) i Global Health Observatory WHO (who.int/data/gho). Licencje i data pobrania do wpisania.",
-      jednostka    = "Kraj w 2019 roku. Państwa obecne w obu źródłach, ok. 185 po usunięciu agregatów i krajów bez dopasowania; lista usuniętych w aneksie.",
+      jednostka    = "Kraj w 2019 roku. Państwa obecne w obu źródłach, ok. 185; lista krajów bez dopasowania w aneksie.",
       zmienne      = "Wszystkie kolumny tabeli z Ryc. 6.2. Zmienna zależna: oczekiwana długość życia (lata). Zamożność: PKB na mieszkańca (dolary według parytetu siły nabywczej), grupa dochodowa. Zdrowie: wydatki na zdrowie na mieszkańca, lekarze na 10 tys. mieszkańców, odsetek dzieci zaszczepionych DTP3, umieralność niemowląt (na 1000 urodzeń). Inne: region, odsetek ludności miejskiej, dostęp do wody pitnej.",
       pytania      = "1. Jak silnie długość życia wiąże się z PKB na mieszkańca? 2. Czy wśród krajów o podobnym PKB te, które więcej wydają na zdrowie, mają dłuższe życie? 3. Czy związek z liczbą lekarzy utrzymuje się po uwzględnieniu PKB? 4. Czy regiony różnią się długością życia przy podobnej grupie dochodowej? 5. Czy wyższy odsetek szczepień współwystępuje z niższą umieralnością niemowląt?",
       hipotezy     = "H1: długość życia rośnie z PKB, najszybciej wśród krajów biednych. H2: przy podobnym PKB kraje z wyższymi wydatkami na zdrowie mają dłuższe życie. H3: związek długości życia z liczbą lekarzy słabnie po uwzględnieniu PKB. H4: wyższy odsetek szczepień współwystępuje z niższą umieralnością niemowląt.",
