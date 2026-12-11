@@ -79,7 +79,7 @@ source(file.path(app_dir, "modules", "pojecia.R"),          local = TRUE)
 
 ui <- lecture_page(
   lecture_id    = "dobre-dane",
-  lecture_num   = "08",
+  lecture_num   = "09",
   lecture_title = "Co czyni dobry zbiór danych?",
   module_label  = "Statystyka",
   chapters      = .chapters,

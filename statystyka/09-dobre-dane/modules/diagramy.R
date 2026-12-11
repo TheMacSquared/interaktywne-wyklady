@@ -1,4 +1,4 @@
-# Diagramy wykładu 08: punkty zatrzymania przy kolejnych zbiorach danych.
+# Diagramy wykładu 09: punkty zatrzymania przy kolejnych zbiorach danych.
 #   schemat — dd_schema(): struktura zbioru (jednostka obserwacji, n, typy kolumn)
 #   katalog — dd_problem_map(): siedem problemów w dwóch grupach (rozdz. 1)
 #   mapa    — dd_dataset_map(): osiem zbiorów × siedem problemów (rozdz. 9)

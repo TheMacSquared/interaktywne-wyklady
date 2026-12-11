@@ -141,7 +141,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     takie okręgi wyróżnia."),
 
   lc_p("Danymi jest zbiór CASchools, który znamy z ćwiczeń w wykładach 05
-    i 07 i który w rozdziale 02 wykładu 08 oceniliśmy jako bardzo dobry.
+    i 07 i który w rozdziale 02 wykładu 09 oceniliśmy jako bardzo dobry.
     Opisuje 420 okręgów szkolnych w Kalifornii w roku szkolnym 1998–1999.
     ", gloss("jednostka obserwacji", "Jednostką obserwacji"), " jest okręg,
     a nie uczeń ani klasa. ", gloss("zmienna zależna", "Zmienną zależną"),

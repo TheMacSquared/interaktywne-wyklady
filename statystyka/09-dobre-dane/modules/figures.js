@@ -1,4 +1,4 @@
-// Ryciny wykładu 08 „Co czyni dobry zbiór danych?” liczone w przeglądarce.
+// Ryciny wykładu 09 „Co czyni dobry zbiór danych?” liczone w przeglądarce.
 // Wykresy na stałych zbiorach opisuje R (lc_sf_ggplot() w modules/figures.R);
 // tutaj jest to, co zależy od kliknięć studenta.
 (function () {

@@ -1,5 +1,5 @@
 # ============================================================================
-# Pomocnicze elementy wykładu 09 „Projekt grupowy”: mapa etapów, karta projektu, style
+# Pomocnicze elementy wykładu 08 „Projekt grupowy”: mapa etapów, karta projektu, style
 # ============================================================================
 
 # Etapy projektu grupowego. Pierwsze trzy składają się na kartę projektu.

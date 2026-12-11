@@ -1,4 +1,4 @@
-/* Panele narracyjne wykładu 09 „Projekt grupowy” (modules/panels.R) */
+/* Panele narracyjne wykładu 08 „Projekt grupowy” (modules/panels.R) */
 
 /* Kadry: element z klasą pg-fK jest widoczny od kroku K; pg-fKonly tylko w kroku K. */
 [class*="pg-f"] { transition: opacity .4s ease; }

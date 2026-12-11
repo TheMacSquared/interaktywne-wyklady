@@ -102,7 +102,7 @@ case_karta <- function(values, label = "Karta projektu") {
 }
 
 case_steps_ch1 <- list(
-  list(name = "Poznanie danych",   tools = "histogram, korelacje", ref = "w. 01, 02, 08", kind = "explore"),
+  list(name = "Poznanie danych",   tools = "histogram, korelacje", ref = "w. 01, 02, 09", kind = "explore"),
   list(name = "Prosty związek",    tools = "test r, regresja prosta", ref = "w. 05, 07", kind = "test"),
   list(name = "Zmienna zakłócająca", tools = "korelacje, ANOVA",   ref = "w. 02, 05", kind = "test"),
   list(name = "Kontrola zmiennych", tools = "regresja wieloraka",  ref = "w. 07", kind = "model"),

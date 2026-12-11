@@ -20,8 +20,8 @@ expected_apps <- c(
   "05-wnioskowanie-statystyczne",
   "06-zalozenia-testow",
   "07-regresja",
-  "08-dobre-dane",
-  "09-projekt-grupowy",
+  "08-projekt-grupowy",
+  "09-dobre-dane",
   "10-projekt-badawczy",
   "11-case-studies"
 )

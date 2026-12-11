@@ -192,7 +192,7 @@ punkty, linie (braki przerywają linię), smooth z pasem, słupki i histogramy,
 prostokąty, kafelki, teksty i etykiety, hline/vline/abline, odcinki i strzałki,
 pudełka, słupki błędów, wstęgi, gęstość, `facet_wrap()`/`facet_grid()`.
 Nieobsługiwana geometria daje ostrzeżenie przy budowaniu; `coord_flip()` zastąp
-odwróconym mapowaniem (`aes(y = kategoria, x = wartość)`). Wzorzec: wykład 08.
+odwróconym mapowaniem (`aes(y = kategoria, x = wartość)`). Wzorzec: wykład „Dobre dane” (statystyka 09).
 
 ## Wzór z adnotacjami łamany przy „=” (`break_eq`)
 

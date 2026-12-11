@@ -182,7 +182,7 @@ ch3_ui <- list(
        zmienność próbkową. Jedno nie zastąpi drugiego."
     ),
 
-    lc_p("Do tego, jak próby bywają zniekształcone, wracamy w wykładzie 08.
+    lc_p("Do tego, jak próby bywają zniekształcone, wracamy w wykładzie 09.
       Teraz zobaczymy, że nawet uczciwie wylosowana próba potrafi
       pokazać wzorzec, którego w populacji nie ma."),
 

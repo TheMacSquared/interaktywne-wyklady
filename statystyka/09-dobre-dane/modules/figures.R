@@ -1,5 +1,5 @@
 # ============================================================================
-# Ryciny wykładu 08: opisy liczone w R przy budowaniu strony
+# Ryciny wykładu 09: opisy liczone w R przy budowaniu strony
 # ============================================================================
 # Wszystkie zbiory wykładu są stałe (helpers.R, set.seed(2025)), więc wykresy
 # ggplot dawnego serwera zamienia na opis ryciny lc_sf_ggplot() (shared/lc_sf_ggplot.R),
