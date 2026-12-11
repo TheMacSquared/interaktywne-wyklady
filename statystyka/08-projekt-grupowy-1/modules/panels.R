@@ -6,7 +6,7 @@
 # w CSS (modules/panels.css), przełączniki lc_segmented() + lc_variants(),
 # wykresy jako statyczny SVG składany w R z danych wymyślonych (ziarno stałe).
 #
-#   pg_fig_defense   Ryc. 1.1  Obrona projektu                    kadr otwierający (P1)
+#   pg_fig_defense   Ryc. 1.1  Obrona projektu                    kadry: pytanie i czynniki (P1)
 #   pg_fig_answers   Ryc. 2.1  Jedno pytanie, dwie odpowiedzi      kadry, powrót sceny (P3)
 #   pg_fig_topic     Ryc. 2.2  Pytania przed wyborem tematu        lista (P4)
 #   pg_fig_routes    Ryc. 2.3  Dwie drogi do tematu                dwa slajdy z ogólną narracją (P4a)
@@ -101,11 +101,29 @@ pg_scatter_svg <- function(pts, xlim, ylim, xticks, yticks, xlab, ylab, aria,
 
 pg_defense_question <- "„Czy to wina trybu online, czy tego, kto wybiera kursy online?”"
 
+pg_defense_factors <- c("tryb kursu", "czas uczestnika: praca, dojazdy", "cel nauki",
+                        "poziom na starcie", "wielkość grupy", "pora zajęć",
+                        "prowadzący", "cena kursu")
+
 pg_fig_defense <- figure_panel(label = "Ryc. 1.1", width_mode = "text",
-  title = "Ostatnie zajęcia: obrona projektu",
-  tags$div(class = "pg-scene",
-    .pg_defense_slide(),
-    .pg_bubble("Prowadzący", pg_defense_question, "is-teacher")
+  lc_step_widget("pg_defense",
+    steps = c("Pytanie z obrony", "Co właściwie wpływa"),
+    body = tags$div(class = "pg-ans",
+      tags$div(class = "pg-scene",
+        .pg_defense_slide(),
+        .pg_bubble("Prowadzący", pg_defense_question, "is-teacher")
+      ),
+      tags$div(class = "pg-factors pg-f2",
+        tags$span(class = "pg-factors-q", "Od czego w ogóle zależy, czy ktoś kończy kurs?"),
+        tags$div(class = "pg-factors-list",
+          lapply(pg_defense_factors, function(f)
+            tags$span(class = paste("pg-factor", if (f == "tryb kursu") "is-hi"), f)))
+      )
+    ),
+    texts = list(
+      "Grupa porównała tryb kursu z ukończeniem i dostała istotną różnicę. Prowadzący pyta, skąd ta różnica się bierze.",
+      "Pytanie o tryb to punkt wyjścia. Za nim stoi pytanie ogólniejsze: co właściwie wpływa na ukończenie kursu? Tryb jest jednym z wielu czynników, a każdy z pozostałych może dać osobne pytanie badawcze."
+    )
   ),
   lc_caption("Jak odpowiedziałaby na to pytanie wasza grupa? Wrócimy do niego w rozdziale 2. Dane na slajdzie są wymyślone.")
 )
@@ -123,15 +141,15 @@ pg_fig_answers <- figure_panel(label = "Ryc. 2.1", width_mode = "text",
           .pg_bubble("Grupa A", "„Tak wyszło w danych. Różnica jest istotna, p < 0.01.”", "is-a"),
           tags$span(class = "pg-ans-tag pg-f4", "powtarza wynik")),
         tags$div(class = "pg-ans-col pg-f3",
-          .pg_bubble("Grupa B", "„Online częściej zapisują się osoby pracujące, które mają mniej czasu. Porównalibyśmy osoby z tym samym celem nauki i podobnym testem wstępnym: zobaczymy, ile różnicy zostaje dla samego trybu.”", "is-b"),
-          tags$span(class = "pg-ans-tag pg-f4", "wyjaśnia, proponuje następny krok"))
+          .pg_bubble("Grupa B", "„Tryb to tylko jeden z czynników. Online częściej zapisują się osoby pracujące, które mają mniej czasu. Sprawdzaliśmy więc także czas, cel nauki i poziom na starcie, a tryb porównaliśmy u osób podobnych pod tymi względami.”", "is-b"),
+          tags$span(class = "pg-ans-tag pg-f4", "patrzy na całe zjawisko"))
       )
     ),
     texts = list(
       "Pytanie z obrony z rozdziału 1. Obie grupy policzyły to samo i dostały ten sam wynik.",
       "Grupa A wybrała zbiór, bo nadawał się do analizy. Odpowiada tym, co już jest na slajdzie.",
-      "Grupa B sama uczy się języków na kursach. Zna zjawisko, więc widzi alternatywne wyjaśnienie i ma pomysł, jak je sprawdzić.",
-      "Różnicy nie zrobił test ani zbiór, tylko zrozumienie tematu."
+      "Grupa B sama uczy się języków na kursach. Zanim zaczęła liczyć, zapytała szerzej: od czego w ogóle zależy, czy ktoś kończy kurs? Dlatego ma odpowiedź i wie, jak ją sprawdzić.",
+      "Różnicy nie zrobił test ani zbiór, tylko zrozumienie tematu: od jednego wyniku do pytania, co właściwie na niego wpływa."
     )
   )
 )

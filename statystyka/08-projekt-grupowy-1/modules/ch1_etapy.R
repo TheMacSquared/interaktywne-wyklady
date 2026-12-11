@@ -26,6 +26,13 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     o zjawisku, którą grupa zdobywa, zanim zacznie liczyć: przy wyborze
     tematu i danych. Dlatego pierwsza część projektu jest najważniejsza."),
 
+  lc_p("Konkretne pytanie o tryb kursu jest dobrym punktem wyjścia, ale nie
+    całym projektem. Za nim stoi pytanie ogólniejsze: co właściwie wpływa
+    na to, czy ktoś kończy kurs? Czas, cel nauki, poziom na starcie,
+    wielkość grupy to kolejne aspekty tego samego zjawiska. Projekt, który
+    sprawdza dwa albo trzy takie porównania bez tego szerszego obrazu,
+    odpowiada na pytania, ale nie wyjaśnia zjawiska."),
+
   lc_p("Projekt grupowy przechodzi tę samą drogę co każda analiza danych,
     z jedną różnicą: pytanie i dane wybieracie sami. Grupa wybiera temat,
     znajduje zbiór danych, formułuje hipotezy, wykonuje

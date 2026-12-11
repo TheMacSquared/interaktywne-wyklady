@@ -47,6 +47,12 @@
 .pg-bubble.is-a { --pg-b: var(--upwr-cat-grafit); }
 .pg-bubble.is-b { --pg-b: var(--upwr-cat-szalwia); }
 @media (max-width: 700px) { .pg-scene { grid-template-columns: 1fr; } }
+/* P1: czynniki, od których zależy ukończenie kursu */
+.pg-factors { display: grid; gap: 10px; padding: 12px 16px; border: 1px dashed var(--upwr-rule); border-radius: 8px; }
+.pg-factors-q { font-weight: 600; font-size: calc(17px * var(--lc-font-scale, 1)); color: var(--upwr-ink); }
+.pg-factors-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.pg-factor { font-size: 14.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--upwr-rule); background: var(--upwr-surface); color: var(--upwr-ink); }
+.pg-factor.is-hi { border-color: var(--upwr-accent); background: color-mix(in srgb, var(--upwr-accent) 10%, var(--upwr-surface)); font-weight: 600; }
 
 /* Dwie odpowiedzi */
 .pg-ans { display: grid; gap: 14px; }
