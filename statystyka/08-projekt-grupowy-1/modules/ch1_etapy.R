@@ -64,6 +64,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
   figure_panel(
     label = "Ryc. 1.3",
     title = "Pola karty projektu",
+    tags$div(class = "pg-karta-hover",
     pg_karta(c(
       temat        = "Jedno zdanie: jakie zjawisko badamy i czego chcemy się dowiedzieć.",
       zrodlo       = "Kto zebrał dane, gdzie są dostępne (adres), na jakiej licencji, z jakiego okresu.",
@@ -73,7 +74,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
       hipotezy     = "Do każdego pytania badawczego hipotezy, które planujecie sprawdzić, by móc odpowiedzieć na to pytanie; wystarczy zwykłe zdanie, które wskazuje konkretne zmienne.",
       plan         = "Dla każdej hipotezy: które zmienne zestawiamy, co z czym porównujemy i jakim wykresem to pokażemy.",
       ograniczenia = "Czego dane nie mierzą, jakie są braki i alternatywne wyjaśnienia."
-    )),
+    ))),
     pg_download("karta-projektu.docx", "Pobierz kartę projektu (Word)")
   ),
 

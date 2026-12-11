@@ -215,3 +215,9 @@
 .pg-download a { display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600;
   background: var(--upwr-accent); color: #fff; text-decoration: none; }
 .pg-download a:hover, .pg-download a:focus-visible { background: color-mix(in srgb, var(--upwr-accent) 85%, #000); }
+
+/* Ryc. 1.3: wyróżnienie pola karty po najechaniu kursorem */
+.pg-karta-hover tbody tr > * { transition: font-size .15s ease, background-color .15s ease; }
+.pg-karta-hover tbody tr:hover > * { font-weight: 700; font-size: 1.04em;
+  background: color-mix(in srgb, var(--upwr-accent) 7%, transparent); }
+@media (prefers-reduced-motion: reduce) { .pg-karta-hover tbody tr > * { transition: none; } }
