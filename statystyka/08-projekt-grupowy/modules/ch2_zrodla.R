@@ -99,8 +99,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
               o jakości projektu decyduje temat, który zespół rozumie i który
               go ciekawi. Dopiero do takiego tematu dobieramy zbiór
               z udokumentowanym pochodzeniem, jasną jednostką obserwacji
-              i zmiennymi, które odpowiadają na pytania, a przy tym możliwy
-              do przygotowania bez nadmiernej pracy."
+              i zmiennymi, które odpowiadają na pytania."
   ),
 
   pg_stage_map(current = 2),
@@ -214,7 +213,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     tags$li(b_("Zmienne."), " Czy są zmienne ilościowe i jakościowe, a wśród nich takie, które mogą pełnić rolę zmiennych kontrolnych?"),
     tags$li(b_("Zgodność z pytaniem."), " Czy zmienne mierzą to, o co pytamy, czy tylko coś podobnego?"),
     tags$li(b_("Dostępność."), " Czy dane można pobrać bezpłatnie, wykorzystać w projekcie i podać ich źródło?"),
-    tags$li(b_("Nakład pracy."), " Ile czasu zajmie doprowadzenie danych do jednej tabeli gotowej do analizy? Przygotowanie danych nie powinno zająć więcej czasu niż sama analiza.")
+    tags$li(b_("Nakład pracy."), " Czy dane są już jedną tabelą gotową do analizy? Jeśli nie, zebranie ich w całość nie powinno zająć więcej czasu niż sama analiza.")
   ),
 
   lc_p("Kryterium jednostki obserwacji wymaga szczególnej uwagi. W wykładzie
@@ -244,28 +243,11 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
      społeczne. Takiego zbioru nie wybieramy do projektu."
   ),
 
-  lc_h2("ch2-sec-04", "Przygotowanie zbioru"),
-
-  lc_p("Pobrane dane rzadko nadają się do analizy od razu, nawet gdy pochodzą z dobrego źródła. Przygotowanie
-    zbioru to część projektu i warto je udokumentować tak, by inna osoba
-    mogła je powtórzyć."),
-
-  tags$ol(
-    tags$li("Zachowajcie surowe pliki w niezmienionej postaci, razem z datą pobrania i adresem."),
-    tags$li("Wszystkie przekształcenia (filtrowanie, łączenie, zmiana nazw, nowe zmienne) wykonujcie w skrypcie albo zapiszcie krok po kroku."),
-    tags$li("Przygotujcie słownik zmiennych: nazwa w pliku, opis, typ, jednostka, źródło."),
-    tags$li("Policzcie ", gloss("braki danych", "braki danych"), " w każdej zmiennej i zapiszcie, co z nimi robicie."),
-    tags$li("Sprawdźcie, czy po łączeniu tabel liczba wierszy jest taka, jakiej się spodziewaliście.")
-  ),
-
-  pg_fig_prep,
-
   lc_recap(
     "Temat wybieramy według zainteresowań zespołu; to zrozumienie tematu decyduje o jakości pytań i obrony.",
     "Statystyka publiczna to głównie zestawienia; zbudowanie z nich bazy bywa pracochłonne.",
     "Zbiór musi mieć udokumentowane pochodzenie i jasną jednostkę obserwacji.",
-    "Zbiór bez informacji o sposobie zebrania danych może być syntetyczny; takiego nie wybieramy.",
-    "Przygotowanie danych zapisujemy tak, by dało się je powtórzyć."
+    "Zbiór bez informacji o sposobie zebrania danych może być syntetyczny; takiego nie wybieramy."
   ),
 
   lc_chapter_next("03", "Obszar badawczy, cel badania, pytanie i hipoteza badawcza",

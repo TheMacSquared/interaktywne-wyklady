@@ -139,13 +139,6 @@
   background: color-mix(in srgb, var(--upwr-accent) 8%, var(--upwr-surface)); }
 @media (max-width: 640px) { .pg-story-frames { grid-template-columns: 1fr; } }
 
-/* P6a: folder projektu */
-.pg-tree { list-style: none; margin: 0; padding: 12px 14px; display: grid; gap: 6px;
-  background: var(--upwr-surface); border: 1px solid var(--upwr-rule); border-radius: 8px; }
-.pg-file { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding-left: calc(var(--pg-d, 0) * 1.4em); }
-.pg-file-n { font: 600 14.5px var(--upwr-mono); color: var(--upwr-ink); }
-.pg-file-x { font-size: 13.5px; font-style: italic; color: var(--upwr-ink-subtle); }
-
 /* P4: pytania przed wyborem tematu, lista na rzutnik */
 .pg-qlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .pg-q { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 14px; align-items: start;

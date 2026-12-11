@@ -176,8 +176,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Łączenie tabel, kluc
     lc_variants("ch6_merge", ch6_merge_views)
   ),
 
-  lc_p("Połączenie wymaga trzech decyzji. Każdą z nich trzeba zapisać
-    w skrypcie albo w opisie przygotowania danych."),
+  lc_p("Połączenie wymaga trzech decyzji."),
 
   tags$ol(
     tags$li(b_("Wspólny klucz."), " Tabele łączymy po kolumnie, która w obu znaczy to samo. Tu jest to kod kursu: w tabeli kursantów wskazuje grupę osoby, a w tabeli kursów jednoznacznie opisuje kurs."),

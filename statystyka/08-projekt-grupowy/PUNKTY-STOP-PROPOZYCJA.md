@@ -31,7 +31,7 @@ podglądy danych).
 
 Sekcje bez obrazu, przy których prowadzący mówi dłużej: otwarcie rozdziału 1,
 „Temat, który zespół rozumie” (2.1, najważniejsza sekcja wykładu), kryteria
-wyboru zbioru (2.3, lista 7 pytań), przygotowanie zbioru (2.4), cechy dobrej
+wyboru zbioru (2.3, lista 7 pytań), cechy dobrej
 hipotezy (3.2), plan dla jednej hipotezy (4.2, tabela), ograniczenia i ryzyka
 (4.3), co mierzy popularność (5.3), pomysł grupy i źródła w przykładzie B
 (6.1), sezonowość i kalendarz (6.4), rozmowa w czterech krokach (7.3),
@@ -58,7 +58,6 @@ przykładów: rowery i pogoda (B) oraz utwory muzyczne (A); panele w rozdziałac
 | P4 | rozdz. 2, ta sama sekcja, zamiast listy pytań | karty · pojęcie | Cztery pytania przed wyborem tematu: co robicie poza studiami, gdzie wiecie więcej, o co się spieracie, czy pogadacie o tym 10 minut bez danych. |
 | P5 | rozdz. 2, „Gdzie szukać danych”, przed Ryc. 2.1 | zestawienie · pojęcie | Trzy rodzaje źródeł na jednej osi „ile pracy do analizy”: statystyka publiczna (zestawienia, dużo), badania i repozytoria (wiersz = obserwacja, mało), agregatory (gotowe tabele, sprawdź pochodzenie). |
 | P6 | rozdz. 2, „Kryteria wyboru zbioru”, zamiast listy 7 pytań | karty · pojęcie | Cztery pytania o zbiór: skąd jest, co jest wierszem, czy mierzy to, o co pytam, ile pracy. Galeria Ryc. 2.2 ocenia kandydatów tymi samymi czterema kartami. |
-| P6a | rozdz. 2, „Przygotowanie zbioru” | kadry · pojęcie | Od surowego pliku do tabeli do analizy: surowe pliki bez zmian → skrypt → słownik zmiennych → braki → kontrola liczby wierszy. |
 | P7 | rozdz. 3, zamiast tabeli Ryc. 3.1 | schemat z przełącznikiem · pojęcie | Drabina ogólności: każdy szczebel w dół dokłada jedną decyzję (zjawisko → zmienne → oczekiwany wynik). Przełącznik: rowery / muzyka. |
 | P8 | rozdz. 3, „Cechy dobrej hipotezy”, zamiast listy | karty · pojęcie | Cztery wskazówki z przykładem: konkretne zmienne, sprawdzalność, ostrożny język, alternatywne wyjaśnienie. |
 | P9 | rozdz. 4, „Plan dla jednej hipotezy”, zamiast tabeli | kadry z odsłanianiem · przypadek | Hipoteza → zmienne i typy → wykres → metoda → zmienna kontrolna. W ostatnich kadrach wykres rozrzutu lekarzy i zgonów niemowląt: najpierw jedna chmura, potem kolory powiatów grodzkich i ziemskich; w obrębie grup związek słabnie. Dane wymyślone i oznaczone. |
@@ -76,7 +75,7 @@ nawigacja; P11 domyka rozdziały 1–4 zamiast niej.
 ## Kolejność wykonania (gdy czasu mało)
 
 Najpierw P3 + P1 (temat), P5 + P6 (dane), P7, P9, P14: to miejsca, gdzie
-prowadzący mówi najdłużej. Potem karty P4, P8, P16, schematy P4a i P15, kadry P6a, P2/P11,
+prowadzący mówi najdłużej. Potem karty P4, P8, P16, schematy P4a i P15, kadry P2/P11,
 P10, P12, P13.
 
 Dane w P9 i P14 są wymyślone (oznaczone na rycinie). Prawdziwe dane (BDL,

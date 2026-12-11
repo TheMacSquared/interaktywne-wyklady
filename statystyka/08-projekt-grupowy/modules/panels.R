@@ -12,7 +12,6 @@
 #   pg_fig_routes    Ryc. 2.3  Dwie drogi do tematu                dwa slajdy z ogólną narracją (P4a)
 #   pg_fig_sources   Ryc. 2.4  Ile pracy dzieli źródło od analizy  zestawienie (P5)
 #   pg_fig_criteria  Ryc. 2.6  Cztery pytania o zbiór              karty (P6)
-#   pg_fig_prep      Ryc. 2.8  Folder projektu                     kadry (P6a)
 #   pg_fig_ladder    Ryc. 3.1  Drabina ogólności                   schemat z przełącznikiem (P7)
 #   pg_fig_hypotheses Ryc. 4.1 Od pytania do hipotez i planu       schemat z przełącznikiem (P9)
 #   pg_fig_courses   Ryc. 6.3  Obecność a wynik końcowy           kadry z wykresem (P14)
@@ -322,41 +321,6 @@ pg_criteria_cards <- list(
 pg_fig_criteria <- figure_panel(label = "Ryc. 2.6", width_mode = "text",
   title = "Cztery pytania o zbiór",
   pg_cards(pg_criteria_cards, cols = 4)
-)
-
-# --- P6a, Ryc. 2.8: folder projektu (kadry) ------------------------------------
-
-.pg_file <- function(name, note = NULL, depth = 0, cls = "") {
-  tags$li(class = paste("pg-file", cls), style = sprintf("--pg-d:%d;", depth),
-    tags$span(class = "pg-file-n", name),
-    if (!is.null(note)) tags$span(class = "pg-file-x", note))
-}
-
-pg_fig_prep <- figure_panel(label = "Ryc. 2.8", width_mode = "text",
-  title = "Folder projektu po przygotowaniu danych",
-  lc_step_widget("pg_prep",
-    steps = c("Surowe pliki", "Skrypt", "Słownik", "Braki", "Liczba wierszy"),
-    body = tags$ul(class = "pg-tree",
-      .pg_file("projekt-kursy/"),
-      .pg_file("dane_surowe/", depth = 1),
-      .pg_file("kursanci.csv", "bez zmian", depth = 2),
-      .pg_file("kursy.csv", "bez zmian", depth = 2),
-      .pg_file("ZRODLA.txt", "od kogo i kiedy, zgoda na wykorzystanie", depth = 2),
-      .pg_file("przygotowanie.R", "łączenie, nazwy, nowe zmienne", depth = 1, cls = "pg-f2"),
-      .pg_file("kursanci_kursy.csv", "tabela do analizy: wiersz to kursant", depth = 1, cls = "pg-f2"),
-      .pg_file("slownik_zmiennych.csv", "nazwa, opis, typ, jednostka, źródło", depth = 1, cls = "pg-f3"),
-      .pg_file("braki.txt", "test końcowy: brak u osób, które zrezygnowały; zostają", depth = 1, cls = "pg-f4"),
-      .pg_file("kontrola.txt", "liczba kursantów przed połączeniem i po nim, lista niedopasowanych", depth = 1, cls = "pg-f5")
-    ),
-    texts = list(
-      "Surowe pliki leżą osobno i nikt ich nie edytuje. Obok zapisane są adresy i data pobrania.",
-      "Każda zmiana danych jest w skrypcie. Uruchomiony od nowa daje tę samą tabelę.",
-      "Słownik opisuje każdą kolumnę tabeli do analizy.",
-      "Braki są policzone i opisane razem z decyzją, co z nimi robicie.",
-      "Liczba kursantów po połączeniu się zgadza, a osoby bez dopasowania są wypisane. Więcej wierszy niż kursantów oznaczałoby, że któryś kurs występuje w tabeli kursów dwa razy."
-    )
-  ),
-  lc_caption("Przykład B z rozdziału 6.")
 )
 
 # --- P7, Ryc. 3.1: drabina ogólności (schemat z przełącznikiem) ----------------
