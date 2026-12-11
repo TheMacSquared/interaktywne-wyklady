@@ -64,6 +64,25 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależno�
     czy dlatego, że pasażerowie wyższych klas mieli lepszy dostęp do szalup,
     czy dlatego, że w różnych klasach podróżowali inni ludzie."),
 
+  lc_p("Zanim zaczniemy liczyć, zapisujemy analizę w karcie projektu, w tych
+    samych ośmiu polach co w wykładzie „Projekt grupowy”. Karta nie zawiera
+    nazw testów: metody dobierzemy w kolejnych krokach, gdy poznamy dane."),
+
+  figure_panel(
+    label = "Karta projektu",
+    title = "Titanic",
+    case_karta(c(
+      temat        = "Czy szanse przeżycia katastrofy Titanica zależały od klasy, w której podróżowała dana osoba, i czy tę zależność tłumaczy skład klas pod względem płci i wieku.",
+      zrodlo       = "Zbiór Titanic z pakietu datasets w R; zestawienie osób na pokładzie z brytyjskiego dochodzenia po katastrofie.",
+      jednostka    = "Osoba na pokładzie (2201 osób: pasażerowie i załoga).",
+      zmienne      = "Zmienna zależna: czy osoba przeżyła (jakościowa, dwie kategorie). Predyktor: klasa (jakościowa: pierwsza, druga, trzecia, załoga). Zmienne kontrolne: płeć oraz wiek (dorosły albo dziecko).",
+      pytania      = "1. Czy odsetek ocalałych różni się między klasami? 2. Czy różnice między klasami utrzymują się wśród osób tej samej płci i w tym samym wieku?",
+      hipotezy     = "H1: odsetek ocalałych różni się między klasami. H2: przy tej samej płci i tym samym wieku osoby z wyższych klas przeżyły częściej.",
+      plan         = "H1: związek dwóch zmiennych jakościowych, tabela krzyżowa i wykres słupkowy odsetków. H2: odsetki ocalałych w klasach osobno dla kobiet i mężczyzn, a potem klasa, płeć i wiek uwzględnione naraz.",
+      ograniczenia = "To jedno zdarzenie, a nie próba z populacji. Dane mają tylko cztery cechy; nie znamy na przykład położenia kabin. Wiek jest podzielony tylko na dorosłych i dzieci."
+    ), label = "Karta projektu: Titanic")
+  ),
+
   lc_p("Analizę przeprowadzimy w czterech krokach:"),
 
   # Mapa kroków zamiast listy numerowanej

@@ -100,6 +100,25 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "ANOVA Welcha i test Ga
     czy gatunki różnią się przeciętną masą, o ile i czy wniosek nie zależy
     od tego, jak wielu samców i samic jest w każdej grupie."),
 
+  lc_p("Zanim zaczniemy liczyć, zapisujemy analizę w karcie projektu, w tych
+    samych ośmiu polach co w wykładzie „Projekt grupowy”. Karta nie zawiera
+    nazw testów: metody dobierzemy w kolejnych krokach, gdy poznamy dane."),
+
+  figure_panel(
+    label = "Karta projektu",
+    title = "Trzy gatunki pingwinów",
+    case_karta(c(
+      temat        = "Czy trzy gatunki pingwinów różnią się przeciętną masą ciała, o ile, i czy wniosek zależy od płci ptaków.",
+      zrodlo       = "Zbiór penguins z pakietu palmerpenguins w R; pomiary ze stacji badawczej Palmer na Antarktydzie z lat 2007–2009.",
+      jednostka    = "Pingwin (344 ptaki; masa znana dla 342, płeć dla 333).",
+      zmienne      = "Zmienna zależna: masa ciała w gramach (ilościowa). Predyktor: gatunek (jakościowa, trzy kategorie). Zmienna kontrolna: płeć. Opis próby: wyspa.",
+      pytania      = "1. Czy gatunki różnią się przeciętną masą ciała? 2. Które gatunki różnią się między sobą i o ile? 3. Czy różnice są takie same wśród samców i wśród samic?",
+      hipotezy     = "H1: średnia masa ciała różni się między gatunkami. H2: różnice między gatunkami utrzymują się osobno wśród samców i wśród samic.",
+      plan         = "H1: różnica między trzema grupami, wykres pudełkowy, a potem porównania par gatunków. H2: to samo porównanie osobno dla każdej płci.",
+      ograniczenia = "Gatunek pokrywa się z wyspą, więc różnica między gatunkami może być częściowo różnicą między miejscami. Ptaki ważono w jednym okresie sezonu lęgowego. Dla 11 ptaków nie znamy płci."
+    ), label = "Karta projektu: trzy gatunki pingwinów")
+  ),
+
   lc_p("Analizę przeprowadzimy w czterech krokach:"),
 
   # Mapa kroków zamiast listy numerowanej

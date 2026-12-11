@@ -155,6 +155,25 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     Okręg ze STR równym 20 może mieć klasy po 25 uczniów i nauczycieli
     wspomagających, którzy nie prowadzą własnej klasy."),
 
+  lc_p("Zanim zaczniemy liczyć, zapisujemy analizę w karcie projektu, w tych
+    samych ośmiu polach co w wykładzie „Projekt grupowy”. Karta nie zawiera
+    nazw testów: metody dobierzemy w kolejnych krokach, gdy poznamy dane."),
+
+  figure_panel(
+    label = "Karta projektu",
+    title = "Mniejsze klasy w Kalifornii",
+    case_karta(c(
+      temat        = "Czy okręgi szkolne, w których na jednego nauczyciela przypada mniej uczniów, mają lepsze wyniki egzaminacyjne, i czy ta różnica wynika z liczby uczniów, czy z innych cech takich okręgów.",
+      zrodlo       = "Zbiór CASchools z pakietu AER w R; dane kalifornijskiego departamentu edukacji za rok szkolny 1998–1999.",
+      jednostka    = "Okręg szkolny (420 okręgów), a nie uczeń ani klasa.",
+      zmienne      = "Zmienna zależna: średni wynik okręgu, czyli średnia z testu z czytania i z matematyki (ilościowa). Predyktor: STR, liczba uczniów na nauczyciela (ilościowa). Zmienne kontrolne: średni dochód, odsetek uczniów z dotacją do obiadu, odsetek rodzin na zasiłku, odsetek uczniów uczących się angielskiego, wydatki na ucznia.",
+      pytania      = "1. Czy okręgi z mniejszą liczbą uczniów na nauczyciela mają lepsze wyniki? 2. Czy ta różnica utrzymuje się wśród okręgów o podobnej zamożności i podobnym odsetku uczniów uczących się angielskiego?",
+      hipotezy     = "H1: niższe STR współwystępuje z wyższym średnim wynikiem okręgu. H2: wśród okręgów o podobnej zamożności związek STR z wynikiem jest słabszy niż w całym zbiorze.",
+      plan         = "H1: związek dwóch zmiennych ilościowych, wykres rozrzutu. H2: ten sam związek osobno w grupach okręgów o niskim, średnim i wysokim ubóstwie, a potem przy uwzględnieniu wszystkich zmiennych kontrolnych naraz.",
+      ograniczenia = "Dane obserwacyjne z jednego stanu i jednego roku szkolnego. Wnioski dotyczą okręgów, nie klas ani uczniów, a STR tylko przybliża wielkość klas. Większość okręgów ma zbliżone STR. W zbiorze nie ma na przykład doświadczenia nauczycieli."
+    ), label = "Karta projektu: mniejsze klasy w Kalifornii")
+  ),
+
   lc_p("Analizę przeprowadzimy w sześciu krokach:"),
 
   # Mapa sześciu kroków zamiast listy numerowanej

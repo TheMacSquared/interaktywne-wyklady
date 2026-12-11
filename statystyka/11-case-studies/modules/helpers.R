@@ -71,6 +71,36 @@ case_pipeline <- function(steps, current = NULL) {
     cards)
 }
 
+# Karta projektu: te same osiem pól co w wykładach „Projekt grupowy”
+# i „Projekt badawczy”. values — nazwany wektor treści pól.
+case_karta_fields <- c(
+  temat        = "Temat i cel badania",
+  zrodlo       = "Źródło danych",
+  jednostka    = "Jednostka obserwacji i liczba obserwacji",
+  zmienne      = "Kluczowe zmienne",
+  pytania      = "Pytania badawcze",
+  hipotezy     = "Hipotezy badawcze",
+  plan         = "Wstępny plan analizy",
+  ograniczenia = "Ograniczenia i ryzyka"
+)
+
+case_karta <- function(values, label = "Karta projektu") {
+  keys <- names(case_karta_fields)
+  stopifnot(setequal(names(values), keys))
+  lc_table(
+    data.frame(
+      pole  = unname(case_karta_fields[keys]),
+      tresc = unname(values[keys]),
+      stringsAsFactors = FALSE
+    ),
+    cols = list(
+      lc_col("pole", "Pole karty", "row"),
+      lc_col("tresc", "Treść", "text")
+    ),
+    narrow = "cards", prose = TRUE, label = label
+  )
+}
+
 case_steps_ch1 <- list(
   list(name = "Poznanie danych",   tools = "histogram, korelacje", ref = "w. 01, 02, 08", kind = "explore"),
   list(name = "Prosty związek",    tools = "test r, regresja prosta", ref = "w. 05, 07", kind = "test"),
