@@ -156,7 +156,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     wspomagających, którzy nie prowadzą własnej klasy."),
 
   lc_p("Zanim zaczniemy liczyć, zapisujemy analizę w karcie projektu, w tych
-    samych ośmiu polach co w wykładzie „Projekt grupowy”. Karta nie zawiera
+    samych ośmiu polach co w wykładzie „Projekt grupowy I”. Karta nie zawiera
     nazw testów: metody dobierzemy w kolejnych krokach, gdy poznamy dane."),
 
   figure_panel(

@@ -1,4 +1,4 @@
-// Ryciny wykładu 10 „Projekt badawczy” liczone w przeglądarce (dawniej wykresy ggplot
+// Ryciny wykładu 10 „Projekt grupowy II” liczone w przeglądarce (dawniej wykresy ggplot
 // i wyjścia serwera). Silnik: window.lcSF (shared/lc_stat_figures.js), regresja:
 // window.lcStats (shared/lc_stats.js). Dane i modele na stałym zbiorze TeachingRatings
 // liczy R przy budowaniu (modules/figures.R) i podaje w data-config.

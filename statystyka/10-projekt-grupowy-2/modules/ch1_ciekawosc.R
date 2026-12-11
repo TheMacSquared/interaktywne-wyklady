@@ -45,7 +45,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i pytania 
     We własnym projekcie trzeba je postawić samodzielnie i to ten etap,
     a nie wybór testu, najczęściej decyduje o tym, czy z analizy wyjdzie
     coś sensownego. Jak dojść do tematu, zbioru i hipotez, opisuje wykład
-    „Projekt grupowy”. Tutaj przechodzimy całą drogę, od celu do wniosku,
+    „Projekt grupowy I”. Tutaj przechodzimy całą drogę, od celu do wniosku,
     na gotowym przykładzie."),
 
   lc_p("Ten wykład pokazuje całą drogę na jednym zbiorze danych. Opisuje on
@@ -150,7 +150,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i pytania 
     gloss("pytanie badawcze", "pytaniem badawczym"), ", ale samo w sobie
     nie jest jeszcze celem badania. Cel to jedno zdanie, które mówi, czego
     chcemy się dowiedzieć i po co, a pojedyncze pytania porządkuje jako
-    swoje części. Wykład „Projekt grupowy” układa tę drogę w cztery poziomy
+    swoje części. Wykład „Projekt grupowy I” układa tę drogę w cztery poziomy
     ogólności: obszar badawczy, cel badania, pytanie badawcze i hipoteza.
     Tutaj obszarem są oceny zajęć wystawiane przez studentów, a cel może
     brzmieć następująco."),

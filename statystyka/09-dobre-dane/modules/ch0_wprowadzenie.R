@@ -20,7 +20,7 @@ ch0_ui <- lecture_chapter(id = "ch0", num = "0", title = "Pytanie badawcze a dan
     We własnej analizie tabelę trzeba najpierw ocenić: nie każdy zbiór
     odpowiada na pytanie badawcze i nie na każdym da się wiarygodnie liczyć.
     Jak dojść do tematu, pytań i hipotez oraz gdzie szukać danych, omawia
-    wykład „Projekt grupowy”. Tutaj zakładamy, że pytanie już jest,
+    wykład „Projekt grupowy I”. Tutaj zakładamy, że pytanie już jest,
     a oceniamy sam zbiór."),
 
   lc_p("Jedne problemy dyskwalifikują dane od razu i żadna metoda ich nie

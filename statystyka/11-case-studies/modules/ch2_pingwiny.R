@@ -101,7 +101,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "ANOVA Welcha i test Ga
     od tego, jak wielu samców i samic jest w każdej grupie."),
 
   lc_p("Zanim zaczniemy liczyć, zapisujemy analizę w karcie projektu, w tych
-    samych ośmiu polach co w wykładzie „Projekt grupowy”. Karta nie zawiera
+    samych ośmiu polach co w wykładzie „Projekt grupowy I”. Karta nie zawiera
     nazw testów: metody dobierzemy w kolejnych krokach, gdy poznamy dane."),
 
   figure_panel(

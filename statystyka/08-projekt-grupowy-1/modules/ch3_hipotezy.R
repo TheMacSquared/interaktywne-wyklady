@@ -78,7 +78,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
     gloss("pytanie badawcze", "Pytanie badawcze"), " wskazuje konkretne
     zmienne i porównanie, na które odpowiadają dane. ",
     gloss("hipoteza badawcza", "Hipoteza badawcza"), " mówi, jakiej
-    odpowiedzi na pytanie się spodziewamy. Wykład „Projekt badawczy”
+    odpowiedzi na pytanie się spodziewamy. Wykład „Projekt grupowy II”
     przechodzi tę drogę na zbiorze ocen zajęć."),
 
   pg_fig_ladder,

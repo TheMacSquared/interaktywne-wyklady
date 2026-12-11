@@ -65,7 +65,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależno�
     czy dlatego, że w różnych klasach podróżowali inni ludzie."),
 
   lc_p("Zanim zaczniemy liczyć, zapisujemy analizę w karcie projektu, w tych
-    samych ośmiu polach co w wykładzie „Projekt grupowy”. Karta nie zawiera
+    samych ośmiu polach co w wykładzie „Projekt grupowy I”. Karta nie zawiera
     nazw testów: metody dobierzemy w kolejnych krokach, gdy poznamy dane."),
 
   figure_panel(

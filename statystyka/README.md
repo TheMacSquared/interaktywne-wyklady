@@ -18,9 +18,9 @@ Student potrafi opisać dane, odczytać niepewność wyniku, wybrać podstawową
 | 05 | [Wnioskowanie statystyczne](05-wnioskowanie-statystyczne/) | Przejść od pytania i hipotezy do testu, siły efektu i wniosku. |
 | 06 | [Założenia testów](06-zalozenia-testow/) | Rozpoznać sytuacje wymagające zmiany metody. |
 | 07 | [Regresja](07-regresja/) | Opisać związek i zobaczyć, jak uwzględnienie kontekstu zmienia interpretację. |
-| 08 | [Projekt grupowy](08-projekt-grupowy/) | Przygotować kartę projektu grupowego: temat, zbiór danych, pytania i hipotezy, wstępny plan analizy. |
+| 08 | [Projekt grupowy I. Temat, dane i hipotezy](08-projekt-grupowy-1/) | Przygotować kartę projektu grupowego: temat, zbiór danych, pytania i hipotezy, wstępny plan analizy. |
 | 09 | [Dobre dane](09-dobre-dane/) | Ocenić jakość gotowego zbioru: siedem typowych problemów, lista kontrolna, osiem zbiorów do oceny. |
-| 10 | [Projekt badawczy](10-projekt-badawczy/) | Przejść od gotowej karty projektu do wniosku na jednym zbiorze: pomiar, testy, zmienne zakłócające, model kontrolny, ograniczenia. |
+| 10 | [Projekt grupowy II. Analiza i wnioski](10-projekt-grupowy-2/) | Przejść od gotowej karty projektu do wniosku na jednym zbiorze: pomiar, testy, zmienne zakłócające, model kontrolny, ograniczenia. |
 | 11 | [Case studies](11-case-studies/) | Prześledzić pełne analizy od pytania do wniosku: szkoły w Kalifornii (regresja), pingwiny (porównanie grup), Titanic (wynik 0/1). |
 
 Numeracja porządkuje materiały, nie narzuca dwunastu osobnych spotkań. Wykłady 08 i 09 służą startowi projektu grupowego (karta projektu, ocena zbioru), a 10 i 11 wracają przy analizie. Przy ograniczonej liczbie godzin fragmenty „Dobrych danych” i „Projektu badawczego” można wplatać we wcześniejsze przykłady. Rozbudowane aplikacje są także materiałem do pracy własnej.

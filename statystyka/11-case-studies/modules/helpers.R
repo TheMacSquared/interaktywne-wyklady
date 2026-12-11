@@ -71,8 +71,8 @@ case_pipeline <- function(steps, current = NULL) {
     cards)
 }
 
-# Karta projektu: te same osiem pól co w wykładach „Projekt grupowy”
-# i „Projekt badawczy”. values — nazwany wektor treści pól.
+# Karta projektu: te same osiem pól co w wykładach „Projekt grupowy I”
+# i „Projekt grupowy II”. values — nazwany wektor treści pól.
 case_karta_fields <- c(
   temat        = "Temat i cel badania",
   zrodlo       = "Źródło danych",

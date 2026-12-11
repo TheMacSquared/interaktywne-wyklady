@@ -1,5 +1,5 @@
 # Karta projektu dla zbioru ocen zajęć: te same osiem pól co w wykładzie
-# „Projekt grupowy” (08-projekt-grupowy/modules/helpers.R, pg_karta_fields).
+# „Projekt grupowy I” (08-projekt-grupowy-1/modules/helpers.R, pg_karta_fields).
 proj_karta_fields <- c(
   temat        = "Temat i cel badania",
   zrodlo       = "Źródło danych",
@@ -59,7 +59,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Karta projektu i plan 
   lc_p("Rozdziały 1–3 dały trzy elementy projektu: cel badania, pytania
     badawcze z hipotezami i opis tego, co naprawdę mierzą zmienne. Zapisujemy
     je teraz w karcie projektu, czyli w tym samym dokumencie o ośmiu polach,
-    który opisuje wykład „Projekt grupowy”. Karta powstaje przed analizą.
+    który opisuje wykład „Projekt grupowy I”. Karta powstaje przed analizą.
     Nie jest raportem ani listą testów. Ma pozwolić szybko i konkretnie
     zacząć projekt: po jej przeczytaniu wiadomo, co dokładnie będzie
     sprawdzane w danych."),

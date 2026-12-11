@@ -1,4 +1,4 @@
-# Projekt grupowy: temat, dane, hipotezy i plan analizy
+# Projekt grupowy I: temat, dane, hipotezy i plan analizy
 # Mini-wykład przygotowujący do pierwszego etapu projektu grupowego.
 
 library(shiny)
@@ -54,9 +54,9 @@ source(file.path(app_dir, "modules", "ch7_model_jezykowy.R"), local = TRUE)
 .chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch6_ui, ch7_ui)
 
 ui <- lecture_page(
-  lecture_id    = "projekt-grupowy",
+  lecture_id    = "projekt-grupowy-1",
   lecture_num   = "08",
-  lecture_title = "Projekt grupowy",
+  lecture_title = "Projekt grupowy I. Temat, dane i hipotezy",
   module_label  = "Statystyka",
   chapters      = .chapters,
   header_extras = tagList(

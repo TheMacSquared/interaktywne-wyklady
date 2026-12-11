@@ -1,4 +1,4 @@
-# Projekt badawczy: myślenie przed modelowaniem
+# Projekt grupowy II: analiza i wnioski na przykładzie ocen zajęć
 
 library(shiny)
 library(ggplot2)
@@ -152,9 +152,9 @@ header_extras <- tagList(
                   ch6_ui, ch7_ui, ch8_ui)
 
 ui <- lecture_page(
-  lecture_id    = "projekt-badawczy",
+  lecture_id    = "projekt-grupowy-2",
   lecture_num   = "10",
-  lecture_title = "Projekt badawczy",
+  lecture_title = "Projekt grupowy II. Analiza i wnioski",
   module_label  = "Statystyka",
   chapters      = .chapters,
   # Szuflada pojęć (modules/pojecia.R, shared/lc_drawer.js).
