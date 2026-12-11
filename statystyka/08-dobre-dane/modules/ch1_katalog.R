@@ -106,6 +106,63 @@ cat6_plot_gg <- function(view = NULL) {
   }
 }
 
+cat7_plot_gg <- function(view = NULL) {
+  if (view == "events") {
+    df <- data.frame(label = "Wiersze\nw tabeli", n = nrow(cat_patients_visits))
+    ggplot(df, aes(x = label, y = n)) +
+      geom_col(fill = data_mixed, width = 0.4) +
+      geom_text(aes(label = paste0("n = ", n)), vjust = -0.5, size = 7, fontface = "bold") +
+      labs(x = NULL, y = NULL) +
+      ylim(0, ceiling(nrow(cat_patients_visits) * 1.15)) +
+      theme_upwr(base_size = 14) +
+      theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
+  } else {
+    df <- data.frame(label = "Pacjenci\n(obserwacje)", n = nrow(cat_patients_agg))
+    ggplot(df, aes(x = label, y = n)) +
+      geom_col(fill = data_bad, width = 0.4) +
+      geom_text(aes(label = paste0("n = ", n)), vjust = -0.5, size = 7, fontface = "bold",
+                color = data_bad) +
+      labs(x = NULL, y = NULL) +
+      ylim(0, 40) +
+      theme_upwr(base_size = 14) +
+      theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
+  }
+}
+
+cat1_table_html <- function(view = NULL) {
+  dd_data_table(cat_small,
+    types = c("id", "nominalna", "ciągła", "porządkowa", "ciągła"))
+}
+
+cat2_table_html <- function(view = NULL) {
+  dd_data_table(cat_novar,
+    types = c("id", "porządkowa", "ciągła", "ciągła", "nominalna"))
+}
+
+cat3_table_html <- function(view = NULL) {
+  raw <- view == "raw"
+  d <- if (raw) cat_errors else cat_errors_clean
+  # Podświetlenie podejrzanych wartości tylko w surowych danych.
+  errors <- if (raw) list(
+    cena = ifelse(d$cena <= 0 | d$cena > 1000000, "is-target", NA),
+    powierzchnia = ifelse(d$powierzchnia > 500, "is-target", NA),
+    pokoje = ifelse(d$pokoje > 10, "is-target", NA)
+  )
+  dd_data_table(d,
+    types = c("id", "ciągła", "ciągła", "dyskretna", "nominalna"),
+    cell_class = errors)
+}
+
+cat4_table_html <- function(view = NULL) {
+  if (view == "raw") {
+    dd_data_table(cat_messy,
+      types = c("id", "tekst?!", "tekst?!", "tekst?!"))
+  } else {
+    dd_data_table(cat_messy_clean,
+      types = c("id", "ciągła", "ciągła", "ciągła"))
+  }
+}
+
 cat5_table_html <- function(view = NULL) {
   dd_data_table(cat_missing,
     types = c("id", "ciągła", "porządkowa", "ciągła", "nominalna"))

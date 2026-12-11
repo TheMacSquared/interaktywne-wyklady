@@ -1,4 +1,4 @@
-# Szuflada pojęć wykładu 09 (shared/lc_drawer.js) ----------------------------
+# Szuflada pojęć wykładu 11 (shared/lc_drawer.js) ----------------------------
 #
 # Karta pojęcia pojawia się w szufladzie, gdy czytelnik dojdzie do kotwicy `at`.
 # W statystyce nie ma numerowanych definicji ani wzorów, więc kotwicą jest id

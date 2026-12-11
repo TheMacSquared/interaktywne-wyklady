@@ -1,5 +1,5 @@
 # Karta projektu dla zbioru ocen zajęć: te same osiem pól co w wykładzie
-# „Projekt grupowy” (11-projekt-grupowy/modules/helpers.R, pg_karta_fields).
+# „Projekt grupowy” (09-projekt-grupowy/modules/helpers.R, pg_karta_fields).
 proj_karta_fields <- c(
   temat        = "Temat i cel badania",
   zrodlo       = "Źródło danych",

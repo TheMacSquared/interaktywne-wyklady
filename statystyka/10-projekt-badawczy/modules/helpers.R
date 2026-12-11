@@ -487,7 +487,7 @@ proj_stage_map <- function(current = NULL) {
 
 
 # Schemat zmiennej zakłócającej Z → X, Z → Y, X → Y?
-# (kopia case_confounder() z wykładu 09; tu grubość stała, liczą się kierunki).
+# (kopia case_confounder() z wykładu „Case studies”; tu grubość stała, liczą się kierunki).
 proj_confounder <- function(nodes, edges, strength = c(0.3, 0.3, 0.3),
                             colors = c("bursztyn", "niebo", "grafit")) {
   W <- 640; H <- 250

@@ -96,7 +96,7 @@ ch5_outcome_rows <- data.frame(
   stringsAsFactors = FALSE
 )
 
-ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Przykład A: adopcje w schronisku", content = tagList(
+ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Słownik zmiennych i definicja zmiennej zależnej", content = tagList(
   lc_chapter_hero(
     kicker = "Rozdział 05 · Przykład A · Adopcje psów w schronisku",
     num    = "05",

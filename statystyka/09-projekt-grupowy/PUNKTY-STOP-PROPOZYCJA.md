@@ -1,4 +1,4 @@
-# Wykład 11 — propozycja punktów stop i paneli narracyjnych
+# Wykład „Projekt grupowy” (numer 09, dawniej 11) — propozycja punktów stop i paneli narracyjnych
 
 Stan przeglądu: 10 grudnia 2026, gałąź `claude/wyklad-11-projekt-grupowy`.
 Podstawa: `PUNKTY-STOP.md` (wersja z sekcją „Gęstość i panele narracyjne”,

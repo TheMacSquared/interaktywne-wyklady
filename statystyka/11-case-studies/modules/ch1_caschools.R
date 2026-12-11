@@ -121,7 +121,9 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
   lc_h2("sec-01", "Sytuacja wyjściowa"),
 
   lc_p("Ten wykład nie wprowadza nowych metod. Każdy jego rozdział przechodzi
-    jedną analizę od pytania do decyzji. Pierwsza sięga po kolei po narzędzia
+    jedną analizę od pytania badawczego do wniosku z ograniczeniami, czyli
+    drogę, którą zespół pokonuje we własnym projekcie po przygotowaniu karty
+    projektu. Pierwsza sięga po kolei po narzędzia
     z wykładów 01–07:
     opis danych, korelację, ANOVA, regresję prostą i wieloraką, ocenę
     ", gloss("reszta", "reszt"), " i porównanie modeli. Celem jest zobaczyć, jak te narzędzia
@@ -545,9 +547,9 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     tak małe odchylenie nie zagraża wnioskom o współczynnikach."),
 
   # ========================================================================
-  # KROK 6: Odpowiedź na pytanie decyzyjne
+  # KROK 6: Odpowiedź i ograniczenia
   # ========================================================================
-  lc_h2("sec-07", "Krok 6: Odpowiedź na pytanie decyzyjne"),
+  lc_h2("sec-07", "Krok 6: Odpowiedź i ograniczenia"),
   case_pipeline(case_steps_ch1, current = 6),  # Pasek postępu
 
   lc_p(

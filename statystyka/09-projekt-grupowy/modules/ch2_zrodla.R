@@ -53,7 +53,7 @@ ch2_candidates <- list(
       "Czy mierzy to, o co pytam: dwie zmienne liczbowe, brak zmiennych grupujących i kontrolnych.",
       "Ile pracy: mało, ale z takiej tabeli niewiele wyniknie."
     ),
-    werdykt = "Nie w tej postaci. Ten sam temat da się zrealizować na danych Eurostatu dla regionów (NUTS 2) albo dla wielu lat, z kilkoma dodatkowymi zmiennymi.",
+    werdykt = "Nie w tej postaci. Ten sam temat da się zrealizować na danych Eurostatu dla regionów (NUTS 2), z kilkoma dodatkowymi zmiennymi.",
     type = "warning"
   ),
   bdl = list(
@@ -202,7 +202,10 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
 
   pg_fig_criteria,
 
-  lc_p("Za każdym pytaniem stoi kilka bardziej szczegółowych."),
+  lc_p("Za każdym pytaniem stoi kilka bardziej szczegółowych. Problemy
+    samej tabeli, takie jak braki, błędy, mała zmienność czy zależne
+    obserwacje, omawia z listą kontrolną wykład „Co czyni dobry zbiór
+    danych?”."),
 
   tags$ol(
     tags$li(b_("Pochodzenie."), " Kto zebrał dane, kiedy i w jaki sposób? Czy jest opis zmiennych z jednostkami?"),

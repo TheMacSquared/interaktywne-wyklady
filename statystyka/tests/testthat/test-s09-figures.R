@@ -1,4 +1,4 @@
-# Wykład 09: opisy rycin liczone w R przy budowaniu (09-case-studies/modules/figures.R)
+# Wykład 11 (Case studies): opisy rycin liczone w R przy budowaniu (11-case-studies/modules/figures.R)
 # i ogólna rycina „opis z R” (lc_sf_spec() w shared/lc_stat_figures.R).
 
 testthat::test_that("opis ryciny: warstwy, zakresy i pomijanie pustych argumentów", {
@@ -35,7 +35,7 @@ testthat::test_that("opis ryciny: warstwy, zakresy i pomijanie pustych argument�
   testthat::expect_match(fig, 'data-fig="lc_spec"', fixed = TRUE)
 })
 
-testthat::test_that("wykład 09: warianty rycin i liczby jak w dawnych wynikach serwera", {
+testthat::test_that("case studies: warianty rycin i liczby jak w dawnych wynikach serwera", {
   testthat::skip_if_not_installed("callr")
   res <- callr::r(function(app) {
     setwd(app)
@@ -64,7 +64,7 @@ testthat::test_that("wykład 09: warianty rycin i liczby jak w dawnych wynikach 
       eda_keys = names(eda$variants), eda_income = eda$reads$income,
       outputs = lengths(regmatches(t$html, gregexpr("shiny-html-output|shiny-plot-output", t$html)))
     )
-  }, args = list(app = file.path(stat_root, "09-case-studies")), timeout = 240)
+  }, args = list(app = file.path(stat_root, "11-case-studies")), timeout = 240)
 
   testthat::expect_length(res$reg_keys, 32)                        # każdy podzbiór pięciu predyktorów
   testthat::expect_equal(res$reg_first, "str+income+english+lunch")  # ustawienie domyślne rysuje się pierwsze

@@ -55,7 +55,7 @@ source(file.path(app_dir, "modules", "ch7_model_jezykowy.R"), local = TRUE)
 
 ui <- lecture_page(
   lecture_id    = "projekt-grupowy",
-  lecture_num   = "11",
+  lecture_num   = "09",
   lecture_title = "Projekt grupowy",
   module_label  = "Statystyka",
   chapters      = .chapters,

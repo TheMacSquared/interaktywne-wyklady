@@ -21,6 +21,6 @@ expected_apps <- c(
   "06-zalozenia-testow",
   "07-regresja",
   "08-dobre-dane",
-  "09-case-studies",
-  "10-projekt-badawczy"
+  "10-projekt-badawczy",
+  "11-case-studies"
 )

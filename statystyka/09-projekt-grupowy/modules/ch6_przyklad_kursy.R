@@ -109,7 +109,7 @@ ch6_level_view <- function(x) {
   )
 }
 
-ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Przykład B: kursy językowe", content = tagList(
+ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Łączenie tabel, klucz i jednostka obserwacji", content = tagList(
   lc_chapter_hero(
     kicker = "Rozdział 06 · Przykład B · Kursanci i kursy szkoły językowej",
     num    = "06",

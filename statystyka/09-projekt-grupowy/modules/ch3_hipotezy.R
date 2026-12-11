@@ -78,8 +78,8 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
     gloss("pytanie badawcze", "Pytanie badawcze"), " wskazuje konkretne
     zmienne i porównanie, na które odpowiadają dane. ",
     gloss("hipoteza badawcza", "Hipoteza badawcza"), " mówi, jakiej
-    odpowiedzi na pytanie się spodziewamy. W wykładzie 10 przeszliśmy tę
-    drogę na zbiorze ocen zajęć."),
+    odpowiedzi na pytanie się spodziewamy. Wykład „Projekt badawczy”
+    przechodzi tę drogę na zbiorze ocen zajęć."),
 
   pg_fig_ladder,
 
@@ -190,11 +190,11 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
   lc_warn("Pułapka",
     "Hipoteza badawcza to nie to samo co hipoteza statystyczna. Na tym
      etapie piszemy zdanie o zjawisku. Parę hipotez H₀ i H₁ dla konkretnego
-     testu formułujemy dopiero w planie analizy, gdy wiadomo, jakiego typu
+     testu formułujemy dopiero przy analizie, gdy wiadomo, jakiego typu
      są zmienne (wykład 05)."
   ),
 
   lc_chapter_next("04", "Wstępny plan analizy",
-    "Każda hipoteza dostaje zmienne, porównanie, wykres i metodę.",
+    "Każda hipoteza dostaje zmienne, porównanie i wykres.",
     "ch4")
 ))

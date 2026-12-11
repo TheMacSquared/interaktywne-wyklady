@@ -114,7 +114,7 @@ case_extras <- tags$style(HTML("
 
 ui <- lecture_page(
   lecture_id    = "case-studies",
-  lecture_num   = "09",
+  lecture_num   = "11",
   lecture_title = "Case studies",
   module_label  = "Statystyka",
   chapters      = .chapters,
