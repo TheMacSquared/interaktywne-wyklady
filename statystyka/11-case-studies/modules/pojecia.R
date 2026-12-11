@@ -8,6 +8,8 @@
 # zgodnym z .GLOSSARY (statystyka/R/glossary.R), nie kopią tekstu wykładu.
 
 studia_terms <- list(
+  lc_term("karta", "Karta projektu", at = "sec-01",
+    def = "Plan badania zapisany przed analizą w ośmiu polach: temat i cel, źródło danych, jednostka obserwacji, kluczowe zmienne, pytania, hipotezy, wstępny plan analizy, ograniczenia. Nie zawiera nazw testów ani wyników."),
   lc_term("unit", "Jednostka obserwacji", at = "sec-01",
     def = "To, czego dotyczy jeden wiersz danych; od niej zależy, czym jest n. W CASchools jest nią okręg, a nie uczeń ani klasa, więc wnioski dotyczą okręgów."),
   lc_term("observational", "Dane obserwacyjne", at = "sec-03",

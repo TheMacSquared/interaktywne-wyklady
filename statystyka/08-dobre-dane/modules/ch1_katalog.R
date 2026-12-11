@@ -97,7 +97,7 @@ cat6_plot_gg <- function(view = NULL) {
   } else {
     ggplot(cat_classes_agg, aes(x = klasa, y = sredni_wynik, color = podrecznik)) +
       geom_point(size = 5) +
-      geom_text(aes(label = sredni_wynik), vjust = -1.2, size = 4.5,
+      geom_text(aes(label = sprintf("%.1f", sredni_wynik)), vjust = -1.2, size = 4.5,
                 fontface = "bold", show.legend = FALSE) +
       scale_color_manual(values = book_colors) +
       scale_y_continuous(limits = range(cat_classes$wynik)) +

@@ -107,7 +107,7 @@ case_steps_ch1 <- list(
   list(name = "Zmienna zakłócająca", tools = "korelacje, ANOVA",   ref = "w. 02, 05", kind = "test"),
   list(name = "Kontrola zmiennych", tools = "regresja wieloraka",  ref = "w. 07", kind = "model"),
   list(name = "Wybrany model",     tools = "przedziały, reszty",   ref = "w. 06, 07", kind = "model"),
-  list(name = "Decyzja",           tools = "skala efektu, ograniczenia", ref = NULL, kind = "conclude")
+  list(name = "Wniosek",           tools = "skala efektu, ograniczenia", ref = NULL, kind = "conclude")
 )
 
 case_steps_ch2 <- list(
