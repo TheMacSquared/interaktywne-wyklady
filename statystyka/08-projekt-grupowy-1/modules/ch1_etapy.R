@@ -66,7 +66,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     title = "Pola karty projektu",
     tags$div(class = "pg-karta-hover",
     pg_karta(c(
-      temat        = "Jedno zdanie: jakie zjawisko badamy i czego chcemy się dowiedzieć.",
+      temat        = "Krótko: jakie zjawisko badamy i czego chcemy się dowiedzieć.",
       zrodlo       = "Kto zebrał dane, gdzie są dostępne (adres), na jakiej licencji, z jakiego okresu.",
       jednostka    = "Co jest jednym wierszem tabeli i ile jest wierszy.",
       zmienne      = "Zmienne potrzebne do hipotez, z typem (wykład 01) i jednostką pomiaru.",
