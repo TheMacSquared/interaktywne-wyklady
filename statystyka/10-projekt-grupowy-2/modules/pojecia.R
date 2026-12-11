@@ -12,7 +12,7 @@ projekt_terms <- list(
   lc_term("independence", "Niezależność obserwacji", at = "ch1-sec-01",
     def = "Założenie, że wartość jednej obserwacji nie niesie informacji o innej. Narusza je to, że cechy prowadzącego powtarzają się we wszystkich jego kursach."),
   lc_term("goal", "Cel badania", at = "ch1-sec-02",
-    def = "Jedno zdanie, które mówi, czego chcemy się dowiedzieć i po co. Pojedyncze pytania badawcze porządkuje jako swoje części; nie odpowie na nie pojedynczy test."),
+    def = "Krótkie stwierdzenie, czego chcemy się dowiedzieć i po co. Pojedyncze pytania badawcze porządkuje jako swoje części; nie odpowie na nie pojedynczy test."),
   lc_term("question", "Pytanie badawcze", at = "ch1-sec-03",
     def = "Pytanie o jeden możliwy składnik oceny z ankiety, podporządkowane celowi. Żadne nie odpowiada na cel samodzielnie; dopiero zestawienie kilku pytań pozwala powiedzieć coś o celu."),
   lc_term("board", "Zestawienie wyników", at = "ch1-sec-04",

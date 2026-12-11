@@ -74,7 +74,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
   lc_p("Sformułowania, którymi opisujemy projekt, różnią się poziomem
     ogólności. Warto umieć je rozpoznać, bo każdy poziom pełni w karcie inną
     funkcję. Obszar badawczy wskazuje dziedzinę, w której szukamy tematu.
-    Cel badania to jedno zdanie o tym, czego chcemy się dowiedzieć i po co. ",
+    Cel badania to krótkie stwierdzenie, czego chcemy się dowiedzieć i po co. ",
     gloss("pytanie badawcze", "Pytanie badawcze"), " wskazuje konkretne
     zmienne i porównanie, na które odpowiadają dane. ",
     gloss("hipoteza badawcza", "Hipoteza badawcza"), " mówi, jakiej

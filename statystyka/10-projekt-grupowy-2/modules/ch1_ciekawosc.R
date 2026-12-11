@@ -148,7 +148,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i pytania 
     lepsze oceny, czy kobiety są oceniane surowiej, czy w dużych kursach
     ankietę wypełniają tylko niezadowoleni. Każde z nich może stać się ",
     gloss("pytanie badawcze", "pytaniem badawczym"), ", ale samo w sobie
-    nie jest jeszcze celem badania. Cel to jedno zdanie, które mówi, czego
+    nie jest jeszcze celem badania. Cel krótko mówi, czego
     chcemy się dowiedzieć i po co, a pojedyncze pytania porządkuje jako
     swoje części. Wykład „Projekt grupowy I” układa tę drogę w cztery poziomy
     ogólności: obszar badawczy, cel badania, pytanie badawcze i hipoteza.
