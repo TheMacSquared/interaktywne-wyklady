@@ -17,9 +17,10 @@
     list(num = "V",    slug = "testowanie", title = "Testowanie",                  short = "Testowanie",   href = "#"),
     list(num = "VI",   slug = "zalozenia",  title = "Założenia testów",            short = "Założenia",    href = "#"),
     list(num = "VII",  slug = "regresja",   title = "Regresja",                    short = "Regresja",     href = "#"),
-    list(num = "VIII", slug = "dane",       title = "Dobre dane",                  short = "Dane",         href = "#"),
-    list(num = "IX",   slug = "case",       title = "Case studies",                short = "Case studies", href = "#"),
-    list(num = "X",    slug = "projekt",    title = "Projekt badawczy",            short = "Projekt",      href = "#")
+    list(num = "VIII", slug = "projekt-1",  title = "Projekt grupowy I",           short = "Projekt cz. I",  href = "#"),
+    list(num = "IX",   slug = "dane",       title = "Dobre dane",                  short = "Dane",         href = "#"),
+    list(num = "X",    slug = "projekt-2",  title = "Projekt grupowy II",          short = "Projekt cz. II", href = "#"),
+    list(num = "XI",   slug = "case",       title = "Case studies",                short = "Case studies", href = "#")
   ),
 
   # Mapowanie lecture_id → slug modułu
@@ -34,8 +35,8 @@
     "regresja"                    = "regresja",
     "dobre-dane"                  = "dane",
     "case-studies"                = "case",
-    "projekt-badawczy"            = "projekt",
-    "projekt-grupowy"             = "projekt"
+    "projekt-grupowy-1"           = "projekt-1",
+    "projekt-grupowy-2"           = "projekt-2"
   ),
 
   # chapter_mode "single": rozdział wstawiany do strony przy wejściu.

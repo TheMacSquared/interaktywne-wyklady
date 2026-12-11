@@ -1,4 +1,4 @@
-# Ryciny wykładu 10 liczone w przeglądarce (10-projekt-badawczy/modules/figures.js)
+# Ryciny wykładu 10 liczone w przeglądarce (10-projekt-grupowy-2/modules/figures.js)
 # względem R: model własny na danych TeachingRatings i okno podglądu danych.
 
 testthat::test_that("wykład 10: model własny w przeglądarce jak lm() na tych samych danych", {
@@ -17,7 +17,7 @@ testthat::test_that("wykład 10: model własny w przeglądarce jak lm() na tych 
     script <- sprintf('
       globalThis.window = globalThis;
       require("%s/shared/lc_dist.js"); require("%s/shared/lc_stats.js");
-      require("%s/statystyka/10-projekt-badawczy/modules/figures.js");
+      require("%s/statystyka/10-projekt-grupowy-2/modules/figures.js");
       const cfg = JSON.parse(require("fs").readFileSync("%s", "utf8")), Z = globalThis.lcS10;
       const sets = %s;
       const out = { models: sets.map((v) => { const m = Z.customModel(cfg.custom, v);
@@ -35,7 +35,7 @@ testthat::test_that("wykład 10: model własny w przeglądarce jak lm() na tych 
            lo = unname(ci[, 1]), hi = unname(ci[, 2]), adj = summary(m)$adj.r.squared, aic = AIC(m))
     })
     list(js = js, want = want, sorted = as.integer(rownames(env$tr_data)[order(env$tr_data$eval, decreasing = TRUE)][11:20]))
-  }, args = list(app = file.path(stat_root, "10-projekt-badawczy"), root = root), timeout = 180)
+  }, args = list(app = file.path(stat_root, "10-projekt-grupowy-2"), root = root), timeout = 180)
 
   for (i in seq_along(res$want)) {
     js <- res$js$models[[i]]; want <- res$want[[i]]
@@ -67,7 +67,7 @@ testthat::test_that("wykład 10: dane rycin policzone w R przy budowaniu", {
          want_ends = unname(predict(lm(eval ~ beauty, env$tr_data), data.frame(beauty = range(env$tr_data$beauty)))),
          band_ok = all(mapply(function(l, u) l[2] < u[2], sc$lwr, sc$upr)),
          series = env$ch7_model_series$beta_beauty, significant = env$s10_beta_config$significant)
-  }, args = list(app = file.path(stat_root, "10-projekt-badawczy")), timeout = 180)
+  }, args = list(app = file.path(stat_root, "10-projekt-grupowy-2")), timeout = 180)
   testthat::expect_length(res$levels, 2)
   testthat::expect_equal(unname(res$q), res$want_q)
   testthat::expect_equal(res$n_points, 463L)
