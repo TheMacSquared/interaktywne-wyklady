@@ -221,3 +221,5 @@
 .pg-karta-hover tbody tr:hover > * { font-weight: 700; font-size: 1.04em;
   background: color-mix(in srgb, var(--upwr-accent) 7%, transparent); }
 @media (prefers-reduced-motion: reduce) { .pg-karta-hover tbody tr > * { transition: none; } }
+/* Ryc. 1.1: w kroku 1 ramka z czynnikami nie zajmuje miejsca (bez luki pod slajdem). */
+.lc-stepper[data-lc-step="1"] .pg-factors { display: none; }
