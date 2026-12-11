@@ -1,11 +1,10 @@
 ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Wniosek i ograniczenia badania", content = tagList(
   lc_chapter_hero(
-    kicker = "Rozdział 08 · Domknięcie projektu",
+    kicker = "Rozdział 08 · Oceny zajęć",
     num = "08",
     title = "Wniosek i ograniczenia badania",
-    lead = "Konspekt napisany przed analizą staje się szkieletem raportu.
-            Przy każdym tropie dopisujemy wynik, jego skalę, ograniczenie
-            i pytanie, które z niego wynika."
+    lead = "Wniosek odpowiada na cel badania, podaje skalę efektów
+            i od razu mówi, czego dane nie pozwalają rozstrzygnąć."
   ),
 
   proj_stage_map(current = 8),  # Pasek etapów
@@ -16,46 +15,10 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Wniosek i ograniczenia
     Ten rozdział składa je we wniosek i pokazuje, co z tego trafia do
     raportu."),
 
-  lc_h2("ch8-sec-01", "Konspekt po analizie"),
-
-  lc_p("Po analizie konspekt nie znika. Jego cztery części z rozdziału 4
-    (cel, zmienne i pomiar, tropy, plan interpretacji) zostają, a obok
-    nich pojawiają się cztery nowe: wyniki przy tropach, interpretacja
-    celu, ograniczenia i następny krok. Każda ma przykład dla naszych
-    danych."),
-
-  lc_h3("Wyniki przy tropach", num = "1"),
-  lc_p("Przy każdym tropie zapisujemy, czy dane go wzmocniły, czy
-    osłabiły, i jak duży jest efekt. Cel się nie zmienia tylko
-    dlatego, że jeden wynik okazał się ciekawy."),
-  lc_note("U nas", p("Atrakcyjność, płeć, status native speaker i odsetek
-    odpowiedzi wiążą się z ", tags$code("eval"), " także w modelu kontrolnym.
-    Status mniejszościowy w prostym porównaniu był nieistotny, a w pełnym
-    modelu istotny.")),
-
-  lc_h3("Interpretacja celu", num = "2"),
-  lc_p("Zbieramy tropy razem i piszemy, co cała wiązka mówi o głównym ",
-    gloss("pytanie badawcze", "pytaniu badawczym"), "."),
-  lc_note("U nas", p("Ocena z ankiety wygląda raczej na wskaźnik mieszany niż
-    na czystą miarę jakości nauczania.")),
-
-  lc_h3("Ograniczenia", num = "3"),
-  lc_p("Nazywamy, czego dane nie pozwalają stwierdzić. To część jakości
-    projektu, a nie porażka analizy."),
-  lc_note("U nas", p(gloss("dane obserwacyjne", "Dane obserwacyjne"), " pokazują współwystępowanie,
-    ale nie pozwalają rozstrzygnąć ", gloss("przyczynowość", "przyczynowości"),
-    "; kursy tego samego prowadzącego nie są niezależnymi obserwacjami.")),
-
-  lc_h3("Następny krok", num = "4"),
-  lc_p("Zapisujemy, jak rozwinąć projekt: jakie dane, pomiary albo
-    porównania byłyby potrzebne po pierwszej analizie."),
-  lc_note("U nas", p("Pomiar efektów uczenia się, dane o trudności kursu
-    i oczekiwanej ocenie, komentarze z ankiet.")),
-
-  lc_h2("ch8-sec-02", "Wniosek dla naszych danych"),
+  lc_h2("ch8-sec-01", "Wniosek dla ocen zajęć"),
 
   lc_p("Wniosek odpowiada na cel, podaje skalę efektów i od razu mówi,
-    czego nie wiadomo. Dla naszej wiązki wygląda tak."),
+    czego nie wiadomo. W naszym projekcie wygląda tak."),
 
   lc_p("Ocena kursu z ankiety wiąże się z cechami, które nie są jakością
     nauczania. Kursy prowadzone przez osoby oceniane jako atrakcyjniejsze
@@ -76,7 +39,11 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Wniosek i ograniczenia
     jakości, te dane nie rozstrzygną, bo nie ma w nich żadnej niezależnej
     miary tego, czego studenci się nauczyli."),
 
-  lc_p("Wniosek ma kilka ograniczeń, które trzeba wymienić razem z nim."),
+  lc_h2("ch8-sec-02", "Ograniczenia badania"),
+
+  lc_p("Wniosek ma kilka ograniczeń, które trzeba wymienić razem z nim.
+    Część z nich była znana przed analizą i stoi w karcie projektu, resztę
+    dopisały wyniki."),
 
   tags$ul(
     tags$li("Dane obserwacyjne. Pokazują, że atrakcyjność i ocena
@@ -104,33 +71,31 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Wniosek i ograniczenia
 
   lc_p("Takie ograniczenia nie osłabiają pracy. Pokazują, że autorzy
     rozumieją granice własnego badania, i mówią czytelnikowi, jak daleko
-    może się na wniosku oprzeć. Całą drogę widać w tablicy tropów: cel,
-    pięć tropów, narzędzia, miary efektów i ostrożne werdykty. Raport
-    wraca do konspektu, który powstał przed analizą, i pokazuje, co dane
-    w nim zmieniły."),
+    może się na wniosku oprzeć. Całą drogę widać w zestawieniu wyników:
+    pięć pytań, narzędzia, miary efektów i ostrożne werdykty."),
 
-  figure_panel(label = "Ryc. 8.1", title = "Tak wygląda domknięty projekt: cel + wiązka + werdykty",
+  figure_panel(label = "Ryc. 8.1", title = "Zestawienie wyników całego projektu",
     tr_board_ui(reveal = tr_trop_order, show_verdict = TRUE)
   ),
 
-  lc_p("Tablica pokazuje werdykty z rozdziału 5. Wniosek z tego rozdziału
-    jest od niej bogatszy o model kontrolny i ograniczenia. Tak jest
-    w każdym projekcie: pierwsze testy porządkują tropy, a wniosek powstaje
-    dopiero wtedy, gdy wyniki zestawi się razem i z tym, czego w danych
-    nie ma."),
+  lc_p("Zestawienie pokazuje werdykty z rozdziału 5. Wniosek z tego
+    rozdziału jest od niego bogatszy o model kontrolny i ograniczenia. Tak
+    jest w każdym projekcie: pierwsze testy porządkują wyniki, a wniosek
+    powstaje dopiero wtedy, gdy zestawi się je razem i z tym, czego
+    w danych nie ma."),
 
-  lc_h2("ch8-sec-03", "Domknięcie kursu"),
+  lc_h2("ch8-sec-03", "Metody kursu w jednym projekcie"),
 
-  lc_p("Ten wykład kończy kurs statystyki. Jego projekt badawczy korzystał
-    po trochu z każdego wcześniejszego wykładu. Typy zmiennych z wykładu
-    01 zdecydowały, które narzędzie pasuje do którego tropu, a ", gloss("statystyka opisowa", "statystyki
-    opisowe"), " z tego samego wykładu stały w każdym panelu rozdziału 5.
-    Rozkłady z wykładu 03 i przedziały ufności z wykładu 04 stoją za
-    każdym przedziałem i każdą p-wartością. Testy z wykładu 05 sprawdziły
-    pojedyncze tropy, a wykład 06 podpowiedział, kiedy sięgnąć po ", gloss("test nieparametryczny"), ". ", gloss("regresja wieloraka", "Regresja wieloraka"), " i porównanie modeli z wykładu 07
-    pozwoliły sprawdzić tropy razem. Pytania o jakość danych z wykładu 08
-    wróciły przy pomiarze i przy niezależności obserwacji, a wykład 09
-    pokazał tę samą ścieżkę na innym zbiorze."),
+  lc_p("Ten projekt badawczy korzystał po trochu z każdej części kursu.
+    Typy zmiennych zdecydowały, które narzędzie pasuje do której hipotezy,
+    a ", gloss("statystyka opisowa", "statystyki opisowe"), " stały w każdym
+    panelu rozdziału 5. Rozkłady i przedziały ufności stoją za każdym
+    przedziałem i każdą p-wartością. Testy sprawdziły pojedyncze hipotezy,
+    a wiedza o ich założeniach podpowiedziała, kiedy sięgnąć po ",
+    gloss("test nieparametryczny"), ". ",
+    gloss("regresja wieloraka", "Regresja wieloraka"), " i porównanie modeli
+    pozwoliły uwzględnić zmienne razem. Pytania o jakość danych wróciły przy
+    pomiarze i przy niezależności obserwacji."),
 
   lc_p("Metody z kursu są narzędziami do odpowiadania na pytania.
     Pojedynczy test, wykres czy model rzadko odpowiada na pytanie

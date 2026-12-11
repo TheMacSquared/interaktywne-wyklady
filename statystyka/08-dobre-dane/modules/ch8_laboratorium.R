@@ -81,17 +81,17 @@ tab8_quiz_html <- function(view = NULL) {
   )
 }
 
-ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Błąd w danych a wartość odstająca", content = tagList(
+ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Błąd w danych a wartość odstająca", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 09 · Badania laboratoryjne",
-    num    = "09",
+    kicker = "Rozdział 08 · Badania laboratoryjne",
+    num    = "08",
     title  = "Błąd w danych a wartość odstająca",
     lead   = "Nie każda wartość odstająca jest błędem. Ten rozdział oddziela
               wartości niemożliwe od rzadkich, ale prawdziwych obserwacji."
   ),
 
-  lc_h2("ch9-sec-01", "Opis"),
+  lc_h2("ch8-sec-01", "Opis"),
 
   lc_p("Zbiór zawiera wyniki badań laboratoryjnych 150 pacjentów: wiek, płeć,
     stężenie hemoglobiny, stężenie glukozy i ciśnienie skurczowe. Wyniki
@@ -102,7 +102,7 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Błąd w danych a wart
 
   # Struktura zbioru (jednostka obserwacji, n, typy kolumn)
   figure_panel(
-    label = "Ryc. 9.1",
+    label = "Ryc. 8.1",
     title = "Struktura zbioru wyników badań",
     width_mode = "text",
     dd_schema("pacjent", 150, c(
@@ -114,13 +114,13 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Błąd w danych a wart
     ))
   ),
 
-  lc_h2("ch9-sec-02", "Podgląd danych"),
+  lc_h2("ch8-sec-02", "Podgląd danych"),
 
   lc_p("Przeglądając tabelę, zwróć uwagę na wartości, które nie mieszczą się
     w zakresie możliwym dla danej wielkości."),
 
   figure_panel(
-    label = "Ryc. 9.2",
+    label = "Ryc. 8.2",
     title = "Wyniki badań 150 pacjentów",
     tab8_table_html()
   ),
@@ -131,13 +131,13 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Błąd w danych a wart
     Pozostałe zmienne też warto sprawdzić tą samą metodą: minimum i maksimum
     każdej kolumny, zanim policzymy cokolwiek innego."),
 
-  lc_h2("ch9-sec-03", "Wiek a hemoglobina"),
+  lc_h2("ch8-sec-03", "Wiek a hemoglobina"),
 
   lc_p("Wykres rozrzutu z prostą regresji pokazuje, co dałaby analiza
     uruchomiona bez sprawdzenia danych. Zwróć uwagę na skalę osi pionowej."),
 
   figure_panel(
-    label = "Ryc. 9.3",
+    label = "Ryc. 8.3",
     title = "Hemoglobina względem wieku, dane surowe",
     lc_sf_ggplot(suppressMessages(tab8_scatter_raw_gg()), aria = "Hemoglobina a wiek z prostą regresji (dane surowe).", ratio = "1.8/1", max_height = "350px")
   ),
@@ -149,7 +149,7 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Błąd w danych a wart
     opisują głównie jeden błędny wpis, a nie pacjentów. To problem, który
     w katalogu z rozdziału 1 nazwaliśmy błędami i literówkami w danych."),
 
-  lc_h2("ch9-sec-04", "Szukanie wartości odstających"),
+  lc_h2("ch8-sec-04", "Szukanie wartości odstających"),
 
   lc_p("Pojedyncze podejrzane wartości najłatwiej wskazać na ",
     gloss("wykres pudełkowy", "wykresach pudełkowych"), ". Jako punkty
@@ -159,7 +159,7 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Błąd w danych a wart
     a które tylko nietypowe."),
 
   figure_panel(
-    label = "Ryc. 9.4",
+    label = "Ryc. 8.4",
     title = "Rozkłady czterech zmiennych ilościowych",
     lc_plots(
       lc_sf_ggplot(tab8_box_hemoglobina_gg(), aria = "Wykres pudełkowy hemoglobiny.", ratio = "1.2/1", max_height = "260px"),
@@ -181,7 +181,7 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Błąd w danych a wart
     i rysuje wykres rozrzutu jeszcze raz."),
 
   figure_panel(
-    label = "Ryc. 9.5",
+    label = "Ryc. 8.5",
     title = "Hemoglobina względem wieku po usunięciu błędów",
     checkboxInput("tab8_clean", "Usuń podejrzane obserwacje", value = FALSE),
     conditionalPanel("input.tab8_clean",
@@ -205,7 +205,7 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Błąd w danych a wart
      zostaw i sprawdź, jak wpływa na wynik."
   ),
 
-  lc_h2("ch9-sec-05", "Ćwiczenie: błąd czy prawdziwa wartość odstająca?"),
+  lc_h2("ch8-sec-05", "Ćwiczenie: błąd czy prawdziwa wartość odstająca?"),
 
   lc_p("Ta sama liczba może być błędem albo prawdziwą, choć rzadką obserwacją.
     Zależy to od zmiennej, od jej jednostki i od reszty rekordu. Poniżej
@@ -226,7 +226,7 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Błąd w danych a wart
     minusa. Jeśli tak, obserwacja zostaje w danych, nawet gdy bardzo odstaje
     od reszty."),
 
-  lc_h2("ch9-sec-06", "Werdykt"),
+  lc_h2("ch8-sec-06", "Werdykt"),
 
   lc_p("Struktura zbioru jest dobra: 150 pacjentów, cztery zmienne ilościowe
     z jasnymi jednostkami i płeć (88 kobiet, 62 mężczyzn). Problemy wynikają
@@ -242,10 +242,10 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Błąd w danych a wart
   ),
 
   lc_chapter_next(
-    num = "10",
+    num = "09",
     title = "Spójne kodowanie odpowiedzi",
     lead = "Po dwóch zbiorach z usterkami czas na wzorzec: ankietę, której dane
             nadają się do analizy bez czyszczenia.",
-    target_id = "ch10"
+    target_id = "ch9"
   )
 ))

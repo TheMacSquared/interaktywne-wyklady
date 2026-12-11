@@ -22,32 +22,31 @@ ch1_extra_tropy_ui <- function() {
       stringsAsFactors = FALSE
     ),
     cols = list(
-      lc_col("trop", "Trop", "row"),
+      lc_col("trop", "Temat", "row"),
       lc_col("question", "Przykładowe pytanie", "text")
     ),
     narrow = "stack-last"
   )
 }
 
-ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i wiązka tropów", content = tagList(
+ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i pytania badawcze", content = tagList(
   lc_chapter_hero(
-    kicker = "Rozdział 01 · Start badania",
+    kicker = "Rozdział 01 · Oceny zajęć",
     num = "01",
-    title = "Cel badania i wiązka tropów",
+    title = "Cel badania i pytania badawcze",
     lead = "Projekt badawczy zaczyna się przed pierwszym testem: od celu
-            i od kilku konkurujących wyjaśnień, które razem pozwalają ten
-            cel ocenić."
+            i od kilku pytań badawczych, które razem pozwalają ten cel
+            ocenić."
   ),
 
   lc_h2("ch1-sec-01", "Zaczynamy od sytuacji, nie od metody"),
 
-  lc_p("Wykład 09 przeprowadził jedną analizę od pytania do wniosku. Na końcu
-    padła odpowiedź ostrożna: dane są obserwacyjne, efekt podaliśmy
-    w jednostkach praktycznych razem z ", gloss("przedział ufności", "przedziałem ufności"), ", a obok niego
-    listę ograniczeń. Pytanie było tam jednak dane z góry. We własnym
-    projekcie pytanie trzeba postawić samodzielnie i to ten etap, a nie
-    wybór testu, najczęściej decyduje o tym, czy z analizy wyjdzie
-    coś sensownego."),
+  lc_p("W zadaniach z wcześniejszych wykładów pytanie było dane z góry.
+    We własnym projekcie trzeba je postawić samodzielnie i to ten etap,
+    a nie wybór testu, najczęściej decyduje o tym, czy z analizy wyjdzie
+    coś sensownego. Jak dojść do tematu, zbioru i hipotez, opisuje wykład
+    „Projekt grupowy”. Tutaj przechodzimy całą drogę, od celu do wniosku,
+    na gotowym przykładzie."),
 
   lc_p("Ten wykład pokazuje całą drogę na jednym zbiorze danych. Opisuje on
     463 kursy prowadzone w latach 2000–2002 na University of Texas at
@@ -58,13 +57,15 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i wiązka 
     historii, i pierwszym zadaniem jest wybrać jedną."),
 
   lc_p("Kolejne rozdziały idą w tej samej kolejności, w jakiej powstaje
-    prawdziwy projekt. W tym rozdziale z luźnej ciekawości robimy cel
-    badania. W rozdziale 2 zamieniamy go na wiązkę ",
-    gloss("hipoteza badawcza", "hipotez badawczych"), ", w rozdziale 3
-    sprawdzamy, co naprawdę mierzą zmienne, a w rozdziale 4 składamy
-    z tego konspekt. Dopiero rozdział 5 sięga po testy. Rozdziały 6 i 7
-    sprawdzają, czy pierwsze wyniki nie są zasługą innych zmiennych,
-    a rozdział 8 kończy projekt wnioskiem."),
+    prawdziwy projekt. W tym rozdziale ustalamy cel badania i pytania
+    badawcze. W rozdziale 2 każde pytanie dostaje ",
+    gloss("hipoteza badawcza", "hipotezę badawczą"), ", w rozdziale 3
+    sprawdzamy, co naprawdę mierzą zmienne, a w rozdziale 4 zapisujemy
+    całość w karcie projektu. Dopiero rozdział 5 sięga po testy. Rozdziały
+    6 i 7 sprawdzają, czy pierwsze wyniki nie są zasługą innych zmiennych,
+    a rozdział 8 kończy projekt wnioskiem. Cztery pierwsze etapy
+    odpowiadają temu, co w projekcie grupowym kończy się kartą projektu,
+    a cztery kolejne rozwijają etap analizy."),
 
   # Etapy projektu jako mapa całego wykładu
   figure_panel(
@@ -130,8 +131,8 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i wiązka 
     rozkłada się na 463 kursy nierówno, od jednego do trzynastu kursów na
     osobę, przy ", gloss("mediana", "medianie"), " 4. Cechy prowadzącego, w tym ocena wyglądu i wiek,
     powtarzają się więc identycznie we wszystkich jego kursach. Wiersze nie
-    są w pełni niezależne, a to problem, który w wykładzie 08 (rozdział 1)
-    opisaliśmy jako brak niezależności obserwacji."),
+    są w pełni niezależne, a to problem, który wykład o jakości danych
+    opisuje jako brak niezależności obserwacji."),
 
   lc_p("Posortowanie tabeli po ocenie kursu pokazuje, że studenci korzystają
     głównie z górnej części skali. Średnia eval wynosi 4.00, mediana 4.0, a wartości leżą między 2.1 a 5.0.
@@ -141,25 +142,20 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i wiązka 
     z mniejszości, a 28 kursów osoby, dla których angielski nie jest językiem
     ojczystym. Te liczby wrócą, gdy będziemy porównywać grupy."),
 
-  lc_h2("ch1-sec-02", "Od pomysłu do celu badania"),
+  lc_h2("ch1-sec-02", "Cel badania"),
 
   lc_p("Tabela podsuwa wiele pytań naraz: czy atrakcyjni prowadzący dostają
     lepsze oceny, czy kobiety są oceniane surowiej, czy w dużych kursach
     ankietę wypełniają tylko niezadowoleni. Każde z nich może stać się ",
     gloss("pytanie badawcze", "pytaniem badawczym"), ", ale samo w sobie
-    nie jest jeszcze celem badania. Cel to jedno zdanie,
-    które mówi, czego chcemy się dowiedzieć i po co, a pojedyncze pytania
-    porządkuje jako jego części. Droga od pomysłu do planu ma trzy szczeble."),
+    nie jest jeszcze celem badania. Cel to jedno zdanie, które mówi, czego
+    chcemy się dowiedzieć i po co, a pojedyncze pytania porządkuje jako
+    swoje części. Wykład „Projekt grupowy” układa tę drogę w cztery poziomy
+    ogólności: obszar badawczy, cel badania, pytanie badawcze i hipoteza.
+    Tutaj obszarem są oceny zajęć wystawiane przez studentów, a cel może
+    brzmieć następująco."),
 
-  tags$ol(
-    tags$li(b_("Pomysł badawczy."), " Zaczynamy od przypuszczenia: ocena z ankiety może mieć kilka źródeł."),
-    tags$li(b_("Cel badania."), " Formułujemy pytanie, które da się rozważyć na danych."),
-    tags$li(b_("Plan analizy."), " Zamieniamy cel na hipotezy, zmienne i porównania.")
-  ),
-
-  lc_p("Na tych danych cel może brzmieć następująco."),
-
-  lc_note("Cel badawczy", p(tags$em(tr_goal))),
+  lc_note("Cel badania", p(tags$em(tr_goal))),
 
   lc_p("Na tak postawione pytanie nie odpowie pojedynczy test, bo w danych
     nie ma osobnej miary jakości nauczania, z którą można by porównać eval.
@@ -167,70 +163,71 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i wiązka 
     zajęć nie powinny mieć nic wspólnego: od wyglądu prowadzącego, jego płci,
     języka ojczystego, przynależności do mniejszości albo od tego, jaka
     część grupy wypełniła ankietę. Jeśli zależy, to ocena miesza jakość
-    z czymś innym. Każde takie podejrzenie nazywamy w tym wykładzie tropem."),
+    z czymś innym. Każde takie podejrzenie zapisujemy jako osobne pytanie
+    badawcze."),
 
-  lc_h2("ch1-sec-03", "Wiązka tropów, którą będziemy śledzić"),
+  lc_h2("ch1-sec-03", "Pytania badawcze podporządkowane celowi"),
 
-  lc_p("Trop to robocze przypuszczenie o jednym możliwym składniku oceny
-    z ankiety. Zestaw tropów podporządkowanych wspólnemu celowi nazywamy
-    wiązką. Żaden trop nie odpowiada na cel samodzielnie: wynik dla
-    wyglądu mówi tylko o wyglądzie. Dopiero zestawienie kilku tropów
-    pozwala powiedzieć coś o tym, co mierzy eval. Nasza wiązka ma pięć
-    tropów."),
+  lc_p("Każde pytanie badawcze dotyczy jednego możliwego składnika oceny
+    z ankiety. Żadne nie odpowiada na cel samodzielnie: wynik dla wyglądu
+    mówi tylko o wyglądzie. Dopiero zestawienie kilku pytań pozwala
+    powiedzieć coś o tym, co mierzy eval. W naszym projekcie pytań jest
+    pięć."),
 
   ch1_tropy_bundle_ui(),
 
-  lc_p("Cztery pierwsze tropy dotyczą cech prowadzącego, za które nie
-    powinien być ani nagradzany, ani karany. Piąty jest innego rodzaju:
+  lc_p("Cztery pierwsze pytania dotyczą cech prowadzącego, za które nie
+    powinien być ani nagradzany, ani karany. Piąte jest innego rodzaju:
     dotyczy samego pomiaru, czyli tego, czy ankieta wypełniona przez część
-    grupy mówi coś o całej grupie. Na tym etapie żaden trop nie ma jeszcze
-    przypisanego testu. Metodę dobierzemy w rozdziale 5, gdy będzie
+    grupy mówi coś o całej grupie. Na tym etapie żadne pytanie nie ma
+    jeszcze przypisanego testu. Metodę dobierzemy w rozdziale 5, gdy będzie
     wiadomo, jakiego typu są zmienne i jakie porównanie odpowiada na
     pytanie."),
 
   lc_note("Zasada", rule = TRUE,
-    "Najpierw cel i tropy, potem metoda. Test jest narzędziem do sprawdzenia
-     tropu, a nie punktem wyjścia badania."
+    "Najpierw cel i pytania, potem metoda. Test jest narzędziem do
+     sprawdzenia hipotezy, a nie punktem wyjścia badania."
   ),
 
-  lc_h2("ch1-sec-04", "Tablica tropów"),
+  lc_h2("ch1-sec-04", "Zestawienie wyników"),
 
-  lc_p("Wyniki będziemy zbierać w jednej tablicy, do której wraca cały wykład.
-    Każdy wiersz to jeden trop z pytaniem badawczym. Kolumny z narzędziem,
+  lc_p("Wyniki będziemy zbierać w jednym zestawieniu, do którego wraca cały
+    wykład. Każdy wiersz to jedno pytanie badawcze. Kolumny z narzędziem,
     miarą efektu i werdyktem są na razie puste, bo nie mieliśmy jeszcze
     kontaktu z danymi."),
 
   figure_panel(
     label = "Ryc. 1.3",
-    title = "Tablica tropów (stan początkowy)",
+    title = "Zestawienie wyników (stan początkowy)",
     tr_board_ui(reveal = character(0), show_verdict = TRUE)
   ),
 
-  lc_p("Tablica zapełni się w rozdziale 5, po pierwszych testach. W rozdziale 6
-    odczytamy ją w całości i zapytamy, co cała wiązka mówi o celu,
-    a w rozdziale 8 wróci jako podsumowanie projektu. Puste pola mają też
-    znaczenie same w sobie: pytania zostały zapisane, zanim zobaczyliśmy
-    jakikolwiek wynik, więc nie da się ich później dopasować do tego,
-    co akurat wyszło."),
+  lc_p("Zestawienie zapełni się w rozdziale 5, po pierwszych testach.
+    W rozdziale 6 odczytamy je w całości i zapytamy, co wszystkie wyniki
+    razem mówią o celu, a w rozdziale 8 wróci jako podsumowanie projektu.
+    Puste pola mają też znaczenie same w sobie: pytania zostały zapisane,
+    zanim zobaczyliśmy jakikolwiek wynik, więc nie da się ich później
+    dopasować do tego, co akurat wyszło."),
 
-  lc_h2("ch1-sec-05", "Tropy poza naszą wiązką"),
+  lc_h2("ch1-sec-05", "Pytania poza naszym zestawem"),
 
-  lc_p("Pięć tropów to wybór na potrzeby tego wykładu, a nie pełna lista.
+  lc_p("Pięć pytań to wybór na potrzeby tego wykładu, a nie pełna lista.
     Ten sam cel można badać wieloma innymi pytaniami. Kilka przykładów
     zebrano w tabeli."),
 
   ch1_extra_tropy_ui(),
 
-  lc_p("Część z tych tropów da się sprawdzić na naszych danych: wielkość
-    kursu opisuje liczba zapisanych (od 8 do 581 osób), a identyfikator
-    prowadzącego pozwala porównać oceny tej samej osoby na różnych kursach.
-    Pory zajęć, trudności kursu ani dyscypliny w tabeli nie ma; poziom
-    kursu to co innego niż wydział. W projekcie warto dążyć do tego, żeby
-    wiązka obejmowała możliwie wszystkie rozsądne wyjaśnienia, a te,
-    których nie da się sprawdzić, zapisać jako ograniczenia."),
+  lc_p("Na część z tych pytań da się odpowiedzieć na naszych danych:
+    wielkość kursu opisuje liczba zapisanych (od 8 do 581 osób),
+    a identyfikator prowadzącego pozwala porównać oceny tej samej osoby na
+    różnych kursach. Pory zajęć, trudności kursu ani dyscypliny w tabeli
+    nie ma; poziom kursu to co innego niż wydział. W projekcie warto dążyć
+    do tego, żeby pytania obejmowały możliwie wszystkie rozsądne
+    wyjaśnienia, a te, których nie da się sprawdzić, zapisać jako
+    ograniczenia."),
 
   lc_chapter_next("02", "Hipoteza badawcza i alternatywne wyjaśnienie",
-    "Mamy cel i wiązkę. Teraz każdy trop dostaje postać hipotezy badawczej z alternatywnymi wyjaśnieniami.",
+    "Mamy cel i pytania. Teraz każde pytanie dostaje hipotezę badawczą i alternatywne wyjaśnienia.",
     "ch2")
   )
 )

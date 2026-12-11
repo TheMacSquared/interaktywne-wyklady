@@ -24,7 +24,7 @@ ch5_bundle_results_ui <- function() {
               else paste0("p = ", row$p_label)
     effect_kind <- if (tr$method == "cor") "korelacja" else "różnica średnich"
 
-    figure_panel(label = "Trop", title = tr$short,
+    figure_panel(label = "Hipoteza", title = tr$short,
       p(tags$strong("Pytanie:"), " ", tr$question),
       s10_plot(s10_trop_config(id)),
       tags$p(tags$strong("Statystyki opisowe (eval):")),
@@ -40,24 +40,24 @@ ch5_bundle_results_ui <- function() {
   div(blocks)
 }
 
-ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Werdykt tropu i wielkość efektu", content = tagList(
+ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Istotność statystyczna i wielkość efektu", content = tagList(
   lc_chapter_hero(
-    kicker = "Rozdział 05 · Proste testy",
+    kicker = "Rozdział 05 · Oceny zajęć",
     num = "05",
-    title = "Werdykt tropu i wielkość efektu",
-    lead = "Cztery z pięciu tropów przechodzą pierwszy test. Żaden z nich nie
-            odpowiada jeszcze na cel badania: test mówi tylko, czy trop ma
-            oparcie w danych, a nie, skąd bierze się ocena kursu."
+    title = "Istotność statystyczna i wielkość efektu",
+    lead = "Cztery z pięciu hipotez dają wynik istotny statystycznie, ale
+            wszystkie efekty są małe. Istotność mówi tylko, że związek ma
+            oparcie w danych, a nie, jak jest duży ani skąd się bierze."
   ),
 
   proj_stage_map(current = 5),  # Pasek etapów
 
-  lc_p("Konspekt z rozdziału 4 jest gotowy: mamy cel, pięć tropów,
-    zmienne i plan interpretacji. Dopiero teraz dobieramy narzędzia
+  lc_p("Karta projektu z rozdziału 4 jest gotowa: mamy cel, pięć pytań
+    z hipotezami, zmienne i plan interpretacji. Dopiero teraz dobieramy narzędzia
     statystyczne, bo dopiero teraz wiadomo, czego mają szukać. Cel badania
     pozostaje ten sam: ", tags$em(tr_goal)),
 
-  lc_h2("ch5-sec-01", "Wiązka spotyka dane — trop po tropie"),
+  lc_h2("ch5-sec-01", "Dobór testu i pierwsze wyniki"),
 
   lc_p("Narzędzie wynika z typu zmiennych, tak jak w drzewie decyzyjnym
     z rozdziału 11 wykładu 05. Atrakcyjność i odsetek odpowiedzi są ",
@@ -68,14 +68,14 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Werdykt tropu i wielko
     gdzie obie grupy są duże, służy do tego ", gloss("test t"), " dla dwóch
     grup z rozdziału 08 wykładu 05. Dla statusu native speaker i statusu
     mniejszościowego jedna z grup jest mała (28 i 64 kursy), dlatego
-    konspekt przewiduje ", gloss("test Manna-Whitneya"), " z wykładu 06,
+    wybieramy ", gloss("test Manna-Whitneya"), " z wykładu 06,
     mniej wrażliwy na nierówne i skośne grupy."),
 
-  lc_p("Każdy trop dostaje ten sam zestaw: wykres, ", gloss("statystyka opisowa", "statystyki opisowe"), " oceny
+  lc_p("Każda hipoteza dostaje ten sam zestaw: wykres, ", gloss("statystyka opisowa", "statystyki opisowe"), " oceny
     kursu, miarę efektu, wynik testu i wstępny werdykt. Werdykt
-    „wzmocniony” oznacza, że ", gloss("p-wartość"), " jest mniejsza niż
-    0.05, a „osłabiony”, że nie jest. To umowny podział na potrzeby
-    tablicy, a nie ocena tropu."),
+    „hipoteza wsparta” oznacza, że ", gloss("p-wartość"), " jest mniejsza
+    niż 0.05, a „hipoteza niewsparta”, że nie jest. To umowny podział na
+    potrzeby zestawienia, a nie ocena hipotezy."),
 
   ch5_bundle_results_ui(),
 
@@ -98,44 +98,43 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Werdykt tropu i wielko
     zmienności ocen. Różnica 0.17 punktu między kobietami i mężczyznami
     to mniej więcej 0.3 ", gloss("odchylenie standardowe", "odchylenia standardowego"), " oceny (SD = 0.55),
     a różnica 0.33 dla statusu native speaker to około 0.6 SD, tyle że
-    liczona na grupie 28 kursów. Każdy z tych tropów coś mówi o ocenie
+    liczona na grupie 28 kursów. Każdy z tych wyników coś mówi o ocenie
     kursu, ale żaden nie tłumaczy jej w większej części."),
 
   lc_p("Liczebności wymagają jeszcze jednej uwagi. ",
     gloss("jednostka obserwacji", "Jednostką obserwacji"), " jest kurs,
     a nie prowadzący: 463 kursy prowadziły 94 osoby, większość z nich
     więcej niż jeden kurs. Cechy prowadzącego, takie jak ocena
-    atrakcyjności czy płeć, powtarzają się więc we wszystkich jego kursach.
-    28 kursów osób, dla których angielski nie jest językiem ojczystym, to
-    zajęcia zaledwie 7 prowadzących, a 64 kursy w grupie mniejszościowej —
-    12 prowadzących. Wrócimy do tego w rozdziale 7."),
+    atrakcyjności czy płeć, powtarzają się więc we wszystkich jego kursach,
+    a małe grupy to zajęcia zaledwie kilku osób. Wrócimy do tego
+    w rozdziale 7."),
 
-  lc_p("Werdykt przy tropie nie jest też wnioskiem o przyczynie. „Wzmocniony”
-    znaczy tylko, że związek w danych istnieje i warto zadać kolejne
-    pytanie: czy to ten trop, czy coś, co z nim współwystępuje.
-    „Osłabiony” nie zamyka tematu. Może znaczyć, że efektu nie ma, ale też,
+  lc_p("Werdykt nie jest też wnioskiem o przyczynie. „Wsparta” znaczy
+    tylko, że związek w danych istnieje i warto zadać kolejne pytanie: czy
+    to ta zmienna, czy coś, co z nią współwystępuje. „Niewsparta” nie
+    zamyka tematu. Może znaczyć, że efektu nie ma, ale też,
     że grupa jest za mała albo że prosty test pomija coś, co różnicuje
     porównywane kursy."),
 
-  lc_h2("ch5-sec-02", "Tablica tropów po pierwszych testach"),
+  lc_h2("ch5-sec-02", "Zestawienie wyników po pierwszych testach"),
 
-  lc_p("Wyniki pięciu testów trafiają do tablicy, którą w rozdziale 1
-    zostawiliśmy pustą. Każdy wiersz to jeden trop: pytanie, narzędzie,
-    miara efektu z p-wartością i wstępny werdykt."),
+  lc_p("Wyniki pięciu testów trafiają do zestawienia, które w rozdziale 1
+    zostawiliśmy puste. Każdy wiersz to jedno pytanie: narzędzie, miara
+    efektu z p-wartością i wstępny werdykt."),
 
-  figure_panel(label = "Ryc. 5.1", title = "Tablica tropów (po pierwszych testach)",
+  figure_panel(label = "Ryc. 5.1", title = "Zestawienie wyników (po pierwszych testach)",
     tr_board_ui(reveal = tr_trop_order, show_verdict = TRUE)
   ),
 
-  lc_p("Cztery tropy są wzmocnione, jeden osłabiony. Tablica wygląda na
+  lc_p("Cztery hipotezy są wsparte, jedna nie. Zestawienie wygląda na
     gotową odpowiedź, ale każdy wiersz powstał osobno, jakby pozostałych
     zmiennych nie było. Tymczasem te zmienne nie są od siebie niezależne:
     kobiety i mężczyźni mogą prowadzić inne kursy, a atrakcyjność może
-    wiązać się z wiekiem i płcią. Zanim tablica powie coś o celu, trzeba
-    sprawdzić, jak tropy na siebie zachodzą."),
+    wiązać się z wiekiem i płcią. Zanim zestawienie powie coś o celu,
+    trzeba sprawdzić, jak wyniki na siebie zachodzą."),
 
   lc_chapter_next("06", "Alternatywne wyjaśnienia i zmienne zakłócające",
-    "Tablica jest pełna, ale tropy sprawdzane osobno mogą się nakładać.
+    "Zestawienie jest pełne, ale wyniki uzyskane osobno mogą się nakładać.
      Następny rozdział sprawdza, które zmienne zakłócają główny związek.",
     "ch6")
   )

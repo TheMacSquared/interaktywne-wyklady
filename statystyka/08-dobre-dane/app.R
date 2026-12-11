@@ -7,7 +7,6 @@ library(dplyr)
 library(tidyr)
 library(AER)
 library(palmerpenguins)
-library(ISLR)
 library(fivethirtyeight)
 
 # ============================================================================
@@ -56,7 +55,6 @@ source(file.path(shared_root, "lc_sf_ggplot.R"),    local = TRUE)
 lc_apply_ggplot_defaults()
 
 source(file.path(app_dir, "modules", "helpers.R"),            local = TRUE)
-source(file.path(app_dir, "modules", "scene_helpers.R"),      local = TRUE)
 # Diagramy schemat / katalog / mapa / braki
 source(file.path(app_dir, "modules", "diagramy.R"),           local = TRUE)
 source(file.path(app_dir, "modules", "figures.R"),            local = TRUE)
@@ -67,11 +65,9 @@ source(file.path(app_dir, "modules", "ch3_grupa.R"),          local = TRUE)
 source(file.path(app_dir, "modules", "ch4_pingwiny.R"),       local = TRUE)
 source(file.path(app_dir, "modules", "ch5_tarantino.R"),      local = TRUE)
 source(file.path(app_dir, "modules", "ch6_hotel.R"),          local = TRUE)
-source(file.path(app_dir, "modules", "ch7_wynagrodzenia.R"),  local = TRUE)
-source(file.path(app_dir, "modules", "ch8_ankieta.R"),        local = TRUE)
-source(file.path(app_dir, "modules", "ch9_laboratorium.R"),   local = TRUE)
-source(file.path(app_dir, "modules", "ch10_studenci.R"),      local = TRUE)
-source(file.path(app_dir, "modules", "ch11_kawiarnia.R"),     local = TRUE)
+source(file.path(app_dir, "modules", "ch7_ankieta.R"),        local = TRUE)
+source(file.path(app_dir, "modules", "ch8_laboratorium.R"),   local = TRUE)
+source(file.path(app_dir, "modules", "ch9_studenci.R"),       local = TRUE)
 source(file.path(app_dir, "modules", "pojecia.R"),          local = TRUE)
 
 # ============================================================================
@@ -79,7 +75,7 @@ source(file.path(app_dir, "modules", "pojecia.R"),          local = TRUE)
 # ============================================================================
 
 .chapters <- list(ch0_ui, ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch6_ui,
-                  ch7_ui, ch8_ui, ch9_ui, ch10_ui, ch11_ui)
+                  ch7_ui, ch8_ui, ch9_ui)
 
 ui <- lecture_page(
   lecture_id    = "dobre-dane",
@@ -89,7 +85,6 @@ ui <- lecture_page(
   chapters      = .chapters,
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer        = jakosc_drawer,
-  # PROTOTYP SCENY (2026-10-08): sceny SVG (rozdz. 11, „Zbierz sezon”)
   header_extras = tagList(
     # Ryciny liczone w przeglądarce: silnik lcSF na ECharts i ryciny wykładu.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
@@ -99,8 +94,6 @@ ui <- lecture_page(
     includeScript(file.path(shared_root, "lc_stat_figures.js")),
     includeScript(file.path(app_dir, "modules", "figures.js")),
     lc_sf_styles(),
-    tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
-    includeScript(file.path(app_dir, "modules", "scenes.js")),
     tags$style(HTML("
       .lc-stepper-head .lc-toolbar > .lc-grp { flex: 0 0 auto; }
       .lc-stepper-head .lc-toolbar .lc-seg { flex-wrap: nowrap; }

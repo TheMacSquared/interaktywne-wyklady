@@ -91,17 +91,17 @@ tab7b_table_html <- function(view = NULL) {
   }
 }
 
-ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Źle zdefiniowana zmienna", content = tagList(
+ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Przekodowanie i standaryzacja odpowiedzi", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 08 · Formularz rejestracyjny",
-    num    = "08",
-    title  = "Źle zdefiniowana zmienna",
+    kicker = "Rozdział 07 · Formularz rejestracyjny",
+    num    = "07",
+    title  = "Przekodowanie i standaryzacja odpowiedzi",
     lead   = "Źle zaprojektowane pytania tworzą dane, których nie da się
               po prostu naprawić jednym kliknięciem w analizie."
   ),
 
-  lc_h2("ch8-sec-01", "Opis"),
+  lc_h2("ch7-sec-01", "Opis"),
 
   lc_p("Organizatorzy wakacyjnego kursu zbierali zapisy przez formularz online
     i otrzymali 90 zgłoszeń. Formularz miał pięć pól: wiek, wykształcenie,
@@ -113,7 +113,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Źle zdefiniowana zmie
 
   # Struktura zbioru (jednostka obserwacji, n, typy kolumn)
   figure_panel(
-    label = "Ryc. 8.1",
+    label = "Ryc. 7.1",
     title = "Struktura zbioru zgłoszeń",
     width_mode = "text",
     dd_schema("zgłoszenie", 90, c(
@@ -125,13 +125,13 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Źle zdefiniowana zmie
     ))
   ),
 
-  lc_h2("ch8-sec-02", "Podgląd danych"),
+  lc_h2("ch7-sec-02", "Podgląd danych"),
 
   lc_p("Przeglądając tabelę, zwróć uwagę, które kolumny zawierają liczby albo
     powtarzające się kategorie, a które swobodny tekst."),
 
   figure_panel(
-    label = "Ryc. 8.2",
+    label = "Ryc. 7.2",
     title = "Zgłoszenia na kurs (90 osób)",
     tab7_table_html()
   ),
@@ -143,14 +143,14 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Źle zdefiniowana zmie
     opisy w rodzaju „nie w piątki” czy „kiedy trzeba”, a samoocena miesza
     liczby z ocenami słownymi i szkolnymi („dobry”, „B+”, „8/10”)."),
 
-  lc_h2("ch8-sec-03", "Próba policzenia średniej"),
+  lc_h2("ch7-sec-03", "Próba policzenia średniej"),
 
   lc_p("Najprostszy sprawdzian, czy kolumna nadaje się do analizy ilościowej,
     to próba policzenia jej średniej. Panel liczy średnią wybranej zmiennej
     i pokazuje, ile wartości program w ogóle rozpoznał jako liczby."),
 
   figure_panel(
-    label = "Ryc. 8.3",
+    label = "Ryc. 7.3",
     title = "Średnia wybranej zmiennej",
     selectInput("tab7_var", "Wybierz zmienną:", selectize = FALSE,
       choices = c("wiek", "wyksztalcenie", "doswiadczenie", "dostepnosc", "ocena_umiejetnosci")),
@@ -173,7 +173,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Źle zdefiniowana zmie
     cecha jest zapisana na kilkanaście sposobów, a program statystyczny nie
     ma jak przeliczyć „trochę” albo „elastycznie” na liczbę."),
 
-  lc_h2("ch8-sec-04", "Czyszczenie danych"),
+  lc_h2("ch7-sec-04", "Czyszczenie danych"),
 
   lc_p("Część wpisów da się przetłumaczyć na liczby, jeśli przyjmiemy reguły
     przekodowania, na przykład „ponad rok” = 1 rok doświadczenia, „brak” = 0,
@@ -181,7 +181,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Źle zdefiniowana zmie
     zwróć uwagę, ile braków powstało i ile decyzji podjęliśmy za respondentów."),
 
   figure_panel(
-    label = "Ryc. 8.4",
+    label = "Ryc. 7.4",
     title = "Dane surowe i po przekodowaniu",
     lc_segmented("tab7_toggle", "Widok danych", choices = c("Surowe", "Oczyszczone")),
     lc_variants("tab7_toggle", list(
@@ -212,7 +212,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Źle zdefiniowana zmie
      albo liczba z podaną jednostką."
   ),
 
-  lc_h2("ch8-sec-05", "Werdykt"),
+  lc_h2("ch7-sec-05", "Werdykt"),
 
   lc_p("Formularz daje dwie zmienne gotowe do analizy: wiek i wykształcenie.
     Wystarczą do opisu uczestników, a nawet do porównania średniego wieku
@@ -233,7 +233,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Źle zdefiniowana zmie
      i nie da się ich naprawić bez arbitralnych decyzji."
   ),
 
-  lc_h2("ch8-sec-06", "Drugi przykład: dane do uratowania"),
+  lc_h2("ch7-sec-06", "Drugi przykład: dane do uratowania"),
 
   lc_p("Nie każdy formularz z polami tekstowymi jest stracony. W innym
     formularzu tego samego kursu respondenci też wpisywali odpowiedzi po
@@ -242,7 +242,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Źle zdefiniowana zmie
     nie mają odpowiednika po ", gloss("standaryzacja", "standaryzacji"), "."),
 
   figure_panel(
-    label = "Ryc. 8.5",
+    label = "Ryc. 7.5",
     title = "12 zgłoszeń przed i po standaryzacji",
     lc_toolbar(
       lc_segmented("tab7b_view", NULL,
@@ -267,10 +267,10 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Źle zdefiniowana zmie
     a nie z pomysłu analityka."),
 
   lc_chapter_next(
-    num = "09",
+    num = "08",
     title = "Błąd w danych a wartość odstająca",
     lead = "Formularz psuł dane już na etapie pytań. W badaniach laboratoryjnych
             pytania są dobre, a błędy pojawiają się przy przepisywaniu wyników.",
-    target_id = "ch9"
+    target_id = "ch8"
   )
 ))

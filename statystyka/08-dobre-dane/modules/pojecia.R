@@ -21,13 +21,11 @@ jakosc_terms <- list(
   lc_term("na", "Braki danych", at = "ch1-sec-p5", symbol = "NA",
     def = "Komórki bez wartości. Zmniejszają n i moc, ale groźniejsze jest obciążenie, bo rzadko są losowe. Liczy się ich odsetek, liczbę kompletnych wierszy i przyczynę; imputacja to uzupełnienie braków oszacowaniami."),
   lc_term("indep", "Niezależność obserwacji", at = "ch1-sec-p6",
-    def = "Wartość jednej obserwacji nie powinna nic mówić o innej. Łamią ją pomiary powtarzane w czasie, w przestrzeni i w grupach; wtedy błąd standardowy wychodzi za mały, a p-wartości za małe."),
-  lc_term("autocorr", "Autokorelacja", at = "ch1-sec-p6",
-    def = "Korelacja zmiennej z nią samą przesuniętą w czasie, np. temperatury z temperaturą dnia poprzedniego. Wysoka oznacza, że kolejne obserwacje są do siebie podobne."),
+    def = "Wartość jednej obserwacji nie powinna nic mówić o innej. Łamią ją obserwacje zebrane w grupach, w sąsiedztwie i wielokrotnie u tej samej jednostki; wtedy błąd standardowy wychodzi za mały, a p-wartości za małe."),
   lc_term("aggr", "Agregacja", at = "ch1-sec-p6",
-    def = "Łączenie wielu obserwacji w jedną, np. średnia miesięczna. Zmniejsza zależność w obrębie jednostki, ale zmniejsza też n; to wybór z kosztem, a nie darmowa naprawa."),
+    def = "Łączenie wielu obserwacji w jedną, np. średni wynik klasy. Zmniejsza zależność w obrębie jednostki, ale zmniejsza też n; to wybór z kosztem, a nie darmowa naprawa."),
   lc_term("unit", "Jednostka obserwacji", at = "ch1-sec-p7",
-    def = "Obiekt, o którym chcemy wnioskować: osoba, firma, dzień. Zła struktura danych: wiersze opisują zdarzenia (np. wizyty), a pytanie dotyczy osób; wtedy przekształca się dane do właściwej jednostki."),
+    def = "Obiekt, o którym chcemy wnioskować: osoba, firma, okręg szkolny. Zła struktura danych: wiersze opisują zdarzenia (np. wizyty), a pytanie dotyczy osób; wtedy przekształca się dane do właściwej jednostki."),
   lc_term("checklist", "Kryteria krytyczne i naprawialne", at = "ch1-sec-02",
     def = "Krytyczne: dopasowanie do pytania badawczego, liczebność, typy zmiennych, zmienność, struktura, niezależność. Naprawialne: braki, definicje zmiennych, błędy. Naprawialne nie rekompensują krytycznych."),
   lc_term("ci_width", "Szerokość przedziału ufności", at = "ch3-sec-03",
@@ -35,10 +33,8 @@ jakosc_terms <- list(
     tex = "\\text{szerokość}=2\\cdot t^*_{\\alpha/2,\\,n-1}\\cdot\\frac{s}{\\sqrt{n}}"),
   lc_term("unbalanced", "Niezbalansowane grupy", at = "ch6-sec-04",
     def = "Grupy o bardzo różnej liczebności. Porównanie opiera się wtedy w małej grupie na garstce osób, a moc testu jest bardzo niska."),
-  lc_term("iqr_rule", "Reguła 1.5 IQR", at = "ch9-sec-04", symbol = "1.5\\cdot IQR",
-    def = "Wykres pudełkowy zaznacza jako punkty obserwacje dalej niż 1.5 IQR od kwartyli. Reguła nie odróżnia błędu od rzadkiej, ale prawdziwej wartości; to trzeba ocenić z wiedzy o zmiennej."),
-  lc_term("spurious", "Korelacja pozorna", at = "ch11-sec-05",
-    def = "Związek dwóch zmiennych, który nie wynika z ich wzajemnej zależności, lecz np. ze wspólnego przebiegu w czasie. W kawiarni czas (pora roku) działa jak zmienna zakłócająca.")
+  lc_term("iqr_rule", "Reguła 1.5 IQR", at = "ch8-sec-04", symbol = "1.5\\cdot IQR",
+    def = "Wykres pudełkowy zaznacza jako punkty obserwacje dalej niż 1.5 IQR od kwartyli. Reguła nie odróżnia błędu od rzadkiej, ale prawdziwej wartości; to trzeba ocenić z wiedzy o zmiennej.")
 )
 
 jakosc_drawer <- lc_drawer(jakosc_terms)

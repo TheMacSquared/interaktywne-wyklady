@@ -35,12 +35,12 @@ tab3_boxplot_gg <- function(view = NULL) {
     theme(legend.position = "none")
 }
 
-ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Braki danych", content = tagList(
+ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Odsetek braków danych i kompletne obserwacje", content = tagList(
 
   lc_chapter_hero(
     kicker = "Rozdział 04 · Pingwiny z Antarktydy",
     num    = "04",
-    title  = "Braki danych",
+    title  = "Odsetek braków danych i kompletne obserwacje",
     lead   = "Dobry zbiór nie musi być idealny. Ważne, żeby braki i ograniczenia
               były jawne, małe i możliwe do uzasadnienia."
   ),

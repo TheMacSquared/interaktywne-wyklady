@@ -4,7 +4,7 @@
 # Dane TeachingRatings są stałe, więc wszystko, co od nich zależy, R liczy raz
 # przy budowaniu strony i przekazuje rycinom w `config`. W przeglądarce liczy się
 # tylko to, co zmienia student: model własny (Ryc. 7.2, regresja w shared/lc_stats.js),
-# podgląd danych (Ryc. 1.2) i podgląd konspektu.
+# podgląd danych (Ryc. 1.2).
 # Wymaga: helpers.R (tr_data, tr_tropy, tr_labels, tr_label_term), lc_stat_figures.R.
 
 # Wykres pudełkowy z punktami jak geom_boxplot() + geom_jitter(width = 0.12):
@@ -43,7 +43,7 @@ s10_scatter_config <- function(x_var, x_label, y_label = "Ocena kursu (eval)") {
   )
 }
 
-# Wykres jednego tropu (rozdział 5): korelacja (ilościowe) albo pudełka (grupy).
+# Wykres do jednej hipotezy (rozdział 5): korelacja (ilościowe) albo pudełka (grupy).
 s10_trop_config <- function(id) {
   tr <- tr_tropy[[id]]
   if (tr$method == "cor") {

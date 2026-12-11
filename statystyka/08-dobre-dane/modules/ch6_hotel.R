@@ -95,12 +95,12 @@ tab5_scatter_sim_gg <- function(view = NULL) {
     theme_upwr(base_size = 14)
 }
 
-ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Brak zmienności", content = tagList(
+ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Zmienność zmiennej i niezbalansowane grupy", content = tagList(
 
   lc_chapter_hero(
     kicker = "Rozdział 06 · Oceny hotelu boutique",
     num    = "06",
-    title  = "Brak zmienności",
+    title  = "Zmienność zmiennej i niezbalansowane grupy",
     lead   = "Osiemdziesiąt recenzji to rozsądna próba, ale liczba wierszy
               nie pomoże, jeśli zmienne prawie się nie różnią. Bez zmienności
               nie ma czego wyjaśniać ani porównywać."
@@ -316,9 +316,9 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Brak zmienności", con
 
   lc_chapter_next(
     num = "07",
-    title = "Zbiór z różnymi typami zmiennych",
-    lead = "Dla porównania duży zbiór, w którym zmienność, liczebność grup
-            i kompletność są takie, jak powinny.",
+    title = "Przekodowanie i standaryzacja odpowiedzi",
+    lead = "W hotelu zawiodła zmienność odpowiedzi. W formularzu rejestracyjnym
+            zawodzą same pytania: każdy odpowiada na nie po swojemu.",
     target_id = "ch7"
   )
 ))

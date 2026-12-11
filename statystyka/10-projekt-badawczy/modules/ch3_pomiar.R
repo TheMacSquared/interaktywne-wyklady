@@ -43,7 +43,7 @@ ch3_construct_maps_ui <- function() {
 
 ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Pojęcie, wskaźnik i zmienna", content = tagList(
   lc_chapter_hero(
-    kicker = "Rozdział 03 · Pomiar",
+    kicker = "Rozdział 03 · Oceny zajęć",
     num = "03",
     title = "Pojęcie, wskaźnik i zmienna",
     lead = "Pojęcie z hipotezy i zmienna w tabeli to dwie różne rzeczy.
@@ -59,7 +59,10 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Pojęcie, wskaźnik i 
     o atrakcyjności, sprawiedliwości ocen i reprezentatywności ankiety.
     W tabeli nie ma żadnej z tych rzeczy wprost. Są kolumny eval, beauty,
     minority czy response.rate, które mają te pojęcia przybliżać. Zanim
-    cokolwiek policzymy, trzeba ustalić, jak dokładne jest to przybliżenie."),
+    cokolwiek policzymy, trzeba ustalić, jak dokładne jest to przybliżenie.
+    To inne pytanie niż w wykładzie o jakości danych: tam chodziło o to,
+    czy zmienna ma ustaloną jednostkę i skalę, tu o to, czy oddaje pojęcie
+    z hipotezy."),
 
   lc_p("Drogę od pojęcia do danych opisujemy w czterech krokach. Pojęcie to
     to, o czym mówi hipoteza, na przykład jakość nauczania. Wskaźnik to
@@ -114,11 +117,11 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Pojęcie, wskaźnik i 
     a nie wszyscy zapisani. Wysoką ocenę mógłby dać zarówno dobrze
     prowadzony kurs, jak i kurs łatwy, z łagodnym ocenianiem albo
     z sympatycznym prowadzącym. Odpowiedzi na trzecie pytanie to gotowe
-    alternatywne wyjaśnienia; część z nich już jest w naszej wiązce,
-    a reszta trafi do konspektu jako ograniczenia."),
+    alternatywne wyjaśnienia; część z nich ma już własne pytania badawcze,
+    a reszta trafi do karty projektu jako ograniczenia."),
 
-  lc_chapter_next("04", "Konspekt pracy badawczej",
-    "Mamy cel, tropy i pomiar. Teraz składamy z nich pełny konspekt przed analizą.",
+  lc_chapter_next("04", "Karta projektu i plan interpretacji",
+    "Mamy cel, pytania z hipotezami i pomiar. Teraz zapisujemy je w karcie projektu.",
     "ch4")
   )
 )

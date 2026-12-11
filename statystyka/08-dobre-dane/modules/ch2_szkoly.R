@@ -39,14 +39,14 @@ tab1_scatter_plot_gg <- function(view = NULL) {
     theme_upwr(base_size = 14)
 }
 
-ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Zbiór bez krytycznych problemów", content = tagList(
+ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Kryteria krytyczne i kryteria naprawialne", content = tagList(
 
   lc_chapter_hero(
     kicker = "Rozdział 02 · Szkoły w Kalifornii",
     num    = "02",
-    title  = "Zbiór bez krytycznych problemów",
-    lead   = "Dużo obserwacji, jasno zdefiniowane zmienne i realne pytania
-              badawcze pozwalają przejść do analizy bez naprawiania danych."
+    title  = "Kryteria krytyczne i kryteria naprawialne",
+    lead   = "Zbiór, który spełnia wszystkie kryteria krytyczne i nie wymaga
+              napraw, pozwala przejść do analizy od razu."
   ),
 
   lc_h2("ch2-sec-01", "Opis"),
@@ -198,7 +198,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Zbiór bez krytycznych
 
   lc_chapter_next(
     num = "03",
-    title = "Za mało danych",
+    title = "Liczba obserwacji, precyzja oszacowania i moc testu",
     lead = "Następny zbiór ma poprawne zmienne, ale za mało obserwacji,
             żeby cokolwiek z nich wynikało.",
     target_id = "ch3"

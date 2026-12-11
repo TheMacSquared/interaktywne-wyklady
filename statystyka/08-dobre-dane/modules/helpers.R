@@ -28,9 +28,6 @@ data("tarantino", package = "fivethirtyeight")
 # Dodajemy ja, by uzywac jednolitych etykiet "word"/"death" w analizach nizej.
 tarantino$type <- ifelse(tarantino$profane, "word", "death")
 
-# --- Tab 6: Wage (ISLR) ---
-data("Wage", package = "ISLR")
-
 # --- Generowane zbiory ---
 set.seed(2025)
 
@@ -134,33 +131,11 @@ lab_data$glukoza[28]     <- 11000   # 3 zera za duzo (powinno byc 110)
 lab_data$hemoglobina[55] <- 0       # 0 = blad kodowania braków
 lab_data$wiek[71]        <- 108     # prawdopodobny blad wpisania
 
-# Tab 10: Kawiarnia studencka - sprzedaz dzienna (~rok akademicki = 245 dni)
-cafe_n     <- 245
-cafe_dates <- seq(as.Date("2023-10-01"), by = "day", length.out = cafe_n)
-cafe_dow   <- as.integer(format(cafe_dates, "%u"))  # 1=Pon, 7=Nd
-cafe_dow_effect <- c(75, 70, 80, 68, 58, 28, 20)[cafe_dow]
-cafe_sem_idx    <- seq_len(cafe_n)
-# Wspólny rytm pór roku. Klimat Polski: minimum temperatury w połowie
-# stycznia (ok. -1 °C), maksimum w lipcu. Sprzedaż zależy od pory roku
-# (więcej zimą), a nie od temperatury konkretnego dnia: korelacja
-# temperatury ze sprzedażą powstaje wyłącznie przez wspólny przebieg w czasie.
-cafe_doy        <- as.numeric(format(cafe_dates, "%j"))
-cafe_season     <- cos(2 * pi * (cafe_doy - 200) / 365)
-cafe_sem_effect <- -20 * cafe_season
-cafe_base <- 60 + cafe_dow_effect + cafe_sem_effect
-cafe_kawy <- round(cafe_base + rnorm(cafe_n, 0, 10))
-cafe_kawy <- pmax(8, cafe_kawy)
-cafe_kawy[sort(sample(cafe_n, round(0.13 * cafe_n)))] <- NA   # ~13% brakow
-cafe_temp <- round(9 + 10 * cafe_season + rnorm(cafe_n, 0, 3.5), 1)
-cafe_temp[sample(cafe_n, round(0.03 * cafe_n))] <- NA         # ~3% brakow
-cafe_data <- data.frame(
-  dzien       = cafe_sem_idx,
-  data        = format(cafe_dates, "%d.%m"),
-  dzien_tyg   = c("Pon", "Wt", "Śr", "Czw", "Pt", "Sob", "Nd")[cafe_dow],
-  kawy        = cafe_kawy,
-  temperatura = cafe_temp,
-  stringsAsFactors = FALSE
-)
+# W tym miejscu strumienia losowań powstawał dawniej zbiór kawiarni (szereg
+# czasowy, usunięty z wykładu). Cztery losowania zostają, żeby ankieta studencka
+# poniżej miała te same wartości co dotąd (liczby z niej padają w tekście rozdz. 9).
+invisible(rnorm(245, 0, 10)); invisible(sample(245, round(0.13 * 245)))
+invisible(rnorm(245, 0, 3.5)); invisible(sample(245, round(0.03 * 245)))
 
 # Tab 9: Ankieta studencka - wzorcowa (n=150)
 surv_n <- 150
@@ -253,29 +228,52 @@ cat_missing <- data.frame(
   stringsAsFactors = FALSE
 )
 
-# Problem 6: Brak niezaleznosci (temperatura dzienna, pol roku + agregat miesieczny)
+# Problem 6: Brak niezaleznosci (uczniowie w klasach; podrecznik przypisany calej klasie)
 local({
   set.seed(42)
-  daty <- seq(as.Date("2023-10-01"), as.Date("2024-03-31"), by = "day")
-  n <- length(daty)
-  doy <- as.numeric(format(daty, "%j"))
-  trend <- 8 + 12 * cos(2 * pi * (doy - 196) / 365)  # max ~lipiec, min ~styczen
-  temp <- round(trend + rnorm(n, 0, 2.2), 1)
-  cat_timeseries <<- data.frame(
-    data = daty,
-    miesiac = format(daty, "%Y-%m"),
-    temperatura = temp,
+  klasy <- c("A", "B", "C", "D", "E", "F")
+  srednie_klas <- c(A = 55, B = 48, C = 64, D = 60, E = 78, F = 70)
+  podrecznik_klas <- c(A = "nowy", B = "dotychczasowy", C = "nowy",
+                       D = "dotychczasowy", E = "nowy", F = "dotychczasowy")
+  n_w_klasie <- 20
+  klasa <- rep(klasy, each = n_w_klasie)
+  wynik <- round(pmax(0, pmin(100, srednie_klas[klasa] + rnorm(length(klasa), 0, 7))))
+  cat_classes <<- data.frame(
+    uczen = seq_along(klasa),
+    klasa = klasa,
+    podrecznik = unname(podrecznik_klas[klasa]),
+    wynik = unname(wynik),
     stringsAsFactors = FALSE
   )
 })
-cat_timeseries_monthly <- cat_timeseries |>
-  dplyr::group_by(miesiac) |>
+cat_classes_agg <- cat_classes |>
+  dplyr::group_by(klasa, podrecznik) |>
   dplyr::summarise(
-    srednia_temp = round(mean(temperatura), 1),
-    n_dni = dplyr::n(),
+    sredni_wynik = round(mean(wynik), 1),
+    n_uczniow = dplyr::n(),
     .groups = "drop"
   ) |>
   as.data.frame()
+
+# Liczby do tekstu problemu 6 (liczone z danych, nie wpisywane ręcznie).
+cat_classes_stats <- local({
+  fmt_p <- function(p) if (p < 0.001) "p < 0.001" else sprintf("p = %.3f", p)
+  ss_total <- sum((cat_classes$wynik - mean(cat_classes$wynik))^2)
+  ss_between <- sum(tapply(cat_classes$wynik, cat_classes$klasa,
+                           function(x) length(x) * (mean(x) - mean(cat_classes$wynik))^2))
+  by_book <- tapply(cat_classes$wynik, cat_classes$podrecznik, mean)
+  list(
+    n_students = nrow(cat_classes),
+    n_classes = nrow(cat_classes_agg),
+    mean_new = sprintf("%.1f", by_book[["nowy"]]),
+    mean_old = sprintf("%.1f", by_book[["dotychczasowy"]]),
+    class_min = sprintf("%.1f", min(cat_classes_agg$sredni_wynik)),
+    class_max = sprintf("%.1f", max(cat_classes_agg$sredni_wynik)),
+    share_between = sprintf("%.0f%%", 100 * ss_between / ss_total),
+    p_students = fmt_p(rstatix::t_test(cat_classes, wynik ~ podrecznik)$p),
+    p_classes = fmt_p(rstatix::t_test(cat_classes_agg, sredni_wynik ~ podrecznik)$p)
+  )
+})
 
 # Problem 7: Zla struktura (pacjenci vs wizyty)
 local({

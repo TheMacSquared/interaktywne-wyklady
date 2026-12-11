@@ -191,10 +191,10 @@ tr_research_verdict <- function(p, effect_text) {
   if (is.na(p)) {
     "Nie udało się policzyć testu dla tych danych."
   } else if (p < 0.05) {
-    paste0("Wynik wzmacnia trop: ", effect_text,
+    paste0("Wynik wspiera hipotezę: ", effect_text,
            ". To jeszcze nie dowód przyczynowy, ale dobry powód, żeby zadać kolejne pytanie.")
   } else {
-    paste0("Wynik osłabia prostą wersję tropu: ", effect_text,
+    paste0("Wynik nie wspiera hipotezy w prostej wersji: ", effect_text,
            ". To nie znaczy, że temat znika; raczej trzeba zmienić hipotezę albo pomiar.")
   }
 }
@@ -236,12 +236,13 @@ tr_confounder_row <- function(var) {
 }
 
 # ============================================================================
-# WIĄZKA TROPÓW — jedno źródło prawdy dla całego wykładu
+# PYTANIA BADAWCZE Z HIPOTEZAMI — jedno źródło prawdy dla całego wykładu
+# (nazwy obiektów tr_tropy, tr_trop_order pochodzą z dawnego słownictwa wykładu)
 # ----------------------------------------------------------------------------
 # Cały wykład realizuje jeden CEL badawczy: czy `eval` (ocena z ankiety) mierzy
 # jakość nauczania, czy raczej mieszankę innych rzeczy? Tego celu NIE da się
-# rozstrzygnąć jedną hipotezą — potrzebujemy wiązki konkurujących tropów, które
-# razem oświetlają cel. Ta lista to ta sama wiązka, którą śledzimy od ciekawości
+# rozstrzygnąć jedną hipotezą — potrzebujemy kilku pytań badawczych, które
+# razem oświetlają cel. Ta lista to ten sam zestaw, który śledzimy od celu
 # (ch1), przez hipotezy (ch2), testy (ch5), iterację (ch6) aż po model (ch7).
 # Wszystkie moduły czytają stąd, zamiast powielać własne listy.
 # ============================================================================
@@ -344,11 +345,11 @@ tr_tropy <- list(
   )
 )
 
-# Kolejność wiązki — jedna, używana wszędzie (od najmocniejszego do metodologicznego).
+# Kolejność pytań — jedna, używana wszędzie (od najmocniejszego do metodologicznego).
 tr_trop_order <- c("beauty", "gender", "native", "minority", "response")
 
 # ----------------------------------------------------------------------------
-# tr_board_summary — prekalkulowana tablica wyników dla całej wiązki.
+# tr_board_summary — prekalkulowane zestawienie wyników dla wszystkich pytań.
 # Składa istniejące helpery (cor.test / tr_group_test / tr_mean_diff /
 # tr_research_verdict). Liczone raz przy starcie, żeby UI był szybki.
 # ----------------------------------------------------------------------------
@@ -374,9 +375,9 @@ tr_board_summary <- local({
     verdict <- if (is.na(p)) {
       "—"
     } else if (supported) {
-      "trop wzmocniony"
+      "hipoteza wsparta"
     } else {
-      "trop osłabiony"
+      "hipoteza niewsparta"
     }
     data.frame(
       id        = id,
@@ -400,8 +401,8 @@ tr_board_row <- function(id) {
 }
 
 # ----------------------------------------------------------------------------
-# tr_board_ui — narastająca tablica tropów.
-#   reveal: które tropy są już "odkryte" (mają widoczny wynik). Pozostałe są
+# tr_board_ui — narastające zestawienie wyników.
+#   reveal: które pytania są już "odkryte" (mają widoczny wynik). Pozostałe są
 #           wyszarzone z placeholderem "—". Domyślnie wszystkie odkryte.
 #   show_verdict: czy pokazać kolumnę werdyktu (włączamy od ch5 w górę).
 # Ten sam komponent służy jako pusta tablica (ch1, reveal=character(0)),
@@ -435,7 +436,7 @@ tr_board_ui <- function(reveal = tr_trop_order, show_verdict = TRUE) {
   df$verdict <- column_of("verdict")
 
   cols <- list(
-    lc_col("short", "Trop", "row"),
+    lc_col("short", "Temat", "row"),
     lc_col("question", "Pytanie badawcze", "text"),
     lc_col("test", "Narzędzie", "text"),
     lc_col("effect", "Miara efektu", "text"),
@@ -452,11 +453,11 @@ tr_board_ui <- function(reveal = tr_trop_order, show_verdict = TRUE) {
 # Etapy projektu badawczego (rozdziały 1–8) w dwóch fazach.
 # current = k rysuje pasek z wyróżnionym etapem k (początek rozdziałów 2–8).
 proj_stages <- list(
-  list(name = "Cel",            sub = "pytanie i tropy",          col = "wrzos"),
+  list(name = "Cel",            sub = "cel i pytania",            col = "wrzos"),
   list(name = "Hipotezy",       sub = "alternatywne wyjaśnienia", col = "wrzos"),
   list(name = "Pomiar",         sub = "pojęcie → zmienna",        col = "wrzos"),
-  list(name = "Konspekt",       sub = "plan przed analizą",       col = "wrzos"),
-  list(name = "Pierwsze testy", sub = "jeden test na trop",       col = "niebo"),
+  list(name = "Karta projektu", sub = "plan przed analizą",       col = "wrzos"),
+  list(name = "Pierwsze testy", sub = "jeden test na hipotezę",     col = "niebo"),
   list(name = "Iteracja",       sub = "zmienne zakłócające",      col = "bursztyn"),
   list(name = "Model kontrolny", sub = "regresja wieloraka",      col = "szalwia"),
   list(name = "Wniosek",        sub = "skala i ograniczenia",     col = "accent")

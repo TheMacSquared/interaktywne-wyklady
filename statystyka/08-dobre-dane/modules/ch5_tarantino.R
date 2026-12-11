@@ -188,7 +188,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Jednostka obserwacji i
 
   lc_chapter_next(
     num = "06",
-    title = "Brak zmienności",
+    title = "Zmienność zmiennej i niezbalansowane grupy",
     lead = "Zbiór może mieć rozsądną liczbę obserwacji i właściwą strukturę,
             a mimo to nie nadawać się do analizy, bo jego zmienne prawie
             się nie różnią.",

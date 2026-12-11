@@ -1,7 +1,7 @@
 # Diagramy wykładu 08: punkty zatrzymania przy kolejnych zbiorach danych.
 #   schemat — dd_schema(): struktura zbioru (jednostka obserwacji, n, typy kolumn)
 #   katalog — dd_problem_map(): siedem problemów w dwóch grupach (rozdz. 1)
-#   mapa    — dd_dataset_map(): dziesięć zbiorów × siedem problemów (rozdz. 11)
+#   mapa    — dd_dataset_map(): osiem zbiorów × siedem problemów (rozdz. 9)
 #   braki   — dd_missing_matrix_plot(): mapa braków w wierszach (rozdz. 1, § 5)
 
 # ============================================================================
@@ -68,14 +68,11 @@ dd_problem_glyph <- function(k) {
           `stroke-dasharray` = if (i %in% holes) "2 1.5")
       })
     },
-    # 6: punkty połączone w szereg
-    "6" = {
-      xs <- seq(5, 59, length.out = 9)
-      ys <- c(30, 27, 22, 17, 14, 15, 19, 24, 27)
-      c(list(tags$polyline(points = paste(xs, ys, sep = ",", collapse = " "),
-                           fill = "none", stroke = "currentColor", `stroke-width` = 1.6)),
-        lapply(seq_along(xs), function(i) dot(xs[i], ys[i], 2.4)))
-    },
+    # 6: trzy skupiska punktów (obserwacje w grupach)
+    "6" = list(
+      dot(10, 12, 2.4), dot(15, 9, 2.4), dot(16, 15, 2.4), dot(11, 18, 2.4),
+      dot(29, 26, 2.4), dot(34, 23, 2.4), dot(35, 29, 2.4), dot(30, 32, 2.4),
+      dot(48, 10, 2.4), dot(53, 7, 2.4), dot(54, 13, 2.4), dot(49, 16, 2.4)),
     # 7: wiele wierszy zbiega się w jeden
     "7" = list(
       lapply(0:4, function(i) tags$line(x1 = 4, y1 = 6 + i * 7, x2 = 22, y2 = 6 + i * 7,
@@ -158,7 +155,7 @@ dd_problem_map <- function() {
 }
 
 # ============================================================================
-# Dziesięć zbiorów × siedem problemów
+# Osiem zbiorów × siedem problemów
 # ============================================================================
 # Poziom problemu: 2 = poważny, 1 = ślad (jedna podgrupa, łagodna postać).
 # Werdykt: good / clean (dobry po czyszczeniu) / bad.
@@ -168,11 +165,9 @@ dd_problem_map <- function() {
   list(ch = "04", name = "Pingwiny",              p = c(`5` = 1),         verdict = "good"),
   list(ch = "05", name = "Filmy Tarantino",       p = c(`1` = 2, `6` = 2, `7` = 2), verdict = "bad"),
   list(ch = "06", name = "Hotel",                 p = c(`2` = 2),         verdict = "bad"),
-  list(ch = "07", name = "Wynagrodzenia",         p = c(`2` = 1),         verdict = "good"),
-  list(ch = "08", name = "Formularz",             p = c(`4` = 2, `5` = 2), verdict = "bad"),
-  list(ch = "09", name = "Laboratorium",          p = c(`3` = 2),         verdict = "clean"),
-  list(ch = "10", name = "Ankieta studencka",     p = c(`1` = 1),         verdict = "good"),
-  list(ch = "11", name = "Kawiarnia",             p = c(`5` = 2, `6` = 2), verdict = "bad")
+  list(ch = "07", name = "Formularz",             p = c(`4` = 2, `5` = 2), verdict = "bad"),
+  list(ch = "08", name = "Laboratorium",          p = c(`3` = 2),         verdict = "clean"),
+  list(ch = "09", name = "Ankieta studencka",     p = c(`1` = 1),         verdict = "good")
 )
 .dd_verdicts <- list(
   good  = list(label = "dobry",           color = "var(--upwr-sage)"),

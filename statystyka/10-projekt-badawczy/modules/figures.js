@@ -3,11 +3,10 @@
 // window.lcStats (shared/lc_stats.js). Dane i modele na stałym zbiorze TeachingRatings
 // liczy R przy budowaniu (modules/figures.R) i podaje w data-config.
 //
-//   s10_plot     — wykres tropu: rozrzut z prostą i pasem ufności albo pudełka z punktami
+//   s10_plot     — wykres do hipotezy: rozrzut z prostą i pasem ufności albo pudełka z punktami
 //   s10_beta     — Ryc. 7.1: współczynnik przy beauty w serii modeli
 //   s10_custom   — Ryc. 7.2: model własny z wybranymi kontrolami (regresja w przeglądarce)
 //   s10_data     — Ryc. 1.2: podgląd danych (sortowanie, okno wierszy, zakres kolumn; bez wykresu)
-//   s10_preview  — podgląd konspektu z pól tekstowych (bez wykresu)
 //
 // Funkcje liczące są w window.lcS10 (testy: tests/js/stat10.test.js).
 (function () {
@@ -131,25 +130,6 @@
         body.appendChild(tr);
       });
       el.classList.toggle("is-key", view !== "all");
-    }
-  };
-
-  var FIELDS = [["ch4_goal", "Cel"], ["ch4_variables", "Zmienne, dane i pomiar"], ["ch4_hypotheses", "Tropy"], ["ch4_plan", "Plan interpretacji"]];
-  figures.s10_preview = {
-    update: function (el) {
-      var values = FIELDS.map(function (f) { var a = el.querySelector("#" + f[0]); return a ? a.value.trim() : ""; });
-      var empty = el.querySelector('[data-role="empty"]'), list = el.querySelector('[data-role="list"]');
-      var any = values.some(function (v) { return v.length > 0; });
-      empty.hidden = any; list.hidden = !any;
-      list.textContent = "";
-      FIELDS.forEach(function (f, i) {
-        var li = document.createElement("li"), b = document.createElement("strong");
-        b.textContent = f[1] + ":";
-        li.appendChild(b); li.appendChild(document.createTextNode(" "));
-        if (values[i]) li.appendChild(document.createTextNode(values[i]));
-        else { var s = document.createElement("span"); s.className = "tropy-muted"; s.textContent = "do uzupełnienia"; li.appendChild(s); }
-        list.appendChild(li);
-      });
     }
   };
 

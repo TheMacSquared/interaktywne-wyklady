@@ -136,5 +136,5 @@ przejść scenę w przeglądarce, obejrzeć zrzuty.
 - **Za mała siatka** (1.96 a t*) — techniczny szczegół, nie dla inżynierów.
 
 Prototypy jeszcze do oceny: hala i Welch (statystyka 06), drugie kolokwium
-i rozkład b₁ (statystyka 07), sezon w kawiarni (statystyka 08). Wszystkie
+i rozkład b₁ (statystyka 07). Wszystkie
 prototypy mają w kodzie komentarz `# PROTOTYP SCENY` i panel „Prototyp sceny”.

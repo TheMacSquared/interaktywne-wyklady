@@ -1,21 +1,21 @@
-# Tab 10: Studenci — wzorcowa ankieta studencka, dobry zbiór
+# Rozdział 9: Studenci — wzorcowa ankieta studencka, dobry zbiór
 
 # Tabela dawnego serwera, składana przy budowaniu strony.
 tab9_table_html <- function(view = NULL) {
   dd_data_table(round_df(survey_data), page_size = 8)
 }
 
-ch10_ui <- lecture_chapter(id = "ch10", num = "10", title = "Spójne kodowanie odpowiedzi", content = tagList(
+ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Spójne kodowanie odpowiedzi", content = tagList(
 
   lc_chapter_hero(
-    kicker = "Rozdział 10 · Ankieta studencka",
-    num    = "10",
+    kicker = "Rozdział 09 · Ankieta studencka",
+    num    = "09",
     title  = "Spójne kodowanie odpowiedzi",
     lead   = "Zamknięte pytania, spójne kodowanie i wystarczająca liczba
               odpowiedzi sprawiają, że dane nadają się do analizy bez czyszczenia."
   ),
 
-  lc_h2("ch10-sec-01", "Opis"),
+  lc_h2("ch9-sec-01", "Opis"),
 
   lc_p("Ankietę wypełniło 150 studentów. Każdy podał płeć, kierunek i rok
     studiów, liczbę godzin nauki, poziom stresu na skali od 1 do 10, średnią
@@ -27,7 +27,7 @@ ch10_ui <- lecture_chapter(id = "ch10", num = "10", title = "Spójne kodowanie o
 
   # Struktura zbioru (jednostka obserwacji, n, typy kolumn)
   figure_panel(
-    label = "Ryc. 10.1",
+    label = "Ryc. 9.1",
     title = "Struktura zbioru ankiety",
     width_mode = "text",
     dd_schema("student", 150, c(
@@ -41,13 +41,13 @@ ch10_ui <- lecture_chapter(id = "ch10", num = "10", title = "Spójne kodowanie o
     ))
   ),
 
-  lc_h2("ch10-sec-02", "Podgląd danych"),
+  lc_h2("ch9-sec-02", "Podgląd danych"),
 
   lc_p("Oceniając tabelę, sprawdź, czy każda kolumna ma jeden typ i spójny
     zapis wartości."),
 
   figure_panel(
-    label = "Ryc. 10.2",
+    label = "Ryc. 9.2",
     title = "Odpowiedzi 150 studentów",
     tab9_table_html()
   ),
@@ -78,7 +78,7 @@ ch10_ui <- lecture_chapter(id = "ch10", num = "10", title = "Spójne kodowanie o
     To jedyny ślad problemu, który w katalogu z rozdziału 1 nazwaliśmy „za mało
     danych”, i dotyczy tylko jednej podgrupy."),
 
-  lc_h2("ch10-sec-03", "Werdykt"),
+  lc_h2("ch9-sec-03", "Werdykt"),
 
   lc_p("Ta ankieta pokazuje, jak wyglądają dane zaprojektowane z myślą
     o analizie: zamknięte pytania, spójne skale, jedna osoba w jednym wierszu.
@@ -92,7 +92,7 @@ ch10_ui <- lecture_chapter(id = "ch10", num = "10", title = "Spójne kodowanie o
   lc_p("Dobry zbiór nie gwarantuje ciekawych wyników. W tej ankiecie
     korelacje między ", gloss("zmienna ilościowa", "zmiennymi ilościowymi"), " nie przekraczają 0.14. Słaba
     zależność jest jednak informacją o studentach, a nie o usterkach danych.
-    Warto zestawić ten zbiór z formularzem z rozdziału 8 i z ankietą na
+    Warto zestawić ten zbiór z formularzem z rozdziału 7 i z ankietą na
     grupie z rozdziału 3: tematy są podobne, a o jakości danych zdecydowały
     liczba odpowiedzi i sposób zadania pytań."),
 
@@ -101,11 +101,26 @@ ch10_ui <- lecture_chapter(id = "ch10", num = "10", title = "Spójne kodowanie o
      ograniczeniem jest mała liczebność najstarszych roczników."
   ),
 
-  lc_chapter_next(
-    num = "11",
-    title = "Autokorelacja i niezależność obserwacji",
-    lead = "Ostatni zbiór wygląda równie porządnie, ale jego wiersze to kolejne
-            dni, a kolejne dni nie są od siebie niezależne.",
-    target_id = "ch11"
-  )
+  lc_h2("ch9-sec-04", "Zbiory i problemy jakości danych"),
+
+  # Osiem zbiorów × siedem problemów z katalogu
+  figure_panel(
+    label = "Ryc. 9.3",
+    title = "Osiem zbiorów, siedem problemów",
+    width_mode = "wide",
+    dd_dataset_map()
+  ),
+
+  lc_p("Osiem zbiorów dało różne werdykty, a o żadnym nie zdecydowała jedna
+    liczba. Niektórych usterek nie naprawi żadna obróbka: zbyt małej próby
+    w ankiecie na grupie, braku zmienności w ocenach hotelu ani pytań, które
+    od początku zbierały nieporównywalne odpowiedzi, jak w formularzu
+    rejestracyjnym. Inne, jak błędy przepisywania w badaniach laboratoryjnych
+    czy niewielkie braki danych, wymagają pracy, ale zostawiają użyteczny
+    zbiór. Najtrudniej zauważyć problemy struktury: zdarzenia zamiast
+    jednostek w filmach Tarantino czy uczniowie zebrani w klasach w tabeli
+    wyglądają jak zwykłe wiersze. Dlatego ocenę każdego zbioru warto zaczynać
+    od pytania, co jest ", gloss("jednostka obserwacji", "jednostką obserwacji"), "
+    i czy jednostki są od siebie niezależne, a dopiero potem cokolwiek
+    liczyć.")
 ))

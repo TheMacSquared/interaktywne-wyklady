@@ -4,16 +4,16 @@ ch6_next_steps_ui <- function() {
     beauty = list(
       narrative = "Atrakcyjność wiąże się z oceną kursu (r = 0.19). Teraz pytamy, czy ten związek nie wynika z innych cech prowadzącego albo kursu.",
       checks = c(
-        "Sprawdzić alternatywy z konspektu: wiek, płeć i typ kursu.",
+        "Sprawdzić alternatywy zapisane w rozdziale 2: wiek, płeć i typ kursu.",
         "Zobaczyć, czy `beauty` współwystępuje z tymi zmiennymi.",
         "Zobaczyć, czy związek `beauty` z `eval` pozostaje widoczny, gdy te zmienne analizujemy razem."
       )
     ),
     gender = list(
-      narrative = "Kursy prowadzone przez kobiety mają średnio o 0.17 punktu niższe oceny. Trzeba ustalić, czy płeć jest samodzielnym tropem, czy miesza się z innymi cechami kursu i prowadzącego.",
+      narrative = "Kursy prowadzone przez kobiety mają średnio o 0.17 punktu niższe oceny. Trzeba ustalić, czy płeć ma związek z oceną sama, czy miesza się z innymi cechami kursu i prowadzącego.",
       checks = c(
         "Sprawdzić, z czym współwystępuje `gender`: typ kursu, response rate, wiek, atrakcyjność.",
-        "Ocenić, czy wynik dla płci może być alternatywnym wyjaśnieniem dla innych tropów.",
+        "Ocenić, czy wynik dla płci może być alternatywnym wyjaśnieniem pozostałych wyników.",
         "Zobaczyć, czy efekt płci pozostaje widoczny, gdy inne zmienne analizujemy razem."
       )
     ),
@@ -26,7 +26,7 @@ ch6_next_steps_ui <- function() {
       )
     ),
     minority = list(
-      narrative = "Różnica 0.12 punktu na niekorzyść prowadzących z grup mniejszościowych nie jest istotna, ale grupa liczy 64 kursy. Brak istotności przy takiej liczebności nie wyklucza różnicy, więc trop zostaje jako ostrożny sygnał.",
+      narrative = "Różnica 0.12 punktu na niekorzyść prowadzących z grup mniejszościowych nie jest istotna, ale grupa liczy 64 kursy. Brak istotności przy takiej liczebności nie wyklucza różnicy, więc pytanie zostaje otwarte.",
       checks = c(
         "Opisać liczebności grup, zanim interpretujemy różnice.",
         "Sprawdzić, czy `minority` współwystępuje z płcią, statusem `native`, typem kursu lub innymi cechami.",
@@ -38,7 +38,7 @@ ch6_next_steps_ui <- function() {
       checks = c(
         "Sprawdzić, czy `response.rate` wiąże się z wielkością kursu (`students`, `allstudents`) albo typem kursu.",
         "Zobaczyć, czy niska odpowiedź osłabia zaufanie do pozostałych wyników.",
-        "Dopisać hipotezę o selekcji odpowiedzi, jeśli response rate zmienia interpretację innych tropów."
+        "Dopisać hipotezę o selekcji odpowiedzi, jeśli response rate zmienia interpretację pozostałych wyników."
       )
     )
   )
@@ -89,56 +89,49 @@ ch6_confounder_table_ui <- function() {
 
 ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Alternatywne wyjaśnienia i zmienne zakłócające", content = tagList(
   lc_chapter_hero(
-    kicker = "Rozdział 06 · Iteracja",
+    kicker = "Rozdział 06 · Oceny zajęć",
     num = "06",
     title = "Alternatywne wyjaśnienia i zmienne zakłócające",
-    lead = "Pełna tablica tropów to dopiero połowa pracy. Każdy wynik
+    lead = "Pełne zestawienie wyników to dopiero połowa pracy. Każdy wynik
             z rozdziału 5 może być odbiciem innej zmiennej, a lista tego,
             czego w danych brakuje, jest równie ważna jak lista wyników."
   ),
 
   proj_stage_map(current = 6),  # Pasek etapów
 
-  lc_p("Rozdział 5 sprawdził każdy trop osobno i wypełnił tablicę. Cel
-    badania był jednak sformułowany dla całej wiązki naraz: ",
+  lc_p("Rozdział 5 sprawdził każdą hipotezę osobno i wypełnił zestawienie.
+    Cel badania dotyczy jednak wszystkich pytań naraz: ",
     tags$em(tr_goal), " Ten rozdział składa wyniki w jeden obraz, sprawdza,
     które z nich mogą się nawzajem tłumaczyć, i zapisuje, czego dane nie
     pozwolą rozstrzygnąć."),
 
-  lc_h2("ch6-sec-01", "Cała wiązka naraz"),
+  lc_h2("ch6-sec-01", "Wyniki zestawione razem"),
 
-  lc_p("Pojedynczy test odpowiada na pytanie o jeden trop. Na cel odpowiada
-    dopiero zestawienie: które tropy dane wzmocniły, które osłabiły i co
-    z tego wynika dla oceny z ankiety jako miary jakości nauczania.
-    Zestawienie to tablica tropów z końca rozdziału 5."),
-
-  lc_p("Wzmocnione są cztery tropy: atrakcyjność, płeć, status native
-    speaker i odsetek odpowiedzi. Osłabiony jest jeden: status
-    mniejszościowy. Żaden z tych wyników osobno nie rozstrzyga, czy ocena
-    z ankiety mierzy jakość nauczania. Razem pokazują jednak, że z oceną
-    wiążą się cechy, które z jakością zajęć nie mają oczywistego związku:
-    to, jak studenci oceniają wygląd prowadzącego, jego płeć i to, jaka
-    część grupy wypełniła ankietę. Ocena z ankiety zawiera więc coś więcej
-    niż samą jakość nauczania. Ile więcej i czego dokładnie, tego tablica
-    nie mówi, bo każdy jej wiersz powstał bez oglądania się na pozostałe."),
+  lc_p("Pojedynczy test odpowiada na jedno pytanie, a na cel odpowiada
+    dopiero zestawienie z końca rozdziału 5. Wsparte są cztery hipotezy:
+    o atrakcyjności, płci, statusie native speaker i odsetku odpowiedzi.
+    Razem pokazują, że z oceną wiążą się cechy, które z jakością zajęć nie
+    mają oczywistego związku, więc ocena z ankiety zawiera coś więcej niż
+    samą jakość nauczania. Ile więcej i czego dokładnie, tego zestawienie
+    nie mówi, bo każdy jego wiersz powstał bez oglądania się na pozostałe."),
 
   lc_h2("ch6-sec-02", "Po wstępnych wynikach: alternatywne wyjaśnienia"),
 
-  lc_p("Werdykt „wzmocniony” nie znaczy „udowodniony”, a „osłabiony” nie
+  lc_p("Werdykt „wsparta” nie znaczy „udowodniona”, a „niewsparta” nie
     znaczy „temat zamknięty”. Na tym etapie nie układamy planu od nowa.
-    Wracamy do alternatywnych wyjaśnień, które konspekt z rozdziału 4
-    zapisał przy każdym tropie, i dopisujemy nowe ",
+    Wracamy do alternatywnych wyjaśnień, które rozdział 2 zapisał przy
+    każdej hipotezie, i dopisujemy nowe ",
     gloss("hipoteza badawcza", "hipotezy"), ", które podsunęły wyniki.
-    Karty poniżej zestawiają dla każdego tropu wstępny wynik i plan
+    Karty poniżej zestawiają dla każdego pytania wstępny wynik i plan
     dalszych sprawdzeń."),
 
   ch6_next_steps_ui(),
 
-  lc_p("Listy sprawdzeń przy różnych tropach powtarzają te same zmienne.
-    Płeć jest osobnym tropem, ale pojawia się też jako alternatywne
+  lc_p("Listy sprawdzeń przy różnych pytaniach powtarzają te same zmienne.
+    Płeć ma własne pytanie, ale pojawia się też jako alternatywne
     wyjaśnienie przy atrakcyjności i przy mniejszości. Typ kursu wraca
-    przy płci, statusie native speaker i odsetku odpowiedzi. W konspekcie
-    tropy zapisuje się osobno, żeby nie zgubić żadnego pytania. W analizie
+    przy płci, statusie native speaker i odsetku odpowiedzi. W karcie
+    projektu hipotezy zapisuje się osobno, żeby nie zgubić żadnego pytania. W analizie
     te same zmienne się spotykają, a to oznacza, że trzeba je sprawdzić
     razem, a nie po kolei."),
 
@@ -152,7 +145,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Alternatywne wyjaśnie
     całkowicie, wynikać z tego, że obie zmienne zależą od Z. Jeśli Z wiąże
     się tylko z jedną z nich, nie może wytworzyć związku między nimi."),
 
-  lc_p("Prześledźmy to dla głównego tropu, czyli związku atrakcyjności
+  lc_p("Prześledźmy to dla pierwszej hipotezy, czyli związku atrakcyjności
     z oceną kursu. Zaczniemy od jednego kandydata, a potem przejrzymy
     pozostałe zmienne zbiorczo."),
 
@@ -228,17 +221,17 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Alternatywne wyjaśnie
      i z Y. Gdy takich zmiennych jest kilka, prosty test nie wystarczy:
      trzeba je uwzględnić jednocześnie."),
 
-  lc_p("Mamy już trzech kandydatów na zmienne zakłócające i kilka tropów,
+  lc_p("Mamy już trzech kandydatów na zmienne zakłócające i kilka wyników,
     które na siebie zachodzą. Sprawdzanie ich parami nie da odpowiedzi,
     bo każda para pomija pozostałe zmienne. To zadanie dla modelu
     kontrolnego z rozdziału 7."),
 
   lc_h2("ch6-sec-04", "Czego brakuje w danych"),
 
-  lc_p("Wiązka tropów pokazała też, czego w danych nie ma. Przy każdym
-    tropie konspekt z rozdziału 4 zapisał w polu „Dostępne dane i braki”
-    zmienne, których brakuje. Zebrane razem tworzą listę rzeczy, które
-    najbardziej zmieniłyby interpretację oceny z ankiety:"),
+  lc_p("Analiza pokazała też, czego w danych nie ma. Przy każdym pytaniu
+    rozdział 2 zapisał w polu „Dostępne i brakujące zmienne” to, czego
+    brakuje. Zebrane razem tworzą listę rzeczy, które najbardziej
+    zmieniłyby interpretację oceny z ankiety:"),
 
   tags$ul(
     tags$li("Efekty uczenia się, na przykład wynik testu przed kursem
@@ -256,14 +249,14 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Alternatywne wyjaśnie
     nauczania rozumianą jako to, czego studenci się nauczyli. Wszystkie
     zmienne w naszym zbiorze mówią o czymś innym. Przy własnym projekcie
     warto wybrać jeden brak, który najmocniej podważa obecny odczyt celu,
-    i zapisać go w konspekcie jako ograniczenie."),
+    i zapisać go jako ograniczenie."),
 
   lc_p("Wynik nie zamyka więc tematu, tylko wskazuje następne pytanie.
-    Dla naszej wiązki są dwa: czy tropy utrzymają się, gdy uwzględnimy je
-    razem, oraz czego nie da się sprawdzić na tych danych w ogóle."),
+    W naszym projekcie są dwa: czy wyniki utrzymają się, gdy uwzględnimy
+    zmienne razem, oraz czego nie da się sprawdzić na tych danych w ogóle."),
 
   lc_chapter_next("07", "Model kontrolny",
-    "Sprawdziliśmy tropy pojedynczo — czas sprawdzić je wszystkie naraz, w jednym modelu.",
+    "Sprawdziliśmy hipotezy pojedynczo. Czas uwzględnić wszystkie zmienne naraz, w jednym modelu.",
     "ch7")
   )
 )

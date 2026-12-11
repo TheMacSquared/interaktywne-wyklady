@@ -5,14 +5,14 @@ tab2_table_html <- function(view = NULL) {
   dd_data_table(round_df(small_data), n = 10)
 }
 
-ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Za mało danych", content = tagList(
+ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Liczba obserwacji, precyzja oszacowania i moc testu", content = tagList(
 
   lc_chapter_hero(
     kicker = "Rozdział 03 · Ankieta na grupie",
     num    = "03",
-    title  = "Za mało danych",
-    lead   = "Ten zbiór wygląda jak typowy projekt studencki, ale ma problem,
-              którego nie da się naprawić kosmetyką: zbyt małe n."
+    title  = "Liczba obserwacji, precyzja oszacowania i moc testu",
+    lead   = "Przy kilku obserwacjach w grupie przedział ufności jest szeroki,
+              a moc testu niska. Tego problemu nie naprawi żadna obróbka danych."
   ),
 
   lc_h2("ch3-sec-01", "Opis"),
@@ -124,7 +124,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Za mało danych", cont
 
   lc_chapter_next(
     num = "04",
-    title = "Braki danych",
+    title = "Odsetek braków danych i kompletne obserwacje",
     lead = "Kolejny zbiór ma kilkaset obserwacji i drobne braki, które
             da się uczciwie obsłużyć.",
     target_id = "ch4"

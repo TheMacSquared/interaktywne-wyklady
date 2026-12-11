@@ -1,6 +1,6 @@
 ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", content = tagList(
   lc_chapter_hero(
-    kicker = "Rozdział 07 · Stabilność efektu",
+    kicker = "Rozdział 07 · Oceny zajęć",
     num = "07",
     title = "Model kontrolny",
     lead = "Związek atrakcyjności z oceną kursu przetrwa uwzględnienie płci,
@@ -11,11 +11,11 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
 
   proj_stage_map(current = 7),  # Pasek etapów
 
-  lc_p("Rozdział 6 skończył się dwiema obserwacjami. Tropy zachodzą na
+  lc_p("Rozdział 6 skończył się dwiema obserwacjami. Wyniki zachodzą na
     siebie, a płeć, status native speaker i liczba punktów kursu wiążą się
     jednocześnie z atrakcyjnością i z oceną kursu. Testy z rozdziału 5
-    nie odpowiedzą na pytanie, co zostaje z każdego tropu, gdy pozostałe
-    uwzględnimy naraz, bo każdy z nich patrzył na jedną zmienną. Cel
+    nie odpowiedzą na pytanie, co zostaje z każdego związku, gdy pozostałe
+    zmienne uwzględnimy naraz, bo każdy z nich patrzył na jedną zmienną. Cel
     badania pozostaje ten sam: ", tags$em(tr_goal)),
 
   lc_h2("ch7-sec-01", "Model kontrolny"),
@@ -55,9 +55,9 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
   lc_p("Współczynnik przy atrakcyjności prawie się nie zmienia: 0.133 w modelu
     prostym, 0.136 po dodaniu cech prowadzącego, 0.156 po dodaniu kontekstu
     kursu i 0.134 w pełnym modelu, za każdym razem z p < 0.001. To inny
-    obraz niż w wykładzie 09, gdzie współczynnik przy liczbie uczniów na
-    nauczyciela po uwzględnieniu zamożności okręgów zmalał do około jednej
-    czwartej. Tu zmienne kontrolne nie tłumaczą związku. Wzrost w modelu 3
+    obraz niż w analizie okręgów szkolnych z Kalifornii, gdzie współczynnik
+    przy liczbie uczniów na nauczyciela po uwzględnieniu zamożności okręgów
+    maleje do około jednej czwartej. Tu zmienne kontrolne nie tłumaczą związku. Wzrost w modelu 3
     zgadza się z tym, co pokazał rozdział 6: kursy jednopunktowe łączą
     niższą atrakcyjność z wyższą oceną, więc dopiero ich uwzględnienie
     odsłania pełniejszy związek. Rozdział 6 przewidywał to samo dla płci
@@ -72,7 +72,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
     leży poza zmiennymi, które mamy."),
 
   lc_p("Panel poniżej pozwala zbudować własny model kontrolny. Startuje od
-    zestawu zmiennych zbliżonego do konspektu: płeć, wiek, native speaker,
+    zestawu zmiennych zbliżonego do karty projektu: płeć, wiek, native speaker,
     poziom kursu, liczba punktów i odsetek odpowiedzi. Tabela podaje dla
     każdego ", gloss("predyktor", "predyktora"), " współczynnik, ",
     gloss("błąd standardowy"), " i p-wartość. Wiersze predyktorów istotnych
@@ -118,7 +118,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
   lc_p("Jeden wynik zmienia się wyraźnie względem rozdziału 5. W pełnym
     modelu 4 współczynnik przy mniejszości wynosi -0.20 i jest istotny
     (p = 0.011), choć w prostym porównaniu różnica wynosiła -0.12 i nie
-    była istotna. Trop osłabiony wraca więc po uwzględnieniu innych cech.
+    była istotna. Hipoteza niewsparta w prostym teście wraca więc po uwzględnieniu innych cech.
     To dobra ilustracja, że werdykt z pierwszego testu nie zamyka tematu.
     Nie jest to jednak rozstrzygnięcie: grupa mniejszościowa to 12
     prowadzących, a wynik zależy od tego, jakie zmienne są w modelu."),
@@ -143,8 +143,8 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
   ),
 
   lc_p("Te przedziały są jednak zbyt wąskie. Testy i przedziały z regresji
-    zakładają ", gloss("niezależność obserwacji"), ", o której mówił rozdział
-    01 wykładu 08. Tymczasem 463 kursy prowadziły 94 osoby, a ocena
+    zakładają ", gloss("niezależność obserwacji"), ", o której mówi wykład
+    o jakości danych. Tymczasem 463 kursy prowadziły 94 osoby, a ocena
     atrakcyjności jest jedna na osobę i powtarza się we wszystkich jej
     kursach. Informacji o związku atrakcyjności z oceną jest więc mniej,
     niż sugeruje liczba wierszy. Prawdziwa niepewność jest większa niż
@@ -172,7 +172,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
     ją zapisać we wniosku."),
 
   lc_chapter_next("08", "Wniosek i ograniczenia badania",
-    "Wracamy do konspektu i dopisujemy, co wyniki zmieniły w interpretacji celu.",
+    "Składamy wyniki we wniosek i zapisujemy, czego dane nie pozwalają rozstrzygnąć.",
     "ch8")
   )
 )

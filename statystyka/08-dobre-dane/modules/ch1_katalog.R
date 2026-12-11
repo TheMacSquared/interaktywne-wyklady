@@ -87,85 +87,22 @@ cat5_plot_gg <- function(view = NULL) {
 cat5_matrix_gg <- function(view = NULL) dd_missing_matrix_plot(cat_missing)
 
 cat6_plot_gg <- function(view = NULL) {
-  if (view == "daily") {
-    ggplot(cat_timeseries, aes(x = data, y = temperatura)) +
-      geom_line(color = data_bad, linewidth = 0.8) +
-      geom_point(color = data_bad, size = 1.2, alpha = 0.6) +
-      labs(
-           
-           x = "Data", y = "Temperatura (°C)") +
+  book_colors <- c("nowy" = data_bad, "dotychczasowy" = data_primary)
+  if (view == "students") {
+    ggplot(cat_classes, aes(x = klasa, y = wynik, color = podrecznik)) +
+      geom_jitter(width = 0.18, height = 0, size = 2, alpha = 0.7) +
+      scale_color_manual(values = book_colors) +
+      labs(x = "Klasa", y = "Wynik testu (pkt)", color = "Podręcznik") +
       theme_upwr(base_size = 14)
   } else {
-    df_m <- cat_timeseries_monthly
-    df_m$idx <- seq_len(nrow(df_m))
-    ggplot(df_m, aes(x = idx, y = srednia_temp)) +
-      geom_line(color = data_bad, linewidth = 1) +
-      geom_point(color = data_bad, size = 4) +
-      geom_text(aes(label = paste0(srednia_temp, "°C")),
-                vjust = -1.2, size = 4.5, fontface = "bold") +
-      scale_x_continuous(breaks = df_m$idx, labels = df_m$miesiac) +
-      labs(
-           
-           x = NULL, y = "Średnia temperatura (°C)") +
-      theme_upwr(base_size = 14) +
-      theme(axis.text.x = element_text(angle = 30, hjust = 1))
-  }
-}
-
-cat7_plot_gg <- function(view = NULL) {
-  if (view == "events") {
-    df <- data.frame(label = "Wiersze\nw tabeli", n = nrow(cat_patients_visits))
-    ggplot(df, aes(x = label, y = n)) +
-      geom_col(fill = data_mixed, width = 0.4) +
-      geom_text(aes(label = paste0("n = ", n)), vjust = -0.5, size = 7, fontface = "bold") +
-      labs(x = NULL, y = NULL) +
-      ylim(0, ceiling(nrow(cat_patients_visits) * 1.15)) +
-      theme_upwr(base_size = 14) +
-      theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
-  } else {
-    df <- data.frame(label = "Pacjenci\n(obserwacje)", n = nrow(cat_patients_agg))
-    ggplot(df, aes(x = label, y = n)) +
-      geom_col(fill = data_bad, width = 0.4) +
-      geom_text(aes(label = paste0("n = ", n)), vjust = -0.5, size = 7, fontface = "bold",
-                color = data_bad) +
-      labs(x = NULL, y = NULL) +
-      ylim(0, 40) +
-      theme_upwr(base_size = 14) +
-      theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
-  }
-}
-
-cat1_table_html <- function(view = NULL) {
-  dd_data_table(cat_small,
-    types = c("id", "nominalna", "ciągła", "porządkowa", "ciągła"))
-}
-
-cat2_table_html <- function(view = NULL) {
-  dd_data_table(cat_novar,
-    types = c("id", "porządkowa", "ciągła", "ciągła", "nominalna"))
-}
-
-cat3_table_html <- function(view = NULL) {
-  raw <- view == "raw"
-  d <- if (raw) cat_errors else cat_errors_clean
-  # Podświetlenie podejrzanych wartości tylko w surowych danych.
-  errors <- if (raw) list(
-    cena = ifelse(d$cena <= 0 | d$cena > 1000000, "is-target", NA),
-    powierzchnia = ifelse(d$powierzchnia > 500, "is-target", NA),
-    pokoje = ifelse(d$pokoje > 10, "is-target", NA)
-  )
-  dd_data_table(d,
-    types = c("id", "ciągła", "ciągła", "dyskretna", "nominalna"),
-    cell_class = errors)
-}
-
-cat4_table_html <- function(view = NULL) {
-  if (view == "raw") {
-    dd_data_table(cat_messy,
-      types = c("id", "tekst?!", "tekst?!", "tekst?!"))
-  } else {
-    dd_data_table(cat_messy_clean,
-      types = c("id", "ciągła", "ciągła", "ciągła"))
+    ggplot(cat_classes_agg, aes(x = klasa, y = sredni_wynik, color = podrecznik)) +
+      geom_point(size = 5) +
+      geom_text(aes(label = sredni_wynik), vjust = -1.2, size = 4.5,
+                fontface = "bold", show.legend = FALSE) +
+      scale_color_manual(values = book_colors) +
+      scale_y_continuous(limits = range(cat_classes$wynik)) +
+      labs(x = "Klasa", y = "Średni wynik klasy (pkt)", color = "Podręcznik") +
+      theme_upwr(base_size = 14)
   }
 }
 
@@ -175,14 +112,12 @@ cat5_table_html <- function(view = NULL) {
 }
 
 cat6_table_html <- function(view = NULL) {
-  if (view == "daily") {
-    df_show <- cat_timeseries
-    df_show$data <- format(df_show$data, "%Y-%m-%d")
-    dd_data_table(df_show, page_size = 10,
-      types = c("data", "nominalna", "ciągła"))
+  if (view == "students") {
+    dd_data_table(cat_classes, page_size = 10,
+      types = c("id", "nominalna", "nominalna", "dyskretna"))
   } else {
-    dd_data_table(cat_timeseries_monthly,
-      types = c("nominalna", "ciągła", "dyskretna"))
+    dd_data_table(cat_classes_agg,
+      types = c("nominalna", "nominalna", "ciągła", "dyskretna"))
   }
 }
 
@@ -218,7 +153,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     wpisane poprawnie, a każdy wiersz to osobna, niezależna obserwacja.
     W prawdziwych zbiorach każde z tych założeń może zawieść. Ten rozdział
     zbiera siedem najczęstszych problemów w jeden katalog, do którego
-    będziemy się odwoływać przy ocenie dziesięciu zbiorów w rozdziałach 2–11."),
+    będziemy się odwoływać przy ocenie ośmiu zbiorów w rozdziałach 2–9."),
 
   lc_p("Każdy problem opisujemy w tym samym porządku. Najpierw definicja,
     potem mały przykład pokazany na dwa sposoby: jako tabela, tak jak
@@ -345,7 +280,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     kopiowaniu: brakujące lub nadmiarowe zera, zły znak, przesunięty
     przecinek, sklejone cyfry. Trzeba je odróżniać od prawdziwych ",
     gloss("wartość odstająca", "wartości odstających"), ", czyli obserwacji
-    rzadkich, ale możliwych. Do tego rozróżnienia wrócimy w rozdziale 9."),
+    rzadkich, ale możliwych. Do tego rozróżnienia wrócimy w rozdziale 8."),
 
   lc_p("Przykład: dwanaście ogłoszeń z portalu nieruchomości skopiowanych
     do arkusza. Na pierwszy rzut oka wszystko wygląda dobrze. W surowych
@@ -427,7 +362,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
   lc_p("Źle zdefiniowana zmienna grozi utratą danych i wynikami, które
     zależą bardziej od decyzji osoby czyszczącej niż od odpowiedzi
     respondentów. Część takich zmiennych da się uratować, sprowadzając
-    odpowiedzi do kilku kategorii (wrócimy do tego w rozdziale 8), ale
+    odpowiedzi do kilku kategorii (wrócimy do tego w rozdziale 7), ale
     wtedy zmienna ilościowa staje się jakościowa i traci część informacji.
     Najskuteczniej zapobiegać: zadawać pytania zamknięte, podawać jednostkę
     w treści pytania i używać spójnych skal, na przykład ",
@@ -486,7 +421,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     oszacowanymi wartościami, albo zrezygnować z najbardziej dziurawej
     zmiennej. Braki bywają też ukryte pod liczbą, na przykład zerem albo
     999 wpisanym zamiast pustej komórki. Taki przypadek zobaczymy
-    w rozdziale 9."),
+    w rozdziale 8."),
 
   # --- Problem 6: Brak niezależności ---
   lc_h2("ch1-sec-p6", "6", "Brak niezależności obserwacji"),
@@ -495,50 +430,55 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     Testy z wykładów 05 i 06, korelacja i regresja wymagają ",
     gloss("niezależność obserwacji", "niezależności obserwacji"), ":
     wartość jednej obserwacji nie powinna nic mówić o wartości innej.
-    Założenie to łamią pomiary powtarzane w czasie (dzień po dniu),
-    w przestrzeni (sąsiednie działki) i w grupach (uczniowie z tej samej
-    klasy). Takie dane mają w tabeli wiele wierszy, ale mniej
-    niezależnej informacji, niż wskazuje liczba wierszy."),
+    Założenie to łamią obserwacje zebrane w grupach (uczniowie z tej samej
+    klasy, pracownicy tej samej firmy), w sąsiedztwie (sąsiednie działki)
+    i wielokrotnie u tej samej jednostki. Takie dane mają w tabeli wiele
+    wierszy, ale mniej niezależnej informacji, niż wskazuje liczba wierszy."),
 
-  lc_p("Przykład: dzienna temperatura powietrza przez pół roku, od października
-    2023 do marca 2024. W tabeli dane wyglądają zwyczajnie. Wykres pokazuje
-    je w kolejności pomiarów, a przełącznik zamienia dni na średnie miesięczne."),
+  lc_p("Przykład: wyniki testu z matematyki ", cat_classes_stats$n_students,
+    " uczniów z sześciu klas. Trzy klasy uczyły się z nowego podręcznika,
+    trzy z dotychczasowego, a o podręczniku decydowano dla całej klasy.
+    W tabeli dane wyglądają zwyczajnie: jeden uczeń w jednym wierszu.
+    Przełącznik zamienia uczniów na średnie klas."),
 
   figure_panel(
     label = "Ryc. 1.8",
-    title = "Dzienna temperatura przez pół roku",
+    title = "Wyniki testu w sześciu klasach",
     s08_view_figure(lc_segmented("cat6_view", NULL,
-        choices = c("Dzienne (surowe)" = "daily", "Miesięczne (agregat)" = "monthly")),
-      plots = list(daily = cat6_plot_gg("daily"), monthly = cat6_plot_gg("monthly")),
-      tables = list(daily = cat6_table_html("daily"), monthly = cat6_table_html("monthly")),
-      aria = "Temperatura dzienna albo średnie miesięczne.")
+        choices = c("Uczniowie (surowe)" = "students", "Klasy (agregat)" = "classes")),
+      plots = list(students = cat6_plot_gg("students"), classes = cat6_plot_gg("classes")),
+      tables = list(students = cat6_table_html("students"), classes = cat6_table_html("classes")),
+      aria = "Wyniki testu uczniów w sześciu klasach albo średnie klas.")
   ),
 
-  lc_p("W tabeli są 183 wiersze, ale wykres liniowy zdradza wyraźną ",
-    gloss("sezonowość"), ": średnia temperatura spada z 7.8 °C w październiku
-    do -4.2 °C w styczniu i wraca do 2.4 °C w marcu. Kolejne dni są do
-    siebie podobne. Korelacja temperatury z temperaturą dnia poprzedniego
-    wynosi 0.79, więc znając dzisiejszy pomiar, dobrze przewidzimy jutrzejszy.
-    Taką zależność obserwacji od poprzednich nazywamy ",
-    gloss("autokorelacja", "autokorelacją"), "."),
+  lc_p("Punkty układają się w sześć skupisk. Średni wynik klasy wynosi od ",
+    cat_classes_stats$class_min, " do ", cat_classes_stats$class_max,
+    " punktów, a przynależność do klasy odpowiada za ",
+    cat_classes_stats$share_between, " zmienności wyników. Uczniowie jednej
+    klasy mają tego samego nauczyciela, ten sam plan i tę samą salę, więc
+    są do siebie podobni. Znając wynik kilku osób z klasy, dość dobrze
+    przewidzimy wynik kolejnej."),
 
-  lc_p("Test, który traktuje 183 dni jak 183 niezależne obserwacje,
-    zakłada więcej informacji, niż jest w danych. Błąd standardowy wychodzi
-    za mały, przedziały ufności za wąskie, a p-wartości za małe, więc
-    łatwo o fałszywe odkrycie. Jednym wyjściem jest ",
-    gloss("agregacja", "agregacja"), " do większych jednostek. Po
-    przejściu na średnie miesięczne znika zależność w obrębie miesiąca,
-    ale zostaje tylko 6 obserwacji, a średnie z kolejnych miesięcy wciąż
-    układają się w gładką krzywą sezonową. Agregacja jest więc wyborem
-    z kosztem, a nie darmową naprawą. Drugim wyjściem są metody dla ",
-    gloss("szereg czasowy", "szeregów czasowych"), " i danych pogrupowanych,
-    które wykraczają poza ten kurs."),
+  lc_p("Uczniowie z nowym podręcznikiem uzyskali średnio ",
+    cat_classes_stats$mean_new, " punktu, pozostali ",
+    cat_classes_stats$mean_old, ". Test t, który traktuje ",
+    cat_classes_stats$n_students, " uczniów jak ", cat_classes_stats$n_students,
+    " niezależnych obserwacji, daje ", cat_classes_stats$p_students,
+    ". Zakłada on jednak więcej informacji, niż jest w danych: błąd standardowy
+    wychodzi za mały, przedziały ufności za wąskie, a p-wartość za mała,
+    więc łatwo o fałszywe odkrycie. Podręcznik przypisano klasom, a klas
+    jest sześć. Jednym wyjściem jest ", gloss("agregacja", "agregacja"),
+    " do poziomu, na którym obserwacje są niezależne. Po przejściu na
+    średnie klas zostaje sześć obserwacji, po trzy na podręcznik, i ten sam
+    test daje ", cat_classes_stats$p_classes, ". Agregacja jest więc wyborem
+    z kosztem, a nie darmową naprawą: usuwa zależność, ale zostawia bardzo
+    małą próbę. Drugim wyjściem są metody dla danych pogrupowanych, które
+    wykraczają poza ten kurs."),
 
   lc_note("Przykład", title = "Ten sam problem w danych satelitarnych",
     " sąsiednie piksele często mają podobną temperaturę, wilgotność czy NDVI.
       Obraz z milionem pikseli nie musi więc zawierać miliona niezależnych
-      informacji. Dodatkowo braki wywołane zachmurzeniem mają strukturę
-      przestrzenną i sezonową — usunięcie ich nie zawsze jest neutralne."
+      informacji."
   ),
 
   # --- Problem 7: Zła struktura ---
@@ -547,7 +487,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
   lc_p("Szczególnie częsty przypadek zależności powstaje wtedy, gdy wiersz
     tabeli nie odpowiada temu, o co pyta analiza. ",
     gloss("jednostka obserwacji", "Jednostką obserwacji"), " nazywamy
-    obiekt, o którym chcemy wnioskować: osobę, firmę, okręg szkolny, dzień.
+    obiekt, o którym chcemy wnioskować: osobę, firmę, okręg szkolny.
     Zła struktura danych oznacza, że wiersze opisują coś innego, najczęściej
     zdarzenia (wizyty, transakcje, wypowiedzi), a pytanie dotyczy osób
     albo obiektów, do których te zdarzenia należą."),
@@ -574,8 +514,8 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     83 wiersze kobiet z 45 wierszami mężczyzn, choć w rzeczywistości to
     20 kobiet i 10 mężczyzn. Test t na wizytach traktowałby każdą kolejną
     wizytę tej samej osoby jak nowego pacjenta i dawałby wynik pewniejszy,
-    niż uzasadniają dane. To ten sam brak niezależności co przy
-    temperaturze, tylko ukryty w strukturze tabeli."),
+    niż uzasadniają dane. To ten sam brak niezależności co w klasach
+    szkolnych, tylko ukryty w strukturze tabeli."),
 
   lc_p("Rozwiązaniem jest przekształcenie danych do właściwej jednostki
     obserwacji, na przykład policzenie średniego ciśnienia każdego
@@ -585,8 +525,8 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     z filmami Tarantino w rozdziale 5."),
 
   lc_note("Zasada", rule = TRUE,
-    "Przed analizą odpowiedz, co jest jednostką obserwacji: osoba, firma,
-    dzień czy zdarzenie. Wiersz w tabeli nie zawsze jest obserwacją."
+    "Przed analizą odpowiedz, co jest jednostką obserwacji: osoba, firma
+    czy zdarzenie. Wiersz w tabeli nie zawsze jest obserwacją."
   ),
 
   # --- Podsumowanie: lista kontrolna ---
@@ -635,13 +575,13 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
   lc_p("Kryteria naprawialne nie rekompensują krytycznych. Zbiór bez
     braków i błędów, ale z sześcioma obserwacjami albo z jedną wartością
     w kluczowej zmiennej, nadal nie odpowie na pytanie badawcze. W kolejnych
-    dziesięciu rozdziałach tę samą listę przyłożymy do konkretnych zbiorów
+    ośmiu rozdziałach tę samą listę przyłożymy do konkretnych zbiorów
     danych."),
 
   lc_chapter_next(
     num = "02",
-    title = "Zbiór bez krytycznych problemów",
-    lead = "Katalog sprawdzimy na dziesięciu zbiorach danych, zaczynając od wzorcowego.",
+    title = "Kryteria krytyczne i kryteria naprawialne",
+    lead = "Katalog sprawdzimy na ośmiu zbiorach danych, zaczynając od wzorcowego.",
     target_id = "ch2"
   )
 ))
