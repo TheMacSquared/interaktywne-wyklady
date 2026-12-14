@@ -13,7 +13,7 @@ const gate = (id, kind, ...children) => ({ id, label: [id], gate: kind, children
 
 // Drzewo Bananpolu: TOP = I ∩ (D ∪ S).
 const bananpol = gate("TOP", "and", leaf("I"), gate("M", "or", leaf("D"), leaf("S")));
-// Przykład 9.6: (Z ∪ B1) ∩ (Z ∪ B2), Z narysowane dwa razy.
+// Przykład 9.7: (Z ∪ B1) ∩ (Z ∪ B2), Z narysowane dwa razy.
 const channels = gate("ND", "and", gate("K1", "or", leaf("Z1", "Z"), leaf("B1")), gate("K2", "or", leaf("Z2", "Z"), leaf("B2")));
 
 test("evalTree: TOP zapalają dokładnie trzy z ośmiu kombinacji", () => {
@@ -28,14 +28,14 @@ test("probTree: rachunek bramka po bramce jak risk_fta_top()", () => {
   const p = U.probTree(bananpol, { I: 0.005, D: 0.05, S: 0.08 });
   near(p.M, 0.126, 1e-12);
   near(p.TOP, 0.00063, 1e-12);
-  // Powtórzony liść liczony naiwnie: 0.118² (przykład 9.6a).
+  // Powtórzony liść liczony naiwnie: 0.118² (przykład 9.7a).
   near(U.probTree(channels, { Z: 0.02, B1: 0.1, B2: 0.1 }).ND, 0.013924, 1e-9);
 });
 
 test("cutSets i probCuts: minimalne przekroje i wynik dokładny", () => {
   assert.deepEqual(U.cutSets(bananpol), [["D", "I"], ["I", "S"]]);
   near(U.probCuts(U.cutSets(bananpol), { I: 0.005, D: 0.05, S: 0.08 }), 0.00063, 1e-12);
-  // Pochłanianie: (Z ∪ B1) ∩ (Z ∪ B2) = Z ∪ (B1 ∩ B2); P = 0.0298 (przykład 9.6b).
+  // Pochłanianie: (Z ∪ B1) ∩ (Z ∪ B2) = Z ∪ (B1 ∩ B2); P = 0.0298 (przykład 9.7b).
   assert.deepEqual(U.cutSets(channels), [["Z"], ["B1", "B2"]]);
   near(U.probCuts(U.cutSets(channels), { Z: 0.02, B1: 0.1, B2: 0.1 }), 0.0298, 1e-12);
   assert.deepEqual(U.events(channels), ["Z", "B1", "B2"]);

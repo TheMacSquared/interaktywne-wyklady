@@ -181,7 +181,7 @@ f9p_9_ui <- f9p_scene_ui("P9", "piaskownica", "Parametry małego drzewa", "param
   lc_caption("Siatka ma zawsze 10 000 kratek: jedna kratka to jeden magazyno-rok. Kratki z zapłonem są w kolorze kurkumy, z nieopanowanym pożarem w kolorze akcentu."))
 
 # ============================================================================
-# P14 — WSPÓLNA PRZYCZYNA (przykład 9.7)
+# P14 — WSPÓLNA PRZYCZYNA (przykład 9.8)
 # ============================================================================
 
 f9p14_top <- function(...) f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and", f9p_leaf("I", "Zapłon"), ...)
@@ -193,7 +193,7 @@ f9p14_trees <- list(
   par = f9p14_top(f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or", f9p14_c,
     f9p_gate("G", c("Obie bariery", "lokalnie"), "and", f9p14_d0, f9p14_s0))))
 f9p14_p <- c(I = "0.005", C = "q", D0 = "0.05", S0 = "0.08")
-# Liczby przykładu 9.7 przy q = 0.01.
+# Liczby przykładu 9.8 przy q = 0.01.
 f9p14_q <- 0.01
 f9p14_chain <- f9p_pi * (f9p14_q + (1 - f9p14_q) * f9p_or)                  # 0.000674
 f9p14_par <- f9p_pi * (f9p14_q + (1 - f9p14_q) * risk_gate_and(c(f9p_d, f9p_s)))  # 0.0000698
