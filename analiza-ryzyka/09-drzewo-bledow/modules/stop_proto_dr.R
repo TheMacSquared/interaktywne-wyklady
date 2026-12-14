@@ -51,7 +51,40 @@ f9p_grid_svg <- function(n_init, n_top, cell = 3, aria = NULL) {
     paste(sprintf('<path class="f9p-grid-line" d="M%g,1 V%d M1,%g H%d"/>', 1 + (1:9) * 10 * cell, side + 1, 1 + (1:9) * 10 * cell, side + 1), collapse = ""),
     rects(idx[idx >= n_top], "f9p-grid-init"), rects(idx[idx < n_top], "f9p-grid-top"))
 }
+# Przybliżenie: siatka 10 000 w miniaturze z ramką wokół kratek z zapłonem,
+# obok te same kratki powiększone (10 × 5), nieopanowane wyróżnione.
+f9p_zoom_svg <- function(n_init = 50, n_top = 6) {
+  mc <- 1.8; mx <- 1; my <- 34; ms <- 100 * mc
+  zc <- 26; zx <- 250; zy <- 34; zcols <- 10; zrows <- ceiling(n_init / zcols)
+  i <- seq_len(n_init) - 1L
+  mini <- paste0(
+    sprintf('<rect class="f9p-grid-bg" x="%g" y="%g" width="%g" height="%g"/>', mx, my, ms, ms),
+    paste(sprintf('<rect class="%s" x="%g" y="%g" width="%g" height="%g"/>', ifelse(i < n_top, "f9p-grid-top", "f9p-grid-init"),
+      mx + (i %% 10) * mc, my + (i %/% 10) * mc, mc, mc), collapse = ""))
+  bx <- mx - 2; by <- my - 2; bw <- 10 * mc + 4; bh <- zrows * mc + 4
+  box <- sprintf('<rect class="f9p-zoom-box" x="%g" y="%g" width="%g" height="%g"/>', bx, by, bw, bh)
+  zw <- zcols * zc; zh <- zrows * zc
+  links <- sprintf('<path class="f9p-zoom-link" d="M%g,%g L%g,%g M%g,%g L%g,%g"/>',
+    bx + bw, by, zx, zy, bx + bw, by + bh, zx, zy + zh)
+  big <- paste(sprintf('<rect class="%s" x="%g" y="%g" width="%g" height="%g" rx="2"/>', ifelse(i < n_top, "f9p-grid-top", "f9p-grid-init"),
+    zx + (i %% zcols) * zc + 1.5, zy + (i %/% zcols) * zc + 1.5, zc - 3, zc - 3), collapse = "")
+  frame <- sprintf('<rect class="f9p-zoom-box" x="%g" y="%g" width="%g" height="%g"/>', zx - 2, zy - 2, zw + 4, zh + 4)
+  ly <- zy + zh + 30
+  legend <- paste0(
+    sprintf('<rect class="f9p-grid-top" x="%g" y="%g" width="14" height="14" rx="2"/><text class="f9p-zoom-lab f9p-mono" x="%g" y="%g">nieopanowany pożar: %d</text>', zx, ly - 11, zx + 22, ly, n_top),
+    sprintf('<rect class="f9p-grid-init" x="%g" y="%g" width="14" height="14" rx="2"/><text class="f9p-zoom-lab f9p-mono" x="%g" y="%g">zapłon opanowany: %d</text>', zx, ly + 13, zx + 22, ly + 24, n_init - n_top))
+  heads <- paste0(
+    sprintf('<text class="f9p-zoom-head" x="%g" y="20" text-anchor="middle">10 000 magazyno-lat</text>', mx + ms / 2),
+    sprintf('<text class="f9p-zoom-head" x="%g" y="20" text-anchor="middle">%d magazyno-lat z zapłonem</text>', zx + zw / 2, n_init))
+  f9p_svg(zx + zw + 4, max(my + ms + 4, ly + 34),
+    sprintf("Przybliżenie siatki 10 000 magazyno-lat: %d kratek z zapłonem, z nich %d z nieopanowanym pożarem i %d z pożarem opanowanym.", n_init, n_top, n_init - n_top),
+    heads, mini, box, links, frame, big, legend)
+}
 f9p_grid_css <- tags$style(HTML("
+  .f9p-zoom-box { fill: none; stroke: var(--upwr-ink); stroke-width: 1.2; }
+  .f9p-zoom-link { fill: none; stroke: var(--upwr-ink-subtle); stroke-width: 1; stroke-dasharray: 4 3; }
+  .f9p-zoom-head { font-size: 14px; font-weight: 600; }
+  .f9p-zoom-lab { font-size: 13px; font-family: var(--upwr-mono) !important; }
   .f9p-grid-bg { fill: var(--upwr-surface-sunken); stroke: var(--upwr-rule); stroke-width: 1; }
   .f9p-grid-line { stroke: var(--upwr-rule); stroke-width: .6; fill: none; }
   .f9p-grid-init { fill: var(--upwr-cat-kurkuma); }
@@ -68,7 +101,10 @@ f9p_8_ui <- tagList(f9p_grid_css, f9p_tree_ui("P8", "pojęcie", "Liczby wchodzą
   f9p_frame("Skala", "Kratka to jeden magazyno-rok. Zapłon zdarza się w 50 z 10 000, a bariery zawodzą w 12.6% z nich.",
     f9p_view(p = f9p_p_bananpol, values = c(M = "0.126", TOP = "0.00063"), grow = 2),
     f9p_view(svg = f9p_grid_svg(50, 6), title = "10 000 magazyno-lat", note = "50 z zapłonem, około 6 nieopanowanych"),
-    read = "50 · 0.126 = 6.3 na 10 000 magazyno-lat")
+    read = "50 · 0.126 = 6.3 na 10 000 magazyno-lat"),
+  f9p_frame("Przybliżenie", "Te same 10 000 kratek, ale powiększone tylko te z zapłonem. Wśród 50 magazyno-lat z ogniem bariery zawodzą w około 6, w pozostałych 44 pożar zostaje opanowany.",
+    f9p_view(svg = f9p_zoom_svg(50, 6)),
+    read = "50 z zapłonem: 6 nieopanowanych, 44 opanowanych")
 )))
 
 # ============================================================================
