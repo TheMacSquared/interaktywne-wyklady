@@ -108,7 +108,7 @@ f9p_8_ui <- tagList(f9p_grid_css, f9p_tree_ui("P8", "pojęcie", "Liczby wchodzą
 )))
 
 # ============================================================================
-# P20 — DWA ŹRÓDŁA ZAPŁONU (cztery przekroje przed tabelą 2^m − 1)
+# P20 — ILE SKŁADNIKÓW MA P(TOP)? (trzy drzewa i ich wzory włączeń i wyłączeń)
 # ============================================================================
 
 f9p_tree_dwa_zaplony <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
@@ -119,12 +119,65 @@ f9p_tree_dwa_zaplony <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w rok
     f9p_leaf("D", c("Czujka", "milczy")),
     f9p_leaf("S", c("Instalacja", "nie gasi")), short = "D ∪ S"))
 
-f9p_20_ui <- f9p_tree_ui("P20", "przypadek", "Dwa źródła zapłonu", nav = "none",
-  trees = list(main = f9p_tree_dwa_zaplony), list(
-  f9p_frame("Drzewo", "Zapłon przestaje być liściem: staje się bramką OR z dwoma źródłami. Bariery zostają te same, więc każde źródło łączy się z każdą barierą.",
-    f9p_view(p = c(I1 = "0.005", I2 = "0.003", D = "0.05", S = "0.08")),
-    read = "K₁ = {I₁, D}; K₂ = {I₁, S}; K₃ = {I₂, D}; K₄ = {I₂, S}")
-))
+f9p_tree_trzy_zaplony <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
+  f9p_gate("Z", c("Zapłon"), "or",
+    f9p_leaf("I1", c("Zwarcie", "w instalacji"), sym = "I₁"),
+    f9p_leaf("I2", c("Iskra przy", "ładowaniu wózka"), sym = "I₂"),
+    f9p_leaf("I3", c("Prace", "spawalnicze"), sym = "I₃"), short = "I₁ ∪ I₂ ∪ I₃"),
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_leaf("D", c("Czujka", "milczy")),
+    f9p_leaf("T", c("Sygnał", "nie dociera")),
+    f9p_leaf("S", c("Instalacja", "nie gasi")), short = "D ∪ T ∪ S"))
+
+# Wzór jako rysunek: wiersze (tekst, liczba składników w wierszu).
+f9p_formula_svg <- function(rows, aria, w = 640, lh = 34) {
+  h <- length(rows) * lh + 10
+  txt <- vapply(seq_along(rows), function(i) {
+    r <- rows[[i]]; y <- i * lh
+    paste0(sprintf('<text class="f9p-fx" x="%d" y="%d">%s</text>', if (i == 1) 0 else 96, y, htmltools::htmlEscape(r[1])),
+      if (length(r) > 1) sprintf('<text class="f9p-fx-n f9p-mono" x="%d" y="%d" text-anchor="end">%s</text>', w, y, r[2]) else "")
+  }, "")
+  f9p_svg(w, h, aria, txt)
+}
+f9p_fx_css <- tags$style(HTML("
+  .f9p-fx { font-family: 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif !important; font-size: 21px; font-style: italic; }
+  .f9p-fx-n { font-size: 14px; fill: var(--upwr-ink-subtle) !important; }
+  [data-proto=P20] .f9p-cell { flex-basis: 100%; }
+"))
+
+f9p20_fx1 <- f9p_formula_svg(list(
+  c("P(TOP) = P(K₁) + P(K₂)", "2"),
+  c("− P(K₁ ∩ K₂)", "1")), "Wzór: P(TOP) równa się P(K1) plus P(K2) minus P(K1 i K2); 3 składniki.")
+f9p20_fx2 <- f9p_formula_svg(list(
+  c("P(TOP) = P(K₁) + P(K₂) + P(K₃) + P(K₄)", "4"),
+  c("− P(K₁ ∩ K₂) − P(K₁ ∩ K₃) − P(K₁ ∩ K₄)", ""),
+  c("− P(K₂ ∩ K₃) − P(K₂ ∩ K₄) − P(K₃ ∩ K₄)", "6"),
+  c("+ P(K₁ ∩ K₂ ∩ K₃) + P(K₁ ∩ K₂ ∩ K₄)", ""),
+  c("+ P(K₁ ∩ K₃ ∩ K₄) + P(K₂ ∩ K₃ ∩ K₄)", "4"),
+  c("− P(K₁ ∩ K₂ ∩ K₃ ∩ K₄)", "1")), "Wzór włączeń i wyłączeń dla czterech przekrojów: 15 składników.")
+f9p20_fx3 <- f9p_formula_svg(list(
+  c("P(TOP) = P(K₁) + P(K₂) + … + P(K₉)", "9"),
+  c("− P(K₁ ∩ K₂) − P(K₁ ∩ K₃) − … − P(K₈ ∩ K₉)", "36"),
+  c("+ P(K₁ ∩ K₂ ∩ K₃) + … + P(K₇ ∩ K₈ ∩ K₉)", "84"),
+  c("− … (części wspólne czwórek)", "126"),
+  c("+ … (części wspólne piątek)", "126"),
+  c("− … (szóstek)", "84"),
+  c("+ … (siódemek)", "36"),
+  c("− … (ósemek)", "9"),
+  c("+ P(K₁ ∩ K₂ ∩ … ∩ K₉)", "1")), "Wzór włączeń i wyłączeń dla dziewięciu przekrojów: 511 składników, pokazane tylko początki wierszy.")
+
+f9p_20_ui <- tagList(f9p_fx_css, f9p_tree_ui("P20", "przypadek", "Ile składników ma P(TOP)?",
+  trees = list(main = f9p_tree_bananpol, mid = f9p_tree_dwa_zaplony, big = f9p_tree_trzy_zaplony), list(
+  f9p_frame("Drzewo Bananpolu", "Dwa przekroje, oba z zapłonem. Wzór ma trzy składniki: oba przekroje i ich część wspólną. Liczba po prawej mówi, ile składników ma wiersz.",
+    f9p_view(p = f9p_p_bananpol), f9p_view(svg = f9p20_fx1),
+    read = "K₁ = {I, D}; K₂ = {I, S}; 3 składniki"),
+  f9p_frame("Dwa źródła zapłonu", "Drugie źródło zapłonu podwaja liczbę przekrojów, bo każde źródło łączy się z każdą barierą. Wzór potrzebuje części wspólnej każdej pary, każdej trójki i całej czwórki.",
+    f9p_view(tree = "mid", p = c(I1 = "0.005", I2 = "0.003", D = "0.05", S = "0.08")), f9p_view(svg = f9p20_fx2),
+    read = "K₁ = {I₁, D}; K₂ = {I₁, S}; K₃ = {I₂, D}; K₄ = {I₂, S}; 15 składników"),
+  f9p_frame("Trzy źródła, trzy bariery", "Trzecie źródło (prace spawalnicze) i trzecie ogniwo ochrony (sygnał z czujki do instalacji) dają 3 · 3 = 9 przekrojów. Z każdego wiersza wzoru widać tylko początek.",
+    f9p_view(tree = "big", p = c(I1 = "0.005", I2 = "0.003", I3 = "0.002", D = "0.05", T = "0.02", S = "0.08")), f9p_view(svg = f9p20_fx3),
+    read = "9 przekrojów; 511 składników")
+)))
 
 # ============================================================================
 # P6B — OSIEM KOMBINACJI LIŚCI

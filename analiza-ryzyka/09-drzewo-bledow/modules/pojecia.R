@@ -44,8 +44,8 @@ fta_formula_names <- c(
   "9.3"  = "Dualność bramek i układów",
   "9.4"  = "P(TOP) drzewa Bananpolu",
   "9.5"  = "TOP jako suma przekrojów",
-  "9.6"  = "P(TOP) z przekrojów",
-  "9.7"  = "Oszacowania bramki OR",
+  "9.6"  = "P(TOP) z przekrojów: włączenia i wyłączenia",
+  "9.7"  = "Przybliżenie rzadkich zdarzeń i oszacowania",
   "9.8"  = "Drzewo ze wspólną przyczyną",
   "9.9"  = "Istotność Birnbauma",
   "9.10" = "Istotność krytyczna"
