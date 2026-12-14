@@ -2,9 +2,7 @@
 #
 #   f9p_1_ui  — P1  scena (kadry SVG z R): protokół po pożarze czytany od końca
 #   f9p_2_ui  — P2  pojęcie (kadry HTML z R): cztery składniki zdarzenia szczytowego
-#   f9p_4a_ui — P4A scena „lancuch” (proto_sc.js): budzik przed egzaminem
-#   f9p_4b_ui — P4B ta sama scena na instalacji gaśniczej Bananpolu
-#   f9p_5_ui  — P5  piaskownica „konstruktor”: bramka, wejścia, klikane liście
+#   f9p_4b_ui — P4B scena „lancuch” (proto_sc.js): łańcuch i zapas na instalacji gaśniczej Bananpolu
 #   f9p_6a_ui — P6A piaskownica „stany”: klikane drzewo i tabela ośmiu kombinacji
 #   f9p_9_ui  — P9  piaskownica „parametry”: suwaki, liczby na drzewie, siatka 10 000
 #   f9p_14_ui — P14 piaskownica: drzewo ze wspólną przyczyną + rycina lcSF f9_wspolna
@@ -46,10 +44,10 @@ f9p1_svg <- function(step) {
 }
 
 f9p1_frames <- list(
-  list(name = "Skutek", text = "Protokół po pożarze zaczyna się od końca: hala spłonęła. Pytanie nie brzmi „co się zapaliło”, tylko „co musiało się stać, żeby do tego doszło”."),
+  list(name = "Skutek", text = "Kierownik magazynu Bananpolu czyta protokół po pożarze hali innej firmy z branży. Protokół zaczyna się od końca: hala spłonęła. Pytanie nie brzmi „co się zapaliło”, tylko „co musiało się stać, żeby do tego doszło”."),
   list(name = "Krok wstecz", text = "Był ogień i nikt go nie zatrzymał. Sam zapłon to jeszcze nie spalona hala: potrzebne było jedno i drugie."),
   list(name = "Jeszcze krok", text = "Dlaczego nikt nie zatrzymał ognia? Czujka dymu nie wysłała sygnału, więc tryskacze nie ruszyły."),
-  list(name = "Inna noc", text = "Drugi protokół, rok wcześniej. Czujka zadziałała, ale zawór instalacji został zamknięty po przeglądzie. Skutek ten sam."),
+  list(name = "Inna noc", text = "Drugi protokół z tej samej teczki: rok wcześniej, inny magazyn. Czujka zadziałała, ale zawór instalacji został zamknięty po przeglądzie. Skutek ten sam."),
   list(name = "Dwa protokoły", text = "Zapłon był w obu protokołach. Bariera za każdym razem zawiodła inna, i jedna wystarczyła.",
     read = "hala spłonęła ← zapłon oraz (czujka albo zawór)")
 )
@@ -59,6 +57,14 @@ f9p1_css <- tags$style(HTML("
 f9p_1_ui <- tagList(f9p1_css,
   f9p_frames_ui("P1", "scena", "Protokół po pożarze", f9p1_frames, f9p1_svg))
 
+# Panel otwierający rozdział 1: sama kartka „Hala spłonęła” jako obraz statyczny,
+# żeby wprowadzenie miało co pokazać. Ten sam kadr otwiera potem scenę.
+f9p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Protokół po pożarze, strona 1", width_mode = "wide",
+  f9p_css, f9p1_css,
+  f9p_svg(800, 90, "Protokół po pożarze: hala spłonęła.",
+    f9p1_card(250, 14, 300, "Hala spłonęła", "protokół nr 1 · godz. 03:40", "f9p1-top")),
+  lc_caption("Na biurku kierownika magazynu Bananpolu leży protokół po pożarze cudzej hali. Co musiało się stać, żeby do tego doszło?"))
+
 # ============================================================================
 # P2 — CZTERY SKŁADNIKI ZDARZENIA SZCZYTOWEGO (przykład 9.1)
 # ============================================================================
@@ -66,7 +72,7 @@ f9p_1_ui <- tagList(f9p1_css,
 f9p2_parts <- list(
   list(key = "stan", label = "Stan", text = "Temperatura przekracza próg"),
   list(key = "granice", label = "Granice systemu", text = "w komorze dojrzewalni nr 2"),
-  list(key = "kryterium", label = "Kryterium", text = "18 °C przez ponad 2 godziny"),
+  list(key = "kryterium", label = "Kryterium", text = "14.5 °C przez ponad 2 godziny"),
   list(key = "horyzont", label = "Horyzont", text = "co najmniej raz w roku eksploatacji")
 )
 # Kadr k: zdanie złożone z k pierwszych składników; pozostałe to puste pola.
@@ -109,48 +115,21 @@ f9p_2_ui <- tagList(f9p2_css,
   f9p_frames_ui("P2", "pojęcie", "Od „awarii chłodni” do zdarzenia szczytowego", f9p2_frames, function(i) f9p2_stage(i - 1)))
 
 # ============================================================================
-# P4A, P4B — SCENA „ŁAŃCUCH A ZAPAS”
+# P4B — SCENA „ŁAŃCUCH A ZAPAS”
 # ============================================================================
 
 f9p4_ui <- function(num, title, worlds, hint) {
   f9p_scene_ui(num, "scena", title, "lancuch", list(worlds = worlds),
     f9p_out("stage"), lc_caption(hint))
 }
-f9p_4a_ui <- f9p4_ui("P4A", "Jutro egzamin o ósmej", hint = "Kliknij element, żeby go zepsuć albo naprawić.", worlds = list(
-  list(title = "Jeden budzik w telefonie", type = "chain", start = "wieczór", end_ok = "dzwoni 6:30", end_bad = "cisza",
-    parts = list(list(name = "Bateria", ok = "naładowana", bad = "rozładowana"), list(name = "Dźwięk", ok = "włączony", bad = "wyciszony")),
-    ok = "Budzik dzwoni. Wstajesz na egzamin.", bad = "Budzik milczy. Zaspałeś.", count = "Zaspałeś"),
-  list(title = "Telefon i budzik na szafce", type = "par", start = "wieczór", end_ok = "dzwoni 6:30", end_bad = "cisza",
-    parts = list(list(name = "Telefon", ok = "zadzwoni", bad = "milczy"), list(name = "Budzik", ok = "zadzwoni", bad = "stanął")),
-    ok = "Coś dzwoni. Wstajesz na egzamin.", bad = "Oba milczą. Zaspałeś.", count = "Zaspałeś")
-))
-f9p_4b_ui <- f9p4_ui("P4B", "Ta sama para urządzeń, dwie instalacje", hint = "Kliknij element, żeby go zepsuć albo naprawić.", worlds = list(
-  list(title = "Łańcuch: czujka uruchamia tłumienie", type = "chain", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
+f9p_4b_ui <- f9p4_ui("P4B", "Te same usterki, dwie instalacje gaśnicze", hint = "Kliknij element, żeby go zepsuć albo naprawić. Cztery etykiety pod schematem to cztery układy usterek: bez usterek, zepsuty pierwszy element, zepsuty drugi, oba naraz; czerwone kończą się pożarem.", worlds = list(
+  list(title = "Łańcuch: detekcja uruchamia tłumienie", type = "chain", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
     parts = list(list(name = "Detekcja", ok = "wykrywa", bad = "milczy"), list(name = "Tłumienie", ok = "gasi", bad = "nie rusza")),
     ok = "Sygnał dociera, instalacja gasi ogień.", bad = "Łańcuch przerwany. Ogień wymyka się spod kontroli.", count = "Pożar"),
   list(title = "Dwie samodzielne instalacje", type = "par", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
     parts = list(list(name = "Instalacja A", ok = "gasi", bad = "zawodzi"), list(name = "Instalacja B", ok = "gasi", bad = "zawodzi")),
     ok = "Co najmniej jedna instalacja gasi ogień.", bad = "Zawiodły obie. Ogień wymyka się spod kontroli.", count = "Pożar")
 ))
-
-# ============================================================================
-# P5 — KONSTRUKTOR BRAMKI
-# ============================================================================
-
-f9p_5_ui <- f9p_scene_ui("P5", "piaskownica", "Utrata kontroli nad zapłonem", "konstruktor",
-  list(label = c("Utrata kontroli", "nad zapłonem"),
-    causes = list(list(id = "D", label = c("Brak", "detekcji")), list(id = "S", label = c("Brak", "tłumienia")),
-      list(id = "Z", label = c("Utrata", "zasilania"))),
-    chosen = c("D", "S"), gate = "or"),
-  lc_toolbar(
-    f9p_seg("gate", "Logika", c("Wystarczy jedna przyczyna — OR" = "or", "Potrzebna kombinacja — AND" = "and")),
-    lc_group("Przyczyny", tags$div(class = "lc-seg f9p-seg", role = "group", `aria-label` = "Przyczyny",
-      lapply(list(c("D", "Brak detekcji"), c("S", "Brak tłumienia"), c("Z", "Utrata zasilania")), function(ch)
-        tags$button(type = "button", `data-f9p` = "cause", `data-value` = ch[1],
-          `aria-pressed` = if (ch[1] %in% c("D", "S")) "true" else "false", ch[2])))),
-    f9p_button("clear", "Zgaś wszystko")),
-  f9p_out("stage"), f9p_out("body"),
-  lc_caption("Kliknij koło, żeby zdarzenie zaszło. Konstruktor nie ocenia, która bramka jest właściwa; pokazuje, co wybrana bramka znaczy."))
 
 # ============================================================================
 # P6A — DRZEWO BANANPOLU I TABELA STANÓW
@@ -206,9 +185,9 @@ f9p_14_ui <- f9p_tree_ui("P14", "piaskownica", "Wspólna przyczyna jako most", n
     control = list(lc_sf_slider("f9p14_q", "q = P(C | I)", 0, .2, f9p14_q, .005)),
     toolbar = lc_readouts(f9p_read("chain", "Łańcuch z C", upwr_secondary), f9p_read("par", "Dwie bariery z C", unname(upwr_cat["niebo"])),
       f9p_read("floor", "Sam przekrój {I, C}", upwr_accent)),
-    ratio = "2.4/1", max_height = "320px", legend = TRUE,
+    ratio = "3.4/1", max_height = "230px", legend = TRUE,
     config = list(pi = f9p_pi, d = f9p_d, s = f9p_s),
-    after = lc_caption("Własne, stałe parametry: P(I) = 0.005, d₀ = 0.05, s₀ = 0.08. Przerywane linie to wyniki bez wspólnej przyczyny. Żadna poprawa urządzeń nie sprowadzi wyniku poniżej linii samego przekroju {I, C}.")))
+    after = lc_caption("Własne, stałe parametry: P(I) = 0.005, d₀ = 0.05, s₀ = 0.08. Przerywane linie to wyniki bez wspólnej przyczyny. Żadna poprawa urządzeń nie sprowadzi wyniku poniżej samego przekroju {I, C}, czyli P(I) · q.")))
 
 # Style scen tej grupy (dołączane raz, przy pierwszym panelu grupy).
 f9p_sc_css <- tags$style(HTML("
@@ -241,4 +220,4 @@ f9p_sc_css <- tags$style(HTML("
   .f9p-grid-init { fill: var(--upwr-cat-kurkuma); }
   .f9p-grid-top { fill: var(--upwr-accent); }
 "))
-f9p_4a_ui <- tagList(f9p_sc_css, f9p_4a_ui)
+f9p_4b_ui <- tagList(f9p_sc_css, f9p_4b_ui)

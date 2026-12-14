@@ -23,14 +23,15 @@ testthat::test_that("wykład 09: prototypy punktów stop są wpięte i działaj�
     )
   }, args = list(path = file.path(risk_root, "09-drzewo-bledow")), show = FALSE)
 
-  expected <- c("P1", "P2", "P3", "P4A", "P4B", "P5", "P6A", "P6B", "P7", "P8", "P9", "P10", "P11A", "P11B",
-    "P12", "P13", "P14", "P15", "P16A", "P16B", "P17", "P18", "P19A", "P19B")
+  # Stan po decyzjach z 2026-12-14: 18 przyjętych punktów stop (P6 w dwóch panelach), bez P5 i wariantów odrzuconych.
+  expected <- c("P1", "P2", "P3", "P4B", "P6A", "P6B", "P7", "P8", "P9", "P10", "P11A",
+    "P12", "P13", "P14", "P15", "P16A", "P17", "P18", "P19A")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
 
-  # Sceny: kadry z R (P1, P2), drzewa (11, w tym P14 z ryciną), dwa światy (P4A, P4B) i trzy piaskownice.
-  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 2), rep("drzewo", 11), rep("lancuch", 2),
-    "konstruktor", "stany", "parametry")))
+  # Sceny: kadry z R (P1, P2), drzewa (10, w tym P14 z ryciną), dwa światy (P4B) i dwie piaskownice.
+  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 2), rep("drzewo", 10), "lancuch",
+    "stany", "parametry")))
   for (cfg in res$configs[res$scenes == "kadry"]) {
     testthat::expect_gte(length(cfg$frames), 3L)
     for (fr in cfg$frames) testthat::expect_true(nzchar(fr$svg))
@@ -43,21 +44,20 @@ testthat::test_that("wykład 09: prototypy punktów stop są wpięte i działaj�
       for (p in fr$panels) testthat::expect_true(!is.null(p$svg) || p$tree %in% names(cfg$trees))
     }
   }
-  testthat::expect_setequal(res$figs, c("f9_suma", "f9_powtorzenie", "f9_wspolna", "f9_ranking", "f9_pole", "f9_przedzial",
-    # Cztery główne ryciny wykładu (dawniej wykresy i odczyty z serwera): modules/wykresy.js.
-    "f9m_tree", "f9m_repeat", "f9m_common", "f9m_rank"))
+  testthat::expect_setequal(res$figs, c("f9_suma", "f9_powtorzenie", "f9_wspolna", "f9_ranking", "f9_przedzial"))
+  # Dawne ryciny f9m_* (modules/wykresy.js) zastąpiły punkty stop; żadna nie stoi już na stronie.
   testthat::expect_equal(anyDuplicated(res$ids), 0L)
 
-  # Liczby na obrazach zgadzają się z przykładami 9.3, 9.6, 9.7 i 9.9.
+  # Liczby na obrazach zgadzają się z przykładami 9.3, 9.6 (wentylatory i rozdzielnica z wykładu 8), 9.7 i 9.9.
   testthat::expect_equal(unname(res$numbers["or"]), 0.126)
   testthat::expect_equal(unname(res$numbers["top"]), 0.00063)
-  testthat::expect_equal(round(unname(res$numbers["wrong"]), 4), 0.0139)
-  testthat::expect_equal(unname(res$numbers["right"]), 0.0298)
+  testthat::expect_equal(round(unname(res$numbers["wrong"]), 5), 0.00531)
+  testthat::expect_equal(round(unname(res$numbers["right"]), 5), 0.01396)
   testthat::expect_equal(round(unname(res$numbers["valve"]), 6), 0.000717)
   testthat::expect_equal(round(unname(res$numbers["chain"]), 6), 0.000674)
   testthat::expect_equal(round(unname(res$numbers["par"]), 7), 0.0000698)
 
-  for (s in c("lcF9", "window.lcSF", "echarts/6.1.0/echarts.min.js", "f9_wspolna", "f9_ranking", "konstruktor", "lancuch")) {
+  for (s in c("lcF9", "window.lcSF", "echarts/6.1.0/echarts.min.js", "f9_wspolna", "f9_ranking", "lancuch")) {
     testthat::expect_true(grepl(s, res$head, fixed = TRUE), info = s)
   }
 })

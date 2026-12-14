@@ -28,7 +28,12 @@ f9p_top <- risk_fta_top(f9p_pi, f9p_d, f9p_s)  # 0.00063
 
 # Panel prototypu: złota plakietka „Prototyp P4 · piaskownica”. Po akceptacji
 # proto = FALSE daje zwykłą figurę z etykietą rodzaju.
-f9p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = TRUE) {
+# Punkty stop przyjęte (KOLEJKA-ZATWIERDZANIA.md, „Decyzje”). Odrzucone warianty
+# (P4A, P5, P11B, P16B, P19B) są usunięte z plików grup.
+f9p_accepted <- c("P1", "P2", "P3", "P4B", "P6A", "P6B", "P7", "P8", "P9", "P10",
+  "P11A", "P12", "P13", "P14", "P15", "P16A", "P17", "P18", "P19A")
+
+f9p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = !(num %in% f9p_accepted)) {
   body <- tags$div(`data-proto` = num, ...)
   if (!proto) return(figure_panel(label = kind, title = title, width_mode = width_mode, body))
   figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,
@@ -105,6 +110,33 @@ f9p_css <- tags$style(HTML("
 f9p_svg <- function(w, h, aria, ...) {
   HTML(paste0(sprintf('<svg class="f9p-svg" style="max-width:%dpx" viewBox="0 0 %d %d" role="img" aria-label="%s">', w, w, h, aria),
     paste(unlist(list(...)), collapse = ""), "</svg>"))
+}
+
+# Ponumerowane karty (panele „Dwa minimalne przekroje”, „Dwie reguły porządkowania”,
+# „Pięć pytań przeglądu”, „Pięć reguł”). cards: lista c(nagłówek, hasło, przykład);
+# dwie karty w rzędzie, numer obok tekstu (wzór: s8p_cards_svg z wykładu 08).
+f9p_cards_svg <- function(cards, aria) {
+  n <- length(cards)
+  txt <- function(x, y, text, size, cls = NULL, weight = NULL) sprintf('<text x="%g" y="%g" font-size="%g"%s%s>%s</text>',
+    x, y, size, if (!is.null(cls)) sprintf(' class="%s"', cls) else "",
+    if (!is.null(weight)) sprintf(' font-weight="%s"', weight) else "", text)
+  f9p_svg(800, 12 + ceiling(n / 2) * 146 - 4, aria,
+    paste(vapply(seq_len(n), function(i) {
+      x <- 20 + ((i - 1) %% 2) * 390; y <- 12 + ((i - 1) %/% 2) * 146; k <- cards[[i]]
+      paste0(
+        sprintf('<rect class="f9p-paper" x="%g" y="%g" width="370" height="130" rx="8"/>', x, y),
+        sprintf('<circle cx="%g" cy="%g" r="19" fill="var(--upwr-accent)"/>', x + 40, y + 42),
+        sprintf('<text x="%g" y="%g" font-size="19" font-weight="700" text-anchor="middle" style="fill:#fff">%d</text>', x + 40, y + 49, i),
+        txt(x + 76, y + 38, k[[1]], 19, weight = 700),
+        txt(x + 76, y + 66, k[[2]], 15.5),
+        sprintf('<line class="f9p-line" x1="%g" x2="%g" y1="%g" y2="%g" style="stroke-width:1"/>', x + 76, x + 346, y + 84, y + 84),
+        txt(x + 76, y + 108, k[[3]], 13.5, "f9p-subtle"))
+    }, character(1)), collapse = ""))
+}
+# Panel kart: zwykła figura z etykietą „Do zapamiętania”.
+f9p_cards_ui <- function(title, cards, caption = NULL) {
+  figure_panel(label = "Do zapamiętania", title = title, width_mode = "wide", f9p_css,
+    f9p_cards_svg(cards, title), if (!is.null(caption)) lc_caption(caption))
 }
 
 # Liczba z kropką dziesiętną, bez końcowych zer (do tekstów i SVG).

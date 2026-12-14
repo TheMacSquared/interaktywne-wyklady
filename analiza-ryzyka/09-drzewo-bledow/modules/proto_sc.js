@@ -1,8 +1,7 @@
 // Prototypy punktów stop wykładu 09, grupa „sc”: sceny interaktywne i rycina P14.
 // Kontenery w R: stop_proto_sc.R (f9p_scene_ui, lc_sf_figure).
 //
-//   lancuch     — P4A/P4B: dwa światy obok siebie (łańcuch i zapas), klikane elementy
-//   konstruktor — P5: bramka OR/AND, wybór wejść, klikane liście
+//   lancuch     — P4B: dwa światy obok siebie (łańcuch i zapas), klikane elementy
 //   stany       — P6A: klikane drzewo Bananpolu i tabela ośmiu kombinacji
 //   parametry   — P9: suwaki, liczby na drzewie, siatka 10 000 magazyno-lat
 //   f9_wspolna  — P14 (lcSF): P(TOP) w funkcji q dla łańcucha i dwóch barier
@@ -66,42 +65,6 @@
             return '<div class="f9p-cell"><h4>' + esc(w.title) + "</h4>" + r.svg +
               '<p class="f9p4-verdict' + (r.fails ? " is-bad" : "") + '">' + esc(r.fails ? w.bad : w.ok) + "</p>" + combos(w, broken[wi]) + "</div>";
           }).join("") + "</div>");
-        }
-      };
-    },
-
-    konstruktor: function (cfg, ui) {
-      var gate = cfg.gate, chosen = cfg.chosen.slice(), lit = [];
-      return {
-        on: {
-          gate: function (btn) { gate = U.press(btn); },
-          cause: function (btn) {
-            var id = btn.getAttribute("data-value"), k = chosen.indexOf(id);
-            if (k >= 0) { chosen.splice(k, 1); lit = lit.filter(function (e) { return e !== id; }); } else chosen.push(id);
-            btn.setAttribute("aria-pressed", k >= 0 ? "false" : "true");
-          },
-          leaf: function (el) {
-            var id = el.getAttribute("data-value"), k = lit.indexOf(id);
-            if (k >= 0) lit.splice(k, 1); else lit.push(id);
-          },
-          clear: function () { lit = []; }
-        },
-        render: function () {
-          var kids = cfg.causes.filter(function (c) { return chosen.indexOf(c.id) >= 0; });
-          var n = kids.length;
-          if (!n) {
-            ui.set("stage", '<p class="f9p-caption">Wybierz co najmniej jedną przyczynę.</p>');
-            ui.set("body", "");
-            return;
-          }
-          var spec = { id: "X", label: cfg.label, gate: gate, children: kids.map(function (c) { return { id: c.id, label: c.label, sym: c.id, ev: c.id }; }) };
-          var on = U.evalTree(spec, lit).X, total = Math.pow(2, n), hits = gate === "or" ? total - 1 : 1;
-          ui.set("stage", U.tree(spec, { lit: lit }, { click: "leaf" }));
-          ui.set("body", '<p class="f9p-caption">' + (gate === "or"
-              ? "Bramka OR: każde wejście samo wystarcza."
-              : "Bramka AND: potrzebne są wszystkie wejścia naraz.") +
-            (on ? " Wyjście zapalone." : " Wyjście zgaszone.") + "</p>" +
-            '<p class="f9p-read">zachodzi ' + lit.length + " z " + n + " wejść · wyjście zapala " + hits + " z " + total + " kombinacji</p>");
         }
       };
     },
@@ -193,7 +156,6 @@
           layers: [
             { type: "line", data: [[0, y(0, or)], [XQ[1], y(0, or)]], color: P.secondary, width: 1.4, dash: [5, 4] },
             { type: "line", data: [[0, y(0, and)], [XQ[1], y(0, and)]], color: P.niebo, width: 1.4, dash: [5, 4] },
-            { type: "line", data: [[0, 0], [XQ[1], 10000 * c.pi * XQ[1]]], color: P.accent, width: 1.6, dash: [2, 3] },
             { type: "line", data: line(or), color: P.secondary, width: 2.6 },
             { type: "line", data: line(and), color: P.niebo, width: 2.6 },
             { type: "vline", x: q, color: P.subtle, width: 1.4, dash: [3, 3] },
@@ -201,8 +163,8 @@
             { type: "point", x: q, y: y(q, and), color: P.niebo, size: 11 }
           ],
           legend: [{ text: "łańcuch z C", color: P.secondary }, { text: "dwie samodzielne bariery z C", color: P.niebo },
-                   { text: "bez wspólnej przyczyny", color: P.subtle, dash: true }, { text: "sam przekrój {I, C}: P(I) · q", color: P.accent, dash: true }],
-          xName: "q = P(C | I): wspólne niepowodzenie obu funkcji", yName: "P(TOP) na 10 000 magazyno-lat",
+                   { text: "bez wspólnej przyczyny", color: P.subtle, dash: true }],
+          xName: "q = P(C | I): wspólne niepowodzenie obu funkcji", yName: "P(TOP) na 10 000",
           aria: "P(TOP) w funkcji prawdopodobieństwa wspólnej przyczyny q dla łańcucha i dla dwóch samodzielnych barier; q = " + q + "." };
       },
       update: function (root, state) {

@@ -1,4 +1,4 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa wy: P10, P12, P16A, P16B, P18 ----------
+# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa wy: P10, P12, P16A, P18 ----------
 #
 # Ryciny lcSF liczone w przeglądarce (modules/proto_wy.js, window.lcSF); R składa
 # tylko kontenery lc_sf_figure() i odczyty. Bez renderUI i bez input$.
@@ -9,8 +9,6 @@
 #                rycina f9_powtorzenie, prawdziwy wynik i błędne OR / AND na jednej osi.
 #   f9p_16a_ui — piaskownica „Ta sama redukcja każdego liścia” (P16A): suwak r,
 #                rycina f9_ranking, trzy słupki spadku na stałej osi 0–100%.
-#   f9p_16b_ui — piaskownica „Ryzyko jako pole prostokąta” (P16B): wybór liścia i suwak r,
-#                rycina f9_pole, pole P(TOP) z usuniętym pasem.
 #   f9p_18_ui  — pojęcie „Przedział zamiast punktu” (P18): statyczna rycina f9_przedzial,
 #                pas d od 0.02 do 0.10 i przedział wyniku.
 # Wymaga: stop_proto_common.R (f9p_panel, f9p_read, f9p_pi, f9p_d, f9p_s, f9p_top),
@@ -60,23 +58,6 @@ f9p_16a_ui <- f9p_panel("P16A", "piaskownica", "Ta sama redukcja każdego liści
 )
 
 # ============================================================================
-# P16B — RYZYKO JAKO POLE PROSTOKĄTA (piaskownica)
-# ============================================================================
-
-f9p_16b_ui <- f9p_panel("P16B", "piaskownica", "Ryzyko jako pole prostokąta",
-  lc_sf_figure("f9_pole",
-    control = list(
-      lc_segmented("f9p16b_leaf", "Poprawiany liść", c("Inicjacja" = "I", "Tłumienie" = "S", "Detekcja" = "D"),
-        selected = "I"),
-      lc_sf_slider("f9p16b_r", "Redukcja parametru r", 0, 0.9, 0.5, 0.05)),
-    toolbar = lc_readouts(f9p_read("after", "P(TOP) po poprawie"),
-      f9p_read("drop", "Spadek", upwr_accent), f9p_read("part", "Część wyjściowego P(TOP)")),
-    ratio = "2.2/1", max_height = "360px", legend = TRUE,
-    config = list(pi = f9p_pi, d = f9p_d, s = f9p_s, top = f9p_top),
-    after = lc_caption("Pole prostokąta to P(TOP) = 0.005 · 0.126 = 0.00063. Osie mają różne skale; liczy się, jaką część pola zabiera ta sama względna redukcja."))
-)
-
-# ============================================================================
 # P18 — PRZEDZIAŁ ZAMIAST PUNKTU (pojęcie, bez kontrolek)
 # ============================================================================
 
@@ -85,8 +66,8 @@ f9p_18_ui <- f9p_panel("P18", "pojęcie", "Przedział zamiast punktu",
     ratio = "2.2/1", max_height = "360px",
     after = tagList(
       lc_readouts(
-        lc_readout("Wartość punktowa", "0.00063"),
-        lc_readout("Przedział P(TOP)", "0.000492 – 0.00086", color = upwr_accent),
+        lc_readout("Wartość punktowa", "6.3 na 10 000"),
+        lc_readout("Przedział P(TOP)", "4.9 – 8.6 na 10 000", color = upwr_accent),
         lc_readout("Przedział d", "0.02 – 0.10")),
-      lc_caption("Pas to wszystko, co wiemy o d. Pionowa rozpiętość linii nad pasem to przedział wyniku: od 4.9 do 8.6 nieopanowanych pożarów na 10 000 magazyno-lat.")))
+      lc_caption("Pas to wszystko, co wiemy o d. Pionowa rozpiętość linii nad pasem to przedział wyniku: od 4.9 do 8.6 nieopanowanych pożarów na 10 000 magazyno-lat, czyli P(TOP) od 0.000492 do 0.00086 wokół punktu 0.00063.")))
 )
