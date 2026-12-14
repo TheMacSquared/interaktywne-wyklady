@@ -76,8 +76,9 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
         id = "most", title = "Od sukcesu do awarii",
         text = "W wykładzie o niezawodności opisywaliśmy logikę sukcesu systemu: kiedy całość działa. Drzewo błędów odwraca perspektywę: budujemy logikę awarii i pytamy, jakie kombinacje przyczyn prowadzą do jednego, z góry nazwanego skutku.",
         body = list(
-          # Scena P1: protokół po pożarze czytany od skutku do przyczyn.
-          f9p_get("f9p_1_ui"),
+          # Scena P1 w czterech wersjach do wyboru (KOLEJKA-ZATWIERDZANIA.md); dotychczasowa
+          # f9p_1_ui zdjęta ze strony do czasu decyzji.
+          f9p_get("f9p_1a_ui"), f9p_get("f9p_1b_ui"), f9p_get("f9p_1c_ui"), f9p_get("f9p_1d_ui"),
           c(
             "Ta zmiana kierunku ma praktyczny powód. Schemat blokowy z wykładu 08 wymaga, żeby najpierw dało się wyliczyć wszystkie elementy, bez których system nie działa. Przy pożarze magazynu nie ma takiej listy: przyczyną może być zwarcie, niedopałek albo przegrzany wózek, a opanowanie zależy od ludzi, czujników i instalacji. Łatwiej zacząć od jednego jasno opisanego skutku i schodzić w dół, pytając za każdym razem: co musiało się stać, żeby to nastąpiło?",
             "Bananpol chce zbudować takie drzewo dla własnego magazynu, zanim cokolwiek się zapali. Najpierw trzeba ustalić, co dokładnie stoi na szczycie. Oceń trzy kandydatury."
