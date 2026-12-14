@@ -82,7 +82,7 @@ f9p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Protokół po pożarz
 # P2 — CZTERY SKŁADNIKI ZDARZENIA SZCZYTOWEGO (przykład 9.1)
 # ============================================================================
 
-# Kadry 1–4 odsłaniają po jednym składniku z objaśnieniem; kadr 5 pokazuje naraz
+# Kadr 1 ma wszystkie składniki ukryte, kadry 2–5 odsłaniają po jednym z objaśnieniem, kadr 6 pokazuje naraz
 # wszystkie cztery na przykładzie „Awarii chłodni” (uwaga prowadzącego 2026-12-14:
 # najpierw pojęcia, sucho, przykład dopiero na końcu).
 f9p2_parts <- list(
@@ -95,7 +95,7 @@ f9p2_parts <- list(
   list(key = "horyzont", label = "Horyzont", what = "Kiedy: okres i tryb pracy, dla których liczymy prawdopodobieństwo.",
     text = "Co najmniej raz w roku normalnej eksploatacji")
 )
-# Kadr k (1–4): k pierwszych składników z objaśnieniem; kadr 5: przykład.
+# Stan k (0–4): k pierwszych składników z objaśnieniem, reszta ukryta; k = 5: przykład.
 f9p2_stage <- function(k) {
   example <- k > length(f9p2_parts)
   as.character(tags$div(class = "f9p2",
@@ -110,6 +110,7 @@ f9p2_stage <- function(k) {
     }))))
 }
 f9p2_frames <- list(
+  list(name = "Cztery składniki", text = "Zdarzenie szczytowe opisujemy czterema składnikami. Każdy odpowiada na inne pytanie i żadnego nie można pominąć."),
   list(name = "Stan", text = "Stan opisuje skutek, którego chcemy uniknąć. Nazwa usterki („awaria”, „problem”) nie wystarcza, bo każdy dopisze do niej inne zdarzenia."),
   list(name = "Granice systemu", text = "Granice mówią, które elementy wchodzą do analizy. Przyczyna spoza granic nie trafia do drzewa, więc granicę trzeba wskazać jawnie."),
   list(name = "Kryterium", text = "Kryterium rozstrzyga, czy stan zaszedł. Musi dać się sprawdzić tak samo przez każdego: próg, czas trwania, źródło odczytu."),
@@ -136,7 +137,7 @@ f9p2_css <- tags$style(HTML("
   .f9p2-slot.is-horyzont { --f9p2-c: var(--upwr-cat-szalwia); }
 "))
 f9p_2_ui <- tagList(f9p2_css,
-  f9p_frames_ui("P2", "pojęcie", "Cztery składniki zdarzenia szczytowego", f9p2_frames, f9p2_stage))
+  f9p_frames_ui("P2", "pojęcie", "Cztery składniki zdarzenia szczytowego", f9p2_frames, function(i) f9p2_stage(i - 1)))
 
 # ============================================================================
 # P4B — SCENA „ŁAŃCUCH A ZAPAS”
