@@ -292,6 +292,23 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           c(
             "W stanie bazowym panel pokazuje P(D ∪ S | I) = 0.126 i P(TOP) = 0.000630. Podwojenie P(zapłonu) do 0.010 podwaja wynik do 0.00126: zapłon wchodzi przez AND, więc działa proporcjonalnie. Podwojenie braku detekcji do 0.10 zmienia wynik słabiej: P(D ∪ S | I) = 1 - 0.90 · 0.92 = 0.172, a P(TOP) = 0.00086, czyli wzrost o około 37%.",
             "Ta asymetria jest pierwszym sygnałem, że miejsce liścia w drzewie decyduje o jego wadze. Wrócimy do niej w rozdziale o istotności."
+          ),
+          risk_check("f9_chk_bariery",
+            "Co jest ważniejsze z punktu widzenia ryzyka w powyższym przykładzie (P(D | I) = 0.05, P(S | I) = 0.08)?",
+            c("Czujka milczy (D)" = "d", "Instalacja nie gasi (S)" = "s", "Tak samo ważne" = "same"),
+            correct = "s",
+            explanation = tagList(
+              tags$ul(
+                tags$li("Miejsce w drzewie: D i S stoją w tej samej bramce OR, więc pod względem struktury są równorzędne."),
+                tags$li("Liczby: instalacja zawodzi częściej, P(S | I) = 0.08 wobec P(D | I) = 0.05, więc to ona częściej przepuszcza pożar po zapłonie."),
+                tags$li("Podwojenie: P(D | I) = 0.10 daje P(TOP) = 0.00086; P(S | I) = 0.16 daje P(D ∪ S | I) = 1 − 0.95 · 0.84 = 0.202 i P(TOP) = 0.00101."),
+                tags$li("Różnica wynika tylko z liczb. Dokładną miarę wagi liścia podaje rozdział o istotności.")
+              )
+            ),
+            hints = c(
+              d = "Obie bariery stoją w tej samej bramce OR. Porównaj ich prawdopodobieństwa: która zawodzi częściej?",
+              same = "Miejsce w drzewie jest takie samo (ta sama bramka OR), ale liczby nie. Sprawdź w panelu, co daje podwojenie P(D | I), a co podwojenie P(S | I)."
+            )
           )
         )
       ),
