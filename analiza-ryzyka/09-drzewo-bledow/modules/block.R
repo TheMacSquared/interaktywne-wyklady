@@ -84,12 +84,20 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           ),
           risk_vote_panel("f9_vote", "f9_vote_feedback", "Która definicja jest audytowalna?", c("Nieopanowany pożar magazynu w ciągu roku" = "good", "Problem z bezpieczeństwem" = "vague", "Awaria" = "failure"), correct = "good",
             feedback = list(
-              "good" = lc_status(lc_verdict(tags$strong("Dobra definicja:"), type = "ok"),
-                                 " nieopanowany pożar magazynu w ciągu jednego roku."),
-              ".other" = lc_status(lc_verdict(tags$strong("Dobra definicja:"), type = "warning"),
-                                   " nieopanowany pożar magazynu w ciągu jednego roku.")
+              "good" = lc_status(lc_verdict(tags$strong("Tak."), type = "ok"),
+                                 " Ta definicja określa wszystko, czego potrzebuje audyt:",
+                                 tags$ul(
+                                   tags$li(tags$strong("Stan:"), " pożar nieopanowany, czyli niezatrzymany przez instalację ani obsługę."),
+                                   tags$li(tags$strong("Obiekt:"), " magazyn Bananpolu."),
+                                   tags$li(tags$strong("Horyzont:"), " jeden rok."))),
+              ".other" = lc_status(lc_verdict(tags$strong("Zbyt ogólnie."), type = "warning"),
+                                   " Brakuje jednoznacznych parametrów audytu: nie wiadomo, o jaki stan chodzi, w jakim obiekcie ani w jakim czasie.")
             )),
-          "„Problem z bezpieczeństwem” i „awaria” nie mówią, o jaki stan chodzi, w jakim obiekcie ani w jakim czasie. Każdy uczestnik analizy dopisze do nich inne scenariusze, więc drzewo rozrośnie się bez końca, a wynik liczbowy nie będzie miał jednostki. Pierwsza definicja nazywa stan (pożar nieopanowany, czyli taki, którego nie ugasiła instalacja ani obsługa), obiekt (magazyn Bananpolu) i horyzont (jeden rok). Dopiero taka definicja pozwala zapytać o prawdopodobieństwo."
+          # Trzy składniki pogrubione na prośbę prowadzącego (2026-12-14): wracają w definicji 9.1.
+          tags$p("„Problem z bezpieczeństwem” i „awaria” nie mówią, o jaki stan chodzi, w jakim obiekcie ani w jakim czasie. Każdy uczestnik analizy dopisze do nich inne scenariusze, więc drzewo rozrośnie się bez końca, a wynik liczbowy nie będzie miał jednostki. Pierwsza definicja nazywa ",
+            tags$strong("stan"), " (pożar nieopanowany, czyli taki, którego nie ugasiła instalacja ani obsługa), ",
+            tags$strong("obiekt"), " (magazyn Bananpolu) i ", tags$strong("horyzont"),
+            " (jeden rok). Dopiero taka definicja pozwala zapytać o prawdopodobieństwo.")
         )
       ),
       list(
