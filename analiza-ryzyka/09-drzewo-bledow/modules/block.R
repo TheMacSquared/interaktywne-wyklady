@@ -211,7 +211,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           risk_formula("P(A_1\\cup\\cdots\\cup A_n)=1-\\prod_{i=1}^{n}(1-p_i)", num = "9.2",
             legend = c("1-p_i" = "prawdopodobieństwo, że i-te wejście nie zachodzi", "\\prod(1-p_i)" = "prawdopodobieństwo, że nie zachodzi żadne wejście")),
           "Wzór (9.2) liczy OR przez dopełnienie: bramka OR nie zachodzi tylko wtedy, gdy nie zachodzi żadne wejście. Gdy p_i = 1 - R_i jest prawdopodobieństwem awarii elementu, iloczyn Π(1 - p_i) = Π R_i to niezawodność układu szeregowego. Stąd dualność:",
-          risk_formula("P(\\text{OR awarii})=1-R_{\\text{szereg}},\\qquad P(\\text{AND awarii})=1-R_{\\text{równoległy}}", num = "9.3",
+          risk_formula("\\begin{aligned}P(\\text{OR awarii}) &= 1-R_{\\text{szereg}},\\\\[0.6em] P(\\text{AND awarii}) &= 1-R_{\\text{równoległy}}\\end{aligned}", num = "9.3",
             legend = c("R_{\\text{szereg}}" = "niezawodność układu szeregowego tych samych elementów", "R_{\\text{równoległy}}" = "niezawodność układu równoległego")),
           risk_example("9.2", "Ta sama para barier w dwóch językach",
             problem = list(
