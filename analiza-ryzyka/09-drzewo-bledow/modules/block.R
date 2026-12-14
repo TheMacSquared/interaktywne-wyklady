@@ -417,6 +417,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           # Panel P10: suma liczy część wspólną dwa razy.
           f9p_get("f9p_10_ui"),
           "Suma liczy dwukrotnie sytuację, w której zawodzą obie bariery naraz. Dla dwóch wejść poprawka jest dokładnie znana: P(D ∪ S | I) = P(D | I) + P(S | I) − P(D ∩ S | I). Przy niezależności część wspólna to 0.05 · 0.08 = 0.004, więc 0.13 − 0.004 = 0.126. Im mniejsze prawdopodobieństwa wejść, tym mniejszy narożnik i tym mniejszy błąd sumy; przy wejściach rzędu kilkudziesięciu procent narożnik przestaje być pomijalny.",
+          lc_note("Zasada kciuka", tags$p("Suma zawyża wynik względnie najwyżej o mniej więcej połowę samej sumy. Gdy prawdopodobieństwa wejść sumują się do 0.1, błąd wynosi najwyżej kilka procent, a gdy do 0.2, najwyżej około 10%. Jeśli przekroje mają wspólne zdarzenie, regułę stosuje się do wejść bramki OR pod tym zdarzeniem, a nie do P(K_j): w drzewie Bananpolu liczy się 0.05 + 0.08 = 0.13, a nie 0.00025 + 0.0004.")),
           risk_check("f9_chk_przybl",
             "Zdarzenie szczytowe ma prawdopodobieństwo 0.0003, ale jest wynikiem bramki OR dwóch wejść po 0.4 pomnożonej przez małe P(I). Czy przybliżenie rzadkich zdarzeń w tej bramce jest bezpieczne?",
             c("Tak, bo wynik jest bardzo mały" = "yes", "Nie, bo wejścia bramki nie są rzadkie" = "no", "Tak, bo przybliżenie zawsze zaniża wynik" = "under"),
