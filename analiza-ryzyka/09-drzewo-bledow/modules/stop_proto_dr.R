@@ -266,9 +266,29 @@ f9p13_wrong <- f9p13_ka * f9p13_kb                           # 0.00531
 f9p13_right <- risk_gate_or(c(f9p13_q, risk_gate_and(c(f9p13_a, f9p13_b))))  # 0.01396
 f9p13_naive_vals <- c(K1 = f9p_num(f9p13_ka, 4), K2 = f9p_num(f9p13_kb, 4), ND = f9p_num(f9p13_wrong, 5))
 
-f9p_13_ui <- f9p_tree_ui("P13", "pojęcie", "Dwa wentylatory, jedna rozdzielnica",
+# Przypomnienie z wykładu 08: schemat blokowy (rozdzielnica szeregowo, wentylatory równolegle).
+f9p13_rbd <- local({
+  blk <- function(x, y, name, r) paste0(
+    sprintf('<rect class="f9p13-blk" x="%d" y="%d" width="150" height="52" rx="6"/>', x, y),
+    sprintf('<text x="%d" y="%d" text-anchor="middle" font-size="15" font-weight="600">%s</text>', x + 75, y + 22, name),
+    sprintf('<text class="f9p-mono" x="%d" y="%d" text-anchor="middle" font-size="14">R = %s</text>', x + 75, y + 42, r))
+  f9p_svg(620, 220, "Schemat blokowy z wykładu 08: rozdzielnica (R = 0.99) szeregowo przed dwoma równoległymi wentylatorami A (R = 0.92) i B (R = 0.95).",
+    '<path class="f9p13-wire" d="M4,110 H40 M190,110 H240 M240,51 V169 M240,51 H290 M240,169 H290 M440,51 H490 M440,169 H490 M490,51 V169 M490,110 H612"/>',
+    '<circle class="f9p13-dot" cx="240" cy="110" r="3.5"/><circle class="f9p13-dot" cx="490" cy="110" r="3.5"/>',
+    blk(40, 84, "Rozdzielnica", "0.99"), blk(290, 25, "Wentylator A", "0.92"), blk(290, 143, "Wentylator B", "0.95"))
+})
+f9p13_css <- tags$style(HTML("
+  .f9p13-blk { fill: var(--upwr-surface); stroke: var(--upwr-ink); stroke-width: 1.6; }
+  .f9p13-wire { fill: none; stroke: var(--upwr-ink); stroke-width: 1.6; }
+  .f9p13-dot { fill: var(--upwr-ink); }
+"))
+
+f9p_13_ui <- tagList(f9p13_css, f9p_tree_ui("P13", "pojęcie", "Dwa wentylatory, jedna rozdzielnica",
   trees = list(naive = f9p13_naive, red = f9p13_reduced), list(
-  f9p_frame("Rysunek", "Komorę chłodzą dwa wentylatory i każdy sam wystarcza. Tor zawodzi, gdy stanie jego wentylator albo zabraknie zasilania z rozdzielnicy. Rozdzielnica Z jest na rysunku dwa razy.",
+  f9p_frame("Przypomnienie: wykład 08", "W wykładzie 08 (przykład 8.8) komorę dojrzewalni chłodziły dwa wentylatory połączone równolegle, bo każdy sam wystarcza. Oba zasila jedna rozdzielnica, połączona z nimi szeregowo: gdy ona zawiedzie, stają oba wentylatory naraz. Niezawodność liczyliśmy ze schematu blokowego.",
+    f9p_view(svg = f9p13_rbd),
+    read = "R = 0.99 · (1 − 0.08 · 0.05) = 0.98604; ryzyko 1 − 0.98604 = 0.01396"),
+  f9p_frame("Rysunek", "To samo chłodzenie jako drzewo błędów. Tor zawodzi, gdy stanie jego wentylator albo zabraknie zasilania z rozdzielnicy; chłodzenie zawodzi, gdy zawiodą oba tory. Liście to teraz prawdopodobieństwa awarii: 1 − 0.99 = 0.01, 1 − 0.92 = 0.08, 1 − 0.95 = 0.05. Rozdzielnica Z jest na rysunku dwa razy.",
     f9p_view(tree = "naive", p = f9p13_p), read = "(Z ∪ A) ∩ (Z ∪ B)"),
   f9p_frame("Naiwnie", "Rachunek bramka po bramce traktuje dwa koła Z jak dwa niezależne zdarzenia.",
     f9p_view(tree = "naive", p = f9p13_p, mark = c("Z1", "Z2"), values = f9p13_naive_vals),
@@ -282,7 +302,7 @@ f9p_13_ui <- f9p_tree_ui("P13", "pojęcie", "Dwa wentylatory, jedna rozdzielnica
     f9p_view(tree = "naive", title = "Naiwnie", p = f9p13_p, values = f9p13_naive_vals, note = f9p_num(f9p13_wrong, 5), grow = 4),
     f9p_view(tree = "red", title = "Po redukcji", p = f9p13_p, lit = "Z", values = c(G = "0.004", ND = f9p_num(f9p13_right, 5)), note = f9p_num(f9p13_right, 5), hit = TRUE, grow = 3),
     read = sprintf("%s / %s ≈ %.1f", f9p_num(f9p13_right, 5), f9p_num(f9p13_wrong, 5), f9p13_right / f9p13_wrong))
-))
+)))
 
 # ============================================================================
 # P15 — DWA ŚWIATY JEDNEGO LIŚCIA (przykład 9.8)
