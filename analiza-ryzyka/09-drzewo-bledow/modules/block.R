@@ -212,7 +212,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             legend = c("1-p_i" = "prawdopodobieństwo, że i-te wejście nie zachodzi", "\\prod(1-p_i)" = "prawdopodobieństwo, że nie zachodzi żadne wejście")),
           "Wzór (9.2) liczy OR przez dopełnienie: bramka OR nie zachodzi tylko wtedy, gdy nie zachodzi żadne wejście. Gdy p_i = 1 - R_i jest prawdopodobieństwem awarii elementu, iloczyn Π(1 - p_i) = Π R_i to niezawodność układu szeregowego. Stąd dualność:",
           risk_formula("\\begin{aligned}P(\\text{OR awarii}) &= 1-R_{\\text{szereg}},\\\\[0.6em] P(\\text{AND awarii}) &= 1-R_{\\text{równoległy}}\\end{aligned}", num = "9.3",
-            legend = c("R_{\\text{szereg}}" = "niezawodność układu szeregowego tych samych elementów", "R_{\\text{równoległy}}" = "niezawodność układu równoległego")),
+            legend = c("R_{\\text{szereg}}" = "niezawodność układu szeregowego", "R_{\\text{równoległy}}" = "niezawodność układu równoległego")),
           risk_example("9.2", "Ta sama para barier w dwóch językach",
             problem = list(
               "Wracamy do magazynu. Przy zaistniałym zapłonie detekcja działa z prawdopodobieństwem 0.95, a moduł tłumienia z prawdopodobieństwem 0.92 (niezależnie), czyli tak samo jak wentylatory z panelu wyżej. Oblicz prawdopodobieństwo niepowodzenia ochrony w dwóch wariantach. Każdy wynik policz dwiema drogami: drzewem błędów i schematem blokowym.",
