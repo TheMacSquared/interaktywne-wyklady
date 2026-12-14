@@ -131,20 +131,11 @@ scena, usunięte. Dawne ryciny `f9m_*` (`modules/wykresy.R`, `wykresy.js`) nie
 stoją już na stronie; pliki zostały, bo ich rachunek sprawdzają testy
 `test-f9-wykresy.R` i `test-mission-analysis.R` (tak samo jak w wykładach 07 i 08).
 
-## Do decyzji: scena P1, 14 grudnia 2026
+## Decyzja: scena P1, 14 grudnia 2026
 
-Uwaga prowadzącego: rozwidlenie pod „Hala spłonęła” sugeruje dwie rozłączne
-drogi, a oznacza dwa warunki konieczne. W miejscu sceny P1 (rozdział 1, sekcja
-„Od sukcesu do awarii”) stoją cztery prototypy, jeden za drugim; dotychczasowa
-`f9p_1_ui` jest zdjęta ze strony, kod został.
-
-| Prototyp | Pomysł |
-|---|---|
-| P1A „Dwa tory” | każdy protokół to jedna linia zdarzeń; w ostatnim kadrze tory składają się w jeden rysunek („oraz” na linii, „albo” obok siebie) |
-| P1B „Dziury w ochronie” | ogień po lewej, hala po prawej, między nimi ochrona z dwóch ogniw; kadr „bez ognia” pokazuje, że sama dziura nie wystarcza |
-| P1C „Klamra i rozwidlenie” | dotychczasowe drzewo; warunki konieczne spina klamra ze znakiem „+”, każdy protokół podświetla swoją historię |
-| P1D „Dwie kartki” | protokoły jako tabela faktów: co wspólne, co różne, wniosek w jednym zdaniu |
-
-Po wyborze: wybrany wariant dostaje numer P1 i trafia do `f9p_accepted`,
-pozostałe trzy oraz (jeśli nie wygra C) stary `f9p1_svg` do usunięcia; test
-`test-f9-browser.R` wraca do „P1” i dwóch scen „kadry”.
+Uwaga prowadzącego: rozwidlenie pod „Hala spłonęła” sugerowało dwie rozłączne
+drogi, a oznacza dwa warunki konieczne. Z czterech prototypów (dwa tory, dziury
+w ochronie, drzewo z klamrą, dwie kartki) wybrany wariant B „Dziury w ochronie”:
+ogień po lewej, hala po prawej, między nimi ochrona z dwóch ogniw; kadr „bez
+ognia” pokazuje, że sama dziura nie wystarcza. Stoi jako P1; pozostałe warianty
+i dotychczasowe drzewo usunięte.
