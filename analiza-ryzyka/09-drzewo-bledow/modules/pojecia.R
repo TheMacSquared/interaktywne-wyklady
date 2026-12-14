@@ -7,7 +7,7 @@
 
 fta_terms <- list(
   lc_term("top", "Zdarzenie szczytowe", at = "def-9.1", symbol = "\\mathrm{TOP}",
-    def = "Niepożądany stan, dla którego budujemy drzewo. Definicja musi nazwać stan, granice systemu, horyzont i kryterium, po którym rozstrzygamy, że stan zaszedł."),
+    def = "Niepożądany stan, dla którego budujemy drzewo; TOP od ang. top event, zdarzenie na szczycie drzewa. Definicja musi nazwać stan, granice systemu, horyzont i kryterium, po którym rozstrzygamy, że stan zaszedł."),
   lc_term("bazowe", "Zdarzenie bazowe", at = "def-9.2",
     def = "Liść drzewa: zdarzenie, którego w tej analizie nie rozkładamy dalej i któremu przypisujemy prawdopodobieństwo albo stan. Granica bazowości to decyzja analityka."),
   lc_term("posrednie", "Zdarzenie pośrednie", at = "def-9.2",
