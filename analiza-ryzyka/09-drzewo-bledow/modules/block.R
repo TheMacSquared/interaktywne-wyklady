@@ -641,6 +641,67 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
     )
   ),
   list(
+    id = "przypadki", title = "Studia przypadków",
+    lead = "Trzy drzewa spoza Bananpolu: żywność, szpital, baza paliw. Każde uczy czegoś, czego małe drzewo pożaru nie pokazało.",
+    intro = c(
+      "Drzewo pożaru magazynu miało trzy liście i dwa przekroje, więc każdy krok dało się policzyć w pamięci. Prawdziwe drzewa są większe, a ich pułapki trudniej zauważyć. Trzy przypadki w tym rozdziale są uproszczone, ale ich struktura pochodzi z realnych problemów; liczby są ilustracyjne."
+    ),
+    body = list(
+      f9p_cards_ui("Trzy przypadki, trzy lekcje", list(
+        c("That’s a Lot of Nuts", "Powtórzone zdarzenie", "jeden czujnik w dwóch barierach"),
+        c("Szpital", "Przekroje i istotność", "skaner w dwóch przekrojach, ryzyko gdzie indziej"),
+        c("Baza paliw", "Dane w liściach", "wskaźnik, który zacinał się już wcześniej")))
+    ),
+    sections = list(
+      list(
+        id = "orzechy", title = "Skażona partia masła orzechowego",
+        text = "Firma That’s a Lot of Nuts produkuje masło orzechowe, około 500 partii rocznie. Zdarzenie szczytowe: partia skażona bakteriami Salmonella trafia do sklepów. Przed tym chronią dwie bariery: prażenie orzechów, które zabija bakterie, oraz kontrola końcowa, czyli dziennik temperatur HACCP i badanie laboratoryjne próbki.",
+        body = list(
+          f9p_get("f9p_21_ui"),
+          "Na rysunku drzewo wygląda na dobrze zabezpieczone: skażenie musi przejść przez prażenie i przez dwa ogniwa kontroli. Czujnik X występuje jednak w dwóch gałęziach, więc rachunek bramka po bramce nie jest poprawny. Trzeba wyznaczyć przekroje: dwa z nich zawierają czujnik i badanie laboratoryjne, a dziennik HACCP nie wnosi w nich nic, bo kłamie razem z piecem.",
+          risk_check("f9_chk_orzechy",
+            "Firma That’s a Lot of Nuts montuje drugi, niezależny czujnik, który zapisuje dziennik HACCP. Jak zmieni się P(TOP)?",
+            c("Spadnie około sześciu razy" = "six", "Prawie się nie zmieni, bo czujnik zawodzi rzadko" = "none", "Spadnie dwa razy, bo czujniki są dwa" = "two"),
+            correct = "six",
+            explanation = "Z niezależnym czujnikiem w dzienniku zdarzenie X przestaje się powtarzać, a rachunek bramka po bramce staje się poprawny. Wynik to dokładnie liczba, którą wcześniej dawał rachunek naiwny: około 0.0000023 na partię zamiast 0.0000143. Znikają przekroje {A, X, L} i {W, X, L}, które dawały większość ryzyka.",
+            hints = c(none = "Czujnik zawodzi rzadko, ale jest w przekrojach, które dają większość ryzyka. Co się z nimi stanie?", two = "Liczba czujników nie dzieli wyniku. Policz, które przekroje znikną.")
+          )
+        )
+      ),
+      list(
+        id = "szpital", title = "Niewłaściwy lek w szpitalu",
+        text = "Na oddziale podaje się kilka tysięcy dawek leków tygodniowo. Zdarzenie szczytowe: pacjent dostaje lek inny niż powinien. To drzewo ma u szczytu bramkę OR, bo każda z trzech dróg wystarcza, a pod nią bramki AND: błąd i bariera, która go nie zatrzymała.",
+        body = list(
+          f9p_get("f9p_22_ui"),
+          "Liczba przekrojów, w których występuje zdarzenie, nie mówi jeszcze, jak bardzo jest ważne. Skaner stoi w dwóch przekrojach, ale oba dotyczą rzadkich błędów. Większość ryzyka siedzi w przekroju {E₁, F}, do którego skaner nie ma dostępu. Istotność krytyczna z rozdziału 6 pokazuje to wprost: o kolejności decyduje udział przekrojów w P(TOP), a nie liczba wystąpień na rysunku.",
+          risk_check("f9_chk_szpital",
+            "Dyrekcja może sfinansować jedną zmianę. Która obniży P(TOP) bardziej?",
+            c("Wsparcie farmaceuty: P(F) spada o połowę" = "f", "Pilnowanie skanowania: P(K) spada o połowę" = "k", "Obie tak samo, bo każda dotyczy jednej bariery" = "same"),
+            correct = "f",
+            explanation = "Przekrój {E₁, F} daje około 67% ryzyka, więc połowa P(F) obniża P(TOP) o około jedną trzecią. Połowa P(K) skraca oba przekroje ze skanerem, ale razem dają one tylko około 33%, więc wynik spada o około jedną szóstą.",
+            hints = c(k = "Skaner jest w dwóch przekrojach. Ile razem wnoszą do P(TOP)?", same = "Porównaj udziały przekrojów, w których stoją F i K.")
+          )
+        )
+      ),
+      list(
+        id = "paliwo", title = "Przelanie zbiornika paliwa",
+        text = "W grudniu 2005 roku w bazie paliw Buncefield w Wielkiej Brytanii przelał się zbiornik benzyny, a chmura oparów eksplodowała. Wskaźnik poziomu zaciął się, a niezależny wyłącznik wysokiego poziomu nie zadziałał, bo po teście nie przywrócono go do pracy. Drzewo poniżej jest uproszczone, a liczby są ilustracyjne.",
+        body = list(
+          f9p_get("f9p_23_ui"),
+          "Projekt zakładał dwie niezależne bariery za operatorem i wynik na poziomie raz na tysiąc lat. Ten wynik dziedziczy jednak jakość danych w liściach: wskaźnik, który zacina się regularnie, zmienia go o rząd wielkości. Analiza drzewa błędów nie kończy się więc na rachunku. Wymaga aktualizowania liczb danymi z eksploatacji i przeglądu, który zapyta, czy wyłącznik po teście naprawdę wraca do pracy.",
+          risk_check("f9_chk_paliwo",
+            "Analiza daje przelanie raz na około 1 000 lat, ale dziennik zmian pokazuje, że wskaźnik poziomu zacinał się kilka razy w ostatnim kwartale. Co z tego wynika?",
+            c("Wynik jest nieaktualny: trzeba poprawić P(G) i przeliczyć drzewo" = "update", "Wynik jest bezpieczny, bo każdy przekrój ma rząd 3" = "safe", "Wskaźnik trzeba usunąć z drzewa, bo jest zawodny" = "remove"),
+            correct = "update",
+            explanation = "Rząd przekrojów nie chroni przed złymi danymi. P(G) rzędu 0.1 zamiast 0.001 zwiększa wynik około dziesięciu razy. Wskaźnik zostaje w drzewie: to zawodne ogniwo, którego udział właśnie urósł.",
+            hints = c(safe = "Rząd 3 oznacza trzy zdarzenia naraz, ale jedno z nich może okazać się częste. Co się wtedy dzieje z iloczynem?", remove = "Usunięcie liścia z drzewa to założenie, że nigdy nie zawodzi.")
+          )
+        )
+      )
+    ),
+    takeaway = "Duże drzewo nie wybacza skrótów: powtórzone zdarzenie zmienia wynik kilkukrotnie, liczba wystąpień na rysunku myli przy ustalaniu priorytetów, a jedna nieaktualna liczba w liściu przesuwa wynik o rząd wielkości."
+  ),
+  list(
     id = "sprawdzenie", title = "Ściąga i sprawdzenie",
     lead = "Najpierw logika, potem liczby. Zdarzenie szczytowe → bramki → rachunek → przekroje → istotność; quiz i ćwiczenia sprawdzają zarówno logikę drzewa, jak i rachunek.",
     intro = c(

@@ -1,0 +1,135 @@
+# Studia przypadków (rozdział 8): trzy drzewa spoza Bananpolu.
+#   P21 — That’s a Lot of Nuts: jeden czujnik w dwóch barierach (powtórzone zdarzenie)
+#   P22 — szpital: niewłaściwy lek (przekroje i istotność)
+#   P23 — baza paliw: przelanie zbiornika (dane w liściach; wzorowane na Buncefield 2005)
+# Liczby są ilustracyjne; wszystkie wyniki liczone tutaj, nie przepisane.
+
+# ============================================================================
+# P21 — ZDROWY TŁUSZCZYK: SKAŻONA PARTIA MASŁA ORZECHOWEGO
+# ============================================================================
+
+f9p21_tree <- f9p_gate("TOP", c("Skażona partia", "trafia do sklepów"), "and",
+  f9p_gate("G1", c("Skażenie", "w produkcji"), "or",
+    f9p_leaf("A", c("Orzechy", "skażone")),
+    f9p_leaf("W", c("Skażenie", "na linii")), short = "A ∪ W"),
+  f9p_gate("G2", c("Prażenie", "nie zabija"), "or",
+    f9p_leaf("X1", c("Czujnik", "zawyża"), sym = "X", ev = "X"),
+    f9p_leaf("N", c("Nastawa", "za niska")), short = "X ∪ N"),
+  f9p_gate("G3", c("Kontrola", "przepuszcza"), "and",
+    f9p_gate("G4", c("Dziennik HACCP", "bez alarmu"), "or",
+      f9p_leaf("X2", c("Czujnik", "zawyża"), sym = "X", ev = "X"),
+      f9p_leaf("R", c("Przegląd", "pominięty")), short = "X ∪ R"),
+    f9p_leaf("L", c("Badanie", "nie wykrywa")), short = "G4 ∩ L"))
+
+f9p21_pv <- c(A = 0.01, W = 0.005, X = 0.003, N = 0.002, R = 0.1, L = 0.3)
+f9p21_p <- vapply(f9p21_pv, f9p_num, "")
+f9p21_s <- with(as.list(f9p21_pv), risk_gate_or(c(A, W)))
+f9p21_roast <- with(as.list(f9p21_pv), risk_gate_or(c(X, N)))
+f9p21_log <- with(as.list(f9p21_pv), risk_gate_or(c(X, R)))
+f9p21_ctrl <- f9p21_log * f9p21_pv[["L"]]
+f9p21_naive <- f9p21_s * f9p21_roast * f9p21_ctrl
+# Poprawnie: TOP = S ∩ L ∩ (X ∪ (N ∩ R)).
+f9p21_right <- with(as.list(f9p21_pv), f9p21_s * L * risk_gate_or(c(X, N * R)))
+f9p21_cuts <- with(as.list(f9p21_pv), c(AXL = A * X * L, WXL = W * X * L, ANRL = A * N * R * L, WNRL = W * N * R * L))
+f9p21_share_x <- sum(f9p21_cuts[c("AXL", "WXL")]) / sum(f9p21_cuts)
+f9p21_batches <- 500
+f9p21_naive_vals <- c(G1 = f9p_num(f9p21_s, 5), G2 = f9p_num(f9p21_roast, 6), G4 = f9p_num(f9p21_log, 4),
+  G3 = f9p_num(f9p21_ctrl, 5), TOP = f9p_num(f9p21_naive, 7))
+
+f9p_21_ui <- f9p_tree_ui("P21", "przypadek", "That’s a Lot of Nuts: jeden czujnik, dwie bariery",
+  trees = list(main = f9p21_tree), list(
+  f9p_frame("Drzewo", "Skażona partia trafia do sklepów, gdy skażenie wejdzie do produkcji, prażenie go nie zabije i kontrola końcowa je przepuści. Kontrola ma dwa ogniwa: dziennik temperatur HACCP i badanie laboratoryjne próbki.",
+    f9p_view(p = f9p21_p),
+    read = "prawdopodobieństwa na jedną partię"),
+  f9p_frame("Jeden czujnik", "Ten sam czujnik X steruje piecem i zapisuje dziennik. Gdy zawyża odczyt, piec grzeje za słabo, a dziennik pokazuje poprawną temperaturę: jedno zdarzenie przechodzi przez dwie bariery naraz.",
+    f9p_view(p = f9p21_p, lit = "X", mark = c("X1", "X2")),
+    read = "TOP = (A ∪ W) ∩ L ∩ (X ∪ (N ∩ R))"),
+  f9p_frame("Przekroje", sprintf("Minimalne przekroje mają rząd 3 albo 4. Dwa przekroje z czujnikiem dają %.0f%% ryzyka; pozostałe wymagają naraz złej nastawy i pominiętego przeglądu.", 100 * f9p21_share_x),
+    f9p_view(p = f9p21_p, mark = c("X1", "X2", "L")),
+    read = "{A, X, L}; {W, X, L}; {A, N, R, L}; {W, N, R, L}"),
+  f9p_frame("Naiwnie i poprawnie", sprintf("Rachunek bramka po bramce liczy tak, jakby firma miała dwa niezależne czujniki. Przy %d partiach rocznie daje to skażoną partię w sklepie raz na około %s lat; poprawny wynik to raz na około %s lat.",
+      f9p21_batches, format(round(1 / (f9p21_batches * f9p21_naive), -1), big.mark = " "), format(round(1 / (f9p21_batches * f9p21_right), -1), big.mark = " ")),
+    f9p_view(p = f9p21_p, values = f9p21_naive_vals, mark = c("X1", "X2")),
+    read = sprintf("poprawnie %s, naiwnie %s na partię (%.1f raza mniej)", f9p_num(f9p21_right, 7), f9p_num(f9p21_naive, 7), f9p21_right / f9p21_naive))
+))
+
+# ============================================================================
+# P22 — SZPITAL: PACJENT DOSTAJE NIEWŁAŚCIWY LEK
+# ============================================================================
+
+f9p22_tree <- f9p_gate("TOP", c("Pacjent dostaje", "niewłaściwy lek"), "or",
+  f9p_gate("B1", c("Błąd zlecenia", "przepuszczony"), "and",
+    f9p_leaf("E1", c("Lekarz", "źle zleca"), sym = "E₁"),
+    f9p_leaf("F", c("Farmaceuta", "nie wyłapuje"))),
+  f9p_gate("B2", c("Błąd apteki", "przepuszczony"), "and",
+    f9p_leaf("E2", c("Apteka wydaje", "inny lek"), sym = "E₂"),
+    f9p_leaf("K1", c("Skan", "pominięty"), sym = "K", ev = "K")),
+  f9p_gate("B3", c("Pomyłka", "przy łóżku"), "and",
+    f9p_leaf("E3", c("Lek z innej", "szuflady"), sym = "E₃"),
+    f9p_leaf("K2", c("Skan", "pominięty"), sym = "K", ev = "K")))
+
+f9p22_pv <- c(E1 = 0.002, F = 0.2, E2 = 0.001, K = 0.05, E3 = 0.003)
+f9p22_p <- vapply(f9p22_pv, f9p_num, "")
+f9p22_top <- function(v) with(as.list(v), risk_gate_or(c(E1 * F, K * risk_gate_or(c(E2, E3)))))
+f9p22_right <- f9p22_top(f9p22_pv)
+f9p22_cuts <- with(as.list(f9p22_pv), c(E1F = E1 * F, E2K = E2 * K, E3K = E3 * K))
+f9p22_share_f <- f9p22_cuts[["E1F"]] / sum(f9p22_cuts)
+f9p22_half_f <- f9p22_top(replace(f9p22_pv, "F", f9p22_pv[["F"]] / 2))
+f9p22_half_k <- f9p22_top(replace(f9p22_pv, "K", f9p22_pv[["K"]] / 2))
+f9p22_drop <- function(x) round(100 * (f9p22_right - x) / f9p22_right)
+
+f9p_22_ui <- f9p_tree_ui("P22", "przypadek", "Szpital: skaner w dwóch przekrojach",
+  trees = list(main = f9p22_tree), list(
+  f9p_frame("Drzewo", "Niewłaściwy lek może powstać w trzech miejscach: przy zleceniu, w aptece szpitalnej i przy łóżku pacjenta. Każdy błąd ma swoją barierę: zlecenie sprawdza farmaceuta, a wydanie i podanie skaner kodów kreskowych.",
+    f9p_view(p = f9p22_p),
+    read = "prawdopodobieństwa na jedno podanie leku"),
+  f9p_frame("Przekroje", "Skaner K jest w dwóch przekrojach, więc wygląda na najważniejszą barierę. Błędu zlecenia jednak nie widzi: lek na wózku zgadza się ze zleceniem, tylko zlecenie jest złe.",
+    f9p_view(p = f9p22_p, lit = "K", mark = c("K1", "K2")),
+    read = "{E₁, F}; {E₂, K}; {E₃, K}"),
+  f9p_frame("Udziały", sprintf("Przekrój {E₁, F} daje %.0f%% ryzyka, oba przekroje ze skanerem razem %.0f%%. Na 10 000 podań to około %s pomyłek.",
+      100 * f9p22_share_f, 100 * (1 - f9p22_share_f), f9p_num(10000 * f9p22_right, 1)),
+    f9p_view(p = f9p22_p, mark = c("E1", "F"), values = c(B1 = f9p_num(f9p22_cuts[["E1F"]], 5), B2 = f9p_num(f9p22_cuts[["E2K"]], 5), B3 = f9p_num(f9p22_cuts[["E3K"]], 5), TOP = f9p_num(f9p22_right, 5))),
+    read = sprintf("P(TOP) = %s na podanie", f9p_num(f9p22_right, 5))),
+  f9p_frame("Co poprawić", "Budżet starcza na jedną zmianę: wsparcie farmaceuty (system sprawdzający dawki i interakcje) albo pilnowanie skanowania. Każda zmiana zmniejsza o połowę prawdopodobieństwo jednej bariery.",
+    f9p_view(p = f9p22_p, mark = c("F", "K1", "K2")),
+    read = sprintf("P(F) o połowę: %s (−%d%%); P(K) o połowę: %s (−%d%%)",
+      f9p_num(f9p22_half_f, 5), f9p22_drop(f9p22_half_f), f9p_num(f9p22_half_k, 5), f9p22_drop(f9p22_half_k)))
+))
+
+# ============================================================================
+# P23 — BAZA PALIW: PRZELANIE ZBIORNIKA (wzorowane na Buncefield, 2005)
+# ============================================================================
+
+f9p23_tree <- f9p_gate("TOP", c("Przelanie zbiornika", "przy napełnianiu"), "and",
+  f9p_leaf("N", c("Dostawa większa", "niż wolne miejsce")),
+  f9p_gate("C1", c("Operator", "nie zatrzymuje"), "or",
+    f9p_leaf("G", c("Wskaźnik poziomu", "zacina się")),
+    f9p_leaf("O", c("Operator", "nie patrzy"))),
+  f9p_gate("C2", c("Wyłącznik", "nie odcina"), "or",
+    f9p_leaf("H", c("Wyłącznik", "uszkodzony")),
+    f9p_leaf("B", c("Blokada po teście", "niezdjęta"))))
+
+f9p23_pv <- c(N = 0.02, G = 0.001, O = 0.01, H = 0.01, B = 0.005)
+f9p23_top <- function(v) with(as.list(v), N * risk_gate_or(c(G, O)) * risk_gate_or(c(H, B)))
+f9p23_sum <- function(v) with(as.list(v), N * (G * H + G * B + O * H + O * B))
+f9p23_fills <- 300
+f9p23_right <- f9p23_top(f9p23_pv)
+f9p23_pv2 <- replace(f9p23_pv, "G", 0.1)
+f9p23_right2 <- f9p23_top(f9p23_pv2)
+f9p23_vals <- function(v) c(C1 = f9p_num(risk_gate_or(v[c("G", "O")]), 4), C2 = f9p_num(risk_gate_or(v[c("H", "B")]), 5), TOP = f9p_num(f9p23_top(v), 8))
+f9p23_years <- function(x) format(signif(1 / (f9p23_fills * x), 1), big.mark = " ", scientific = FALSE)
+
+f9p_23_ui <- f9p_tree_ui("P23", "przypadek", "Baza paliw: dane w liściach",
+  trees = list(main = f9p23_tree), list(
+  f9p_frame("Drzewo", "Zbiornik przelewa się, gdy dostawa jest większa niż wolne miejsce, operator nie zatrzyma napełniania i niezależny wyłącznik wysokiego poziomu nie odetnie dopływu. Operator patrzy na wskaźnik poziomu; wyłącznik po teście bywa zostawiany z założoną blokadą.",
+    f9p_view(p = vapply(f9p23_pv, f9p_num, "")),
+    read = "prawdopodobieństwa na jedno napełnienie"),
+  f9p_frame("Przekroje", sprintf("Cztery przekroje rzędu 3, każdy z błędnym planem dostawy. Suma przekrojów to %s wobec dokładnego %s: przybliżenie rzadkich zdarzeń wystarcza. Przy %d napełnieniach rocznie to przelanie raz na około %s lat.",
+      f9p_num(f9p23_sum(f9p23_pv), 8), f9p_num(f9p23_right, 8), f9p23_fills, f9p23_years(f9p23_right)),
+    f9p_view(p = vapply(f9p23_pv, f9p_num, ""), values = f9p23_vals(f9p23_pv)),
+    read = "{N, G, H}; {N, G, B}; {N, O, H}; {N, O, B}"),
+  f9p_frame("Dane z eksploatacji", sprintf("W Buncefield wskaźnik poziomu zacinał się wielokrotnie w miesiącach przed wypadkiem. Przy P(G) = 0.1 zamiast 0.001 wynik rośnie około %.0f razy: przelanie raz na około %s lat. Struktura drzewa się nie zmieniła, zmieniła się jedna liczba w liściu.",
+      f9p23_right2 / f9p23_right, f9p23_years(f9p23_right2)),
+    f9p_view(p = vapply(f9p23_pv2, f9p_num, ""), values = f9p23_vals(f9p23_pv2), mark = "G"),
+    read = sprintf("P(TOP): %s → %s na napełnienie", f9p_num(f9p23_right, 8), f9p_num(f9p23_right2, 8)))
+))
