@@ -174,7 +174,7 @@ f9p_11a_ui <- f9p_tree_ui("P11A", "galeria", "Najkrótsze drogi do szczytu", nav
 ))
 
 # ============================================================================
-# P13 — DWA WENTYLATORY, JEDNA ROZDZIELNICA (przykład 9.7)
+# P13 — DWA WENTYLATORY, JEDNA ROZDZIELNICA (przykład 9.6)
 # ============================================================================
 
 # Chłodzenie dojrzewalni z wykładu 08: dwa wentylatory (R = 0.92 i 0.95), każdy sam
@@ -187,7 +187,7 @@ f9p13_reduced <- f9p_gate("ND", c("Chłodzenie", "zawodzi"), "or",
   f9p_gate("G", c("Oba wentylatory", "zawodzą"), "and", f9p_leaf("A", "Wentylator A"), f9p_leaf("B", "Wentylator B")))
 f9p13_q <- 0.01; f9p13_a <- 0.08; f9p13_b <- 0.05
 f9p13_p <- c(Z = "0.01", A = "0.08", B = "0.05")
-# Liczby z przykładu 9.7 policzone, nie przepisane.
+# Liczby z przykładu 9.6 policzone, nie przepisane.
 f9p13_ka <- risk_gate_or(c(f9p13_q, f9p13_a))                # 0.0892
 f9p13_kb <- risk_gate_or(c(f9p13_q, f9p13_b))                # 0.0595
 f9p13_wrong <- f9p13_ka * f9p13_kb                           # 0.00531
@@ -213,7 +213,7 @@ f9p_13_ui <- f9p_tree_ui("P13", "pojęcie", "Dwa wentylatory, jedna rozdzielnica
 ))
 
 # ============================================================================
-# P15 — DWA ŚWIATY JEDNEGO LIŚCIA (przykład 9.9)
+# P15 — DWA ŚWIATY JEDNEGO LIŚCIA (przykład 9.8)
 # ============================================================================
 
 # P(TOP) w świecie, w którym liść na pewno zachodzi (1) albo na pewno nie (0).
@@ -237,7 +237,7 @@ f9p_15_ui <- f9p_tree_ui("P15", "pojęcie", "Dwa światy jednego liścia", nav =
 ))
 
 # ============================================================================
-# P17 — ZAPOMNIANY ZAWÓR (przykład 9.10)
+# P17 — ZAPOMNIANY ZAWÓR (przykład 9.9)
 # ============================================================================
 
 f9p17_tree <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",

@@ -409,24 +409,23 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             steps_type = "a",
             answer = "(a) 0.00065, około 3% powyżej wyniku dokładnego; (b) 0.00063. Obie drogi — bramka po bramce i przez przekroje — dają ten sam wynik dokładny."
           ),
-          "Przy dwóch przekrojach dokładny rachunek to jedna linijka, więc przybliżenie wygląda na zbędne. Jego sens widać dopiero wtedy, gdy przekrojów przybywa: zasada włączeń i wyłączeń wymaga części wspólnej każdej pary, każdej trójki i tak dalej, aż do wszystkich przekrojów naraz.",
-          risk_example("9.6", "Dwa źródła zapłonu",
-            problem = list(
-              "Zapłon w magazynie ma dwa niezależne źródła: zwarcie w instalacji elektrycznej I₁ (P = 0.005) i iskrę przy ładowaniu wózka widłowego I₂ (P = 0.003). Bariery są te same: P(D | I) = 0.05, P(S | I) = 0.08. Drzewo: TOP = (I₁ ∪ I₂) ∩ (D ∪ S).",
-              risk_parts(
-                "Wypisz minimalne przekroje i oblicz P(TOP) przybliżeniem rzadkich zdarzeń.",
-                "Oblicz P(TOP) dokładnie, z zasady włączeń i wyłączeń. Ile składników ma ten rachunek?",
-                "Ile składników miałby rachunek dokładny przy 20 przekrojach?"
-              )
+          "Przy dwóch przekrojach dokładny rachunek to jedna linijka, więc przybliżenie wygląda na zbędne. Wystarczy jednak dopisać do drzewa Bananpolu drugie źródło zapłonu, I₂ (iskra przy ładowaniu wózka widłowego), obok zwarcia w instalacji I₁. Przekroje są wtedy cztery: {I₁, D}, {I₁, S}, {I₂, D}, {I₂, S}, a zasada włączeń i wyłączeń wymaga części wspólnej każdej pary, każdej trójki i całej czwórki:",
+          risk_formula("\\begin{aligned}P(\\mathrm{TOP}) = {} & P(K_1)+P(K_2)+P(K_3)+P(K_4)\\\\ & -P(K_1\\cap K_2)-P(K_1\\cap K_3)-P(K_1\\cap K_4)\\\\ & -P(K_2\\cap K_3)-P(K_2\\cap K_4)-P(K_3\\cap K_4)\\\\ & +P(K_1\\cap K_2\\cap K_3)+P(K_1\\cap K_2\\cap K_4)\\\\ & +P(K_1\\cap K_3\\cap K_4)+P(K_2\\cap K_3\\cap K_4)\\\\ & -P(K_1\\cap K_2\\cap K_3\\cap K_4)\\end{aligned}"),
+          "To 15 składników zamiast czterech w sumie, a różnica w wyniku jest niewielka: suma daje 0.00104, rachunek dokładny 0.00101, około 3% mniej. Przy m przekrojach składników jest 2ᵐ − 1:",
+          lc_table(
+            data.frame(
+              m = c("2", "4", "10", "20", "100"),
+              exact = c("3", "15", "1 023", "1 048 575", "około 1.3 · 10³⁰"),
+              approx = c("2", "4", "10", "20", "100")
             ),
-            steps = c(
-              "Rozwinięcie nawiasów: K₁ = {I₁, D}, K₂ = {I₁, S}, K₃ = {I₂, D}, K₄ = {I₂, S}. Suma: 0.00025 + 0.0004 + 0.00015 + 0.00024 = 0.00104.",
-              "Pary (6 składników): część wspólna dwóch przekrojów to suma ich zdarzeń, np. K₁ ∩ K₂ = {I₁, D, S}, P = 0.005 · 0.05 · 0.08 = 0.00002. Sześć par daje razem 0.00003407. Trójki (4 składniki): każda obejmuje wszystkie cztery zdarzenia, po 0.00000006, razem 0.00000024. Czwórka (1 składnik): 0.00000006. Wynik dokładny: 0.00104 − 0.00003407 + 0.00000024 − 0.00000006 = 0.00100611, z 4 + 6 + 4 + 1 = 15 składników, czyli 2⁴ − 1. Kontrola: to drzewo da się rozłożyć na dwie bramki, P(TOP) = [1 − 0.995 · 0.997] · 0.126 = 0.007985 · 0.126 = 0.00100611. Ten sam wynik w jednej linijce, ale tylko dlatego, że struktura jest prosta.",
-              "Przy m przekrojach rachunek dokładny ma 2ᵐ − 1 składników: dla 20 przekrojów to 1 048 575 składników, a przybliżenie nadal ma ich 20."
+            cols = list(
+              lc_col("m", "Liczba przekrojów m", "row"),
+              lc_col("exact", "Rachunek dokładny (składniki)", "text"),
+              lc_col("approx", "Suma przekrojów (składniki)", "text")
             ),
-            steps_type = "a",
-            answer = "(a) 0.00104; (b) 0.00100611 z 15 składników, więc suma zawyża wynik o około 3.4%; (c) ponad milion składników. Drzewa elektrowni czy zakładów chemicznych mają setki i tysiące przekrojów, dlatego programy do analizy drzew błędów liczą sumę przekrojów, a dokładny rachunek zastępują oszacowaniem (9.5): już dwa pierwsze wyrazy dają tu 0.00104 − 0.00003407 = 0.00100593, czyli wynik z błędem 0.02%."
+            caption = "Ile składników ma P(TOP)?"
           ),
+          "Drzewa błędów elektrowni czy zakładów chemicznych mają setki i tysiące minimalnych przekrojów. Dlatego programy do analizy drzew liczą sumę przekrojów albo dwa pierwsze wyrazy oszacowania (9.5), a nie pełny rachunek.",
           risk_check("f9_chk_mcs",
             "Drzewo ma minimalne przekroje {A}, {B, C} i {B, D}. Który z tych zbiorów jest przekrojem, ale nie minimalnym?",
             c("{A, B}" = "ab", "{B, C}" = "bc", "{C, D}" = "cd"),
@@ -453,7 +452,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
         id = "powtorzenie", title = "Powtórzone zdarzenie bazowe",
         text = "W większych drzewach to samo zdarzenie bazowe, na przykład utrata zasilania, błąd tego samego zespołu albo ta sama partia komponentów, pojawia się w kilku gałęziach. Rysunek może je pokazywać wielokrotnie, ale rachunek musi pamiętać, że to jedno zdarzenie: zachodzi albo nie zachodzi wszędzie naraz.",
         body = list(
-          risk_example("9.7", "Dwa wentylatory i jedna rozdzielnica",
+          risk_example("9.6", "Dwa wentylatory i jedna rozdzielnica",
             problem = list(
               "Komorę chłodzą wentylatory A i B; każdy sam wystarcza, więc chłodzenie zawodzi dopiero przy awarii obu torów (AND). Tor zawodzi, gdy stanie jego wentylator albo gdy zawiedzie wspólna rozdzielnica Z (OR). Zatem: chłodzenie zawodzi = (Z ∪ A) ∩ (Z ∪ B).",
               "Przyjmij dane z wykładu 08: P(Z) = 0.01, P(A) = 0.08 i P(B) = 0.05, wszystkie niezależne. Oblicz prawdopodobieństwo awarii chłodzenia:",
@@ -498,7 +497,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           risk_formula("P(\\mathrm{TOP})=P(I)\\,\\bigl[q+(1-q)\\bigl(1-(1-d_0)(1-s_0)\\bigr)\\bigr]", num = "9.8",
             legend = c("q=P(C\\mid I)" = "prawdopodobieństwo wspólnego niepowodzenia obu funkcji przy zapłonie", "d_0, s_0" = "lokalne niepowodzenia detekcji i tłumienia bez przyczyny C")),
           "Wzór (9.8) czyta się jak drzewo: albo zachodzi wspólna przyczyna (q), albo nie zachodzi (1 - q) i wtedy działa zwykła bramka OR lokalnych niepowodzeń. Zapis przez przekroje daje to samo: TOP = (I ∩ C) ∪ (I ∩ D₀) ∪ (I ∩ S₀). Nowy przekrój {I, C} ma dwa elementy, tak samo jak pozostałe; nie musi być krótszy ani dominujący.",
-          risk_example("9.8", "Ile kosztuje wspólne zasilanie?",
+          risk_example("9.7", "Ile kosztuje wspólne zasilanie?",
             problem = list(
               "Przyjmij q = 0.01 oraz lokalne d₀ = 0.05 i s₀ = 0.08. Oblicz P(TOP) i porównaj z wersjami bez wspólnej przyczyny:",
               risk_parts(
@@ -549,7 +548,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             "       = B + p_i · (A - B)",
             "∂P(TOP)/∂p_i = A - B = I_B(i)"
           )),
-          risk_example("9.9", "Istotności w drzewie Bananpolu",
+          risk_example("9.8", "Istotności w drzewie Bananpolu",
             problem = "Oblicz istotność Birnbauma zapłonu I, braku detekcji D i niepowodzenia tłumienia S dla P(I) = 0.005, d = 0.05, s = 0.08.",
             steps = c(
               "I: gdy I zachodzi, P(TOP) = 0.126; gdy nie — 0. I_B(I) = 0.126.",
@@ -606,7 +605,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
         id = "kompletnosc", title = "Kompletność drzewa",
         body = list(
           "Przyczyna nieobecna w drzewie ma w rachunku prawdopodobieństwo zero. Nie dlatego, że jest niemożliwa, lecz dlatego, że nikt o niej nie pomyślał. Niekompletność zawsze działa w jedną stronę: brakujący liść pod bramką OR może tylko podnieść wynik, więc drzewo niekompletne zaniża ryzyko. Nie da się tego wykryć rachunkiem, bo rachunek jest bezbłędny dla drzewa, które dostał. Pomagają listy kontrolne typowych przyczyn, przegląd przez osoby spoza zespołu i porównanie z protokołami z incydentów w podobnych obiektach.",
-          risk_example("9.10", "Zapomniany zawór",
+          risk_example("9.9", "Zapomniany zawór",
             problem = "Przegląd ekspercki wskazuje brakującą przyczynę: po konserwacji zawór zasilający instalację tłumienia bywa pozostawiany zamknięty. Przy zapłonie zdarza się to z prawdopodobieństwem 0.02, niezależnie od D i S. Jak zmienia się P(TOP) i lista minimalnych przekrojów?",
             steps = c(
               "Zamknięty zawór V wystarcza, żeby tłumienie zawiodło, więc dołącza do bramki OR: TOP = I ∩ (D ∪ S ∪ V).",
