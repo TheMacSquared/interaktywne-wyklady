@@ -409,7 +409,8 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             steps_type = "a",
             answer = "(a) 0.00065, około 3% powyżej wyniku dokładnego; (b) 0.00063. Obie drogi — bramka po bramce i przez przekroje — dają ten sam wynik dokładny."
           ),
-          "Przy dwóch przekrojach dokładny rachunek to jedna linijka, więc przybliżenie wygląda na zbędne. Wystarczy jednak dopisać do drzewa Bananpolu drugie źródło zapłonu, I₂ (iskra przy ładowaniu wózka widłowego), obok zwarcia w instalacji I₁. Przekroje są wtedy cztery: {I₁, D}, {I₁, S}, {I₂, D}, {I₂, S}, a zasada włączeń i wyłączeń wymaga części wspólnej każdej pary, każdej trójki i całej czwórki:",
+          "Przy dwóch przekrojach dokładny rachunek to jedna linijka, więc przybliżenie wygląda na zbędne. Wystarczy jednak dopisać do drzewa Bananpolu drugie źródło zapłonu: obok zwarcia w instalacji elektrycznej I₁ także iskrę przy ładowaniu wózka widłowego I₂. Przekroje są wtedy cztery, a zasada włączeń i wyłączeń wymaga części wspólnej każdej pary, każdej trójki i całej czwórki:",
+          f9p_get("f9p_20_ui"),
           risk_formula("\\begin{aligned}P(\\mathrm{TOP}) = {} & P(K_1)+P(K_2)+P(K_3)+P(K_4)\\\\ & -P(K_1\\cap K_2)-P(K_1\\cap K_3)-P(K_1\\cap K_4)\\\\ & -P(K_2\\cap K_3)-P(K_2\\cap K_4)-P(K_3\\cap K_4)\\\\ & +P(K_1\\cap K_2\\cap K_3)+P(K_1\\cap K_2\\cap K_4)\\\\ & +P(K_1\\cap K_3\\cap K_4)+P(K_2\\cap K_3\\cap K_4)\\\\ & -P(K_1\\cap K_2\\cap K_3\\cap K_4)\\end{aligned}"),
           "To 15 składników zamiast czterech w sumie, a różnica w wyniku jest niewielka: suma daje 0.00104, rachunek dokładny 0.00101, około 3% mniej. Przy m przekrojach składników jest 2ᵐ − 1:",
           lc_table(

@@ -108,6 +108,25 @@ f9p_8_ui <- tagList(f9p_grid_css, f9p_tree_ui("P8", "pojęcie", "Liczby wchodzą
 )))
 
 # ============================================================================
+# P20 — DWA ŹRÓDŁA ZAPŁONU (cztery przekroje przed tabelą 2^m − 1)
+# ============================================================================
+
+f9p_tree_dwa_zaplony <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
+  f9p_gate("Z", c("Zapłon"), "or",
+    f9p_leaf("I1", c("Zwarcie", "w instalacji"), sym = "I₁"),
+    f9p_leaf("I2", c("Iskra przy", "ładowaniu wózka"), sym = "I₂"), short = "I₁ ∪ I₂"),
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_leaf("D", c("Czujka", "milczy")),
+    f9p_leaf("S", c("Instalacja", "nie gasi")), short = "D ∪ S"))
+
+f9p_20_ui <- f9p_tree_ui("P20", "przypadek", "Dwa źródła zapłonu", nav = "none",
+  trees = list(main = f9p_tree_dwa_zaplony), list(
+  f9p_frame("Drzewo", "Zapłon przestaje być liściem: staje się bramką OR z dwoma źródłami. Bariery zostają te same, więc każde źródło łączy się z każdą barierą.",
+    f9p_view(p = c(I1 = "0.005", I2 = "0.003", D = "0.05", S = "0.08")),
+    read = "K₁ = {I₁, D}; K₂ = {I₁, S}; K₃ = {I₂, D}; K₄ = {I₂, S}")
+))
+
+# ============================================================================
 # P6B — OSIEM KOMBINACJI LIŚCI
 # ============================================================================
 
