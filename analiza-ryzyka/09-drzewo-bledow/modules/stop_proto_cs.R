@@ -100,34 +100,43 @@ f9p_22_ui <- f9p_tree_ui("P22", "przypadek", "Szpital: skaner w dwóch przekroja
 # P23 — BAZA PALIW: PRZELANIE ZBIORNIKA (wzorowane na Buncefield, 2005)
 # ============================================================================
 
+# Drzewo w głąb: pięć poziomów bramek zamiast szerokiego rzędu liści.
 f9p23_tree <- f9p_gate("TOP", c("Przelanie zbiornika", "przy napełnianiu"), "and",
   f9p_leaf("N", c("Dostawa większa", "niż wolne miejsce")),
-  f9p_gate("C1", c("Operator", "nie zatrzymuje"), "or",
-    f9p_leaf("G", c("Wskaźnik poziomu", "zacina się")),
-    f9p_leaf("O", c("Operator", "nie patrzy"))),
-  f9p_gate("C2", c("Wyłącznik", "nie odcina"), "or",
-    f9p_leaf("H", c("Wyłącznik", "uszkodzony")),
-    f9p_leaf("B", c("Blokada po teście", "niezdjęta"))))
+  f9p_gate("T1", c("Napełnianie", "trwa dalej"), "and",
+    f9p_gate("T2", c("Operator", "nie przerywa"), "or",
+      f9p_leaf("O", c("Operator", "nie patrzy")),
+      f9p_gate("T4", c("Wskaźnik pokazuje", "za mało"), "or",
+        f9p_leaf("G", c("Pływak", "się zacina")),
+        f9p_leaf("K", c("Błąd", "kalibracji")))),
+    f9p_gate("T3", c("Wyłącznik", "nie odcina"), "or",
+      f9p_leaf("H", c("Wyłącznik", "uszkodzony")),
+      f9p_gate("T5", c("Wyłącznik zablokowany", "po teście"), "and",
+        f9p_leaf("T", c("Niedawny", "test")),
+        f9p_leaf("Z", c("Blokada", "niezdjęta"))))))
 
-f9p23_pv <- c(N = 0.02, G = 0.001, O = 0.01, H = 0.01, B = 0.005)
-f9p23_top <- function(v) with(as.list(v), N * risk_gate_or(c(G, O)) * risk_gate_or(c(H, B)))
-f9p23_sum <- function(v) with(as.list(v), N * (G * H + G * B + O * H + O * B))
+f9p23_pv <- c(N = 0.02, O = 0.01, G = 0.001, K = 0.0005, H = 0.01, T = 0.1, Z = 0.05)
+f9p23_op <- function(v) with(as.list(v), risk_gate_or(c(O, risk_gate_or(c(G, K)))))
+f9p23_sw <- function(v) with(as.list(v), risk_gate_or(c(H, T * Z)))
+f9p23_top <- function(v) v[["N"]] * f9p23_op(v) * f9p23_sw(v)
+f9p23_sum <- function(v) with(as.list(v), N * (O + G + K) * (H + T * Z))
 f9p23_fills <- 300
 f9p23_right <- f9p23_top(f9p23_pv)
 f9p23_pv2 <- replace(f9p23_pv, "G", 0.1)
 f9p23_right2 <- f9p23_top(f9p23_pv2)
-f9p23_vals <- function(v) c(C1 = f9p_num(risk_gate_or(v[c("G", "O")]), 4), C2 = f9p_num(risk_gate_or(v[c("H", "B")]), 5), TOP = f9p_num(f9p23_top(v), 8))
+f9p23_vals <- function(v) c(T4 = f9p_num(risk_gate_or(v[c("G", "K")]), 5), T2 = f9p_num(f9p23_op(v), 5),
+  T5 = f9p_num(v[["T"]] * v[["Z"]], 4), T3 = f9p_num(f9p23_sw(v), 4), T1 = f9p_num(f9p23_op(v) * f9p23_sw(v), 6), TOP = f9p_num(f9p23_top(v), 8))
 f9p23_years <- function(x) format(signif(1 / (f9p23_fills * x), 1), big.mark = " ", scientific = FALSE)
 
 f9p_23_ui <- f9p_tree_ui("P23", "przypadek", "Baza paliw: dane w liściach",
   trees = list(main = f9p23_tree), list(
-  f9p_frame("Drzewo", "Zbiornik przelewa się, gdy dostawa jest większa niż wolne miejsce, operator nie zatrzyma napełniania i niezależny wyłącznik wysokiego poziomu nie odetnie dopływu. Operator patrzy na wskaźnik poziomu; wyłącznik po teście bywa zostawiany z założoną blokadą.",
+  f9p_frame("Drzewo", "To drzewo rośnie w głąb: każda bramka pyta „dlaczego?” o poziom niżej. Zbiornik przelewa się, gdy dostawa jest większa niż wolne miejsce, a napełnianie trwa dalej. Trwa, gdy nie przerwie go ani operator, ani wyłącznik wysokiego poziomu; operator nie przerywa, bo nie patrzy albo wskaźnik pokazuje za mało; wyłącznik nie odcina, bo jest uszkodzony albo po teście został zablokowany.",
     f9p_view(p = vapply(f9p23_pv, f9p_num, "")),
     read = "prawdopodobieństwa na jedno napełnienie"),
-  f9p_frame("Przekroje", sprintf("Cztery przekroje rzędu 3, każdy z błędnym planem dostawy. Suma przekrojów to %s wobec dokładnego %s: przybliżenie rzadkich zdarzeń wystarcza. Przy %d napełnieniach rocznie to przelanie raz na około %s lat.",
+  f9p_frame("Przekroje", sprintf("Pięć poziomów bramek spłaszcza się do sześciu przekrojów rzędu 3 i 4, każdy z błędnym planem dostawy. Suma przekrojów to %s wobec dokładnego %s: przybliżenie rzadkich zdarzeń wystarcza. Przy %d napełnieniach rocznie to przelanie raz na około %s lat.",
       f9p_num(f9p23_sum(f9p23_pv), 8), f9p_num(f9p23_right, 8), f9p23_fills, f9p23_years(f9p23_right)),
     f9p_view(p = vapply(f9p23_pv, f9p_num, ""), values = f9p23_vals(f9p23_pv)),
-    read = "{N, G, H}; {N, G, B}; {N, O, H}; {N, O, B}"),
+    read = "{N, O, H}; {N, G, H}; {N, K, H}; {N, O, T, Z}; {N, G, T, Z}; {N, K, T, Z}"),
   f9p_frame("Dane z eksploatacji", sprintf("W Buncefield wskaźnik poziomu zacinał się wielokrotnie w miesiącach przed wypadkiem. Przy P(G) = 0.1 zamiast 0.001 wynik rośnie około %.0f razy: przelanie raz na około %s lat. Struktura drzewa się nie zmieniła, zmieniła się jedna liczba w liściu.",
       f9p23_right2 / f9p23_right, f9p23_years(f9p23_right2)),
     f9p_view(p = vapply(f9p23_pv2, f9p_num, ""), values = f9p23_vals(f9p23_pv2), mark = "G"),

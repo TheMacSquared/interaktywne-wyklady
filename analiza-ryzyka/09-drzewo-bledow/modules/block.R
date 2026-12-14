@@ -650,7 +650,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
       f9p_cards_ui("Trzy przypadki, trzy lekcje", list(
         c("That’s a Lot of Nuts", "Powtórzone zdarzenie", "jeden czujnik w dwóch barierach"),
         c("Szpital", "Przekroje i istotność", "skaner w dwóch przekrojach, ryzyko gdzie indziej"),
-        c("Baza paliw", "Dane w liściach", "wskaźnik, który zacinał się już wcześniej")))
+        c("Baza paliw", "Drzewo w głąb i dane w liściach", "wskaźnik, który zacinał się już wcześniej")))
     ),
     sections = list(
       list(
@@ -691,10 +691,10 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           "Projekt zakładał dwie niezależne bariery za operatorem i wynik na poziomie raz na tysiąc lat. Ten wynik dziedziczy jednak jakość danych w liściach: wskaźnik, który zacina się regularnie, zmienia go o rząd wielkości. Analiza drzewa błędów nie kończy się więc na rachunku. Wymaga aktualizowania liczb danymi z eksploatacji i przeglądu, który zapyta, czy wyłącznik po teście naprawdę wraca do pracy.",
           risk_check("f9_chk_paliwo",
             "Analiza daje przelanie raz na około 1 000 lat, ale dziennik zmian pokazuje, że wskaźnik poziomu zacinał się kilka razy w ostatnim kwartale. Co z tego wynika?",
-            c("Wynik jest nieaktualny: trzeba poprawić P(G) i przeliczyć drzewo" = "update", "Wynik jest bezpieczny, bo każdy przekrój ma rząd 3" = "safe", "Wskaźnik trzeba usunąć z drzewa, bo jest zawodny" = "remove"),
+            c("Wynik jest nieaktualny: trzeba poprawić P(G) i przeliczyć drzewo" = "update", "Wynik jest bezpieczny, bo każdy przekrój ma co najmniej trzy zdarzenia" = "safe", "Wskaźnik trzeba usunąć z drzewa, bo jest zawodny" = "remove"),
             correct = "update",
             explanation = "Rząd przekrojów nie chroni przed złymi danymi. P(G) rzędu 0.1 zamiast 0.001 zwiększa wynik około dziesięciu razy. Wskaźnik zostaje w drzewie: to zawodne ogniwo, którego udział właśnie urósł.",
-            hints = c(safe = "Rząd 3 oznacza trzy zdarzenia naraz, ale jedno z nich może okazać się częste. Co się wtedy dzieje z iloczynem?", remove = "Usunięcie liścia z drzewa to założenie, że nigdy nie zawodzi.")
+            hints = c(safe = "Przekrój rzędu 3 oznacza trzy zdarzenia naraz, ale jedno z nich może okazać się częste. Co się wtedy dzieje z iloczynem?", remove = "Usunięcie liścia z drzewa to założenie, że nigdy nie zawodzi.")
           )
         )
       )
