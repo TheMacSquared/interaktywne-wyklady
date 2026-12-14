@@ -294,20 +294,18 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             "Ta asymetria jest pierwszym sygnałem, że miejsce liścia w drzewie decyduje o jego wadze. Wrócimy do niej w rozdziale o istotności."
           ),
           risk_check("f9_chk_bariery",
-            "Co jest ważniejsze z punktu widzenia ryzyka w powyższym przykładzie (P(D | I) = 0.05, P(S | I) = 0.08)?",
+            "Załóżmy, że czujka i instalacja zawodzą równie często: P(D | I) = P(S | I) = 0.05. Co jest ważniejsze z punktu widzenia ryzyka pożaru?",
             c("Czujka milczy (D)" = "d", "Instalacja nie gasi (S)" = "s", "Tak samo ważne" = "same"),
-            correct = "s",
-            explanation = tagList(
-              tags$ul(
-                tags$li("Miejsce w drzewie: D i S stoją w tej samej bramce OR, więc pod względem struktury są równorzędne."),
-                tags$li("Liczby: instalacja zawodzi częściej, P(S | I) = 0.08 wobec P(D | I) = 0.05, więc to ona częściej przepuszcza pożar po zapłonie."),
-                tags$li("Podwojenie: P(D | I) = 0.10 daje P(TOP) = 0.00086; P(S | I) = 0.16 daje P(D ∪ S | I) = 1 − 0.95 · 0.84 = 0.202 i P(TOP) = 0.00101."),
-                tags$li("Różnica wynika tylko z liczb. Dokładną miarę wagi liścia podaje rozdział o istotności.")
-              )
+            correct = "same",
+            explanation = tags$ul(
+              tags$li("Rachunek nie wie, czym jest liść. Widzi tylko jego miejsce w drzewie i jego prawdopodobieństwo."),
+              tags$li("Miejsce: D i S stoją w tej samej bramce OR."),
+              tags$li("Liczby: przy równych P podwojenie którejkolwiek daje P(D ∪ S | I) = 1 − 0.90 · 0.95 = 0.145 i P(TOP) = 0.000725."),
+              tags$li("W przykładzie Bananpolu (0.05 i 0.08) różnica między D i S bierze się wyłącznie z liczb, nie z tego, że to czujka albo instalacja.")
             ),
             hints = c(
-              d = "Obie bariery stoją w tej samej bramce OR. Porównaj ich prawdopodobieństwa: która zawodzi częściej?",
-              same = "Miejsce w drzewie jest takie samo (ta sama bramka OR), ale liczby nie. Sprawdź w panelu, co daje podwojenie P(D | I), a co podwojenie P(S | I)."
+              d = "Czym D różni się od S w rachunku? Sprawdź ich miejsce w drzewie i ich prawdopodobieństwa, a nie to, jakim są urządzeniem.",
+              s = "Czym S różni się od D w rachunku? Sprawdź ich miejsce w drzewie i ich prawdopodobieństwa, a nie to, jakim są urządzeniem."
             )
           )
         )
