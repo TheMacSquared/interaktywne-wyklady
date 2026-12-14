@@ -39,14 +39,14 @@ f9p_3_ui <- f9p_tree_ui("P3", "pojęcie", "Trzy piętra drzewa", list(
 # P8 — LICZBY WCHODZĄ OD DOŁU
 # ============================================================================
 
-# Siatka 100 × 100 magazyno-lat: n_init kratek z inicjacją, z nich n_top nieopanowanych.
+# Siatka 100 × 100 magazyno-lat: n_init kratek z zapłonem, z nich n_top nieopanowanych.
 # Zaznaczone kratki stoją w lewym górnym rogu w bloku o szerokości 10 kratek.
 f9p_grid_svg <- function(n_init, n_top, cell = 3, aria = NULL) {
   side <- 100 * cell
   idx <- seq_len(n_init) - 1L
   rects <- function(i, cls) if (!length(i)) "" else paste(sprintf('<rect class="%s" x="%g" y="%g" width="%g" height="%g"/>',
     cls, (i %% 10) * cell + 1, (i %/% 10) * cell + 1, cell, cell), collapse = "")
-  f9p_svg(side + 2, side + 2, aria %||% sprintf("Siatka 10 000 magazyno-lat: %d z inicjacją, %d z nieopanowanym pożarem.", n_init, n_top),
+  f9p_svg(side + 2, side + 2, aria %||% sprintf("Siatka 10 000 magazyno-lat: %d z zapłonem, %d z nieopanowanym pożarem.", n_init, n_top),
     sprintf('<rect class="f9p-grid-bg" x="1" y="1" width="%d" height="%d"/>', side, side),
     paste(sprintf('<path class="f9p-grid-line" d="M%g,1 V%d M1,%g H%d"/>', 1 + (1:9) * 10 * cell, side + 1, 1 + (1:9) * 10 * cell, side + 1), collapse = ""),
     rects(idx[idx >= n_top], "f9p-grid-init"), rects(idx[idx < n_top], "f9p-grid-top"))
@@ -61,13 +61,13 @@ f9p_grid_css <- tags$style(HTML("
 f9p_8_ui <- tagList(f9p_grid_css, f9p_tree_ui("P8", "pojęcie", "Liczby wchodzą od dołu", list(
   f9p_frame("Liście", "Struktura jest gotowa, więc liczby wchodzą od dołu: każdy liść dostaje swoje prawdopodobieństwo.",
     f9p_view(p = f9p_p_bananpol), read = "P(I) = 0.005 · d = 0.05 · s = 0.08"),
-  f9p_frame("Bramka OR", "Najniższa bramka zamienia się w jedną liczbę: bariery zawodzą przy inicjacji, gdy zawiedzie co najmniej jedna.",
+  f9p_frame("Bramka OR", "Najniższa bramka zamienia się w jedną liczbę: bariery zawodzą przy zapłonie, gdy zawiedzie co najmniej jedna.",
     f9p_view(p = f9p_p_bananpol, mark = "M", values = c(M = "0.126")), read = "1 − 0.95 · 0.92 = 0.126"),
-  f9p_frame("Bramka AND", "Wynik bramki OR jest wejściem bramki AND piętro wyżej, razem z inicjacją.",
+  f9p_frame("Bramka AND", "Wynik bramki OR jest wejściem bramki AND piętro wyżej, razem z zapłonem.",
     f9p_view(p = f9p_p_bananpol, mark = "TOP", values = c(M = "0.126", TOP = "0.00063")), read = "0.005 · 0.126 = 0.00063"),
-  f9p_frame("Skala", "Kratka to jeden magazyno-rok. Inicjacja zdarza się w 50 z 10 000, a bariery zawodzą w 12.6% z nich.",
+  f9p_frame("Skala", "Kratka to jeden magazyno-rok. Zapłon zdarza się w 50 z 10 000, a bariery zawodzą w 12.6% z nich.",
     f9p_view(p = f9p_p_bananpol, values = c(M = "0.126", TOP = "0.00063"), grow = 2),
-    f9p_view(svg = f9p_grid_svg(50, 6), title = "10 000 magazyno-lat", note = "50 z inicjacją · około 6 nieopanowanych"),
+    f9p_view(svg = f9p_grid_svg(50, 6), title = "10 000 magazyno-lat", note = "50 z zapłonem · około 6 nieopanowanych"),
     read = "50 · 0.126 = 6.3 na 10 000 magazyno-lat")
 )))
 
@@ -83,8 +83,8 @@ f9p_6b_ui <- f9p_tree_ui("P6B", "galeria", "Osiem kombinacji, trzy zapalają szc
   list(name = "Osiem kombinacji", panels = lapply(f9p6_sets, function(s)
       f9p_view(title = f9p6_name(s), lit = s, mini = TRUE, hit = f9p6_hit(s))),
     body = as.character(f9p_frame_body(list(
-      text = "Każde drzewko to jedna kombinacja liści (I po lewej, D i S pod bramką OR). Szczyt zapala się w trzech z ośmiu i w każdej z nich zachodzi inicjacja.",
-      read = "TOP aktywne: {I, D} · {I, S} · {I, D, S}"))))
+      text = "Każde drzewko to jedna kombinacja liści (I po lewej, D i S pod bramką OR). Szczyt zapala się w trzech z ośmiu i w każdej z nich zachodzi zapłon.",
+      read = "pożar (TOP) przy: {I, D} · {I, S} · {I, D, S}"))))
 ))
 
 # ============================================================================
@@ -129,9 +129,9 @@ f9p_7_ui <- tagList(f9p7_css, f9p_tree_ui("P7", "pojęcie", "Ten sam system w dw
 # ============================================================================
 
 f9p_11a_ui <- f9p_tree_ui("P11A", "galeria", "Najkrótsze drogi do szczytu", nav = "seg", seg_label = "Zbiór liści", list(
-  f9p_frame("{I, D}", "Inicjacja i brak detekcji wystarczają, żeby zapalić szczyt. Zgaś którykolwiek z tych liści, a szczyt gaśnie: przekrój jest minimalny.",
+  f9p_frame("{I, D}", "Zapłon i milcząca czujka wystarczają, żeby zapalić szczyt. Zgaś którykolwiek z tych liści, a szczyt gaśnie: przekrój jest minimalny.",
     f9p_view(lit = c("I", "D"), p = f9p_p_bananpol), read = "P(K₁) = 0.005 · 0.05 = 0.00025"),
-  f9p_frame("{I, S}", "Druga droga: inicjacja i brak tłumienia. Też minimalna, i też przechodzi przez inicjację.",
+  f9p_frame("{I, S}", "Druga droga: zapłon i instalacja, która nie gasi. Też minimalna, i też przechodzi przez zapłon.",
     f9p_view(lit = c("I", "S"), p = f9p_p_bananpol), read = "P(K₂) = 0.005 · 0.08 = 0.0004"),
   f9p_frame("{I, D, S}", "Trzy liście też zapalają szczyt, ale jeden jest zbędny: po zgaszeniu S albo D szczyt świeci dalej. To przekrój, lecz nie minimalny.",
     f9p_view(lit = c("I", "D", "S"), p = f9p_p_bananpol), read = "część wspólna K₁ ∩ K₂: 0.005 · 0.05 · 0.08 = 0.00002")
@@ -195,9 +195,9 @@ f9p15_frame <- function(leaf, name, text) {
 }
 
 f9p_15_ui <- f9p_tree_ui("P15", "pojęcie", "Dwa światy jednego liścia", nav = "seg", seg_label = "Liść", list(
-  f9p15_frame("I", "Inicjacja I", "Z inicjacją szczyt zależy już tylko od barier. Bez inicjacji nie zapali się nigdy."),
-  f9p15_frame("D", "Brak detekcji D", "Gdy detekcja na pewno zawodzi, każda inicjacja kończy się pożarem. Gdy na pewno działa, zostaje droga przez tłumienie."),
-  f9p15_frame("S", "Brak tłumienia S", "Gdy tłumienie na pewno zawodzi, każda inicjacja kończy się pożarem. Gdy na pewno działa, zostaje droga przez detekcję.")
+  f9p15_frame("I", "Zapłon I", "Ze zapłonem szczyt zależy już tylko od barier. Bez zapłonu nie zapali się nigdy."),
+  f9p15_frame("D", "Czujka milczy D", "Gdy czujka na pewno milczy, każdy zapłon kończy się pożarem. Gdy na pewno działa, zostaje droga przez tłumienie."),
+  f9p15_frame("S", "Instalacja nie gasi S", "Gdy instalacja na pewno nie gasi, każdy zapłon kończy się pożarem. Gdy na pewno działa, zostaje droga przez detekcję.")
 ))
 
 # ============================================================================
@@ -205,9 +205,9 @@ f9p_15_ui <- f9p_tree_ui("P15", "pojęcie", "Dwa światy jednego liścia", nav =
 # ============================================================================
 
 f9p17_tree <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
-  f9p_leaf("I", "Inicjacja"),
+  f9p_leaf("I", "Zapłon"),
   f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
-    f9p_leaf("D", c("Brak", "detekcji")), f9p_leaf("S", c("Brak", "tłumienia")), f9p_leaf("V", c("Zawór", "zamknięty"))))
+    f9p_leaf("D", c("Czujka", "milczy")), f9p_leaf("S", c("Instalacja", "nie gasi")), f9p_leaf("V", c("Zawór", "zamknięty"))))
 f9p17_p <- c(f9p_p_bananpol, V = "0.02")
 f9p17_or <- risk_gate_or(c(f9p_d, f9p_s, .02))   # 0.14348
 f9p17_top <- f9p_pi * f9p17_or                   # 0.000717
@@ -234,13 +234,13 @@ f9p19_vals <- c(M = "0.126", TOP = "0.00063")
 f9p_19a_ui <- f9p_tree_ui("P19A", "domknięcie", "Jedno drzewo, pięć pytań", nav = "seg", seg_label = "Pytanie", list(
   f9p_frame("Co?", "Najpierw zdanie: stan, granice, kryterium, horyzont. Bez niego drzewo nie ma szczytu.",
     f9p_view(hide = c("I", "M", "D", "S")), read = "zdarzenie szczytowe · definicja 9.1"),
-  f9p_frame("Jak?", "Potem logika bez liczb: inicjacja oraz co najmniej jedna zawiedziona bariera. Trzy z ośmiu kombinacji zapalają szczyt.",
+  f9p_frame("Jak?", "Potem logika bez liczb: zapłon oraz co najmniej jedna zawiedziona bariera. Trzy z ośmiu kombinacji zapalają szczyt.",
     f9p_view(lit = c("I", "D")), read = "TOP = I ∩ (D ∪ S) · definicja 9.3"),
   f9p_frame("Ile?", "Liczby wchodzą od dołu, bramka po bramce.",
     f9p_view(p = f9p_p_bananpol, values = f9p19_vals), read = "0.005 · 0.126 = 0.00063 · wzór (9.4)"),
-  f9p_frame("Którędy?", "Dwie najkrótsze drogi do szczytu, obie przez inicjację.",
+  f9p_frame("Którędy?", "Dwie najkrótsze drogi do szczytu, obie przez zapłon.",
     f9p_view(title = "{I, D}", lit = c("I", "D"), p = f9p_p_bananpol, note = "0.00025"),
     f9p_view(title = "{I, S}", lit = c("I", "S"), p = f9p_p_bananpol, note = "0.0004"), read = "minimalne przekroje · wzór (9.6)"),
-  f9p_frame("Co najpierw?", "Ta sama redukcja o połowę: inicjacja zabiera 50% ryzyka, tłumienie 30%, detekcja 18%. Ranking otwiera rozmowę o kosztach.",
+  f9p_frame("Co najpierw?", "Ta sama redukcja o połowę: zapłon zabiera 50% ryzyka, tłumienie 30%, detekcja 18%. Ranking otwiera rozmowę o kosztach.",
     f9p_view(mark = "I", p = c(I = "TOP −50%", S = "TOP −30%", D = "TOP −18%"), values = f9p19_vals), read = "istotność · wzór (9.10)")
 ))

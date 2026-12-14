@@ -173,18 +173,18 @@ f9p_6a_ui <- f9p_scene_ui("P6A", "piaskownica", "Zapal liście, sprawdź szczyt"
 f9p_9_ui <- f9p_scene_ui("P9", "piaskownica", "Parametry małego drzewa", "parametry",
   list(tree = f9p_tree_bananpol, base = list(i = f9p_pi, d = f9p_d, s = f9p_s)),
   lc_toolbar(
-    f9p_slider("f9p9_i", "P(inicjacji)", 0, .03, f9p_pi, .001),
+    f9p_slider("f9p9_i", "P(zapłonu)", 0, .03, f9p_pi, .001),
     f9p_slider("f9p9_d", "P(braku detekcji | I)", 0, .3, f9p_d, .01),
     f9p_slider("f9p9_s", "P(niepowodzenia tłumienia | I)", 0, .3, f9p_s, .01),
     f9p_button("base", "Stan bazowy")),
   f9p_out("stage"), f9p_out("body"),
-  lc_caption("Siatka ma zawsze 10 000 kratek: jedna kratka to jeden magazyno-rok. Kratki z inicjacją są w kolorze kurkumy, z nieopanowanym pożarem w kolorze akcentu."))
+  lc_caption("Siatka ma zawsze 10 000 kratek: jedna kratka to jeden magazyno-rok. Kratki z zapłonem są w kolorze kurkumy, z nieopanowanym pożarem w kolorze akcentu."))
 
 # ============================================================================
 # P14 — WSPÓLNA PRZYCZYNA (przykład 9.7)
 # ============================================================================
 
-f9p14_top <- function(...) f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and", f9p_leaf("I", "Inicjacja"), ...)
+f9p14_top <- function(...) f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and", f9p_leaf("I", "Zapłon"), ...)
 f9p14_c <- f9p_leaf("C", c("Wspólna", "przyczyna"))
 f9p14_d0 <- f9p_leaf("D0", c("Detekcja", "lokalnie"), sym = "D₀")
 f9p14_s0 <- f9p_leaf("S0", c("Tłumienie", "lokalnie"), sym = "S₀")

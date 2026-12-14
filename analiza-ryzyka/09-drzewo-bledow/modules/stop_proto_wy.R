@@ -50,7 +50,7 @@ f9p_12_ui <- f9p_panel("P12", "przypadek brzegowy", "Dwa wystąpienia, jedno źr
 f9p_16a_ui <- f9p_panel("P16A", "piaskownica", "Ta sama redukcja każdego liścia",
   lc_sf_figure("f9_ranking",
     control = lc_sf_slider("f9p16_r", "Redukcja parametru r", 0, 0.9, 0.5, 0.05),
-    toolbar = lc_readouts(f9p_read("ri", "Inicjacja"), f9p_read("rs", "Tłumienie"),
+    toolbar = lc_readouts(f9p_read("ri", "Zapłon"), f9p_read("rs", "Tłumienie"),
       f9p_read("rd", "Detekcja")),
     ratio = "2.2/1", max_height = "360px",
     config = list(pi = f9p_pi, d = f9p_d, s = f9p_s, top = f9p_top),

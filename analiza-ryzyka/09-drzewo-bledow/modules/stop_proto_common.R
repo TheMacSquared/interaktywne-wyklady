@@ -214,7 +214,7 @@ f9p_frame_body <- function(f) {
 # DRZEWO BŁĘDÓW (rysuje lcF9.util.tree w sceny.js)
 # ============================================================================
 
-# Węzeł drzewa. Liść: f9p_leaf("D", "Brak detekcji"); ev — zdarzenie, które liść
+# Węzeł drzewa. Liść: f9p_leaf("D", c("Czujka", "milczy")); ev — zdarzenie, które liść
 # oznacza (dwa liście o tym samym ev to jedno zdarzenie narysowane dwa razy).
 # Zdarzenie z bramką: f9p_gate("M", "Zabezpieczenia zawiodły", "or", dzieci…).
 # label: wektor wierszy napisu; short: napis w wersji mini.
@@ -225,12 +225,12 @@ f9p_gate <- function(id, label, gate, ..., short = id) {
   list(id = id, label = as.list(label), gate = gate, short = short, children = list(...))
 }
 
-# Drzewo Bananpolu: TOP = I ∩ (D ∪ S), inicjacja po lewej, bramka OR po prawej.
+# Drzewo Bananpolu: TOP = I ∩ (D ∪ S), zapłon po lewej, bramka OR po prawej.
 f9p_tree_bananpol <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
-  f9p_leaf("I", "Inicjacja"),
+  f9p_leaf("I", "Zapłon"),
   f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
-    f9p_leaf("D", c("Brak", "detekcji")),
-    f9p_leaf("S", c("Brak", "tłumienia")), short = "D ∪ S"))
+    f9p_leaf("D", c("Czujka", "milczy")),
+    f9p_leaf("S", c("Instalacja", "nie gasi")), short = "D ∪ S"))
 
 # Opis jednego rysunku drzewa (panelu). tree: nazwa drzewa z cfg$trees.
 # lit: zdarzenia bazowe, które zachodzą (stany bramek liczy JS); no: liście, które

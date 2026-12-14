@@ -89,13 +89,13 @@
             if (vis) { nSeen++; if (top) nTop++; }
             return '<tr class="' + (k === key(lit) ? "is-now" : "") + (vis && top ? " is-hit" : "") + '">' +
               evs.map(function (e) { return '<td class="n">' + (s.indexOf(e) >= 0 ? "●" : "·") + "</td>"; }).join("") +
-              '<td class="f9p6-top">' + (vis ? (top ? "aktywne" : "nie") : "?") + "</td></tr>";
+              '<td class="f9p6-top">' + (vis ? (top ? "tak" : "nie") : "?") + "</td></tr>";
           }).join("");
           var table = '<table class="lc-tbl f9p6-tbl"><thead><tr>' + evs.map(function (e) { return '<th scope="col" class="n">' + esc(e) + "</th>"; }).join("") +
-            '<th scope="col">TOP</th></tr></thead><tbody>' + rows + "</tbody></table>";
+            '<th scope="col">pożar (TOP)</th></tr></thead><tbody>' + rows + "</tbody></table>";
           ui.set("stage", '<div class="f9p-row"><div class="f9p-cell" style="flex-grow:2">' + U.tree(cfg.tree, { lit: lit }, { click: "leaf" }) +
             '</div><div class="f9p-cell f9p6-side">' + table + "</div></div>");
-          ui.set("body", '<p class="f9p-read">sprawdzone ' + nSeen + " z " + all.length + " kombinacji · TOP aktywne w " + nTop + "</p>");
+          ui.set("body", '<p class="f9p-read">sprawdzone ' + nSeen + " z " + all.length + " kombinacji · pożar w " + nTop + "</p>");
         }
       };
     },
@@ -109,7 +109,7 @@
         for (var i = 0; i < nInit; i++) {
           s += '<rect class="' + (i < nTop ? "f9p-grid-top" : "f9p-grid-init") + '" x="' + ((i % 10) * c + 1) + '" y="' + (Math.floor(i / 10) * c + 1) + '" width="' + c + '" height="' + c + '"/>';
         }
-        return U.svgWrap(side + 2, side + 2, "Siatka 10 000 magazyno-lat: " + nInit + " z inicjacją, " + nTop + " z nieopanowanym pożarem.", s);
+        return U.svgWrap(side + 2, side + 2, "Siatka 10 000 magazyno-lat: " + nInit + " z zapłonem, " + nTop + " z nieopanowanym pożarem.", s);
       }
       return {
         on: {
@@ -131,7 +131,7 @@
           var nInit = Math.round(10000 * i), nTop = Math.round(10000 * top);
           ui.set("stage", '<div class="f9p-row"><div class="f9p-cell" style="flex-grow:2">' + U.tree(cfg.tree, view) +
             '</div><div class="f9p-cell"><h4>10 000 magazyno-lat</h4>' + grid(nInit, nTop) +
-            '<p class="f9p-note">' + nInit + " z inicjacją · " + U.num(10000 * top, 1) + " nieopanowanych</p></div></div>");
+            '<p class="f9p-note">' + nInit + " z zapłonem · " + U.num(10000 * top, 1) + " nieopanowanych</p></div></div>");
           ui.set("body", '<p class="f9p-read">P(D ∪ S | I) = ' + U.fmt(or, 3) + " · P(TOP) = " + U.fmt(top, 6) +
             " · względem stanu bazowego ×" + U.fmt(top / top0, 2) + "</p>");
         }

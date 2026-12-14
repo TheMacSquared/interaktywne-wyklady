@@ -8,8 +8,8 @@ fta_quiz <- list(questions = list(
   list(question = "Ten sam liść C o q=0.05 pojawia się dwa razy pod AND. Ile wynosi P(C ∩ C)?",
     choices = c("0.0975" = "a", "0.05" = "b", "0.0025" = "c"), correct = "b",
     explanation = "C ∩ C=C; powtórzenie rysunku nie tworzy niezależnego zdarzenia."),
-  list(question = "Dwie samodzielne bariery zastępują się w opanowaniu inicjacji. Kiedy zawodzi ochrona?",
-    choices = c("Gdy zawiodą obie — AND" = "a", "Gdy zawiedzie jedna — OR" = "b", "Zawsze przy inicjacji" = "c"), correct = "a",
+  list(question = "Dwie samodzielne bariery zastępują się w opanowaniu zapłonu. Kiedy zawodzi ochrona?",
+    choices = c("Gdy zawiodą obie — AND" = "a", "Gdy zawiedzie jedna — OR" = "b", "Zawsze przy zapłonie" = "c"), correct = "a",
     explanation = "Logika jest inna niż w łańcuchu, w którym detekcja i wykonanie są wymagane razem."),
   list(question = "Co trzeba założyć w P(I)[1-(1-d)(1-s)], gdzie d=P(D | I), s=P(S | I)?",
     choices = c("Niezależność I od skutku TOP" = "a", "Rozłączność D i S" = "b", "Niezależność D i S warunkowo przy I" = "c"), correct = "c",
@@ -24,16 +24,16 @@ fta_exercises <- list(
     )
   ),
   list(
-    task = "Bananpol: policz P(TOP) dla inicjacji 0.005 oraz OR warunkowych niepowodzeń detekcji 0.05 i modułu tłumienia 0.08 przy I.",
+    task = "Bananpol: policz P(TOP) dla zapłonu 0.005 oraz OR warunkowych niepowodzeń detekcji 0.05 i modułu tłumienia 0.08 przy I.",
     answer = c(
       "Bramka OR przy I, wzór (9.2): P(D ∪ S | I) = 1 - (1 - 0.05)(1 - 0.08) = 1 - 0.874 = 0.126.",
-      "Bramka AND z inicjacją, wzór (9.4): P(TOP) = 0.005 · 0.126 = 0.00063, czyli około 6.3 nieopanowanego pożaru na 10 000 magazyno-lat. Przybliżenie rzadkich zdarzeń dałoby 0.005 · 0.13 = 0.00065 — o około 3% za dużo."
+      "Bramka AND z zapłonem, wzór (9.4): P(TOP) = 0.005 · 0.126 = 0.00063, czyli około 6.3 nieopanowanego pożaru na 10 000 magazyno-lat. Przybliżenie rzadkich zdarzeń dałoby 0.005 · 0.13 = 0.00065 — o około 3% za dużo."
     )
   ),
   list(
     task = "Diagnostyka: znajdź powtórzone zdarzenie bazowe i wyjaśnij ryzyko podwójnego liczenia.",
     answer = c(
-      "Szukamy liści o tej samej nazwie albo tym samym fizycznym źródle w różnych gałęziach: wspólne zasilanie, ta sama ekipa serwisowa, ta sama partia czujników, ta sama procedura. W drzewie Bananpolu powtarza się inicjacja I — występuje w obu minimalnych przekrojach — a po dodaniu wspólnej przyczyny także C, które wyłącza detekcję i tłumienie.",
+      "Szukamy liści o tej samej nazwie albo tym samym fizycznym źródle w różnych gałęziach: wspólne zasilanie, ta sama ekipa serwisowa, ta sama partia czujników, ta sama procedura. W drzewie Bananpolu powtarza się zapłon I — występuje w obu minimalnych przekrojach — a po dodaniu wspólnej przyczyny także C, które wyłącza detekcję i tłumienie.",
       "Rachunek bramka po bramce traktuje każde wystąpienie jak osobne, niezależne zdarzenie. Pod OR zawyża to wynik (to samo zdarzenie liczymy dwa razy), pod AND zaniża go, często o rząd wielkości (q² zamiast q). Poprawna droga: redukcja boolowska do minimalnych przekrojów, w których każde zdarzenie występuje raz, i rachunek na przekrojach (przykłady 9.5 i 9.6)."
     )
   ),
@@ -48,7 +48,7 @@ fta_exercises <- list(
     task = "Istotność: dla drzewa Bananpolu (P(I)=0.005, d=0.05, s=0.08) oblicz istotność Birnbauma każdego liścia i spadek P(TOP) po obniżeniu każdego parametru o 20%. Czy kolejność zależy od wielkości redukcji?",
     answer = c(
       "Ze wzoru (9.9): I_B(I) = 1 - 0.95 · 0.92 = 0.126; I_B(D) = 0.005 · 0.92 = 0.0046; I_B(S) = 0.005 · 0.95 = 0.00475.",
-      "Ze wzoru (9.10) przy r = 0.2: inicjacja 0.2 · 0.005 · 0.126 = 0.000126; tłumienie 0.2 · 0.08 · 0.00475 = 0.000076; detekcja 0.2 · 0.05 · 0.0046 = 0.000046. Kolejność nie zależy od r, bo spadek jest proporcjonalny do r dla każdego liścia; od r zależy tylko skala słupków."
+      "Ze wzoru (9.10) przy r = 0.2: zapłon 0.2 · 0.005 · 0.126 = 0.000126; tłumienie 0.2 · 0.08 · 0.00475 = 0.000076; detekcja 0.2 · 0.05 · 0.0046 = 0.000046. Kolejność nie zależy od r, bo spadek jest proporcjonalny do r dla każdego liścia; od r zależy tylko skala słupków."
     )
   ),
   list(
@@ -111,7 +111,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           )),
           c(
             "Kryterium rozstrzygnięcia jest najczęściej pomijanym składnikiem. „Nieopanowany” może znaczyć: pożar, który przeniósł się poza strefę zapłonu; pożar, do którego wezwano straż; albo pożar, który zniszczył towar o wartości powyżej ustalonego progu. Każda z tych wersji prowadzi do nieco innego drzewa. Nie ma jednej właściwej. Ważne, żeby wybór był jawny i żeby wszyscy uczestnicy analizy używali tego samego.",
-            "Horyzont ma też znaczenie rachunkowe. Prawdopodobieństwo inicjacji pożaru podajemy na jeden rok; dla pięciu lat byłoby inne. To ta sama reguła, co pytanie „na jak długo?” z wykładu 08: do jednego rachunku wchodzą tylko liczby policzone dla tego samego horyzontu."
+            "Horyzont ma też znaczenie rachunkowe. Prawdopodobieństwo zapłonu podajemy na jeden rok; dla pięciu lat byłoby inne. To ta sama reguła, co pytanie „na jak długo?” z wykładu 08: do jednego rachunku wchodzą tylko liczby policzone dla tego samego horyzontu."
           ),
           risk_example("9.1", "Poprawianie definicji zdarzenia szczytowego",
             problem = "Kierownik logistyki proponuje zdarzenie szczytowe: „Awaria chłodni”. Popraw tę definicję tak, żeby spełniała definicję 9.1, i wskaż, które decyzje musiałeś podjąć.",
@@ -135,7 +135,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             "Zdarzenie bazowe (liść drzewa) to zdarzenie, którego w danej analizie nie rozkładamy dalej; przypisujemy mu prawdopodobieństwo albo stan (zachodzi / nie zachodzi). Zdarzenie pośrednie to zdarzenie, które jest wynikiem bramki logicznej (definicja 9.3) łączącej zdarzenia niższego poziomu."
           )),
           c(
-            "W drzewie Bananpolu mamy trzy zdarzenia bazowe: inicjację I (zapłon w magazynie), brak detekcji D i niepowodzenie modułu tłumienia S. Zdarzeniem pośrednim jest „zabezpieczenia zawiodły”, czyli D lub S. Parametry D i S są warunkowe: d = P(D | I) i s = P(S | I) opisują zachowanie barier w chwili, gdy pożar już się zaczął. To ważne, bo czujnik, który jest sprawny w codziennych testach, może zawieść w dymie i temperaturze prawdziwego pożaru.",
+            "W drzewie Bananpolu mamy trzy zdarzenia bazowe: zapłon I (powstanie ognia w magazynie; w literaturze: zdarzenie inicjujące), brak detekcji D (czujka milczy) i niepowodzenie modułu tłumienia S (instalacja nie gasi). Zdarzeniem pośrednim jest „zabezpieczenia zawiodły”, czyli D lub S. Parametry D i S są warunkowe: d = P(D | I) i s = P(S | I) opisują zachowanie barier w chwili, gdy pożar już się zaczął. To ważne, bo czujnik, który jest sprawny w codziennych testach, może zawieść w dymie i temperaturze prawdziwego pożaru.",
             "Granica „bazowości” jest decyzją analityka, nie właściwością świata. Brak detekcji można zostawić jako liść z parametrem z karty czujnika albo rozwinąć w osobne poddrzewo. Reguła praktyczna: rozwijaj dotąd, aż dojdziesz do zdarzeń, dla których masz dane albo które ktoś potrafi bezpośrednio poprawić.",
             "Z drzewa wynika też, czego nie modelujemy. Nie ma w nim zachowania ludzi, dostępu straży ani rozmieszczenia towaru. Te czynniki nie są nieistotne; w tej wersji analizy zostały poza granicą systemu z definicji 9.1. Do konsekwencji takich decyzji wrócimy w rozdziale o kompletności drzewa."
           ),
@@ -183,7 +183,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
       list(
         id = "logika", title = "Tabela stanów drzewa",
         text = c(
-          "Logika drzewa Bananpolu brzmi: pożar wymyka się spod kontroli, gdy nastąpi inicjacja ORAZ zawiedzie co najmniej jedno z zabezpieczeń, detekcja LUB tłumienie. W zapisie zbiorowym: TOP = I ∩ (D ∪ S).",
+          "Logika drzewa Bananpolu brzmi: pożar wymyka się spod kontroli, gdy nastąpi zapłon ORAZ zawiedzie co najmniej jedno z zabezpieczeń, detekcja LUB tłumienie. W zapisie zbiorowym: TOP = I ∩ (D ∪ S).",
           "Zanim wpiszesz do drzewa pierwszą liczbę, przetestuj samą logikę. Trzy liście dają 2³ = 8 kombinacji stanów; tabela jest mała i warto ją przejść w całości. Ten test wyłapuje najdroższe błędy analizy, czyli złą bramkę albo brakującą przyczynę, wtedy, gdy poprawka kosztuje jeszcze tylko chwilę. Rachunek na błędnej strukturze jest bezbłędnie policzoną odpowiedzią na niewłaściwe pytanie."
         ),
         body = list(
@@ -193,7 +193,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           lc_action("f9_show_combos", "Pokaż wszystkie osiem kombinacji", variant = "outline"),
           # Galeria P6B: odpowiedź odsłaniana po przejściu tabeli.
           lc_reveal("f9_show_combos", id = "f9_combos", f9p_get("f9p_6b_ui")),
-          "Zdarzenie szczytowe aktywują dokładnie trzy kombinacje: {I, D}, {I, S} oraz {I, D, S}. Wszystkie zawierają inicjację, więc żadna kombinacja samych awarii barier nie wywołuje pożaru. Dwie pierwsze są najmniejsze: usunięcie z nich czegokolwiek wyłącza TOP. To pierwsze spotkanie z minimalnymi przekrojami, które w rozdziale czwartym posłużą do liczenia dużych drzew."
+          "Zdarzenie szczytowe aktywują dokładnie trzy kombinacje: {I, D}, {I, S} oraz {I, D, S}. Wszystkie zawierają zapłon, więc żadna kombinacja samych awarii barier nie wywołuje pożaru. Dwie pierwsze są najmniejsze: usunięcie z nich czegokolwiek wyłącza TOP. To pierwsze spotkanie z minimalnymi przekrojami, które w rozdziale czwartym posłużą do liczenia dużych drzew."
         )
       ),
       list(
@@ -215,7 +215,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             legend = c("R_{\\text{szereg}}" = "niezawodność układu szeregowego tych samych elementów", "R_{\\text{równoległy}}" = "niezawodność układu równoległego")),
           risk_example("9.2", "Ta sama para barier w dwóch językach",
             problem = list(
-              "Wracamy do magazynu. Przy zaistniałej inicjacji detekcja działa z prawdopodobieństwem 0.95, a moduł tłumienia z prawdopodobieństwem 0.92 (niezależnie), czyli tak samo jak wentylatory z panelu wyżej. Oblicz prawdopodobieństwo niepowodzenia ochrony w dwóch wariantach. Każdy wynik policz dwiema drogami: drzewem błędów i schematem blokowym.",
+              "Wracamy do magazynu. Przy zaistniałym zapłonie detekcja działa z prawdopodobieństwem 0.95, a moduł tłumienia z prawdopodobieństwem 0.92 (niezależnie), czyli tak samo jak wentylatory z panelu wyżej. Oblicz prawdopodobieństwo niepowodzenia ochrony w dwóch wariantach. Każdy wynik policz dwiema drogami: drzewem błędów i schematem blokowym.",
               risk_parts(
                 "Obie funkcje są wymagane.",
                 "Są to dwie samodzielne bariery."
@@ -241,13 +241,13 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
   ),
   list(
     id = "rachunek", title = "Prawdopodobieństwo zdarzenia szczytowego",
-    lead = "Liczymy od liści do korzenia. Najpierw liczymy niepowodzenie wymaganych funkcji przy inicjacji, potem ważymy je P(I).",
+    lead = "Liczymy od liści do korzenia. Najpierw liczymy niepowodzenie wymaganych funkcji przy zapłonie, potem ważymy je P(I).",
     intro = c(
       "Struktura przeszła test logiczny, więc do drzewa mogą wejść liczby. Wchodzą od dołu: każdy liść dostaje prawdopodobieństwo, a każda bramka zamienia swoje wejścia w jedną liczbę."
     ),
     callout = list(
       label = "Dane Bananpolu",
-      text = "Małe drzewo pożaru magazynu: P(inicjacji w roku) 0.005, P(braku detekcji | inicjacja) 0.05, P(niepowodzenia modułu tłumienia | inicjacja) 0.08. Analizujemy co najwyżej jedną inicjację w roku; parametry barier dotyczą tej inicjacji. Moduł tłumienia oznacza zdolność wykonawczą przy poprawnym sygnale. W modelu bazowym detekcja i tłumienie zawodzą niezależnie; w rozdziale o wspólnej przyczynie sprawdzimy wariant, w którym dzielą zasilanie. Liczby są fikcyjne.",
+      text = "Małe drzewo pożaru magazynu: P(zapłonu w roku) 0.005, P(braku detekcji | zapłon) 0.05, P(niepowodzenia modułu tłumienia | zapłon) 0.08. Analizujemy co najwyżej jeden zapłon w roku; parametry barier dotyczą tego zapłonu. Moduł tłumienia oznacza zdolność wykonawczą przy poprawnym sygnale. W modelu bazowym detekcja i tłumienie zawodzą niezależnie; w rozdziale o wspólnej przyczynie sprawdzimy wariant, w którym dzielą zasilanie. Liczby są fikcyjne.",
       color = "uwaga"
     ),
     sections = list(
@@ -261,7 +261,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             "Drugi krok ma subtelność. Parametry d = P(D | I) i s = P(S | I) są warunkowe względem I, więc nie mnożymy „niezależnych” prawdopodobieństw, tylko stosujemy regułę iloczynu z wykładu 02: P(I ∩ B) = P(I) · P(B | I), gdzie B = D ∪ S. Ta reguła jest zawsze prawdziwa. Założenie niezależności pojawia się w jednym miejscu: wewnątrz bramki OR, gdy D i S łączymy wzorem (9.2) przy ustalonym I."
           ),
           risk_formula("P(\\mathrm{TOP})=P(I)\\,[1-(1-P(D\\mid I))(1-P(S\\mid I))]", num = "9.4",
-            legend = c("P(I)" = "prawdopodobieństwo inicjacji w roku", "P(D\\mid I)=d" = "prawdopodobieństwo braku detekcji przy inicjacji", "P(S\\mid I)=s" = "prawdopodobieństwo niepowodzenia modułu tłumienia przy inicjacji")),
+            legend = c("P(I)" = "prawdopodobieństwo zapłonu w roku", "P(D\\mid I)=d" = "prawdopodobieństwo braku detekcji przy zapłonie", "P(S\\mid I)=s" = "prawdopodobieństwo niepowodzenia modułu tłumienia przy zapłonie")),
           risk_derivation("wzór (9.4)", c(
             "Zdarzenie szczytowe to TOP = I ∩ (D ∪ S). Reguła iloczynu daje P(TOP) = P(I) · P(D ∪ S | I).",
             "Wewnątrz bramki OR przechodzimy do dopełnienia: D ∪ S nie zachodzi dokładnie wtedy, gdy nie zachodzi ani D, ani S. Przy warunkowej niezależności D i S względem I prawdopodobieństwo tego dopełnienia to iloczyn."
@@ -275,9 +275,9 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             problem = "Dla danych Bananpolu (P(I) = 0.005, d = 0.05, s = 0.08) oblicz P(TOP) rachunkiem od liści do korzenia. Zinterpretuj wynik w skali 10 000 magazyno-lat.",
             steps = c(
               "Poziom 1, bramka OR przy I: P(D ∪ S | I) = 1 - 0.95 · 0.92 = 1 - 0.874 = 0.126.",
-              "Poziom 2, bramka AND z inicjacją: P(TOP) = 0.005 · 0.126 = 0.00063.",
+              "Poziom 2, bramka AND z zapłonem: P(TOP) = 0.005 · 0.126 = 0.00063.",
               "Skala: 0.00063 · 10 000 = 6.3. Spośród 10 000 magazyno-lat średnio około 6 kończy się nieopanowanym pożarem.",
-              "Kontrola rzędu wielkości: inicjacja zdarza się w 50 na 10 000 magazyno-lat, a bariery zawodzą w 12.6% z nich — 50 · 0.126 = 6.3."
+              "Kontrola rzędu wielkości: zapłon zdarza się w 50 na 10 000 magazyno-lat, a bariery zawodzą w 12.6% z nich — 50 · 0.126 = 6.3."
             ),
             answer = "P(TOP) = 0.00063, czyli około 6.3 nieopanowanego pożaru na 10 000 magazyno-lat."
           )
@@ -286,11 +286,11 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
       list(
         id = "parametry", title = "Wrażliwość wyniku na parametry",
         body = list(
-          risk_try("zacznij od stanu bazowego i sprawdź wynik przykładu 9.3. Potem podwój P(inicjacji), a osobno podwój P(braku detekcji). Porównaj, jak zmienia się P(TOP) w obu przypadkach."),
+          risk_try("zacznij od stanu bazowego i sprawdź wynik przykładu 9.3. Potem podwój P(zapłonu), a osobno podwój P(braku detekcji). Porównaj, jak zmienia się P(TOP) w obu przypadkach."),
           # Piaskownica P9: liczby na drzewie i siatka 10 000 magazyno-lat.
           f9p_get("f9p_9_ui"),
           c(
-            "W stanie bazowym panel pokazuje P(D ∪ S | I) = 0.126 i P(TOP) = 0.000630. Podwojenie inicjacji do 0.010 podwaja wynik do 0.00126: inicjacja wchodzi przez AND, więc działa proporcjonalnie. Podwojenie braku detekcji do 0.10 zmienia wynik słabiej: P(D ∪ S | I) = 1 - 0.90 · 0.92 = 0.172, a P(TOP) = 0.00086, czyli wzrost o około 37%.",
+            "W stanie bazowym panel pokazuje P(D ∪ S | I) = 0.126 i P(TOP) = 0.000630. Podwojenie P(zapłonu) do 0.010 podwaja wynik do 0.00126: zapłon wchodzi przez AND, więc działa proporcjonalnie. Podwojenie braku detekcji do 0.10 zmienia wynik słabiej: P(D ∪ S | I) = 1 - 0.90 · 0.92 = 0.172, a P(TOP) = 0.00086, czyli wzrost o około 37%.",
             "Ta asymetria jest pierwszym sygnałem, że miejsce liścia w drzewie decyduje o jego wadze. Wrócimy do niej w rozdziale o istotności."
           )
         )
@@ -355,10 +355,10 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           )),
           "W drzewie Bananpolu {I, D, S} jest przekrojem, ale nie minimalnym: po usunięciu S zostaje {I, D}, które nadal wystarcza. Minimalność dotyczy zawierania, a nie najmniejszej liczebności w całym drzewie.",
           f9p_cards_ui("Dwa minimalne przekroje drzewa Bananpolu", list(
-            c("K₁ = {I, D}", "inicjacja i brak detekcji", "P(K₁) = 0.005 · 0.05 = 0.00025"),
-            c("K₂ = {I, S}", "inicjacja i brak tłumienia", "P(K₂) = 0.005 · 0.08 = 0.0004")),
-            caption = "Oba przekroje mają rząd 2 i oba zawierają inicjację."),
-          "Przekroje czyta się jak diagnozę architektury. Przekrój jednoelementowy to pojedynczy punkt awarii, czyli najpilniejszy sygnał do przeprojektowania; nasze drzewo takiego nie ma. Zdarzenie wspólne dla wielu przekrojów (u nas inicjacja) wskazuje, gdzie jedna interwencja osłabia kilka scenariuszy naraz: wyeliminowanie I wyłącza oba, a wyeliminowanie D albo S tylko jeden."
+            c("K₁ = {I, D}", "zapłon i milcząca czujka", "P(K₁) = 0.005 · 0.05 = 0.00025"),
+            c("K₂ = {I, S}", "zapłon i instalacja, która nie gasi", "P(K₂) = 0.005 · 0.08 = 0.0004")),
+            caption = "Oba przekroje mają rząd 2 i oba zawierają zapłon."),
+          "Przekroje czyta się jak diagnozę architektury. Przekrój jednoelementowy to pojedynczy punkt awarii, czyli najpilniejszy sygnał do przeprojektowania; nasze drzewo takiego nie ma. Zdarzenie wspólne dla wielu przekrojów (u nas zapłon) wskazuje, gdzie jedna interwencja osłabia kilka scenariuszy naraz: wyeliminowanie I wyłącza oba, a wyeliminowanie D albo S tylko jeden."
         )
       ),
       list(
@@ -442,7 +442,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           f9p_get("f9p_12_ui"),
           c(
             "Przy q = 0.05 poprawna wartość to 0.050. Błędne OR daje 1 - 0.95² = 0.0975, prawie dwa razy za dużo. Błędne AND daje 0.05² = 0.0025, dwadzieścia razy za mało. Im mniejsze q, tym gorzej wypada AND: przy q = 0.01 kwadrat zaniża wynik stukrotnie. Pomyłka pod bramką AND jest groźniejsza, bo daje wrażenie redundancji tam, gdzie jej nie ma.",
-            "Ten sam mechanizm działa w drzewie pożaru w łagodniejszą stronę. Inicjacja I występuje w obu przekrojach. Gdyby potraktować przekroje jak niezależne zdarzenia i połączyć je wzorem (9.2), wyszłoby około 0.00064990 zamiast 0.00063, czyli 3% za dużo."
+            "Ten sam mechanizm działa w drzewie pożaru w łagodniejszą stronę. Zapłon I występuje w obu przekrojach. Gdyby potraktować przekroje jak niezależne zdarzenia i połączyć je wzorem (9.2), wyszłoby około 0.00064990 zamiast 0.00063, czyli 3% za dużo."
           ),
           risk_check("f9_chk_powt",
             "W drzewie liść Z występuje w dwóch gałęziach połączonych bramką AND. Analityk policzył je jak niezależne kopie. Jaki jest najbardziej prawdopodobny skutek?",
@@ -463,7 +463,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           # Piaskownica P14: wspólna przyczyna z własnymi, stałymi parametrami.
           f9p_get("f9p_14_ui"),
           risk_formula("P(\\mathrm{TOP})=P(I)\\,\\bigl[q+(1-q)\\bigl(1-(1-d_0)(1-s_0)\\bigr)\\bigr]", num = "9.8",
-            legend = c("q=P(C\\mid I)" = "prawdopodobieństwo wspólnego niepowodzenia obu funkcji przy inicjacji", "d_0, s_0" = "lokalne niepowodzenia detekcji i tłumienia bez przyczyny C")),
+            legend = c("q=P(C\\mid I)" = "prawdopodobieństwo wspólnego niepowodzenia obu funkcji przy zapłonie", "d_0, s_0" = "lokalne niepowodzenia detekcji i tłumienia bez przyczyny C")),
           "Wzór (9.8) czyta się jak drzewo: albo zachodzi wspólna przyczyna (q), albo nie zachodzi (1 - q) i wtedy działa zwykła bramka OR lokalnych niepowodzeń. Zapis przez przekroje daje to samo: TOP = (I ∩ C) ∪ (I ∩ D₀) ∪ (I ∩ S₀). Nowy przekrój {I, C} ma dwa elementy, tak samo jak pozostałe; nie musi być krótszy ani dominujący.",
           risk_example("9.7", "Ile kosztuje wspólne zasilanie?",
             problem = list(
@@ -517,13 +517,13 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             "∂P(TOP)/∂p_i = A - B = I_B(i)"
           )),
           risk_example("9.8", "Istotności w drzewie Bananpolu",
-            problem = "Oblicz istotność Birnbauma inicjacji I, braku detekcji D i niepowodzenia tłumienia S dla P(I) = 0.005, d = 0.05, s = 0.08.",
+            problem = "Oblicz istotność Birnbauma zapłonu I, braku detekcji D i niepowodzenia tłumienia S dla P(I) = 0.005, d = 0.05, s = 0.08.",
             steps = c(
               "I: gdy I zachodzi, P(TOP) = 0.126; gdy nie — 0. I_B(I) = 0.126.",
               "D: gdy D zachodzi, TOP = I, więc P = 0.005; gdy nie — TOP = I ∩ S, więc P = 0.005 · 0.08 = 0.0004. I_B(D) = 0.0046 = 0.005 · (1 - 0.08).",
               "S: analogicznie 0.005 - 0.005 · 0.05 = 0.00475 = 0.005 · (1 - 0.05)."
             ),
-            answer = "I_B(I) = 0.126, I_B(D) = 0.0046, I_B(S) = 0.00475. Istotność Birnbauma mierzy wrażliwość na bezwzględną zmianę p_i — ale zmiana inicjacji o 0.01 i zmiana braku detekcji o 0.01 to w praktyce zupełnie różne przedsięwzięcia."
+            answer = "I_B(I) = 0.126, I_B(D) = 0.0046, I_B(S) = 0.00475. Istotność Birnbauma mierzy wrażliwość na bezwzględną zmianę p_i — ale zmiana P(zapłonu) o 0.01 i zmiana braku detekcji o 0.01 to w praktyce zupełnie różne przedsięwzięcia."
           )
         )
       ),
@@ -541,11 +541,11 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             "Istotność krytyczna zdarzenia bazowego i to względny spadek P(TOP) przypadający na względny spadek p_i. Równoważnie: prawdopodobieństwo, że zdarzenie i zaszło i było krytyczne, pod warunkiem że zaszło zdarzenie szczytowe."
           )),
           c(
-            "Przy r = 0.5 słupki mają wysokości 0.000315 dla inicjacji, 0.000190 dla tłumienia i 0.000115 dla detekcji, czyli 50%, 30% i 18% wyjściowego P(TOP). Istotności krytyczne wynoszą więc 1, około 0.60 dla tłumienia i około 0.37 dla detekcji.",
-            "Zmiana r skaluje wszystkie słupki w tej samej proporcji i nie zmienia kolejności, tak jak mówi wzór (9.10). Inicjacja wygrywa, bo każdy scenariusz przez nią przechodzi: należy do obu minimalnych przekrojów. Tłumienie wyprzedza detekcję, bo zawodzi częściej (0.08 wobec 0.05), więc jego przekrój {I, S} odpowiada za większą część ryzyka.",
+            "Przy r = 0.5 słupki mają wysokości 0.000315 dla zapłonu, 0.000190 dla tłumienia i 0.000115 dla detekcji, czyli 50%, 30% i 18% wyjściowego P(TOP). Istotności krytyczne wynoszą więc 1, około 0.60 dla tłumienia i około 0.37 dla detekcji.",
+            "Zmiana r skaluje wszystkie słupki w tej samej proporcji i nie zmienia kolejności, tak jak mówi wzór (9.10). Zapłon wygrywa, bo każdy scenariusz przez nią przechodzi: należy do obu minimalnych przekrojów. Tłumienie wyprzedza detekcję, bo zawodzi częściej (0.08 wobec 0.05), więc jego przekrój {I, S} odpowiada za większą część ryzyka.",
             "Ranking nie mówi, ile kosztuje każda poprawa. Gdyby obniżenie P(I) o połowę wymagało na przykład 200 tys. zł, a taka sama względna poprawa tłumienia 20 tys. zł, to drugi wariant usuwałby 30% ryzyka za dziesiątą część ceny pierwszego. Takie zestawienia w złotych robi ostatni wykład."
           ),
-          lc_note("Dla dociekliwych", tags$p("W literaturze spotkasz też miarę Fussella–Vesely’ego: udział w P(TOP) przekrojów zawierających dane zdarzenie. Dla inicjacji wynosi 1, dla detekcji 0.00025 / 0.00063 ≈ 0.40, dla tłumienia 0.0004 / 0.00063 ≈ 0.63, czyli kolejność jest ta sama co dla istotności krytycznej. Różne miary odpowiadają na nieco różne pytania, ale w małych drzewach zwykle prowadzą do tego samego rankingu.")),
+          lc_note("Dla dociekliwych", tags$p("W literaturze spotkasz też miarę Fussella–Vesely’ego: udział w P(TOP) przekrojów zawierających dane zdarzenie. Dla zapłonu wynosi 1, dla detekcji 0.00025 / 0.00063 ≈ 0.40, dla tłumienia 0.0004 / 0.00063 ≈ 0.63, czyli kolejność jest ta sama co dla istotności krytycznej. Różne miary odpowiadają na nieco różne pytania, ale w małych drzewach zwykle prowadzą do tego samego rankingu.")),
           risk_check("f9_chk_rank",
             "Dlaczego obniżenie P(I) o połowę obniża P(TOP) dokładnie o połowę?",
             c("Bo I należy do każdego minimalnego przekroju, a P(TOP) jest proporcjonalne do P(I)" = "all", "Bo I ma największe prawdopodobieństwo w drzewie" = "largest", "Bo redukcja o połowę zawsze działa proporcjonalnie" = "always"),
@@ -574,7 +574,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
         body = list(
           "Przyczyna nieobecna w drzewie ma w rachunku prawdopodobieństwo zero. Nie dlatego, że jest niemożliwa, lecz dlatego, że nikt o niej nie pomyślał. Niekompletność zawsze działa w jedną stronę: brakujący liść pod bramką OR może tylko podnieść wynik, więc drzewo niekompletne zaniża ryzyko. Nie da się tego wykryć rachunkiem, bo rachunek jest bezbłędny dla drzewa, które dostał. Pomagają listy kontrolne typowych przyczyn, przegląd przez osoby spoza zespołu i porównanie z protokołami z incydentów w podobnych obiektach.",
           risk_example("9.9", "Zapomniany zawór",
-            problem = "Przegląd ekspercki wskazuje brakującą przyczynę: po konserwacji zawór zasilający instalację tłumienia bywa pozostawiany zamknięty. Przy inicjacji zdarza się to z prawdopodobieństwem 0.02, niezależnie od D i S. Jak zmienia się P(TOP) i lista minimalnych przekrojów?",
+            problem = "Przegląd ekspercki wskazuje brakującą przyczynę: po konserwacji zawór zasilający instalację tłumienia bywa pozostawiany zamknięty. Przy zapłonie zdarza się to z prawdopodobieństwem 0.02, niezależnie od D i S. Jak zmienia się P(TOP) i lista minimalnych przekrojów?",
             steps = c(
               "Zamknięty zawór V wystarcza, żeby tłumienie zawiodło, więc dołącza do bramki OR: TOP = I ∩ (D ∪ S ∪ V).",
               "Ze wzoru (9.2): P(D ∪ S ∪ V | I) = 1 - 0.95 · 0.92 · 0.98 = 0.14348.",
@@ -610,7 +610,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             c("Zdarzenie szczytowe", "Czy jest jednoznaczne?", "stan, granice, kryterium, horyzont"),
             c("Lista przyczyn", "Czego w drzewie brakuje?", "zawór zamknięty po przeglądzie"),
             c("Niezależność", "Gdzie ją założono?", "wspólne zasilanie, ta sama ekipa"),
-            c("Jednostki i horyzonty", "Czy są zgodne?", "inicjacja na rok, bariery na inicjację"),
+            c("Jednostki i horyzonty", "Czy są zgodne?", "zapłon na rok, bariery na jeden zapłon"),
             c("Dane", "Które są niepewne albo fikcyjne?", "d między 0.02 a 0.10")))
         )
       )
@@ -632,7 +632,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
         text = c(
           "Analiza drzewa błędów zaczyna się od zdania, nie od liczby: audytowalnej definicji zdarzenia szczytowego (definicja 9.1). Drzewo rozkłada ten stan na zdarzenia pośrednie i bazowe, łącząc je bramkami AND i OR. Dla niezależnych wejść bramka AND daje iloczyn (9.1), a bramka OR dopełnienie iloczynu dopełnień (9.2). Dzięki dualności (9.3) drzewo błędów jest schematem blokowym zapisanym w języku awarii.",
           "Rachunek od liści do korzenia (9.4) jest poprawny, gdy każdy liść występuje w drzewie raz. Ogólniejszą drogą są minimalne przekroje (9.6): zdarzenie szczytowe jest ich sumą, a P(TOP) liczymy z zasady włączeń i wyłączeń albo przybliżeniem rzadkich zdarzeń (9.5, 9.7). Powtórzone zdarzenia i wspólne przyczyny (9.8) trzeba zredukować algebraicznie, zanim cokolwiek pomnożymy.",
-          "Miary istotności (9.9, 9.10) zamieniają drzewo w ranking: w drzewie Bananpolu najważniejsza jest inicjacja, bo należy do każdego przekroju. Ranking otwiera dopiero rozmowę o kosztach, a wynik całej analizy jest tak dobry, jak kompletność drzewa i jakość danych w liściach."
+          "Miary istotności (9.9, 9.10) zamieniają drzewo w ranking: w drzewie Bananpolu najważniejszy jest zapłon, bo należy do każdego przekroju. Ranking otwiera dopiero rozmowę o kosztach, a wynik całej analizy jest tak dobry, jak kompletność drzewa i jakość danych w liściach."
         )
       ),
       list(

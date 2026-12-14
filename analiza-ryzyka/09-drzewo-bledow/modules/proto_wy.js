@@ -104,7 +104,7 @@
         var I = cfg.pi, d = cfg.d, s = cfg.s, top = cfg.top;
         // P(TOP) = I · (1 − (1 − d)(1 − s)); redukcja liścia o r zmniejsza jego parametr o r.
         function tp(d1, s1) { return I * (1 - (1 - d1) * (1 - s1)); }
-        // Inicjacja: P(I) zmniejszone o r, więc spadek to r · top.
+        // Zapłon: P(I) zmniejszone o r, więc spadek to r · top.
         var dI = top * r;
         var dS = top - tp(d, s * (1 - r));
         var dD = top - tp(d * (1 - r), s);
@@ -113,7 +113,7 @@
         state.y = y;
         return {
           x: [0.4, 3.6], y: [0, 100],
-          xTicks: [1, 2, 3], xLabels: { 1: "Inicjacja", 2: "Tłumienie", 3: "Detekcja" },
+          xTicks: [1, 2, 3], xLabels: { 1: "Zapłon", 2: "Tłumienie", 3: "Detekcja" },
           xName: "", yName: "Spadek P(TOP) (%)",
           layers: [
             { type: "bins", data: [[0.6, 1.4, y[0]], [1.6, 2.4, y[1]], [2.6, 3.4, y[2]]],
@@ -122,7 +122,7 @@
             { type: "text", x: 2, y: y[1], text: f6(dS) + " · " + pct(dS, top) + "%", color: P.ink, align: "center", mono: true },
             { type: "text", x: 3, y: y[2], text: f6(dD) + " · " + pct(dD, top) + "%", color: P.ink, align: "center", mono: true }
           ],
-          aria: "Słupki spadku P(TOP) dla redukcji " + r + ": inicjacja " + pct(dI, top) + "%, tłumienie " + pct(dS, top) + "%, detekcja " + pct(dD, top) + "% wyjściowego P(TOP)."
+          aria: "Słupki spadku P(TOP) dla redukcji " + r + ": zapłon " + pct(dI, top) + "%, tłumienie " + pct(dS, top) + "%, detekcja " + pct(dD, top) + "% wyjściowego P(TOP)."
         };
       },
       update: function (root, state) {
