@@ -58,7 +58,7 @@
             ", przeoczenie " + U.fmtP(m.miss) + ", awaria chłodzenia " + U.fmtP(m.cooling_failure) + ".", svg));
           var cost = cfg.variants[k].cost;
           ui.set("read", '<p class="i10p-read">P(TOP) = ' + U.fmtP(m.initiation) + " · [1 − " + U.fmtP(1 - m.miss) + " · " + U.fmtP(m.system_r) +
-            "] = " + U.fmtP(m.top) + " · " + U.per10000(m.top) + " okresów pracy" + (cost != null ? " · koszt " + cost : "") + "</p>");
+            "] = " + U.fmtP(m.top) + " (" + U.per10000(m.top) + " okresów pracy)" + (cost != null ? "; koszt " + cost : "") + "</p>");
         }
       };
     }
@@ -89,7 +89,7 @@
         layers.push({ type: "hbins", data: rs.map(function (r) { return [r.y - 0.32, r.y + 0.32, r.top]; }),
           colors: rs.map(function (r) { return r.ok ? P.secondary : C.alpha(P.subtle, 0.3); }) });
         rs.forEach(function (r) {
-          layers.push({ type: "text", x: 0, y: r.y, text: U.fmtP(r.top) + " · koszt " + r.cost + (r.ok ? "" : " · poza budżetem"),
+          layers.push({ type: "text", x: 0, y: r.y, text: U.fmtP(r.top) + "; koszt " + r.cost + (r.ok ? "" : ", poza budżetem"),
             color: r.ok ? P.surface : P.ink, align: "left", valign: "middle", mono: true, bold: r === best });
         });
         layers.push({ type: "vline", x: base, color: P.ink, width: 1.6, dash: [6, 4] });

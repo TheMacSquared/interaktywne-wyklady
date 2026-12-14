@@ -91,13 +91,13 @@ c7p33_svg <- function(step) {
 c7p33_frames <- list(
   list(name = "Ile w okienku",
     text = "Te same awarie widziane dwa razy: u góry przez kontrole co 50 h, u dołu na osi czasu. Pierwsze pytanie: ile zdarzeń wpadnie do okienka? W krokach odpowiada rozkład dwumianowy, w czasie rozkład Poissona o średniej λt.",
-    read = "B(20; 0.1): średnio 2 · Poisson: λt = 1000/500 = 2"),
+    read = "B(20; 0.1): średnio 2;  Poisson: λt = 1000/500 = 2"),
   list(name = "Ile do pierwszego",
     text = "Drugie pytanie: ile czekamy na pierwsze zdarzenie? W krokach to rozkład geometryczny, w czasie wykładniczy. Odstępy między kolejnymi awariami mają ten sam rozkład.",
-    read = "geometryczny: średnio 1/p = 10 kontroli · wykładniczy: średnio 1/λ = 500 h"),
+    read = "geometryczny: średnio 1/p = 10 kontroli;  wykładniczy: średnio 1/λ = 500 h"),
   list(name = "Ile do trzeciego",
     text = "Trzecie pytanie: ile czekamy na trzecie zdarzenie? W krokach to rozkład ujemny dwumianowy, w czasie rozkład gamma (Erlanga) z α = 3: suma trzech odstępów. To czas, po którym magazyn z trzema zapasowymi wentylatorami będzie pusty.",
-    read = "ujemny dwumianowy: średnio r/p = 30 kontroli · gamma: średnio α/λ = 1500 h"),
+    read = "ujemny dwumianowy: średnio r/p = 30 kontroli;  gamma: średnio α/λ = 1500 h"),
   list(name = "Kroki coraz krótsze",
     text = "Gdy kontrole są coraz częstsze, a p = λΔ coraz mniejsze, wykrycia zbliżają się do prawdziwych chwil awarii. Dwumianowy przechodzi w Poissona, geometryczny w wykładniczy, ujemny dwumianowy w gammę.",
     read = "krok 200 h → 50 h → 10 h: p = 0.4 → 0.1 → 0.02")

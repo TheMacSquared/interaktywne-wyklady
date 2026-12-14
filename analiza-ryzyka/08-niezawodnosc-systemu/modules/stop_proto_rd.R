@@ -144,7 +144,7 @@ s8p4_frames <- list(
   list(name = "Oś czasu", text = "Każda liczba ma swój wymagany czas pracy: 1000 h i rok, czyli 8760 h. Na osi czasu leżą w dwóch różnych miejscach.", read = NULL),
   list(name = "Krzywe", text = "Niezawodność maleje z czasem. W modelu wykładniczym przez każdy punkt przechodzi jedna krzywa R(t).", read = NULL),
   list(name = "Wspólna kreska", text = "Dla wymaganego czasu pracy 1000 h czujnik ma 0.9942, nie 0.95. Mnożyć wolno tylko wartości z jednej pionowej kreski.",
-    read = sprintf("0.92 · %s = %s · ryzyko %s zamiast 0.126", s8p_fix(s8p4_det1000, 4), s8p_fix(s8p4_sys, 3), s8p_fix(1 - s8p4_sys, 3)))
+    read = sprintf("0.92 · %s = %s;  ryzyko %s zamiast 0.126", s8p_fix(s8p4_det1000, 4), s8p_fix(s8p4_sys, 3), s8p_fix(1 - s8p4_sys, 3)))
 )
 s8p4_svg <- function(step) {
   if (step == 1) return(s8p_svg(800, 240, "Karta katalogowa: wentylator 0.92 na 1000 godzin, czujnik 0.95 na rok. Naiwny iloczyn 0.874.", s8p4_card))
@@ -227,20 +227,20 @@ s8p15_frames <- list(
   list(name = "Hala", text = "W hali oba wentylatory są wpięte w jedną rozdzielnicę. Na schemacie jej nie było.", read = NULL),
   list(name = "Awaria", text = "Rozdzielnica pada i oba wentylatory stają w tej samej sekundzie. To nie zbieg dwóch awarii, tylko jedna awaria o dwóch skutkach.", read = NULL),
   list(name = "Brakujący blok", text = "Dopisujemy rozdzielnicę jako blok w szeregu: jej niezawodność to 1 − q = 0.99. Na tysiąc okresów pracy 10 kończy awaria rozdzielnicy, a 4 awaria obu wentylatorów.",
-    read = sprintf("nieudane: %d na 1000 · R = 0.99 · 0.996 = %s", s8p15_pow + s8p15_fans, s8p_fix(s8p15_r, 3)))
+    read = sprintf("nieudane: %d na 1000;  R = 0.99 · 0.996 = %s", s8p15_pow + s8p15_fans, s8p_fix(s8p15_r, 3)))
 )
 s8p15_svg <- function(step) {
   lab <- c("Wentylator A", "Wentylator B", "Rozdzielnica"); sub <- c("0.92", "0.95", "0.99")
   switch(step,
     s8p_svg(800, 280, "Schemat równoległy dwóch wentylatorów i tysiąc okresów pracy, z których cztery są nieudane.",
       s8p_rbd_center(400, 84, stages = list(c(1, 2)), labels = lab, sub = sub, bw = 132),
-      s8p15_grid(196, c("s8p-cell-bad" = s8p15_fans0, "s8p-cell-ok" = s8p15_n - s8p15_fans0), "tysiąc okresów pracy · burgund: stają oba wentylatory")),
+      s8p15_grid(196, c("s8p-cell-bad" = s8p15_fans0, "s8p-cell-ok" = s8p15_n - s8p15_fans0), "tysiąc okresów pracy; burgund: stają oba wentylatory")),
     s8p_svg(800, 218, "Hala: rozdzielnica zasila kablami oba wentylatory.", s8p15_hall(TRUE)),
     s8p_svg(800, 218, "Rozdzielnica pada, oba wentylatory stoją.", s8p15_hall(FALSE)),
     s8p_svg(800, 280, "Schemat z blokiem rozdzielnicy w szeregu przed wentylatorami i tysiąc okresów pracy, z których czternaście jest nieudanych.",
       s8p_rbd_center(400, 84, stages = list(3, c(1, 2)), labels = lab, sub = sub, mark = 3, bw = 132),
       s8p15_grid(196, c("s8p-cell-alt" = s8p15_pow, "s8p-cell-bad" = s8p15_fans, "s8p-cell-ok" = s8p15_n - s8p15_pow - s8p15_fans),
-        "tysiąc okresów pracy · złote: pada rozdzielnica · burgund: stają oba wentylatory"))
+        "tysiąc okresów pracy; złote: pada rozdzielnica; burgund: stają oba wentylatory"))
   )
 }
 s8p_15_ui <- s8p_frames_ui("P15", "scena", "Jedna rozdzielnica", s8p15_frames, s8p15_svg)
@@ -267,10 +267,10 @@ s8p18_row <- function(k) {
       s8p_text(790, y + 16, "okresów pracy", 12, "s8p-subtle", "end")) else "")
 }
 s8p18_frames <- list(
-  list(name = "Jeden wentylator", text = "Wentylator kosztuje 10 tys. zł i ma niezawodność 0.9. Na 10 000 okresów pracy zawodzi tysiąc.", read = "koszt 10 tys. zł · nieudane 1000 na 10 000"),
-  list(name = "Drugi", text = "Kierownik dokłada drugi wentylator za kolejne 10 tys. zł. Nieudanych okresów pracy jest dziesięć razy mniej.", read = "koszt 20 tys. zł · nieudane 100 na 10 000"),
-  list(name = "Trzeci", text = "Trzeci znowu zmniejsza ryzyko dziesięciokrotnie. Ratuje jednak już tylko 90 okresów pracy.", read = "koszt 30 tys. zł · nieudane 10 na 10 000"),
-  list(name = "Czwarty", text = "Czwarty ratuje 9 okresów pracy. Kosztuje tyle samo co drugi, który uratował 900.", read = "koszt 40 tys. zł · nieudane 1 na 10 000"),
+  list(name = "Jeden wentylator", text = "Wentylator kosztuje 10 tys. zł i ma niezawodność 0.9. Na 10 000 okresów pracy zawodzi tysiąc.", read = "koszt 10 tys. zł;  nieudane 1000 na 10 000"),
+  list(name = "Drugi", text = "Kierownik dokłada drugi wentylator za kolejne 10 tys. zł. Nieudanych okresów pracy jest dziesięć razy mniej.", read = "koszt 20 tys. zł;  nieudane 100 na 10 000"),
+  list(name = "Trzeci", text = "Trzeci znowu zmniejsza ryzyko dziesięciokrotnie. Ratuje jednak już tylko 90 okresów pracy.", read = "koszt 30 tys. zł;  nieudane 10 na 10 000"),
+  list(name = "Czwarty", text = "Czwarty ratuje 9 okresów pracy. Kosztuje tyle samo co drugi, który uratował 900.", read = "koszt 40 tys. zł;  nieudane 1 na 10 000"),
   list(name = "Rachunek", text = "Cena jednego uratowanego okresu pracy rośnie z każdym wentylatorem dziesięć razy. Względna korzyść jest stała, bezwzględna znika.",
     read = sprintf("cena uratowanego okresu pracy: %s zł", paste(round(s8p18_cost / s8p18_saved), collapse = " → ")))
 )

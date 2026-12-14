@@ -107,7 +107,7 @@ s8p5_arch <- function(key, h = 190) {
       s8p_rbd_center(340, h / 2 - 8, stages = a$stages, labels = a$labels, up = up, click = TRUE, bw = 132)),
     status = function(up) {
       ok <- s8p_rbd_works(a$stages, up); down <- sum(!up)
-      tags$p(class = "s8p-read", sprintf("zepsute bloki: %d · %s", down,
+      tags$p(class = "s8p-read", sprintf("zepsute bloki: %d;  %s", down,
         if (ok) "droga istnieje, lampka świeci" else "nie ma drogi, lampka zgaszona"))
     })
 }

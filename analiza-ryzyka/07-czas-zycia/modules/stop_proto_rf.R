@@ -45,8 +45,8 @@ c7p_17_ui <- c7p_panel("P17", "piaskownica", "Ten sam MTTF, inny ranking",
   lc_sf_figure("c7_ranking",
     control = list(lc_sf_slider("c7p17_t", "Wymagany czas pracy", 100, 3500, 1000, 50, suffix = " h"),
       lc_segmented("c7p17_view", "Widok", c("krzywe R(t)" = "curves", "linie życia" = "lines"))),
-    toolbar = lc_readouts(c7p_read("r1", "β = 0.7: R(t) · działa"), c7p_read("r2", "β = 1: R(t) · działa"),
-      c7p_read("r3", "β = 2.5: R(t) · działa"), c7p_read("best", "Prowadzi")),
+    toolbar = lc_readouts(c7p_read("r1", "β = 0.7: R(t)"), c7p_read("r2", "β = 1: R(t)"),
+      c7p_read("r3", "β = 2.5: R(t)"), c7p_read("best", "Prowadzi")),
     ratio = "2.2/1", max_height = "380px", legend = TRUE,
     after = lc_caption("Wszystkie trzy modele mają MTTF = 1500 h. Przełącznik zmienia tylko widok: krzywe R(t) albo trzy hale po 100 wentylatorów; wymagany czas pracy zostaje ten sam. Model zużyciowy prowadzi do około 1830 h, potem model wykładniczy, a od około 2600 h model z malejącym hazardem."))
 )

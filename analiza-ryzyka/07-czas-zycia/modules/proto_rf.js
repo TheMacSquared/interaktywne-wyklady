@@ -187,7 +187,7 @@
         // Ten sam odczyt w obu widokach: R(t) z modelu i liczba działających ze 100 w hali.
         ms.forEach(function (m, i) {
           var alive = U.park(100, m.beta, m.eta).filter(function (x) { return x > t; }).length;
-          S.setValue(root, "r" + (i + 1), U.fmtP(U.wR(t, m.beta, m.eta)) + " · " + alive + "/100");
+          S.setValue(root, "r" + (i + 1), U.fmtP(U.wR(t, m.beta, m.eta)) + " (" + alive + "/100 działa)");
         });
         S.setValue(root, "best", ms[leader(ms, t)].name);
       }
