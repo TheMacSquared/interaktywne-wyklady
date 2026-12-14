@@ -8,7 +8,7 @@ a3_halls <- local({
   sens <- 0.95; fpr <- 0.05; n <- 2000L
   h <- data.frame(
     key  = c("A", "B"),
-    name = c("Hala A · nowa", "Hala B · stara"),
+    name = c("Hala A (nowa)", "Hala B (stara)"),
     base = c(0.01, 0.05),
     stringsAsFactors = FALSE
   )
@@ -28,16 +28,16 @@ a3_halls_frames <- local({
   }
   list(
     list(name = "Dwie hale", step = 1L,
-      read = sprintf("Hala A: %d zmian · hala B: %d zmian", a3_halls$n, a3_halls$n),
+      read = sprintf("Hala A: %d zmian;  hala B: %d zmian", a3_halls$n, a3_halls$n),
       text = "Bananpol ma dwie dojrzewalnie z tym samym czujnikiem i tym samym telefonem do dyżurnego. Hala A jest nowa, hala B stara. Każde pole to jedna zmiana z czterech lat."),
     list(name = "Awarie", step = 2L,
-      read = sprintf("Awarie: hala A %d · hala B %d", h$events[1], h$events[2]),
+      read = sprintf("Awarie: hala A %d;  hala B %d", h$events[1], h$events[2]),
       text = sprintf("W nowej hali awaria zdarza się na jednej zmianie na sto, w starej na pięciu zmianach na sto. W czterech latach to %d i %d zmian.", h$events[1], h$events[2])),
     list(name = "Alarmy", step = 3L,
-      read = sprintf("Prawdziwe alarmy: %d i %d · fałszywe: %d i %d", h$hits[1], h$hits[2], h$false[1], h$false[2]),
+      read = sprintf("Prawdziwe alarmy: %d i %d;  fałszywe: %d i %d", h$hits[1], h$hits[2], h$false[1], h$false[2]),
       text = "Czujnik jest ten sam: wykrywa 95% awarii i alarmuje na 5% spokojnych zmian. W nowej hali spokojnych zmian jest więcej, więc fałszywych alarmów też."),
     list(name = "Telefony", step = 4L,
-      read = sprintf("Hala A: %d/%d %s %s · hala B: %d/%d %s %s",
+      read = sprintf("Hala A: %d/%d %s %s;  hala B: %d/%d %s %s",
         h$hits[1], h$alarms[1], approx(1), h$ppv[1], h$hits[2], h$alarms[2], approx(2), h$ppv[2]),
       text = "Dyżurny widzi tylko telefony. W nowej hali prawdziwy jest mniej więcej co szósty, w starej co drugi. Ten sam czujnik i ten sam telefon, ale w starej hali alarm znaczy co innego.")
   )

@@ -106,7 +106,7 @@ a3_stop_total_panel <- function(trees) figure_panel(
         lapply(seq_along(a3_total_cases), function(i)
           tags$button(type = "button", `data-pc-go` = i - 1L,
             `aria-pressed` = if (i == 1L) "true" else "false",
-            paste0(i, " · ", a3_total_cases[[i]]$short)))
+            paste0(i, ". ", a3_total_cases[[i]]$short)))
       )
     ),
     tags$div(class = "lc-sp-head",

@@ -69,7 +69,7 @@
       state === "zonk" ? doorway(cat(), "Bramka " + door + ": Zonk") : doorway(car(), "Bramka " + door + ": nagroda");
     return '<div style="text-align:center; padding:0.6rem 0.5rem; border:2px solid ' + border +
       '; border-radius:12px; background:var(--upwr-surface); height:100%;">' + svg +
-      '<div style="font-weight:700; margin-top:0.35rem;">Bramka ' + door + " · " + title + "</div>" +
+      '<div style="font-weight:700; margin-top:0.35rem;">Bramka ' + door + ": " + title + "</div>" +
       '<div style="font-size:0.85rem; color:var(--upwr-ink-soft);">' + caption + "</div></div>";
   }
   function doorsHtml(g) {

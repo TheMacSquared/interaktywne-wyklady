@@ -66,7 +66,7 @@ a3_stop_bayes_panel <- function(mode, trees) {
           lapply(seq_along(cases), function(i)
             tags$button(type = "button", `data-pc-go` = i - 1L,
               `aria-pressed` = if (i == 1L) "true" else "false",
-              paste0(i, " · ", cases[[i]]$short)))
+              paste0(i, ". ", cases[[i]]$short)))
         )
       ),
       tags$div(class = "lc-sp-head",

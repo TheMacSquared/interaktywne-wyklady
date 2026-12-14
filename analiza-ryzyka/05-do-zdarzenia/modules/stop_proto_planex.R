@@ -56,5 +56,5 @@ d5p_planex_ui <- d5p_panel("Przykład 5.7", "Plan kontroli dostawy bananów jako
     tags$dl(class = "d5x-form-src",
       lapply(d5p_planex_rows, function(x) tagList(
         tags$dt(x[[1]]), tags$dd(x[[2]]), tags$dd(class = "d5x-src", x[[3]])))),
-    tags$div(class = "d5x-form-f", "Akceptowane ryzyko niedokończenia: 5% · podpis kierownika: ____________"))
+    tags$div(class = "d5x-form-f", "Akceptowane ryzyko niedokończenia: 5%;  podpis kierownika: ____________"))
 )

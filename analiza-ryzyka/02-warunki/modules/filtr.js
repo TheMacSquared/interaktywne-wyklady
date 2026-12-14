@@ -401,8 +401,8 @@
       [coldBg, coldInc].forEach(function (r) { r.setAttribute("x", xs); r.setAttribute("width", X0 + PW - xs); });
       sep.setAttribute("x1", xs); sep.setAttribute("x2", xs);
       ref.setAttribute("y1", Y(pAll)); ref.setAttribute("y2", Y(pAll));
-      hotLab.textContent = "przegrzanie · " + fmt(share, 2);
-      coldLab.textContent = "brak przegrzania · " + fmt(1 - share, 2);
+      hotLab.textContent = "przegrzanie: " + fmt(share, 2);
+      coldLab.textContent = "brak przegrzania: " + fmt(1 - share, 2);
       if (out.hot) out.hot.textContent = fmt(pHot, 2);
       if (out.cold) out.cold.textContent = fmt(pCold, 3);
       if (out.all) out.all.textContent = fmt(pAll, 4).replace(/0+$/, "");

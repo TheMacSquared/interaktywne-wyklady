@@ -105,7 +105,7 @@ z6p17_side <- function(e) {
     par_row(104, "μ", e$mu, z6p_mu), par_row(130, "σ", e$sd, z6p_sd), par_row(156, "c", e$c, z6p_c),
     sprintf('<text class="z6p17-val" x="520" y="190">z = %s</text>', formatC((e$c - e$mu) / e$sd, format = "f", digits = 2)),
     sprintf('<text class="z6p17-big" x="520" y="232">%s</text>', z6p17_fmt_p(p)),
-    sprintf('<text class="z6p-mono z6p-subtle" x="520" y="254" font-size="13">%d na 1000 · było 159</text>', round(1000 * p))
+    sprintf('<text class="z6p-mono z6p-subtle" x="520" y="254" font-size="13">%d na 1000 (było 159)</text>', round(1000 * p))
   )
 }
 
@@ -121,7 +121,7 @@ z6p17_summary <- function() {
       if (isTRUE(e$ok)) sprintf('<circle class="%s" cx="%g" cy="%g" r="8"/>', g$css, x_of(p), y)
       else sprintf('<circle class="z6p17-hollow %s" cx="%g" cy="%g" r="7"/>', g$css, x_of(p), y),
       sprintf('<text class="z6p-mono" x="%g" y="%g" font-size="13">%s%s</text>', x_of(p) + 14, y + 5,
-        z6p17_fmt_p(p), if (isTRUE(e$ok)) "" else " · tylko w raporcie")
+        z6p17_fmt_p(p), if (isTRUE(e$ok)) "" else " (tylko w raporcie)")
     )
   }, character(1))
   y_end <- 40 + (length(z6p17_examples) - 1) * 34 + 24
@@ -145,7 +145,7 @@ z6p17_n <- length(z6p17_slides)
 z6p17_frames <- c(
   lapply(z6p17_slides, function(e) {
     p <- z6p17_p(e)
-    list(name = paste0(toupper(substr(z6p17_groups[[e$group]]$tag, 1, 1)), substring(z6p17_groups[[e$group]]$tag, 2), " · ", e$name),
+    list(name = paste0(toupper(substr(z6p17_groups[[e$group]]$tag, 1, 1)), substring(z6p17_groups[[e$group]]$tag, 2), ": ", e$name),
       text = e$text,
       read = sprintf("P(T > c) = %s · %d na 1000 pomiarów (było 159)", z6p17_fmt_p(p), round(1000 * p)))
   }),

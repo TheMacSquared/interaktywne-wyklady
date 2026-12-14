@@ -71,9 +71,9 @@
           return { type: "line", data: curve(m.pdf, x[0], x[1]), color: P[m.key], width: 2.4 };
         });
         if (!tail) layers.push({ type: "vline", x: C1, color: P.ink, width: 1.6, dash: "dashed" },
-          { type: "text", x: C1, y: "top", text: "85°C · 1σ", color: P.ink, align: "left", mono: true });
+          { type: "text", x: C1, y: "top", text: "85°C (1σ)", color: P.ink, align: "left", mono: true });
         layers.push({ type: "vline", x: C3, color: P.ink, width: 1.6, dash: "dashed" },
-          { type: "text", x: C3, y: "top", text: "91°C · 3σ", color: P.ink, align: "left", mono: true });
+          { type: "text", x: C3, y: "top", text: "91°C (3σ)", color: P.ink, align: "left", mono: true });
         return {
           x: x, y: [0, tail ? 0.02 : 0.26], xLabelEvery: tail ? 2 : 4,
           xName: "Temperatura łożyska (°C)", yName: "Gęstość",
@@ -217,9 +217,9 @@
 
         var read = [
           "",
-          "x" + sub(i) + " = " + xi.toFixed(1) + "°C · rząd (" + i + " − 0.5)/" + n + " = " + p.toFixed(3),
+          "x" + sub(i) + " = " + xi.toFixed(1) + "°C;  rząd (" + i + " − 0.5)/" + n + " = " + p.toFixed(3),
           "pole " + p.toFixed(3) + " → z = " + z.toFixed(2) + " → " + MU + " + " + SD + " · " + z.toFixed(2) + " = " + q.toFixed(1) + "°C",
-          "punkt (" + z.toFixed(2) + "; " + xi.toFixed(1) + "°C) · od prostej " + sgn(xi - q, 1) + "°C",
+          "punkt (" + z.toFixed(2) + "; " + xi.toFixed(1) + "°C);  od prostej " + sgn(xi - q, 1) + "°C",
           ""
         ][step];
         var text = cfg.steps[step].text + (step === N - 1 ? " " + cfg.end[set] : "");

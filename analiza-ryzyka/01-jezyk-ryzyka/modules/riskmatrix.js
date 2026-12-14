@@ -51,7 +51,7 @@
       }
       var y = GY + (N - p + 0.5) * CH;
       svg("text", { x: GX - 10, y: y - 2, "text-anchor": "end", class: "lc-rm-lab" }, gGrid,
-        p + " · " + P_LABELS[p - 1][0]);
+        p + ": " + P_LABELS[p - 1][0]);
       svg("text", { x: GX - 10, y: y + 14, "text-anchor": "end", class: "lc-rm-range" }, gGrid,
         P_LABELS[p - 1][1]);
     }

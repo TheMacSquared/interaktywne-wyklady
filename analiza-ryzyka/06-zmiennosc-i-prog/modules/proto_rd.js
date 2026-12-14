@@ -45,7 +45,7 @@
     }
     out.push({ type: "vline", x: w.c, color: P.ink, width: 1.8, dash: [6, 4], to: lineTop });
     if (grid) {
-      out.push({ type: "text", x: X[1], y: "top", text: "P = " + U.fmtP(p) + " · " + U.per1000(p),
+      out.push({ type: "text", x: X[1], y: "top", text: "P = " + U.fmtP(p) + " (" + U.per1000(p) + ")",
         color: P.ink, align: "right", mono: true, halo: true, size: 0.9 });
     } else {
       out.push({ type: "text", x: w.c, y: "top", text: "próg " + w.c + "°C", color: P.ink, align: w.c < w.mu ? "right" : "left", mono: true });

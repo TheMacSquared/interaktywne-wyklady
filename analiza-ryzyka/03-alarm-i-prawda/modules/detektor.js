@@ -98,7 +98,7 @@
     function node(k, x, y, label, n, color, dim) {
       return '<g class="a3-tree-node' + (dim ? " is-dim" : "") + '" data-k="' + k + '"><rect x="' + (x - 75) + '" y="' + (y - 18) +
         '" width="150" height="36" rx="18"' + (color ? ' style="stroke:' + color + ';stroke-width:2.5"' : "") + '/><text x="' + x + '" y="' + (y + 5) +
-        '" text-anchor="middle"' + (color ? ' style="fill:' + color + '"' : "") + ">" + label + " · " + big(n) + "</text></g>";
+        '" text-anchor="middle"' + (color ? ' style="fill:' + color + '"' : "") + ">" + label + ": " + big(n) + "</text></g>";
     }
     function edge(k, x1, y1, x2, y2, w, color, dim) {
       var mx = (x1 + x2) / 2;

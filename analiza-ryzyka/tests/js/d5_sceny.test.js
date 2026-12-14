@@ -88,7 +88,7 @@ test("oddziały: 20 audytów z R, potem sezony i model", () => {
   assert.match(s.out.read.innerHTML, new RegExp("Zabrakło: " + over + " z 20"));
   assert.match(s.out.caption.innerHTML, new RegExp("zawiódł w " + over + " z 20"));
   s.click("sez");
-  assert.match(s.out.read.innerHTML, /z 2020 \(\d+%\) · model: 0\.41/);
+  assert.match(s.out.read.innerHTML, /z 2020 \(\d+%\);  model: 0\.41/);
   assert.match(s.out.stage.innerHTML, /budżet 30/);
   s.click("reset");
   assert.match(s.out.caption.innerHTML, /c0/);

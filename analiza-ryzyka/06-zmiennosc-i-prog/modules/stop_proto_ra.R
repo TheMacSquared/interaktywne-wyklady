@@ -79,7 +79,7 @@ z6p1_report <- function() {
 z6p1_frames <- list(
   list(name = "Raport",
     text = "Wiersz 2 raportu z rozdziału 1 ocenia wentylator 2 po samej średniej: 82°C przy progu 85°C, więc „w normie”.",
-    read = "średnia 82°C · próg 85°C · zapas 3°C"),
+    read = "średnia 82°C;  próg 85°C;  zapas 3°C"),
   list(name = "Dzienniki",
     text = "Tę samą średnią mogą mieć bardzo różne dzienniki. Obok wentylatora 2 stawiamy dwa inne, też ze średnią 82°C. Punkt to jeden pomiar, przerywana linia to średnia.",
     read = NULL),
@@ -88,7 +88,7 @@ z6p1_frames <- list(
     read = NULL),
   list(name = "Liczymy",
     text = "Ta sama średnia, a przekroczeń jest 1, 159 i 274 na tysiąc pomiarów. Wentylatory różni tylko rozrzut; nasz wentylator 2 ma σ = 3°C i 159 przekroczeń na 1000.",
-    read = sprintf("ponad 85°C: %s na 1000", paste(z6p1_over, collapse = " · ")))
+    read = sprintf("ponad 85°C: %s na 1000", paste(z6p1_over, collapse = ", ")))
 )
 
 z6p1_svg <- function(step) {
@@ -101,7 +101,7 @@ z6p1_svg <- function(step) {
     sprintf("Liczba pomiarów ponad progiem na tysiąc: %s.", paste(z6p1_over, collapse = ", ")))[step]
   z6p_svg(800, 420, aria,
     paste(vapply(1:3, z6p1_strip, character(1), step = step), collapse = ""),
-    sprintf('<text class="z6p-subtle" x="%g" y="412" font-size="12" text-anchor="end">kolejne pomiary (1–1000) · oś pionowa: temperatura (°C)</text>', z6p1_x1))
+    sprintf('<text class="z6p-subtle" x="%g" y="412" font-size="12" text-anchor="end">kolejne pomiary (1–1000); oś pionowa: temperatura (°C)</text>', z6p1_x1))
 }
 
 z6p1_css <- tags$style(HTML("

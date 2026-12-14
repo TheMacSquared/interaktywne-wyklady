@@ -63,16 +63,16 @@ d5p_rule_frames <- list(
     read = NULL),
   list(name = "Audytor A",
     text = "Audytor A ma zlecenie: skontrolować 50 palet. Kończy po pięćdziesiątej kontroli, bez względu na liczbę wad.",
-    read = sprintf("n = 50 ustalone · wad: Y = %d", d5p_wads_50)),
+    read = sprintf("n = 50 ustalone;  wad: Y = %d", d5p_wads_50)),
   list(name = "Audytor B",
     text = "Audytor B ma inne zlecenie: znaleźć trzy wady. Kończy w chwili trzeciej wady, a kolejne kontrole się nie odbywają.",
-    read = sprintf("r = %d ustalone · kontroli: X = %d", d5p_r, d5p_third_wad)),
+    read = sprintf("r = %d ustalone;  kontroli: X = %d", d5p_r, d5p_third_wad)),
   list(name = "Co jest losowe",
     text = "Te same kontrole, inna chwila zatrzymania. A z góry zna liczbę kontroli, a liczbę wad pokaże dopiero protokół. B z góry zna liczbę wad, a nie wie, ile kontroli to zajmie.",
-    read = "A: losowa liczba wad · B: losowa liczba kontroli"),
+    read = "A: losowa liczba wad;  B: losowa liczba kontroli"),
   list(name = "Gdy B potrzebuje więcej",
     text = "Zmieńmy zlecenie B: sześć wad zamiast trzech. W 50 kontrolach A jest ich tylko pięć, więc B kontroluje dalej, niż sięga cały protokół A. Reguła „do r-tej wady” nie ma z góry ustalonej granicy liczby kontroli.",
-    read = sprintf("A: n = 50 · Y = %d · B: r = 6 · X = %d", d5p_wads_50, d5p_sixth_wad))
+    read = sprintf("A: n = 50, Y = %d;  B: r = 6, X = %d", d5p_wads_50, d5p_sixth_wad))
 )
 
 d5p_rule_svg <- function(step) {
@@ -103,11 +103,11 @@ d5p_close_svg <- function() {
   x0 <- 175; pitch <- 10; size <- 8; n_cells <- d5p_plan_95
   rules <- list(
     list(y = 30, stop = d5p_tape_n, title = "Stop po n = 50", sub = "dwumianowy",
-      read = sprintf("Y = %d · E(Y) = np = %g", d5p_wads_50, d5p_tape_n * d5p_p)),
+      read = sprintf("Y = %d;  E(Y) = np = %g", d5p_wads_50, d5p_tape_n * d5p_p)),
     list(y = 110, stop = d5p_first_wad, title = sprintf("Stop: %d. wada", 1L), sub = "geometryczny",
-      read = sprintf("X = %d · E(X) = 1/p = %g", d5p_first_wad, 1 / d5p_p)),
+      read = sprintf("X = %d;  E(X) = 1/p = %g", d5p_first_wad, 1 / d5p_p)),
     list(y = 190, stop = d5p_third_wad, title = sprintf("Stop: %d. wada", d5p_r), sub = "ujemny dwumianowy",
-      read = sprintf("X = %d · E(X) = r/p = %g · plan 95%%: %d", d5p_third_wad, d5p_r / d5p_p, d5p_plan_95))
+      read = sprintf("X = %d;  E(X) = r/p = %g;  plan 95%%: %d", d5p_third_wad, d5p_r / d5p_p, d5p_plan_95))
   )
   rows <- vapply(rules, function(rl) {
     paste0(

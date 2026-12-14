@@ -70,8 +70,8 @@ z6p6_frame3 <- function() paste0(
   z6p6_axis3(),
   sprintf('<line class="z6p-limit" x1="%g" x2="%g" y1="300" y2="60"/>', z6p6_x3(1), z6p6_x3(1)),
   sprintf('<line class="z6p-limit" x1="%g" x2="%g" y1="300" y2="60"/>', z6p6_x3(3), z6p6_x3(3)),
-  sprintf('<text class="z6p6-label" x="%g" y="50" text-anchor="end">temperatura · z = 1</text>', z6p6_x3(1) - 6),
-  sprintf('<text class="z6p6-label" x="%g" y="50">ciśnienie · z = 3</text>', z6p6_x3(3) + 6)
+  sprintf('<text class="z6p6-label" x="%g" y="50" text-anchor="end">temperatura: z = 1</text>', z6p6_x3(1) - 6),
+  sprintf('<text class="z6p6-label" x="%g" y="50">ciśnienie: z = 3</text>', z6p6_x3(3) + 6)
 )
 
 z6p6_frame4 <- function() paste0(
@@ -102,10 +102,10 @@ z6p6_svg <- function(step) {
 z6p6_frames <- list(
   list(name = "Dwa czujniki",
     text = "Każdy czujnik ma własny rozkład i własny próg. Zapas 3°C i zapas 6 bar nie są porównywalne, dopóki nie zmierzymy ich w odchyleniach.",
-    read = "zapas: 3°C · 6 bar"),
+    read = "zapas: 3°C i 6 bar"),
   list(name = "Linijka σ",
     text = "Linijka pod osią mierzy odległość od średniej w odchyleniach standardowych. Próg temperatury wypada w +1σ, próg ciśnienia w +3σ.",
-    read = "z = (85 − 82)/3 = 1 · z = (62 − 56)/2 = 3"),
+    read = "z = (85 − 82)/3 = 1;  z = (62 − 56)/2 = 3"),
   list(name = "Wspólna oś z",
     text = "Po standaryzacji obie krzywe są jedną krzywą N(0, 1). Progi leżą w z = 1 i z = 3.",
     read = NULL),
@@ -224,7 +224,7 @@ z6p8b_svg <- function(flags, title) {
 
 z6p8b_fi <- z6p8b_flags(z6p8b_seed_ind, FALSE)
 z6p8b_fc <- z6p8b_flags(z6p8b_seed_cor, TRUE)
-z6p8b_read <- function(f) sprintf("czerwonych kratek: %d z %d · zmian z alarmem: %d z %d",
+z6p8b_read <- function(f) sprintf("czerwonych kratek: %d z %d;  zmian z alarmem: %d z %d",
   sum(f), length(f), sum(rowSums(f) > 0), nrow(f))
 
 z6p_8b_ui <- z6p_panel("P8b", "przypadek brzegowy", "Te same pomiary, inne zmiany", proto = FALSE,
