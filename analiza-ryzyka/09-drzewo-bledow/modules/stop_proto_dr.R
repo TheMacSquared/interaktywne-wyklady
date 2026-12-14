@@ -60,14 +60,14 @@ f9p_grid_css <- tags$style(HTML("
 
 f9p_8_ui <- tagList(f9p_grid_css, f9p_tree_ui("P8", "pojęcie", "Liczby wchodzą od dołu", list(
   f9p_frame("Liście", "Struktura jest gotowa, więc liczby wchodzą od dołu: każdy liść dostaje swoje prawdopodobieństwo.",
-    f9p_view(p = f9p_p_bananpol), read = "P(I) = 0.005 · d = 0.05 · s = 0.08"),
+    f9p_view(p = f9p_p_bananpol), read = "P(I) = 0.005;  P(D | I) = 0.05;  P(S | I) = 0.08"),
   f9p_frame("Bramka OR", "Najniższa bramka zamienia się w jedną liczbę: bariery zawodzą przy zapłonie, gdy zawiedzie co najmniej jedna.",
     f9p_view(p = f9p_p_bananpol, mark = "M", values = c(M = "0.126")), read = "1 − 0.95 · 0.92 = 0.126"),
   f9p_frame("Bramka AND", "Wynik bramki OR jest wejściem bramki AND piętro wyżej, razem z zapłonem.",
     f9p_view(p = f9p_p_bananpol, mark = "TOP", values = c(M = "0.126", TOP = "0.00063")), read = "0.005 · 0.126 = 0.00063"),
   f9p_frame("Skala", "Kratka to jeden magazyno-rok. Zapłon zdarza się w 50 z 10 000, a bariery zawodzą w 12.6% z nich.",
     f9p_view(p = f9p_p_bananpol, values = c(M = "0.126", TOP = "0.00063"), grow = 2),
-    f9p_view(svg = f9p_grid_svg(50, 6), title = "10 000 magazyno-lat", note = "50 z zapłonem · około 6 nieopanowanych"),
+    f9p_view(svg = f9p_grid_svg(50, 6), title = "10 000 magazyno-lat", note = "50 z zapłonem, około 6 nieopanowanych"),
     read = "50 · 0.126 = 6.3 na 10 000 magazyno-lat")
 )))
 
@@ -84,7 +84,7 @@ f9p_6b_ui <- f9p_tree_ui("P6B", "galeria", "Osiem kombinacji, trzy zapalają szc
       f9p_view(title = f9p6_name(s), lit = s, mini = TRUE, hit = f9p6_hit(s))),
     body = as.character(f9p_frame_body(list(
       text = "Każde drzewko to jedna kombinacja liści (I po lewej, D i S pod bramką OR). Szczyt zapala się w trzech z ośmiu i w każdej z nich zachodzi zapłon.",
-      read = "pożar (TOP) przy: {I, D} · {I, S} · {I, D, S}"))))
+      read = "pożar (TOP) przy: {I, D};  {I, S};  {I, D, S}"))))
 ))
 
 # ============================================================================
@@ -222,7 +222,7 @@ f9p_17_ui <- f9p_tree_ui("P17", "przypadek brzegowy", "Zapomniany zawór", trees
     read = sprintf("0.005 · %s = %.6f (+%.0f%%)", f9p_num(f9p17_or), f9p17_top, 100 * (f9p17_top / f9p_top - 1))),
   f9p_frame("Nowa droga", "Lista minimalnych przekrojów zyskuje {I, V}. Niekompletne drzewo zawsze zaniża ryzyko.",
     f9p_view(lit = c("I", "V"), p = f9p17_p, values = c(M = f9p_num(f9p17_or), TOP = sprintf("%.6f", f9p17_top))),
-    read = "przekroje: {I, D} · {I, S} · {I, V}")
+    read = "przekroje: {I, D};  {I, S};  {I, V}")
 ))
 
 # ============================================================================
@@ -233,14 +233,14 @@ f9p19_vals <- c(M = "0.126", TOP = "0.00063")
 
 f9p_19a_ui <- f9p_tree_ui("P19A", "domknięcie", "Jedno drzewo, pięć pytań", nav = "seg", seg_label = "Pytanie", list(
   f9p_frame("Co?", "Najpierw zdanie: stan, granice, kryterium, horyzont. Bez niego drzewo nie ma szczytu.",
-    f9p_view(hide = c("I", "M", "D", "S")), read = "zdarzenie szczytowe · definicja 9.1"),
+    f9p_view(hide = c("I", "M", "D", "S")), read = "zdarzenie szczytowe (definicja 9.1)"),
   f9p_frame("Jak?", "Potem logika bez liczb: zapłon oraz co najmniej jedna zawiedziona bariera. Trzy z ośmiu kombinacji zapalają szczyt.",
-    f9p_view(lit = c("I", "D")), read = "TOP = I ∩ (D ∪ S) · definicja 9.3"),
+    f9p_view(lit = c("I", "D")), read = "TOP = I ∩ (D ∪ S) (definicja 9.3)"),
   f9p_frame("Ile?", "Liczby wchodzą od dołu, bramka po bramce.",
-    f9p_view(p = f9p_p_bananpol, values = f9p19_vals), read = "0.005 · 0.126 = 0.00063 · wzór (9.4)"),
+    f9p_view(p = f9p_p_bananpol, values = f9p19_vals), read = "0.005 · 0.126 = 0.00063 (wzór 9.4)"),
   f9p_frame("Którędy?", "Dwie najkrótsze drogi do szczytu, obie przez zapłon.",
     f9p_view(title = "{I, D}", lit = c("I", "D"), p = f9p_p_bananpol, note = "0.00025"),
-    f9p_view(title = "{I, S}", lit = c("I", "S"), p = f9p_p_bananpol, note = "0.0004"), read = "minimalne przekroje · wzór (9.6)"),
+    f9p_view(title = "{I, S}", lit = c("I", "S"), p = f9p_p_bananpol, note = "0.0004"), read = "minimalne przekroje (wzór 9.6)"),
   f9p_frame("Co najpierw?", "Ta sama redukcja o połowę: zapłon zabiera 50% ryzyka, tłumienie 30%, detekcja 18%. Ranking otwiera rozmowę o kosztach.",
-    f9p_view(mark = "I", p = c(I = "TOP −50%", S = "TOP −30%", D = "TOP −18%"), values = f9p19_vals), read = "istotność · wzór (9.10)")
+    f9p_view(mark = "I", p = c(I = "TOP −50%", S = "TOP −30%", D = "TOP −18%"), values = f9p19_vals), read = "istotność (wzór 9.10)")
 ))

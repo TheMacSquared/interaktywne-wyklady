@@ -75,7 +75,7 @@ f9p_1_ui <- tagList(f9p1_css, f9p1_wall_css,
 f9p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Protokół po pożarze, strona 1", width_mode = "wide",
   f9p_css, f9p1_css,
   f9p_svg(800, 90, "Protokół po pożarze: hala spłonęła.",
-    f9p1_card(250, 14, 300, "Hala spłonęła", "protokół nr 1 · godz. 03:40", "f9p1-top")),
+    f9p1_card(250, 14, 300, "Hala spłonęła", "protokół nr 1, godz. 03:40", "f9p1-top")),
   lc_caption("Na biurku kierownika magazynu Bananpolu leży protokół po pożarze cudzej hali. Co musiało się stać, żeby do tego doszło?"))
 
 # ============================================================================
@@ -116,7 +116,7 @@ f9p2_frames <- list(
   list(name = "Kryterium", text = "Kryterium rozstrzyga, czy stan zaszedł. Musi dać się sprawdzić tak samo przez każdego: próg, czas trwania, źródło odczytu."),
   list(name = "Horyzont", text = "Horyzont ustala okres i tryb pracy. Bez niego nie ma prawdopodobieństwa, bo to samo zdarzenie w roku i w pięciu latach ma inną szansę."),
   list(name = "Przykład", text = "Propozycja kierownika logistyki „Awaria chłodni” po uzupełnieniu wszystkich czterech składników.",
-    read = "stan · granice · kryterium · horyzont")
+    read = "stan, granice, kryterium, horyzont")
 )
 f9p2_css <- tags$style(HTML("
   .f9p2 { margin: .4em 0 .6em; }
@@ -202,10 +202,10 @@ f9p_14_ui <- f9p_tree_ui("P14", "piaskownica", "Wspólna przyczyna jako most", n
   trees = f9p14_trees, list(
     f9p_frame("Łańcuch", "Wspólna przyczyna C dostaje własny liść. Zapalona droga {I, C} nie przechodzi przez żadne urządzenie: nie usunie jej lepsza czujka ani lepszy zawór.",
       f9p_view(tree = "chain", lit = c("I", "C"), p = f9p14_p),
-      read = sprintf("przekroje: {I, C} · {I, D₀} · {I, S₀} · przy q = 0.01: %.6f zamiast 0.00063 (+%.0f%%)", f9p14_chain, 100 * (f9p14_chain / f9p_top - 1))),
+      read = sprintf("przekroje: {I, C};  {I, D₀};  {I, S₀}.  Przy q = 0.01: %.6f zamiast 0.00063 (+%.0f%%)", f9p14_chain, 100 * (f9p14_chain / f9p_top - 1))),
     f9p_frame("Dwie samodzielne bariery", "Przy redundancji droga przez urządzenia wymaga trzech liści, a droga przez C nadal dwóch. Wspólna przyczyna skraca najkrótszą drogę do szczytu.",
       f9p_view(tree = "par", lit = c("I", "C"), p = f9p14_p),
-      read = sprintf("przekroje: {I, C} · {I, D₀, S₀} · przy q = 0.01: %.7f zamiast 0.00002 (×%.2f)", f9p14_par, f9p14_par / (f9p_pi * f9p_d * f9p_s)))),
+      read = sprintf("przekroje: {I, C};  {I, D₀, S₀}.  Przy q = 0.01: %.7f zamiast 0.00002 (×%.2f)", f9p14_par, f9p14_par / (f9p_pi * f9p_d * f9p_s)))),
   after = lc_sf_figure("f9_wspolna",
     control = list(lc_sf_slider("f9p14_q", "q = P(C | I)", 0, .2, f9p14_q, .005)),
     toolbar = lc_readouts(f9p_read("chain", "Łańcuch z C", upwr_secondary), f9p_read("par", "Dwie bariery z C", unname(upwr_cat["niebo"])),

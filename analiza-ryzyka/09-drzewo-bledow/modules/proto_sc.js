@@ -95,7 +95,7 @@
             '<th scope="col">pożar (TOP)</th></tr></thead><tbody>' + rows + "</tbody></table>";
           ui.set("stage", '<div class="f9p-row"><div class="f9p-cell" style="flex-grow:2">' + U.tree(cfg.tree, { lit: lit }, { click: "leaf" }) +
             '</div><div class="f9p-cell f9p6-side">' + table + "</div></div>");
-          ui.set("body", '<p class="f9p-read">sprawdzone ' + nSeen + " z " + all.length + " kombinacji · pożar w " + nTop + "</p>");
+          ui.set("body", '<p class="f9p-read">sprawdzone ' + nSeen + " z " + all.length + " kombinacji; pożar w " + nTop + "</p>");
         }
       };
     },
@@ -131,9 +131,9 @@
           var nInit = Math.round(10000 * i), nTop = Math.round(10000 * top);
           ui.set("stage", '<div class="f9p-row"><div class="f9p-cell" style="flex-grow:2">' + U.tree(cfg.tree, view) +
             '</div><div class="f9p-cell"><h4>10 000 magazyno-lat</h4>' + grid(nInit, nTop) +
-            '<p class="f9p-note">' + nInit + " z zapłonem · " + U.num(10000 * top, 1) + " nieopanowanych</p></div></div>");
-          ui.set("body", '<p class="f9p-read">P(D ∪ S | I) = ' + U.fmt(or, 3) + " · P(TOP) = " + U.fmt(top, 6) +
-            " · względem stanu bazowego ×" + U.fmt(top / top0, 2) + "</p>");
+            '<p class="f9p-note">' + nInit + " z zapłonem, " + U.num(10000 * top, 1) + " nieopanowanych</p></div></div>");
+          ui.set("body", '<p class="f9p-read">P(D ∪ S | I) = ' + U.fmt(or, 3) + "; P(TOP) = " + U.fmt(top, 6) +
+            "; względem stanu bazowego ×" + U.fmt(top / top0, 2) + "</p>");
         }
       };
     }

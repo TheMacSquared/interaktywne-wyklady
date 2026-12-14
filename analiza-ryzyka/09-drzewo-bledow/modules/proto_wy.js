@@ -92,8 +92,8 @@
       update: function (root, state) {
         var q = state.q;
         S.setValue(root, "q1", U.num(q, 2));
-        S.setValue(root, "or", U.num(state.orv, 6) + " · ×" + U.num(state.orv / q, 2));
-        S.setValue(root, "and", U.num(state.andv, 6) + " · " + Math.round(1 / q) + " razy za mało");
+        S.setValue(root, "or", U.num(state.orv, 6) + " (×" + U.num(state.orv / q, 2) + ")");
+        S.setValue(root, "and", U.num(state.andv, 6) + " (" + Math.round(1 / q) + " razy za mało");
       }
     },
 
@@ -118,9 +118,9 @@
           layers: [
             { type: "bins", data: [[0.6, 1.4, y[0]], [1.6, 2.4, y[1]], [2.6, 3.4, y[2]]],
               colors: [P.secondary, P.secondary, P.secondary], alpha: 0.9 },
-            { type: "text", x: 1, y: y[0], text: f6(dI) + " · " + pct(dI, top) + "%", color: P.ink, align: "center", mono: true },
-            { type: "text", x: 2, y: y[1], text: f6(dS) + " · " + pct(dS, top) + "%", color: P.ink, align: "center", mono: true },
-            { type: "text", x: 3, y: y[2], text: f6(dD) + " · " + pct(dD, top) + "%", color: P.ink, align: "center", mono: true }
+            { type: "text", x: 1, y: y[0], text: f6(dI) + " (" + pct(dI, top) + "%)", color: P.ink, align: "center", mono: true },
+            { type: "text", x: 2, y: y[1], text: f6(dS) + " (" + pct(dS, top) + "%)", color: P.ink, align: "center", mono: true },
+            { type: "text", x: 3, y: y[2], text: f6(dD) + " (" + pct(dD, top) + "%)", color: P.ink, align: "center", mono: true }
           ],
           aria: "Słupki spadku P(TOP) dla redukcji " + r + ": zapłon " + pct(dI, top) + "%, tłumienie " + pct(dS, top) + "%, detekcja " + pct(dD, top) + "% wyjściowego P(TOP)."
         };
