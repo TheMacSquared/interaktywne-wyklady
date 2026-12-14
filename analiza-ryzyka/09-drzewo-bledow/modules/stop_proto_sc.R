@@ -1,7 +1,7 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa „sc”: sceny i piaskownice ------------
 #
 #   f9p_1_ui  — P1  scena (kadry SVG z R): dwa protokoły po pożarze, dziury w ochronie
-#   f9p_2_ui  — P2  pojęcie (kadry HTML z R): cztery składniki zdarzenia szczytowego
+#   f9p_2_ui  — P2  pojęcie (kadry HTML z R): cztery składniki zdarzenia szczytowego, na końcu przykład
 #   f9p_4b_ui — P4B scena „lancuch” (proto_sc.js): łańcuch i zapas na instalacji gaśniczej Bananpolu
 #   f9p_6a_ui — P6A piaskownica „stany”: klikane drzewo i tabela ośmiu kombinacji
 #   f9p_9_ui  — P9  piaskownica „parametry”: suwaki, liczby na drzewie, siatka 10 000
@@ -82,29 +82,39 @@ f9p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Protokół po pożarz
 # P2 — CZTERY SKŁADNIKI ZDARZENIA SZCZYTOWEGO (przykład 9.1)
 # ============================================================================
 
+# Kadry 1–4 odsłaniają po jednym składniku z objaśnieniem; kadr 5 pokazuje naraz
+# wszystkie cztery na przykładzie „Awarii chłodni” (uwaga prowadzącego 2026-12-14:
+# najpierw pojęcia, sucho, przykład dopiero na końcu).
 f9p2_parts <- list(
-  list(key = "stan", label = "Stan", text = "Temperatura przekracza próg"),
-  list(key = "granice", label = "Granice systemu", text = "w komorze dojrzewalni nr 2"),
-  list(key = "kryterium", label = "Kryterium", text = "14.5 °C przez ponad 2 godziny"),
-  list(key = "horyzont", label = "Horyzont", text = "co najmniej raz w roku eksploatacji")
+  list(key = "stan", label = "Stan", what = "Co się stało: niepożądany skutek, a nie nazwa usterki.",
+    text = "Temperatura towaru przekracza próg"),
+  list(key = "granice", label = "Granice systemu", what = "Gdzie: które elementy należą do analizy, a które leżą poza nią.",
+    text = "Komora dojrzewalni nr 2 z zasilaniem i sterowaniem"),
+  list(key = "kryterium", label = "Kryterium", what = "Po czym rozstrzygamy, że stan zaszedł: mierzalny próg.",
+    text = "14.5 °C przez ponad 2 godziny według rejestratora"),
+  list(key = "horyzont", label = "Horyzont", what = "Kiedy: okres i tryb pracy, dla których liczymy prawdopodobieństwo.",
+    text = "Co najmniej raz w roku normalnej eksploatacji")
 )
-# Kadr k: zdanie złożone z k pierwszych składników; pozostałe to puste pola.
+# Kadr k (1–4): k pierwszych składników z objaśnieniem; kadr 5: przykład.
 f9p2_stage <- function(k) {
+  example <- k > length(f9p2_parts)
   as.character(tags$div(class = "f9p2",
-    tags$p(class = "f9p2-old", if (k == 0) "„Awaria chłodni”" else tags$s("„Awaria chłodni”")),
+    if (example) tags$p(class = "f9p2-old", tags$s("„Awaria chłodni”")),
     tags$div(class = "f9p2-slots", lapply(seq_along(f9p2_parts), function(i) {
       part <- f9p2_parts[[i]]
       tags$div(class = paste0("f9p2-slot is-", part$key, if (i > k) " is-empty"),
         tags$span(class = "f9p2-label", part$label),
-        tags$span(class = "f9p2-text", if (i <= k) part$text else "?"))
+        if (example) tags$span(class = "f9p2-text", part$text)
+        else if (i <= k) tags$span(class = "f9p2-what", part$what)
+        else tags$span(class = "f9p2-text", "?"))
     }))))
 }
 f9p2_frames <- list(
-  list(name = "Propozycja", text = "Kierownik logistyki proponuje zdarzenie szczytowe: „Awaria chłodni”. Dwie osoby nie rozstrzygną zgodnie, czy dane zdarzenie się w nim mieści."),
-  list(name = "Stan", text = "Co się stało? Nie „awaria”, tylko skutek dla towaru: temperatura przekracza dopuszczalny próg."),
-  list(name = "Granice", text = "Gdzie? Jedna komora wraz z zasilaniem i sterowaniem, a nie „chłodnia”."),
-  list(name = "Kryterium", text = "Po czym poznamy, że stan zaszedł? Próg i czas, odczytane z rejestratora komory."),
-  list(name = "Horyzont", text = "Kiedy? Jeden rok eksploatacji w trybie normalnej pracy. Dopiero teraz można zapytać o prawdopodobieństwo.",
+  list(name = "Stan", text = "Stan opisuje skutek, którego chcemy uniknąć. Nazwa usterki („awaria”, „problem”) nie wystarcza, bo każdy dopisze do niej inne zdarzenia."),
+  list(name = "Granice systemu", text = "Granice mówią, które elementy wchodzą do analizy. Przyczyna spoza granic nie trafia do drzewa, więc granicę trzeba wskazać jawnie."),
+  list(name = "Kryterium", text = "Kryterium rozstrzyga, czy stan zaszedł. Musi dać się sprawdzić tak samo przez każdego: próg, czas trwania, źródło odczytu."),
+  list(name = "Horyzont", text = "Horyzont ustala okres i tryb pracy. Bez niego nie ma prawdopodobieństwa, bo to samo zdarzenie w roku i w pięciu latach ma inną szansę."),
+  list(name = "Przykład", text = "Propozycja kierownika logistyki „Awaria chłodni” po uzupełnieniu wszystkich czterech składników.",
     read = "stan · granice · kryterium · horyzont")
 )
 f9p2_css <- tags$style(HTML("
@@ -119,13 +129,14 @@ f9p2_css <- tags$style(HTML("
   .f9p2-label { display: block; font-family: var(--upwr-mono); font-size: .8em; text-transform: uppercase; letter-spacing: .05em; color: var(--f9p2-c); }
   .f9p2-slot.is-empty .f9p2-label, .f9p2-slot.is-empty .f9p2-text { color: var(--upwr-ink-subtle); }
   .f9p2-text { display: block; font-size: 1.08em; font-weight: 600; margin-top: .25em; }
+  .f9p2-what { display: block; font-size: .95em; margin-top: .3em; line-height: 1.4; }
   .f9p2-slot.is-stan { --f9p2-c: var(--upwr-accent); }
   .f9p2-slot.is-granice { --f9p2-c: var(--upwr-cat-niebo); }
   .f9p2-slot.is-kryterium { --f9p2-c: var(--upwr-cat-bursztyn); }
   .f9p2-slot.is-horyzont { --f9p2-c: var(--upwr-cat-szalwia); }
 "))
 f9p_2_ui <- tagList(f9p2_css,
-  f9p_frames_ui("P2", "pojęcie", "Od „awarii chłodni” do zdarzenia szczytowego", f9p2_frames, function(i) f9p2_stage(i - 1)))
+  f9p_frames_ui("P2", "pojęcie", "Cztery składniki zdarzenia szczytowego", f9p2_frames, f9p2_stage))
 
 # ============================================================================
 # P4B — SCENA „ŁAŃCUCH A ZAPAS”

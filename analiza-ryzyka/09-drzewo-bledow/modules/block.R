@@ -102,12 +102,12 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
       ),
       list(
         id = "definicja", title = "Co musi zawierać zdarzenie szczytowe",
-        text = "Dobra definicja ma cztery składniki. Widać je najlepiej na definicji, w której brakuje wszystkich czterech: kierownik logistyki proponuje zdarzenie szczytowe „Awaria chłodni”.",
+        text = "Dobra definicja zdarzenia szczytowego ma cztery składniki. Panel odsłania je po kolei, a na końcu stosuje do propozycji kierownika logistyki: „Awaria chłodni”.",
         body = list(
           # Kadry P2: cztery składniki definicji, przed definicją 9.1 i przykładem 9.1.
           f9p_get("f9p_2_ui"),
           risk_definition("9.1", "Zdarzenie szczytowe", c(
-            "Zdarzenie szczytowe (TOP, od ang. top event, czyli zdarzenie na szczycie drzewa) to jednoznacznie opisany niepożądany stan analizowanego systemu, dla którego budujemy drzewo błędów. Definicja wskazuje co najmniej: stan (co się stało), granice systemu (gdzie), horyzont lub warunki eksploatacji (kiedy i w jakim trybie pracy) oraz kryterium, po którym rozstrzygamy, że stan zaszedł."
+            "Zdarzenie szczytowe (TOP, od ang. top event) to jednoznacznie opisany niepożądany stan analizowanego systemu, dla którego budujemy drzewo błędów. Definicja wskazuje co najmniej: stan (co się stało), granice systemu (gdzie), horyzont lub warunki eksploatacji (kiedy i w jakim trybie pracy) oraz kryterium, po którym rozstrzygamy, że stan zaszedł."
           )),
           c(
             "Kryterium rozstrzygnięcia jest najczęściej pomijanym składnikiem. „Nieopanowany” może znaczyć: pożar, który przeniósł się poza strefę zapłonu; pożar, do którego wezwano straż; albo pożar, który zniszczył towar o wartości powyżej ustalonego progu. Każda z tych wersji prowadzi do nieco innego drzewa. Nie ma jednej właściwej. Ważne, żeby wybór był jawny i żeby wszyscy uczestnicy analizy używali tego samego.",
