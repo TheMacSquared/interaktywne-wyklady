@@ -307,44 +307,8 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
               d = "Czym D różni się od S w rachunku? Sprawdź ich miejsce w drzewie i ich prawdopodobieństwa, a nie to, jakim są urządzeniem.",
               s = "Czym S różni się od D w rachunku? Sprawdź ich miejsce w drzewie i ich prawdopodobieństwa, a nie to, jakim są urządzeniem."
             )
-          )
-        )
-      ),
-      list(
-        id = "przyblizenie", title = "Przybliżenie rzadkich zdarzeń",
-        text = "Suma d + s = 0.13 wygląda jak naturalny wzór na OR i jest bliska dokładnego 0.126. Obraz pokazuje, skąd bierze się różnica i kiedy przestaje być mała.",
-        body = list(
-          # Panel P10: suma liczy część wspólną dwa razy, przed wzorem 9.5.
-          f9p_get("f9p_10_ui"),
-          c(
-            "Suma liczy dwukrotnie sytuację, w której zawodzą obie bariery naraz. Dla dwóch wejść poprawka jest dokładnie znana: P(D ∪ S) = d + s - P(D ∩ S). Przy niezależności część wspólna to d · s = 0.004, więc 0.13 - 0.004 = 0.126. Dla wielu wejść poprawek jest więcej, ale mają ten sam charakter: im mniejsze prawdopodobieństwa wejść, tym mniejsze iloczyny i tym mniejszy błąd sumy.",
-            "Z tej obserwacji wynikają dwa oszacowania, które ograniczają wynik bramki OR z góry i z dołu. Pierwsze to sama suma. Drugie odejmuje od sumy wszystkie iloczyny par."
           ),
-          risk_formula("\\sum_i p_i-\\sum_{i<j}p_ip_j\\;\\le\\;1-\\prod_i(1-p_i)\\;\\le\\;\\sum_i p_i", num = "9.5",
-            legend = c("p_i" = "prawdopodobieństwa niezależnych wejść bramki OR", "\\sum_i p_i" = "przybliżenie rzadkich zdarzeń (górne oszacowanie)")),
-          risk_example("9.4", "Kiedy suma wystarcza?",
-            problem = list(
-              "Porównaj dokładny wynik bramki OR z przybliżeniem rzadkich zdarzeń:",
-              risk_parts(
-                "Dla trzech wejść 0.05; 0.08; 0.02.",
-                "Dla dwóch wejść 0.30 i 0.30."
-              )
-            ),
-            steps = c(
-              "Dokładnie: 1 - 0.95 · 0.92 · 0.98 = 1 - 0.85652 = 0.14348. Suma: 0.15. Dolne oszacowanie z (9.5): 0.15 - (0.004 + 0.001 + 0.0016) = 0.1434. Błąd sumy: 0.15 / 0.14348 ≈ 1.045, czyli około 4.5% za dużo.",
-              "Dokładnie: 1 - 0.7 · 0.7 = 0.51. Suma: 0.60, o około 18% za dużo. Dla dwóch wejść dolne oszacowanie jest dokładne: 0.60 - 0.09 = 0.51."
-            ),
-            steps_type = "a",
-            answer = "Przy wejściach rzędu kilku procent suma myli się o kilka procent; przy wejściach rzędu 0.3 błąd sięga kilkunastu procent. O jakości przybliżenia decydują prawdopodobieństwa wejść bramki, a nie wynik końcowy."
-          ),
-          risk_check("f9_chk_przybl",
-            "Zdarzenie szczytowe ma prawdopodobieństwo 0.0003, ale jest wynikiem bramki OR dwóch wejść po 0.4 pomnożonej przez małe P(I). Czy przybliżenie rzadkich zdarzeń w tej bramce jest bezpieczne?",
-            c("Tak, bo wynik jest bardzo mały" = "yes", "Nie, bo wejścia bramki nie są rzadkie" = "no", "Tak, bo przybliżenie zawsze zaniża wynik" = "under"),
-            correct = "no",
-            explanation = "Błąd sumy wynosi tu d · s = 0.16 wobec dokładnego 0.64 — suma 0.8 zawyża wynik bramki o 25%. Małe P(I) nie poprawia tego błędu, tylko go przenosi.",
-            hints = c(yes = "Błąd przybliżenia zależy od iloczynów wejść bramki OR. Policz 0.4 · 0.4.", under = "Suma liczy część wspólną podwójnie, więc zawyża wynik, nie zaniża.")
-          ),
-          "Rachunek bramka po bramce ma jeszcze jedno ograniczenie, poważniejsze niż przybliżenie: działa poprawnie tylko wtedy, gdy każde zdarzenie bazowe występuje w drzewie jeden raz. Zanim do niego dojdziemy, potrzebne jest narzędzie, które pokazuje wszystkie drogi do szczytu naraz: minimalne przekroje."
+          "Rachunek bramka po bramce ma jedno ważne ograniczenie: działa poprawnie tylko wtedy, gdy każde zdarzenie bazowe występuje w drzewie jeden raz. Zanim do niego dojdziemy, potrzebne jest narzędzie, które pokazuje wszystkie drogi do szczytu naraz: minimalne przekroje."
         )
       )
     ),
@@ -384,17 +348,24 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             c("Idempotentność", "A ∩ A = A oraz A ∪ A = A", "zdarzenie powtórzone liczymy raz"),
             c("Pochłanianie", "A ∪ (A ∩ B) = A", "mniejszy zbiór wystarcza, większy jest zbędny"))),
           "Dla drzewa Bananpolu rozwinięcie jest jednokrokowe: TOP = I ∩ (D ∪ S) = (I ∩ D) ∪ (I ∩ S). Każdy iloczyn w tej sumie to jeden minimalny przekrój. Ogólnie zdarzenie szczytowe jest sumą swoich minimalnych przekrojów, a każdy przekrój iloczynem swoich zdarzeń bazowych.",
-          risk_formula("\\mathrm{TOP}=K_1\\cup K_2\\cup\\cdots\\cup K_m,\\qquad P(K_j)=\\prod_{i\\in K_j}p_i", num = "9.6",
-            legend = c("K_j" = "j-ty minimalny przekrój", "m" = "liczba minimalnych przekrojów", "p_i" = "prawdopodobieństwo zdarzenia bazowego i; zdarzenia niezależne"))
+          risk_formula("\\mathrm{TOP}=K_1\\cup K_2\\cup\\cdots\\cup K_m,\\qquad P(K_j)=\\prod_{i\\in K_j}p_i", num = "9.5",
+            legend = c("K_j" = "j-ty minimalny przekrój", "m" = "liczba minimalnych przekrojów", "p_i" = "prawdopodobieństwo zdarzenia bazowego i; zdarzenia niezależne")),
+          risk_check("f9_chk_mcs",
+            "Drzewo ma minimalne przekroje {A}, {B, C} i {B, D}. Który z tych zbiorów jest przekrojem, ale nie minimalnym?",
+            c("{A, B}" = "ab", "{B, C}" = "bc", "{C, D}" = "cd"),
+            correct = "ab",
+            explanation = "{A, B} wystarcza do TOP, bo zawiera {A}, ale po usunięciu B nadal wystarcza — więc nie jest minimalny. {B, C} jest minimalnym przekrojem, a {C, D} w ogóle nie jest przekrojem: nie zawiera żadnego z minimalnych.",
+            hints = c(bc = "{B, C} jest na liście minimalnych przekrojów. Szukamy zbioru, który wystarcza, ale ma zbędny element.", cd = "Czy {C, D} zawiera w całości którykolwiek minimalny przekrój? Jeśli nie, nie wystarcza do TOP.")
+          )
         )
       ),
       list(
         id = "sets", title = "Prawdopodobieństwo zdarzenia szczytowego z przekrojów",
         body = list(
           "Lista przekrojów pozwala policzyć P(TOP) bez rysowania drzewa. Przekroje nie są rozłączne (oba zachodzą, gdy zajdą I, D i S naraz), więc dokładna wartość wymaga odjęcia części wspólnej. Obowiązuje ta sama zasada włączeń i wyłączeń, co dla bramki OR, a jej pierwszy wyraz daje przybliżenie rzadkich zdarzeń, powszechnie stosowane w dużych drzewach.",
-          risk_formula("P(\\mathrm{TOP})\\approx\\sum_{j=1}^{m}P(K_j),\\qquad P(K_1\\cup K_2)=P(K_1)+P(K_2)-P(K_1\\cap K_2)", num = "9.7",
+          risk_formula("P(\\mathrm{TOP})\\approx\\sum_{j=1}^{m}P(K_j),\\qquad P(K_1\\cup K_2)=P(K_1)+P(K_2)-P(K_1\\cap K_2)", num = "9.6",
             legend = c("\\sum_j P(K_j)" = "przybliżenie rzadkich zdarzeń; górne oszacowanie P(TOP)", "K_1\\cap K_2" = "jednoczesne zajście obu przekrojów")),
-          risk_example("9.5", "P(TOP) z minimalnych przekrojów",
+          risk_example("9.4", "P(TOP) z minimalnych przekrojów",
             problem = list(
               "Oblicz P(TOP) drzewa Bananpolu z listy minimalnych przekrojów:",
               risk_parts(
@@ -403,7 +374,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
               )
             ),
             steps = c(
-              "Ze wzoru (9.7): P(TOP) ≈ 0.00025 + 0.0004 = 0.00065.",
+              "Ze wzoru (9.6): P(TOP) ≈ 0.00025 + 0.0004 = 0.00065.",
               "Część wspólna: K₁ ∩ K₂ = {I, D, S}; w iloczynie I występuje raz (idempotentność), więc P(K₁ ∩ K₂) = 0.005 · 0.05 · 0.08 = 0.00002. Stąd P(TOP) = 0.00025 + 0.0004 - 0.00002 = 0.00063 — dokładnie tyle, co w przykładzie 9.3."
             ),
             steps_type = "a",
@@ -426,13 +397,42 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             ),
             caption = "Ile składników ma P(TOP)?"
           ),
-          "Drzewa błędów elektrowni czy zakładów chemicznych mają setki i tysiące minimalnych przekrojów. Dlatego programy do analizy drzew liczą sumę przekrojów albo dwa pierwsze wyrazy oszacowania (9.5), a nie pełny rachunek.",
-          risk_check("f9_chk_mcs",
-            "Drzewo ma minimalne przekroje {A}, {B, C} i {B, D}. Który z tych zbiorów jest przekrojem, ale nie minimalnym?",
-            c("{A, B}" = "ab", "{B, C}" = "bc", "{C, D}" = "cd"),
-            correct = "ab",
-            explanation = "{A, B} wystarcza do TOP, bo zawiera {A}, ale po usunięciu B nadal wystarcza — więc nie jest minimalny. {B, C} jest minimalnym przekrojem, a {C, D} w ogóle nie jest przekrojem: nie zawiera żadnego z minimalnych.",
-            hints = c(bc = "{B, C} jest na liście minimalnych przekrojów. Szukamy zbioru, który wystarcza, ale ma zbędny element.", cd = "Czy {C, D} zawiera w całości którykolwiek minimalny przekrój? Jeśli nie, nie wystarcza do TOP.")
+          "Drzewa błędów elektrowni czy zakładów chemicznych mają setki i tysiące minimalnych przekrojów. Dlatego programy do analizy drzew zamiast pełnego rachunku liczą samą sumę przekrojów albo jej dwa pierwsze wyrazy. Ile na tym tracimy, pokazuje następna sekcja."
+        )
+      ),
+      list(
+        id = "przyblizenie", title = "Przybliżenie rzadkich zdarzeń",
+        text = "Ile tracimy, gdy zamiast pełnego rachunku liczymy samą sumę? Najprościej zobaczyć to na jednej bramce OR drzewa Bananpolu: suma P(D | I) + P(S | I) = 0.13 jest bliska dokładnego 0.126. Obraz pokazuje, skąd bierze się różnica i kiedy przestaje być mała.",
+        body = list(
+          # Panel P10: suma liczy część wspólną dwa razy, przed wzorem 9.7.
+          f9p_get("f9p_10_ui"),
+          c(
+            "Suma liczy dwukrotnie sytuację, w której zawodzą obie bariery naraz. Dla dwóch wejść poprawka jest dokładnie znana: P(D ∪ S) = d + s - P(D ∩ S). Przy niezależności część wspólna to d · s = 0.004, więc 0.13 - 0.004 = 0.126. Dla wielu wejść poprawek jest więcej, ale mają ten sam charakter: im mniejsze prawdopodobieństwa wejść, tym mniejsze iloczyny i tym mniejszy błąd sumy.",
+            "Z tej obserwacji wynikają dwa oszacowania, które ograniczają wynik bramki OR z góry i z dołu. Pierwsze to sama suma. Drugie odejmuje od sumy wszystkie iloczyny par."
+          ),
+          risk_formula("\\sum_i p_i-\\sum_{i<j}p_ip_j\\;\\le\\;1-\\prod_i(1-p_i)\\;\\le\\;\\sum_i p_i", num = "9.7",
+            legend = c("p_i" = "prawdopodobieństwa niezależnych wejść bramki OR", "\\sum_i p_i" = "przybliżenie rzadkich zdarzeń (górne oszacowanie)")),
+          risk_example("9.5", "Kiedy suma wystarcza?",
+            problem = list(
+              "Porównaj dokładny wynik bramki OR z przybliżeniem rzadkich zdarzeń:",
+              risk_parts(
+                "Dla trzech wejść 0.05; 0.08; 0.02.",
+                "Dla dwóch wejść 0.30 i 0.30."
+              )
+            ),
+            steps = c(
+              "Dokładnie: 1 - 0.95 · 0.92 · 0.98 = 1 - 0.85652 = 0.14348. Suma: 0.15. Dolne oszacowanie z (9.7): 0.15 - (0.004 + 0.001 + 0.0016) = 0.1434. Błąd sumy: 0.15 / 0.14348 ≈ 1.045, czyli około 4.5% za dużo.",
+              "Dokładnie: 1 - 0.7 · 0.7 = 0.51. Suma: 0.60, o około 18% za dużo. Dla dwóch wejść dolne oszacowanie jest dokładne: 0.60 - 0.09 = 0.51."
+            ),
+            steps_type = "a",
+            answer = "Przy wejściach rzędu kilku procent suma myli się o kilka procent; przy wejściach rzędu 0.3 błąd sięga kilkunastu procent. O jakości przybliżenia decydują prawdopodobieństwa wejść bramki, a nie wynik końcowy."
+          ),
+          risk_check("f9_chk_przybl",
+            "Zdarzenie szczytowe ma prawdopodobieństwo 0.0003, ale jest wynikiem bramki OR dwóch wejść po 0.4 pomnożonej przez małe P(I). Czy przybliżenie rzadkich zdarzeń w tej bramce jest bezpieczne?",
+            c("Tak, bo wynik jest bardzo mały" = "yes", "Nie, bo wejścia bramki nie są rzadkie" = "no", "Tak, bo przybliżenie zawsze zaniża wynik" = "under"),
+            correct = "no",
+            explanation = "Błąd sumy wynosi tu d · s = 0.16 wobec dokładnego 0.64 — suma 0.8 zawyża wynik bramki o 25%. Małe P(I) nie poprawia tego błędu, tylko go przenosi.",
+            hints = c(yes = "Błąd przybliżenia zależy od iloczynów wejść bramki OR. Policz 0.4 · 0.4.", under = "Suma liczy część wspólną podwójnie, więc zawyża wynik, nie zaniża.")
           )
         )
       )
@@ -464,7 +464,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             ),
             steps = c(
               "Naiwnie: tor A 1 - 0.99 · 0.92 = 0.0892, tor B 1 - 0.99 · 0.95 = 0.0595; AND dwóch torów 0.0892 · 0.0595 ≈ 0.00531. Rachunek traktuje dwa wystąpienia Z jak dwa niezależne zdarzenia.",
-              "Rozwijamy: (Z ∪ A) ∩ (Z ∪ B) = Z ∪ (Z ∩ B) ∪ (A ∩ Z) ∪ (A ∩ B). Pochłanianie usuwa oba iloczyny zawierające Z: zostaje Z ∪ (A ∩ B). Minimalne przekroje: {Z} (rzędu 1) i {A, B} (rzędu 2). Ze wzoru (9.7): P = 0.01 + 0.004 - 0.01 · 0.004 = 0.01396. Przybliżenie rzadkich zdarzeń: 0.014. Porównanie: 0.01396 / 0.00531 ≈ 2.6."
+              "Rozwijamy: (Z ∪ A) ∩ (Z ∪ B) = Z ∪ (Z ∩ B) ∪ (A ∩ Z) ∪ (A ∩ B). Pochłanianie usuwa oba iloczyny zawierające Z: zostaje Z ∪ (A ∩ B). Minimalne przekroje: {Z} (rzędu 1) i {A, B} (rzędu 2). Ze wzoru (9.6): P = 0.01 + 0.004 - 0.01 · 0.004 = 0.01396. Przybliżenie rzadkich zdarzeń: 0.014. Porównanie: 0.01396 / 0.00531 ≈ 2.6."
             ),
             steps_type = "a",
             answer = "Poprawnie 0.01396, czyli dopełnienie niezawodności 0.98604 z wykładu 08; rachunek naiwny zaniża wynik ponad dwa i pół raza. Redukcja ujawnia też pojedynczy punkt awarii {Z}, którego rysunek z dwoma torami nie pokazywał wprost."
@@ -664,7 +664,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
         id = "podsumowanie", title = "Podsumowanie",
         text = c(
           "Analiza drzewa błędów zaczyna się od zdania, nie od liczby: audytowalnej definicji zdarzenia szczytowego (definicja 9.1). Drzewo rozkłada ten stan na zdarzenia pośrednie i bazowe, łącząc je bramkami AND i OR. Dla niezależnych wejść bramka AND daje iloczyn (9.1), a bramka OR dopełnienie iloczynu dopełnień (9.2). Dzięki dualności (9.3) drzewo błędów jest schematem blokowym zapisanym w języku awarii.",
-          "Rachunek od liści do korzenia (9.4) jest poprawny, gdy każdy liść występuje w drzewie raz. Ogólniejszą drogą są minimalne przekroje (9.6): zdarzenie szczytowe jest ich sumą, a P(TOP) liczymy z zasady włączeń i wyłączeń albo przybliżeniem rzadkich zdarzeń (9.5, 9.7). Powtórzone zdarzenia i wspólne przyczyny (9.8) trzeba zredukować algebraicznie, zanim cokolwiek pomnożymy.",
+          "Rachunek od liści do korzenia (9.4) jest poprawny, gdy każdy liść występuje w drzewie raz. Ogólniejszą drogą są minimalne przekroje (9.5): zdarzenie szczytowe jest ich sumą, a P(TOP) liczymy z zasady włączeń i wyłączeń albo przybliżeniem rzadkich zdarzeń (9.5, 9.7). Powtórzone zdarzenia i wspólne przyczyny (9.8) trzeba zredukować algebraicznie, zanim cokolwiek pomnożymy.",
           "Miary istotności (9.9, 9.10) zamieniają drzewo w ranking: w drzewie Bananpolu najważniejszy jest zapłon, bo należy do każdego przekroju. Ranking otwiera dopiero rozmowę o kosztach, a wynik całej analizy jest tak dobry, jak kompletność drzewa i jakość danych w liściach."
         )
       ),
