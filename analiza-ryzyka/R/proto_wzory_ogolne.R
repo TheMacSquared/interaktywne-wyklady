@@ -85,18 +85,28 @@ wzg_variant <- function(mode, tex, parts, num = NULL) {
         lapply(seq_len(n), function(k) tags$div(class = "wzg-msg", `data-k` = k,
           style = paste0("--wz-c:var(--wzg-", k, ")"),
           tags$span(class = "wzg-name", paste0(parts[[k]]$name, ":")), " ", parts[[k]]$long)))),
-    # G: krokowo, po jednym fragmencie (reszta wzoru szara)
-    G = box("wzg-g", `data-wzg` = "steps", `data-n` = n, `data-step` = "0",
+    # G: krokowo, karta na krok: cały wzór, części po kolei (reszta wzoru
+    # szara), na końcu wszystkie części razem. Karty przesuwa się palcem
+    # (przewijanie z przyciąganiem) albo przyciskami i kropkami.
+    G = box("wzg-g", `data-wzg` = "steps", `data-n` = n,
       wzg_row(tex, num),
-      tags$div(class = "wzg-out",
-        tags$div(class = "wzg-msg is-on", `data-k` = "0", "Cały wzór. Dalej: jego części po kolei."),
-        lapply(seq_len(n), function(k) tags$div(class = "wzg-msg", `data-k` = k,
+      tags$div(class = "wzg-track", role = "region", `aria-label` = "Kroki objaśnienia wzoru", tabindex = "0",
+        tags$div(class = "wzg-card", `data-k` = "0",
+          tags$div(class = "wzg-card-h", "Cały wzór"),
+          tags$div("Dalej: jego części po kolei.")),
+        lapply(seq_len(n), function(k) tags$div(class = "wzg-card", `data-k` = k,
           style = paste0("--wz-c:var(--wzg-", k, ")"),
-          tags$span(class = "wzg-name", paste0(k, ". ", parts[[k]]$name, ":")), " ", parts[[k]]$long))),
+          tags$div(class = "wzg-card-h", paste0(k, ". ", parts[[k]]$name)),
+          tags$div(parts[[k]]$long))),
+        tags$div(class = "wzg-card wzg-card-all", `data-k` = n + 1,
+          tags$div(class = "wzg-card-h", "Wszystkie części razem"),
+          tags$ul(lapply(seq_len(n), function(k) tags$li(style = paste0("--wz-c:var(--wzg-", k, ")"),
+            HTML(paste0("<span class=\"wzg-name\">", parts[[k]]$name, "</span> — ", parts[[k]]$short, "."))))))),
       tags$div(class = "wzg-nav",
-        tags$button(type = "button", `data-wzg-go` = "-1", "‹ Wstecz"),
-        tags$span(class = "wzg-count", paste0("0 / ", n)),
-        tags$button(type = "button", `data-wzg-go` = "1", "Dalej ›"))),
+        tags$button(type = "button", `data-wzg-go` = "-1", `aria-label` = "Wstecz", "‹", tags$span(class = "wzg-btxt", " Wstecz")),
+        tags$span(class = "wzg-dots", lapply(0:(n + 1), function(i)
+          tags$button(type = "button", class = "wzg-dot", `data-wzg-dot` = i, `aria-label` = paste("Krok", i + 1)))),
+        tags$button(type = "button", `data-wzg-go` = "1", `aria-label` = "Dalej", tags$span(class = "wzg-btxt", "Dalej "), "›"))),
     # H: objaśnienia schowane; przycisk włącza kolory i tabelę
     H = box("wzg-h", `data-wzg` = "toggle",
       wzg_row(tex, num),
@@ -128,9 +138,9 @@ wzg_set <- function(tex, parts, num, title, modes = c("B", "C", "E", "F", "G", "
     F = list("wzór bez kolorów; fragment albo przycisk z nazwą pokazuje jeden opis",
       "wzór czysty; na telefonie zamiast celować w literę p klika się przycisk; opis może być długi.",
       "student czytający sam musi klikać; w druku opisów nie widać."),
-    G = list("krokowo: cały wzór, potem po kolei jego części (reszta szara)",
-      "jeden fragment, jedna myśl; dobre na rzutnik.",
-      "wolne przy samodzielnej lekturze; trzeba przejść wszystkie kroki."),
+    G = list("krokowo: cały wzór, jego części po kolei (reszta wzoru szara), na końcu wszystkie razem; na telefonie karty przesuwa się palcem",
+      "jeden fragment, jedna myśl; dobre na rzutnik; ostatnia karta zbiera całość dla czytającego samodzielnie.",
+      "przy samodzielnej lekturze trzeba przejść kroki; przesuwanie trzeba zauważyć (kropki, brzeg następnej karty)."),
     H = list("objaśnienia schowane pod przyciskiem „Objaśnij wzór”",
       "kto zna wzór, widzi czysty zapis; kto chce, rozwija tabelę z pełnymi zdaniami.",
       "jedno kliknięcie więcej; łatwo przeoczyć, że objaśnienia są."),
@@ -184,8 +194,20 @@ wzg_assets <- tagList(tags$style(HTML("
   .wzg-f .lc-formula-tex [class*='wzg-p'], .wzg-i .lc-formula-tex [class*='wzg-p'] { cursor: pointer; }
   .wzg.has-pick .lc-formula-tex { color: var(--upwr-ink-subtle); }
   /* G */
-  .wzg-nav { display: flex; justify-content: center; align-items: center; gap: .8em; margin-top: .4em; }
-  .wzg-count { font: calc(13px * var(--lc-font-scale)) var(--upwr-mono); color: var(--upwr-ink-subtle); }
+  .wzg-nav { display: flex; justify-content: center; align-items: center; gap: .6em; margin-top: .4em; }
+  .wzg-track { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none; margin: .6em auto 0; max-width: 40em; font-family: var(--upwr-sans); }
+  .wzg-track::-webkit-scrollbar { display: none; }
+  .wzg-track:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 2px; }
+  .wzg-card { flex: 0 0 100%; box-sizing: border-box; scroll-snap-align: start; padding: .3em .6em; text-align: center;
+    font-size: calc(16px * var(--lc-font-scale)); line-height: 1.45; color: var(--upwr-ink-soft); }
+  .wzg-card-h { font-weight: 600; color: var(--wz-c, var(--upwr-ink)); }
+  .wzg-card-all ul { list-style: none; margin: .2em 0 0; padding: 0; }
+  .wzg-card-all li { margin: .15em 0; }
+  .wzg-dots { display: inline-flex; }
+  .wzg-nav .wzg-dot { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+  .wzg-dot::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: var(--upwr-rule); transition: background .2s, inset .2s; }
+  .wzg-dot.is-on::after { background: var(--upwr-ink-soft); inset: 6px; }
   .wzg-nav button, .wzg-toggle { font: 600 calc(13px * var(--lc-font-scale)) var(--upwr-sans); background: var(--upwr-surface);
     color: var(--upwr-ink-soft); border: 1px solid var(--upwr-rule); border-radius: 6px; padding: .35em .9em; cursor: pointer; }
   .wzg-nav button:disabled { opacity: .4; cursor: default; }
@@ -210,6 +232,9 @@ wzg_assets <- tagList(tags$style(HTML("
   .wzg-chunk { white-space: nowrap; margin: .2em 0; }
   .wzg-chunk.is-gap { margin-left: 1.6em; }
   @container (max-width: 560px) {
+    .wzg-card { flex-basis: 86%; text-align: left; padding: .6em .8em; background: var(--upwr-surface);
+      border: 1px solid var(--upwr-rule); border-left: 4px solid var(--wz-c, var(--upwr-ink-subtle)); border-radius: 8px; }
+    .wzg-btxt { display: none; }
     .wzg-table { grid-template-columns: 1fr; }
     .wzg-ttext { border-top: 0 !important; padding-top: 0 !important; }
     .wzg-ttex { align-items: flex-start !important; }
@@ -227,14 +252,30 @@ wzg_assets <- tagList(tags$style(HTML("
     box.querySelectorAll('.wzg-msg').forEach(function (m) { m.classList.toggle('is-on', m.dataset.k === (k || '0')); });
     box.classList.toggle('has-pick', !!k);
   }
-  function step(box, s) {
-    var n = +box.dataset.n; s = Math.max(0, Math.min(n, s)); box.dataset.step = s;
-    pick(box, s ? String(s) : null);
-    if (!s) box.classList.remove('has-pick');
-    box.querySelector('.wzg-count').textContent = s + ' / ' + n;
+  function cards(box) { return box.querySelectorAll('.wzg-card'); }
+  function state(box, s) {
+    var n = +box.dataset.n; if (+box.dataset.step === s) return; box.dataset.step = s;
+    pick(box, s >= 1 && s <= n ? String(s) : null);
+    box.classList.toggle('wzg-on', s === n + 1);
+    box.querySelectorAll('.wzg-dot').forEach(function (d) { d.classList.toggle('is-on', +d.dataset.wzgDot === s); });
     box.querySelector('[data-wzg-go=\"-1\"]').disabled = s === 0;
-    box.querySelector('[data-wzg-go=\"1\"]').disabled = s === n;
+    box.querySelector('[data-wzg-go=\"1\"]').disabled = s === n + 1;
   }
+  function goTo(box, s) {
+    var c = cards(box); s = Math.max(0, Math.min(c.length - 1, s));
+    // Podczas płynnego przewijania sync() nie zmienia kroku (bez migania kolorów).
+    box._lock = s; clearTimeout(box._lockT); box._lockT = setTimeout(function () { box._lock = null; }, 900);
+    box.querySelector('.wzg-track').scrollTo({ left: c[s].offsetLeft - c[0].offsetLeft, behavior: 'smooth' });
+    state(box, s);
+  }
+  function sync(box) {
+    var t = box.querySelector('.wzg-track'), c = cards(box), best = 0, d = Infinity;
+    if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 2) best = c.length - 1;
+    else c.forEach(function (el, i) { var x = Math.abs(el.offsetLeft - c[0].offsetLeft - t.scrollLeft); if (x < d) { d = x; best = i; } });
+    if (box._lock != null) { if (best === box._lock) box._lock = null; return; }
+    state(box, best);
+  }
+  function cur(box) { return box._lock != null ? box._lock : +box.dataset.step; }
   function tip(box, k) {
     box.querySelectorAll('.wzg-tip').forEach(function (t) { t.classList.remove('is-on'); });
     if (!k) return;
@@ -259,7 +300,9 @@ wzg_assets <- tagList(tags$style(HTML("
     }
     if (mode === 'tip') { tip(box, frag ? kOf(frag) : null); return; }
     var go = e.target.closest('[data-wzg-go]');
-    if (go) { step(box, +box.dataset.step + (+go.dataset.wzgGo)); return; }
+    if (go) { goTo(box, cur(box) + (+go.dataset.wzgGo)); return; }
+    var dot = e.target.closest('[data-wzg-dot]');
+    if (dot) { goTo(box, +dot.dataset.wzgDot); return; }
     var tg = e.target.closest('.wzg-toggle');
     if (tg) { var open = box.classList.toggle('is-open'); tg.setAttribute('aria-expanded', open);
       tg.textContent = open ? 'Schowaj objaśnienia' : 'Objaśnij wzór'; }
@@ -268,7 +311,17 @@ wzg_assets <- tagList(tags$style(HTML("
     var frag = e.target.closest && e.target.closest('.wzg-i .lc-formula-tex [class*=wzg-p]');
     if (frag) tip(frag.closest('.wzg'), kOf(frag));
   });
-  function init() { document.querySelectorAll('[data-wzg=steps]:not([data-ready])').forEach(function (b) { b.dataset.ready = 1; step(b, 0); }); }
+  function init() {
+    document.querySelectorAll('[data-wzg=steps]:not([data-ready])').forEach(function (b) {
+      b.dataset.ready = 1; b.dataset.step = -1; state(b, 0);
+      var t = b.querySelector('.wzg-track'), raf = 0;
+      t.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { sync(b); }); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { goTo(b, cur(b) + 1); e.preventDefault(); }
+        if (e.key === 'ArrowLeft') { goTo(b, cur(b) - 1); e.preventDefault(); }
+      });
+    });
+  }
   new MutationObserver(init).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', init);
 })();

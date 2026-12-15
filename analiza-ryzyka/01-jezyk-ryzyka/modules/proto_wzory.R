@@ -116,25 +116,6 @@ wz_f <- lc_formula_box(class = "wz-box wz-f", `data-wz` = "pick",
   }))
 )
 
-# --- G. Odsłanianie krokowe: aksjomat po aksjomacie ---------------------------
-wz_g <- lc_formula_box(class = "wz-box wz-g", `data-wz` = "steps", `data-step` = "1",
-  tags$div(class = "lc-formula-row",
-    tags$div(class = "lc-formula-tex",
-      lapply(seq_along(wz_parts), function(k)
-        tags$span(class = "wz-g-part", `data-k` = k, style = wz_style(k),
-          withMathJax(paste0("\\(\\displaystyle ", wz_parts[[k]]$tex, "\\)"))))),
-    wz_num),
-  tags$div(class = "wz-g-out", lapply(seq_along(wz_parts), function(k) {
-    p <- wz_parts[[k]]
-    tags$div(class = "wz-g-msg", `data-k` = k, style = wz_style(k),
-      tags$span(class = "wz-f-name", paste0(k, ". ", p$name, ":")), " ", p$long)
-  })),
-  tags$div(class = "wz-g-nav",
-    tags$button(type = "button", `data-wz-go` = "-1", "‹ Wstecz"),
-    tags$span(class = "wz-g-count", "1 / 3"),
-    tags$button(type = "button", `data-wz-go` = "1", "Dalej ›"))
-)
-
 wz_css <- tags$style(HTML("
   .wz-pc { color: var(--upwr-ink-soft); font-size: .95em; }
   .wz-box { container-type: inline-size; }
@@ -264,10 +245,10 @@ wz_js <- tags$script(HTML("
 wz_protos <- tagList(
   wz_css, wz_js,
   lc_caption(tone = "info", tags$strong("Prototypy zapisu wzoru (1.7)."),
-    " Ten sam wzór w siedmiu wariantach do porównania na rzutniku i na telefonie.
+    " Ten sam wzór w ośmiu wariantach do porównania na rzutniku i na telefonie.
      Obecny zapis (wzór z akapitem „gdzie: …”) stoi powyżej. Wszystkie warianty
      używają tych samych krótkich odczytów (do ok. 8 słów); dłuższe objaśnienie
-     pojawia się tylko w F i G."),
+     pojawia się tylko w F, G, H i I."),
   wz_label("A", "kolorowe fragmenty i strzałki (obecny zapis z wykładu 05)",
     "opis leży tuż pod fragmentem, kolor wiąże jedno z drugim.",
     "strzałki zależą od szerokości ekranu i nachodzą na siebie; na telefonie znikają."),
@@ -292,14 +273,10 @@ wz_protos <- tagList(
     "wzór zostaje czysty, opis może być długi; prowadzący klika po kolei na rzutniku.",
     "student czytający sam musi klikać; opis nie jest widoczny w druku bez przycisku."),
   wz_f,
-  wz_label("G", "odsłanianie krokowe: wzór budowany aksjomat po aksjomacie",
-    "jeden fragment, jedna myśl; dobre do opowiadania przy rzutniku.",
-    "pełny wzór widać dopiero na końcu; dla wzorów, które trzeba zobaczyć w całości, za wolne."),
-  wz_g,
   wzg_assets,
   wzg_set(
     "⟦1|P(A)\\ge 0⟧,\\qquad ⟦2|P(\\Omega)=1⟧,\\qquad ⟦3|P\\Big(\\bigcup_{i} A_i\\Big)=\\sum_{i} P(A_i)⟧",
     parts = lapply(wz_parts, function(p) c(p, list(brace = p$name))),
-    num = "1.7", modes = c("H", "I"),
-    title = "Warianty dynamiczne H (objaśnienia schowane) i I (dymek); te same warianty dla wzorów 4.5 i 4.7 są w wykładzie 04.")
+    num = "1.7", modes = c("G", "H", "I"),
+    title = "Warianty dynamiczne G (krokowo, karty przesuwane palcem), H (objaśnienia schowane) i I (dymek); te same warianty dla wzorów 4.5 i 4.7 są w wykładzie 04.")
 )
