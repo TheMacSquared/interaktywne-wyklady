@@ -36,7 +36,7 @@ c7pe_slider <- function(id, label, min, max, value, step, suffix = NULL) {
 # ============================================================================
 
 c7p_7_ui <- tagList(c7pe_css,
-  c7p_scene_ui("P7", "piaskownica", "Te same awarie, dwa mianowniki", "okno",
+  c7p_scene_ui("P7", "piaskownica", "Gęstość a hazard: te same awarie, dwa mianowniki", "okno",
     list(n = 200, dt = 300, tmax = 4500,
       models = list(a = list(beta = 1, eta = c7p_mttf), b = list(beta = c7p_beta, eta = c7p_eta))),
     tags$div(class = "c7p-nav",
@@ -182,4 +182,4 @@ c7p11_frames <- local({
 })
 
 c7p_11_ui <- tagList(c7pe_css,
-  c7p_frames_ui("P11", "pojęcie", "Ocalali wyglądają jak nowi", c7p11_frames, c7p11_svg))
+  c7p_frames_ui("P11", "pojęcie", "Brak pamięci rozkładu wykładniczego", c7p11_frames, c7p11_svg))

@@ -33,7 +33,7 @@ d5p_cut_start <- local({
 # Kafelki oddziałów (do 20 audytów), potem histogram końców X na osi 0–120:
 # modules/sceny.js (branchesSvg). Pierwsze 20 audytów to taśmy z ziarnem 2;
 # „Sto sezonów” dolosowuje 2000 audytów w przeglądarce.
-d5p_branches_ui <- d5p_scene_ui("Scena", "Dwadzieścia oddziałów", "oddzialy",
+d5p_branches_ui <- d5p_scene_ui("Scena", "Limit kontroli: 20 oddziałów z budżetem 30 kontroli", "oddzialy",
   list(seedX = vapply(d5p_br_seed_tapes, length, integer(1)), model = sprintf("%.2f", d5p_br_model_over),
     captions = c(
       "Dyrektor jakości rozdaje każdemu z 20 oddziałów budżet po 30 kontroli. Wada co dziesiątą paletę, więc trzy wady to średnio 30 kontroli.",
@@ -66,7 +66,7 @@ d5p_cut_css <- tags$style(HTML("
 
 # Taśma 80 kontroli (rysowana także za trzecią wadą), cięcie za n-tą kratką;
 # nad taśmą klamra X, pod taśmą klamra Y_n. Rysunek i odczyt: modules/sceny.js.
-d5p_cut_ui <- d5p_scene_ui("Pojęcie", "Taśma przecięta na n", "ciecie",
+d5p_cut_ui <- d5p_scene_ui("Pojęcie", "Związek rozkładu ujemnego dwumianowego z dwumianowym (5.7)", "ciecie",
   list(start = d5p_cut_start, len = d5p_cut_len),
   d5p_cut_css,
   d5p_out("head"), d5p_out("stage"),

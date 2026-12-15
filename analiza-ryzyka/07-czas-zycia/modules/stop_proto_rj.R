@@ -24,7 +24,7 @@ c7pj_offer <- c("oferta A: wykładniczy" = "a", "oferta B: Weibull β = 2" = "b"
 # P25A — PIASKOWNICA „STYCZNA DO F(t) AŻ DO JEDYNKI”
 # ============================================================================
 
-c7p_25a_ui <- c7p_panel("P25A", "piaskownica", "Styczna do F(t) aż do jedynki", c7p_css,
+c7p_25a_ui <- c7p_panel("P25A", "piaskownica", "Hazard h(t) a styczna do F(t)", c7p_css,
   lc_sf_figure("c7_styczna",
     control = list(
       lc_sf_slider("c7p25a_t", "Czas t", 100, 3000, 1000, 50, suffix = " h"),
@@ -127,7 +127,7 @@ c7p26_frames <- list(
 )
 
 c7p_26_ui <- tagList(c7pj_css,
-  c7p_frames_ui("P26", "scena", "Styczna zawsze 1500 h dalej", c7p26_frames, c7p26_svg))
+  c7p_frames_ui("P26", "scena", "Stały a rosnący hazard: styczna do F(t) w trzech chwilach", c7p26_frames, c7p26_svg))
 
 # ============================================================================
 # P32 — SCENA „STYCZNA CORAZ BLIŻEJ” (rozkład Weibulla, analog P26 dla oferty B)
@@ -153,4 +153,4 @@ c7p32_frames <- list(
 )
 
 c7p_32_ui <- tagList(c7pj_css,
-  c7p_frames_ui("P32", "scena", "Styczna coraz bliżej", c7p32_frames, c7p32_svg))
+  c7p_frames_ui("P32", "scena", "Rosnący hazard Weibulla: styczna do F(t) w kolejnych chwilach", c7p32_frames, c7p32_svg))

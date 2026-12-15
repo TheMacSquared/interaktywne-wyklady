@@ -18,7 +18,7 @@ a3_stop_serpuchow_case_ui <- tagList(
   lc_p("Pierwszy suwak to szanse a priori 1 : 10ᵏ, że akurat tej nocy trwa pierwszy atak, i to w postaci kilku rakiet, a nie setek. Drugi to iloraz wiarygodności alarmu satelity 10ᵐ: ile razy częściej taki alarm pojawia się przy ataku niż bez niego. Trzeci to czułość radarów naziemnych s. Radar widzi rakietę dopiero, gdy ta wzniesie się nad horyzont, więc milczenie nabierało wagi z każdą minutą. Radary milczały, a milczenie ma iloraz LR₋ = (1 − s) / 1, bo radar nie widzi rakiet, których nie ma."),
   risk_formula("\\frac{P(\\text{atak}\\mid \\text{alarm},\\,\\text{cisza})}{P(\\text{brak}\\mid \\text{alarm},\\,\\text{cisza})}=10^{-k}\\cdot 10^{m}\\cdot(1-s)"),
   risk_try("odczytaj posterior po samym satelicie przy ustawieniach domyślnych. Potem, bez patrzenia na radary, znajdź najmniejsze m, przy którym alarm przekracza przerywaną linię 0.5 — jak to m zależy od k? Na koniec zmniejszaj czułość radaru s do zera: kiedy milczenie radarów przestaje uspokajać?"),
-  figure_panel(label = "Przypadek", title = "Serpuchów, policzony: łańcuch szans", width_mode = "wide",
+  figure_panel(label = "Przypadek", title = "Wzór Bayesa w postaci szans: Serpuchów policzony", width_mode = "wide",
     lc_sf_figure("a3_sp",
       control = list(
         lc_sf_slider("a3_sp_prior", "Szanse a priori 1 : 10ᵏ, k", 2, 8, 5, 0.5),

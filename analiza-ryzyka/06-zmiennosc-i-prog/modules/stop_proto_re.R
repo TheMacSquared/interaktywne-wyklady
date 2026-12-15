@@ -36,7 +36,7 @@ z6p11_config <- list(
   frames = lapply(z6p11_frames, function(f) list(name = f$name, text = f$text))
 )
 
-z6p_11_ui <- z6p_scene_ui("P11", "scena", "Lina dźwigu", "dzwig", z6p11_config, proto = FALSE,
+z6p_11_ui <- z6p_scene_ui("P11", "scena", "Model obciążenie–wytrzymałość: podniesienie po podniesieniu", "dzwig", z6p11_config, proto = FALSE,
   z6p_out("head"), z6p_out("stage"), z6p_out("read"), z6p_out("body"),
   tags$div(class = "z6p-nav",
     z6p_prev_next(),
@@ -221,4 +221,4 @@ z6p12_svg <- function(i) {
     z6p12_dev_svg())
 }
 
-z6p_12_ui <- z6p_frames_ui("P12", "pojęcie", "Od chmury par do marginesu", z6p12_frames, z6p12_svg, proto = FALSE)
+z6p_12_ui <- z6p_frames_ui("P12", "pojęcie", "Margines bezpieczeństwa: od chmury par (L, S) do rozkładu S − L", z6p12_frames, z6p12_svg, proto = FALSE)

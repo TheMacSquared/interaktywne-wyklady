@@ -148,7 +148,7 @@ alarm_wzory_panel <- function(steps, title, caption) {
   )
 }
 alarm_wzory_widget <- alarm_wzory_panel(alarm_wzory_steps,
-  "Wzory na tablicy 2×2: licznik i mianownik",
+  "Czułość i swoistość na tablicy 2×2: licznik i mianownik",
   "Niebieskie: licznik. Żółte: mianownik. Liczby to oczekiwane zmiany na 10 000 w hali Bananpolu.")
 
 # Wartości predykcyjne obok czułości i swoistości: ten sam licznik, inny mianownik.
@@ -189,7 +189,7 @@ alarm_telefon_frames <- list(
 )
 alarm_telefon_widget <- figure_panel(
   label = "Scena",
-  title = "Telefon o trzeciej: trzy liczby i jedno pytanie",
+  title = "Częstość bazowa, czułość i FPR: alarm czujnika w dojrzewalni",
   full_width = TRUE,
   tags$div(class = "lc-tf",
     `data-config` = jsonlite::toJSON(list(cards = alarm_telefon_cards, frames = alarm_telefon_frames), auto_unbox = TRUE),
@@ -223,7 +223,7 @@ alarm_dziennik_frames <- list(
 )
 alarm_dziennik_widget <- figure_panel(
   label = "Scena",
-  title = "Dziennik dyżurnego: 2000 zmian, 118 telefonów",
+  title = "P(alarm | awaria) a P(awaria | alarm) w dzienniku 2000 zmian",
   full_width = TRUE,
   tags$div(class = "lc-dz",
     `data-config` = jsonlite::toJSON(list(cols = 50L, rows = 40L, events = 20L, hits = 19L, false = 99L,
@@ -259,7 +259,7 @@ alarm_serpuchow_frames <- list(
 )
 alarm_serpuchow_widget <- figure_panel(
   label = "Scena",
-  title = "Serpuchów, 1983: pięć rakiet na ekranie",
+  title = "Kierunek warunku: fałszywy alarm w Serpuchowie (1983)",
   full_width = TRUE,
   tags$div(class = "lc-sp",
     `data-config` = jsonlite::toJSON(list(frames = alarm_serpuchow_frames), auto_unbox = TRUE),
@@ -570,7 +570,7 @@ alarm_block <- list(
             risk_try("zacznij od ustawień domyślnych (częstość 0.01, czułość 0.95, FPR 0.05) i odczytaj kolumnę alarmów. Następnie zwiększ częstość awarii do 0.05 i porównaj liczbę prawdziwych i fałszywych alarmów. Na koniec wróć do 0.01 i zmniejszaj FPR."),
             alarm_terms_table,
             figure_panel(
-              label = "Tablica 2×2", title = "Zmień parametry detektora",
+              label = "Tablica 2×2", title = "Tablica 2×2 przy zmiennych parametrach detektora",
               lc_p("Liczebności są zaokrągloną ilustracją dla 10 000 zmian. Prawdopodobieństwa obliczamy bezpośrednio z parametrów modelu."),
               lc_toolbar(
                 # Natywne suwaki: tablicę, drzewo i „Dwa alarmy” liczy modules/detektor.js.
@@ -850,7 +850,7 @@ alarm_block <- list(
           body = list(
             risk_try("zacznij od prawdopodobieństwa skopiowania 0 i porównaj wynik z przykładem 3.7. Następnie ustaw 0.25, 0.5 i 1. Czujniki mają parametry ustawione w tablicy 2×2 w rozdziale „Czułość i swoistość”. Obserwuj, który pełny słupek rośnie."),
             figure_panel(
-              label = "Porównanie", title = "Dwa alarmy",
+              label = "Porównanie", title = "Dwa alarmy: czujniki niezależne a zależne",
               a3_stop_double_plot_ui,
               full_width = TRUE
             ),

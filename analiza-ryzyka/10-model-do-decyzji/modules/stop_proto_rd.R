@@ -25,14 +25,14 @@ i10pd_tree_ui <- function(num, title, variants, seg_label, caption) {
     i10p_out("stage"), i10p_out("read"), lc_caption(caption))
 }
 
-i10p_11a_ui <- i10pd_tree_ui("P11A", "Drzewo z liczbami", list(
+i10p_11a_ui <- i10pd_tree_ui("P11A", "Drzewo błędów utraty ochrony termicznej z prawdopodobieństwami", list(
     list(label = "Stan bazowy"),
     list(label = "Idealny detektor", sens = 1),
     list(label = "Wentylator Weibulla", model = "weibull")),
   "Wariant",
   "Liść wyróżniony to ten, który zmienił się względem stanu bazowego. Idealny detektor usuwa mały składnik sumy; model czasu życia zmienia duży.")
 
-i10p_13b_ui <- i10pd_tree_ui("P13B", "Który liść się zmienia", c(
+i10p_13b_ui <- i10pd_tree_ui("P13B", "Interwencje a zdarzenia bazowe drzewa błędów", c(
     list(list(label = "Bez działania")),
     lapply(i10p_cfg$interventions, function(x) list(label = x$label, intervention = x$id, cost = x$cost))),
   "Działanie",
@@ -42,7 +42,7 @@ i10p_13b_ui <- i10pd_tree_ui("P13B", "Który liść się zmienia", c(
 # P13A — CZTERY INTERWENCJE NA JEDNEJ OSI
 # ============================================================================
 
-i10p_13a_ui <- i10p_panel("P13A", "galeria", "Cztery interwencje na jednej osi",
+i10p_13a_ui <- i10p_panel("P13A", "galeria", "Ryzyko po czterech interwencjach na jednej osi",
   lc_sf_figure("i10_opcje",
     control = list(lc_sf_slider("i10p13a_budget", "Budżet", 1, max(vapply(i10p_cfg$interventions, function(x) x$cost, 0)), i10p_cfg$budget, 1),
       i10pd_model_seg("i10p13a_model")),
@@ -57,7 +57,7 @@ i10p_13a_ui <- i10p_panel("P13A", "galeria", "Cztery interwencje na jednej osi",
 # P14 — WYNIK TO PRZEDZIAŁ
 # ============================================================================
 
-i10p_14_ui <- i10p_panel("P14", "piaskownica", "Wynik to przedział",
+i10p_14_ui <- i10p_panel("P14", "piaskownica", "Niepewność wyniku: przedział ryzyka",
   lc_sf_figure("i10_scen",
     control = list(lc_sf_slider("i10p14_u", "Zakres niepewności u", 0, i10p_cfg$u_max, i10p_cfg$u, 0.05),
       i10pd_model_seg("i10p14_model")),
@@ -72,7 +72,7 @@ i10p_14_ui <- i10p_panel("P14", "piaskownica", "Wynik to przedział",
 # P15 — RANKING SIĘ ODWRACA
 # ============================================================================
 
-i10p_15_ui <- i10p_panel("P15", "przypadek brzegowy", "Ranking się odwraca",
+i10p_15_ui <- i10p_panel("P15", "przypadek brzegowy", "Odwrócenie rankingu opcji przy innych założeniach",
   lc_sf_figure("i10_odwrocenie",
     control = list(lc_sf_slider("i10p15_u", "Zakres niepewności u", 0, i10p_cfg$u_max, i10p_cfg$u, 0.01),
       i10pd_model_seg("i10p15_model", "weibull")),
@@ -87,7 +87,7 @@ i10p_15_ui <- i10p_panel("P15", "przypadek brzegowy", "Ranking się odwraca",
 # P16 — RANKING TO NIE KRYTERIUM
 # ============================================================================
 
-i10p_16_ui <- i10p_panel("P16", "piaskownica", "Ranking to nie kryterium",
+i10p_16_ui <- i10p_panel("P16", "piaskownica", "Ranking opcji a kryterium decyzji",
   lc_sf_figure("i10_kryterium",
     control = list(lc_sf_slider("i10p16_limit", "Demonstracyjny limit P(TOP) na okres pracy", 0.0005, 0.003, i10p_cfg$limit, 0.0001)),
     toolbar = lc_readouts(i10p_read("best", "Najlepsza w budżecie"), i10p_read("worst", "Jej najgorszy scenariusz"),

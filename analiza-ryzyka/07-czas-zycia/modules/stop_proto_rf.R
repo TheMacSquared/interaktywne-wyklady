@@ -26,7 +26,7 @@ c7p_14_ui <- c7p_panel("P14", "piaskownica", "Rozkład gamma: kształt α",
 # P16A — PIASKOWNICA „β OBRACA HAZARD, η ROZCIĄGA OŚ”
 # ============================================================================
 
-c7p_16a_ui <- c7p_panel("P16A", "piaskownica", "β obraca hazard, η rozciąga oś",
+c7p_16a_ui <- c7p_panel("P16A", "piaskownica", "Rozkład Weibulla: wpływ β i η na hazard",
   lc_sf_figure("c7_weibull",
     control = list(lc_sf_slider("c7p16_beta", "Kształt β", 0.4, 4, 2, 0.1),
       lc_sf_slider("c7p16_eta", "Skala η", 300, 4000, c7p_eta, 1, suffix = " h")),
@@ -41,7 +41,7 @@ c7p_16a_ui <- c7p_panel("P16A", "piaskownica", "β obraca hazard, η rozciąga o
 # P17 — PIASKOWNICA „TEN SAM MTTF, INNY RANKING” (połączone P17A i P17B, 2026-12-02)
 # ============================================================================
 
-c7p_17_ui <- c7p_panel("P17", "piaskownica", "Ten sam MTTF, inny ranking",
+c7p_17_ui <- c7p_panel("P17", "piaskownica", "Ranking ofert Weibulla przy tym samym MTTF",
   lc_sf_figure("c7_ranking",
     control = list(lc_sf_slider("c7p17_t", "Wymagany czas pracy", 100, 3500, 1000, 50, suffix = " h"),
       lc_segmented("c7p17_view", "Widok", c("krzywe R(t)" = "curves", "linie życia" = "lines"))),

@@ -148,7 +148,7 @@ i10re_9_svg <- function(i) {
   i10p_svg(800, 260, aria, svg)
 }
 
-i10p_9_ui <- i10p_frames_ui("P9", "pojęcie (kadry)", "Redukcja schematu", i10re_9_frames, i10re_9_svg)
+i10p_9_ui <- i10p_frames_ui("P9", "pojęcie (kadry)", "Redukcja schematu blokowego", i10re_9_frames, i10re_9_svg)
 
 # ============================================================================
 # P10 — PIASKOWNICA „WSPÓLNY CZAS PRACY”
@@ -269,7 +269,7 @@ i10re_11_svg <- function(k) {
     sprintf("Wynik: około %d okresów pracy na %s bez ochrony.", round(R$loss), format(i10p11_n, big.mark = " ", scientific = FALSE)))[k], p)
 }
 
-i10p_11b_ui <- i10p_frames_ui("P11B", "pojęcie (kadry)", "Lejek 10 000 okresów pracy", i10re_11_frames,
+i10p_11b_ui <- i10p_frames_ui("P11B", "pojęcie (kadry)", "Drzewo błędów na 10 000 okresach pracy: od zagrożenia do utraty ochrony", i10re_11_frames,
   function(i) i10re_11_svg(i))
 
 # ============================================================================
@@ -359,5 +359,5 @@ i10re_12_frames <- list(
 
 i10p_12_ui <- tagList(
   tags$style(HTML(".i10p-svg .i10re-dem { stroke: var(--upwr-ink); stroke-width: 2.5; }")),
-  i10p_frames_ui("P12", "przypadek brzegowy", "Tysiąc lat po trzy okresy pracy", i10re_12_frames,
+  i10p_frames_ui("P12", "przypadek brzegowy", "Prawdopodobieństwo na okres pracy a horyzont wielu lat", i10re_12_frames,
     function(i) i10re_12_svg(i)))

@@ -55,7 +55,7 @@ a3_stop_bayes_panel <- function(mode, trees) {
   frac <- function(num, den) tags$span(class = "lc-pc-frac", tags$span(num), tags$span(den))
   figure_panel(
     label = "Przykład",
-    title = if (ppv) "P(A | 🚨) w trzech sytuacjach" else "P(Aᶜ | 🔕) w trzech sytuacjach",
+    title = if (ppv) "Wartość predykcyjna dodatnia P(A | alarm) w trzech sytuacjach" else "Wartość predykcyjna ujemna P(Aᶜ | brak alarmu) w trzech sytuacjach",
     full_width = TRUE,
     tags$style(HTML(a3_stop_total_css)),
     tags$style(HTML(a3_bayes_css)),

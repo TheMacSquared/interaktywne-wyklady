@@ -15,7 +15,7 @@
 
 c7p4_times <- c(220, 480, 760, 990, 1350, 1750, 2300, 3100)
 
-c7p_4_ui <- c7p_panel("P4", "piaskownica", "Trzy rachunki a koniec badania",
+c7p_4_ui <- c7p_panel("P4", "piaskownica", "Trzy sposoby liczenia λ a moment końca badania",
   lc_sf_figure("c7_koniec",
     control = list(
       lc_sf_slider("c7p4_c", "Koniec badania", 300, 3300, 1200, 50, suffix = " h"),

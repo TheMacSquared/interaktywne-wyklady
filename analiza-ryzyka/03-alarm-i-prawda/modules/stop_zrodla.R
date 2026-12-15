@@ -118,7 +118,7 @@ a3_stop_sources_ui <- local({
 
   figure_panel(
     label = "Galeria",
-    title = "Kiedy drugi alarm coś wnosi",
+    title = "Warunkowa niezależność: kiedy drugi alarm coś wnosi",
     full_width = TRUE,
     a3_stop_sources_css,
     tags$div(class = "a3-zr-row",

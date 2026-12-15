@@ -147,7 +147,7 @@ i10p5a_frames <- list(
       i10p_num(i10p5_t$miss), i10p_num(i10p5_t$need), i10p_p(i10p5_dI)))
 )
 
-i10p_5a_ui <- i10p_frames_ui("P5A", "pojęcie (kadry)", "10 000 okresów pracy, dwa pytania",
+i10p_5a_ui <- i10p_frames_ui("P5A", "pojęcie (kadry)", "Detektor potrzeby chłodzenia: czułość a wartość predykcyjna",
   i10p5a_frames, i10p5a_svg)
 
 # ============================================================================

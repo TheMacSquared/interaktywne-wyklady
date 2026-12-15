@@ -24,7 +24,7 @@ z6p9_variants <- list(
 
 z6p9a_cfg <- list(base = list(mu = z6p_mu, sd = z6p_sd, c = z6p_c), variants = z6p9_variants, ymax = 0.21)
 
-z6p_9a_ui <- z6p_panel("P9A", "galeria", "Trzy interwencje", proto = FALSE,
+z6p_9a_ui <- z6p_panel("P9A", "galeria", "Hierarchia interwencji: chłodzenie, stabilizacja, wyższy próg", proto = FALSE,
   lc_sf_figure("z6_interwencje",
     control = lc_segmented("z6p9a_v", "Działanie", c(
       "Stan bazowy" = "base", "Chłodzenie: μ − 2°C" = "mean", "Stabilizacja: σ − 1°C" = "sd",
@@ -58,7 +58,7 @@ z6p_10a_ui <- z6p_panel("P10A", "przypadek brzegowy", "Próg poniżej średniej"
 
 z6p13_cfg <- list(sdL = 8, sdS = 7)
 
-z6p_13_ui <- z6p_panel("P13", "przypadek brzegowy", "Pole nakładania to nie ryzyko", proto = FALSE,
+z6p_13_ui <- z6p_panel("P13", "przypadek brzegowy", "Pole nakładania gęstości a prawdopodobieństwo awarii", proto = FALSE,
   lc_sf_figure("z6_nakladanie",
     control = lc_segmented("z6p13_v", "Układ", c("L = 85, S = 95" = "a", "Zamienione: L = 95, S = 85" = "b")),
     toolbar = lc_readouts(z6p_read("ov", "Pole wspólne"), z6p_read("pl", "P(L > S)", upwr_accent),

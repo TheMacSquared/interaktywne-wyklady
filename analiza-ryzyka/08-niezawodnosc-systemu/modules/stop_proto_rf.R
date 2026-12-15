@@ -12,7 +12,7 @@
 # P16A — ILE ZOSTAJE Z OBIETNICY 0.996
 # ============================================================================
 
-s8p_16a_ui <- s8p_panel("P16A", "piaskownica", "Ile zostaje z obietnicy 0.996",
+s8p_16a_ui <- s8p_panel("P16A", "piaskownica", "Wpływ wspólnej przyczyny q na R = 0.996",
   lc_sf_figure("s8_wspolna",
     control = lc_sf_slider("s8p16a_q", "P(utraty wspólnego zasilania) q", 0, 0.15, 0.01, 0.005),
     toolbar = lc_readouts(
@@ -27,7 +27,7 @@ s8p_16a_ui <- s8p_panel("P16A", "piaskownica", "Ile zostaje z obietnicy 0.996",
 # P17 — β: AWARIE WŁASNE I WSPÓLNE
 # ============================================================================
 
-s8p_17_ui <- s8p_panel("P17", "piaskownica", "β: awarie własne i wspólne",
+s8p_17_ui <- s8p_panel("P17", "piaskownica", "Model współczynnika β: awarie własne i wspólne",
   lc_sf_figure("s8_beta",
     control = lc_sf_slider("s8p17_beta", "Udział awarii wspólnych β", 0, 0.2, 0.1, 0.01),
     toolbar = lc_readouts(
@@ -49,7 +49,7 @@ s8p_zrodla_ui <- figure_panel(label = "Wspólna przyczyna", title = "Trzy źród
     "Trzy źródła wspólnej przyczyny: wspólny zasób, wspólne środowisko, wspólny błąd.", cols = 3),
   lc_caption("Pytanie kontrolne do każdej pary gałęzi: co mają wspólnego oprócz funkcji?"))
 
-s8p_obrona_ui <- figure_panel(label = "Wspólna przyczyna", title = "Trzy sposoby obrony", width_mode = "wide",
+s8p_obrona_ui <- figure_panel(label = "Wspólna przyczyna", title = "Trzy sposoby obrony przed wspólną przyczyną", width_mode = "wide",
   s8p_css,
   s8p_cards_svg(list(
     list("Osobne zasoby", "własne zasilanie każdej gałęzi", "odpowiedź na wspólny zasób"),

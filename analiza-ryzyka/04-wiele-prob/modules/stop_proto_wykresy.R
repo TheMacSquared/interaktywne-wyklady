@@ -85,7 +85,7 @@ p4_assumption_config <- local({
   )
 })
 
-p4_proto_assumptions_ui <- p4_proto_panel("Galeria", "Trzy partie, ta sama średnia", proto = FALSE,
+p4_proto_assumptions_ui <- p4_proto_panel("Galeria", "Naruszone założenia: trzy partie o tej samej średniej", proto = FALSE,
   lc_sf_figure("p4_assume",
     control = list(
       lc_segmented("p4p_assume", "Partia", choices = c("Stabilna linia" = "stable",
@@ -131,7 +131,7 @@ p4_proto_binom_gallery_ui <- p4_proto_panel("Galeria", "Rozkład dwumianowy B(n,
 # (6) SYMULACJA „PARTIA PO PARTII” — powtórzenia się kumulują
 # ============================================================================
 
-p4_proto_batches_ui <- p4_proto_panel("Symulacja", "Partia po partii: n = 100, p = 0.02", proto = FALSE,
+p4_proto_batches_ui <- p4_proto_panel("Symulacja", "Średnia liczba wad a n · p: partia po partii", proto = FALSE,
   lc_sf_figure("p4_bt",
     toolbar = tagList(
       lc_sf_action_group("Skontroluj partie", one = "+1", ten = "+10", hund = "+100", thou = "+1000"),
@@ -211,7 +211,7 @@ p4_example_card <- function(e) {
 }
 
 # Wszystkie widoki są w dokumencie; przełącza je segment p4p_ex (lc_variants).
-p4_proto_examples_ui <- p4_proto_panel("Przykłady", "Ten sam wzór w trzech sytuacjach", proto = FALSE,
+p4_proto_examples_ui <- p4_proto_panel("Przykłady", "Ryzyko skumulowane w trzech sytuacjach", proto = FALSE,
   width_mode = "text",
   lc_toolbar(lc_segmented("p4p_ex", NULL, choices = c(setNames(p4_examples$key, p4_examples$name),
     "Zestawienie" = "all"))),
@@ -247,7 +247,7 @@ p4_proto_oc_ui <- p4_proto_panel("Piaskownica", "Krzywa operacyjna planu (n, c)"
 
 p4_zero_n <- c(30, 100, 300)
 
-p4_proto_zero_ui <- p4_proto_panel("Galeria", "Trzech dostawców bez wad", proto = FALSE,
+p4_proto_zero_ui <- p4_proto_panel("Galeria", "Zero wad a górna granica p: trzech dostawców", proto = FALSE,
   lc_sf_figure("p4_zero", ratio = "2.1/1", max_height = "380px", config = list(n = p4_zero_n),
     after = lc_caption("Krzywe (1 - p)ⁿ dla 30, 100 i 300 czystych kontroli. Pozioma linia: 5%. Przerywana pionowa: przeciętna jakość Bananpolu, p = 0.02."))
 )

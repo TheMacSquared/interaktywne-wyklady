@@ -589,7 +589,7 @@ jezyk_block <- list(
               przerywający łańcuch? Dopiero potem przeciągnij kartę i sprawdź wynik."),
             figure_panel(
               label = "Ćwiczenie 1.1",
-              title = "Od zagrożenia do zabezpieczenia",
+              title = "Przypisanie ról w łańcuchu ryzyka",
               full_width = TRUE,
               lc_drop_match(
                 input_id = "ch1_assign",
@@ -619,7 +619,7 @@ jezyk_block <- list(
                upadku zaczyna udawać miarę dotkliwości — a nią nie jest.",
             figure_panel(
               label = "Ćwiczenie 1.2",
-              title = "Ta sama analiza przy rampie",
+              title = "Przypisanie ról w łańcuchu ryzyka: wózek przy rampie",
               full_width = TRUE,
               tags$p("Druga historia z Bananpolu: wózek widłowy przy rampie. Przypisz
                 każdemu zdaniu rolę z definicji 1.1."),
@@ -757,7 +757,7 @@ jezyk_block <- list(
               linii z poprzednią."),
             figure_panel(
               label = "Ćwiczenie 2",
-              title = "Teoria kontra kolejne zmiany w Bananpolu",
+              title = "Częstość empiryczna a prawdopodobieństwo teoretyczne",
               full_width = TRUE,
               # Rycina lcSF „j1_freq” (modules/jezyk.js): ukryte P, losowanie i wykresy w przeglądarce.
               lc_sf_figure("j1_freq",
@@ -1561,7 +1561,7 @@ jezyk_block <- list(
           body = list(
             figure_panel(
               label = "Ściąga 1.1",
-              title = "Pięć ról w opisie sytuacji",
+              title = "Zagrożenie, ekspozycja, zdarzenie, skutek, zabezpieczenie",
               full_width = TRUE,
               lc_table(
                 data.frame(

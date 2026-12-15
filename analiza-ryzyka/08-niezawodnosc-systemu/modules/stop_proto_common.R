@@ -40,7 +40,7 @@ s8p_accepted <- c("P1", "P2A", "P3", "P4A", "P5A", "P6", "P7", "P8", "P9B",
 # przyjęty (s8p_accepted) jest zwykłą figurą z etykietą rodzaju.
 s8p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = !(num %in% s8p_accepted)) {
   body <- tags$div(`data-proto` = num, ...)
-  if (!proto) return(figure_panel(label = kind, title = title, width_mode = width_mode, body))
+  if (!proto) return(figure_panel(label = risk_capitalize(kind), title = title, width_mode = width_mode, body))
   figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,
     color = upwr_single_alt, width_mode = width_mode, body)
 }

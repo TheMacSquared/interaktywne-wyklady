@@ -72,7 +72,7 @@ a3_stop_detectors_css <- tags$style(HTML("
 
 a3_stop_detectors_ui <- figure_panel(
   label = "Galeria",
-  title = "Trzy detektory w tej samej hali",
+  title = "Wartości predykcyjne trzech detektorów w jednej hali",
   full_width = TRUE,
   a3_stop_detectors_css,
   a3_detectors_svg(),

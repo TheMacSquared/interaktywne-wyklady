@@ -22,7 +22,7 @@ i10p6b_p_axis <- c(0.001, 1)
 # P6A — PIASKOWNICA „ZERO WAD W n KONTROLACH”
 # ============================================================================
 
-i10p_6a_ui <- i10p_panel("P6A", "piaskownica", "Zero wad w n kontrolach",
+i10p_6a_ui <- i10p_panel("P6A", "piaskownica", "Górna granica p przy zerze wad w n kontrolach",
   lc_sf_figure("i10_zero",
     control = list(lc_sf_slider("i10p6a_n", "Liczba kontroli bez wady n", 10, 1000, 100, 10)),
     toolbar = lc_readouts(
@@ -36,7 +36,7 @@ i10p_6a_ui <- i10p_panel("P6A", "piaskownica", "Zero wad w n kontrolach",
 # P6B — POJĘCIE „DZIESIĘĆ RAZY NIŻEJ, DZIESIĘĆ RAZY WIĘCEJ”
 # ============================================================================
 
-i10p_6b_ui <- i10p_panel("P6B", "pojęcie", "Dziesięć razy niżej, dziesięć razy więcej",
+i10p_6b_ui <- i10p_panel("P6B", "pojęcie", "Reguła trzech: granica p a liczba kontroli n",
   lc_sf_figure("i10_zero_n",
     control = list(lc_sf_slider("i10p6b_n", "Liczba kontroli bez wady n", 10, 1000, 100, 10)),
     toolbar = lc_readouts(
@@ -50,7 +50,7 @@ i10p_6b_ui <- i10p_panel("P6B", "pojęcie", "Dziesięć razy niżej, dziesięć 
 # P8 — GALERIA „TRZY POLITYKI ODNOWY”
 # ============================================================================
 
-i10p_8_ui <- i10p_panel("P8", "galeria", "Trzy polityki odnowy",
+i10p_8_ui <- i10p_panel("P8", "galeria", "Wymiana profilaktyczna: trzy polityki odnowy",
   lc_sf_figure("i10_odnowa",
     control = lc_segmented("i10p8_model", "Model wentylatora",
       c("Weibull (zużycie)" = "weibull", "Wykładniczy (stały hazard)" = "exp")),
