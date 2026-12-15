@@ -541,7 +541,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             "∂P(TOP)/∂p_i = A - B = I_B(i)"
           )),
           risk_example("9.8", "Istotności w drzewie Bananpolu",
-            problem = "Oblicz istotność Birnbauma zapłonu I, braku detekcji D i niepowodzenia tłumienia S dla P(I) = 0.005, d = 0.05, s = 0.08.",
+            problem = "Oblicz istotność Birnbauma zapłonu I, braku detekcji D i niepowodzenia tłumienia S dla P(I) = 0.005, P(D | I) = 0.05, P(S | I) = 0.08.",
             steps = c(
               "I: gdy I zachodzi, P(TOP) = 0.126; gdy nie — 0. I_B(I) = 0.126.",
               "D: gdy D zachodzi, TOP = I, więc P = 0.005; gdy nie — TOP = I ∩ S, więc P = 0.005 · 0.08 = 0.0004. I_B(D) = 0.0046 = 0.005 · (1 - 0.08).",
@@ -553,8 +553,11 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
       ),
       list(
         id = "krytycznosc", title = "Istotność krytyczna",
-        text = "Istotność Birnbauma nie uwzględnia, jak duże jest samo p_i. Obniżenie P(I) z 0.005 do 0.004 to redukcja o 20%, a obniżenie d z 0.05 do 0.04 również o 20%, choć bezwzględnie dziesięć razy większa. Uczciwsze porównanie funduje każdemu liściowi tę samą względną redukcję r.",
+        text = "Istotność Birnbauma mierzy skutek bezwzględnej zmiany p_i, a nie uwzględnia, jak duże jest samo p_i. Obniżenie P(I) z 0.005 do 0.004 to poprawa o 20%, a obniżenie P(D | I) z 0.05 do 0.04 również o 20%, choć bezwzględnie dziesięć razy większa. Zanim porównamy liście, ustalmy, co znaczy „ta sama poprawa”.",
         body = list(
+          # Scena P24: redukcja bezwzględna i względna na liczbach, definicja parametru r.
+          f9p_get("f9p_24_ui"),
+          "Redukcję względną oznaczamy literą r: to ułamek, o który obniżamy parametr liścia, więc p_i zastępujemy przez (1 − r) · p_i. Przy r = 0.2 każdy parametr spada o 20% swojej wartości, przy r = 0.5 o połowę. Piaskownica poniżej pozwala zmieniać r i sprawdzić, czy ranking od niego zależy.",
           risk_try("zostaw redukcję 0.5 i odczytaj kolejność słupków. Potem zmień redukcję na 0.2 i 0.9. Czy kolejność się zmienia?"),
           # Piaskownica P16A: ta sama względna redukcja każdego liścia, stała oś.
           f9p_get("f9p_16a_ui"),
