@@ -210,9 +210,9 @@ f9p_14_ui <- f9p_tree_ui("P14", "piaskownica", "Wspólna przyczyna jako most", n
     control = list(lc_sf_slider("f9p14_q", "q = P(C | I)", 0, .2, f9p14_q, .005)),
     toolbar = lc_readouts(f9p_read("chain", "Łańcuch z C", upwr_secondary), f9p_read("par", "Dwie bariery z C", unname(upwr_cat["niebo"])),
       f9p_read("floor", "Sam przekrój {I, C}", upwr_accent)),
-    ratio = "3.4/1", max_height = "230px", legend = TRUE,
+    ratio = "2.2/1", max_height = "360px", legend = TRUE,
     config = list(pi = f9p_pi, d = f9p_d, s = f9p_s),
-    after = lc_caption("Własne, stałe parametry: P(I) = 0.005, d₀ = 0.05, s₀ = 0.08. Przerywane linie to wyniki bez wspólnej przyczyny. Żadna poprawa urządzeń nie sprowadzi wyniku poniżej samego przekroju {I, C}, czyli P(I) · q.")))
+    after = lc_caption("Stałe parametry: P(I) = 0.005, P(D₀ | I) = 0.05, P(S₀ | I) = 0.08. Przerywane linie to wyniki bez wspólnej przyczyny. Żadna poprawa urządzeń nie sprowadzi wyniku poniżej samego przekroju {I, C}, czyli P(I) · q.")))
 
 # Style scen tej grupy (dołączane raz, przy pierwszym panelu grupy).
 f9p_sc_css <- tags$style(HTML("
