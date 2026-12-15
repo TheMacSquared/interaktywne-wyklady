@@ -217,18 +217,9 @@ f9p_14_ui <- f9p_tree_ui("P14", "piaskownica", "Wspólna przyczyna jako most", n
 # ============================================================================
 # P14C — WSPÓLNA PRZYCZYNA KROK PO KROKU (prototyp; jedno drzewo Bananpolu)
 # ============================================================================
-# Bez architektur i wykresu: znane drzewo → brak zasilania pod czujką i instalacją
-# (to samo zdarzenie dwa razy) → jeden liść C → droga {I, C} → liczby → podłoga.
+# Bez architektur i wykresu: znane drzewo → jeden liść C (bez kopii, por. P13)
+# → droga {I, C} → liczby → podłoga.
 
-f9p14c_tree_split <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
-  f9p_leaf("I", "Zapłon"),
-  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
-    f9p_gate("D", c("Czujka", "milczy"), "or",
-      f9p_leaf("C1", c("Brak", "zasilania"), sym = "C", ev = "C"),
-      f9p_leaf("D0", c("Czujka", "uszkodzona"), sym = "D₀")),
-    f9p_gate("S", c("Instalacja", "nie gasi"), "or",
-      f9p_leaf("C2", c("Brak", "zasilania"), sym = "C", ev = "C"),
-      f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀")), short = "D ∪ S"))
 f9p14c_tree_c <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
   f9p_leaf("I", "Zapłon"),
   f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
@@ -238,12 +229,10 @@ f9p14c_tree_c <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "a
 f9p14c_p <- c(I = "0.005", C = "0.01", D0 = "0.05", S0 = "0.08")
 
 f9p_14c_ui <- f9p_tree_ui("P14C", "scena", "Wspólna przyczyna w drzewie",
-  trees = list(main = f9p_tree_bananpol, split = f9p14c_tree_split, c = f9p14c_tree_c), list(
+  trees = list(main = f9p_tree_bananpol, c = f9p14c_tree_c), list(
     f9p_frame("Znane drzewo", "Punkt wyjścia: pożar wymyka się spod kontroli, gdy dojdzie do zapłonu i zawiedzie czujka albo instalacja.",
       f9p_view(p = f9p_p_bananpol, mark = "TOP", values = c(TOP = "0.00063")), read = "P(TOP) = 0.005 · 0.126 = 0.00063"),
-    f9p_frame("Wspólne zasilanie", "Czujka i instalacja biorą prąd z tej samej rozdzielnicy. Każda może zawieść z własnego powodu albo dlatego, że zabrakło prądu. Brak zasilania stoi w drzewie dwa razy, ale to jedno zdarzenie.",
-      f9p_view(tree = "split", mark = c("C1", "C2"))),
-    f9p_frame("Jeden liść", "Dwie bramki OR pod bramką OR łączą się w jedną: zabezpieczenia zawodzą, gdy brakuje prądu, czujka jest uszkodzona albo instalacja jest uszkodzona. Brak zasilania dostaje jeden liść C.",
+    f9p_frame("Wspólne zasilanie", "Czujka i instalacja biorą prąd z tej samej rozdzielnicy. Każda może zawieść z własnego powodu albo dlatego, że zabrakło prądu. Brak zasilania to jedno zdarzenie, więc dostaje jeden liść C, a nie kopię pod każdym urządzeniem (jak rozdzielnica w poprzedniej sekcji).",
       f9p_view(tree = "c", mark = "C"), read = "TOP = I ∩ (C ∪ D₀ ∪ S₀)"),
     f9p_frame("Nowy przekrój", "Zapłon i brak prądu wystarczą do pożaru, choć czujka i instalacja są sprawne. Ta droga do szczytu nie przechodzi przez żadne urządzenie.",
       f9p_view(tree = "c", lit = c("I", "C")), read = "przekroje: {I, C}; {I, D₀}; {I, S₀}"),
