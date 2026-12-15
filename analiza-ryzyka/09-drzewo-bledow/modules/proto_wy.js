@@ -92,8 +92,8 @@
       update: function (root, state) {
         var q = state.q;
         S.setValue(root, "q1", U.num(q, 2));
-        S.setValue(root, "or", U.num(state.orv, 6) + " (×" + U.num(state.orv / q, 2) + ")");
-        S.setValue(root, "and", U.num(state.andv, 6) + " (" + Math.round(1 / q) + " razy za mało");
+        S.setValue(root, "or", U.num(state.orv, 6) + " (" + U.num(state.orv / q, 2) + " · q)");
+        S.setValue(root, "and", U.num(state.andv, 6) + " (q / " + Math.round(1 / q) + ")");
       }
     },
 
