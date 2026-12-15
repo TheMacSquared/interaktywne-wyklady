@@ -69,7 +69,7 @@
     return ok.filter(function (i) { return Math.abs(results[i] - best) < 1e-12; }).map(function (i) { return options[i].label; }).join(" / ");
   }
   function settingsLabel(s) {
-    return (s.model === "exp" ? "wykładniczy" : "Weibull") + " · " + s.time + " h · P(I) " + R.fmtP(s.init) + " · czułość " + R.fmtP(s.sens);
+    return (s.model === "exp" ? "wykładniczy" : "Weibull") + ", " + s.time + " h, P(I) " + R.fmtP(s.init) + ", czułość " + R.fmtP(s.sens);
   }
   root.lcI10Charts = { mission: mission, lifeCurve: lifeCurve, bayes: bayes, atLeastOne: atLeastOne,
     zeroFailureUpper: zeroFailureUpper, formatProbability: formatProbability, scenarios: scenarios,
@@ -246,8 +246,8 @@
         (meets ? " jest spełniony w badanych scenariuszach" : " nie jest spełniony") + "; " +
         (affordable && meets ? "wariant można przekazać do oceny skutków i wdrożenia" : "potrzebna jest inna opcja, projekt lub budżet") +
         ". Założenia: brak napraw, niezależność detekcji od chłodzenia i skuteczność działań zgodna ze scenariuszem.");
-      S.setValue(el, "memo_settings", "Ustawienia z poprzednich rozdziałów: " + settingsLabel(s) + " · budżet " + budget +
-        " · zakres u " + u + ".");
+      S.setValue(el, "memo_settings", "Ustawienia z poprzednich rozdziałów: " + settingsLabel(s) + "; budżet " + budget +
+        "; zakres u " + u + ".");
     }
   };
 

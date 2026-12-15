@@ -268,7 +268,7 @@ i10p18b_say <- c(
   sprintf("Wśród wszystkich okresów pracy %s na 10 000 kończy się bez ochrony: P(TOP) = %s.",
     i10p1_notes[[4]]$num, i10p_p(i10pf_top))
 )
-i10p18b_pills <- c("karta 1 · poza drzewem", "liść drzewa", "pułapka: zgubiony warunek I", "punkt 1 notatki")
+i10p18b_pills <- c("karta 1: poza drzewem", "liść drzewa", "pułapka: zgubiony warunek I", "punkt 1 notatki")
 
 i10p_18b_ui <- i10p_panel("P18B", "domknięcie kursu", "Domknięcie kursu: cztery wyniki z teczki przypadku", i10p_css, i10p18b_css,
   tags$div(class = "i10p18b-grid",

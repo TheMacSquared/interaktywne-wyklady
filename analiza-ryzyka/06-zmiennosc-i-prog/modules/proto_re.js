@@ -101,8 +101,8 @@
       }
 
       function readText() {
-        var t = "Podniesień: " + count + " · awarii: " + fails + " (" + U.fmt(100 * fails / count, 1) + "%)";
-        if (f === 3) t += " · model: " + U.fmt(100 * cfg.p_model, 1) + "%";
+        var t = "Podniesień: " + count + ";  awarii: " + fails + " (" + U.fmt(100 * fails / count, 1) + "%)";
+        if (f === 3) t += ";  model: " + U.fmt(100 * cfg.p_model, 1) + "%";
         return t;
       }
 

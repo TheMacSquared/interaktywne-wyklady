@@ -75,7 +75,7 @@ testthat::test_that("wykład 10: kontrakt okresu pracy w przeglądarce jak risk_
   t <- c(100, 1000, 1950, 3000)
   testthat::expect_equal(res$cards$life, cbind(vapply(exp(-t / 1500), env$risk_fmt_p, ""), vapply(exp(-(t / 1693)^2), env$risk_fmt_p, "")))
 
-  testthat::expect_equal(res$text$label, "wykładniczy · 1000 h · P(I) 0.00500 · czułość 0.950")
+  testthat::expect_equal(res$text$label, "wykładniczy, 1000 h, P(I) 0.00500, czułość 0.950")
   testthat::expect_equal(res$text$format, vapply(c(.00162, .0023, .002, .0001, .01, .325, 0), env$risk_format_probability, ""))
 
   # Zwycięzcy scenariuszy jak w dawnym tekście pod wykresem.

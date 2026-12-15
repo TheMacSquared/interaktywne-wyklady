@@ -49,7 +49,7 @@ source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 # pliki grup; block.R wpina obiekty przez f9p_get().
 #   dr — kadry i widoki drzewa, sc — sceny i piaskownice, wy — wykresy lcSF.
 source(file.path(app_dir, "modules", "stop_proto_common.R"), local = TRUE)
-.f9p_groups <- c("dr", "sc", "wy")
+.f9p_groups <- c("dr", "sc", "wy", "cs")
 for (.f in .f9p_groups) {
   source(file.path(app_dir, "modules", paste0("stop_proto_", .f, ".R")), local = TRUE)
 }
@@ -82,7 +82,7 @@ ui <- lecture_page(
     includeScript(file.path(project_root, "R", "risk_figures.js")),
     includeScript(file.path(app_dir, "modules", "wykresy.js")),
     # Grupa „dr” nie ma własnego JS: jej sceny rysuje sceny.js.
-    lapply(c("sc", "wy"),
+    lapply(c("sc", "wy", "cs"),
       function(f) includeScript(file.path(app_dir, "modules", paste0("proto_", f, ".js"))))
   )
 )

@@ -77,7 +77,7 @@ s8p8_view <- function(stages, text, read) {
 s8p8_views <- list(
   parallel = s8p8_view(list(c(1, 2)),
     "Wentylatory A (0.92) i B (0.95) równolegle. Pod każdym kaflem stoi prawdopodobieństwo tego stanu. Gaśnie jeden kafel, więc łatwiej policzyć jego niż trzy pozostałe.",
-    "zgaszony: 0.08 · 0.05 = 0.004 · R = 1 − 0.004 = 0.996"),
+    "zgaszony: 0.08 · 0.05 = 0.004;  R = 1 − 0.004 = 0.996"),
   series = s8p8_view(list(1, 2),
     "Te same wentylatory w szeregu. Teraz świeci jeden kafel i to jego prawdopodobieństwo jest niezawodnością systemu.",
     "świeci: 0.92 · 0.95 = 0.874")
@@ -129,7 +129,7 @@ s8p13_views <- lapply(names(s8p12_structs), function(key) {
       mixed = "Układ mieszany: świecą trzy kafle. Do kafla szeregu doszły dwa stany, w których jeden wentylator zastępuje drugi.",
       parallel = "Układ równoległy: gaśnie tylko kafel, w którym zawiodło wszystko. To górna granica."
     )[[key]],
-    read = sprintf("świeci %d z 8 · R = %s", n, s8p_num(s8p12_r_of(key), 5)))
+    read = sprintf("świeci %d z 8;  R = %s", n, s8p_num(s8p12_r_of(key), 5)))
 })
 names(s8p13_views) <- names(s8p12_structs)
 
@@ -222,7 +222,7 @@ s8p25_el_text <- function(e, who, when) sprintf(
 s8p25_views <- list(
   mono = list(svg = s8p25_svg("mono"),
     text = "Czytamy od dołu do góry: każda strzałka to naprawa jednego elementu. Żadna strzałka nie prowadzi z kafla świecącego do zgaszonego, więc naprawa nie może zaszkodzić. To monotoniczność funkcji struktury.",
-    read = "12 napraw · żadna nie gasi lampki"),
+    read = "12 napraw, żadna nie gasi lampki"),
   C = list(svg = s8p25_svg("C"), text = s8p25_el_text(1, "sterownika C", "gdy działa co najmniej jeden wentylator"),
     read = sprintf("C rozstrzyga w %d z 4 sytuacji", s8p25_crit[1])),
   A = list(svg = s8p25_svg("A"), text = s8p25_el_text(2, "wentylatora A", "gdy sterownik działa, a wentylator B stoi"),
@@ -281,7 +281,7 @@ s8p20_views <- lapply(1:3, function(k) {
     text = c("Wystarcza jeden czujnik z trzech: to układ równoległy. Gaśnie tylko kafel, w którym zawiodły wszystkie.",
       "Głosowanie 2 z 3: alarm uznajemy, gdy zgłoszą go co najmniej dwa czujniki. Świecą cztery kafle.",
       "Potrzebne wszystkie trzy: to szereg. Świeci jeden kafel.")[[k]],
-    read = sprintf("świeci %d z 8 · R = %s", sum(lit), s8p_fix(r, 3)), r = r)
+    read = sprintf("świeci %d z 8;  R = %s", sum(lit), s8p_fix(r, 3)), r = r)
 })
 names(s8p20_views) <- c("1", "2", "3")
 

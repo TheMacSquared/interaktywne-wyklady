@@ -23,13 +23,13 @@ a3_service_frames <- local({
       read = sprintf("%s %d · %s %d · %s %d", g$name[1], g$n[1], tolower(g$name[2]), g$n[2], tolower(g$name[3]), g$n[3]),
       text = "W Bananpolu potwierdzono awarię chłodzenia. Serwisant ma trzech podejrzanych i otwiera rejestr: 100 dawnych awarii, każda przypisana do podzespołu, który zawiódł."),
     list(name = "Kto zwykle zawodzi", step = 2L,
-      read = sprintf("Przed obserwacją: P(sterownik) = %s · P(sprężarka) = %s · P(wentylator) = %s", g$prior[1], g$prior[2], g$prior[3]),
+      read = sprintf("Przed obserwacją: P(sterownik) = %s;  P(sprężarka) = %s;  P(wentylator) = %s", g$prior[1], g$prior[2], g$prior[3]),
       text = "Gdyby serwisant nie wiedział nic więcej, zacząłby od sterownika: to połowa dawnych awarii. Wentylator zawodzi najrzadziej."),
     list(name = "Objaw", step = 3L,
       read = sprintf("Awarie z tym objawem: %d + %d + %d = %d", g$sym[1], g$sym[2], g$sym[3], sym_total),
       text = "Dziś temperatura rosła stopniowo przez godzinę. W rejestrze taki objaw miała co dziesiąta awaria sterownika, cztery na dziesięć awarii sprężarki i dziewięć na dziesięć awarii wentylatora."),
     list(name = "Po obserwacji", step = 4L,
-      read = sprintf("P(wentylator | objaw) = %d/%d ≈ %s · sprężarka %d/%d ≈ %s · sterownik %d/%d ≈ %s",
+      read = sprintf("P(wentylator | objaw) = %d/%d ≈ %s;  sprężarka %d/%d ≈ %s;  sterownik %d/%d ≈ %s",
         g$sym[3], sym_total, g$post[3], g$sym[2], sym_total, g$post[2], g$sym[1], sym_total, g$post[1]),
       text = sprintf("Serwisant zostawia tylko dawne awarie z takim samym objawem jak dziś. Kontury pokazują, ile ich było, pełne pola, ile zostało. Z %d takich przypadków %d to wentylator: najrzadszy podejrzany jest teraz najbardziej prawdopodobny.", sym_total, g$sym[3]))
   )

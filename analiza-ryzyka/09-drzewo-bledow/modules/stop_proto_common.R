@@ -28,7 +28,12 @@ f9p_top <- risk_fta_top(f9p_pi, f9p_d, f9p_s)  # 0.00063
 
 # Panel prototypu: złota plakietka „Prototyp P4 · piaskownica”. Po akceptacji
 # proto = FALSE daje zwykłą figurę z etykietą rodzaju.
-f9p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = TRUE) {
+# Punkty stop przyjęte (KOLEJKA-ZATWIERDZANIA.md, „Decyzje”). Odrzucone warianty
+# (P4A, P5, P11B, P16B, P19B) są usunięte z plików grup.
+f9p_accepted <- c("P1", "P2", "P3", "P4B", "P6A", "P6B", "P7", "P8", "P9", "P10",
+  "P11A", "P12", "P13", "P14", "P15", "P16A", "P17", "P18", "P19A", "P20", "P21", "P22", "P23", "P24", "P25")
+
+f9p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = !(num %in% f9p_accepted)) {
   body <- tags$div(`data-proto` = num, ...)
   if (!proto) return(figure_panel(label = kind, title = title, width_mode = width_mode, body))
   figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,
@@ -107,6 +112,33 @@ f9p_svg <- function(w, h, aria, ...) {
     paste(unlist(list(...)), collapse = ""), "</svg>"))
 }
 
+# Ponumerowane karty (panele „Dwa minimalne przekroje”, „Dwie reguły porządkowania”,
+# „Pięć pytań przeglądu”, „Pięć reguł”). cards: lista c(nagłówek, hasło, przykład);
+# dwie karty w rzędzie, numer obok tekstu (wzór: s8p_cards_svg z wykładu 08).
+f9p_cards_svg <- function(cards, aria) {
+  n <- length(cards)
+  txt <- function(x, y, text, size, cls = NULL, weight = NULL) sprintf('<text x="%g" y="%g" font-size="%g"%s%s>%s</text>',
+    x, y, size, if (!is.null(cls)) sprintf(' class="%s"', cls) else "",
+    if (!is.null(weight)) sprintf(' font-weight="%s"', weight) else "", text)
+  f9p_svg(800, 12 + ceiling(n / 2) * 146 - 4, aria,
+    paste(vapply(seq_len(n), function(i) {
+      x <- 20 + ((i - 1) %% 2) * 390; y <- 12 + ((i - 1) %/% 2) * 146; k <- cards[[i]]
+      paste0(
+        sprintf('<rect class="f9p-paper" x="%g" y="%g" width="370" height="130" rx="8"/>', x, y),
+        sprintf('<circle cx="%g" cy="%g" r="19" fill="var(--upwr-accent)"/>', x + 40, y + 42),
+        sprintf('<text x="%g" y="%g" font-size="19" font-weight="700" text-anchor="middle" style="fill:#fff">%d</text>', x + 40, y + 49, i),
+        txt(x + 76, y + 38, k[[1]], 19, weight = 700),
+        txt(x + 76, y + 66, k[[2]], 15.5),
+        sprintf('<line class="f9p-line" x1="%g" x2="%g" y1="%g" y2="%g" style="stroke-width:1"/>', x + 76, x + 346, y + 84, y + 84),
+        txt(x + 76, y + 108, k[[3]], 13.5, "f9p-subtle"))
+    }, character(1)), collapse = ""))
+}
+# Panel kart: zwykła figura z etykietą „Do zapamiętania”.
+f9p_cards_ui <- function(title, cards, caption = NULL) {
+  figure_panel(label = "Do zapamiętania", title = title, width_mode = "wide", f9p_css,
+    f9p_cards_svg(cards, title), if (!is.null(caption)) lc_caption(caption))
+}
+
 # Liczba z kropką dziesiętną, bez końcowych zer (do tekstów i SVG).
 f9p_num <- function(x, digits = 6) format(round(x, digits), nsmall = 0, scientific = FALSE, trim = TRUE)
 
@@ -182,7 +214,7 @@ f9p_frame_body <- function(f) {
 # DRZEWO BŁĘDÓW (rysuje lcF9.util.tree w sceny.js)
 # ============================================================================
 
-# Węzeł drzewa. Liść: f9p_leaf("D", "Brak detekcji"); ev — zdarzenie, które liść
+# Węzeł drzewa. Liść: f9p_leaf("D", c("Czujka", "milczy")); ev — zdarzenie, które liść
 # oznacza (dwa liście o tym samym ev to jedno zdarzenie narysowane dwa razy).
 # Zdarzenie z bramką: f9p_gate("M", "Zabezpieczenia zawiodły", "or", dzieci…).
 # label: wektor wierszy napisu; short: napis w wersji mini.
@@ -193,12 +225,12 @@ f9p_gate <- function(id, label, gate, ..., short = id) {
   list(id = id, label = as.list(label), gate = gate, short = short, children = list(...))
 }
 
-# Drzewo Bananpolu: TOP = I ∩ (D ∪ S), inicjacja po lewej, bramka OR po prawej.
+# Drzewo Bananpolu: TOP = I ∩ (D ∪ S), zapłon po lewej, bramka OR po prawej.
 f9p_tree_bananpol <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
-  f9p_leaf("I", "Inicjacja"),
+  f9p_leaf("I", "Zapłon"),
   f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
-    f9p_leaf("D", c("Brak", "detekcji")),
-    f9p_leaf("S", c("Brak", "tłumienia")), short = "D ∪ S"))
+    f9p_leaf("D", c("Czujka", "milczy")),
+    f9p_leaf("S", c("Instalacja", "nie gasi")), short = "D ∪ S"))
 
 # Opis jednego rysunku drzewa (panelu). tree: nazwa drzewa z cfg$trees.
 # lit: zdarzenia bazowe, które zachodzą (stany bramek liczy JS); no: liście, które
@@ -207,11 +239,13 @@ f9p_tree_bananpol <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku")
 # svg: gotowy rysunek zamiast drzewa; note: wiersz pod rysunkiem; hit: wyróżnij tytuł.
 f9p_view <- function(tree = "main", title = NULL, lit = NULL, no = NULL, mark = NULL, dim = NULL,
                      ghost = NULL, hide = NULL, values = NULL, p = NULL, svg = NULL, note = NULL,
-                     mini = FALSE, hit = FALSE, max_width = NULL, grow = NULL) {
+                     mini = FALSE, hit = FALSE, max_width = NULL, grow = NULL, note_html = NULL) {
   v <- list(tree = tree, title = title, lit = as.list(lit), no = as.list(no), mark = as.list(mark),
     dim = as.list(dim), ghost = as.list(ghost), hide = as.list(hide),
     values = as.list(values), p = as.list(p), note = note, mini = mini, hit = hit, maxWidth = max_width, grow = grow)
   if (!is.null(svg)) v$svg <- as.character(svg)
+  # note_html: wiersz pod rysunkiem jako gotowy HTML (np. przekreślony rachunek).
+  if (!is.null(note_html)) v$noteHtml <- as.character(note_html)
   v
 }
 

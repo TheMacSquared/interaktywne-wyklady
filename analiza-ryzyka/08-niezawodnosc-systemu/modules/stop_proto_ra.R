@@ -80,7 +80,7 @@ s8p1_frames <- list(
     read = NULL),
   list(name = "Trzy liczby",
     text = "Ta sama noc i te same dwa wentylatory. Każde z trojga policzy inną niezawodność instalacji, bo każde przyjęło inną definicję sukcesu.",
-    read = "0.9 · 0.9 = 0.81 · 1 − 0.1 · 0.1 = 0.99 · 0.9 = 0.90")
+    read = "0.9 · 0.9 = 0.81;  1 − 0.1 · 0.1 = 0.99;  0.9 = 0.90")
 )
 
 s8p1_svg <- function(step) {

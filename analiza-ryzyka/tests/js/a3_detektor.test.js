@@ -34,7 +34,7 @@ test("drzewo: atrybuty dla drzewo.js i szerokości gałęzi", () => {
   assert.match(svg, /data-prev="0.01" data-sens="0.95" data-fpr="0.05" data-tp="95" data-fn="5" data-fp="495" data-tn="9405"/);
   assert.match(svg, /data-k="e-fa" d="M395 230 C440 230 440 190 485 190" style="stroke-width:24.0;stroke:#b48a2a"/);
   assert.match(svg, />590<\/text>/);
-  assert.match(svg, />Zmiany · 10 000</);
+  assert.match(svg, />Zmiany: 10 000</);
   // risk_fmt_p(p, 2) przy małych p
   assert.match(svg, /data-k="p-a" x="186" y="96" text-anchor="middle">0.01</);
 });

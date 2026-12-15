@@ -199,7 +199,7 @@ z6p12_frames <- list(
     read = "D = S − L: zapas pary"),
   list(name = "Margines D",
     text = "Zapasy wszystkich 400 par składamy w jeden rozkład. Słupki na lewo od zera to awarie. Indeks β mówi, ile odchyleń σ_D mieści się między średnim zapasem a zerem.",
-    read = sprintf("β = 10 / 10.63 ≈ %s · P(D < 0) = Φ(−β) ≈ %s",
+    read = sprintf("β = 10 / 10.63 ≈ %s;  P(D < 0) = Φ(−β) ≈ %s",
       z6p12_fmt(z6p12_beta, 2), z6p12_fmt(z6p12_pfail, 3))),
   list(name = "Szerszy niż oba",
     text = "Zapas waha się bardziej niż obciążenie i wytrzymałość z osobna, bo wariancje się dodają, także przy odejmowaniu.",

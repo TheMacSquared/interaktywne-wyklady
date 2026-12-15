@@ -72,7 +72,7 @@ test("Partia na palecie: losowanie, stos i przejście na słupki", () => {
   const s = mount("paleta", cfg, ["head", "stage", "caption"], ["one", "ten", "hund", "reset"]);
   assert.match(s.out.head.innerHTML, /Paleta czeka/);
   s.click("one");
-  assert.match(s.out.head.innerHTML, /Partia nr 1 · X = \d+/);
+  assert.match(s.out.head.innerHTML, /Partia nr 1: X = \d+/);
   assert.match(s.out.caption.innerHTML, /c1/);
   s.click("ten");
   assert.match(s.out.stage.innerHTML, /Wszystkie partie \(11\)/);
@@ -95,7 +95,7 @@ test("Hala, 100 kierowców: rachunek (4.6) i licznik w hali", () => {
     ["head", "stage", "caption", "calc"], ["next", "reset"]);
   for (let i = 0; i < 12; i++) s.click("next");
   assert.equal(s.btn.next.disabled, true);
-  assert.match(s.out.head.innerHTML, /Rok 10 · 2 500 przejazdów na kierowcę/);
+  assert.match(s.out.head.innerHTML, /Rok 10: 2 500 przejazdów na kierowcę/);
   assert.match(s.out.caption.innerHTML, /po 3/);
   assert.match(s.out.stage.innerHTML, />r2</);
   s.click("reset");

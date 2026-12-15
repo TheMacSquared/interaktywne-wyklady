@@ -94,9 +94,9 @@
     return "X > " + cut + ": " + k + " z " + xs.length + " serii (" + (100 * k / xs.length).toFixed(1) + "%)";
   }
   function geoReadout(xs) {
-    if (!xs.length) return "Serii: 0 · najczęściej: — · średnia: — · najdłuższa: —";
+    if (!xs.length) return "Serii: 0;  najczęściej: —;  średnia: —;  najdłuższa: —";
     var t = tabulate(xs, Math.max.apply(null, xs)), mode = t.indexOf(Math.max.apply(null, t)) + 1;
-    return "Serii: " + xs.length + " · najczęściej: " + mode + " · średnia: " + mean(xs).toFixed(1) + " · najdłuższa: " + Math.max.apply(null, xs);
+    return "Serii: " + xs.length + ";  najczęściej: " + mode + ";  średnia: " + mean(xs).toFixed(1) + ";  najdłuższa: " + Math.max.apply(null, xs);
   }
   function geoSvg(xs, last, cut) {
     var base = 290, counts = tabulate(xs, KMAX), cmax = Math.max.apply(null, counts), scaled = cmax > 20;
@@ -170,7 +170,7 @@
   function branchesRead(xs, model) {
     var n = xs.length, k = xs.filter(function (x) { return x > BUDGET; }).length, t = "Zabrakło: " + k + " z " + n;
     if (n > 0) t += " (" + rround(100 * k / n) + "%)";
-    if (n >= 2000) t += " · model: " + model;
+    if (n >= 2000) t += ";  model: " + model;
     return '<p class="d5p-read">' + t + "</p>";
   }
   function branchesCaption(xs, caps) {

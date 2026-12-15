@@ -80,8 +80,8 @@
 
         function line(a, w) {
           var s = stats(a), over = a.filter(function (t) { return t > cfg.limit; }).length;
-          return '<p class="z6p-read">' + U.esc(w.who) + ": średnio " + U.fmt(s.mean, D + 1) + " " + cfg.unit + " · SD " +
-            (isFinite(s.sd) ? U.fmt(s.sd, D + 1) : "–") + " " + cfg.unit + " · " + U.esc(cfg.over_word) + ": " + over + " z " + s.n + "</p>";
+          return '<p class="z6p-read">' + U.esc(w.who) + ": średnio " + U.fmt(s.mean, D + 1) + " " + cfg.unit + ";  SD " +
+            (isFinite(s.sd) ? U.fmt(s.sd, D + 1) : "–") + " " + cfg.unit + ";  " + U.esc(cfg.over_word) + ": " + over + " z " + s.n + "</p>";
         }
         var last = cfg.item + " " + n + ": " + cfg.a.who + " " + U.fmt(A[n - 1], D) + " " + cfg.unit + ", " +
           cfg.b.who + " " + U.fmt(B[n - 1], D) + " " + cfg.unit + ".";

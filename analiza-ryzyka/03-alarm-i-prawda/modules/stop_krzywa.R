@@ -80,7 +80,7 @@ a3_curve_cases <- lapply(a3_curve_variants, function(v) {
   ps <- vapply(a3_curve_halls$per100 / 100, risk_bayes, numeric(1), sensitivity = v$sens, false_positive_rate = v$fpr)
   rows <- sprintf("%s (%d na 100): %.2f ≈ %s", a3_curve_halls$name, a3_curve_halls$per100, ps, vapply(ps, a3_curve_in_words, ""))
   list(key = v$key, short = v$short, name = v$name, text = v$text,
-    params = sprintf("czułość %.2f · FPR %.2f", v$sens, v$fpr),
+    params = sprintf("czułość %.2f, FPR %.2f", v$sens, v$fpr),
     r1 = rows[1], r2 = rows[2], r3 = rows[3])
 })
 
@@ -117,7 +117,7 @@ a3_stop_curve_ui <- local({
           lapply(seq_along(a3_curve_cases), function(i)
             tags$button(type = "button", `data-pc-go` = i - 1L,
               `aria-pressed` = if (i == 1L) "true" else "false",
-              paste0(i, " · ", a3_curve_cases[[i]]$short)))
+              paste0(i, ". ", a3_curve_cases[[i]]$short)))
         )
       ),
       tags$div(class = "lc-sp-head",

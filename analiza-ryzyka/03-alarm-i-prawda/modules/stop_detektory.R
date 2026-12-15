@@ -36,7 +36,7 @@ a3_detectors_svg <- function(d = a3_detectors_data(), per_cell = 5) {
     x <- x_lab + (i - 1) * col_w
     paste0(
       sprintf('<text class="a3-dt2-head" x="%g" y="22">%s</text>', x, d$id[i]),
-      sprintf('<text class="a3-dt2-par" x="%g" y="40">czułość %.2f · FPR %.2f</text>', x + 20, d$sensitivity[i], d$fpr[i]),
+      sprintf('<text class="a3-dt2-par" x="%g" y="40">czułość %.2f, FPR %.2f</text>', x + 20, d$sensitivity[i], d$fpr[i]),
       cells(d$tp[i], x, y_true, "a3-dt2-tp"), count(x + cols * pitch + 4, y_true + 10, d$tp[i], "is-tp"),
       cells(d$fp[i], x, y_false, "a3-dt2-fp"), count(x + cols * pitch + 4, y_false + 10, d$fp[i], "is-fp"),
       cells(d$missed[i], x, y_miss, "a3-dt2-miss"), count(x + cols * pitch + 4, y_miss + 10, d$missed[i], "is-miss"),

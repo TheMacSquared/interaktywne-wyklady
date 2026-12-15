@@ -47,8 +47,8 @@
 
     var s = svg("svg", { viewBox: "0 0 " + VW + " " + VH, class: "lc-dz-svg", "aria-hidden": "true" });
     svg("rect", { x: GX - 8, y: GY - 6, width: cols * PITCH + 14, height: rows * PITCH + 12, rx: 6, class: "lc-dz-book" }, s);
-    svg("text", { x: PX, y: 34, class: "lc-dz-pile is-true" }, s, "prawdziwe alarmy · " + cfg.hits);
-    svg("text", { x: PX, y: 102, class: "lc-dz-pile is-false" }, s, "fałszywe alarmy · " + cfg.false);
+    svg("text", { x: PX, y: 34, class: "lc-dz-pile is-true" }, s, "prawdziwe alarmy: " + cfg.hits);
+    svg("text", { x: PX, y: 102, class: "lc-dz-pile is-false" }, s, "fałszywe alarmy: " + cfg.false);
 
     var cells = [], hitIdx = 0, falseIdx = 0;
     for (i = 0; i < n; i++) {

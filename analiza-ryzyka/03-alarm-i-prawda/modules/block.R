@@ -214,7 +214,7 @@ alarm_dziennik_frames <- list(
     text = "Dyżurny przegląda dziennik z czterech lat pracy dojrzewalni: 2000 zmian, każde pole to jedna zmiana."),
   list(name = "Awarie", step = 2L, read = "Awarie: 20",
     text = "Awaria zdarza się na jednej zmianie na sto. W czterech latach to 20 zmian."),
-  list(name = "Alarm przy awarii", step = 3L, read = "Prawdziwe alarmy: 19 · przeoczona awaria: 1",
+  list(name = "Alarm przy awarii", step = 3L, read = "Prawdziwe alarmy: 19;  przeoczona awaria: 1",
     text = "Czujnik wykrywa 95% awarii: alarmuje na 19 z tych 20 zmian. Jedna awaria przechodzi po cichu."),
   list(name = "Alarm bez awarii", step = 4L, read = "Fałszywe alarmy: 99",
     text = "Na 5% spokojnych zmian czujnik też alarmuje. Spokojnych zmian jest 1980, więc fałszywych telefonów jest 99."),

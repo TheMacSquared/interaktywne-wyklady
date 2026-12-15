@@ -1,11 +1,9 @@
-// Prototypy punktów stop wykładu 09, grupa „sc”: sceny interaktywne i rycina P14.
+// Prototypy punktów stop wykładu 09, grupa „sc”: sceny interaktywne.
 // Kontenery w R: stop_proto_sc.R (f9p_scene_ui, lc_sf_figure).
 //
-//   lancuch     — P4A/P4B: dwa światy obok siebie (łańcuch i zapas), klikane elementy
-//   konstruktor — P5: bramka OR/AND, wybór wejść, klikane liście
+//   lancuch     — P4B: dwa światy obok siebie (łańcuch i zapas), klikane elementy
 //   stany       — P6A: klikane drzewo Bananpolu i tabela ośmiu kombinacji
 //   parametry   — P9: suwaki, liczby na drzewie, siatka 10 000 magazyno-lat
-//   f9_wspolna  — P14 (lcSF): P(TOP) w funkcji q dla łańcucha i dwóch barier
 (function () {
   "use strict";
   var F = window.lcF9;
@@ -70,42 +68,6 @@
       };
     },
 
-    konstruktor: function (cfg, ui) {
-      var gate = cfg.gate, chosen = cfg.chosen.slice(), lit = [];
-      return {
-        on: {
-          gate: function (btn) { gate = U.press(btn); },
-          cause: function (btn) {
-            var id = btn.getAttribute("data-value"), k = chosen.indexOf(id);
-            if (k >= 0) { chosen.splice(k, 1); lit = lit.filter(function (e) { return e !== id; }); } else chosen.push(id);
-            btn.setAttribute("aria-pressed", k >= 0 ? "false" : "true");
-          },
-          leaf: function (el) {
-            var id = el.getAttribute("data-value"), k = lit.indexOf(id);
-            if (k >= 0) lit.splice(k, 1); else lit.push(id);
-          },
-          clear: function () { lit = []; }
-        },
-        render: function () {
-          var kids = cfg.causes.filter(function (c) { return chosen.indexOf(c.id) >= 0; });
-          var n = kids.length;
-          if (!n) {
-            ui.set("stage", '<p class="f9p-caption">Wybierz co najmniej jedną przyczynę.</p>');
-            ui.set("body", "");
-            return;
-          }
-          var spec = { id: "X", label: cfg.label, gate: gate, children: kids.map(function (c) { return { id: c.id, label: c.label, sym: c.id, ev: c.id }; }) };
-          var on = U.evalTree(spec, lit).X, total = Math.pow(2, n), hits = gate === "or" ? total - 1 : 1;
-          ui.set("stage", U.tree(spec, { lit: lit }, { click: "leaf" }));
-          ui.set("body", '<p class="f9p-caption">' + (gate === "or"
-              ? "Bramka OR: każde wejście samo wystarcza."
-              : "Bramka AND: potrzebne są wszystkie wejścia naraz.") +
-            (on ? " Wyjście zapalone." : " Wyjście zgaszone.") + "</p>" +
-            '<p class="f9p-read">zachodzi ' + lit.length + " z " + n + " wejść · wyjście zapala " + hits + " z " + total + " kombinacji</p>");
-        }
-      };
-    },
-
     stany: function (cfg, ui) {
       var evs = U.events(cfg.tree), all = U.subsets(evs), lit = [], seen = {};
       function key(s) { return evs.filter(function (e) { return s.indexOf(e) >= 0; }).join(""); }
@@ -126,13 +88,71 @@
             if (vis) { nSeen++; if (top) nTop++; }
             return '<tr class="' + (k === key(lit) ? "is-now" : "") + (vis && top ? " is-hit" : "") + '">' +
               evs.map(function (e) { return '<td class="n">' + (s.indexOf(e) >= 0 ? "●" : "·") + "</td>"; }).join("") +
-              '<td class="f9p6-top">' + (vis ? (top ? "aktywne" : "nie") : "?") + "</td></tr>";
+              '<td class="f9p6-top">' + (vis ? (top ? "tak" : "nie") : "?") + "</td></tr>";
           }).join("");
           var table = '<table class="lc-tbl f9p6-tbl"><thead><tr>' + evs.map(function (e) { return '<th scope="col" class="n">' + esc(e) + "</th>"; }).join("") +
-            '<th scope="col">TOP</th></tr></thead><tbody>' + rows + "</tbody></table>";
+            '<th scope="col">pożar (TOP)</th></tr></thead><tbody>' + rows + "</tbody></table>";
           ui.set("stage", '<div class="f9p-row"><div class="f9p-cell" style="flex-grow:2">' + U.tree(cfg.tree, { lit: lit }, { click: "leaf" }) +
             '</div><div class="f9p-cell f9p6-side">' + table + "</div></div>");
-          ui.set("body", '<p class="f9p-read">sprawdzone ' + nSeen + " z " + all.length + " kombinacji · TOP aktywne w " + nTop + "</p>");
+          ui.set("body", '<p class="f9p-read">sprawdzone ' + nSeen + " z " + all.length + " kombinacji; pożar w " + nTop + "</p>");
+        }
+      };
+    },
+
+    // P25: budowa drzewa — numerowane nazwy elementów albo klikanie i odkrywanie pojęć.
+    budowa: function (cfg, ui) {
+      var st = { mode: "nazwy", sel: null };
+      var T = cfg.terms, order = Object.keys(T);
+      function hot(term, x, y, w, h) {
+        return '<rect class="f9p25-hot' + (st.sel === term ? " is-sel" : "") + '" data-f9p="pick" data-value="' + term + '" role="button" tabindex="0" aria-label="' +
+          esc(T[term].name) + '" x="' + U.g(x) + '" y="' + U.g(y) + '" width="' + U.g(w) + '" height="' + U.g(h) + '" rx="5"/>';
+      }
+      function badge(term, x, y) {
+        var k = order.indexOf(term) + 1;
+        return '<g class="f9p25-badge" data-f9p="pick" data-value="' + term + '"><circle cx="' + U.g(x) + '" cy="' + U.g(y) + '" r="11"/><text x="' + U.g(x) + '" y="' + U.g(y + 4.5) + '">' + k + "</text></g>";
+      }
+      return {
+        on: {
+          mode: function (btn) { st.mode = U.press(btn); st.sel = null; },
+          pick: function (el) { var t = el.getAttribute("data-value"); st.sel = st.sel === t ? null : t; }
+        },
+        render: function () {
+          var tree = cfg.tree, L = U.layout(tree, false), G = L.G, hots = "", badges = "", done = {};
+          var svg = U.tree(tree, { p: cfg.p, values: cfg.values });
+          L.nodes.forEach(function (it) {
+            if (it.leaf) {
+              var cy = it.y + G.r + 2, nl = (it.n.label || []).length, py = it.y + 2 * G.r + 22 + nl * 16 + 4;
+              hots += hot("lisc", it.x - G.r - 2, cy - G.r - 2, 2 * G.r + 4, 2 * G.r + 4 + nl * 16 + 8);
+              hots += hot("p", it.x - 30, py - 14, 60, 19);
+              if (!done.lisc && it.n.id === cfg.badgeLeaf) { badges += badge("lisc", it.x + G.r + 4, cy - G.r + 2); done.lisc = 1; }
+              if (!done.p && it.n.id === cfg.badgeLeaf) { badges += badge("p", it.x + 38, py - 5); done.p = 1; }
+            } else {
+              var term = it.depth === 0 ? "szczyt" : "posrednie", gy = it.y + G.bh + 8;
+              hots += hot(term, it.x - G.bw / 2 - 2, it.y - 2, G.bw + 4, G.bh + 4);
+              hots += hot("bramka", it.x - G.gw / 2 - 2, gy - 2, G.gw + 4, G.gh + 4);
+              hots += hot("wartosc", it.x + G.gw / 2 + 4, gy + 2, 72, G.gh - 4);
+              if (!done[term]) { badges += badge(term, it.x + G.bw / 2 + 4, it.y + 4); done[term] = 1; }
+              if (!done.bramka && it.depth > 0) { badges += badge("bramka", it.x - G.gw / 2 - 16, gy + G.gh / 2); done.bramka = 1; }
+              if (!done.wartosc && it.depth === 0) { badges += badge("wartosc", it.x + G.gw / 2 + 84, gy + G.gh / 2); done.wartosc = 1; }
+              var bus = it.y + G.sy - 16;
+              it.kids.forEach(function (c) {
+                hots += hot("galaz", c.x - 7, bus - 2, 14, c.y - bus + 2);
+                if (!done.galaz && c.n.id === cfg.badgeEdge) { hots += hot("galaz", Math.min(c.x, it.x), bus - 7, Math.abs(it.x - c.x), 14); badges += badge("galaz", (c.x + it.x) / 2, bus - 14); done.galaz = 1; }
+              });
+            }
+          });
+          svg = svg.replace("</svg>", hots + (st.mode === "nazwy" ? badges : "") + "</svg>");
+          var side;
+          if (st.mode === "nazwy") {
+            side = '<ol class="f9p25-legend">' + order.map(function (t) {
+              return '<li class="' + (st.sel === t ? "is-sel" : "") + '"><button type="button" data-f9p="pick" data-value="' + t + '">' + esc(T[t].name) + "</button></li>";
+            }).join("") + "</ol>";
+          } else {
+            side = '<p class="f9p-ex-hint">Kliknij dowolny element drzewa: prostokąt, bramkę, koło, liczbę albo linię.</p>';
+          }
+          var card = st.sel ? '<div class="f9p25-card"><p class="f9p25-name">' + esc(T[st.sel].name) + '</p><p>' + esc(T[st.sel].def) + "</p>" +
+            (T[st.sel].ex ? '<p class="f9p25-ex">W drzewie Bananpolu: ' + esc(T[st.sel].ex) + "</p>" : "") + "</div>" : "";
+          ui.set("stage", '<div class="f9p-row"><div class="f9p-cell" style="flex-grow:2.2">' + svg + '</div><div class="f9p-cell f9p25-side">' + side + card + "</div></div>");
         }
       };
     },
@@ -146,7 +166,7 @@
         for (var i = 0; i < nInit; i++) {
           s += '<rect class="' + (i < nTop ? "f9p-grid-top" : "f9p-grid-init") + '" x="' + ((i % 10) * c + 1) + '" y="' + (Math.floor(i / 10) * c + 1) + '" width="' + c + '" height="' + c + '"/>';
         }
-        return U.svgWrap(side + 2, side + 2, "Siatka 10 000 magazyno-lat: " + nInit + " z inicjacją, " + nTop + " z nieopanowanym pożarem.", s);
+        return U.svgWrap(side + 2, side + 2, "Siatka 10 000 magazyno-lat: " + nInit + " z zapłonem, " + nTop + " z nieopanowanym pożarem.", s);
       }
       return {
         on: {
@@ -168,52 +188,12 @@
           var nInit = Math.round(10000 * i), nTop = Math.round(10000 * top);
           ui.set("stage", '<div class="f9p-row"><div class="f9p-cell" style="flex-grow:2">' + U.tree(cfg.tree, view) +
             '</div><div class="f9p-cell"><h4>10 000 magazyno-lat</h4>' + grid(nInit, nTop) +
-            '<p class="f9p-note">' + nInit + " z inicjacją · " + U.num(10000 * top, 1) + " nieopanowanych</p></div></div>");
-          ui.set("body", '<p class="f9p-read">P(D ∪ S | I) = ' + U.fmt(or, 3) + " · P(TOP) = " + U.fmt(top, 6) +
-            " · względem stanu bazowego ×" + U.fmt(top / top0, 2) + "</p>");
+            '<p class="f9p-note">' + nInit + " z zapłonem, " + U.num(10000 * top, 1) + " nieopanowanych</p></div></div>");
+          ui.set("body", '<p class="f9p-read">P(D ∪ S | I) = ' + U.fmt(or, 3) + "; P(TOP) = " + U.fmt(top, 6) +
+            "; względem stanu bazowego ×" + U.fmt(top / top0, 2) + "</p>");
         }
       };
     }
   });
 
-  // ---- P14: rycina lcSF -----------------------------------------------------------
-  var C = window.lcCharts, S = window.lcSF;
-  if (!C || !S) return;
-  var XQ = [0, 0.2], YMAX = 16;  // oś Y: na 10 000 magazyno-lat
-
-  S.register({
-    f9_wspolna: {
-      draw: function (v, P, k, state, vals) {
-        var c = state.config, q = Number(vals.f9p14_q), or = 1 - (1 - c.d) * (1 - c.s), and = c.d * c.s;
-        function y(q, local) { return 10000 * c.pi * (q + (1 - q) * local); }
-        function line(local) { var pts = []; for (var j = 0; j <= 40; j++) { var x = XQ[1] * j / 40; pts.push([x, y(x, local)]); } return pts; }
-        state.q = q; state.chain = y(q, or) / 10000; state.par = y(q, and) / 10000; state.floor = c.pi * q;
-        state.chain0 = c.pi * or; state.par0 = c.pi * and;
-        return { x: XQ, y: [0, YMAX],
-          layers: [
-            { type: "line", data: [[0, y(0, or)], [XQ[1], y(0, or)]], color: P.secondary, width: 1.4, dash: [5, 4] },
-            { type: "line", data: [[0, y(0, and)], [XQ[1], y(0, and)]], color: P.niebo, width: 1.4, dash: [5, 4] },
-            { type: "line", data: [[0, 0], [XQ[1], 10000 * c.pi * XQ[1]]], color: P.accent, width: 1.6, dash: [2, 3] },
-            { type: "line", data: line(or), color: P.secondary, width: 2.6 },
-            { type: "line", data: line(and), color: P.niebo, width: 2.6 },
-            { type: "vline", x: q, color: P.subtle, width: 1.4, dash: [3, 3] },
-            { type: "point", x: q, y: y(q, or), color: P.secondary, size: 11 },
-            { type: "point", x: q, y: y(q, and), color: P.niebo, size: 11 }
-          ],
-          legend: [{ text: "łańcuch z C", color: P.secondary }, { text: "dwie samodzielne bariery z C", color: P.niebo },
-                   { text: "bez wspólnej przyczyny", color: P.subtle, dash: true }, { text: "sam przekrój {I, C}: P(I) · q", color: P.accent, dash: true }],
-          xName: "q = P(C | I): wspólne niepowodzenie obu funkcji", yName: "P(TOP) na 10 000 magazyno-lat",
-          aria: "P(TOP) w funkcji prawdopodobieństwa wspólnej przyczyny q dla łańcucha i dla dwóch samodzielnych barier; q = " + q + "." };
-      },
-      update: function (root, state) {
-        function rel(a, b) {
-          var r = a / b;
-          return r < 1.5 ? "+" + U.fmt(100 * (r - 1), 0) + "%" : "×" + U.fmt(r, 2);
-        }
-        S.setValue(root, "chain", U.fmt(state.chain, 6) + " (" + rel(state.chain, state.chain0) + ")");
-        S.setValue(root, "par", U.fmt(state.par, 7) + " (" + rel(state.par, state.par0) + ")");
-        S.setValue(root, "floor", U.fmt(state.floor, 6));
-      }
-    }
-  });
 })();

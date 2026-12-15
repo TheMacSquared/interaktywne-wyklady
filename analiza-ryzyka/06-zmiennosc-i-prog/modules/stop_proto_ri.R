@@ -79,9 +79,9 @@ z6p18_slide <- function(e) {
     z6p_axis(x_of, 270, z6p18_ticks(lo, hi), label = e$axis,
       labels = vapply(z6p18_ticks(lo, hi), num, "")),
     # prawa kolumna
-    sprintf('<text class="z6p18-lt" x="520" y="40" font-size="15">L · %s</text>', e$l_name),
+    sprintf('<text class="z6p18-lt" x="520" y="40" font-size="15">L: %s</text>', e$l_name),
     sprintf('<text class="z6p-mono" x="520" y="62" font-size="15">N(%s, %s) %s</text>', num(e$ml), num(e$sl), e$unit),
-    sprintf('<text class="z6p18-st" x="520" y="100" font-size="15">S · %s</text>', e$s_name),
+    sprintf('<text class="z6p18-st" x="520" y="100" font-size="15">S: %s</text>', e$s_name),
     sprintf('<text class="z6p-mono" x="520" y="122" font-size="15">N(%s, %s) %s</text>', num(e$ms), num(e$ss), e$unit),
     '<text x="520" y="168" font-size="15">awaria, gdy L &gt; S</text>',
     sprintf('<text class="z6p18-big" x="520" y="212">%s</text>', z6p18_fmt_p(p)),
@@ -115,7 +115,7 @@ z6p18_frames <- c(
   lapply(z6p18_examples, function(e) {
     p <- z6p18_p(e)
     list(name = e$name, text = e$text,
-      read = sprintf("P(L > S) ≈ %s · około %s na 1000", z6p18_fmt_p(p), z6p18_per1000(p)))
+      read = sprintf("P(L > S) ≈ %s (około %s na 1000)", z6p18_fmt_p(p), z6p18_per1000(p)))
   }),
   list(list(name = "Zestawienie",
     text = "Ten sam schemat w sześciu sytuacjach: awaria to chwila, w której obciążenie przegoni wytrzymałość. Lina ma średni zapas 10 kN, ale wahania obu stron są podobnej wielkości, więc co szóste podniesienie kończy się awarią. W pozostałych przykładach średni zapas jest duży w porównaniu z wahaniami i awarie są rzadkie.",

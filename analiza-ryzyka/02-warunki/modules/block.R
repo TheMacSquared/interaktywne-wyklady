@@ -226,7 +226,7 @@ warunki_chain_figure <- local({
     '<text class="lc-chain2-eq" x="340" y="402" text-anchor="middle">',
     'P(A ∩ B ∩ C) = <tspan class="is-1">0.25</tspan> × <tspan class="is-2">0.30</tspan> × ',
     '<tspan class="is-3">0.12</tspan> = <tspan class="is-res">0.009</tspan></text>',
-    '<text class="lc-chain2-den" x="340" y="426" text-anchor="middle">9 na 1000 zmian · mianowniki: 1000 → 250 → 75</text>',
+    '<text class="lc-chain2-den" x="340" y="426" text-anchor="middle">9 na 1000 zmian; mianowniki: 1000 → 250 → 75</text>',
     '</svg>')
   tags$figure(class = "lc-chain2", HTML(svg),
     tags$figcaption("Każda gałąź liczy udział wewnątrz grupy, do której już doszliśmy; iloczyn wraca do wspólnego mianownika 1000 zmian."))
@@ -242,16 +242,16 @@ warunki_event_colors <- c(A = upwr_accent, B = unname(upwr_cat[["bursztyn"]]), C
 warunki_raport_frames <- list(
   list(name = "Dwa tryby", share = 0.05, n_o = 0L, n_n = 0L, dots = FALSE, binder = FALSE,
     text = "Kierownik jest pewien: w hali przeciążonej ryzyko jest piętnaście razy wyższe, więc tam należy szukać incydentów.",
-    read = "Zmian: 1000 · przeciążenie 50 · normalna praca 950"),
+    read = "Zmian: 1000;  przeciążenie 50;  normalna praca 950"),
   list(name = "Gdzie groźniej?", share = 0.05, n_o = 7L, n_n = 10L, dots = TRUE, binder = FALSE,
     text = "W wąskiej hali incydenty leżą gęsto, w szerokiej rzadko, bo szeroka mieści znacznie więcej zmian.",
-    read = "Incydenty: 17 · przy przeciążeniu 7 · przy normalnej pracy 10"),
+    read = "Incydenty: 17;  przy przeciążeniu 7;  przy normalnej pracy 10"),
   list(name = "Skąd incydenty?", share = 0.05, n_o = 7L, n_n = 10L, dots = TRUE, binder = TRUE,
     text = "Posortowane według pochodzenia incydenty pokazują, że więcej z nich bierze się z normalnej pracy.",
-    read = "Incydenty: 17 · z przeciążenia 7 · z normalnej pracy 10"),
+    read = "Incydenty: 17;  z przeciążenia 7;  z normalnej pracy 10"),
   list(name = "A gdyby 0.20?", share = 0.20, n_o = 30L, n_n = 8L, dots = TRUE, binder = TRUE,
     text = "Gdy przeciążonych zmian jest 200, to one dają większość incydentów.",
-    read = "Udział przeciążenia 0.20 · incydenty 38 · z przeciążenia 30 · z normalnej pracy 8")
+    read = "Udział przeciążenia 0.20;  incydenty 38;  z przeciążenia 30;  z normalnej pracy 8")
 )
 warunki_raport_widget <- figure_panel(
   label = "Scena",

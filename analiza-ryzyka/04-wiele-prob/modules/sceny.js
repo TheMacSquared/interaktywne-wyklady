@@ -397,7 +397,7 @@
         on: { one: function () { add(1); }, ten: function () { add(10); }, hund: function () { add(100); }, reset: reset },
         render: function () {
           var m = s.xs.length;
-          ui.set("head", head(cfg.title, m ? "Partia nr " + m + " · X = " + sum(s.cur) : "Paleta czeka"));
+          ui.set("head", head(cfg.title, m ? "Partia nr " + m + ": X = " + sum(s.cur) : "Paleta czeka"));
           ui.set("stage", palletSvg(s.cur, s.xs, s.recent, s.slot));
           ui.set("caption", caption(m === 0 ? cfg.captions[0] : m < 10 ? cfg.captions[1] : cfg.captions[2]));
         }
@@ -409,7 +409,7 @@
         on: { next: function () { s.y = Math.min(10, s.y + 1); }, reset: function () { s.y = 0; } },
         render: function () {
           var y = s.y, k = cfg.first.filter(function (f) { return f <= 250 * y; }).length;
-          ui.set("head", head("Rok " + y + " · " + big(250 * y) + " przejazdów na kierowcę", "Z kolizją: " + k + " na 100"));
+          ui.set("head", head("Rok " + y + ": " + big(250 * y) + " przejazdów na kierowcę", "Z kolizją: " + k + " na 100"));
           ui.set("stage", driversSvg(y, cfg.first));
           ui.set("calc", driversCalc(y, cfg.first));
           ui.set("caption", caption(y === 0 ? cfg.captions[0] : y < 10 ? cfg.captions[1] :

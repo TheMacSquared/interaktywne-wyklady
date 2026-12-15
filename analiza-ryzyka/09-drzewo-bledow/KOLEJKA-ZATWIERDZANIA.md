@@ -1,6 +1,6 @@
 # Wykład 09 — kolejka zatwierdzania prototypów
 
-Stan: 14 listopada 2026. Opis i uzasadnienie w
+Stan: 14 grudnia 2026 (decyzje na końcu pliku; inwentarz poniżej opisuje stan sprzed decyzji). Opis i uzasadnienie w
 [PUNKTY-STOP-PROPOZYCJA.md](PUNKTY-STOP-PROPOZYCJA.md).
 
 Oglądanie (z katalogu repo, osobny port, bez restartu huba):
@@ -93,3 +93,49 @@ w `modules/stop_proto_common.R` i `modules/sceny.js`.
 - Odrzucone: usunąć obiekt i jego scenę albo rycinę z plików grupy oraz
   wiersz z testu `tests/testthat/test-f9-browser.R`.
 - Pliki `dr`, `sc`, `wy` nazwać według rozdziałów, gdy lista się ustali.
+
+## Decyzje: wszystkie rozdziały, 14 grudnia 2026
+
+Przyjęte, bez złotej plakietki (`f9p_accepted` w `modules/stop_proto_common.R`).
+Rozdziałów jest osiem: dawny rozdział 4 podzielono na „Minimalny przekrój”
+i „Powtórzone zdarzenie i wspólna przyczyna”.
+
+| Punkt | Stan |
+|---|---|
+| P1 „Protokół po pożarze” | przyjęty; kierownik Bananpolu czyta dwa protokoły z branży; pierwszy kadr jako statyczny panel otwiera rozdział 1 (`f9p_1_open_ui`), scena stoi przed głosowaniem |
+| P2 „Od »awarii chłodni« do zdarzenia szczytowego” | przyjęty; próg 14.5 °C jak w wykładzie 08 (także w przykładzie 9.1) |
+| P3 „Trzy poziomy drzewa” | przyjęty; zastąpił listę trzech rodzajów zdarzeń |
+| P4B „Te same usterki, dwie instalacje gaśnicze” | przyjęty; stoi po głosowaniu AND/OR, które otwiera rozdział 2 (wynik „TO ZALEŻY”) |
+| P4A | usunięty (`f9p_4a_ui`) |
+| P5 i stary konstruktor z listą wyboru | odrzucone i usunięte (scena `konstruktor`, sekcja „Bramki AND i OR bez liczb”) |
+| P6A „Zapal liście, sprawdź szczyt” + P6B „Osiem kombinacji” | przyjęte oba; P6B odsłania przycisk pod piaskownicą jako odpowiedź; stary panel z polami wyboru usunięty |
+| P7 „Ten sam system w dwóch językach” | przyjęty; przepisany na wentylatory A, B (0.92, 0.95) z wykładu 08; stoi przed wzorami 9.1–9.3 |
+| P8, P9, P10 | przyjęte; otwierają sekcje rozdziału 3; ramka „Dane Bananpolu” przeniesiona do rozdziału 3; rycina `f9m_tree` zdjęta ze strony |
+| P11A „Najkrótsze drogi do szczytu” | przyjęty; otwiera rozdział 4 |
+| P11B | usunięty (`f9p_11b_ui`) |
+| P12 „Dwa wystąpienia, jedno źródło” | przyjęty; stoi po przykładzie 9.6 |
+| P13 „Dwa wentylatory, jedna rozdzielnica” | przyjęty; otwiera rozdział 5; liczby z wykładu 08: naiwnie 0.00531, poprawnie 0.01396 = 1 − 0.98604; przykład 9.6 przepisany na te same dane |
+| P14 „Wspólna przyczyna w drzewie” | 2026-12-15: zastąpiony sceną w 5 kadrach na drzewie Bananpolu (jeden liść C, droga {I, C}, 0.000674, podłoga 0.00005); stara piaskownica z architekturami i ryciną `f9_wspolna` usunięta; redundancja tylko w przykładzie 9.7 (b) jako dwie instalacje gaśnicze |
+| P15 „Dwa światy jednego liścia” | przyjęty; otwiera rozdział 6 |
+| P16A „Ta sama redukcja każdego liścia” | przyjęty |
+| P16B | usunięty (`f9p_16b_ui`, rycina `f9_pole`) |
+| P17 „Zapomniany zawór” | przyjęty; otwiera rozdział 7; zawór wraca z protokołu nr 2 (P1) |
+| P18 „Przedział zamiast punktu” | przyjęty; odczyty w jednostkach „na 10 000” |
+| P19A „Jedno drzewo, pięć pytań” | przyjęty; otwiera rozdział 8; etykiety spadku TOP w procentach |
+| P19B | usunięty (`f9p_19b_ui`) |
+
+Listy punktowane zamienione na panele kart (`f9p_cards_ui`): „Dwa minimalne
+przekroje drzewa Bananpolu”, „Dwie reguły porządkowania”, „Pięć pytań przeglądu
+eksperckiego”, „Pięć reguł drzewa błędów”. Pułapki powtarzające to, co pokazuje
+scena, usunięte. Dawne ryciny `f9m_*` (`modules/wykresy.R`, `wykresy.js`) nie
+stoją już na stronie; pliki zostały, bo ich rachunek sprawdzają testy
+`test-f9-wykresy.R` i `test-mission-analysis.R` (tak samo jak w wykładach 07 i 08).
+
+## Decyzja: scena P1, 14 grudnia 2026
+
+Uwaga prowadzącego: rozwidlenie pod „Hala spłonęła” sugerowało dwie rozłączne
+drogi, a oznacza dwa warunki konieczne. Z czterech prototypów (dwa tory, dziury
+w ochronie, drzewo z klamrą, dwie kartki) wybrany wariant B „Dziury w ochronie”:
+ogień po lewej, hala po prawej, między nimi ochrona z dwóch ogniw; kadr „bez
+ognia” pokazuje, że sama dziura nie wystarcza. Stoi jako P1; pozostałe warianty
+i dotychczasowe drzewo usunięte.

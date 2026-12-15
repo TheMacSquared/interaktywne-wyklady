@@ -1,13 +1,11 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa „sc”: sceny i piaskownice ------------
 #
-#   f9p_1_ui  — P1  scena (kadry SVG z R): protokół po pożarze czytany od końca
-#   f9p_2_ui  — P2  pojęcie (kadry HTML z R): cztery składniki zdarzenia szczytowego
-#   f9p_4a_ui — P4A scena „lancuch” (proto_sc.js): budzik przed egzaminem
-#   f9p_4b_ui — P4B ta sama scena na instalacji gaśniczej Bananpolu
-#   f9p_5_ui  — P5  piaskownica „konstruktor”: bramka, wejścia, klikane liście
+#   f9p_1_ui  — P1  scena (kadry SVG z R): dwa protokoły po pożarze, dziury w ochronie
+#   f9p_2_ui  — P2  pojęcie (kadry HTML z R): cztery składniki zdarzenia szczytowego, na końcu przykład
+#   f9p_4b_ui — P4B scena „lancuch” (proto_sc.js): łańcuch i zapas na instalacji gaśniczej Bananpolu
 #   f9p_6a_ui — P6A piaskownica „stany”: klikane drzewo i tabela ośmiu kombinacji
 #   f9p_9_ui  — P9  piaskownica „parametry”: suwaki, liczby na drzewie, siatka 10 000
-#   f9p_14_ui — P14 piaskownica: drzewo ze wspólną przyczyną + rycina lcSF f9_wspolna
+#   f9p_14_ui — P14 scena: wspólna przyczyna krok po kroku w drzewie Bananpolu
 # Wymaga: stop_proto_common.R (f9p_*), R/lc_stat_figures.R, modules/proto_sc.js.
 
 # ============================================================================
@@ -20,73 +18,105 @@ f9p1_card <- function(x, y, w, title, sub, cls = "f9p-paper", dim = FALSE) {
     sprintf('<text x="%g" y="%g" font-size="16" font-weight="700" text-anchor="middle">%s</text>', x + w / 2, y + 26, title),
     sprintf('<text class="f9p-subtle" x="%g" y="%g" font-size="12.5" text-anchor="middle">%s</text>', x + w / 2, y + 46, sub), "</g>")
 }
-f9p1_link <- function(d, label = NULL, lx = 0, ly = 0, dim = FALSE) paste0(
-  sprintf('<path class="f9p-line" d="%s"%s/>', d, if (dim) ' opacity=".3"' else ""),
-  if (!is.null(label)) sprintf('<text class="f9p-bad" x="%g" y="%g" font-size="13" font-weight="700" text-anchor="middle">%s</text>', lx, ly, label) else "")
-
-f9p1_svg <- function(step) {
-  second <- step == 4
-  top <- f9p1_card(250, 14, 300, "Hala spłonęła", if (second) "protokół nr 2 · rok wcześniej, inny magazyn" else if (step == 5) "protokoły nr 1 i nr 2" else "protokół nr 1 · godz. 03:40", "f9p1-top")
-  mid <- paste0(
-    f9p1_link("M400,76 V108 M210,108 H590 M210,108 V140 M590,108 V140", if (step == 5) "potrzebne oba naraz", 482, 100),
-    f9p1_card(90, 140, 240, "Był ogień", "zapłon przy ładowarce wózków"),
-    f9p1_card(470, 140, 240, "Nikt go nie zatrzymał", "ogień rozwijał się bez reakcji"))
-  a <- function(dim = FALSE) paste0(f9p1_link("M590,202 V234 M470,234 V266 M470,234 H590", dim = dim),
-    f9p1_card(365, 266, 210, "Czujka dymu milczała", "tryskacze nie dostały sygnału", dim = dim))
-  b <- paste0(f9p1_link("M590,202 V234 M710,234 V266 M590,234 H710"),
-    f9p1_card(605, 266, 190, "Zawór był zamknięty", "po przeglądzie instalacji"))
-  aria <- c("Protokół po pożarze: hala spłonęła.",
-    "Hala spłonęła, bo był ogień i nikt go nie zatrzymał.",
-    "Nikt nie zatrzymał ognia, bo czujka dymu milczała.",
-    "Drugi protokół: ten sam skutek, ale zawiódł zamknięty zawór.",
-    "Dwa protokoły razem: zapłon w obu, czujka albo zawór.")[step]
-  f9p_svg(800, 340, aria, top, if (step >= 2) mid,
-    if (step == 3) a(), if (step == 4) paste0(a(dim = TRUE), b),
-    if (step == 5) paste0(a(), b, '<text class="f9p-bad" x="664" y="226" font-size="13" font-weight="700" text-anchor="middle">wystarczyło jedno</text>'))
-}
-
-f9p1_frames <- list(
-  list(name = "Skutek", text = "Protokół po pożarze zaczyna się od końca: hala spłonęła. Pytanie nie brzmi „co się zapaliło”, tylko „co musiało się stać, żeby do tego doszło”."),
-  list(name = "Krok wstecz", text = "Był ogień i nikt go nie zatrzymał. Sam zapłon to jeszcze nie spalona hala: potrzebne było jedno i drugie."),
-  list(name = "Jeszcze krok", text = "Dlaczego nikt nie zatrzymał ognia? Czujka dymu nie wysłała sygnału, więc tryskacze nie ruszyły."),
-  list(name = "Inna noc", text = "Drugi protokół, rok wcześniej. Czujka zadziałała, ale zawór instalacji został zamknięty po przeglądzie. Skutek ten sam."),
-  list(name = "Dwa protokoły", text = "Zapłon był w obu protokołach. Bariera za każdym razem zawiodła inna, i jedna wystarczyła.",
-    read = "hala spłonęła ← zapłon oraz (czujka albo zawór)")
-)
 f9p1_css <- tags$style(HTML("
   .f9p1-top { fill: var(--upwr-accent-tint); stroke: var(--upwr-accent); stroke-width: 2; }
 "))
-f9p_1_ui <- tagList(f9p1_css,
-  f9p_frames_ui("P1", "scena", "Protokół po pożarze", f9p1_frames, f9p1_svg))
+
+f9p1_txt <- function(x, y, label, size = 13, cls = "f9p-bad", weight = 700, anchor = "middle")
+  sprintf('<text class="%s" x="%g" y="%g" font-size="%g" font-weight="%g" text-anchor="%s">%s</text>', cls, x, y, size, weight, anchor, label)
+
+# Scena: ogień po lewej, hala po prawej, między nimi ochrona z dwóch ogniw (wybrana
+# 2026-12-14 z czterech wersji; drzewo z rozwidleniem sugerowało dwie rozłączne drogi).
+f9p1_seg <- function(y, hole) if (hole)
+  sprintf('<rect class="f9p1-wall is-hole" x="372" y="%g" width="26" height="124" rx="3"/>', y) else
+  sprintf('<rect class="f9p1-wall" x="372" y="%g" width="26" height="124" rx="3"/>', y)
+f9p1_svg <- function(step) {
+  fire <- step != 4
+  hole_a <- step %in% c(2, 4, 5); hole_b <- step %in% c(3, 4, 5)
+  burn <- step %in% c(2, 3, 5)
+  via <- function(y) sprintf('<path class="f9p-line-on" d="M200,161 C290,161 300,%g 372,%g H398 C470,%g 500,161 593,161"/><path class="f9p-line-on" d="M599,161 l-10,-6 M599,161 l-10,6"/>', y, y, y)
+  aria <- c("Ogień zatrzymuje się na sprawnej ochronie, hala stoi.",
+    "Protokół nr 1: dziura w czujce dymu, ogień dochodzi do hali.",
+    "Protokół nr 2: dziura w zaworze instalacji, ogień dochodzi do hali.",
+    "Obie bariery dziurawe, ale nie ma ognia: hala stoi.",
+    "Ogień i dowolna dziura w ochronie wystarczą, żeby hala spłonęła.")[step]
+  f9p_svg(800, 330, aria,
+    f9p1_txt(385, 18, "Ochrona", 13, "f9p-subtle", 600),
+    f9p1_seg(30, hole_a), f9p1_seg(168, hole_b),
+    f9p1_txt(412, 60, "Czujka dymu", 14, "f9p-ink", 700, "start"),
+    f9p1_txt(412, 78, if (hole_a) "milczy" else "sprawna", 12.5, if (hole_a) "f9p-bad" else "f9p-ok", 600, "start"),
+    f9p1_txt(412, 262, "Zawór instalacji", 14, "f9p-ink", 700, "start"),
+    f9p1_txt(412, 280, if (hole_b) "zamknięty" else "otwarty", 12.5, if (hole_b) "f9p-bad" else "f9p-ok", 600, "start"),
+    f9p1_card(30, 130, 170, if (fire) "Zapłon" else "Brak zapłonu", if (fire) "przy ładowarce wózków" else "spokojna noc", if (fire) "f9p1-top" else "f9p-paper", dim = !fire),
+    f9p1_card(600, 130, 180, if (burn) "Hala spłonęła" else "Hala stoi", c("ogień zatrzymany", "protokół nr 1", "protokół nr 2", "nie było czego zatrzymywać", "protokoły nr 1 i nr 2")[step], if (burn) "f9p1-top" else "f9p1-safe"),
+    if (step == 1) '<path class="f9p-line-on" d="M200,161 H360"/><path class="f9p-line-on" d="M364,147 V175"/>',
+    if (step %in% c(2, 5)) via(92), if (step %in% c(3, 5)) via(230),
+    if (step == 5) paste0(f9p1_txt(285, 166, "albo"), f9p1_txt(115, 118, "ogień oraz dziura")))
+}
+f9p1_frames <- list(
+  list(name = "Sprawna ochrona", text = "Między ogniem a halą stoi ochrona złożona z dwóch ogniw: czujki dymu i zaworu instalacji tryskaczowej. Zapłon przy ładowarce zdarza się, ale sprawna ochrona go zatrzymuje."),
+  list(name = "Protokół nr 1", text = "Kierownik magazynu Bananpolu czyta protokół po pożarze cudzej hali. Tej nocy czujka dymu milczała, więc tryskacze nie dostały sygnału. Ogień przeszedł przez tę dziurę."),
+  list(name = "Protokół nr 2", text = "Drugi protokół, rok wcześniej, inny magazyn. Czujka zadziałała, ale zawór został zamknięty po przeglądzie. Inna dziura, ten sam skutek."),
+  list(name = "Bez ognia", text = "Dziurawa ochrona to jeszcze nie pożar. Dopóki nie ma zapłonu, przez dziury nic nie przechodzi: do spalonej hali potrzebne są ogień i dziura naraz."),
+  list(name = "Razem", text = "Zapłon był w obu protokołach. Dziura za każdym razem była inna, i jedna wystarczyła.",
+    read = "hala spłonęła ← zapłon oraz (czujka albo zawór)")
+)
+
+f9p1_wall_css <- tags$style(HTML("
+  .f9p1-safe { fill: var(--upwr-sage-tint); stroke: var(--upwr-sage); stroke-width: 2; }
+  .f9p1-wall { fill: var(--upwr-ink-soft); stroke: none; }
+  .f9p1-wall.is-hole { fill: none; stroke: var(--upwr-accent); stroke-width: 1.6; stroke-dasharray: 5 4; }
+"))
+f9p_1_ui <- tagList(f9p1_css, f9p1_wall_css,
+  f9p_frames_ui("P1", "scena", "Warunki konieczne pożaru", f9p1_frames, f9p1_svg))
+
+# Panel otwierający rozdział 1: sama kartka „Hala spłonęła” jako obraz statyczny,
+# żeby wprowadzenie miało co pokazać. Ten sam kadr otwiera potem scenę.
+f9p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Protokół po pożarze, strona 1", width_mode = "wide",
+  f9p_css, f9p1_css,
+  f9p_svg(800, 90, "Protokół po pożarze: hala spłonęła.",
+    f9p1_card(250, 14, 300, "Hala spłonęła", "protokół nr 1, godz. 03:40", "f9p1-top")),
+  lc_caption("Na biurku kierownika magazynu Bananpolu leży protokół po pożarze cudzej hali. Co musiało się stać, żeby do tego doszło?"))
 
 # ============================================================================
 # P2 — CZTERY SKŁADNIKI ZDARZENIA SZCZYTOWEGO (przykład 9.1)
 # ============================================================================
 
+# Kadr 1 ma wszystkie składniki ukryte, kadry 2–5 odsłaniają po jednym z objaśnieniem, kadr 6 pokazuje naraz
+# wszystkie cztery na przykładzie „Awarii chłodni” (uwaga prowadzącego 2026-12-14:
+# najpierw pojęcia, sucho, przykład dopiero na końcu).
 f9p2_parts <- list(
-  list(key = "stan", label = "Stan", text = "Temperatura przekracza próg"),
-  list(key = "granice", label = "Granice systemu", text = "w komorze dojrzewalni nr 2"),
-  list(key = "kryterium", label = "Kryterium", text = "18 °C przez ponad 2 godziny"),
-  list(key = "horyzont", label = "Horyzont", text = "co najmniej raz w roku eksploatacji")
+  list(key = "stan", label = "Stan", what = "Co się stało: niepożądany skutek, a nie nazwa usterki.",
+    text = "Temperatura towaru przekracza próg"),
+  list(key = "granice", label = "Granice systemu", what = "Gdzie: które elementy należą do analizy, a które leżą poza nią.",
+    text = "Komora dojrzewalni nr 2 z zasilaniem i sterowaniem"),
+  list(key = "kryterium", label = "Kryterium", what = "Po czym rozstrzygamy, że stan zaszedł: mierzalny próg.",
+    text = "14.5 °C przez ponad 2 godziny według rejestratora"),
+  list(key = "horyzont", label = "Horyzont", what = "Kiedy: okres i tryb pracy, dla których liczymy prawdopodobieństwo.",
+    text = "Co najmniej raz w roku normalnej eksploatacji")
 )
-# Kadr k: zdanie złożone z k pierwszych składników; pozostałe to puste pola.
+# Stan k (0–4): k pierwszych składników z objaśnieniem, reszta ukryta; k = 5: przykład.
 f9p2_stage <- function(k) {
+  example <- k > length(f9p2_parts)
   as.character(tags$div(class = "f9p2",
-    tags$p(class = "f9p2-old", if (k == 0) "„Awaria chłodni”" else tags$s("„Awaria chłodni”")),
+    if (example) tags$p(class = "f9p2-old", tags$s("„Awaria chłodni”")),
     tags$div(class = "f9p2-slots", lapply(seq_along(f9p2_parts), function(i) {
       part <- f9p2_parts[[i]]
       tags$div(class = paste0("f9p2-slot is-", part$key, if (i > k) " is-empty"),
         tags$span(class = "f9p2-label", part$label),
-        tags$span(class = "f9p2-text", if (i <= k) part$text else "?"))
+        if (example) tags$span(class = "f9p2-text", part$text)
+        else if (i <= k) tags$span(class = "f9p2-what", part$what)
+        else tags$span(class = "f9p2-text", "?"))
     }))))
 }
 f9p2_frames <- list(
-  list(name = "Propozycja", text = "Kierownik logistyki proponuje zdarzenie szczytowe: „Awaria chłodni”. Dwie osoby nie rozstrzygną zgodnie, czy dane zdarzenie się w nim mieści."),
-  list(name = "Stan", text = "Co się stało? Nie „awaria”, tylko skutek dla towaru: temperatura przekracza dopuszczalny próg."),
-  list(name = "Granice", text = "Gdzie? Jedna komora wraz z zasilaniem i sterowaniem, a nie „chłodnia”."),
-  list(name = "Kryterium", text = "Po czym poznamy, że stan zaszedł? Próg i czas, odczytane z rejestratora komory."),
-  list(name = "Horyzont", text = "Kiedy? Jeden rok eksploatacji w trybie normalnej pracy. Dopiero teraz można zapytać o prawdopodobieństwo.",
-    read = "stan · granice · kryterium · horyzont")
+  list(name = "Cztery składniki", text = "Zdarzenie szczytowe opisujemy czterema składnikami. Każdy odpowiada na inne pytanie i żadnego nie można pominąć."),
+  list(name = "Stan", text = "Stan opisuje skutek, którego chcemy uniknąć. Nazwa usterki („awaria”, „problem”) nie wystarcza, bo każdy dopisze do niej inne zdarzenia."),
+  list(name = "Granice systemu", text = "Granice mówią, które elementy wchodzą do analizy. Przyczyna spoza granic nie trafia do drzewa, więc granicę trzeba wskazać jawnie."),
+  list(name = "Kryterium", text = "Kryterium rozstrzyga, czy stan zaszedł. Musi dać się sprawdzić tak samo przez każdego: próg, czas trwania, źródło odczytu."),
+  list(name = "Horyzont", text = "Horyzont ustala okres i tryb pracy. Bez niego nie ma prawdopodobieństwa, bo to samo zdarzenie w roku i w pięciu latach ma inną szansę."),
+  list(name = "Przykład", text = "Propozycja kierownika logistyki „Awaria chłodni” po uzupełnieniu wszystkich czterech składników.",
+    read = "stan, granice, kryterium, horyzont")
 )
 f9p2_css <- tags$style(HTML("
   .f9p2 { margin: .4em 0 .6em; }
@@ -100,32 +130,25 @@ f9p2_css <- tags$style(HTML("
   .f9p2-label { display: block; font-family: var(--upwr-mono); font-size: .8em; text-transform: uppercase; letter-spacing: .05em; color: var(--f9p2-c); }
   .f9p2-slot.is-empty .f9p2-label, .f9p2-slot.is-empty .f9p2-text { color: var(--upwr-ink-subtle); }
   .f9p2-text { display: block; font-size: 1.08em; font-weight: 600; margin-top: .25em; }
+  .f9p2-what { display: block; font-size: .95em; margin-top: .3em; line-height: 1.4; }
   .f9p2-slot.is-stan { --f9p2-c: var(--upwr-accent); }
   .f9p2-slot.is-granice { --f9p2-c: var(--upwr-cat-niebo); }
   .f9p2-slot.is-kryterium { --f9p2-c: var(--upwr-cat-bursztyn); }
   .f9p2-slot.is-horyzont { --f9p2-c: var(--upwr-cat-szalwia); }
 "))
 f9p_2_ui <- tagList(f9p2_css,
-  f9p_frames_ui("P2", "pojęcie", "Od „awarii chłodni” do zdarzenia szczytowego", f9p2_frames, function(i) f9p2_stage(i - 1)))
+  f9p_frames_ui("P2", "pojęcie", "Cztery składniki zdarzenia szczytowego", f9p2_frames, function(i) f9p2_stage(i - 1)))
 
 # ============================================================================
-# P4A, P4B — SCENA „ŁAŃCUCH A ZAPAS”
+# P4B — SCENA „ŁAŃCUCH A ZAPAS”
 # ============================================================================
 
 f9p4_ui <- function(num, title, worlds, hint) {
   f9p_scene_ui(num, "scena", title, "lancuch", list(worlds = worlds),
     f9p_out("stage"), lc_caption(hint))
 }
-f9p_4a_ui <- f9p4_ui("P4A", "Jutro egzamin o ósmej", hint = "Kliknij element, żeby go zepsuć albo naprawić.", worlds = list(
-  list(title = "Jeden budzik w telefonie", type = "chain", start = "wieczór", end_ok = "dzwoni 6:30", end_bad = "cisza",
-    parts = list(list(name = "Bateria", ok = "naładowana", bad = "rozładowana"), list(name = "Dźwięk", ok = "włączony", bad = "wyciszony")),
-    ok = "Budzik dzwoni. Wstajesz na egzamin.", bad = "Budzik milczy. Zaspałeś.", count = "Zaspałeś"),
-  list(title = "Telefon i budzik na szafce", type = "par", start = "wieczór", end_ok = "dzwoni 6:30", end_bad = "cisza",
-    parts = list(list(name = "Telefon", ok = "zadzwoni", bad = "milczy"), list(name = "Budzik", ok = "zadzwoni", bad = "stanął")),
-    ok = "Coś dzwoni. Wstajesz na egzamin.", bad = "Oba milczą. Zaspałeś.", count = "Zaspałeś")
-))
-f9p_4b_ui <- f9p4_ui("P4B", "Ta sama para urządzeń, dwie instalacje", hint = "Kliknij element, żeby go zepsuć albo naprawić.", worlds = list(
-  list(title = "Łańcuch: czujka uruchamia tłumienie", type = "chain", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
+f9p_4b_ui <- f9p4_ui("P4B", "Bramka OR i bramka AND w dwóch instalacjach", hint = "Kliknij element, żeby go zepsuć albo naprawić. Cztery etykiety pod schematem to cztery układy usterek: bez usterek, zepsuty pierwszy element, zepsuty drugi, oba naraz; czerwone kończą się pożarem.", worlds = list(
+  list(title = "Łańcuch: detekcja uruchamia tłumienie", type = "chain", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
     parts = list(list(name = "Detekcja", ok = "wykrywa", bad = "milczy"), list(name = "Tłumienie", ok = "gasi", bad = "nie rusza")),
     ok = "Sygnał dociera, instalacja gasi ogień.", bad = "Łańcuch przerwany. Ogień wymyka się spod kontroli.", count = "Pożar"),
   list(title = "Dwie samodzielne instalacje", type = "par", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
@@ -134,81 +157,157 @@ f9p_4b_ui <- f9p4_ui("P4B", "Ta sama para urządzeń, dwie instalacje", hint = "
 ))
 
 # ============================================================================
-# P5 — KONSTRUKTOR BRAMKI
-# ============================================================================
-
-f9p_5_ui <- f9p_scene_ui("P5", "piaskownica", "Utrata kontroli nad zapłonem", "konstruktor",
-  list(label = c("Utrata kontroli", "nad zapłonem"),
-    causes = list(list(id = "D", label = c("Brak", "detekcji")), list(id = "S", label = c("Brak", "tłumienia")),
-      list(id = "Z", label = c("Utrata", "zasilania"))),
-    chosen = c("D", "S"), gate = "or"),
-  lc_toolbar(
-    f9p_seg("gate", "Logika", c("Wystarczy jedna przyczyna — OR" = "or", "Potrzebna kombinacja — AND" = "and")),
-    lc_group("Przyczyny", tags$div(class = "lc-seg f9p-seg", role = "group", `aria-label` = "Przyczyny",
-      lapply(list(c("D", "Brak detekcji"), c("S", "Brak tłumienia"), c("Z", "Utrata zasilania")), function(ch)
-        tags$button(type = "button", `data-f9p` = "cause", `data-value` = ch[1],
-          `aria-pressed` = if (ch[1] %in% c("D", "S")) "true" else "false", ch[2])))),
-    f9p_button("clear", "Zgaś wszystko")),
-  f9p_out("stage"), f9p_out("body"),
-  lc_caption("Kliknij koło, żeby zdarzenie zaszło. Konstruktor nie ocenia, która bramka jest właściwa; pokazuje, co wybrana bramka znaczy."))
-
-# ============================================================================
 # P6A — DRZEWO BANANPOLU I TABELA STANÓW
 # ============================================================================
 
-f9p_6a_ui <- f9p_scene_ui("P6A", "piaskownica", "Zapal liście, sprawdź szczyt", "stany",
+f9p_6a_ui <- f9p_scene_ui("P6A", "piaskownica", "Tabela stanów drzewa", "stany",
   list(tree = f9p_tree_bananpol),
   f9p_out("stage"), f9p_out("body"),
   tags$div(class = "f9p-nav", f9p_button("clear", "Zgaś wszystko"), f9p_button("reset", "Wyczyść tabelę")),
   lc_caption("Kliknij koło, żeby zdarzenie bazowe zaszło. Każda sprawdzona kombinacja zostaje w tabeli."))
 
 # ============================================================================
+# P25 — BUDOWA DRZEWA BŁĘDÓW (piaskownica „budowa”: nazwy elementów i klikanie)
+# ============================================================================
+
+f9p25_terms <- list(
+  szczyt = list(name = "Zdarzenie szczytowe (korzeń, TOP)",
+    def = "Niepożądany stan, którego prawdopodobieństwo liczymy. Drzewo ma dokładnie jedno zdarzenie szczytowe; stoi na górze (definicja 9.1).",
+    ex = "nieopanowany pożar magazynu w ciągu roku"),
+  bramka = list(name = "Bramka (AND albo OR)",
+    def = "Łączy zdarzenia z piętra niżej w jedno zdarzenie nad nią. AND: zachodzą wszystkie wejścia; OR: zachodzi co najmniej jedno. Szczegóły w rozdziale 2.",
+    ex = "OR pod „zabezpieczenia zawiodły”, AND pod szczytem"),
+  posrednie = list(name = "Zdarzenie pośrednie",
+    def = "Zdarzenie, które jest wynikiem bramki: ma przyczyny rozpisane niżej. Nie dostaje własnej liczby, tylko liczy się z liści (definicja 9.2).",
+    ex = "zabezpieczenia zawiodły"),
+  lisc = list(name = "Zdarzenie bazowe (liść)",
+    def = "Zdarzenie na samym dole, którego w tej analizie nie rozkładamy dalej. To od liści zaczyna się rachunek (definicja 9.2).",
+    ex = "zapłon I, czujka milczy D, instalacja nie gasi S"),
+  p = list(name = "Prawdopodobieństwo liścia",
+    def = "Liczba przypisana zdarzeniu bazowemu, z danych albo z oceny eksperta. Jedyne liczby, które wpisujemy do drzewa ręcznie.",
+    ex = "P(D | I) = 0.05"),
+  wartosc = list(name = "Wartość bramki",
+    def = "Prawdopodobieństwo zdarzenia nad bramką, policzone z liczb piętro niżej. Liczymy je od liści do korzenia (rozdział 3).",
+    ex = "0.126 przy OR, 0.00063 przy szczycie"),
+  galaz = list(name = "Gałąź (krawędź)",
+    def = "Linia łącząca zdarzenie z bramką piętro wyżej. Droga od liścia do szczytu przechodzi przez kolejne gałęzie i bramki.",
+    ex = "linia od „Instalacja nie gasi” do bramki OR"))
+
+f9p_25_ui <- f9p_scene_ui("P25", "piaskownica", "Budowa drzewa błędów: elementy i ich nazwy", "budowa",
+  list(tree = f9p_tree_bananpol, p = as.list(f9p_p_bananpol), values = list(M = "0.126", TOP = "0.00063"),
+    terms = f9p25_terms, badgeLeaf = "S", badgeEdge = "I"),
+  tags$div(class = "f9p-nav", f9p_seg("mode", "Widok", c("Wszystkie nazwy" = "nazwy", "Klikaj i odkrywaj" = "klik"))),
+  f9p_out("stage"),
+  tags$style(HTML("
+    .f9p25-hot { fill: transparent; stroke: transparent; cursor: pointer; }
+    .f9p25-hot:hover { stroke: var(--upwr-ink-subtle); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .f9p25-hot.is-sel { stroke: var(--upwr-accent); stroke-width: 2.4; stroke-dasharray: none; }
+    .f9p25-badge { cursor: pointer; }
+    .f9p25-badge circle { fill: var(--upwr-accent); }
+    .f9p25-badge text { fill: #fff !important; font-size: 13px; font-weight: 700; text-anchor: middle; }
+    .f9p-cell.f9p25-side { flex: 1 1 15em; max-width: 20em; align-self: center; }
+    .f9p25-legend { padding-left: 1.6em; margin: 0 0 .6em; }
+    .f9p25-legend li { margin: .15em 0; }
+    .f9p25-legend li::marker { color: var(--upwr-accent); font-weight: 700; }
+    .f9p25-legend button { background: none; border: 0; padding: 0; font: inherit; color: var(--upwr-ink); cursor: pointer; text-align: left; }
+    .f9p25-legend li.is-sel button { color: var(--upwr-accent); font-weight: 700; }
+    .f9p25-card { border-left: 3px solid var(--upwr-accent); background: var(--upwr-surface); padding: .4em .7em; }
+    .f9p25-card p { margin: .2em 0; }
+    .f9p25-name { font-weight: 700; }
+    .f9p25-ex { font-size: .92em; color: var(--upwr-ink-soft); }
+  ")),
+  lc_caption("Numery w widoku „Wszystkie nazwy” odpowiadają liście obok drzewa. W widoku „Klikaj i odkrywaj” numerów nie ma: kliknij element, żeby zobaczyć jego nazwę i znaczenie."))
+
+# ============================================================================
 # P9 — PARAMETRY MAŁEGO DRZEWA
 # ============================================================================
 
-f9p_9_ui <- f9p_scene_ui("P9", "piaskownica", "Parametry małego drzewa", "parametry",
+f9p_9_ui <- f9p_scene_ui("P9", "piaskownica", "Wpływ parametrów liści na P(TOP)", "parametry",
   list(tree = f9p_tree_bananpol, base = list(i = f9p_pi, d = f9p_d, s = f9p_s)),
   lc_toolbar(
-    f9p_slider("f9p9_i", "P(inicjacji)", 0, .03, f9p_pi, .001),
+    f9p_slider("f9p9_i", "P(zapłonu)", 0, .03, f9p_pi, .001),
     f9p_slider("f9p9_d", "P(braku detekcji | I)", 0, .3, f9p_d, .01),
     f9p_slider("f9p9_s", "P(niepowodzenia tłumienia | I)", 0, .3, f9p_s, .01),
     f9p_button("base", "Stan bazowy")),
   f9p_out("stage"), f9p_out("body"),
-  lc_caption("Siatka ma zawsze 10 000 kratek: jedna kratka to jeden magazyno-rok. Kratki z inicjacją są w kolorze kurkumy, z nieopanowanym pożarem w kolorze akcentu."))
+  lc_caption("Siatka ma zawsze 10 000 kratek: jedna kratka to jeden magazyno-rok. Kratki z zapłonem są w kolorze kurkumy, z nieopanowanym pożarem w kolorze akcentu."))
 
 # ============================================================================
 # P14 — WSPÓLNA PRZYCZYNA (przykład 9.7)
 # ============================================================================
 
-f9p14_top <- function(...) f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and", f9p_leaf("I", "Inicjacja"), ...)
-f9p14_c <- f9p_leaf("C", c("Wspólna", "przyczyna"))
-f9p14_d0 <- f9p_leaf("D0", c("Detekcja", "lokalnie"), sym = "D₀")
-f9p14_s0 <- f9p_leaf("S0", c("Tłumienie", "lokalnie"), sym = "S₀")
-f9p14_trees <- list(
-  chain = f9p14_top(f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or", f9p14_c, f9p14_d0, f9p14_s0)),
-  par = f9p14_top(f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or", f9p14_c,
-    f9p_gate("G", c("Obie bariery", "lokalnie"), "and", f9p14_d0, f9p14_s0))))
-f9p14_p <- c(I = "0.005", C = "q", D0 = "0.05", S0 = "0.08")
-# Liczby przykładu 9.7 przy q = 0.01.
+# Liczby przykładu 9.7 przy q = 0.01 (sprawdzane w testach).
 f9p14_q <- 0.01
 f9p14_chain <- f9p_pi * (f9p14_q + (1 - f9p14_q) * f9p_or)                  # 0.000674
 f9p14_par <- f9p_pi * (f9p14_q + (1 - f9p14_q) * risk_gate_and(c(f9p_d, f9p_s)))  # 0.0000698
 
-f9p_14_ui <- f9p_tree_ui("P14", "piaskownica", "Wspólna przyczyna jako most", nav = "seg", seg_label = "Architektura",
-  trees = f9p14_trees, list(
-    f9p_frame("Łańcuch", "Wspólna przyczyna C dostaje własny liść. Zapalona droga {I, C} nie przechodzi przez żadne urządzenie: nie usunie jej lepsza czujka ani lepszy zawór.",
-      f9p_view(tree = "chain", lit = c("I", "C"), p = f9p14_p),
-      read = sprintf("przekroje: {I, C} · {I, D₀} · {I, S₀} · przy q = 0.01: %.6f zamiast 0.00063 (+%.0f%%)", f9p14_chain, 100 * (f9p14_chain / f9p_top - 1))),
-    f9p_frame("Dwie samodzielne bariery", "Przy redundancji droga przez urządzenia wymaga trzech liści, a droga przez C nadal dwóch. Wspólna przyczyna skraca najkrótszą drogę do szczytu.",
-      f9p_view(tree = "par", lit = c("I", "C"), p = f9p14_p),
-      read = sprintf("przekroje: {I, C} · {I, D₀, S₀} · przy q = 0.01: %.7f zamiast 0.00002 (×%.2f)", f9p14_par, f9p14_par / (f9p_pi * f9p_d * f9p_s)))),
-  after = lc_sf_figure("f9_wspolna",
-    control = list(lc_sf_slider("f9p14_q", "q = P(C | I)", 0, .2, f9p14_q, .005)),
-    toolbar = lc_readouts(f9p_read("chain", "Łańcuch z C", upwr_secondary), f9p_read("par", "Dwie bariery z C", unname(upwr_cat["niebo"])),
-      f9p_read("floor", "Sam przekrój {I, C}", upwr_accent)),
-    ratio = "2.4/1", max_height = "320px", legend = TRUE,
-    config = list(pi = f9p_pi, d = f9p_d, s = f9p_s),
-    after = lc_caption("Własne, stałe parametry: P(I) = 0.005, d₀ = 0.05, s₀ = 0.08. Przerywane linie to wyniki bez wspólnej przyczyny. Żadna poprawa urządzeń nie sprowadzi wyniku poniżej linii samego przekroju {I, C}.")))
+# ============================================================================
+# P14 — WSPÓLNA PRZYCZYNA KROK PO KROKU (jedno drzewo Bananpolu)
+# ============================================================================
+# Bez architektur i wykresu: znane drzewo → jeden liść C (bez kopii, por. P13)
+# → droga {I, C} → liczby → podłoga.
+
+# Ten sam warunek zapisany od urządzeń: C pod czujką i pod instalacją (jedno zdarzenie, dwa liście).
+f9p14c_tree_split <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
+  f9p_leaf("I", "Zapłon"),
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_gate("D", c("Czujka", "milczy"), "or",
+      f9p_leaf("C1", c("Brak", "zasilania"), sym = "C", ev = "C"),
+      f9p_leaf("D0", c("Czujka", "uszkodzona"), sym = "D₀")),
+    f9p_gate("S", c("Instalacja", "nie gasi"), "or",
+      f9p_leaf("C2", c("Brak", "zasilania"), sym = "C", ev = "C"),
+      f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀")), short = "D ∪ S"))
+f9p14c_calc_css <- tags$style(HTML("
+  [data-proto=P14] .f9p-note .f9p14-calc { font-family: var(--upwr-mono); font-size: .95em; margin: .3em 0 0; }
+  [data-proto=P14] .f9p-note .f9p14-calc.is-bad s { color: var(--upwr-accent); text-decoration-thickness: 2px; }
+  [data-proto=P14] .f9p-note .f9p14-verdict { font-weight: 700; margin: .2em 0 0; font-family: var(--upwr-sans); }
+  [data-proto=P14] .f9p-note .f9p14-verdict.is-bad { color: var(--upwr-accent); }
+  [data-proto=P14] .f9p-note .f9p14-verdict.is-good { color: var(--upwr-sage); }
+"))
+
+f9p14c_tree_c <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
+  f9p_leaf("I", "Zapłon"),
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_leaf("C", c("Brak", "zasilania")),
+    f9p_leaf("D0", c("Czujka", "uszkodzona"), sym = "D₀"),
+    f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀"), short = "C ∪ D₀ ∪ S₀"))
+f9p14c_p <- c(I = "0.005", C = "0.01", D0 = "0.05", S0 = "0.08")
+# Wtrącenie: dwie instalacje gaśnicze A i B, każda sama gasi pożar (redundancja).
+f9p14c_g <- f9p_gate("G", c("Obie instalacje", "zawiodły"), "and",
+  f9p_leaf("A0", c("Instalacja A", "uszkodzona"), sym = "A₀"),
+  f9p_leaf("B0", c("Instalacja B", "uszkodzona"), sym = "B₀"), short = "A₀ ∩ B₀")
+f9p14c_tree_ab <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and", f9p_leaf("I", "Zapłon"), f9p14c_g)
+f9p14c_tree_abc <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and", f9p_leaf("I", "Zapłon"),
+  f9p_gate("M", c("Gaszenie", "zawiodło"), "or", f9p_leaf("C", c("Brak", "zasilania")), f9p14c_g, short = "C ∪ (A₀ ∩ B₀)"))
+f9p14c_pab <- c(I = "0.005", C = "0.01", A0 = "0.05", B0 = "0.08")
+
+f9p_14_ui <- tagList(f9p14c_calc_css, f9p_tree_ui("P14", "scena", "Wspólna przyczyna w drzewie",
+  trees = list(main = f9p_tree_bananpol, split = f9p14c_tree_split, c = f9p14c_tree_c, ab = f9p14c_tree_ab, abc = f9p14c_tree_abc), list(
+    f9p_frame("Znane drzewo", "Punkt wyjścia: pożar wymyka się spod kontroli, gdy dojdzie do zapłonu i zawiedzie czujka albo instalacja.",
+      f9p_view(p = f9p_p_bananpol, mark = "TOP", values = c(TOP = "0.00063")), read = "P(TOP) = 0.005 · 0.126 = 0.00063"),
+    f9p_frame("Dwa zapisy jednego drzewa", "Brak zasilania można wpisać pod każde urządzenie albo raz, jako osobny liść. Oba rysunki są poprawne: opisują to samo zdarzenie szczytowe. Różnica pojawia się dopiero w rachunku. Lewego drzewa nie wolno liczyć bramka po bramce, bo C wchodzi do dwóch bramek i zostałby policzony jak dwa niezależne zdarzenia.",
+      f9p_view(tree = "split", title = "Zapis 1: C pod każdym urządzeniem", mark = c("C1", "C2"), p = c(I = "0.005", C = "0.01", D0 = "0.05", S0 = "0.08"), grow = 1.35,
+        note_html = paste0('<p class="f9p14-calc is-bad"><s>P(TOP) = 0.005 · 0.1434 = 0.000717</s></p>',
+          '<p class="f9p14-verdict is-bad">Rachunek bramka po bramce: błędny</p>')),
+      f9p_view(tree = "c", title = "Zapis 2: jeden liść C", mark = "C", p = f9p14c_p,
+        note_html = paste0('<p class="f9p14-calc">P(TOP) = 0.005 · 0.13474 = 0.000674</p>',
+          '<p class="f9p14-verdict is-good">Rachunek bramka po bramce: poprawny</p>'))),
+    f9p_frame("Drzewo z jednym liściem C", "Dalej pracujemy z drugim zapisem: zabezpieczenia zawodzą, gdy brakuje prądu, czujka jest uszkodzona albo instalacja jest uszkodzona. Każde zdarzenie bazowe ma jeden liść, więc drzewo można liczyć od dołu.",
+      f9p_view(tree = "c", mark = "C"), read = "TOP = I ∩ (C ∪ D₀ ∪ S₀)"),
+    f9p_frame("Przekrój {I, C}", "Zapłon i brak prądu wystarczą do pożaru, choć czujka i instalacja są sprawne. Ta droga do szczytu nie przechodzi przez żadne urządzenie.",
+      f9p_view(tree = "c", lit = c("I", "C")), read = "przekroje: {I, C}; {I, D₀}; {I, S₀}"),
+    f9p_frame("P(TOP) ze wspólną przyczyną", "Brak zasilania przy zapłonie zdarza się raz na sto razy. Wynik rośnie o około 7%.",
+      f9p_view(tree = "c", p = f9p14c_p, mark = c("M", "TOP"), values = c(M = "0.13474", TOP = "0.000674")),
+      read = "P(C ∪ D₀ ∪ S₀) = 1 − 0.99 · 0.95 · 0.92 = 0.13474; P(TOP) = 0.005 · 0.13474 ≈ 0.000674 (było 0.00063)"),
+    f9p_frame("Dolne ograniczenie P(I) · q", "Nawet gdyby czujka i instalacja nigdy się nie psuły, przekrój {I, C} zostaje. Lepsze urządzenia go nie usuną; pomoże tylko pewniejsze albo osobne zasilanie.",
+      f9p_view(tree = "c", p = c(I = "0.005", C = "0.01", D0 = "0", S0 = "0"), no = c("D0", "S0"), mark = c("C", "TOP"), values = c(M = "0.01", TOP = "0.00005")),
+      read = "P(TOP) ≥ P(I) · P(C | I) = 0.005 · 0.01 = 0.00005"),
+    f9p_frame("Redundancja: dwie instalacje gaśnicze", "Inny magazyn ma dwie instalacje gaśnicze A i B, a każda sama gasi pożar. Pożar wymyka się spod kontroli dopiero wtedy, gdy zawiodą obie, więc pod zapłonem stoi bramka AND.",
+      f9p_view(tree = "ab", p = f9p14c_pab, mark = c("G", "TOP"), values = c(G = "0.004", TOP = "0.00002")),
+      read = "P(TOP) = 0.005 · 0.05 · 0.08 = 0.00002 (31.5 razy mniej niż 0.00063)"),
+    f9p_frame("Redundancja ze wspólnym zasilaniem", "Obie instalacje biorą prąd z jednej rozdzielnicy. Droga przez instalacje wymaga trzech zdarzeń, a droga przez brak zasilania tylko dwóch. Najsłabszym ogniwem staje się zasilanie, nie instalacje.",
+      f9p_view(tree = "abc", p = f9p14c_pab, lit = c("I", "C"), values = c(G = "0.004", M = "0.01396", TOP = "0.0000698")),
+      read = "P(TOP) = 0.005 · (0.01 + 0.99 · 0.004) ≈ 0.0000698 (3.5 razy więcej); z tego przekrój {I, C}: 0.00005 (72%)"))))
 
 # Style scen tej grupy (dołączane raz, przy pierwszym panelu grupy).
 f9p_sc_css <- tags$style(HTML("
@@ -241,4 +340,4 @@ f9p_sc_css <- tags$style(HTML("
   .f9p-grid-init { fill: var(--upwr-cat-kurkuma); }
   .f9p-grid-top { fill: var(--upwr-accent); }
 "))
-f9p_4a_ui <- tagList(f9p_sc_css, f9p_4a_ui)
+f9p_4b_ui <- tagList(f9p_sc_css, f9p_4b_ui)

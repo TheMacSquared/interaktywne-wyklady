@@ -1334,8 +1334,8 @@ jezyk_block <- list(
             "Poniższe liczby są fikcyjne i służą wyłącznie temu ćwiczeniu. Porównaj
                oba przypadki, zwracając uwagę na dokładne brzmienie każdej odpowiedzi.",
             lc_readouts(
-              lc_readout("A · Poślizgnięcie, P na zmianę", "0.08", color = upwr_cat[["bursztyn"]]),
-              lc_readout("B · Kolizja z wózkiem, P na zmianę", "0.002", color = upwr_cat[["terakota"]])
+              lc_readout("A: poślizgnięcie, P na zmianę", "0.08", color = upwr_cat[["bursztyn"]]),
+              lc_readout("B: kolizja z wózkiem, P na zmianę", "0.002", color = upwr_cat[["terakota"]])
             ),
             lc_caption("Możliwe skutki: poślizgnięcie od braku urazu do złamania,
               kolizja z wózkiem: ciężki lub śmiertelny uraz."),

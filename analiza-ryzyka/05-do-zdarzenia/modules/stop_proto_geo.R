@@ -53,7 +53,7 @@ d5p_mem_counts <- function(x) {
 d5p_mem_frames <- list(
   list(name = "Pięć tysięcy audytów",
     text = "Ten sam audyt przy p = 0.10 powtórzony 5000 razy. Każdy słupek to liczba audytów, w których pierwsza wada wypadła w danej kontroli. Linia to rozkład geometryczny przy p = 0.10 ze wzoru (5.1).",
-    read = sprintf("Średnio do pierwszej wady: %.1f kontroli · wada już w pierwszej kontroli: %.1f%%",
+    read = sprintf("Średnio do pierwszej wady: %.1f kontroli;  wada już w pierwszej kontroli: %.1f%%",
       mean(d5p_mem_draws), 100 * mean(d5p_mem_draws == 1L))),
   list(name = "Kierownik po 20 kontrolach",
     text = "Kierownik: „Dwadzieścia kontroli bez wady, więc wada musi się zaraz pojawić.” Mówi o audytach na prawo od linii: tylko one przetrwały 20 kontroli bez wady. Pozostałe skończyły się wcześniej.",
@@ -61,7 +61,7 @@ d5p_mem_frames <- list(
       length(d5p_mem_left), length(d5p_mem_draws), 100 * mean(d5p_mem_draws > d5p_mem_s))),
   list(name = "Liczymy od nowa",
     text = sprintf("Zostawiamy tylko te %d audytów i liczymy kontrole od 21. jako pierwszej. Skala pionowa jest powiększona. Linia to znów rozkład geometryczny przy p = 0.10, ten sam co na starcie, i znów pasuje: dwadzieścia kontroli bez wady niczego nie przybliża.", length(d5p_mem_left)),
-    read = sprintf("Dalsze czekanie średnio %.1f kontroli · wada już w następnej kontroli: %.1f%%",
+    read = sprintf("Dalsze czekanie średnio %.1f kontroli;  wada już w następnej kontroli: %.1f%%",
       mean(d5p_mem_left), 100 * mean(d5p_mem_left == 1L)))
 )
 

@@ -204,8 +204,8 @@ a3_stop_campaign_ui <- local({
     full_width = TRUE,
     a3_stop_campaign_css,
     tags$div(class = "a3-kp-pair",
-      side("Kampania testowa · 460 zmian", 57L, 3L, 20L, 380L),
-      side("Hala Bananpolu · 10 000 zmian", 95L, 5L, 495L, 9405L)
+      side("Kampania testowa, 460 zmian", 57L, 3L, 20L, 380L),
+      side("Hala Bananpolu, 10 000 zmian", 95L, 5L, 495L, 9405L)
     )
   )
 })

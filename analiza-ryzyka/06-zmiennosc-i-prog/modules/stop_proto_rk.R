@@ -76,7 +76,7 @@ z6p20b_lbl <- c("Zakres i kryteria", "Poziom ryzyka", "Częstość alarmu", "Źr
   "Założenia i niepewność", "Postępowanie z ryzykiem", "Monitorowanie i przegląd")
 z6p20b_row <- function(n, text) list(n = n, lbl = z6p20b_lbl[[n]], text = text)
 z6p20b_cfg <- list(reports = list(
-  list(head = "Raport z oceny ryzyka · ciśnienie w instalacji chłodniczej",
+  list(head = "Raport z oceny ryzyka: ciśnienie w instalacji chłodniczej",
     rows = list(
       z6p20b_row(1, "Próg ostrzegawczy zaworu bezpieczeństwa: 58 bar."),
       z6p20b_row(2, "Średnie ciśnienie w tym tygodniu 56 bar, zapas 2 bar: instalacja w normie, ryzyko przekroczeń pomijalne."),
@@ -85,7 +85,7 @@ z6p20b_cfg <- list(reports = list(
     hint = "Szukaj wiersza, który wyciąga wniosek z samych dwóch liczb.",
     diag = "Średnia i próg nie wystarczą; bez rozrzutu nie wiadomo, jak często odczyty przekraczają próg.",
     fix = "Przy σ = 2 bar próg leży jedno odchylenie nad średnią: około 159 na 1000 odczytów przekracza 58 bar."),
-  list(head = "Raport z oceny ryzyka · czujnik drgań wentylatora",
+  list(head = "Raport z oceny ryzyka: czujnik drgań wentylatora",
     rows = list(
       z6p20b_row(1, "Czujnik zapisuje drgania co 30 minut, 16 razy na zmianę."),
       z6p20b_row(2, "Ponad progiem alarmowym leży 5% odczytów."),
@@ -94,7 +94,7 @@ z6p20b_cfg <- list(reports = list(
     hint = "Który wiersz zmienia jednostkę obserwacji?",
     diag = "Odsetek odczytów to nie odsetek zmian; zmiana ma alarm, gdy przekroczy choć jeden z 16 odczytów.",
     fix = "Przy niezależnych odczytach alarm pojawi się w około 1 − 0.95¹⁶ ≈ 56% zmian; przy skorelowanych rzadziej."),
-  list(head = "Raport z oceny ryzyka · regały w chłodni",
+  list(head = "Raport z oceny ryzyka: regały w chłodni",
     rows = list(
       z6p20b_row(2, "Po zmianie instrukcji „za ciężkich” palet jest trzy razy mniej."),
       z6p20b_row(6, "Podnieśliśmy dopuszczalne obciążenie miejsca paletowego z 1000 do 1100 kg, więc regały są bezpieczniejsze."),
@@ -103,7 +103,7 @@ z6p20b_cfg <- list(reports = list(
     hint = "Co fizycznie zmieniło się w regale?",
     diag = "Zmieniono definicję „za ciężkiej” palety, nie nośność regału: ubyło przekroczeń w raporcie, nie w magazynie.",
     fix = "Nowy limit jest uprawniony tylko po ocenie nośności regału; bez niej ryzyko przeciążenia zostaje takie jak przedtem."),
-  list(head = "Raport z oceny ryzyka · dach magazynu przed zimą",
+  list(head = "Raport z oceny ryzyka: dach magazynu przed zimą",
     rows = list(
       z6p20b_row(2, "Krzywe obciążenia śniegiem i nośności nakładają się na polu 0.044, więc ryzyko zawalenia wynosi około 4% na zimę."),
       z6p20b_row(5, "Obciążenie śniegiem w najgorszym dniu zimy N(1.2, 0.4) kN/m²; nośność dachu N(2.5, 0.25) kN/m²; zmienne niezależne."),
@@ -112,7 +112,7 @@ z6p20b_cfg <- list(reports = list(
     hint = "Który wiersz liczy ryzyko z rysunku zamiast z par L i S?",
     diag = "Pole nakładania gęstości nie jest prawdopodobieństwem awarii; tu zawyża ryzyko piętnastokrotnie.",
     fix = "Ryzyko to P(L > S) = Φ(−2.76) ≈ 0.003, czyli około 3 zimy na 1000."),
-  list(head = "Raport z oceny ryzyka · czas dojazdu dostawcy",
+  list(head = "Raport z oceny ryzyka: czas dojazdu dostawcy",
     rows = list(
       z6p20b_row(2, "Dojazd dłuższy niż 45 min zdarza się 6 razy na 1000 dostaw."),
       z6p20b_row(5, "Model standardowy: czas dojazdu N(30, 6) min, oszacowany z 500 dostaw."),

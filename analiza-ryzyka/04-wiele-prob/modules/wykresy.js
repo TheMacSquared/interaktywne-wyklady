@@ -320,8 +320,8 @@
   figures.p4_closing = function (v, P) {
     var ks = range(0, 8), br = [
       { x0: -0.4, x1: 0.4, y: 0.49, t: "P(X = 0) = 0.133" },
-      { x0: 0.6, x1: 8.4, y: 0.37, t: "P(X ≥ 1) = 0.867 · co najmniej jedna" },
-      { x0: -0.4, x1: 2.4, y: 0.43, t: "P(X ≤ 2) = 0.677 · przyjęcie w planie (100, 2)" },
+      { x0: 0.6, x1: 8.4, y: 0.37, t: "P(X ≥ 1) = 0.867 (co najmniej jedna)" },
+      { x0: -0.4, x1: 2.4, y: 0.43, t: "P(X ≤ 2) = 0.677 (przyjęcie w planie (100, 2))" },
       { x0: 2.6, x1: 8.4, y: 0.31, t: "P(X ≥ 3) = 0.323" }];
     var segs = [];
     br.forEach(function (b) {

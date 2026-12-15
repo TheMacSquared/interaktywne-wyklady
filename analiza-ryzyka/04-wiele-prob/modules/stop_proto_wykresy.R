@@ -189,7 +189,7 @@ p4_examples_axis_svg <- function(d = p4_examples) {
     sprintf(paste0('<line x1="%g" x2="%g" y1="%g" y2="%g" stroke="var(--upwr-rule)" stroke-dasharray="3 3"/>',
       '<circle class="p4p-bad" cx="%g" cy="%g" r="8"/>',
       '<text class="p4p-num" x="%g" y="%g" text-anchor="middle">%s: %.3f</text>',
-      '<text class="p4p-tick" x="%g" y="%g">n = %s · p = %s</text>'),
+      '<text class="p4p-tick" x="%g" y="%g">n = %s, p = %s</text>'),
       x(d$risk[i]), x(d$risk[i]), y + 22, ax, x(d$risk[i]), ax,
       x(d$risk[i]), y, d$name[i], d$risk[i],
       x(d$risk[i]), y + 16, format(d$n[i], big.mark = " "), format(d$p[i], scientific = FALSE))
@@ -203,7 +203,7 @@ p4_example_card <- function(e) {
   tags$div(class = "p4p-card",
     tags$h4(e$name),
     tags$p(e$situation),
-    tags$p(class = "p4p-calc", sprintf("n = %s · p = %s", format(e$n, big.mark = " "), format(e$p, scientific = FALSE))),
+    tags$p(class = "p4p-calc", sprintf("n = %s, p = %s", format(e$n, big.mark = " "), format(e$p, scientific = FALSE))),
     tags$p(class = "p4p-calc", sprintf("P(X ≥ 1) = 1 - %s%s ≈ %.3f", format(1 - e$p, scientific = FALSE),
       chartr("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹", format(e$n, big.mark = "")), e$risk)),
     tags$p(class = "p4p-verdict", e$decision)

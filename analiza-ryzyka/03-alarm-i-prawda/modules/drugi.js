@@ -59,10 +59,10 @@
     var s = svg("svg", { viewBox: "0 0 " + VW + " " + VH, class: "lc-dt-svg", "aria-hidden": "true" });
 
     // Etykiety stosów: lewe (po pierwszym alarmie) i prawe (po dwóch).
-    var lT = svg("text", { x: LX, y: TY - 12, class: "lc-dt-pile is-true is-left" }, s, "🚨 prawdziwe · " + fmt(cfg.tp1));
-    var lF = svg("text", { x: LX, y: FY - 12, class: "lc-dt-pile is-false is-left" }, s, "🚨 fałszywe · " + fmt(cfg.fp1));
-    svg("text", { x: RX, y: TY - 12, class: "lc-dt-pile is-true is-right" }, s, "🚨🚨 prawdziwe · " + fmt(cfg.tp2));
-    svg("text", { x: RX, y: FY - 12, class: "lc-dt-pile is-false is-right" }, s, "🚨🚨 fałszywe · " + fmt(cfg.fp2));
+    var lT = svg("text", { x: LX, y: TY - 12, class: "lc-dt-pile is-true is-left" }, s, "🚨 prawdziwe: " + fmt(cfg.tp1));
+    var lF = svg("text", { x: LX, y: FY - 12, class: "lc-dt-pile is-false is-left" }, s, "🚨 fałszywe: " + fmt(cfg.fp1));
+    svg("text", { x: RX, y: TY - 12, class: "lc-dt-pile is-true is-right" }, s, "🚨🚨 prawdziwe: " + fmt(cfg.tp2));
+    svg("text", { x: RX, y: FY - 12, class: "lc-dt-pile is-false is-right" }, s, "🚨🚨 fałszywe: " + fmt(cfg.fp2));
 
     // Sito: drugi czujnik w ramie z kratką, przepustowość przy każdym stosie.
     var sieve = svg("g", { class: "lc-dt-sieve" }, s);

@@ -114,10 +114,10 @@ z6p21_card <- function(rows, version, head, sign = NULL, nums = seq_along(rows))
     # Komentarz dydaktyczny osobno od zdań raportu: przypisy pod kartą (tylko w poprawce).
     if (version == "fix") tags$div(class = "z6p21-notes",
       lapply(seq_along(rows), function(i) tags$p(
-        tags$span(class = "z6p21-mark", paste0(nums[[i]], " · ", rows[[i]]$lbl)), " ", risk_subscripts(rows[[i]]$note)))))
+        tags$span(class = "z6p21-mark", paste0(nums[[i]], ". ", rows[[i]]$lbl)), " ", risk_subscripts(rows[[i]]$note)))))
 }
 
-z6p21_head <- "Raport z oceny ryzyka · wentylator 2 · maj"
+z6p21_head <- "Raport z oceny ryzyka: wentylator 2, maj"
 
 # ---- Otwarcie (rozdz. 1) --------------------------------------------------------
 z6p_21_ui <- z6p_panel("P21", "scena", "Raport o ryzyku przegrzania łożyska: wersja wyjściowa", proto = FALSE, z6p_css, z6p16a_css, z6p21_css,
@@ -140,12 +140,12 @@ z6p_21_fix <- function(ch) {
     z6p_css, z6p16a_css, z6p21_css,
     tags$div(class = "z6p16a",
       z6p21_card(z6p21_rows[idx], "fix", nums = idx,
-        paste0(z6p21_head, " · ", if (length(idx) > 1) "wiersze " else "wiersz ",
+        paste0(z6p21_head, "; ", if (length(idx) > 1) "wiersze " else "wiersz ",
           paste(tolower(vapply(z6p21_rows[idx], `[[`, "", "lbl")), collapse = " i ")))))
 }
 
 # ---- Lina dźwigu (rozdz. 6) -------------------------------------------------------
-z6p21_lina_head <- "Raport z oceny ryzyka · lina dźwigu w magazynie"
+z6p21_lina_head <- "Raport z oceny ryzyka: lina dźwigu w magazynie"
 
 z6p_21_lina_ui <- z6p_panel("P21-6a", "scena", "Model obciążenie–wytrzymałość: raport o linie dźwigu", width_mode = "text", proto = FALSE,
   z6p_css, z6p16a_css, z6p21_css,

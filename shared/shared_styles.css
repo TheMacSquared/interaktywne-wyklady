@@ -3003,7 +3003,8 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-ku
   /* Panel: przycisk na górnej krawędzi, naprzeciw plakietki. */
   [data-lc-focusable="panel"] > .lc-focus-btn { top: -12px; right: 16px; }
   /* Notka i wzór: przycisk w rogu, widoczny przy najechaniu i z klawiatury. */
-  [data-lc-focusable="text"] > .lc-focus-btn { top: -4px; right: -4px; opacity: 0; }
+  /* right: 0, nie ujemny: przycisk wystający poza .lc-formula-box (overflow-x: auto) włączał zbędny pasek przewijania. */
+  [data-lc-focusable="text"] > .lc-focus-btn { top: -4px; right: 0; opacity: 0; }
   [data-lc-focusable="text"]:hover > .lc-focus-btn,
   [data-lc-focusable="text"] > .lc-focus-btn:focus-visible { opacity: 1; }
   [data-lc-focusable="text"]:not(.lc-focus-on) { cursor: zoom-in; }

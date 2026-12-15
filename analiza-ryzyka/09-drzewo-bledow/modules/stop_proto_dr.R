@@ -7,12 +7,10 @@
 #   f9p_7_ui   — P7  pojęcie: schemat blokowy i drzewo błędów tego samego systemu
 #   f9p_8_ui   — P8  pojęcie (kadry): rachunek od liści do korzenia i skala 10 000
 #   f9p_11a_ui — P11A galeria: przekroje w przełączniku
-#   f9p_11b_ui — P11B galeria: dwa minimalne przekroje obok siebie
-#   f9p_13_ui  — P13 pojęcie (kadry): dwa kanały detekcji, jedno zasilanie
+#   f9p_13_ui  — P13 pojęcie (kadry): dwa wentylatory, jedna rozdzielnica (system z wykładu 08)
 #   f9p_15_ui  — P15 pojęcie: dwa światy jednego liścia (istotność Birnbauma)
 #   f9p_17_ui  — P17 przypadek brzegowy (kadry): zapomniany zawór
 #   f9p_19a_ui — P19A domknięcie: jedno drzewo, pięć warstw
-#   f9p_19b_ui — P19B domknięcie: karta z pięcioma wierszami
 # Wymaga: stop_proto_common.R (f9p_*), R/risk_math.R, R/bananpol.R.
 
 # ============================================================================
@@ -26,7 +24,7 @@ f9p3_outside <- f9p_svg(230, 300, "Poza granicą systemu: zachowanie ludzi, dost
   paste(sprintf('<rect class="f9p-paper" x="28" y="%d" width="174" height="52" rx="5"/><text class="f9p-subtle" x="115" y="%d" font-size="14" text-anchor="middle">%s</text>',
     c(56, 130, 204), c(56, 130, 204) + 31, c("zachowanie ludzi", "dostęp straży", "rozmieszczenie towaru")), collapse = ""))
 
-f9p_3_ui <- f9p_tree_ui("P3", "pojęcie", "Trzy piętra drzewa", list(
+f9p_3_ui <- f9p_tree_ui("P3", "pojęcie", "Zdarzenie szczytowe, pośrednie i bazowe", list(
   f9p_frame("Szczyt", "Na szczycie stoi jeden niepożądany stan: nieopanowany pożar magazynu w ciągu roku.",
     f9p_view(hide = c("I", "M", "D", "S")), read = "zdarzenie szczytowe (TOP)"),
   f9p_frame("Mechanizm", "Piętro niżej: co musiało się stać? Zapłon oraz zawiedzione zabezpieczenia. „Zabezpieczenia zawiodły” to zdarzenie pośrednie, wynik bramki.",
@@ -41,36 +39,144 @@ f9p_3_ui <- f9p_tree_ui("P3", "pojęcie", "Trzy piętra drzewa", list(
 # P8 — LICZBY WCHODZĄ OD DOŁU
 # ============================================================================
 
-# Siatka 100 × 100 magazyno-lat: n_init kratek z inicjacją, z nich n_top nieopanowanych.
+# Siatka 100 × 100 magazyno-lat: n_init kratek z zapłonem, z nich n_top nieopanowanych.
 # Zaznaczone kratki stoją w lewym górnym rogu w bloku o szerokości 10 kratek.
 f9p_grid_svg <- function(n_init, n_top, cell = 3, aria = NULL) {
   side <- 100 * cell
   idx <- seq_len(n_init) - 1L
   rects <- function(i, cls) if (!length(i)) "" else paste(sprintf('<rect class="%s" x="%g" y="%g" width="%g" height="%g"/>',
     cls, (i %% 10) * cell + 1, (i %/% 10) * cell + 1, cell, cell), collapse = "")
-  f9p_svg(side + 2, side + 2, aria %||% sprintf("Siatka 10 000 magazyno-lat: %d z inicjacją, %d z nieopanowanym pożarem.", n_init, n_top),
+  f9p_svg(side + 2, side + 2, aria %||% sprintf("Siatka 10 000 magazyno-lat: %d z zapłonem, %d z nieopanowanym pożarem.", n_init, n_top),
     sprintf('<rect class="f9p-grid-bg" x="1" y="1" width="%d" height="%d"/>', side, side),
     paste(sprintf('<path class="f9p-grid-line" d="M%g,1 V%d M1,%g H%d"/>', 1 + (1:9) * 10 * cell, side + 1, 1 + (1:9) * 10 * cell, side + 1), collapse = ""),
     rects(idx[idx >= n_top], "f9p-grid-init"), rects(idx[idx < n_top], "f9p-grid-top"))
 }
+# Przybliżenie: siatka 10 000 w miniaturze z ramką wokół kratek z zapłonem,
+# obok te same kratki powiększone (10 × 5), nieopanowane wyróżnione.
+f9p_zoom_svg <- function(n_init = 50, n_top = 6) {
+  mc <- 1.8; mx <- 1; my <- 34; ms <- 100 * mc
+  zc <- 26; zx <- 250; zy <- 34; zcols <- 10; zrows <- ceiling(n_init / zcols)
+  i <- seq_len(n_init) - 1L
+  mini <- paste0(
+    sprintf('<rect class="f9p-grid-bg" x="%g" y="%g" width="%g" height="%g"/>', mx, my, ms, ms),
+    paste(sprintf('<rect class="%s" x="%g" y="%g" width="%g" height="%g"/>', ifelse(i < n_top, "f9p-grid-top", "f9p-grid-init"),
+      mx + (i %% 10) * mc, my + (i %/% 10) * mc, mc, mc), collapse = ""))
+  bx <- mx - 2; by <- my - 2; bw <- 10 * mc + 4; bh <- zrows * mc + 4
+  box <- sprintf('<rect class="f9p-zoom-box" x="%g" y="%g" width="%g" height="%g"/>', bx, by, bw, bh)
+  zw <- zcols * zc; zh <- zrows * zc
+  links <- sprintf('<path class="f9p-zoom-link" d="M%g,%g L%g,%g M%g,%g L%g,%g"/>',
+    bx + bw, by, zx, zy, bx + bw, by + bh, zx, zy + zh)
+  big <- paste(sprintf('<rect class="%s" x="%g" y="%g" width="%g" height="%g" rx="2"/>', ifelse(i < n_top, "f9p-grid-top", "f9p-grid-init"),
+    zx + (i %% zcols) * zc + 1.5, zy + (i %/% zcols) * zc + 1.5, zc - 3, zc - 3), collapse = "")
+  frame <- sprintf('<rect class="f9p-zoom-box" x="%g" y="%g" width="%g" height="%g"/>', zx - 2, zy - 2, zw + 4, zh + 4)
+  ly <- zy + zh + 30
+  legend <- paste0(
+    sprintf('<rect class="f9p-grid-top" x="%g" y="%g" width="14" height="14" rx="2"/><text class="f9p-zoom-lab f9p-mono" x="%g" y="%g">nieopanowany pożar: %d</text>', zx, ly - 11, zx + 22, ly, n_top),
+    sprintf('<rect class="f9p-grid-init" x="%g" y="%g" width="14" height="14" rx="2"/><text class="f9p-zoom-lab f9p-mono" x="%g" y="%g">zapłon opanowany: %d</text>', zx, ly + 13, zx + 22, ly + 24, n_init - n_top))
+  heads <- paste0(
+    sprintf('<text class="f9p-zoom-head" x="%g" y="20" text-anchor="middle">10 000 magazyno-lat</text>', mx + ms / 2),
+    sprintf('<text class="f9p-zoom-head" x="%g" y="20" text-anchor="middle">%d magazyno-lat z zapłonem</text>', zx + zw / 2, n_init))
+  f9p_svg(zx + zw + 4, max(my + ms + 4, ly + 34),
+    sprintf("Przybliżenie siatki 10 000 magazyno-lat: %d kratek z zapłonem, z nich %d z nieopanowanym pożarem i %d z pożarem opanowanym.", n_init, n_top, n_init - n_top),
+    heads, mini, box, links, frame, big, legend)
+}
 f9p_grid_css <- tags$style(HTML("
+  .f9p-zoom-box { fill: none; stroke: var(--upwr-ink); stroke-width: 1.2; }
+  .f9p-zoom-link { fill: none; stroke: var(--upwr-ink-subtle); stroke-width: 1; stroke-dasharray: 4 3; }
+  .f9p-zoom-head { font-size: 14px; font-weight: 600; }
+  .f9p-zoom-lab { font-size: 13px; font-family: var(--upwr-mono) !important; }
   .f9p-grid-bg { fill: var(--upwr-surface-sunken); stroke: var(--upwr-rule); stroke-width: 1; }
   .f9p-grid-line { stroke: var(--upwr-rule); stroke-width: .6; fill: none; }
   .f9p-grid-init { fill: var(--upwr-cat-kurkuma); }
   .f9p-grid-top { fill: var(--upwr-accent); }
 "))
 
-f9p_8_ui <- tagList(f9p_grid_css, f9p_tree_ui("P8", "pojęcie", "Liczby wchodzą od dołu", list(
+f9p_8_ui <- tagList(f9p_grid_css, f9p_tree_ui("P8", "pojęcie", "Obliczanie P(TOP) od liści do szczytu", list(
   f9p_frame("Liście", "Struktura jest gotowa, więc liczby wchodzą od dołu: każdy liść dostaje swoje prawdopodobieństwo.",
-    f9p_view(p = f9p_p_bananpol), read = "P(I) = 0.005 · d = 0.05 · s = 0.08"),
-  f9p_frame("Bramka OR", "Najniższa bramka zamienia się w jedną liczbę: bariery zawodzą przy inicjacji, gdy zawiedzie co najmniej jedna.",
+    f9p_view(p = f9p_p_bananpol), read = "P(I) = 0.005;  P(D | I) = 0.05;  P(S | I) = 0.08"),
+  f9p_frame("Bramka OR", "Najniższa bramka zamienia się w jedną liczbę: bariery zawodzą przy zapłonie, gdy zawiedzie co najmniej jedna.",
     f9p_view(p = f9p_p_bananpol, mark = "M", values = c(M = "0.126")), read = "1 − 0.95 · 0.92 = 0.126"),
-  f9p_frame("Bramka AND", "Wynik bramki OR jest wejściem bramki AND piętro wyżej, razem z inicjacją.",
+  f9p_frame("Bramka AND", "Wynik bramki OR jest wejściem bramki AND piętro wyżej, razem z zapłonem.",
     f9p_view(p = f9p_p_bananpol, mark = "TOP", values = c(M = "0.126", TOP = "0.00063")), read = "0.005 · 0.126 = 0.00063"),
-  f9p_frame("Skala", "Kratka to jeden magazyno-rok. Inicjacja zdarza się w 50 z 10 000, a bariery zawodzą w 12.6% z nich.",
+  f9p_frame("Skala", "Kratka to jeden magazyno-rok. Zapłon zdarza się w 50 z 10 000, a bariery zawodzą w 12.6% z nich.",
     f9p_view(p = f9p_p_bananpol, values = c(M = "0.126", TOP = "0.00063"), grow = 2),
-    f9p_view(svg = f9p_grid_svg(50, 6), title = "10 000 magazyno-lat", note = "50 z inicjacją · około 6 nieopanowanych"),
-    read = "50 · 0.126 = 6.3 na 10 000 magazyno-lat")
+    f9p_view(svg = f9p_grid_svg(50, 6), title = "10 000 magazyno-lat", note = "50 z zapłonem, około 6 nieopanowanych"),
+    read = "50 · 0.126 = 6.3 na 10 000 magazyno-lat"),
+  f9p_frame("Przybliżenie", "Te same 10 000 kratek, ale powiększone tylko te z zapłonem. Wśród 50 magazyno-lat z ogniem bariery zawodzą w około 6, w pozostałych 44 pożar zostaje opanowany.",
+    f9p_view(svg = f9p_zoom_svg(50, 6)),
+    read = "50 z zapłonem: 6 nieopanowanych, 44 opanowanych")
+)))
+
+# ============================================================================
+# P20 — ILE SKŁADNIKÓW MA P(TOP)? (trzy drzewa i ich wzory włączeń i wyłączeń)
+# ============================================================================
+
+f9p_tree_dwa_zaplony <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
+  f9p_gate("Z", c("Zapłon"), "or",
+    f9p_leaf("I1", c("Zwarcie", "w instalacji"), sym = "I₁"),
+    f9p_leaf("I2", c("Iskra przy", "ładowaniu wózka"), sym = "I₂"), short = "I₁ ∪ I₂"),
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_leaf("D", c("Czujka", "milczy")),
+    f9p_leaf("S", c("Instalacja", "nie gasi")), short = "D ∪ S"))
+
+f9p_tree_trzy_zaplony <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
+  f9p_gate("Z", c("Zapłon"), "or",
+    f9p_leaf("I1", c("Zwarcie", "w instalacji"), sym = "I₁"),
+    f9p_leaf("I2", c("Iskra przy", "ładowaniu wózka"), sym = "I₂"),
+    f9p_leaf("I3", c("Prace", "spawalnicze"), sym = "I₃"), short = "I₁ ∪ I₂ ∪ I₃"),
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_leaf("D", c("Czujka", "milczy")),
+    f9p_leaf("T", c("Sygnał", "nie dociera")),
+    f9p_leaf("S", c("Instalacja", "nie gasi")), short = "D ∪ T ∪ S"))
+
+# Wzór jako rysunek: wiersze (tekst, liczba składników w wierszu).
+f9p_formula_svg <- function(rows, aria, w = 640, lh = 34) {
+  h <- length(rows) * lh + 10
+  txt <- vapply(seq_along(rows), function(i) {
+    r <- rows[[i]]; y <- i * lh
+    paste0(sprintf('<text class="f9p-fx" x="%d" y="%d">%s</text>', if (i == 1) 0 else 96, y, htmltools::htmlEscape(r[1])),
+      if (length(r) > 1) sprintf('<text class="f9p-fx-n f9p-mono" x="%d" y="%d" text-anchor="end">%s</text>', w, y, r[2]) else "")
+  }, "")
+  f9p_svg(w, h, aria, txt)
+}
+f9p_fx_css <- tags$style(HTML("
+  .f9p-fx { font-family: 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif !important; font-size: 21px; font-style: italic; }
+  .f9p-fx-n { font-size: 14px; fill: var(--upwr-ink-subtle) !important; }
+  [data-proto=P20] .f9p-cell { flex-basis: 100%; }
+"))
+
+f9p20_fx1 <- f9p_formula_svg(list(
+  c("P(TOP) = P(K₁) + P(K₂)", "2"),
+  c("− P(K₁ ∩ K₂)", "1")), "Wzór: P(TOP) równa się P(K1) plus P(K2) minus P(K1 i K2); 3 składniki.")
+f9p20_fx2 <- f9p_formula_svg(list(
+  c("P(TOP) = P(K₁) + P(K₂) + P(K₃) + P(K₄)", "4"),
+  c("− P(K₁ ∩ K₂) − P(K₁ ∩ K₃) − P(K₁ ∩ K₄)", ""),
+  c("− P(K₂ ∩ K₃) − P(K₂ ∩ K₄) − P(K₃ ∩ K₄)", "6"),
+  c("+ P(K₁ ∩ K₂ ∩ K₃) + P(K₁ ∩ K₂ ∩ K₄)", ""),
+  c("+ P(K₁ ∩ K₃ ∩ K₄) + P(K₂ ∩ K₃ ∩ K₄)", "4"),
+  c("− P(K₁ ∩ K₂ ∩ K₃ ∩ K₄)", "1")), "Wzór włączeń i wyłączeń dla czterech przekrojów: 15 składników.")
+f9p20_fx3 <- f9p_formula_svg(list(
+  c("P(TOP) = P(K₁) + P(K₂) + … + P(K₉)", "9"),
+  c("− P(K₁ ∩ K₂) − P(K₁ ∩ K₃) − … − P(K₈ ∩ K₉)", "36"),
+  c("+ P(K₁ ∩ K₂ ∩ K₃) + … + P(K₇ ∩ K₈ ∩ K₉)", "84"),
+  c("− … (części wspólne czwórek)", "126"),
+  c("+ … (części wspólne piątek)", "126"),
+  c("− … (szóstek)", "84"),
+  c("+ … (siódemek)", "36"),
+  c("− … (ósemek)", "9"),
+  c("+ P(K₁ ∩ K₂ ∩ … ∩ K₉)", "1")), "Wzór włączeń i wyłączeń dla dziewięciu przekrojów: 511 składników, pokazane tylko początki wierszy.")
+
+f9p_20_ui <- tagList(f9p_fx_css, f9p_tree_ui("P20", "przypadek", "Liczba składników wzoru włączeń i wyłączeń",
+  trees = list(main = f9p_tree_bananpol, mid = f9p_tree_dwa_zaplony, big = f9p_tree_trzy_zaplony), list(
+  f9p_frame("Drzewo Bananpolu", "Dwa przekroje, oba z zapłonem. Wzór ma trzy składniki: oba przekroje i ich część wspólną. Liczba po prawej mówi, ile składników ma wiersz.",
+    f9p_view(p = f9p_p_bananpol), f9p_view(svg = f9p20_fx1),
+    read = "K₁ = {I, D}; K₂ = {I, S}; 3 składniki"),
+  f9p_frame("Dwa źródła zapłonu", "Drugie źródło zapłonu podwaja liczbę przekrojów, bo każde źródło łączy się z każdą barierą. Wzór potrzebuje części wspólnej każdej pary, każdej trójki i całej czwórki.",
+    f9p_view(tree = "mid", p = c(I1 = "0.005", I2 = "0.003", D = "0.05", S = "0.08")), f9p_view(svg = f9p20_fx2),
+    read = "K₁ = {I₁, D}; K₂ = {I₁, S}; K₃ = {I₂, D}; K₄ = {I₂, S}; 15 składników"),
+  f9p_frame("Trzy źródła, trzy bariery", "Trzecie źródło (prace spawalnicze) i trzecie ogniwo ochrony (sygnał z czujki do instalacji) dają 3 · 3 = 9 przekrojów. Z każdego wiersza wzoru widać tylko początek.",
+    f9p_view(tree = "big", p = c(I1 = "0.005", I2 = "0.003", I3 = "0.002", D = "0.05", T = "0.02", S = "0.08")), f9p_view(svg = f9p20_fx3),
+    read = "9 przekrojów; 511 składników")
 )))
 
 # ============================================================================
@@ -81,19 +187,19 @@ f9p6_sets <- list(character(0), "D", "S", c("D", "S"), "I", c("I", "D"), c("I", 
 f9p6_name <- function(s) if (!length(s)) "∅" else paste0("{", paste(s, collapse = ", "), "}")
 f9p6_hit <- function(s) "I" %in% s && any(c("D", "S") %in% s)
 
-f9p_6b_ui <- f9p_tree_ui("P6B", "galeria", "Osiem kombinacji, trzy zapalają szczyt", nav = "none", list(
+f9p_6b_ui <- f9p_tree_ui("P6B", "galeria", "Kombinacje stanów, w których zachodzi TOP", nav = "none", list(
   list(name = "Osiem kombinacji", panels = lapply(f9p6_sets, function(s)
       f9p_view(title = f9p6_name(s), lit = s, mini = TRUE, hit = f9p6_hit(s))),
     body = as.character(f9p_frame_body(list(
-      text = "Każde drzewko to jedna kombinacja liści (I po lewej, D i S pod bramką OR). Szczyt zapala się w trzech z ośmiu i w każdej z nich zachodzi inicjacja.",
-      read = "TOP aktywne: {I, D} · {I, S} · {I, D, S}"))))
+      text = "Każde drzewko to jedna kombinacja liści (I po lewej, D i S pod bramką OR). Szczyt zapala się w trzech z ośmiu i w każdej z nich zachodzi zapłon.",
+      read = "pożar (TOP) przy: {I, D};  {I, S};  {I, D, S}"))))
 ))
 
 # ============================================================================
 # P7 — SCHEMAT BLOKOWY I DRZEWO BŁĘDÓW
 # ============================================================================
 
-# Schemat blokowy dwóch elementów: szeregowy albo równoległy (język sukcesu, wykład 08).
+# Schemat blokowy dwóch wentylatorów z wykładu 08: szeregowy albo równoległy (język sukcesu).
 f9p7_rbd <- function(type) {
   box <- function(x, y, name, r) paste0(
     sprintf('<rect class="f9p-paper" x="%g" y="%g" width="130" height="54" rx="5"/>', x, y),
@@ -101,85 +207,102 @@ f9p7_rbd <- function(type) {
     sprintf('<text class="f9p-mono f9p-ok" x="%g" y="%g" font-size="13" text-anchor="middle">działa: %s</text>', x + 65, y + 42, r))
   ends <- '<circle class="f9p-dot" cx="14" cy="110" r="5"/><circle class="f9p-dot" cx="406" cy="110" r="5"/>'
   if (type == "series") {
-    f9p_svg(420, 220, "Schemat blokowy: detekcja i tłumienie w szeregu.",
-      '<path class="f9p-line" d="M14,110 H406"/>', ends, box(55, 83, "Detekcja", "0.95"), box(235, 83, "Tłumienie", "0.92"))
+    f9p_svg(420, 220, "Schemat blokowy: wentylatory A i B w szeregu.",
+      '<path class="f9p-line" d="M14,110 H406"/>', ends, box(55, 83, "Wentylator A", "0.92"), box(235, 83, "Wentylator B", "0.95"))
   } else {
-    f9p_svg(420, 220, "Schemat blokowy: dwie samodzielne bariery równolegle.",
+    f9p_svg(420, 220, "Schemat blokowy: wentylatory A i B równolegle.",
       '<path class="f9p-line" d="M14,110 H70 M70,50 V170 M70,50 H350 M70,170 H350 M350,50 V170 M350,110 H406"/>', ends,
-      box(145, 23, "Bariera 1", "0.95"), box(145, 143, "Bariera 2", "0.92"))
+      box(145, 23, "Wentylator A", "0.92"), box(145, 143, "Wentylator B", "0.95"))
   }
 }
 f9p7_css <- tags$style(HTML(".f9p-dot { fill: var(--upwr-ink-soft); }"))
-f9p7_tree <- function(gate) f9p_gate("M", c("Ochrona zawodzi", "przy inicjacji"), gate,
-  f9p_leaf("D", c("Pierwsza", "zawodzi")), f9p_leaf("S", c("Druga", "zawodzi")))
+f9p7_tree <- function(gate) f9p_gate("M", c("Chłodzenie", "zawodzi"), gate,
+  f9p_leaf("A", c("Wentylator A", "zawodzi")), f9p_leaf("B", c("Wentylator B", "zawodzi")))
+f9p7_p <- c(A = "0.08", B = "0.05")
 
-f9p_7_ui <- tagList(f9p7_css, f9p_tree_ui("P7", "pojęcie", "Ten sam system w dwóch językach", nav = "seg", seg_label = "Architektura",
+f9p_7_ui <- tagList(f9p7_css, f9p_tree_ui("P7", "pojęcie", "Schemat blokowy i drzewo błędów jednego systemu", nav = "seg", seg_label = "Architektura",
   trees = list(or = f9p7_tree("or"), and = f9p7_tree("and")), list(
-  f9p_frame("Obie funkcje wymagane", "Układ szeregowy działa, gdy działają oba elementy. Zawodzi, gdy zawiedzie którykolwiek: to bramka OR awarii.",
-    f9p_view(svg = f9p7_rbd("series"), title = "Schemat blokowy: kiedy działa", note = "R = 0.95 · 0.92 = 0.874"),
-    f9p_view(tree = "or", title = "Drzewo błędów: kiedy zawodzi", p = c(D = "0.05", S = "0.08"), values = c(M = "0.126"), note = "1 − 0.874 = 0.126"),
+  f9p_frame("Potrzebne oba wentylatory", "Układ szeregowy działa, gdy działają oba wentylatory. Zawodzi, gdy zawiedzie którykolwiek: to bramka OR awarii.",
+    f9p_view(svg = f9p7_rbd("series"), title = "Schemat blokowy: kiedy działa", note = "R = 0.92 · 0.95 = 0.874"),
+    f9p_view(tree = "or", title = "Drzewo błędów: kiedy zawodzi", p = f9p7_p, values = c(M = "0.126"), note = "1 − 0.874 = 0.126"),
     read = "szereg ↔ OR awarii: 0.126"),
-  f9p_frame("Dwie samodzielne bariery", "Układ równoległy działa, gdy działa choć jedna gałąź. Zawodzi dopiero, gdy zawiodą obie: to bramka AND awarii.",
-    f9p_view(svg = f9p7_rbd("parallel"), title = "Schemat blokowy: kiedy działa", note = "R = 1 − 0.05 · 0.08 = 0.996"),
-    f9p_view(tree = "and", title = "Drzewo błędów: kiedy zawodzi", p = c(D = "0.05", S = "0.08"), values = c(M = "0.004"), note = "0.05 · 0.08 = 0.004"),
+  f9p_frame("Wystarczy jeden wentylator", "Układ równoległy działa, gdy działa choć jeden wentylator. Zawodzi dopiero, gdy zawiodą oba: to bramka AND awarii.",
+    f9p_view(svg = f9p7_rbd("parallel"), title = "Schemat blokowy: kiedy działa", note = "R = 1 − 0.08 · 0.05 = 0.996"),
+    f9p_view(tree = "and", title = "Drzewo błędów: kiedy zawodzi", p = f9p7_p, values = c(M = "0.004"), note = "0.08 · 0.05 = 0.004"),
     read = "równoległy ↔ AND awarii: 0.004")
 )))
 
 # ============================================================================
-# P11A, P11B — PRZEKRÓJ JAKO ZAPALONA ŚCIEŻKA
+# P11A — PRZEKRÓJ JAKO ZAPALONA ŚCIEŻKA
 # ============================================================================
 
-f9p_11a_ui <- f9p_tree_ui("P11A", "galeria", "Najkrótsze drogi do szczytu", nav = "seg", seg_label = "Zbiór liści", list(
-  f9p_frame("{I, D}", "Inicjacja i brak detekcji wystarczają, żeby zapalić szczyt. Zgaś którykolwiek z tych liści, a szczyt gaśnie: przekrój jest minimalny.",
+f9p_11a_ui <- f9p_tree_ui("P11A", "galeria", "Minimalne przekroje drzewa Bananpolu", nav = "seg", seg_label = "Zbiór liści", list(
+  f9p_frame("{I, D}", "Zapłon i milcząca czujka wystarczają, żeby zapalić szczyt. Zgaś którykolwiek z tych liści, a szczyt gaśnie: przekrój jest minimalny.",
     f9p_view(lit = c("I", "D"), p = f9p_p_bananpol), read = "P(K₁) = 0.005 · 0.05 = 0.00025"),
-  f9p_frame("{I, S}", "Druga droga: inicjacja i brak tłumienia. Też minimalna, i też przechodzi przez inicjację.",
+  f9p_frame("{I, S}", "Druga droga: zapłon i instalacja, która nie gasi. Też minimalna, i też przechodzi przez zapłon.",
     f9p_view(lit = c("I", "S"), p = f9p_p_bananpol), read = "P(K₂) = 0.005 · 0.08 = 0.0004"),
   f9p_frame("{I, D, S}", "Trzy liście też zapalają szczyt, ale jeden jest zbędny: po zgaszeniu S albo D szczyt świeci dalej. To przekrój, lecz nie minimalny.",
     f9p_view(lit = c("I", "D", "S"), p = f9p_p_bananpol), read = "część wspólna K₁ ∩ K₂: 0.005 · 0.05 · 0.08 = 0.00002")
 ))
 
-f9p_11b_ui <- f9p_tree_ui("P11B", "galeria", "Dwa minimalne przekroje", nav = "none", list(
-  list(name = "Dwa przekroje", panels = list(
-      f9p_view(title = "K₁ = {I, D}", lit = c("I", "D"), p = f9p_p_bananpol, note = "0.005 · 0.05 = 0.00025", hit = TRUE),
-      f9p_view(title = "K₂ = {I, S}", lit = c("I", "S"), p = f9p_p_bananpol, note = "0.005 · 0.08 = 0.0004", hit = TRUE)),
-    body = as.character(f9p_frame_body(list(
-      text = "Dwie zapalone ścieżki, z których nie da się zgasić żadnego liścia. Obie przechodzą przez inicjację: jej usunięcie wyłącza oba scenariusze naraz.",
-      read = "0.00025 + 0.0004 − 0.00002 = 0.00063"))))
-))
-
 # ============================================================================
-# P13 — DWA KANAŁY DETEKCJI, JEDNO ZASILANIE (przykład 9.6)
+# P13 — DWA WENTYLATORY, JEDNA ROZDZIELNICA (przykład 9.6)
 # ============================================================================
 
-f9p13_naive <- f9p_gate("ND", c("Brak", "detekcji"), "and",
-  f9p_gate("K1", c("Kanał 1", "zawodzi"), "or", f9p_leaf("Z1", "Zasilanie", sym = "Z", ev = "Z"), f9p_leaf("B1", "Czujka 1", sym = "B₁")),
-  f9p_gate("K2", c("Kanał 2", "zawodzi"), "or", f9p_leaf("Z2", "Zasilanie", sym = "Z", ev = "Z"), f9p_leaf("B2", "Czujka 2", sym = "B₂")))
-f9p13_reduced <- f9p_gate("ND", c("Brak", "detekcji"), "or",
-  f9p_leaf("Z", "Zasilanie"),
-  f9p_gate("G", c("Obie czujki", "uszkodzone"), "and", f9p_leaf("B1", "Czujka 1", sym = "B₁"), f9p_leaf("B2", "Czujka 2", sym = "B₂")))
-f9p13_p <- c(Z = "0.02", B1 = "0.10", B2 = "0.10")
+# Chłodzenie dojrzewalni z wykładu 08: dwa wentylatory (R = 0.92 i 0.95), każdy sam
+# wystarcza, oba zasila jedna rozdzielnica (q = 0.01).
+f9p13_naive <- f9p_gate("ND", c("Chłodzenie", "zawodzi"), "and",
+  f9p_gate("K1", c("Tor A", "zawodzi"), "or", f9p_leaf("Z1", "Rozdzielnica", sym = "Z", ev = "Z"), f9p_leaf("A", "Wentylator A")),
+  f9p_gate("K2", c("Tor B", "zawodzi"), "or", f9p_leaf("Z2", "Rozdzielnica", sym = "Z", ev = "Z"), f9p_leaf("B", "Wentylator B")))
+f9p13_reduced <- f9p_gate("ND", c("Chłodzenie", "zawodzi"), "or",
+  f9p_leaf("Z", "Rozdzielnica"),
+  f9p_gate("G", c("Oba wentylatory", "zawodzą"), "and", f9p_leaf("A", "Wentylator A"), f9p_leaf("B", "Wentylator B")))
+f9p13_q <- 0.01; f9p13_a <- 0.08; f9p13_b <- 0.05
+f9p13_p <- c(Z = "0.01", A = "0.08", B = "0.05")
 # Liczby z przykładu 9.6 policzone, nie przepisane.
-f9p13_channel <- risk_gate_or(c(.02, .10))                  # 0.118
-f9p13_wrong <- f9p13_channel^2                              # 0.0139
-f9p13_right <- risk_gate_or(c(.02, risk_gate_and(c(.10, .10))))  # 0.0298
+f9p13_ka <- risk_gate_or(c(f9p13_q, f9p13_a))                # 0.0892
+f9p13_kb <- risk_gate_or(c(f9p13_q, f9p13_b))                # 0.0595
+f9p13_wrong <- f9p13_ka * f9p13_kb                           # 0.00531
+f9p13_right <- risk_gate_or(c(f9p13_q, risk_gate_and(c(f9p13_a, f9p13_b))))  # 0.01396
+f9p13_naive_vals <- c(K1 = f9p_num(f9p13_ka, 4), K2 = f9p_num(f9p13_kb, 4), ND = f9p_num(f9p13_wrong, 5))
 
-f9p_13_ui <- f9p_tree_ui("P13", "pojęcie", "Dwa kanały, jedno zasilanie",
+# Przypomnienie z wykładu 08: schemat blokowy (rozdzielnica szeregowo, wentylatory równolegle).
+f9p13_rbd <- local({
+  blk <- function(x, y, name, r) paste0(
+    sprintf('<rect class="f9p13-blk" x="%d" y="%d" width="150" height="52" rx="6"/>', x, y),
+    sprintf('<text x="%d" y="%d" text-anchor="middle" font-size="15" font-weight="600">%s</text>', x + 75, y + 22, name),
+    sprintf('<text class="f9p-mono" x="%d" y="%d" text-anchor="middle" font-size="14">R = %s</text>', x + 75, y + 42, r))
+  f9p_svg(620, 220, "Schemat blokowy z wykładu 08: rozdzielnica (R = 0.99) szeregowo przed dwoma równoległymi wentylatorami A (R = 0.92) i B (R = 0.95).",
+    '<path class="f9p13-wire" d="M4,110 H40 M190,110 H240 M240,51 V169 M240,51 H290 M240,169 H290 M440,51 H490 M440,169 H490 M490,51 V169 M490,110 H612"/>',
+    '<circle class="f9p13-dot" cx="240" cy="110" r="3.5"/><circle class="f9p13-dot" cx="490" cy="110" r="3.5"/>',
+    blk(40, 84, "Rozdzielnica", "0.99"), blk(290, 25, "Wentylator A", "0.92"), blk(290, 143, "Wentylator B", "0.95"))
+})
+f9p13_css <- tags$style(HTML("
+  .f9p13-blk { fill: var(--upwr-surface); stroke: var(--upwr-ink); stroke-width: 1.6; }
+  .f9p13-wire { fill: none; stroke: var(--upwr-ink); stroke-width: 1.6; }
+  .f9p13-dot { fill: var(--upwr-ink); }
+"))
+
+f9p_13_ui <- tagList(f9p13_css, f9p_tree_ui("P13", "pojęcie", "Powtórzone zdarzenie: wspólna rozdzielnica",
   trees = list(naive = f9p13_naive, red = f9p13_reduced), list(
-  f9p_frame("Rysunek", "Dwa kanały czujek, każdy sam wystarcza. Kanał zawodzi, gdy uszkodzi się jego czujka albo zabraknie zasilania. Zasilanie Z jest na rysunku dwa razy.",
-    f9p_view(tree = "naive", p = f9p13_p), read = "(Z ∪ B₁) ∩ (Z ∪ B₂)"),
+  f9p_frame("Przypomnienie: wykład 08", "W wykładzie 08 (przykład 8.8) komorę dojrzewalni chłodziły dwa wentylatory połączone równolegle, bo każdy sam wystarcza. Oba zasila jedna rozdzielnica, połączona z nimi szeregowo: gdy ona zawiedzie, stają oba wentylatory naraz. Niezawodność liczyliśmy ze schematu blokowego.",
+    f9p_view(svg = f9p13_rbd),
+    read = "R = 0.99 · (1 − 0.08 · 0.05) = 0.98604; ryzyko 1 − 0.98604 = 0.01396"),
+  f9p_frame("Rysunek", "To samo chłodzenie jako drzewo błędów. Tor zawodzi, gdy stanie jego wentylator albo zabraknie zasilania z rozdzielnicy; chłodzenie zawodzi, gdy zawiodą oba tory. Liście to teraz prawdopodobieństwa awarii: 1 − 0.99 = 0.01, 1 − 0.92 = 0.08, 1 − 0.95 = 0.05. Rozdzielnica Z jest na rysunku dwa razy.",
+    f9p_view(tree = "naive", p = f9p13_p), read = "(Z ∪ A) ∩ (Z ∪ B)"),
   f9p_frame("Naiwnie", "Rachunek bramka po bramce traktuje dwa koła Z jak dwa niezależne zdarzenia.",
-    f9p_view(tree = "naive", p = f9p13_p, mark = c("Z1", "Z2"), values = c(K1 = "0.118", K2 = "0.118", ND = sprintf("%.4f", f9p13_wrong))),
-    read = sprintf("0.118 · 0.118 = %.4f", f9p13_wrong)),
-  f9p_frame("Jedno zdarzenie", "Zasilanie jest jedno. Gdy go zabraknie, zapalają się oba koła Z naraz, oba kanały i szczyt.",
+    f9p_view(tree = "naive", p = f9p13_p, mark = c("Z1", "Z2"), values = f9p13_naive_vals),
+    read = sprintf("%s · %s = %s", f9p_num(f9p13_ka, 4), f9p_num(f9p13_kb, 4), f9p_num(f9p13_wrong, 5))),
+  f9p_frame("Jedno zdarzenie", "Rozdzielnica jest jedna. Gdy zawiedzie, zapalają się oba koła Z naraz, oba tory i szczyt.",
     f9p_view(tree = "naive", p = f9p13_p, lit = "Z"), read = "Z samo wystarcza: pojedynczy punkt awarii"),
-  f9p_frame("Po redukcji", "To samo drzewo po uporządkowaniu: Z występuje raz i prowadzi wprost do szczytu, obok pary czujek.",
-    f9p_view(tree = "red", p = f9p13_p, values = c(G = "0.01", ND = sprintf("%.4f", f9p13_right))),
-    read = sprintf("0.02 + 0.01 − 0.02 · 0.01 = %.4f", f9p13_right)),
-  f9p_frame("Porównanie", "Rysunek z dwoma kanałami obiecywał redundancję. Wynik naiwny jest ponad dwa razy za mały.",
-    f9p_view(tree = "naive", title = "Naiwnie", p = f9p13_p, values = c(K1 = "0.118", K2 = "0.118", ND = sprintf("%.4f", f9p13_wrong)), note = sprintf("%.4f", f9p13_wrong), grow = 4),
-    f9p_view(tree = "red", title = "Po redukcji", p = f9p13_p, lit = "Z", values = c(G = "0.01", ND = sprintf("%.4f", f9p13_right)), note = sprintf("%.4f", f9p13_right), hit = TRUE, grow = 3),
-    read = sprintf("%.4f / %.4f ≈ %.1f", f9p13_right, f9p13_wrong, f9p13_right / f9p13_wrong))
-))
+  f9p_frame("Po redukcji", "To samo drzewo po uporządkowaniu: Z występuje raz i prowadzi wprost do szczytu, obok pary wentylatorów.",
+    f9p_view(tree = "red", p = f9p13_p, values = c(G = "0.004", ND = f9p_num(f9p13_right, 5))),
+    read = sprintf("0.01 + 0.004 − 0.01 · 0.004 = %s", f9p_num(f9p13_right, 5))),
+  f9p_frame("Porównanie", "Rysunek z dwoma torami obiecywał redundancję. Wynik naiwny jest ponad dwa i pół raza za mały, a poprawny to dopełnienie niezawodności 0.98604 z wykładu 08.",
+    f9p_view(tree = "naive", title = "Naiwnie", p = f9p13_p, values = f9p13_naive_vals, note = f9p_num(f9p13_wrong, 5), grow = 4),
+    f9p_view(tree = "red", title = "Po redukcji", p = f9p13_p, lit = "Z", values = c(G = "0.004", ND = f9p_num(f9p13_right, 5)), note = f9p_num(f9p13_right, 5), hit = TRUE, grow = 3),
+    read = sprintf("%s / %s ≈ %.1f", f9p_num(f9p13_right, 5), f9p_num(f9p13_wrong, 5), f9p13_right / f9p13_wrong))
+)))
 
 # ============================================================================
 # P15 — DWA ŚWIATY JEDNEGO LIŚCIA (przykład 9.8)
@@ -199,10 +322,10 @@ f9p15_frame <- function(leaf, name, text) {
     read = sprintf("I_B(%s) = %s − %s = %s", leaf, f9p_num(a), f9p_num(b), f9p_num(a - b)))
 }
 
-f9p_15_ui <- f9p_tree_ui("P15", "pojęcie", "Dwa światy jednego liścia", nav = "seg", seg_label = "Liść", list(
-  f9p15_frame("I", "Inicjacja I", "Z inicjacją szczyt zależy już tylko od barier. Bez inicjacji nie zapali się nigdy."),
-  f9p15_frame("D", "Brak detekcji D", "Gdy detekcja na pewno zawodzi, każda inicjacja kończy się pożarem. Gdy na pewno działa, zostaje droga przez tłumienie."),
-  f9p15_frame("S", "Brak tłumienia S", "Gdy tłumienie na pewno zawodzi, każda inicjacja kończy się pożarem. Gdy na pewno działa, zostaje droga przez detekcję.")
+f9p_15_ui <- f9p_tree_ui("P15", "pojęcie", "Istotność Birnbauma: liść pewny i liść niemożliwy", nav = "seg", seg_label = "Liść", list(
+  f9p15_frame("I", "Zapłon I", "Ze zapłonem szczyt zależy już tylko od barier. Bez zapłonu nie zapali się nigdy."),
+  f9p15_frame("D", "Czujka milczy D", "Gdy czujka na pewno milczy, każdy zapłon kończy się pożarem. Gdy na pewno działa, zostaje droga przez tłumienie."),
+  f9p15_frame("S", "Instalacja nie gasi S", "Gdy instalacja na pewno nie gasi, każdy zapłon kończy się pożarem. Gdy na pewno działa, zostaje droga przez detekcję.")
 ))
 
 # ============================================================================
@@ -210,61 +333,42 @@ f9p_15_ui <- f9p_tree_ui("P15", "pojęcie", "Dwa światy jednego liścia", nav =
 # ============================================================================
 
 f9p17_tree <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
-  f9p_leaf("I", "Inicjacja"),
+  f9p_leaf("I", "Zapłon"),
   f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
-    f9p_leaf("D", c("Brak", "detekcji")), f9p_leaf("S", c("Brak", "tłumienia")), f9p_leaf("V", c("Zawór", "zamknięty"))))
+    f9p_leaf("D", c("Czujka", "milczy")), f9p_leaf("S", c("Instalacja", "nie gasi")), f9p_leaf("V", c("Zawór", "zamknięty"))))
 f9p17_p <- c(f9p_p_bananpol, V = "0.02")
 f9p17_or <- risk_gate_or(c(f9p_d, f9p_s, .02))   # 0.14348
 f9p17_top <- f9p_pi * f9p17_or                   # 0.000717
 
-f9p_17_ui <- f9p_tree_ui("P17", "przypadek brzegowy", "Zapomniany zawór", trees = list(main = f9p17_tree), list(
+f9p_17_ui <- f9p_tree_ui("P17", "przypadek brzegowy", "Pominięte zdarzenie bazowe", trees = list(main = f9p17_tree), list(
   f9p_frame("Przed przeglądem", "Drzewo, które zna zespół. Rachunek jest bezbłędny dla drzewa, które dostał.",
     f9p_view(hide = "V", p = f9p_p_bananpol, values = c(M = "0.126", TOP = "0.00063")), read = "P(TOP) = 0.00063"),
-  f9p_frame("Przegląd", "Ekspert spoza zespołu pyta o zawór instalacji tłumienia: po konserwacji bywa zostawiany zamknięty. Tego liścia w drzewie nie było, więc w rachunku miał prawdopodobieństwo zero.",
+  f9p_frame("Przegląd", "Ekspert spoza zespołu przypomina protokół nr 2 z pierwszego rozdziału: zawór instalacji tłumienia bywa po przeglądzie zostawiany zamknięty. Tego liścia w drzewie nie było, więc w rachunku miał prawdopodobieństwo zero.",
     f9p_view(ghost = "V", p = f9p_p_bananpol, values = c(M = "0.126", TOP = "0.00063")), read = "brakujący liść = prawdopodobieństwo zero"),
   f9p_frame("Dopisany", "Zamknięty zawór wystarcza, żeby tłumienie zawiodło, więc dołącza do bramki OR. Obie liczby rosną.",
     f9p_view(mark = "V", p = f9p17_p, values = c(M = f9p_num(f9p17_or), TOP = sprintf("%.6f", f9p17_top))),
     read = sprintf("0.005 · %s = %.6f (+%.0f%%)", f9p_num(f9p17_or), f9p17_top, 100 * (f9p17_top / f9p_top - 1))),
   f9p_frame("Nowa droga", "Lista minimalnych przekrojów zyskuje {I, V}. Niekompletne drzewo zawsze zaniża ryzyko.",
     f9p_view(lit = c("I", "V"), p = f9p17_p, values = c(M = f9p_num(f9p17_or), TOP = sprintf("%.6f", f9p17_top))),
-    read = "przekroje: {I, D} · {I, S} · {I, V}")
+    read = "przekroje: {I, D};  {I, S};  {I, V}")
 ))
 
 # ============================================================================
-# P19A, P19B — DOMKNIĘCIE: JEDNO DRZEWO, PIĘĆ PYTAŃ
+# P19A — DOMKNIĘCIE: JEDNO DRZEWO, PIĘĆ PYTAŃ
 # ============================================================================
 
-f9p19_rows <- list(
-  list(q = "Co?", name = "Zdarzenie szczytowe", res = "Nieopanowany pożar magazynu w ciągu roku", ref = "definicja 9.1"),
-  list(q = "Jak?", name = "Bramki", res = "TOP = I ∩ (D ∪ S); 3 z 8 kombinacji zapalają szczyt", ref = "definicja 9.3"),
-  list(q = "Ile?", name = "Rachunek", res = "0.126, potem 0.00063: około 6 na 10 000 magazyno-lat", ref = "wzór (9.4)"),
-  list(q = "Którędy?", name = "Minimalne przekroje", res = "{I, D} i {I, S}; żadnego pojedynczego punktu awarii", ref = "wzór (9.6)"),
-  list(q = "Co najpierw?", name = "Istotność", res = "inicjacja 50%, tłumienie 30%, detekcja 18% przy tej samej redukcji o połowę", ref = "wzór (9.10)")
-)
 f9p19_vals <- c(M = "0.126", TOP = "0.00063")
 
-f9p_19a_ui <- f9p_tree_ui("P19A", "domknięcie", "Jedno drzewo, pięć pytań", nav = "seg", seg_label = "Pytanie", list(
+f9p_19a_ui <- f9p_tree_ui("P19A", "domknięcie", "Pięć analiz drzewa Bananpolu", nav = "seg", seg_label = "Pytanie", list(
   f9p_frame("Co?", "Najpierw zdanie: stan, granice, kryterium, horyzont. Bez niego drzewo nie ma szczytu.",
-    f9p_view(hide = c("I", "M", "D", "S")), read = "zdarzenie szczytowe · definicja 9.1"),
-  f9p_frame("Jak?", "Potem logika bez liczb: inicjacja oraz co najmniej jedna zawiedziona bariera. Trzy z ośmiu kombinacji zapalają szczyt.",
-    f9p_view(lit = c("I", "D")), read = "TOP = I ∩ (D ∪ S) · definicja 9.3"),
+    f9p_view(hide = c("I", "M", "D", "S")), read = "zdarzenie szczytowe (definicja 9.1)"),
+  f9p_frame("Jak?", "Potem logika bez liczb: zapłon oraz co najmniej jedna zawiedziona bariera. Trzy z ośmiu kombinacji zapalają szczyt.",
+    f9p_view(lit = c("I", "D")), read = "TOP = I ∩ (D ∪ S) (definicja 9.3)"),
   f9p_frame("Ile?", "Liczby wchodzą od dołu, bramka po bramce.",
-    f9p_view(p = f9p_p_bananpol, values = f9p19_vals), read = "0.005 · 0.126 = 0.00063 · wzór (9.4)"),
-  f9p_frame("Którędy?", "Dwie najkrótsze drogi do szczytu, obie przez inicjację.",
+    f9p_view(p = f9p_p_bananpol, values = f9p19_vals), read = "0.005 · 0.126 = 0.00063 (wzór 9.4)"),
+  f9p_frame("Którędy?", "Dwie najkrótsze drogi do szczytu, obie przez zapłon.",
     f9p_view(title = "{I, D}", lit = c("I", "D"), p = f9p_p_bananpol, note = "0.00025"),
-    f9p_view(title = "{I, S}", lit = c("I", "S"), p = f9p_p_bananpol, note = "0.0004"), read = "minimalne przekroje · wzór (9.6)"),
-  f9p_frame("Co najpierw?", "Ta sama redukcja o połowę: inicjacja zabiera 50% ryzyka, tłumienie 30%, detekcja 18%. Ranking otwiera rozmowę o kosztach.",
-    f9p_view(mark = "I", p = c(I = "−50%", S = "−30%", D = "−18%"), values = f9p19_vals), read = "istotność · wzór (9.10)")
+    f9p_view(title = "{I, S}", lit = c("I", "S"), p = f9p_p_bananpol, note = "0.0004"), read = "minimalne przekroje (wzór 9.5)"),
+  f9p_frame("Co najpierw?", "Ta sama redukcja o połowę: zapłon zabiera 50% ryzyka, tłumienie 30%, detekcja 18%. Ranking otwiera rozmowę o kosztach.",
+    f9p_view(mark = "I", p = c(I = "TOP −50%", S = "TOP −30%", D = "TOP −18%"), values = f9p19_vals), read = "istotność (wzór 9.10)")
 ))
-
-f9p19_css <- tags$style(HTML("
-  .f9p19-card { display: grid; grid-template-columns: max-content max-content 1fr max-content; gap: .5em 1.2em; align-items: baseline; }
-  .f9p19-card > div { padding: .45em 0; border-bottom: 1px solid var(--upwr-rule); }
-  .f9p19-q { font-weight: 700; color: var(--upwr-accent); }
-  .f9p19-ref { font-family: var(--upwr-mono); font-size: .88em; color: var(--upwr-ink-subtle); }
-  @media (max-width: 640px) { .f9p19-card { grid-template-columns: max-content 1fr; } .f9p19-ref { grid-column: 2; } }
-"))
-f9p_19b_ui <- f9p_panel("P19B", "domknięcie", "Jedno drzewo, pięć pytań", f9p19_css,
-  tags$div(class = "f9p19-card", lapply(f9p19_rows, function(r) tagList(
-    tags$div(class = "f9p19-q", r$q), tags$div(r$name), tags$div(r$res), tags$div(class = "f9p19-ref", r$ref)))),
-  lc_caption("Kolejność jest częścią metody: logika przed liczbami, przekroje przed rankingiem. Wynik jest tak dobry, jak kompletność drzewa i dane w liściach."))

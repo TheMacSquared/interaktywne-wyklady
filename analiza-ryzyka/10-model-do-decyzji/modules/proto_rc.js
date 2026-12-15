@@ -73,7 +73,7 @@
           var I = prev * n;
           var pair = function (label, x) { return label + NBSP + count(x); };
           ui.set("read", '<p class="i10p-read">na ' + thou(n) + " okresów pracy: " + [pair("alarmy prawdziwe", I * sens),
-            pair("alarmy fałszywe", (n - I) * fpr), pair("przeoczenia", I * miss)].join(" · ") + "</p>");
+            pair("alarmy fałszywe", (n - I) * fpr), pair("przeoczenia", I * miss)].join("; ") + "</p>");
         }
       };
     }

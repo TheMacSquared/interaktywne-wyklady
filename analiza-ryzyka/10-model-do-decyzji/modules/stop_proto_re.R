@@ -127,7 +127,7 @@ i10re_9_frames <- list(
       i10p_p(i10re_9_num$one))),
   list(name = "Weibull",
     text = sprintf("Przy drugiej hipotezie o czasie życia wentylatora te same kroki dają %s.", i10p_p(i10re_9_num$wsys)),
-    read = sprintf("gałąź %s · R_sys = %s", i10p_p(i10re_9_num$wpar), i10p_p(i10re_9_num$wsys)))
+    read = sprintf("gałąź %s;  R_sys = %s", i10p_p(i10re_9_num$wpar), i10p_p(i10re_9_num$wsys)))
 )
 
 i10re_9_svg <- function(i) {
