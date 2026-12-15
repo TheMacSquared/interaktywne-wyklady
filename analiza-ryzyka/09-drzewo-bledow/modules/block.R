@@ -8,7 +8,7 @@ fta_quiz <- list(questions = list(
   list(question = "Ten sam liść C o q=0.05 pojawia się dwa razy pod AND. Ile wynosi P(C ∩ C)?",
     choices = c("0.0975" = "a", "0.05" = "b", "0.0025" = "c"), correct = "b",
     explanation = "C ∩ C=C; powtórzenie rysunku nie tworzy niezależnego zdarzenia."),
-  list(question = "Dwie samodzielne bariery zastępują się w opanowaniu zapłonu. Kiedy zawodzi ochrona?",
+  list(question = "Magazyn ma dwie instalacje gaśnicze, z których każda sama gasi pożar. Kiedy zawodzi ochrona?",
     choices = c("Gdy zawiodą obie — AND" = "a", "Gdy zawiedzie jedna — OR" = "b", "Zawsze przy zapłonie" = "c"), correct = "a",
     explanation = "Logika jest inna niż w łańcuchu, w którym detekcja i wykonanie są wymagane razem."),
   list(question = "Co trzeba założyć w P(I)[1-(1-d)(1-s)], gdzie d=P(D | I), s=P(S | I)?",
@@ -17,9 +17,9 @@ fta_quiz <- list(questions = list(
 ))
 fta_exercises <- list(
   list(
-    task = "Architektura: dla P(I)=0.005, d=0.05 i s=0.08 porównaj łańcuch wymagający obu funkcji z dwiema samodzielnymi barierami. Następnie dodaj wspólną przyczynę q=0.01 do łańcucha i wyznacz minimalne przekroje.",
+    task = "Architektura: dla P(I)=0.005, d=0.05 i s=0.08 porównaj łańcuch wymagający obu funkcji z dwiema instalacjami gaśniczymi, z których każda sama gasi pożar i zawodzi z prawdopodobieństwem 0.05 albo 0.08. Następnie dodaj wspólną przyczynę q=0.01 do łańcucha i wyznacz minimalne przekroje.",
     answer = c(
-      "Łańcuch (obie funkcje wymagane, niepowodzenia łączy OR): P(TOP) = 0.005 · [1 - 0.95 · 0.92] = 0.005 · 0.126 = 0.00063. Dwie samodzielne bariery (niepowodzenia łączy AND): P(TOP) = 0.005 · 0.05 · 0.08 = 0.00002. Ta sama para urządzeń daje ryzyko różne o czynnik 31.5 — wyłącznie przez architekturę.",
+      "Łańcuch (obie funkcje wymagane, niepowodzenia łączy OR): P(TOP) = 0.005 · [1 - 0.95 · 0.92] = 0.005 · 0.126 = 0.00063. Dwie instalacje gaśnicze (niepowodzenia łączy AND): P(TOP) = 0.005 · 0.05 · 0.08 = 0.00002. Te same liczby dają ryzyko różne o czynnik 31.5, wyłącznie przez architekturę.",
       "Wspólna przyczyna w łańcuchu: TOP = I ∩ (C ∪ D₀ ∪ S₀), a d = 0.05 i s = 0.08 traktujemy jako lokalne niepowodzenia bez C. Ze wzoru (9.8): P(TOP) = 0.005 · [0.01 + 0.99 · 0.126] ≈ 0.000674, o około 7% więcej niż bez C. Minimalne przekroje: {I, C}, {I, D₀}, {I, S₀}."
     )
   ),
@@ -177,7 +177,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             "Bramka AND (koniunkcja) oznacza, że zdarzenie wyjściowe zachodzi wtedy i tylko wtedy, gdy zachodzą wszystkie zdarzenia wejściowe: wyjście = A₁ ∩ A₂ ∩ … ∩ Aₙ.",
             "Bramka OR (alternatywa) oznacza, że zdarzenie wyjściowe zachodzi wtedy i tylko wtedy, gdy zachodzi co najmniej jedno zdarzenie wejściowe: wyjście = A₁ ∪ A₂ ∪ … ∪ Aₙ."
           )),
-          "Wybór bramki jest opisem instalacji. W łańcuchu brak sygnału z detekcji albo niesprawny moduł tłumienia wystarcza, żeby pożar nie został stłumiony: to OR niepowodzeń. Przy dwóch samodzielnych instalacjach ochrona zawodzi dopiero wtedy, gdy zawiodą obie: to AND niepowodzeń. Zdanie „mamy detekcję i tłumienie” niczego nie rozstrzyga, bo spójnik „i” opisuje w nim listę wymaganych funkcji, a nie warunek awarii. W magazynie Bananpolu detekcja uruchamia tłumienie, więc dalej pracujemy z łańcuchem."
+          "Wybór bramki jest opisem instalacji. W łańcuchu brak sygnału z detekcji albo niesprawny moduł tłumienia wystarcza, żeby pożar nie został stłumiony: to OR niepowodzeń. Przy dwóch instalacjach, z których każda sama gasi pożar, ochrona zawodzi dopiero wtedy, gdy zawiodą obie: to AND niepowodzeń. Zdanie „mamy detekcję i tłumienie” niczego nie rozstrzyga, bo spójnik „i” opisuje w nim listę wymaganych funkcji, a nie warunek awarii. W magazynie Bananpolu detekcja uruchamia tłumienie, więc dalej pracujemy z łańcuchem."
         )
       ),
       list(
@@ -215,10 +215,10 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             legend = c("R_{\\text{szereg}}" = "niezawodność układu szeregowego", "R_{\\text{równoległy}}" = "niezawodność układu równoległego")),
           risk_example("9.2", "Ta sama para barier w dwóch językach",
             problem = list(
-              "Wracamy do magazynu. Przy zaistniałym zapłonie detekcja działa z prawdopodobieństwem 0.95, a moduł tłumienia z prawdopodobieństwem 0.92 (niezależnie), czyli tak samo jak wentylatory z panelu wyżej. Oblicz prawdopodobieństwo niepowodzenia ochrony w dwóch wariantach. Każdy wynik policz dwiema drogami: drzewem błędów i schematem blokowym.",
+              "Wracamy do magazynu. Przy zaistniałym zapłonie dwa elementy ochrony działają z prawdopodobieństwami 0.95 i 0.92 (niezależnie), czyli tak samo jak wentylatory z panelu wyżej. Oblicz prawdopodobieństwo niepowodzenia ochrony w dwóch wariantach. Każdy wynik policz dwiema drogami: drzewem błędów i schematem blokowym.",
               risk_parts(
-                "Obie funkcje są wymagane.",
-                "Są to dwie samodzielne bariery."
+                "Elementy to detekcja (0.95) i moduł tłumienia (0.92); potrzebne są oba, bo czujka uruchamia tłumienie.",
+                "Elementy to dwie instalacje gaśnicze A (0.95) i B (0.92), jak w panelu P4B; każda sama gasi pożar."
               )
             ),
             steps = c(
@@ -226,7 +226,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
               "Drzewo: AND niepowodzeń, wzór (9.1): 0.05 · 0.08 = 0.004. Schemat: układ równoległy, R = 1 - 0.05 · 0.08 = 0.996, więc awaria 0.004. Obie drogi dają te same liczby, bo to ten sam system; zmienia się tylko język opisu, zgodnie z (9.3)."
             ),
             steps_type = "a",
-            answer = "(a) 0.126; (b) 0.004. Różnica między architekturami to czynnik 31.5 przy tych samych urządzeniach."
+            answer = "(a) 0.126; (b) 0.004. Różnica między architekturami to czynnik 31.5 przy tych samych liczbach."
           ),
           risk_check("f9_chk_brama",
             "Układ szeregowy trzech czujników zawodzi, gdy zawiedzie którykolwiek z nich. Jaką bramką zapiszesz jego awarię w drzewie błędów?",
@@ -496,15 +496,15 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
               "Przyjmij q = 0.01 oraz lokalne d₀ = 0.05 i s₀ = 0.08. Oblicz P(TOP) i porównaj z wersjami bez wspólnej przyczyny:",
               risk_parts(
                 "Dla łańcucha z drzewa Bananpolu.",
-                "Dla wariantu z dwiema samodzielnymi barierami (AND lokalnych niepowodzeń)."
+                "Dla wariantu z dwiema instalacjami gaśniczymi A i B z przykładu 9.2 (b), z których każda sama gasi pożar, a obie biorą prąd z tej samej rozdzielnicy. Lokalne niepowodzenia A₀ i B₀ mają prawdopodobieństwa 0.05 i 0.08."
               )
             ),
             steps = c(
               "Łańcuch, wzór (9.8): 0.005 · [0.01 + 0.99 · 0.126] = 0.005 · 0.13474 ≈ 0.000674. Bez C: 0.00063. Wzrost o około 7%.",
-              "Bariery samodzielne: TOP = I ∩ (C ∪ (D₀ ∩ S₀)), więc P(TOP) = 0.005 · [0.01 + 0.99 · 0.004] = 0.005 · 0.01396 ≈ 0.0000698. Bez C: 0.005 · 0.004 = 0.00002. Wzrost 3.49-krotny. W tym wariancie przekrój {I, C} jest rzędu 2, a przekrój {I, D₀, S₀} rzędu 3 — wspólna przyczyna skraca najkrótszą drogę do katastrofy."
+              "Dwie instalacje: TOP = I ∩ (C ∪ (A₀ ∩ B₀)), więc P(TOP) = 0.005 · [0.01 + 0.99 · 0.004] = 0.005 · 0.01396 ≈ 0.0000698. Bez C: 0.005 · 0.004 = 0.00002. Wzrost 3.49-krotny. W tym wariancie przekrój {I, C} jest rzędu 2, a przekrój {I, A₀, B₀} rzędu 3: wspólna przyczyna skraca najkrótszą drogę do katastrofy."
             ),
             steps_type = "a",
-            answer = "(a) ≈ 0.000674, (b) ≈ 0.0000698. Wspólna przyczyna najmocniej uderza w redundancję: w łańcuchu dodaje kilka procent, w układzie z dwiema barierami zjada większość zysku z redundancji."
+            answer = "(a) ≈ 0.000674, (b) ≈ 0.0000698. Wspólna przyczyna najmocniej uderza w redundancję: w łańcuchu dodaje kilka procent, w układzie z dwiema instalacjami zjada większość zysku z redundancji."
           ),
           "Nawet gdy lokalne niepowodzenia sprowadzimy do zera, wynik nie spadnie poniżej P(I) · q: przekroju {I, C} nie da się usunąć poprawianiem pojedynczych urządzeń. To ten sam sufit, który w wykładzie 08 ograniczał zysk z kolejnych gałęzi. Wzór (9.8) wymaga parametrów lokalnych; nie dodajemy q do danych, które już zawierają wspólną przyczynę.",
           risk_check("f9_chk_wspolna",
