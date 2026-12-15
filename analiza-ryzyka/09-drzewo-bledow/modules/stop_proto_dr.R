@@ -372,3 +372,74 @@ f9p_19a_ui <- f9p_tree_ui("P19A", "domknięcie", "Pięć analiz drzewa Bananpolu
   f9p_frame("Co najpierw?", "Ta sama redukcja o połowę: zapłon zabiera 50% ryzyka, tłumienie 30%, detekcja 18%. Ranking otwiera rozmowę o kosztach.",
     f9p_view(mark = "I", p = c(I = "TOP −50%", S = "TOP −30%", D = "TOP −18%"), values = f9p19_vals), read = "istotność (wzór 9.10)")
 ))
+
+# ============================================================================
+# P26 — PRZEGLĄD EKSPERCKI SZKICU DRZEWA (scena: pięć pytań na jednym drzewie)
+# ============================================================================
+# Szkic „od praktykanta” z pięcioma błędami; każdy kadr podświetla jedno miejsce,
+# następny pokazuje drzewo już po poprawce.
+
+f9p26_top <- function(label, ...) f9p_gate("TOP", label, "and", ...)
+f9p26_i <- f9p_leaf("I", "Zapłon")
+f9p26_draft <- function(label) f9p26_top(label, f9p26_i,
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_gate("D", c("Czujka", "milczy"), "or",
+      f9p_leaf("C1", c("Brak prądu", "czujki"), sym = "C₁"),
+      f9p_leaf("D0", c("Czujka", "uszkodzona"), sym = "D₀")),
+    f9p_gate("S", c("Instalacja", "nie gasi"), "or",
+      f9p_leaf("C2", c("Brak prądu", "pompy"), sym = "C₂"),
+      f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀")), short = "D ∪ S"))
+f9p26_label_bad <- c("Pożar", "w magazynie")
+f9p26_label_ok <- c("Nieopanowany pożar", "hali B w roku")
+f9p26_t2 <- f9p26_top(f9p26_label_ok, f9p26_i,
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_gate("D", c("Czujka", "milczy"), "or",
+      f9p_leaf("C1", c("Brak prądu", "czujki"), sym = "C₁"),
+      f9p_leaf("D0", c("Czujka", "uszkodzona"), sym = "D₀")),
+    f9p_gate("S", c("Instalacja", "nie gasi"), "or",
+      f9p_leaf("C2", c("Brak prądu", "pompy"), sym = "C₂"),
+      f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀"),
+      f9p_leaf("Z", c("Zawór", "zamknięty"))), short = "D ∪ S"))
+f9p26_t3 <- f9p26_top(f9p26_label_ok, f9p26_i,
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_leaf("C", c("Brak", "zasilania")),
+    f9p_leaf("D0", c("Czujka", "uszkodzona"), sym = "D₀"),
+    f9p_gate("S", c("Instalacja", "nie gasi"), "or",
+      f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀"),
+      f9p_leaf("Z", c("Zawór", "zamknięty"))), short = "C ∪ D₀ ∪ S"))
+
+# Liczby szkicu (C₁ i C₂ jak niezależne, P(I) miesięczne) i po przeglądzie.
+f9p26_d <- risk_gate_or(c(.01, f9p_d)); f9p26_s <- risk_gate_or(c(.01, f9p_s))
+f9p26_m_draft <- risk_gate_or(c(f9p26_d, f9p26_s))
+f9p26_top_draft <- 0.0004 * f9p26_m_draft
+f9p26_sz <- risk_gate_or(c(f9p_s, .02))
+f9p26_m <- function(d0) risk_gate_or(c(.01, d0, f9p26_sz))
+f9p26_top_ok <- f9p_pi * f9p26_m(f9p_d)
+f9p26_lo <- f9p_pi * f9p26_m(.02); f9p26_hi <- f9p_pi * f9p26_m(.10)
+f9p26_p_draft <- c(I = "0.0004", C1 = "0.01", D0 = "0.05", C2 = "0.01", S0 = "0.08")
+f9p26_p_ok <- c(I = "0.005", C = "0.01", D0 = "0.05", S0 = "0.08", Z = "0.02")
+
+f9p_26_ui <- f9p_tree_ui("P26", "scena", "Przegląd ekspercki szkicu drzewa",
+  trees = list(d0 = f9p26_draft(f9p26_label_bad), d1 = f9p26_draft(f9p26_label_ok), t2 = f9p26_t2, t3 = f9p26_t3), list(
+  f9p_frame("Szkic do przeglądu", "Praktykant oddał drzewo pożaru i wynik roczny. Na oko wszystko się zgadza: bramki są na miejscu, liczby wpisane, rachunek policzony od dołu. Przejdziemy je pięcioma pytaniami recenzenta.",
+    f9p_view(tree = "d0", p = f9p26_p_draft, values = c(D = f9p_num(f9p26_d, 4), S = f9p_num(f9p26_s, 4), M = f9p_num(f9p26_m_draft, 4), TOP = f9p_num(f9p26_top_draft, 6))),
+    read = sprintf("wynik szkicu: P(TOP) = 0.0004 · %s ≈ %s", f9p_num(f9p26_m_draft, 4), f9p_num(f9p26_top_draft, 6))),
+  f9p_frame("1. Zdarzenie szczytowe", "Czy zdarzenie szczytowe jest jednoznaczne? „Pożar w magazynie” nie mówi, w której hali, w jakim czasie ani od kiedy pożar się liczy: czy każde zadymienie, czy dopiero straty. Poprawka: nieopanowany pożar hali B w ciągu roku, straty powyżej 100 tys. zł.",
+    f9p_view(tree = "d0", p = f9p26_p_draft, mark = "TOP"),
+    read = "brakuje: granic systemu, horyzontu i kryterium (definicja 9.1)"),
+  f9p_frame("2. Lista przyczyn", "Czego w drzewie brakuje? Instalacja nie gasi także wtedy, gdy zawór po przeglądzie został zamknięty, jak w panelu P17. Brakującego liścia nie zauważy żaden rachunek: wynik jest wtedy zaniżony po cichu. Poprawka: liść Z, P(Z | I) = 0.02.",
+    f9p_view(tree = "t2", p = c(f9p26_p_draft, Z = "0.02"), ghost = "Z", mark = "Z"),
+    read = "brakujący liść: zawór zamknięty po przeglądzie (Z)"),
+  f9p_frame("3. Niezależność", "Gdzie założono niezależność? Brak prądu czujki i brak prądu pompy to dwa liście z osobnymi liczbami, więc rachunek traktuje je jak niezależne. Obie biorą prąd z tej samej rozdzielnicy: to jedno zdarzenie. Poprawka: jeden liść C, jak w panelu P14.",
+    f9p_view(tree = "t2", p = c(f9p26_p_draft, Z = "0.02"), mark = c("C1", "C2")),
+    read = "C₁ i C₂ to ta sama rozdzielnica: jeden liść C zamiast dwóch"),
+  f9p_frame("4. Jednostki i horyzonty", "Czy jednostki są zgodne? P(I) = 0.0004 pochodzi z raportu miesięcznego, a wynik podano jako roczny. Prawdopodobieństwa barier dotyczą jednego zapłonu, więc horyzont całego wyniku wyznacza P(I). Poprawka: P(I) = 0.005 na rok.",
+    f9p_view(tree = "t3", p = replace(f9p26_p_ok, "I", "0.0004 / mies."), mark = "I"),
+    read = "0.0004 na miesiąc · 12 ≈ 0.005 na rok"),
+  f9p_frame("5. Dane", "Które liczby są niepewne? P(D₀ | I) = 0.05 wzięto z karty katalogowej czujki, czyli z warunków testowych. Raporty z pożarów dają od 0.02 do 0.10, jak w panelu P18. Poprawka: przedział zamiast jednej liczby i wynik jako przedział.",
+    f9p_view(tree = "t3", p = replace(f9p26_p_ok, "D0", "0.02–0.10"), mark = "D0"),
+    read = "P(D₀ | I) od 0.02 do 0.10 zamiast 0.05"),
+  f9p_frame("Po przeglądzie", sprintf("Te same bramki AND i OR co w szkicu, a wynik około %.0f razy większy. Żaden z pięciu błędów nie był błędem rachunkowym: każdy siedział w opisie, w liście przyczyn albo w danych.", f9p26_top_ok / f9p26_top_draft),
+    f9p_view(tree = "t3", p = f9p26_p_ok, values = c(S = f9p_num(f9p26_sz, 4), M = f9p_num(f9p26_m(f9p_d), 4), TOP = f9p_num(f9p26_top_ok, 5))),
+    read = sprintf("P(TOP) ≈ %s na rok (przedział %s–%s) zamiast %s", f9p_num(f9p26_top_ok, 5), f9p_num(f9p26_lo, 5), f9p_num(f9p26_hi, 5), f9p_num(f9p26_top_draft, 6)))
+))

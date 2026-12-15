@@ -139,3 +139,12 @@ w ochronie, drzewo z klamrą, dwie kartki) wybrany wariant B „Dziury w ochroni
 ogień po lewej, hala po prawej, między nimi ochrona z dwóch ogniw; kadr „bez
 ognia” pokazuje, że sama dziura nie wystarcza. Stoi jako P1; pozostałe warianty
 i dotychczasowe drzewo usunięte.
+
+## Decyzja: przegląd ekspercki, 15 grudnia 2026
+
+Panel kart „Pięć pytań przeglądu eksperckiego” zastąpiony sceną P26 „Przegląd
+ekspercki szkicu drzewa” (wariant A z czterech propozycji): szkic praktykanta
+z pięcioma błędami (zdarzenie szczytowe bez miejsca i horyzontu, brakujący
+zawór Z, dwa liście zasilania C₁ i C₂, P(I) miesięczne, D₀ jako jedna liczba),
+po kadrze na pytanie, na końcu drzewo po przeglądzie (ok. 13 razy większe
+P(TOP)). Pięć pytań stoi też w tekście sekcji.
