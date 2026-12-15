@@ -1,10 +1,9 @@
-// Prototypy punktów stop wykładu 09, grupa „sc”: sceny interaktywne i rycina P14.
+// Prototypy punktów stop wykładu 09, grupa „sc”: sceny interaktywne.
 // Kontenery w R: stop_proto_sc.R (f9p_scene_ui, lc_sf_figure).
 //
 //   lancuch     — P4B: dwa światy obok siebie (łańcuch i zapas), klikane elementy
 //   stany       — P6A: klikane drzewo Bananpolu i tabela ośmiu kombinacji
 //   parametry   — P9: suwaki, liczby na drzewie, siatka 10 000 magazyno-lat
-//   f9_wspolna  — P14 (lcSF): P(TOP) w funkcji q dla łańcucha i dwóch barier
 (function () {
   "use strict";
   var F = window.lcF9;
@@ -139,43 +138,4 @@
     }
   });
 
-  // ---- P14: rycina lcSF -----------------------------------------------------------
-  var C = window.lcCharts, S = window.lcSF;
-  if (!C || !S) return;
-  var XQ = [0, 0.2], YMAX = 16;  // oś Y: na 10 000 magazyno-lat
-
-  S.register({
-    f9_wspolna: {
-      draw: function (v, P, k, state, vals) {
-        var c = state.config, q = Number(vals.f9p14_q), or = 1 - (1 - c.d) * (1 - c.s), and = c.d * c.s;
-        function y(q, local) { return 10000 * c.pi * (q + (1 - q) * local); }
-        function line(local) { var pts = []; for (var j = 0; j <= 40; j++) { var x = XQ[1] * j / 40; pts.push([x, y(x, local)]); } return pts; }
-        state.q = q; state.chain = y(q, or) / 10000; state.par = y(q, and) / 10000; state.floor = c.pi * q;
-        state.chain0 = c.pi * or; state.par0 = c.pi * and;
-        return { x: XQ, y: [0, YMAX],
-          layers: [
-            { type: "line", data: [[0, y(0, or)], [XQ[1], y(0, or)]], color: P.secondary, width: 1.4, dash: [5, 4] },
-            { type: "line", data: [[0, y(0, and)], [XQ[1], y(0, and)]], color: P.niebo, width: 1.4, dash: [5, 4] },
-            { type: "line", data: line(or), color: P.secondary, width: 2.6 },
-            { type: "line", data: line(and), color: P.niebo, width: 2.6 },
-            { type: "vline", x: q, color: P.subtle, width: 1.4, dash: [3, 3] },
-            { type: "point", x: q, y: y(q, or), color: P.secondary, size: 11 },
-            { type: "point", x: q, y: y(q, and), color: P.niebo, size: 11 }
-          ],
-          legend: [{ text: "łańcuch z C", color: P.secondary }, { text: "dwie samodzielne bariery z C", color: P.niebo },
-                   { text: "bez wspólnej przyczyny", color: P.subtle, dash: true }],
-          xName: "q = P(C | I): wspólne niepowodzenie obu funkcji", yName: "P(TOP) na 10 000",
-          aria: "P(TOP) w funkcji prawdopodobieństwa wspólnej przyczyny q dla łańcucha i dla dwóch samodzielnych barier; q = " + q + "." };
-      },
-      update: function (root, state) {
-        function rel(a, b) {
-          var r = a / b;
-          return r < 1.5 ? "+" + U.fmt(100 * (r - 1), 0) + "%" : "×" + U.fmt(r, 2);
-        }
-        S.setValue(root, "chain", U.fmt(state.chain, 6) + " (" + rel(state.chain, state.chain0) + ")");
-        S.setValue(root, "par", U.fmt(state.par, 7) + " (" + rel(state.par, state.par0) + ")");
-        S.setValue(root, "floor", U.fmt(state.floor, 6));
-      }
-    }
-  });
 })();

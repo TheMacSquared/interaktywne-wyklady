@@ -5,7 +5,7 @@
 #   f9p_4b_ui — P4B scena „lancuch” (proto_sc.js): łańcuch i zapas na instalacji gaśniczej Bananpolu
 #   f9p_6a_ui — P6A piaskownica „stany”: klikane drzewo i tabela ośmiu kombinacji
 #   f9p_9_ui  — P9  piaskownica „parametry”: suwaki, liczby na drzewie, siatka 10 000
-#   f9p_14_ui — P14 piaskownica: drzewo ze wspólną przyczyną + rycina lcSF f9_wspolna
+#   f9p_14_ui — P14 scena: wspólna przyczyna krok po kroku w drzewie Bananpolu
 # Wymaga: stop_proto_common.R (f9p_*), R/lc_stat_figures.R, modules/proto_sc.js.
 
 # ============================================================================
@@ -184,38 +184,13 @@ f9p_9_ui <- f9p_scene_ui("P9", "piaskownica", "Parametry małego drzewa", "param
 # P14 — WSPÓLNA PRZYCZYNA (przykład 9.7)
 # ============================================================================
 
-f9p14_top <- function(...) f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and", f9p_leaf("I", "Zapłon"), ...)
-f9p14_c <- f9p_leaf("C", c("Wspólna", "przyczyna"))
-f9p14_d0 <- f9p_leaf("D0", c("Detekcja", "lokalnie"), sym = "D₀")
-f9p14_s0 <- f9p_leaf("S0", c("Tłumienie", "lokalnie"), sym = "S₀")
-f9p14_trees <- list(
-  chain = f9p14_top(f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or", f9p14_c, f9p14_d0, f9p14_s0)),
-  par = f9p14_top(f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or", f9p14_c,
-    f9p_gate("G", c("Obie bariery", "lokalnie"), "and", f9p14_d0, f9p14_s0))))
-f9p14_p <- c(I = "0.005", C = "q", D0 = "0.05", S0 = "0.08")
-# Liczby przykładu 9.7 przy q = 0.01.
+# Liczby przykładu 9.7 przy q = 0.01 (sprawdzane w testach).
 f9p14_q <- 0.01
 f9p14_chain <- f9p_pi * (f9p14_q + (1 - f9p14_q) * f9p_or)                  # 0.000674
 f9p14_par <- f9p_pi * (f9p14_q + (1 - f9p14_q) * risk_gate_and(c(f9p_d, f9p_s)))  # 0.0000698
 
-f9p_14_ui <- f9p_tree_ui("P14", "piaskownica", "Wspólna przyczyna jako most", nav = "seg", seg_label = "Architektura",
-  trees = f9p14_trees, list(
-    f9p_frame("Łańcuch", "Wspólna przyczyna C dostaje własny liść. Zapalona droga {I, C} nie przechodzi przez żadne urządzenie: nie usunie jej lepsza czujka ani lepszy zawór.",
-      f9p_view(tree = "chain", lit = c("I", "C"), p = f9p14_p),
-      read = sprintf("przekroje: {I, C};  {I, D₀};  {I, S₀}.  Przy q = 0.01: %.6f zamiast 0.00063 (+%.0f%%)", f9p14_chain, 100 * (f9p14_chain / f9p_top - 1))),
-    f9p_frame("Dwie samodzielne bariery", "Przy redundancji droga przez urządzenia wymaga trzech liści, a droga przez C nadal dwóch. Wspólna przyczyna skraca najkrótszą drogę do szczytu.",
-      f9p_view(tree = "par", lit = c("I", "C"), p = f9p14_p),
-      read = sprintf("przekroje: {I, C};  {I, D₀, S₀}.  Przy q = 0.01: %.7f zamiast 0.00002 (×%.2f)", f9p14_par, f9p14_par / (f9p_pi * f9p_d * f9p_s)))),
-  after = lc_sf_figure("f9_wspolna",
-    control = list(lc_sf_slider("f9p14_q", "q = P(C | I)", 0, .2, f9p14_q, .005)),
-    toolbar = lc_readouts(f9p_read("chain", "Łańcuch z C", upwr_secondary), f9p_read("par", "Dwie bariery z C", unname(upwr_cat["niebo"])),
-      f9p_read("floor", "Sam przekrój {I, C}", upwr_accent)),
-    ratio = "2.2/1", max_height = "360px", legend = TRUE,
-    config = list(pi = f9p_pi, d = f9p_d, s = f9p_s),
-    after = lc_caption("Stałe parametry: P(I) = 0.005, P(D₀ | I) = 0.05, P(S₀ | I) = 0.08. Przerywane linie to wyniki bez wspólnej przyczyny. Żadna poprawa urządzeń nie sprowadzi wyniku poniżej samego przekroju {I, C}, czyli P(I) · q.")))
-
 # ============================================================================
-# P14C — WSPÓLNA PRZYCZYNA KROK PO KROKU (prototyp; jedno drzewo Bananpolu)
+# P14 — WSPÓLNA PRZYCZYNA KROK PO KROKU (jedno drzewo Bananpolu)
 # ============================================================================
 # Bez architektur i wykresu: znane drzewo → jeden liść C (bez kopii, por. P13)
 # → droga {I, C} → liczby → podłoga.
@@ -228,7 +203,7 @@ f9p14c_tree_c <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "a
     f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀"), short = "C ∪ D₀ ∪ S₀"))
 f9p14c_p <- c(I = "0.005", C = "0.01", D0 = "0.05", S0 = "0.08")
 
-f9p_14c_ui <- f9p_tree_ui("P14C", "scena", "Wspólna przyczyna w drzewie",
+f9p_14_ui <- f9p_tree_ui("P14", "scena", "Wspólna przyczyna w drzewie",
   trees = list(main = f9p_tree_bananpol, c = f9p14c_tree_c), list(
     f9p_frame("Znane drzewo", "Punkt wyjścia: pożar wymyka się spod kontroli, gdy dojdzie do zapłonu i zawiedzie czujka albo instalacja.",
       f9p_view(p = f9p_p_bananpol, mark = "TOP", values = c(TOP = "0.00063")), read = "P(TOP) = 0.005 · 0.126 = 0.00063"),

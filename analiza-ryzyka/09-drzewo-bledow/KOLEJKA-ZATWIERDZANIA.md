@@ -115,7 +115,7 @@ i „Powtórzone zdarzenie i wspólna przyczyna”.
 | P11B | usunięty (`f9p_11b_ui`) |
 | P12 „Dwa wystąpienia, jedno źródło” | przyjęty; stoi po przykładzie 9.6 |
 | P13 „Dwa wentylatory, jedna rozdzielnica” | przyjęty; otwiera rozdział 5; liczby z wykładu 08: naiwnie 0.00531, poprawnie 0.01396 = 1 − 0.98604; przykład 9.6 przepisany na te same dane |
-| P14 „Wspólna przyczyna jako most” | przyjęty; wykres niższy, bez linii pokrywającej się z osią |
+| P14 „Wspólna przyczyna w drzewie” | 2026-12-15: zastąpiony sceną w 5 kadrach na drzewie Bananpolu (jeden liść C, droga {I, C}, 0.000674, podłoga 0.00005); stara piaskownica z architekturami i ryciną `f9_wspolna` usunięta; redundancja tylko w przykładzie 9.7 (b) jako dwie instalacje gaśnicze |
 | P15 „Dwa światy jednego liścia” | przyjęty; otwiera rozdział 6 |
 | P16A „Ta sama redukcja każdego liścia” | przyjęty |
 | P16B | usunięty (`f9p_16b_ui`, rycina `f9_pole`) |

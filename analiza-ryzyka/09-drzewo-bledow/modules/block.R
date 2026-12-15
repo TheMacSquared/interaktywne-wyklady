@@ -484,9 +484,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           "D = C ∪ D₀ i S = C ∪ S₀, więc TOP = I ∩ (C ∪ D₀ ∪ S₀). D₀ i S₀ oznaczają lokalne niepowodzenia bez wspólnej przyczyny; q = P(C | I)."
         ),
         body = list(
-          # Piaskownica P14: wspólna przyczyna z własnymi, stałymi parametrami.
-          # Prototyp P14C (jedno drzewo krok po kroku) do porównania z P14.
-          f9p_get("f9p_14c_ui"),
+          # Scena P14: wspólna przyczyna krok po kroku w drzewie Bananpolu.
           f9p_get("f9p_14_ui"),
           risk_formula("P(\\mathrm{TOP})=P(I)\\,\\bigl[q+(1-q)\\bigl(1-(1-d_0)(1-s_0)\\bigr)\\bigr]", num = "9.8",
             legend = c("q=P(C\\mid I)" = "prawdopodobieństwo wspólnego niepowodzenia obu funkcji przy zapłonie", "d_0, s_0" = "lokalne niepowodzenia detekcji i tłumienia bez przyczyny C")),
