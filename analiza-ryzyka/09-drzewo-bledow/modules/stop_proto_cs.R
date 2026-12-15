@@ -5,7 +5,7 @@
 # Liczby są ilustracyjne; wszystkie wyniki liczone tutaj, nie przepisane.
 
 # ============================================================================
-# P21 — ZDROWY TŁUSZCZYK: SKAŻONA PARTIA MASŁA ORZECHOWEGO
+# P21 — THAT’S A LOT OF NUTS: SKAŻONA PARTIA MASŁA ORZECHOWEGO
 # ============================================================================
 
 f9p21_tree <- f9p_gate("TOP", c("Skażona partia", "trafia do sklepów"), "and",
@@ -21,6 +21,19 @@ f9p21_tree <- f9p_gate("TOP", c("Skażona partia", "trafia do sklepów"), "and",
       f9p_leaf("R", c("Przegląd", "pominięty")), short = "X ∪ R"),
     f9p_leaf("L", c("Badanie", "nie wykrywa")), short = "G4 ∩ L"))
 
+# To samo zdarzenie szczytowe narysowane tak, by czujnik X występował raz:
+# TOP = (A ∪ W) ∩ (X ∪ (N ∩ R)) ∩ L. Rachunek bramka po bramce jest tu dokładny.
+f9p21_tree1 <- f9p_gate("TOP", c("Skażona partia", "trafia do sklepów"), "and",
+  f9p_gate("G1", c("Skażenie", "w produkcji"), "or",
+    f9p_leaf("A", c("Orzechy", "skażone")),
+    f9p_leaf("W", c("Skażenie", "na linii")), short = "A ∪ W"),
+  f9p_gate("G5", c("Za słabe prażenie", "niezauważone"), "or",
+    f9p_leaf("X", c("Czujnik", "zawyża")),
+    f9p_gate("G6", c("Zła nastawa", "i brak przeglądu"), "and",
+      f9p_leaf("N", c("Nastawa", "za niska")),
+      f9p_leaf("R", c("Przegląd", "pominięty")), short = "N ∩ R"), short = "X ∪ (N ∩ R)"),
+  f9p_leaf("L", c("Badanie", "nie wykrywa")))
+
 f9p21_pv <- c(A = 0.01, W = 0.005, X = 0.003, N = 0.002, R = 0.1, L = 0.3)
 f9p21_p <- vapply(f9p21_pv, f9p_num, "")
 f9p21_s <- with(as.list(f9p21_pv), risk_gate_or(c(A, W)))
@@ -33,11 +46,9 @@ f9p21_right <- with(as.list(f9p21_pv), f9p21_s * L * risk_gate_or(c(X, N * R)))
 f9p21_cuts <- with(as.list(f9p21_pv), c(AXL = A * X * L, WXL = W * X * L, ANRL = A * N * R * L, WNRL = W * N * R * L))
 f9p21_share_x <- sum(f9p21_cuts[c("AXL", "WXL")]) / sum(f9p21_cuts)
 f9p21_batches <- 500
-f9p21_naive_vals <- c(G1 = f9p_num(f9p21_s, 5), G2 = f9p_num(f9p21_roast, 6), G4 = f9p_num(f9p21_log, 4),
-  G3 = f9p_num(f9p21_ctrl, 5), TOP = f9p_num(f9p21_naive, 7))
 
 f9p_21_ui <- f9p_tree_ui("P21", "przypadek", "That’s a Lot of Nuts: powtórzony czujnik",
-  trees = list(main = f9p21_tree), list(
+  trees = list(main = f9p21_tree, one = f9p21_tree1), list(
   f9p_frame("Drzewo", "Skażona partia trafia do sklepów, gdy skażenie wejdzie do produkcji, prażenie go nie zabije i kontrola końcowa je przepuści. Kontrola ma dwa ogniwa: dziennik temperatur HACCP i badanie laboratoryjne próbki.",
     f9p_view(p = f9p21_p),
     read = "prawdopodobieństwa na jedną partię"),
@@ -47,10 +58,12 @@ f9p_21_ui <- f9p_tree_ui("P21", "przypadek", "That’s a Lot of Nuts: powtórzon
   f9p_frame("Przekroje", sprintf("Minimalne przekroje mają rząd 3 albo 4. Dwa przekroje z czujnikiem dają %.0f%% ryzyka; pozostałe wymagają naraz złej nastawy i pominiętego przeglądu.", 100 * f9p21_share_x),
     f9p_view(p = f9p21_p, mark = c("X1", "X2", "L")),
     read = "{A, X, L}; {W, X, L}; {A, N, R, L}; {W, N, R, L}"),
-  f9p_frame("Naiwnie i poprawnie", sprintf("Rachunek bramka po bramce liczy tak, jakby firma miała dwa niezależne czujniki. Przy %d partiach rocznie daje to skażoną partię w sklepie raz na około %s lat; poprawny wynik to raz na około %s lat.",
-      f9p21_batches, format(round(1 / (f9p21_batches * f9p21_naive), -1), big.mark = " "), format(round(1 / (f9p21_batches * f9p21_right), -1), big.mark = " ")),
-    f9p_view(p = f9p21_p, values = f9p21_naive_vals, mark = c("X1", "X2")),
-    read = sprintf("poprawnie %s, naiwnie %s na partię (%.1f raza mniej)", f9p_num(f9p21_right, 7), f9p_num(f9p21_naive, 7), f9p21_right / f9p21_naive))
+  f9p_frame("Drzewo z jednym czujnikiem", sprintf("Ten sam warunek można narysować tak, żeby czujnik występował raz: prażenie jest za słabe i nikt tego nie widzi, gdy zawyża czujnik albo gdy jednocześnie nastawa jest za niska i przegląd pominięty. W takim drzewie rachunek bramka po bramce jest dokładny. Przy %d partiach rocznie to skażona partia w sklepie raz na około %s lat.",
+      f9p21_batches, format(round(1 / (f9p21_batches * f9p21_right), -1), big.mark = " ")),
+    f9p_view(tree = "one", p = f9p21_p, mark = "X", values = c(G1 = f9p_num(f9p21_s, 5), G6 = f9p_num(f9p21_pv[["N"]] * f9p21_pv[["R"]], 4),
+      G5 = f9p_num(with(as.list(f9p21_pv), risk_gate_or(c(X, N * R))), 5), TOP = f9p_num(f9p21_right, 7))),
+    read = sprintf("P(TOP) = %s · %s · 0.3 ≈ %s na partię", f9p_num(f9p21_s, 5),
+      f9p_num(with(as.list(f9p21_pv), risk_gate_or(c(X, N * R))), 5), f9p_num(f9p21_right, 7)))
 ))
 
 # ============================================================================
