@@ -69,7 +69,7 @@ stopifnot(
 # proto = FALSE daje zwykłą figurę z etykietą rodzaju.
 i10p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = TRUE) {
   body <- tags$div(`data-proto` = num, ...)
-  if (!proto) return(figure_panel(label = kind, title = title, width_mode = width_mode, body))
+  if (!proto) return(figure_panel(label = risk_capitalize(kind), title = title, width_mode = width_mode, body))
   figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,
     color = upwr_single_alt, width_mode = width_mode, body)
 }

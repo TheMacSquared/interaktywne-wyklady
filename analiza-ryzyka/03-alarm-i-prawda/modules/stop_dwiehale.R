@@ -66,7 +66,7 @@ a3_stop_halls_css <- "
 
 a3_stop_halls_ui <- figure_panel(
   label = "Scena",
-  title = "Dwie hale, ten sam czujnik",
+  title = "Częstość bazowa: ten sam czujnik w nowej i starej hali",
   full_width = TRUE,
   tags$style(HTML(a3_stop_halls_css)),
   tags$div(class = "lc-dh",

@@ -120,15 +120,23 @@ z6p21_card <- function(rows, version, head, sign = NULL, nums = seq_along(rows))
 z6p21_head <- "Raport z oceny ryzyka · wentylator 2 · maj"
 
 # ---- Otwarcie (rozdz. 1) --------------------------------------------------------
-z6p_21_ui <- z6p_panel("P21", "scena", "Raport, który przejdzie przez cały wykład", proto = FALSE, z6p_css, z6p16a_css, z6p21_css,
+z6p_21_ui <- z6p_panel("P21", "scena", "Raport o ryzyku przegrzania łożyska: wersja wyjściowa", proto = FALSE, z6p_css, z6p16a_css, z6p21_css,
   tags$div(class = "z6p16a",
     z6p21_card(z6p21_rows, "bad", z6p21_head, sign = "Wniosek działu: sytuacja pod kontrolą, bez inwestycji.")),
   lc_caption("Każdy wiersz brzmi rozsądnie i każdy jest błędny albo pusty. Kolejne rozdziały poprawiają je po kolei; poprawiony raport składamy w rozdziale 8."))
 
 # ---- Poprawka na końcu rozdziału --------------------------------------------------
+# Tytuł poprawki nazywa pojęcie rozdziału, z którego pochodzi poprawka.
+z6p21_fix_titles <- c(
+  "2" = "Poprawka raportu: zmienność",
+  "4" = "Poprawka raportu: standaryzacja",
+  "5" = "Poprawka raportu: hierarchia interwencji",
+  "7" = "Poprawka raportu: ciężki ogon"
+)
+
 z6p_21_fix <- function(ch) {
   idx <- which(vapply(z6p21_rows, function(r) r$ch == ch, logical(1)))
-  z6p_panel(paste0("P21-", ch), "poprawka", "Poprawka do raportu", width_mode = "text", proto = FALSE,
+  z6p_panel(paste0("P21-", ch), "poprawka", z6p21_fix_titles[[as.character(ch)]], width_mode = "text", proto = FALSE,
     z6p_css, z6p16a_css, z6p21_css,
     tags$div(class = "z6p16a",
       z6p21_card(z6p21_rows[idx], "fix", nums = idx,
@@ -139,7 +147,7 @@ z6p_21_fix <- function(ch) {
 # ---- Lina dźwigu (rozdz. 6) -------------------------------------------------------
 z6p21_lina_head <- "Raport z oceny ryzyka · lina dźwigu w magazynie"
 
-z6p_21_lina_ui <- z6p_panel("P21-6a", "scena", "Raport o linie dźwigu", width_mode = "text", proto = FALSE,
+z6p_21_lina_ui <- z6p_panel("P21-6a", "scena", "Model obciążenie–wytrzymałość: raport o linie dźwigu", width_mode = "text", proto = FALSE,
   z6p_css, z6p16a_css, z6p21_css,
   tags$div(class = "z6p16a", z6p21_card(z6p21_lina, "bad", z6p21_lina_head)),
   lc_caption("Ten sam szablon co raport o łożysku i te same pułapki: liczba, której nie da się obronić, brak modelu i działanie bez rachunku. Poprawiamy go na końcu rozdziału."))
@@ -149,7 +157,7 @@ z6p_21_lina <- z6p_panel("P21-6", "poprawka", "Raport o linie dźwigu, przed i p
   tags$div(class = "z6p16a", z6p21_card(z6p21_lina, "fix", z6p21_lina_head)))
 
 # ---- Domknięcie (rozdz. 8): wersja poprawiona z przełącznikiem ----------------------
-z6p_16a_ui <- z6p_panel("P16A", "domknięcie", "Raport, wersja poprawiona", proto = FALSE, z6p_css, z6p16a_css, z6p21_css,
+z6p_16a_ui <- z6p_panel("P16A", "domknięcie", "Raport o ryzyku przegrzania łożyska: wersja poprawiona", proto = FALSE, z6p_css, z6p16a_css, z6p21_css,
   lc_toggle_button("z6p16a_toggle", "Pokaż raport z rozdziału 1", "Pokaż raport poprawiony", variant = "outline"),
   lc_toggle_content("z6p16a_toggle",
     off = tags$div(class = "z6p16a",

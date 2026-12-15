@@ -96,7 +96,7 @@ a3_stop_examples_css <- "
 
 a3_stop_examples_ui <- figure_panel(
   label = "Przykład",
-  title = "Ten sam wzór w trzech firmach",
+  title = "Próg reakcji q* = c/L w trzech firmach",
   full_width = TRUE,
   tags$style(HTML(a3_stop_examples_css)),
   tags$div(class = "lc-ex", `data-mode` = "one",

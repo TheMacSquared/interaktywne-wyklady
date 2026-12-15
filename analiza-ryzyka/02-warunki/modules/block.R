@@ -66,7 +66,7 @@ warunki_odprawa_frames <- list(
 )
 warunki_odprawa_widget <- figure_panel(
   label = "Scena",
-  title = "Odprawa: trzy pytania o ten sam incydent",
+  title = "P(A ∩ B), P(A | B) i P(B | A): trzy pytania o ten sam incydent",
   full_width = TRUE,
   tags$div(class = "lc-od",
     `data-config` = jsonlite::toJSON(c(list(years = 2L, hot = 100L, inc_hot = 12L, inc_cold = 5L),
@@ -112,21 +112,21 @@ warunki_calendar_panel <- function(title, sorts = c(hot = "Posortuj według prze
   )
 }
 
-warunki_calendar_widget <- warunki_calendar_panel("Dwa lata pracy Bananpolu: 1000 zmian")
+warunki_calendar_widget <- warunki_calendar_panel("Prawdopodobieństwo warunkowe w kalendarzu 1000 zmian")
 
 # Ten sam rejestr przy pytaniu o symetrię zależności: sortowanie według
 # przegrzania albo według incydentu.
-warunki_calendar_pora_widget <- warunki_calendar_panel("Czy noc coś zmienia?",
+warunki_calendar_pora_widget <- warunki_calendar_panel("Niezależność zdarzeń: pora zmiany a incydent",
   sorts = c(hot = "Posortuj według przegrzania", pora = "Posortuj według pory zmiany"))
 
-warunki_calendar_both_widget <- warunki_calendar_panel("Ten sam rejestr w obie strony",
+warunki_calendar_both_widget <- warunki_calendar_panel("Symetria zależności: rejestr sortowany według przegrzania i według incydentu",
   sorts = c(hot = "Posortuj według przegrzania", inc = "Posortuj według incydentu"))
 
 # Mozaika: szerokość pasa to udział przegrzania, wysokość zamalowanej części
 # to P(incydent | pas), linia przerywana to P(incydent). Suwak czyta modules/filtr.js.
 warunki_mosaic_widget <- figure_panel(
   label = "Eksperyment",
-  title = "Te same zmiany jako pola",
+  title = "Prawdopodobieństwo warunkowe jako udział pola",
   full_width = TRUE,
   tags$div(class = "lc-mz",
     `data-config` = '{"share":0.10,"p_hot":0.12,"p_cold":0.005556,"slider":"w2_mz_share"}',
@@ -255,7 +255,7 @@ warunki_raport_frames <- list(
 )
 warunki_raport_widget <- figure_panel(
   label = "Scena",
-  title = "Raport kierownika: skąd biorą się incydenty?",
+  title = "Prawdopodobieństwo całkowite: skąd biorą się incydenty",
   full_width = TRUE,
   tags$div(class = "lc-rk",
     `data-config` = jsonlite::toJSON(list(frames = warunki_raport_frames), auto_unbox = TRUE),
@@ -276,7 +276,7 @@ warunki_raport_widget <- figure_panel(
 # Gra Monty Halla: logikę, bramki i symulację prowadzi modules/monty.js (bez
 # serwera, także offline); odsetek wygranych rysuje rycina lcSF „w2_monty”.
 warunki_monty_widget <- figure_panel(
-  label = "Idź na całość",
+  label = "Najpierw zdecyduj",
   title = "Zostać przy bramce czy zmienić wybór?",
   full_width = TRUE,
   tags$div(class = "w2-monty",
@@ -359,7 +359,7 @@ warunki_views_table <- function(d = warunki_views_counts) {
 }
 
 warunki_views_widget <- figure_panel(
-  label = "Trzy widoki", title = "Te same liczby: drzewo, tabela i dane do jUPWR",
+  label = "Trzy widoki", title = "Reguła iloczynu w trzech zapisach: drzewo, tabela, dane do jUPWR",
   warunki_views_tree_svg(),
   lc_plots(
     warunki_views_table(),
@@ -447,7 +447,7 @@ warunki_tree_widget <- function(cases, label, title, paths = FALSE) {
 }
 
 warunki_path_widget <- warunki_tree_widget(warunki_tree_cases["bananpol"],
-  label = "Przykład liczbowy", title = "Od warunku do wspólnej drogi", paths = TRUE)
+  label = "Przykład liczbowy", title = "Reguła iloczynu: od P(B | A) do P(A ∩ B)", paths = TRUE)
 
 warunki_cases_widget <- warunki_tree_widget(warunki_tree_cases,
   label = "Ten sam wzór", title = "Reguła iloczynu w czterech sytuacjach")
@@ -481,7 +481,7 @@ warunki_signal_panel <- figure_panel(
 warunki_sciaga_widget <- tagList(
   figure_panel(
     label = "Ściąga 2.1",
-    title = "Trzy zapisy, trzy pytania",
+    title = "Cztery zapisy prawdopodobieństwa i ich mianowniki",
     full_width = TRUE,
     lc_table(
       data.frame(

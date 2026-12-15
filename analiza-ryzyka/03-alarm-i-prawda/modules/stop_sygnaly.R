@@ -121,7 +121,7 @@ a3_signals_op <- function(x, arrow = FALSE) tags$div(class = paste("lc-sg-op-big
 
 a3_stop_signals_ui <- figure_panel(
   label = "Przykład",
-  title = "Ten sam start, różne sygnały",
+  title = "Iloraz wiarygodności: szanse po trzech różnych sygnałach",
   full_width = TRUE,
   tags$style(HTML(a3_stop_signals_css)),
   tags$div(class = "lc-sg", `data-mode` = "one",

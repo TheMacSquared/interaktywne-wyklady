@@ -200,7 +200,7 @@ a3_stop_campaign_ui <- local({
   }
   figure_panel(
     label = "Galeria",
-    title = "Ten sam czujnik w kampanii testowej i w hali",
+    title = "Czułość i swoistość: kampania testowa a praca w hali",
     full_width = TRUE,
     a3_stop_campaign_css,
     tags$div(class = "a3-kp-pair",

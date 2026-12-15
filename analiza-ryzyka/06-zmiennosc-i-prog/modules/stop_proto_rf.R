@@ -12,7 +12,7 @@
 # P14A — GALERIA TRZECH MODELI (przyjęta 17.11.2026)
 # ============================================================================
 
-z6p_14a_ui <- z6p_panel("P14A", "galeria", "Ten sam środek, inny ogon", proto = FALSE,
+z6p_14a_ui <- z6p_panel("P14A", "galeria", "Rozkłady o tej samej średniej i różnych ogonach", proto = FALSE,
   lc_sf_figure("z6_modele",
     control = lc_segmented("z6p14_view", "Widok",
       choices = c("Cały rozkład" = "all", "Ogon powyżej 88°C" = "tail")),

@@ -115,13 +115,13 @@ z6p6_frames <- list(
 )
 
 z6p_6_ui <- tagList(z6p6_css,
-  z6p_frames_ui("P6", "pojęcie", "Temperatura i ciśnienie na jednej linijce", z6p6_frames, z6p6_svg, proto = FALSE))
+  z6p_frames_ui("P6", "pojęcie", "Standaryzacja: temperatura i ciśnienie na jednej skali z", z6p6_frames, z6p6_svg, proto = FALSE))
 
 # ============================================================================
 # P7 — PIASKOWNICA „PRÓG TEMPERATURY ŁOŻYSKA”
 # ============================================================================
 
-z6p_7_ui <- z6p_panel("P7", "piaskownica", "Próg temperatury łożyska", proto = FALSE,
+z6p_7_ui <- z6p_panel("P7", "piaskownica", "Prawdopodobieństwo przekroczenia progu temperatury łożyska", proto = FALSE,
   lc_sf_figure("z6_prog",
     control = list(lc_sf_slider("z6p7_c", "Próg c", 78, 95, 85, 0.5, suffix = "°C")),
     toolbar = lc_readouts(z6p_read("z", "z progu"), z6p_read("p", "P(T > c)", upwr_accent),
@@ -170,7 +170,7 @@ z6p8_eye <- local({
 })
 
 z6p_8_ui <- tagList(z6p8_css,
-  z6p_scene_ui("P8", "scena", "Dzienniki zmian", "zmiany", z6p8_config, proto = FALSE,
+  z6p_scene_ui("P8", "scena", "Przekroczenie progu w zmianie: 8 niezależnych pomiarów", "zmiany", z6p8_config, proto = FALSE,
     tags$div(class = "z6p-nav",
       z6p_seg("question", "Pytanie", c("o pomiar" = "meas", "o zmianę" = "shift", "oba naraz" = "both"))),
     z6p_out("read"),
@@ -227,7 +227,7 @@ z6p8b_fc <- z6p8b_flags(z6p8b_seed_cor, TRUE)
 z6p8b_read <- function(f) sprintf("czerwonych kratek: %d z %d · zmian z alarmem: %d z %d",
   sum(f), length(f), sum(rowSums(f) > 0), nrow(f))
 
-z6p_8b_ui <- z6p_panel("P8b", "przypadek brzegowy", "Te same pomiary, inne zmiany", proto = FALSE,
+z6p_8b_ui <- z6p_panel("P8b", "przypadek brzegowy", "Pomiary niezależne a skorelowane", proto = FALSE,
   z6p_css, z6p8_css,
   tags$div(class = "z6p8-pair",
     tags$div(z6p8b_svg(z6p8b_fi, "pomiary niezależne"), tags$p(class = "z6p-read", z6p8b_read(z6p8b_fi))),

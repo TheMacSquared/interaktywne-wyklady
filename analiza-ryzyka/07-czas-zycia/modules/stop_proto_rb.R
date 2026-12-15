@@ -22,7 +22,7 @@ c7p_rb_mission <- c("500 h" = "500", "1000 h" = "1000", "3000 h" = "3000")
 # P2B — DWIE GĘSTOŚCI OSOBNO: PRZED KRESKĄ I ZA KRESKĄ
 # ============================================================================
 
-c7p_2b_ui <- c7p_panel("P2B", "galeria", "Dwie oferty, jedna średnia: gęstości osobno",
+c7p_2b_ui <- c7p_panel("P2B", "galeria", "Ten sam MTTF, różne R(t): gęstości obu ofert",
   lc_sf_figure("c7_gestosci_b",
     control = lc_segmented("c7p2b_t", "Wymagany czas pracy", c7p_rb_mission, selected = "1000"),
     toolbar = lc_readouts(c7p_read("ra", "R(t) oferty A"), c7p_read("rb", "R(t) oferty B")),
@@ -35,7 +35,7 @@ c7p_2b_ui <- c7p_panel("P2B", "galeria", "Dwie oferty, jedna średnia: gęstośc
 # P8 — CZTERY FUNKCJE, JEDNA CHWILA
 # ============================================================================
 
-c7p_8_ui <- c7p_panel("P8", "pojęcie", "Cztery funkcje, jedna chwila",
+c7p_8_ui <- c7p_panel("P8", "pojęcie", "F, R, f i h w jednej chwili t",
   lc_sf_figure("c7_cztery",
     control = list(
       lc_sf_slider("c7p8_t", "Czas t", 0, 4000, 1000, 50, suffix = " h"),
@@ -52,7 +52,7 @@ c7p_8_ui <- c7p_panel("P8", "pojęcie", "Cztery funkcje, jedna chwila",
 # P10 — POLE POD HAZARDEM
 # ============================================================================
 
-c7p_10_ui <- c7p_panel("P10", "pojęcie", "Pole pod hazardem",
+c7p_10_ui <- c7p_panel("P10", "pojęcie", "Skumulowany hazard H(t) jako pole pod h(t)",
   lc_sf_figure("c7_pole_hazardu",
     control = lc_sf_slider("c7p10_t", "Czas t", 100, 3000, 1000, 50, suffix = " h"),
     toolbar = lc_readouts(c7p_read("ha", "Pole H(t), oferta A"), c7p_read("hb", "Pole H(t), oferta B"),

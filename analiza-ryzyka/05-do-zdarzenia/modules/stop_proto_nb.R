@@ -23,7 +23,7 @@ d5p7_css <- tags$style(HTML("
   }
 "))
 
-d5p7d_ui <- d5p_panel("Piaskownica", "Rozkład i jego geometryczny cień",
+d5p7d_ui <- d5p_panel("Piaskownica", "Rozkład ujemny dwumianowy a geometryczny",
   d5p_css, d5p7_css,
   tags$div(class = "lc-nb", `data-r` = "3", `data-p` = "0.10",
     lc_toolbar(

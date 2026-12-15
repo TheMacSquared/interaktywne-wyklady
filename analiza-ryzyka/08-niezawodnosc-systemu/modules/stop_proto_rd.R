@@ -79,7 +79,7 @@ s8p3_svg <- function(step) {
       s8p_rbd_center(400, 258, stages = s8p3_def_a, labels = s8p3_lab, sub = s8p3_sub, up = c(TRUE, TRUE, FALSE), lamp = NULL))
   )
 }
-s8p_3_ui <- s8p_frames_ui("P3", "scena", "Co znaczy „działa”?", s8p3_frames, s8p3_svg)
+s8p_3_ui <- s8p_frames_ui("P3", "scena", "Definicja sukcesu systemu", s8p3_frames, s8p3_svg)
 
 # Panel „Kontrakt modelu” (rozdział 2): cztery warunki analizy jako karty 2 × 2.
 # Statyczny obraz do omówienia po scenie P3 i kadrach P4A.
@@ -152,7 +152,7 @@ s8p4_svg <- function(step) {
     "Te same punkty z krzywymi niezawodności wentylatora i czujnika.",
     "Na kresce 1000 godzin czujnik ma 0.9942, wentylator 0.92.")[step], s8p4_plot(step))
 }
-s8p_4a_ui <- s8p_frames_ui("P4A", "pojęcie", "Dwa horyzonty na jednej osi czasu", s8p4_frames, s8p4_svg)
+s8p_4a_ui <- s8p_frames_ui("P4A", "pojęcie", "Horyzont analizy: dwa horyzonty na jednej osi czasu", s8p4_frames, s8p4_svg)
 
 # ============================================================================
 # P10 — ZWIJANIE SCHEMATU (przykład 8.5)
@@ -192,7 +192,7 @@ s8p10_svg <- function(step) {
       })
   )
 }
-s8p_10_ui <- s8p_frames_ui("P10", "pojęcie", "Zwijanie schematu", s8p10_frames, s8p10_svg)
+s8p_10_ui <- s8p_frames_ui("P10", "pojęcie", "Redukcja układu mieszanego krok po kroku", s8p10_frames, s8p10_svg)
 
 # ============================================================================
 # P15 — SCENA „JEDNA ROZDZIELNICA” (przykład 8.8)
@@ -243,7 +243,7 @@ s8p15_svg <- function(step) {
         "tysiąc okresów pracy · złote: pada rozdzielnica · burgund: stają oba wentylatory"))
   )
 }
-s8p_15_ui <- s8p_frames_ui("P15", "scena", "Jedna rozdzielnica", s8p15_frames, s8p15_svg)
+s8p_15_ui <- s8p_frames_ui("P15", "scena", "Awaria ze wspólnej przyczyny: wspólna rozdzielnica", s8p15_frames, s8p15_svg)
 
 # ============================================================================
 # P18 — SCENA „CZWARTY WENTYLATOR” (wzór 8.13, r = 0.9)
@@ -280,7 +280,7 @@ s8p18_svg <- function(step) {
     s8p_text(238, 16, "koszt", 12, "s8p-subtle"), s8p_text(330, 16, "nieudane okresy pracy na 10 000", 12, "s8p-subtle"),
     paste(vapply(seq_len(k), s8p18_row, character(1)), collapse = ""))
 }
-s8p_18_ui <- s8p_frames_ui("P18", "scena", "Czwarty wentylator", s8p18_frames, s8p18_svg)
+s8p_18_ui <- s8p_frames_ui("P18", "scena", "Malejący zysk z redundancji: czwarty wentylator", s8p18_frames, s8p18_svg)
 
 # ============================================================================
 # P24B — DOMKNIĘCIE: PIĘĆ KROKÓW
@@ -297,7 +297,7 @@ s8p24_results <- list(
   c("0.98 · 0.996", sprintf("= %s", s8p_fix(s8p_r_mixed, 3))),
   c(sprintf("0.99 · %s", s8p_fix(s8p_r_mixed, 3)), sprintf("= %s", s8p_fix(s8p24_r, 3))),
   c(sprintf("C: +%s", s8p_fix(s8p24_gain[["Sterownik C"]], 4)), sprintf("A: +%s", s8p_fix(s8p24_gain[["Wentylator A"]], 4))))
-s8p_24b_ui <- s8p_panel("P24B", "domknięcie", "Pięć kroków i ich wyniki", s8p_css,
+s8p_24b_ui <- s8p_panel("P24B", "domknięcie", "Analiza niezawodności w pięciu krokach: wyniki", s8p_css,
   s8p_svg(800, 170, "Mapa pięciu kroków analizy: sukces, wymagany czas pracy, redukcja 0.976, wspólna przyczyna 0.966, wrażliwość.",
     paste(vapply(1:5, function(i) { x <- 8 + (i - 1) * 160; paste0(
       sprintf('<rect class="s8p-paper" x="%g" y="10" width="144" height="148" rx="8"/>', x),

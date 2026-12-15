@@ -116,4 +116,4 @@ c7pl_desk <- function() tags$div(class = "c7pl-desk", lapply(c7pl_cases, c7pl_ca
 c7pl_after <- lc_caption("Z czterech spraw wynika siedem pytań; numery są takie jak w mapie wykładu niżej. Każde pytanie to inna decyzja, ale wszystkie zależą od tego, jak ryzyko awarii zmienia się z wiekiem wentylatora.")
 
 c7p_29a_ui <- tagList(c7pl_css,
-  c7p_panel("P29A", "scena", "Cztery sprawy na biurku", c7pl_desk(), c7pl_after))
+  c7p_panel("P29A", "scena", "Cztery pytania o czas życia: mapa wykładu", c7pl_desk(), c7pl_after))

@@ -10,7 +10,7 @@
 # P9B — TE SAME R, DWA SYSTEMY
 # ============================================================================
 
-s8p_9b_ui <- s8p_panel("P9B", "piaskownica", "Te same R, dwa systemy",
+s8p_9b_ui <- s8p_panel("P9B", "piaskownica", "Układ szeregowy a równoległy przy tych samych R",
   lc_sf_figure("s8_architektury",
     control = list(
       lc_sf_slider("s8p9b_r1", "R₁", 0.5, 1, 0.92, 0.01),
@@ -31,7 +31,7 @@ s8p_9b_ui <- s8p_panel("P9B", "piaskownica", "Te same R, dwa systemy",
 # P11A — SYSTEM POD NAJSŁABSZYM SZEREGIEM
 # ============================================================================
 
-s8p_11a_ui <- s8p_panel("P11A", "piaskownica", "System pod najsłabszym szeregiem",
+s8p_11a_ui <- s8p_panel("P11A", "piaskownica", "Systemowa R(t) układu mieszanego: wentylatory A, B i sterownik C",
   lc_sf_figure("s8_czas",
     control = list(
       lc_segmented("s8p11a_view", "Pokaż", c("Niezawodność R(t)" = "r", "Awarie 1 − R(t)" = "f")),

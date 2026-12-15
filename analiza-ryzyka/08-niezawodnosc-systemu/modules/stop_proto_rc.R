@@ -85,7 +85,7 @@ s8p2_views <- c(list(log = list(svg = s8p2_log_svg(),
   read = NULL)),
   s8p2_views)
 
-s8p_2a_ui <- s8p_views_ui("P2A", "galeria", "Sto okresów pracy, trzy logiki",
+s8p_2a_ui <- s8p_views_ui("P2A", "galeria", "Trzy logiki sukcesu na stu okresach pracy",
   s8p_seg("view", "Widok", c("Dziennik" = "log", "Oba wymagane" = "series", "Tylko E₁" = "single", "Wystarczy jeden" = "parallel")),
   s8p2_views,
   lc_caption("Kratka to jeden okres pracy dwóch elementów o R = 0.9. Logiki porządkują dziennik w cztery grupy; przełącznik zmienia tylko to, które grupy liczą się jako porażka."))
@@ -113,7 +113,7 @@ s8p5_arch <- function(key, h = 190) {
 }
 s8p5_keys <- stats::setNames(names(s8p5_archs), vapply(s8p5_archs, function(a) a$title, ""))
 
-s8p_5a_ui <- s8p_panel("P5A", "piaskownica", "Zepsuj blok, szukaj drogi", s8p_css,
+s8p_5a_ui <- s8p_panel("P5A", "piaskownica", "Schemat blokowy: droga sukcesu po awarii bloku", s8p_css,
   s8p_rbd_scene_multi(lapply(stats::setNames(nm = names(s8p5_archs)), s8p5_arch), s8p_seg("arch", "Układ", s8p5_keys)),
   lc_caption("Kliknij blok, żeby go zepsuć; drugi klik go naprawia. Linia świeci tam, dokąd da się dojść od wejścia przez działające bloki."))
 
@@ -186,7 +186,7 @@ for (.setup in names(s8p21_setups)) for (.event in c("none", "disk", "fire", "ra
     read = sprintf("ocalałe kopie: %d z 3", sum(s8p21_up(.setup, .event))))
 }
 
-s8p_21_ui <- s8p_views_ui("P21", "scena", "Trzy kopie, jedna serwerownia",
+s8p_21_ui <- s8p_views_ui("P21", "scena", "Redundancja a wspólna przyczyna: trzy kopie w jednej serwerowni",
   tagList(s8p_seg("view", "Gdzie leżą kopie", c("Trzy w serwerowni" = "same", "Reguła 3-2-1" = "rule")),
     s8p_seg("view", "Zdarzenie", c("Spokój" = "none", "Awaria dysku" = "disk", "Pożar serwerowni" = "fire", "Ransomware" = "ransom"))),
   s8p21_views)
@@ -233,7 +233,7 @@ s8p22_svg <- function(el) {
 s8p22_views <- lapply(c(C = "C", A = "A", B = "B"), function(el) list(svg = s8p22_svg(el), text = s8p22_text[[el]],
   read = sprintf("zysk z poprawy tego elementu o 0.01: %s", s8p_fix(0.01 * s8p22_ib[[el]], 5))))
 
-s8p_22_ui <- s8p_views_ui("P22", "galeria", "Kiedy element rozstrzyga?",
+s8p_22_ui <- s8p_views_ui("P22", "galeria", "Istotność Birnbauma: kiedy element rozstrzyga o stanie systemu",
   s8p_seg("view", "Element w złotej ramce", c("Sterownik C" = "C", "Wentylator A" = "A", "Wentylator B" = "B")),
   s8p22_views)
 

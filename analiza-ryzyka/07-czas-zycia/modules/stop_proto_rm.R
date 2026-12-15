@@ -103,4 +103,4 @@ c7p30_frames <- list(
 )
 
 c7p_30_ui <- tagList(c7pc_css, c7pm_css,
-  c7p_frames_ui("P30", "przykłady", "Trzy rachunki w skrócie", c7p30_frames, c7p30_svg))
+  c7p_frames_ui("P30", "przykłady", "Trzy sposoby liczenia λ z danych cenzorowanych", c7p30_frames, c7p30_svg))

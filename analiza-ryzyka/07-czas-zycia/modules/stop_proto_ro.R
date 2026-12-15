@@ -104,7 +104,7 @@ c7p33_frames <- list(
 )
 
 c7p_33_ui <- tagList(c7po_css,
-  c7p_frames_ui("P33", "pojęcie", "Te same trzy pytania: w krokach i w czasie", c7p33_frames, c7p33_svg))
+  c7p_frames_ui("P33", "pojęcie", "Geometryczny i ujemny dwumianowy a wykładniczy i gamma", c7p33_frames, c7p33_svg))
 
 # Tabela i akapit do tekstu wykładu (propozycja): ten sam schemat w krokach i w czasie.
 c7po_table <- lc_table(

@@ -96,7 +96,7 @@ a3_stop_second_css <- "
 
 a3_stop_second_ui <- figure_panel(
   label = "Scena",
-  title = "Drugi telefon",
+  title = "Drugi, warunkowo niezależny czujnik: aktualizacja po dwóch alarmach",
   full_width = TRUE,
   tags$style(HTML(a3_stop_second_css)),
   tags$div(class = "lc-dt",

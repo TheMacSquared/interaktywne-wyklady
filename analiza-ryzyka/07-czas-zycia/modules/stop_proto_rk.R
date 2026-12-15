@@ -162,7 +162,7 @@ c7p27_frames <- local({
 })
 
 c7p_27_ui <- tagList(c7pk_css,
-  c7p_frames_ui("P27", "scena", "Praca, naprawa, praca", c7p27_frames, c7p27_svg))
+  c7p_frames_ui("P27", "scena", "Dostępność A a niezawodność R(t): element naprawialny", c7p27_frames, c7p27_svg))
 
 # Notka nad tekstem wykładu dopisanym razem z prototypem (do decyzji w kolejce).
 c7pk_proposal <- function(text) lc_caption(tags$strong("Propozycja tekstu:"), " ", text, tone = "info")

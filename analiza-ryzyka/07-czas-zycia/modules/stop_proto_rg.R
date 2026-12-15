@@ -23,7 +23,7 @@ c7p13_config <- list(gap = 500, k = 3, limit = 1000, tmax = 4000, bin = 250, see
   p = ppois(2, 1000 / 500))   # P(T₃ > 1000) = P(N(1000) ≤ 2), wzór (7.11)
 
 c7p_13_ui <- tagList(c7p13_css,
-  c7p_scene_ui("P13", "scena", "Magazyn z trzema zapasowymi wentylatorami", "magazyn", c7p13_config,
+  c7p_scene_ui("P13", "scena", "Rozkład gamma: czas do wyczerpania trzech zapasowych wentylatorów", "magazyn", c7p13_config,
     tags$div(class = "c7p13-reads",
       lc_readout("Okresów", c7p_out("n")),
       lc_readout("Zapas wystarczył do dostawy", c7p_out("ok"), color = upwr_accent),
@@ -52,7 +52,7 @@ c7p24_config <- list(gap = c7p_mttf, k = 1, limit = c7p_mission, tmax = 6000, bi
     model2 = ", średni czas do awarii "))
 
 c7p_24_ui <- tagList(c7p13_css,
-  c7p_scene_ui("P24", "scena", "Wentylator za wentylatorem", "magazyn", c7p24_config,
+  c7p_scene_ui("P24", "scena", "Rozkład wykładniczy: czas do pierwszej awarii przy stałym ryzyku", "magazyn", c7p24_config,
     tags$div(class = "c7p13-reads",
       lc_readout("Wentylatorów", c7p_out("n")),
       lc_readout("Dotrwało do przeglądu po 1000 h", c7p_out("ok"), color = upwr_accent),

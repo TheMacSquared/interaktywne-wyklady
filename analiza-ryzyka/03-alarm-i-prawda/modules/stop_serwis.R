@@ -56,7 +56,7 @@ a3_stop_service_css <- "
 
 a3_stop_service_ui <- figure_panel(
   label = "Scena",
-  title = "Serwis szuka winnego",
+  title = "Wzór Bayesa dla kilku przyczyn: który podzespół zawiódł",
   full_width = TRUE,
   tags$style(HTML(a3_stop_service_css)),
   tags$div(class = "lc-sw",

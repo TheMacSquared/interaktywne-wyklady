@@ -17,7 +17,7 @@ z6p_rb_config <- list(mu = z6p_mu, sd = z6p_sd, c = z6p_c)
 # i dawnego histogramu z suwakiem liczebności)
 # ============================================================================
 
-z6p_2b_ui <- z6p_panel("P2B", "symulacja", "Ogon dochodzi ostatni", proto = FALSE,
+z6p_2b_ui <- z6p_panel("P2B", "symulacja", "Przekroczenia progu w rosnącej próbie pomiarów", proto = FALSE,
   lc_sf_figure("z6_hist_b",
     charts = 2,
     headings = c("Histogram pomiarów", "Odsetek pomiarów ponad 85°C"),
@@ -36,7 +36,7 @@ z6p_2b_ui <- z6p_panel("P2B", "symulacja", "Ogon dochodzi ostatni", proto = FALS
 # P3 — POJĘCIE „POLE MIĘDZY DWIEMA KRESKAMI”
 # ============================================================================
 
-z6p_3_ui <- z6p_panel("P3", "pojęcie", "Pole między dwiema kreskami", proto = FALSE,
+z6p_3_ui <- z6p_panel("P3", "pojęcie", "Prawdopodobieństwo jako pole pod gęstością: P(a < T ≤ b)", proto = FALSE,
   lc_sf_figure("z6_pole",
     control = list(
       lc_sf_slider("z6p3_a", "Lewa kreska a", 76, 88, 79, 0.05, suffix = "°C"),
@@ -56,7 +56,7 @@ z6p_3_ui <- z6p_panel("P3", "pojęcie", "Pole między dwiema kreskami", proto = 
 # P5 — POJĘCIE „LINIJKA σ”
 # ============================================================================
 
-z6p_5_ui <- z6p_panel("P5", "pojęcie", "Linijka σ", proto = FALSE,
+z6p_5_ui <- z6p_panel("P5", "pojęcie", "Przedziały μ ± kσ", proto = FALSE,
   lc_sf_figure("z6_linijka",
     control = lc_segmented("z6p5_k", "Przedział",
       choices = c("μ ± 1σ" = "1", "μ ± 2σ" = "2", "μ ± 3σ" = "3"), selected = "1"),

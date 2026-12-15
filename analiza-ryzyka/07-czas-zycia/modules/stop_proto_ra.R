@@ -95,13 +95,13 @@ c7p1_svg <- function(step) {
   c7p_svg(860, c7p1_base + 40, aria, c7p1_panel("a", step), c7p1_panel("b", step))
 }
 
-c7p_1_ui <- c7p_frames_ui("P1", "scena", "Dwie oferty, jedna średnia", c7p1_frames, c7p1_svg)
+c7p_1_ui <- c7p_frames_ui("P1", "scena", "Ten sam MTTF, różne R(t): dwie oferty", c7p1_frames, c7p1_svg)
 
 # ============================================================================
 # P12 — PIASKOWNICA „STAŁY HAZARD”
 # ============================================================================
 
-c7p_12_ui <- c7p_panel("P12", "piaskownica", "Stały hazard: jedna krzywa, inna skala",
+c7p_12_ui <- c7p_panel("P12", "piaskownica", "Rozkład wykładniczy: stały hazard λ",
   lc_sf_figure("c7_staly",
     control = list(lc_sf_slider("c7p12_mttf", "MTTF", 300, 4000, c7p_mttf, 50, suffix = " h")),
     toolbar = lc_readouts(c7p_read("r", "R(1000 h)", upwr_accent), c7p_read("med", "Mediana"),

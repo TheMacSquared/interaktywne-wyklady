@@ -62,5 +62,5 @@ d5p_dost_svg <- function(step) {
     d5p_axis(x_of, base + 6, c(0, 20, 40, 60, 80, 100, 120), label = "liczba kontroli do trzeciej wady"))
 }
 
-d5p_dost_scene_ui <- d5p_frames_ui("Scena", "Dziesięć audytów u każdego dostawcy",
+d5p_dost_scene_ui <- d5p_frames_ui("Scena", "Rozrzut jakości: dziesięć audytów u każdego dostawcy",
   d5p_dost_frames, d5p_dost_svg, d5p_frame_body)
