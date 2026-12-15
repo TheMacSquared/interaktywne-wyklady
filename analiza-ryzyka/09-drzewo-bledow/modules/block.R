@@ -485,6 +485,9 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
         ),
         body = list(
           # Piaskownica P14: wspólna przyczyna z własnymi, stałymi parametrami.
+          # Prototypy P14A (kadry: schemat + kratki) i P14B (zysk z redundancji) do wyboru zamiast P14.
+          f9p_get("f9p_14a_ui"),
+          f9p_get("f9p_14b_ui"),
           f9p_get("f9p_14_ui"),
           risk_formula("P(\\mathrm{TOP})=P(I)\\,\\bigl[q+(1-q)\\bigl(1-(1-d_0)(1-s_0)\\bigr)\\bigr]", num = "9.8",
             legend = c("q=P(C\\mid I)" = "prawdopodobieństwo wspólnego niepowodzenia obu funkcji przy zapłonie", "d_0, s_0" = "lokalne niepowodzenia detekcji i tłumienia bez przyczyny C")),
