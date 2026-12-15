@@ -72,12 +72,11 @@ ch2_ui <- list(
       Dla średniej oznacza to, że w około 95% prób X̄ leży nie dalej niż 1.96·SE
       od μ:"),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "P\\left(⟦1|\\mu⟧ - ⟦2|1.96⟧ \\cdot ⟦3|SE⟧ \\le ⟦4|\\bar{X}⟧ \\le \\mu + 1.96 \\cdot SE\\right) = ⟦5|0.95⟧",
       notes  = list("średnia populacji", "wartość krytyczna", "błąd standardowy",
                     "średnia z próby", "poziom ufności"),
-      colors = c("param", "terakota", "wrzos", "accent", "niebo"),
-      above  = c(2, 4)
+      colors = c("param", "terakota", "wrzos", "accent", "niebo")
     ),
 
     lc_p("To zdanie opisuje średnią, a nas interesuje μ. Odległość działa jednak
@@ -85,7 +84,7 @@ ch2_ui <- list(
       znalazło się w środku. Zdarzenie jest to samo, zmienia się tylko zapis,
       dlatego prawdopodobieństwo pozostaje równe 0.95:"),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "P\\left(⟦1|\\bar{X}⟧ - 1.96 \\cdot SE \\le ⟦2|\\mu⟧ \\le \\bar{X} + 1.96 \\cdot SE\\right) = 0.95",
       notes  = list("losowy środek", "stały parametr"),
       colors = c("accent", "param")

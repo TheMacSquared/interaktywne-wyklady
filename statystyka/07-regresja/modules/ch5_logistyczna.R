@@ -139,11 +139,10 @@ ch5_ui <- list(
       logistyczna zakłada, że to logit zależy od predyktora liniowo:"),
 
     # Logit ze znacznikami symboli
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|\\text{logit}(p)⟧ = \\ln⟦2|\\frac{p}{1 - p}⟧ = ⟦3|\\beta_0⟧ + ⟦4|\\beta_1⟧ x",
       notes  = list("log-szanse", "szanse", "wyraz wolny", "nachylenie"),
-      colors = c("accent", "bursztyn", "terakota", "indygo"),
-      above  = c(2, 4)
+      colors = c("accent", "bursztyn", "terakota", "indygo")
     ),
 
     lc_p("Po przekształceniu tego równania względem p otrzymujemy ",
@@ -151,11 +150,10 @@ ch5_ui <- list(
       sigmoidą od kształtu litery S:"),
 
     # Sigmoida ze znacznikami symboli
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|p⟧ = P(Y = 1) = \\frac{1}{1 + e^{-(⟦2|\\beta_0 + \\beta_1 x⟧)}}",
       notes  = list("prawdopodobieństwo sukcesu", "logit"),
-      colors = c("niebo", "accent"),
-      above  = c(2)
+      colors = c("niebo", "accent")
     ),
 
     lc_p("Niezależnie od tego, jak duże albo małe jest β₀ + β₁x, wynik leży
@@ -247,11 +245,10 @@ ch5_ui <- list(
       odds ratio): to stosunek szans przy x + 1 do szans przy x."),
 
     # Iloraz szans ze znacznikami symboli
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|OR⟧ = \\frac{\\text{szanse przy } x + 1}{\\text{szanse przy } x} = e^{⟦2|\\beta_1⟧}",
       notes  = list("iloraz szans", "nachylenie logitu"),
-      colors = c("indygo", "indygo"),
-      above  = c(2)
+      colors = c("indygo", "indygo")
     ),
 
     lc_p("OR = 1 oznacza brak związku, OR > 1 wzrost szans, a OR < 1 ich spadek.

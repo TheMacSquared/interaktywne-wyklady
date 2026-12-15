@@ -37,12 +37,11 @@ ch3_ui <- list(
       prostej o kolejne predyktory. Przy \\(k\\) predyktorach model ma postać:"),
 
     # Model wieloraki ze znacznikami symboli
-    lc_formula_annotated(
+    lc_formula_steps(
       "Y = ⟦1|\\beta_0⟧ + ⟦2|\\beta_1⟧ X_1 + \\beta_2 X_2 + \\ldots + \\beta_k X_{⟦3|k⟧} + ⟦4|\\varepsilon⟧",
       notes  = list("wyraz wolny", "nachylenie przy X₁", "liczba predyktorów",
                     "błąd losowy"),
-      colors = c("terakota", "indygo", "szalwia", "bursztyn"),
-      above  = c(2, 3)
+      colors = c("terakota", "indygo", "szalwia", "bursztyn")
     ),
 
     lc_p("Współczynniki szacuje się tak samo jak w ",
@@ -177,7 +176,7 @@ ch3_ui <- list(
       predyktorami:"),
 
     # VIF ze znacznikami symboli
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|\\text{VIF}_j⟧ = \\frac{1}{1 - ⟦2|R_j^2⟧}",
       notes  = list("inflacja wariancji", "R² dla Xⱼ z pozostałych"),
       colors = c("accent", "indygo")

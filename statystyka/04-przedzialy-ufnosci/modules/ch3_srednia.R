@@ -491,12 +491,11 @@ ch3_ui <- list(
       przy małej liczbie obserwacji. Tak powstaje ", gloss("przedział ufności"),
       " dla średniej populacji:"),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|CI⟧ = ⟦2|\\bar{x}⟧ \\pm ⟦3|t^*⟧ \\cdot \\frac{⟦4|s⟧}{\\sqrt{⟦5|n⟧}}",
       notes  = list("przedział ufności", "średnia z próby", "wartość krytyczna",
                     "odchylenie standardowe", "liczba obserwacji"),
-      colors = c("niebo", "accent", "terakota", "wrzos", "szalwia"),
-      above  = c(2, 4)
+      colors = c("niebo", "accent", "terakota", "wrzos", "szalwia")
     ),
 
     lc_p("Środkiem przedziału jest średnia z próby \\(\\bar{x}\\). Jego połowę
@@ -563,12 +562,11 @@ ch3_ui <- list(
       ", gloss("wariancja", "wariancje"), " ", gloss("estymator", "estymatorów"), " się dodają, więc błąd standardowy różnicy to
       pierwiastek z sumy kwadratów błędów standardowych obu średnich:"),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "CI = (⟦1|\\bar{x}_1 - \\bar{x}_2⟧) \\pm ⟦2|t^*⟧ \\cdot \\sqrt{\\frac{⟦3|s_1^2⟧}{⟦4|n_1⟧} + \\frac{s_2^2}{n_2}}",
       notes  = list("różnica średnich z prób", "wartość krytyczna",
                     "wariancja grupy 1", "liczebność grupy 1"),
-      colors = c("accent", "terakota", "wrzos", "szalwia"),
-      above  = c(1, 3)
+      colors = c("accent", "terakota", "wrzos", "szalwia")
     ),
 
     lc_p("Każda grupa ma tu własne odchylenie standardowe, nie zakładamy
@@ -669,12 +667,11 @@ ch3_ui <- list(
       w błonnik. Źródłem rozbieżności jest własność, którą widzieliśmy przy
       wzroście. Błąd standardowy różnicy to"),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|SE_{różnicy}⟧ = \\sqrt{⟦2|SE_1⟧^2 + ⟦3|SE_2⟧^2} \\;<\\; SE_1 + SE_2",
       notes  = list("błąd standardowy różnicy", "błąd standardowy grupy 1",
                     "błąd standardowy grupy 2"),
-      colors = c("wrzos", "niebo", "bursztyn"),
-      above  = 2
+      colors = c("wrzos", "niebo", "bursztyn")
     ),
 
     lc_p("W scenariuszu C błędy standardowe grup wynoszą 0.093 i 0.086 g.

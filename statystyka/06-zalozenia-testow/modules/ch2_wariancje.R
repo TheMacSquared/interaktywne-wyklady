@@ -38,17 +38,15 @@ ch2_ui <- lecture_chapter(
       Studenta:"),
 
     # Wariancja wspólna i statystyka t Studenta (dwa wzory zamiast jednego boxu)
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|s_p^2⟧ = \\frac{⟦2|(n_1 - 1)⟧\\,⟦3|s_1^2⟧ + (n_2 - 1)\\,s_2^2}{⟦4|n_1 + n_2 - 2⟧}",
       notes  = list("wariancja wspólna", "waga grupy 1", "wariancja grupy 1", "suma wag"),
-      colors = c("wrzos", "szalwia", "wrzos", "szalwia"),
-      above  = c(2, 3)
+      colors = c("wrzos", "szalwia", "wrzos", "szalwia")
     ),
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|t⟧ = \\frac{⟦2|\\bar{x}_1 - \\bar{x}_2⟧}{⟦3|s_p⟧ \\sqrt{\\dfrac{1}{n_1} + \\dfrac{1}{n_2}}}",
       notes  = list("statystyka testowa", "różnica średnich", "wspólne odchylenie"),
-      colors = c("indygo", "accent", "wrzos"),
-      above  = 2
+      colors = c("indygo", "accent", "wrzos")
     ),
 
     lc_p("Wariancja wspólna \\(s_p^2\\) to średnia ważona wariancji z grup, a wagami
@@ -117,7 +115,7 @@ ch2_ui <- lecture_chapter(
       grupach tę samą ", gloss("hipoteza zerowa", "hipotezę zerową"), ":"),
 
     # Hipoteza zerowa testów wariancji
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|H_0⟧: ⟦2|\\sigma_1^2⟧ = \\sigma_2^2 = \\ldots = \\sigma_{⟦3|k⟧}^2",
       notes  = list("hipoteza zerowa", "wariancja w populacji 1", "liczba grup"),
       colors = c("grafit", "wrzos", "szalwia")
@@ -193,12 +191,11 @@ ch2_ui <- lecture_chapter(
       Welcha–Satterthwaite'a:"),
 
     # Stopnie swobody Welcha–Satterthwaite'a
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|df⟧ = \\frac{\\left(\\dfrac{⟦2|s_1^2⟧}{n_1} + \\dfrac{s_2^2}{n_2}\\right)^2}
         {\\dfrac{(s_1^2/n_1)^2}{⟦3|n_1 - 1⟧} + \\dfrac{(s_2^2/n_2)^2}{n_2 - 1}}",
       notes  = list("stopnie swobody Welcha", "wariancja grupy 1", "stopnie swobody grupy 1"),
-      colors = c("szalwia", "wrzos", "szalwia"),
-      above  = 2
+      colors = c("szalwia", "wrzos", "szalwia")
     ),
 
     lc_p("Gdy wariancje i liczebności są podobne, wzór daje prawie \\(n_1 + n_2 - 2\\),

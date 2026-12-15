@@ -141,12 +141,11 @@ ch3b_ui <- list(
       zmienne. Tutaj kategorią odniesienia jest Adelie."),
 
     # Model z gatunkiem; kolory β jak kolory gatunków
-    lc_formula_annotated(
+    lc_formula_steps(
       "\\text{masa} = ⟦1|\\beta_0⟧ + ⟦2|\\beta_1⟧\\,\\text{płetwa} + ⟦3|\\beta_2⟧\\,\\text{Chinstrap} + ⟦4|\\beta_3⟧\\,\\text{Gentoo} + \\varepsilon",
       notes  = list("wyraz wolny Adelie", "wspólne nachylenie",
                     "przesunięcie Chinstrap", "przesunięcie Gentoo"),
-      colors = c("szalwia", "indygo", "bursztyn", "terakota"),
-      above  = c(2, 4)
+      colors = c("szalwia", "indygo", "bursztyn", "terakota")
     ),
 
     # Tabela 0/1 → prosta każdego gatunku
@@ -189,12 +188,11 @@ ch3b_ui <- list(
       wskaźnikowej."),
 
     # Model z interakcją w dwóch wierszach
-    lc_formula_annotated(
+    lc_formula_steps(
       "\\begin{aligned} \\text{masa} = {} & \\beta_0 + ⟦1|\\beta_1⟧\\,\\text{płetwa} + \\beta_2\\,\\text{Chinstrap} + \\beta_3\\,\\text{Gentoo} \\\\ & + ⟦2|\\beta_4⟧\\,\\text{płetwa}\\cdot\\text{Chinstrap} + ⟦3|\\beta_5⟧\\,\\text{płetwa}\\cdot\\text{Gentoo} + \\varepsilon \\end{aligned}",
       notes  = list("nachylenie Adelie", "zmiana nachylenia Chinstrap",
                     "zmiana nachylenia Gentoo"),
-      colors = c("indygo", "bursztyn", "terakota"),
-      above  = c(1)
+      colors = c("indygo", "bursztyn", "terakota")
     ),
 
     # Ta sama tabela z kolumną nachylenia z interakcją

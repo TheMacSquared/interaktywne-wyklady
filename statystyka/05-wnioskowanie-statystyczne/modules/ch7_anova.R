@@ -167,11 +167,10 @@ ch7_ui <- list(
       w całej serii wynosi:"),
 
     # Liczba par i ryzyko serii testów ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|m⟧ = \\frac{⟦2|k⟧(k-1)}{2}, \\qquad ⟦3|P(\\text{co najmniej jeden fałszywy alarm})⟧ = 1 - (1 - ⟦4|\\alpha⟧)^m",
       notes  = list("liczba par", "liczba grup", "ryzyko w całej serii", "poziom istotności"),
-      colors = c("szalwia", "szalwia", "bursztyn", "accent"),
-      above  = c(3)
+      colors = c("szalwia", "szalwia", "bursztyn", "accent")
     ),
 
     lc_p("Panel rysuje grupy jako wierzchołki, a każdą parę do porównania jako
@@ -250,11 +249,10 @@ ch7_ui <- list(
 
     # Statystyka F ze znacznikami. Licznik i mianownik w kolorach
     # scen (bursztyn = między, niebo = wewnątrz); opisy zastępują słowny ułamek.
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|F⟧ = \\frac{⟦2|\\sum_{j=1}^{k} n_j\\,(\\bar{x}_j - \\bar{x})^2 \\,/\\, (k-1)⟧}{⟦3|\\sum_{j=1}^{k} \\sum_{i=1}^{n_j} (x_{ij} - \\bar{x}_j)^2 \\,/\\, (n-k)⟧}",
       notes  = list("statystyka F", "zmienność między grupami", "zmienność wewnątrz grup"),
-      colors = c("indygo", "bursztyn", "niebo"),
-      above  = c(2)
+      colors = c("indygo", "bursztyn", "niebo")
     ),
 
     lc_p("Tu \\(\\bar{x}_j\\) i \\(n_j\\) to średnia i liczebność j-tej grupy,

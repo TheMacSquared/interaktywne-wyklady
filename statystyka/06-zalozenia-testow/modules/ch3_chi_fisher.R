@@ -52,11 +52,10 @@ ch3_ui <- lecture_chapter(
       jej kolumny i podzielona przez liczbę wszystkich obserwacji:"),
 
     # Liczebność oczekiwana komórki
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|E_{ij}⟧ = \\frac{⟦2|n_{i\\cdot}⟧ \\cdot ⟦3|n_{\\cdot j}⟧}{⟦4|n⟧}",
       notes  = list("liczebność oczekiwana", "suma wiersza", "suma kolumny", "liczba obserwacji"),
-      colors = c("niebo", "bursztyn", "bursztyn", "szalwia"),
-      above  = c(2, 3)
+      colors = c("niebo", "bursztyn", "bursztyn", "szalwia")
     ),
 
     lc_p("Warunek dotyczy liczebności oczekiwanych, a nie obserwowanych. Zero

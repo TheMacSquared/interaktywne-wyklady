@@ -88,11 +88,10 @@ ch1_ui <- list(
     lc_p("Estymator jest nieobciążony, gdy jego ", gloss("wartość oczekiwana"), " jest równa
       szacowanemu parametrowi:"),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|E⟧(⟦2|\\hat{\\theta}⟧) = ⟦3|\\theta⟧",
       notes  = list("wartość oczekiwana", "estymator", "parametr"),
-      colors = c("indygo", "accent", "param"),
-      above  = 2
+      colors = c("indygo", "accent", "param")
     ),
 
     lc_p("Pojedyncza estymata może wypaść za wysoko albo za nisko, ale średnio,
@@ -157,11 +156,10 @@ ch1_ui <- list(
       Estymator jest zgodny, gdy wraz ze wzrostem wielkości próby zbiega
       (według prawdopodobieństwa) do prawdziwego parametru:"),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|\\hat{\\theta}_n⟧ \\xrightarrow{p} ⟦2|\\theta⟧ \\quad \\text{gdy} \\quad ⟦3|n⟧ \\to \\infty",
       notes  = list("estymator", "parametr", "liczba obserwacji"),
-      colors = c("accent", "param", "szalwia"),
-      above  = 2
+      colors = c("accent", "param", "szalwia")
     ),
 
     lc_p("Oznacza to, że dla dowolnie małego marginesu prawdopodobieństwo,

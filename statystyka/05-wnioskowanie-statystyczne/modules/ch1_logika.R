@@ -202,15 +202,14 @@ ch1d_ui <- list(
       gloss("moc testu", "mocą testu"), "."),
 
     # α, β i moc ze znacznikami (kolory jak na Ryc. 3.2)
-    lc_formula_annotated(
+    lc_formula_steps(
       "\\begin{aligned}
       P(\\text{odrzucamy } H_0 \\mid H_0 \\text{ prawdziwa}) &= ⟦1|\\alpha⟧ \\\\
       P(\\text{nie odrzucamy } H_0 \\mid H_0 \\text{ fałszywa}) &= ⟦2|\\beta⟧ \\\\
       P(\\text{odrzucamy } H_0 \\mid H_0 \\text{ fałszywa}) &= ⟦3|1 - \\beta⟧
       \\end{aligned}",
       notes  = list("błąd I rodzaju", "błąd II rodzaju", "moc testu"),
-      colors = c("accent", "grafit", "szalwia"),
-      side   = "right"
+      colors = c("accent", "grafit", "szalwia")
     ),
 
     lc_p("Oba prawdopodobieństwa są warunkowe i opisują procedurę, a nie pojedynczy
@@ -352,11 +351,10 @@ ch1d_ui <- list(
       średnich w eksperymencie z telefonem:"),
 
     # Definicja p-wartości ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|p⟧ = P\\left(⟦2|\\left|\\bar{X}_A - \\bar{X}_B\\right|⟧ \\geq ⟦3|\\left|d_{\\text{obs}}\\right|⟧ \\;\\middle|\\; ⟦4|H_0⟧\\right)",
       notes  = list("p-wartość", "różnica w powtórzeniu", "różnica z naszej próby", "założenie"),
-      colors = c("bursztyn", "niebo", "accent", "grafit"),
-      above  = c(2)
+      colors = c("bursztyn", "niebo", "accent", "grafit")
     ),
 
     lc_p("gdzie \\(d_{\\text{obs}}\\) to różnica średnich zaobserwowana w naszej

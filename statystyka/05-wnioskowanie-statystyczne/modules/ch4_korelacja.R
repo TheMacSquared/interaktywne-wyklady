@@ -4,11 +4,10 @@
 
 # Wzór na r ze znacznikami (ten sam w rozdziałach 06 i 10).
 ch4_r_formula <- function() {
-  lc_formula_annotated(
+  lc_formula_steps(
     "⟦1|r⟧ = \\frac{⟦2|\\sum⟧ (⟦3|x_i⟧ - \\bar{x})(⟦4|y_i⟧ - \\bar{y})}{\\sqrt{\\sum(x_i-\\bar{x})^2 \\cdot \\sum(y_i-\\bar{y})^2}}",
     notes  = list("korelacja z próby", "suma", "i-ta obserwacja x", "i-ta obserwacja y"),
-    colors = c("accent", "bursztyn", "niebo", "wrzos"),
-    above  = c(2, 3, 4)
+    colors = c("accent", "bursztyn", "niebo", "wrzos")
   )
 }
 
@@ -253,11 +252,10 @@ ch4_ui <- list(
       \\(r\\) przeliczone na skalę rozkładu t."),
 
     # Statystyka t testu korelacji ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|t⟧ = \\frac{⟦2|r⟧\\sqrt{⟦3|n⟧-2}}{\\sqrt{1-r^2}}, \\qquad ⟦4|df⟧ = n - 2",
       notes  = list("statystyka t", "korelacja z próby", "liczba par", "stopnie swobody"),
-      colors = c("indygo", "accent", "szalwia", "szalwia"),
-      above  = c(2, 3)
+      colors = c("indygo", "accent", "szalwia", "szalwia")
     ),
 
     lc_p("Gdy H₀: \\(\\rho = 0\\) jest prawdziwa, statystyka \\(t\\) ma ",

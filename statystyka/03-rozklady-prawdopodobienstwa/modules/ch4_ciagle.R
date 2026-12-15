@@ -155,11 +155,10 @@ ch4_ui <- list(
       prawdopodobieństwo, że zmienna wpadnie do przedziału od a do b, to pole
       pod krzywą f(x) nad tym przedziałem. Pole pod krzywą liczy się całką."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|P(a \\le X \\le b)⟧ = ⟦2|\\int_a^b⟧ ⟦3|f(x)⟧ \\, dx, \\qquad \\int_{-\\infty}^{\\infty} f(x) \\, dx = 1",
       notes  = list("prawdopodobieństwo przedziału", "pole od a do b", "gęstość"),
-      colors = c("accent", "bursztyn", "indygo"),
-      above  = 2
+      colors = c("accent", "bursztyn", "indygo")
     ),
 
     lc_p("Z tej definicji wynikają dwie konsekwencje, które odróżniają rozkłady
@@ -221,11 +220,10 @@ ch4_ui <- list(
       Dystrybuanta podaje prawdopodobieństwo, że zmienna nie przekroczy
       wartości x."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|F(x)⟧ = P(X \\le x) = ⟦2|\\int_{-\\infty}^{x}⟧ ⟦3|f(t)⟧ \\, dt, \\qquad P(a < X \\le b) = F(b) - F(a)",
       notes  = list("dystrybuanta", "pole na lewo od x", "gęstość"),
-      colors = c("accent", "bursztyn", "indygo"),
-      above  = 2
+      colors = c("accent", "bursztyn", "indygo")
     ),
 
     figure_panel(
@@ -301,11 +299,10 @@ ch4_ui <- list(
       więc wykres jest prostokątem. Jego wysokość wynika z warunku, że pole
       wynosi 1."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "f(x) = \\frac{1}{⟦1|b-a⟧} \\;\\text{ dla } a \\le x \\le b, \\qquad E(X) = ⟦2|\\frac{a+b}{2}⟧, \\qquad Var(X) = \\frac{(⟦1|b-a⟧)^2}{12}",
       notes  = list("szerokość przedziału", "środek przedziału"),
-      colors = c("szalwia", "accent"),
-      above  = 2
+      colors = c("szalwia", "accent")
     ),
 
     figure_panel(
@@ -373,12 +370,12 @@ ch4_ui <- list(
       wykładniczy ma też prostą dystrybuantę, więc prawdopodobieństwa można
       liczyć bez całkowania."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "f(x) = ⟦1|\\lambda⟧ e^{-\\lambda ⟦2|x⟧}, \\quad F(x) = 1 - e^{-\\lambda x} \\;\\text{ dla } x \\ge 0",
       notes  = list("tempo zdarzeń", "czas oczekiwania"),
       colors = c("terakota", "niebo")
     ),
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|E(X)⟧ = \\frac{1}{\\lambda}, \\quad Var(X) = \\frac{1}{\\lambda^2}",
       notes  = list("średni czas oczekiwania"),
       colors = c("accent")

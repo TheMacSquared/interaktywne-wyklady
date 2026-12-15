@@ -79,12 +79,11 @@ ch1_ui <- list(
       każdą wartość \\(Y\\) jako punkt na prostej plus odchylenie losowe:"),
 
     # Model regresji prostej ze znacznikami symboli
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|Y⟧ = ⟦2|\\beta_0⟧ + ⟦3|\\beta_1⟧ ⟦4|X⟧ + ⟦5|\\varepsilon⟧",
       notes  = list("zmienna zależna", "wyraz wolny", "nachylenie", "predyktor",
                     "błąd losowy"),
-      colors = c("niebo", "terakota", "indygo", "niebo", "bursztyn"),
-      above  = c(2, 4)
+      colors = c("niebo", "terakota", "indygo", "niebo", "bursztyn")
     ),
 
     # Rycina z β₀, β₁ i ε na jednej prostej
@@ -145,12 +144,11 @@ ch1_ui <- list(
       Nachylenie i wyraz wolny wyznacza się tak:"),
 
     # B₁ i b₀ z korelacji
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|b_1⟧ = ⟦2|r⟧ \\cdot \\frac{⟦3|s_Y⟧}{⟦4|s_X⟧}, \\qquad ⟦5|b_0⟧ = ⟦6|\\bar{y}⟧ - b_1 ⟦7|\\bar{x}⟧",
       notes  = list("nachylenie", "korelacja", "odch. std. Y", "odch. std. X",
                     "wyraz wolny", "średnia Y", "średnia X"),
-      colors = c("indygo", "accent", "wrzos", "wrzos", "terakota", "accent", "accent"),
-      above  = c(1, 3, 6)
+      colors = c("indygo", "accent", "wrzos", "wrzos", "terakota", "accent", "accent")
     ),
 
     lc_p("Pierwszy wzór czyta się tak: \\(r\\) mówi, o ile odchyleń
@@ -326,12 +324,11 @@ ch1_ui <- list(
       jest najmniejsza:"),
 
     # Suma kwadratów reszt
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|SS_{res}⟧ = \\sum_{i=1}^{n} (⟦2|y_i⟧ - ⟦3|\\hat{y}_i⟧)^2 = \\sum_{i=1}^{n} (y_i - ⟦4|b_0⟧ - ⟦5|b_1⟧ ⟦6|x_i⟧)^2 \\;\\to\\; \\min",
       notes  = list("suma kwadratów reszt", "obserwacja", "wartość przewidywana",
                     "wyraz wolny", "nachylenie", "predyktor"),
-      colors = c("bursztyn", "niebo", "wrzos", "terakota", "indygo", "niebo"),
-      above  = c(2, 5)
+      colors = c("bursztyn", "niebo", "wrzos", "terakota", "indygo", "niebo")
     ),
 
     lc_p("Odległości mierzy się w pionie, bo model przewiduje \\(Y\\) na
@@ -377,7 +374,7 @@ ch1_ui <- list(
       przewidzianą przez model:"),
 
     # Reszta
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|e_i⟧ = ⟦2|y_i⟧ - ⟦3|\\hat{y}_i⟧",
       notes  = list("reszta", "obserwacja", "wartość przewidywana"),
       colors = c("bursztyn", "niebo", "wrzos")
@@ -435,12 +432,11 @@ ch1_ui <- list(
       standardowy. Mówi, ile błędów standardowych dzieli \\(b_1\\) od zera."),
 
     # Statystyka t dla nachylenia
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|t⟧ = \\frac{⟦2|b_1⟧}{⟦3|SE(b_1)⟧}, \\qquad df = ⟦4|n⟧ - 2",
       notes  = list("statystyka testowa", "nachylenie z próby", "błąd standardowy",
                     "liczba obserwacji"),
-      colors = c("accent", "indygo", "wrzos", "szalwia"),
-      above  = c(2)
+      colors = c("accent", "indygo", "wrzos", "szalwia")
     ),
 
     lc_p("Przy prawdziwej H₀ statystyka ma ", gloss("rozkład t-Studenta"), " o ",
@@ -513,7 +509,7 @@ ch1_ui <- list(
       ", gloss("wartość krytyczna"), " razy błąd standardowy."),
 
     # Przedział ufności dla β₁
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|b_1⟧ \\pm ⟦2|t^*_{\\alpha/2,\\, n-2}⟧ \\cdot ⟦3|SE(b_1)⟧",
       notes  = list("nachylenie z próby", "wartość krytyczna", "błąd standardowy"),
       colors = c("indygo", "szalwia", "wrzos")
@@ -634,11 +630,10 @@ ch1_ui <- list(
       gloss("wartość przewidywana", "wartość przewidywaną"), ":"),
 
     # Wartość przewidywana
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|\\hat{Y}⟧ = ⟦2|b_0⟧ + ⟦3|b_1⟧ ⟦4|X⟧",
       notes  = list("wartość przewidywana", "wyraz wolny", "nachylenie", "predyktor"),
-      colors = c("wrzos", "terakota", "indygo", "niebo"),
-      above  = c(2, 4)
+      colors = c("wrzos", "terakota", "indygo", "niebo")
     ),
 
     lc_p("Wartość przewidywana szacuje średnie \\(Y\\) wśród obiektów o danym

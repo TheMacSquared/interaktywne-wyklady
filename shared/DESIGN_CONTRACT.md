@@ -46,8 +46,7 @@ Kanoniczne komponenty:
 | Siatka tekst + margines | `lc_grid()` |
 | Wykres, tabela, widget | `figure_panel()` |
 | Wzór | `lc_formula_box()` |
-| Wzór z opisem elementów | `lc_formula_annotated()` |
-| Wzór z objaśnieniami krokowymi (karty, na telefonie przesuwane palcem) | `lc_formula_steps()` |
+| Wzór z opisem elementów (karty kroków, na telefonie przesuwane palcem) | `lc_formula_steps()` |
 | Metryki i statystyki | `lc_stat_grid()` + `lc_stat_box()` |
 | Dynamiczny feedback | `lc_status()` / `lc_caption()` wybrane przez `lc_variants()` albo wpisane przez rycinę lcSF |
 | Notka marginalna | `margin_callout()` albo `margin_note()` |
@@ -56,6 +55,17 @@ Kanoniczne komponenty:
 | Termin słownikowy z definicją | `gloss()` |
 
 TOC wykrywa tylko sekcje tworzone przez `lc_h2()` albo zgodne z atrybutem `data-lc-section`.
+
+### Wzór z objaśnieniami krokowymi
+
+Objaśnienia części wzoru pokazuje `lc_formula_steps()`: pod wzorem pasek kart, krok po kroku. Kroki: cały wzór, potem kolejne części (część w kolorze, reszta wzoru szara), na końcu „Wszystkie części razem”. Na telefonie karty przesuwa się palcem (widać brzeg następnej karty i kropki), na rzutniku klika się ‹ ›, kropki albo strzałki klawiatury; w druku zostaje karta zbiorcza. Decyzja z 2026-12-15: zastępuje strzałki od części do opisów (`lc_formula_annotated()`), które na wąskim ekranie rozjeżdżały się i nachodziły na siebie. Obowiązuje w obu kursach.
+
+- Części oznaczamy w `tex` znacznikami ⟦k|…⟧; ta sama część może stać w kilku miejscach wzoru. Krok bez znacznika we wzorze tylko opisuje symbol (wtedy podaj `sym`).
+- Opis części: krótka nazwa albo jedno, dwa zdania; nagłówek karty to sama część wzoru w jej kolorze, więc opis nie powtarza symbolu.
+- Kolory części trzymają role kursu (statystyka: n i df szałwia, Σ bursztyn, obserwacje niebo, estymator accent, rozrzut i SE wrzos, wartość krytyczna terakota, statystyka testowa i wynik miary indygo, parametr populacji `"param"`).
+- Wzór jednowierszowy łamie się sam przy „=” i `\qquad`; wzory wielowierszowe (`\begin`, `\\`) nie dzielą się na kawałki, więc sprawdzamy je na wąskim ekranie.
+- Wzór numerowany albo trafiający do szuflady pojęć dostaje `num` i `attrs` (`data-lc-anchor`, `data-lc-formula`, `data-lc-tex`); wzorzec: `risk_formula()` w `analiza-ryzyka/R/risk_block.R`.
+- `lc_formula_annotated()` zostaje w rdzeniu dla zgodności, ale nie używamy go w nowych wzorach.
 
 ### Tryb focus (rzutnik)
 

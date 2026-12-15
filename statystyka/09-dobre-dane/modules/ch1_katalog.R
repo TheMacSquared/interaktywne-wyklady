@@ -241,11 +241,10 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     gloss("błąd standardowy"), ". Dla średniej jest to:"),
 
   # Błąd standardowy ze znacznikami
-  lc_formula_annotated(
+  lc_formula_steps(
     "⟦1|SE⟧ = \\frac{⟦2|s⟧}{\\sqrt{⟦3|n⟧}}",
     notes  = list("błąd standardowy", "odchylenie standardowe", "liczba obserwacji"),
-    colors = c("wrzos", "wrzos", "szalwia"),
-    above  = 2
+    colors = c("wrzos", "wrzos", "szalwia")
   ),
 
   lc_p("Błąd standardowy maleje dopiero z pierwiastkiem z liczby obserwacji.

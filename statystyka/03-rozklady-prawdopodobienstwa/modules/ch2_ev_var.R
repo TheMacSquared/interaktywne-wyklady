@@ -35,11 +35,10 @@ ch2_ev_var_ui <- list(
       to ", gloss("wartość oczekiwana"), " E(X): suma wszystkich wartości
       pomnożonych przez ich prawdopodobieństwa."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|E(X)⟧ = ⟦2|\\sum_x⟧ ⟦3|x⟧ \\cdot ⟦4|P(X = x)⟧",
       notes  = list("wartość oczekiwana", "suma po wartościach", "możliwa wartość", "prawdopodobieństwo (waga)"),
-      colors = c("accent", "bursztyn", "niebo", "indygo"),
-      above  = c(2, 4)
+      colors = c("accent", "bursztyn", "niebo", "indygo")
     ),
 
     lc_p("Wartość oczekiwana jest więc średnią ważoną: wartości prawdopodobne
@@ -136,11 +135,10 @@ ch2_ev_var_ui <- list(
       to ", gloss("odchylenie standardowe"), " SD(X), wyrażone w tych samych
       jednostkach co X."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|Var(X)⟧ = ⟦2|\\sum_x⟧ \\big(⟦3|x⟧ - ⟦4|E(X)⟧\\big)^2 \\cdot ⟦5|P(X = x)⟧ \\qquad ⟦6|SD(X)⟧ = \\sqrt{Var(X)}",
       notes  = list("wariancja", "suma po wartościach", "możliwa wartość", "wartość oczekiwana", "prawdopodobieństwo", "odchylenie standardowe"),
-      colors = c("wrzos", "bursztyn", "niebo", "accent", "indygo", "wrzos"),
-      above  = c(2, 4, 6)
+      colors = c("wrzos", "bursztyn", "niebo", "accent", "indygo", "wrzos")
     ),
 
     lc_p("Dla ruletki: Var(X) = 18/37 · (2 − 0.97)² + 19/37 · (0 − 0.97)²

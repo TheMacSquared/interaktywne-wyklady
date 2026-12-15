@@ -217,12 +217,11 @@ ch10_ui <- list(
       różnicę wyrażoną w odchyleniach standardowych, którą oznaczymy d:"),
 
     # t przez d ze znacznikami (d w kolorze efektu, jak odczyty rozdziału)
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|t⟧ = \\frac{\\bar{x}_1 - \\bar{x}_2}{s\\sqrt{2/n}} = ⟦2|d⟧ \\cdot \\sqrt{\\frac{⟦3|n⟧}{2}}, \\qquad d = \\frac{⟦4|\\bar{x}_1 - \\bar{x}_2⟧}{⟦5|s⟧}",
       notes  = list("statystyka t", "wielkość efektu", "liczebność grupy",
                     "różnica średnich", "odchylenie standardowe"),
-      colors = c("indygo", "wrzos", "szalwia", "accent", "grafit"),
-      above  = c(4)
+      colors = c("indygo", "wrzos", "szalwia", "accent", "grafit")
     ),
 
     lc_p("Ten sam efekt d daje tym większe t i tym mniejszą ", gloss("p-wartość"), ", im
@@ -295,12 +294,11 @@ ch10_ui <- list(
       połączone z obu grup."),
 
     # D Cohena ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|d⟧ = \\frac{⟦2|\\bar{x}_1 - \\bar{x}_2⟧}{⟦3|s_p⟧}, \\qquad s_p = \\sqrt{\\frac{(⟦4|n_1⟧ - 1)\\,⟦5|s_1^2⟧ + (n_2 - 1)\\,s_2^2}{n_1 + n_2 - 2}}",
       notes  = list("d Cohena", "różnica średnich", "połączone odchylenie standardowe",
                     "liczebność grupy", "wariancja w grupie"),
-      colors = c("wrzos", "accent", "grafit", "szalwia", "wrzos"),
-      above  = c(2, 4, 5)
+      colors = c("wrzos", "accent", "grafit", "szalwia", "wrzos")
     ),
 
     lc_p("W teście t jednej próby z rozdziału 04 porównujemy średnią z wartością
@@ -436,11 +434,10 @@ ch10_ui <- list(
       związku) do 1 (pełna zależność)."),
 
     # V Cramera ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|V⟧ = \\sqrt{\\frac{⟦2|\\chi^2⟧}{⟦3|n⟧ \\cdot (⟦4|\\min(r, c)⟧ - 1)}}",
       notes  = list("V Cramera", "statystyka χ²", "liczba obserwacji", "mniejszy wymiar tabeli"),
-      colors = c("wrzos", "indygo", "szalwia", "szalwia"),
-      above  = c(2)
+      colors = c("wrzos", "indygo", "szalwia", "szalwia")
     ),
 
     lc_p("We wzorze \\(r\\) i \\(c\\) oznaczają liczbę wierszy i kolumn tabeli.
@@ -493,11 +490,10 @@ ch10_ui <- list(
       w korelacji."),
 
     # η² ze znacznikami (bursztyn = między, jak w ANOVA)
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|\\eta^2⟧ = \\frac{⟦2|SS_{\\text{między}}⟧}{⟦3|SS_{\\text{całkowita}}⟧}",
       notes  = list("eta kwadrat", "zmienność między grupami", "zmienność całkowita"),
-      colors = c("wrzos", "bursztyn", "grafit"),
-      above  = c(2)
+      colors = c("wrzos", "bursztyn", "grafit")
     ),
 
     lc_p("Programy podają kilka wariantów tej miary: η² częściowe (ang. partial)

@@ -286,11 +286,10 @@ ch5_ui <- list(
       próbie. Po uproszczeniu:"),
 
     # Liczebność oczekiwana ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|E_{ij}⟧ = \\frac{⟦2|n_{i\\cdot}⟧ \\cdot ⟦3|n_{\\cdot j}⟧}{⟦4|n⟧}",
       notes  = list("liczebność oczekiwana", "suma wiersza", "suma kolumny", "liczba obserwacji"),
-      colors = c("niebo", "bursztyn", "bursztyn", "szalwia"),
-      above  = c(2, 3)
+      colors = c("niebo", "bursztyn", "bursztyn", "szalwia")
     ),
 
     lc_p("gdzie \\(n_{i\\cdot}\\) to suma i-tego wiersza, \\(n_{\\cdot j}\\) suma
@@ -302,12 +301,11 @@ ch5_ui <- list(
       20 obserwacji, niż w tej, w której spodziewamy się 200:"),
 
     # Statystyka χ² ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|\\chi^2⟧ = ⟦2|\\sum_{i,j}⟧ \\frac{(⟦3|O_{ij}⟧ - ⟦4|E_{ij}⟧)^2}{E_{ij}}, \\qquad ⟦5|df⟧ = (⟦6|r⟧ - 1)(⟦7|c⟧ - 1)",
       notes  = list("statystyka χ²", "suma po komórkach", "liczebność obserwowana",
                     "liczebność oczekiwana", "stopnie swobody", "liczba wierszy", "liczba kolumn"),
-      colors = c("indygo", "bursztyn", "accent", "niebo", "szalwia", "terakota", "wrzos"),
-      above  = c(2, 3, 4)
+      colors = c("indygo", "bursztyn", "accent", "niebo", "szalwia", "terakota", "wrzos")
     ),
 
     lc_p("Gdy H₀ jest prawdziwa, a próba dostatecznie duża, statystyka ta ma

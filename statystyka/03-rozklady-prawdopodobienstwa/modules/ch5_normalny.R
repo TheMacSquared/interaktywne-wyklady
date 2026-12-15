@@ -108,11 +108,10 @@ ch5_ui <- list(
       środka krzywej, i ", gloss("odchylenie standardowe"), " \\(\\sigma\\), które
       ustala jej szerokość. Zapisujemy to krótko \\(X \\sim N(\\mu, \\sigma)\\)."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "f(x) = \\frac{1}{⟦1|\\sigma⟧\\sqrt{2\\pi}} \\, e^{-\\frac{(x-⟦2|\\mu⟧)^2}{2⟦1|\\sigma⟧^2}} \\qquad E(X) = ⟦2|\\mu⟧ \\qquad Var(X) = ⟦1|\\sigma⟧^2",
       notes  = list("odchylenie standardowe", "średnia"),
-      colors = c("wrzos", "accent"),
-      above  = 2
+      colors = c("wrzos", "accent")
     ),
 
     lc_p("Parametry mają tu bezpośrednią interpretację. ",
@@ -259,11 +258,10 @@ ch5_ui <- list(
       u mężczyzny. Odpowiedzią jest ", gloss("standaryzacja"), ". Od wartości
       odejmujemy średnią i dzielimy wynik przez odchylenie standardowe:"),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|z⟧ = \\frac{⟦2|x⟧ - ⟦3|\\mu⟧}{⟦4|\\sigma⟧} \\qquad X \\sim N(\\mu, \\sigma) \\;\\Rightarrow\\; Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)",
       notes  = list("wynik standaryzowany", "wartość", "średnia", "odchylenie standardowe"),
-      colors = c("indygo", "niebo", "accent", "wrzos"),
-      above  = c(2, 3)
+      colors = c("indygo", "niebo", "accent", "wrzos")
     ),
 
     lc_p("Wynik z (z-score) mówi, o ile odchyleń standardowych wartość leży
@@ -427,7 +425,7 @@ ch5_ui <- list(
       więc χ²(2), przy balkonie trzy, więc χ²(3). Błąd tylko na jednej osi,
       na przykład odległość od linii, dałby χ²(1)."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "X = ⟦1|Z_1^2 + Z_2^2 + \\ldots + Z_{df}^2⟧, \\; ⟦2|Z_i⟧ \\sim N(0, 1)",
       notes  = list("suma kwadratów", "błąd na jednej osi"),
       colors = c("bursztyn", "niebo")
@@ -439,7 +437,7 @@ ch5_ui <- list(
       bo trzeba mało chybić we wszystkich kierunkach naraz. Dlatego szczyt
       χ²(3) odsuwa się od zera, a χ²(2) maleje od samego zera."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "E(X) = ⟦1|df⟧, \\qquad Var(X) = 2 \\cdot df",
       notes  = list("liczba składników"),
       colors = c("szalwia")
@@ -485,7 +483,7 @@ ch5_ui <- list(
       częstsze niż w N(0, 1). Im więcej stopni swobody, tym oszacowanie
       dokładniejsze, mianownik bliższy 1 i rozkład bliższy N(0, 1)."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "T = \\frac{⟦1|Z⟧}{⟦2|\\sqrt{V / df}⟧}",
       notes  = list("zmienna N(0, 1)", "oszacowany rozrzut, średnio około 1"),
       colors = c("niebo", "bursztyn")
@@ -529,7 +527,7 @@ ch5_ui <- list(
       i ma prawy ogon. Parametry μ i σ to średnia i odchylenie standardowe
       logarytmu, a nie samej zmiennej X."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "X = e^{⟦1|Y⟧}, \\qquad Y \\sim N(⟦2|\\mu⟧, ⟦2|\\sigma⟧)",
       notes  = list("zmienna normalna", "parametry logarytmu, nie X"),
       colors = c("niebo", "accent")
@@ -540,18 +538,18 @@ ch5_ui <- list(
     # Ryc. 5.13: „Losowe podwyżki” (s3p_4f_ui, stops_ch4.R)
     s3p_4f_ui,
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "f(x) = \\frac{1}{⟦1|x⟧\\,\\sigma\\sqrt{2\\pi}} \\, e^{-\\frac{(⟦2|\\ln x⟧ - \\mu)^2}{2\\sigma^2}} \\;\\text{ dla } x > 0",
       notes  = list("czynnik z zamiany zmiennej", "logarytm zamiast x"),
       colors = c("terakota", "accent")
     ),
-    lc_formula_annotated(
+    lc_formula_steps(
       "F(x) = ⟦1|\\Phi⟧\\left(⟦2|\\frac{\\ln x - \\mu}{\\sigma}⟧\\right) \\;\\text{ dla } x > 0",
       notes  = list("dystrybuanta N(0, 1)", "zestandaryzowany logarytm"),
       colors = c("niebo", "accent")
     ),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "Me = e^{⟦1|\\mu⟧}, \\qquad E(X) = e^{⟦1|\\mu⟧ + ⟦2|\\sigma⟧^2/2}",
       notes  = list("średnia ln X", "odchylenie std. ln X"),
       colors = c("accent", "wrzos")

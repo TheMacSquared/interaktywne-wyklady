@@ -279,11 +279,10 @@ ch4_ui <- list(
     lc_p("Estymatorem \\(p\\) jest ", gloss("proporcja z próby"), " \\(\\hat{p}\\):
       liczba odpowiedzi TAK \\(x\\) podzielona przez ", gloss("liczebność"), " próby \\(n\\)."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|\\hat{p}⟧ = \\frac{⟦2|x⟧}{⟦3|n⟧}",
       notes  = list("proporcja z próby", "liczba odpowiedzi TAK", "liczba obserwacji"),
-      colors = c("accent", "niebo", "szalwia"),
-      above  = 2
+      colors = c("accent", "niebo", "szalwia")
     ),
 
     lc_p("Jak bardzo \\(\\hat{p}\\) waha się z próby na próbę, wynika z wykładu 03.
@@ -296,12 +295,11 @@ ch4_ui <- list(
       informację: \\(\\hat{p}\\) jest średnią z \\(n\\) zer i jedynek, więc przy
       dużej próbie ma w przybliżeniu rozkład normalny."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "E(⟦1|\\hat{p}⟧) = ⟦2|p⟧ \\qquad ⟦3|SE⟧(\\hat{p}) = \\sqrt{\\frac{p(1-p)}{⟦4|n⟧}}",
       notes  = list("proporcja z próby", "proporcja w populacji", "błąd standardowy",
                     "liczba obserwacji"),
-      colors = c("accent", "param", "wrzos", "szalwia"),
-      above  = c(1, 3)
+      colors = c("accent", "param", "wrzos", "szalwia")
     ),
 
     lc_p("Prawdziwego \\(p\\) nie znamy, więc we wzorze na SE zastępujemy je przez
@@ -313,12 +311,11 @@ ch4_ui <- list(
       jak w wykładzie 03. Tak zbudowany ", gloss("przedział ufności"),
       " nazywa się ", gloss("przedział Walda", "przedziałem Walda"), "."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|CI⟧ = ⟦2|\\hat{p}⟧ \\pm ⟦3|z^*_{\\alpha/2}⟧ \\cdot \\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{⟦4|n⟧}}",
       notes  = list("przedział ufności", "proporcja z próby", "wartość krytyczna",
                     "liczba obserwacji"),
-      colors = c("niebo", "accent", "terakota", "szalwia"),
-      above  = c(2, 3)
+      colors = c("niebo", "accent", "terakota", "szalwia")
     ),
 
     lc_p("Przedział Walda opiera się na przybliżeniu normalnym, a ono ma swoje
@@ -401,11 +398,10 @@ ch4_ui <- list(
       różnicy średnich w rozdziale 3. Błąd standardowy różnicy to pierwiastek
       z tej sumy:"),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "CI = (⟦1|\\hat{p}_1 - \\hat{p}_2⟧) \\pm ⟦2|z^*⟧ \\cdot \\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{⟦3|n_1⟧} + \\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}",
       notes  = list("różnica proporcji z prób", "wartość krytyczna", "liczebność grupy 1"),
-      colors = c("accent", "terakota", "szalwia"),
-      above  = 1
+      colors = c("accent", "terakota", "szalwia")
     ),
 
     lc_p("Dodają się wariancje, a nie błędy standardowe. Dlatego SE różnicy
