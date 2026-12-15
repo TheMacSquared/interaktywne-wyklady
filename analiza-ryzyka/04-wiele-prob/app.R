@@ -48,6 +48,8 @@ source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 source(file.path(app_dir, "modules", "stop_proto_wykresy.R"), local = TRUE)
 source(file.path(app_dir, "modules", "stop_proto_sceny.R"), local = TRUE)
 source(file.path(app_dir, "modules", "stop_proto_tabliczka.R"), local = TRUE)
+source(file.path(project_root, "R", "proto_wzory_ogolne.R"), local = TRUE)
+source(file.path(app_dir, "modules", "proto_wzory.R"), local = TRUE)
 source(file.path(app_dir, "modules", "block.R"), local = TRUE)
 source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
@@ -69,6 +71,7 @@ ui <- lecture_page(
   # Sceny (modules/sceny.js) i wykresy (modules/wykresy.js, ECharts przez lcSF)
   # rysuje przeglądarka, bez obliczeń w R, więc działają też offline.
   header_extras = tagList(
+    wzg_assets,
     includeScript(file.path(app_dir, "modules", "sceny.js")),
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),

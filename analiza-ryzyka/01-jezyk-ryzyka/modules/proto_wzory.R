@@ -295,5 +295,11 @@ wz_protos <- tagList(
   wz_label("G", "odsłanianie krokowe: wzór budowany aksjomat po aksjomacie",
     "jeden fragment, jedna myśl; dobre do opowiadania przy rzutniku.",
     "pełny wzór widać dopiero na końcu; dla wzorów, które trzeba zobaczyć w całości, za wolne."),
-  wz_g
+  wz_g,
+  wzg_assets,
+  wzg_set(
+    "⟦1|P(A)\\ge 0⟧,\\qquad ⟦2|P(\\Omega)=1⟧,\\qquad ⟦3|P\\Big(\\bigcup_{i} A_i\\Big)=\\sum_{i} P(A_i)⟧",
+    parts = lapply(wz_parts, function(p) c(p, list(brace = p$name))),
+    num = "1.7", modes = c("H", "I"),
+    title = "Warianty dynamiczne H (objaśnienia schowane) i I (dymek); te same warianty dla wzorów 4.5 i 4.7 są w wykładzie 04.")
 )
