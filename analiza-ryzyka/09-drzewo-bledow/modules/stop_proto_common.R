@@ -239,11 +239,13 @@ f9p_tree_bananpol <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku")
 # svg: gotowy rysunek zamiast drzewa; note: wiersz pod rysunkiem; hit: wyróżnij tytuł.
 f9p_view <- function(tree = "main", title = NULL, lit = NULL, no = NULL, mark = NULL, dim = NULL,
                      ghost = NULL, hide = NULL, values = NULL, p = NULL, svg = NULL, note = NULL,
-                     mini = FALSE, hit = FALSE, max_width = NULL, grow = NULL) {
+                     mini = FALSE, hit = FALSE, max_width = NULL, grow = NULL, note_html = NULL) {
   v <- list(tree = tree, title = title, lit = as.list(lit), no = as.list(no), mark = as.list(mark),
     dim = as.list(dim), ghost = as.list(ghost), hide = as.list(hide),
     values = as.list(values), p = as.list(p), note = note, mini = mini, hit = hit, maxWidth = max_width, grow = grow)
   if (!is.null(svg)) v$svg <- as.character(svg)
+  # note_html: wiersz pod rysunkiem jako gotowy HTML (np. przekreślony rachunek).
+  if (!is.null(note_html)) v$noteHtml <- as.character(note_html)
   v
 }
 

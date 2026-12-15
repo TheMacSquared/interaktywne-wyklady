@@ -47,18 +47,13 @@ f9p21_cuts <- with(as.list(f9p21_pv), c(AXL = A * X * L, WXL = W * X * L, ANRL =
 f9p21_share_x <- sum(f9p21_cuts[c("AXL", "WXL")]) / sum(f9p21_cuts)
 f9p21_batches <- 500
 
-f9p_21_ui <- f9p_tree_ui("P21", "przypadek", "That’s a Lot of Nuts: powtórzony czujnik",
+f9p_21_ui <- f9p_tree_ui("P21", "przypadek", "That’s a Lot of Nuts: powtórzony czujnik", nav = "seg", seg_label = "Zapis drzewa",
   trees = list(main = f9p21_tree, one = f9p21_tree1), list(
-  f9p_frame("Drzewo", "Skażona partia trafia do sklepów, gdy skażenie wejdzie do produkcji, prażenie go nie zabije i kontrola końcowa je przepuści. Kontrola ma dwa ogniwa: dziennik temperatur HACCP i badanie laboratoryjne próbki.",
-    f9p_view(p = f9p21_p),
-    read = "prawdopodobieństwa na jedną partię"),
-  f9p_frame("Jeden czujnik", "Ten sam czujnik X steruje piecem i zapisuje dziennik. Gdy zawyża odczyt, piec grzeje za słabo, a dziennik pokazuje poprawną temperaturę: jedno zdarzenie przechodzi przez dwie bariery naraz.",
-    f9p_view(p = f9p21_p, lit = "X", mark = c("X1", "X2")),
-    read = "TOP = (A ∪ W) ∩ L ∩ (X ∪ (N ∩ R))"),
-  f9p_frame("Przekroje", sprintf("Minimalne przekroje mają rząd 3 albo 4. Dwa przekroje z czujnikiem dają %.0f%% ryzyka; pozostałe wymagają naraz złej nastawy i pominiętego przeglądu.", 100 * f9p21_share_x),
-    f9p_view(p = f9p21_p, mark = c("X1", "X2", "L")),
-    read = "{A, X, L}; {W, X, L}; {A, N, R, L}; {W, N, R, L}"),
-  f9p_frame("Drzewo z jednym czujnikiem", sprintf("Ten sam warunek można narysować tak, żeby czujnik występował raz: prażenie jest za słabe i nikt tego nie widzi, gdy zawyża czujnik albo gdy jednocześnie nastawa jest za niska i przegląd pominięty. W takim drzewie rachunek bramka po bramce jest dokładny. Przy %d partiach rocznie to skażona partia w sklepie raz na około %s lat.",
+  f9p_frame("Czujnik w dwóch gałęziach", "Skażona partia trafia do sklepów, gdy skażenie wejdzie do produkcji, prażenie go nie zabije i kontrola końcowa je przepuści. Ten sam czujnik X steruje piecem i zapisuje dziennik HACCP, więc stoi pod prażeniem i pod kontrolą. Rysunek jest poprawny, ale nie wolno go liczyć bramka po bramce: P(TOP) dają minimalne przekroje.",
+    f9p_view(p = f9p21_p, mark = c("X1", "X2")),
+    read = sprintf("przekroje: {A, X, L}; {W, X, L}; {A, N, R, L}; {W, N, R, L}; z czujnikiem %.0f%% ryzyka; P(TOP) ≈ %s na partię",
+      100 * f9p21_share_x, f9p_num(f9p21_right, 7))),
+  f9p_frame("Czujnik raz", sprintf("Ten sam warunek narysowany tak, żeby czujnik występował raz: prażenie jest za słabe i nikt tego nie widzi, gdy zawyża czujnik albo gdy jednocześnie nastawa jest za niska i przegląd pominięty. Takie drzewo liczymy od dołu. Przy %d partiach rocznie to skażona partia w sklepie raz na około %s lat.",
       f9p21_batches, format(round(1 / (f9p21_batches * f9p21_right), -1), big.mark = " ")),
     f9p_view(tree = "one", p = f9p21_p, mark = "X", values = c(G1 = f9p_num(f9p21_s, 5), G6 = f9p_num(f9p21_pv[["N"]] * f9p21_pv[["R"]], 4),
       G5 = f9p_num(with(as.list(f9p21_pv), risk_gate_or(c(X, N * R))), 5), TOP = f9p_num(f9p21_right, 7))),

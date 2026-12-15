@@ -195,6 +195,24 @@ f9p14_par <- f9p_pi * (f9p14_q + (1 - f9p14_q) * risk_gate_and(c(f9p_d, f9p_s)))
 # Bez architektur i wykresu: znane drzewo → jeden liść C (bez kopii, por. P13)
 # → droga {I, C} → liczby → podłoga.
 
+# Ten sam warunek zapisany od urządzeń: C pod czujką i pod instalacją (jedno zdarzenie, dwa liście).
+f9p14c_tree_split <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
+  f9p_leaf("I", "Zapłon"),
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_gate("D", c("Czujka", "milczy"), "or",
+      f9p_leaf("C1", c("Brak", "zasilania"), sym = "C", ev = "C"),
+      f9p_leaf("D0", c("Czujka", "uszkodzona"), sym = "D₀")),
+    f9p_gate("S", c("Instalacja", "nie gasi"), "or",
+      f9p_leaf("C2", c("Brak", "zasilania"), sym = "C", ev = "C"),
+      f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀")), short = "D ∪ S"))
+f9p14c_calc_css <- tags$style(HTML("
+  [data-proto=P14] .f9p-note .f9p14-calc { font-family: var(--upwr-mono); font-size: .95em; margin: .3em 0 0; }
+  [data-proto=P14] .f9p-note .f9p14-calc.is-bad s { color: var(--upwr-accent); text-decoration-thickness: 2px; }
+  [data-proto=P14] .f9p-note .f9p14-verdict { font-weight: 700; margin: .2em 0 0; font-family: var(--upwr-sans); }
+  [data-proto=P14] .f9p-note .f9p14-verdict.is-bad { color: var(--upwr-accent); }
+  [data-proto=P14] .f9p-note .f9p14-verdict.is-good { color: var(--upwr-sage); }
+"))
+
 f9p14c_tree_c <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
   f9p_leaf("I", "Zapłon"),
   f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
@@ -211,11 +229,18 @@ f9p14c_tree_abc <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), 
   f9p_gate("M", c("Gaszenie", "zawiodło"), "or", f9p_leaf("C", c("Brak", "zasilania")), f9p14c_g, short = "C ∪ (A₀ ∩ B₀)"))
 f9p14c_pab <- c(I = "0.005", C = "0.01", A0 = "0.05", B0 = "0.08")
 
-f9p_14_ui <- f9p_tree_ui("P14", "scena", "Wspólna przyczyna w drzewie",
-  trees = list(main = f9p_tree_bananpol, c = f9p14c_tree_c, ab = f9p14c_tree_ab, abc = f9p14c_tree_abc), list(
+f9p_14_ui <- tagList(f9p14c_calc_css, f9p_tree_ui("P14", "scena", "Wspólna przyczyna w drzewie",
+  trees = list(main = f9p_tree_bananpol, split = f9p14c_tree_split, c = f9p14c_tree_c, ab = f9p14c_tree_ab, abc = f9p14c_tree_abc), list(
     f9p_frame("Znane drzewo", "Punkt wyjścia: pożar wymyka się spod kontroli, gdy dojdzie do zapłonu i zawiedzie czujka albo instalacja.",
       f9p_view(p = f9p_p_bananpol, mark = "TOP", values = c(TOP = "0.00063")), read = "P(TOP) = 0.005 · 0.126 = 0.00063"),
-    f9p_frame("Wspólne zasilanie", "Czujka i instalacja biorą prąd z tej samej rozdzielnicy. Każda może zawieść z własnego powodu albo dlatego, że zabrakło prądu. Brak zasilania to jedno zdarzenie, więc dostaje jeden liść C, a nie kopię pod każdym urządzeniem (jak rozdzielnica w poprzedniej sekcji).",
+    f9p_frame("Dwa zapisy jednego drzewa", "Brak zasilania można wpisać pod każde urządzenie albo raz, jako osobny liść. Oba rysunki są poprawne: opisują to samo zdarzenie szczytowe. Różnica pojawia się dopiero w rachunku. Lewego drzewa nie wolno liczyć bramka po bramce, bo C wchodzi do dwóch bramek i zostałby policzony jak dwa niezależne zdarzenia.",
+      f9p_view(tree = "split", title = "Zapis 1: C pod każdym urządzeniem", mark = c("C1", "C2"), p = c(I = "0.005", C = "0.01", D0 = "0.05", S0 = "0.08"), grow = 1.35,
+        note_html = paste0('<p class="f9p14-calc is-bad"><s>P(TOP) = 0.005 · 0.1434 = 0.000717</s></p>',
+          '<p class="f9p14-verdict is-bad">Rachunek bramka po bramce: błędny</p>')),
+      f9p_view(tree = "c", title = "Zapis 2: jeden liść C", mark = "C", p = f9p14c_p,
+        note_html = paste0('<p class="f9p14-calc">P(TOP) = 0.005 · 0.13474 = 0.000674</p>',
+          '<p class="f9p14-verdict is-good">Rachunek bramka po bramce: poprawny</p>'))),
+    f9p_frame("Drzewo z jednym liściem C", "Dalej pracujemy z drugim zapisem: zabezpieczenia zawodzą, gdy brakuje prądu, czujka jest uszkodzona albo instalacja jest uszkodzona. Każde zdarzenie bazowe ma jeden liść, więc drzewo można liczyć od dołu.",
       f9p_view(tree = "c", mark = "C"), read = "TOP = I ∩ (C ∪ D₀ ∪ S₀)"),
     f9p_frame("Przekrój {I, C}", "Zapłon i brak prądu wystarczą do pożaru, choć czujka i instalacja są sprawne. Ta droga do szczytu nie przechodzi przez żadne urządzenie.",
       f9p_view(tree = "c", lit = c("I", "C")), read = "przekroje: {I, C}; {I, D₀}; {I, S₀}"),
@@ -230,7 +255,7 @@ f9p_14_ui <- f9p_tree_ui("P14", "scena", "Wspólna przyczyna w drzewie",
       read = "P(TOP) = 0.005 · 0.05 · 0.08 = 0.00002 (31.5 razy mniej niż 0.00063)"),
     f9p_frame("Redundancja ze wspólnym zasilaniem", "Obie instalacje biorą prąd z jednej rozdzielnicy. Droga przez instalacje wymaga trzech zdarzeń, a droga przez brak zasilania tylko dwóch. Najsłabszym ogniwem staje się zasilanie, nie instalacje.",
       f9p_view(tree = "abc", p = f9p14c_pab, lit = c("I", "C"), values = c(G = "0.004", M = "0.01396", TOP = "0.0000698")),
-      read = "P(TOP) = 0.005 · (0.01 + 0.99 · 0.004) ≈ 0.0000698 (3.5 razy więcej); z tego przekrój {I, C}: 0.00005 (72%)")))
+      read = "P(TOP) = 0.005 · (0.01 + 0.99 · 0.004) ≈ 0.0000698 (3.5 razy więcej); z tego przekrój {I, C}: 0.00005 (72%)"))))
 
 # Style scen tej grupy (dołączane raz, przy pierwszym panelu grupy).
 f9p_sc_css <- tags$style(HTML("

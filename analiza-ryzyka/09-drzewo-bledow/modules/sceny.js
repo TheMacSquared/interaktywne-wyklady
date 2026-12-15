@@ -249,7 +249,8 @@
   function panel(trees, v, opts) {
     var pic = v.svg || tree(trees[v.tree || "main"], v, opts);
     return '<div class="f9p-cell' + (v.hit ? " is-hit" : "") + '"' + (v.grow ? ' style="flex-grow:' + Number(v.grow) + '"' : "") + ">" + (v.title ? "<h4>" + esc(v.title) + "</h4>" : "") + pic +
-      (v.note ? '<p class="f9p-note">' + esc(v.note) + "</p>" : "") + "</div>";
+      (v.note ? '<p class="f9p-note">' + esc(v.note) + "</p>" : "") +
+      (v.noteHtml ? '<div class="f9p-note">' + v.noteHtml + "</div>" : "") + "</div>";
   }
   function panels(trees, list, opts) {
     var mini = list.length && list.every(function (v) { return v.mini; });
