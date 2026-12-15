@@ -228,11 +228,10 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "ANOVA Welcha i test Ga
     przedział ufności dla każdej różnicy."),
 
   # Hipoteza o równych średnich trzech gatunków
-  lc_formula_annotated(
+  lc_formula_steps(
     "H_0: ⟦1|\\mu_A⟧ = ⟦2|\\mu_C⟧ = ⟦3|\\mu_G⟧",
     notes  = list("średnia Adelie", "średnia Chinstrap", "średnia Gentoo"),
-    colors = c("niebo", "bursztyn", "szalwia"),
-    above  = 2
+    colors = c("niebo", "bursztyn", "szalwia")
   ),
 
   figure_panel(

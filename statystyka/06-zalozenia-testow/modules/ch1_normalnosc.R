@@ -69,11 +69,10 @@ ch1_ui <- lecture_chapter(
       której można przestać patrzeć na dane, nie ma."),
 
     # Skośność średniej maleje z √n
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|\\gamma_{\\bar{x}}⟧ = \\frac{⟦2|\\gamma⟧}{\\sqrt{⟦3|n⟧}}",
       notes  = list("skośność średniej", "skośność danych", "liczba obserwacji"),
-      colors = c("indygo", "terakota", "szalwia"),
-      above  = 2
+      colors = c("indygo", "terakota", "szalwia")
     ),
 
     lc_p("Co dokładnie sprawdzamy, zależy od metody:"),

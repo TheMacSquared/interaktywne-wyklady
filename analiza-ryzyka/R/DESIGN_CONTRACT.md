@@ -66,11 +66,9 @@ Kanoniczne komponenty:
 
 ### Wzór z objaśnieniami krokowymi
 
-Objaśnienia wzoru (części ⟦k|…⟧ z `notes` i symbole z `legend`) pokazuje `risk_formula()` przez `lc_formula_steps()`: pod wzorem pasek kart, krok po kroku. Kroki: cały wzór, potem kolejne części (część w kolorze, reszta wzoru szara), na końcu „Wszystkie części razem”. Na telefonie karty przesuwa się palcem (widać brzeg następnej karty i kropki), na rzutniku klika się ‹ › albo kropki; w druku zostaje karta zbiorcza. Decyzja z 2026-12-15 (prototypy pod wzorami 1.7, 4.5 i 4.7): zastępuje strzałki od części do opisów i akapit „gdzie: …”.
+Ogólna reguła jest w `shared/DESIGN_CONTRACT.md` (sekcja „Wzór z objaśnieniami krokowymi”). W analizie ryzyka objaśnienia wzoru (części ⟦k|…⟧ z `notes` i symbole z `legend`) pokazuje `risk_formula()` przez `lc_formula_steps()`; prototypy oglądane 2026-12-15 pod wzorami 1.7, 4.5 i 4.7. Karty zastępują też akapit „gdzie: …”.
 
-- Opis części: jedno, dwa zdania; nagłówek karty to sama część wzoru w jej kolorze, więc opis nie powtarza symbolu.
 - Symbol z `legend` podświetla się we wzorze tylko tam, gdzie stoi w nim dosłownie (`risk_mark_symbols()`); inaczej karta go tylko opisuje. Gdy podświetlenie ma działać, oznacz część w `tex` znacznikiem ⟦k|…⟧ i opisz ją w `notes`.
-- Strzałek (`lc_formula_annotated()`) nie używamy w nowych wzorach analizy ryzyka.
 
 ### Wzór z adnotacjami
 

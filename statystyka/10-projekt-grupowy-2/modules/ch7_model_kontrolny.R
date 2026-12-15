@@ -30,12 +30,11 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
     modelu tego rozdziału:"),
 
   # Model kontrolny ze znacznikami (beauty vs zmienne kontrolne)
-  lc_formula_annotated(
+  lc_formula_steps(
     "⟦1|\\text{eval}⟧ = \\beta_0 + ⟦2|\\beta_1⟧ \\, ⟦3|\\text{beauty}⟧ + ⟦4|\\beta_2 \\, \\text{płeć} + \\beta_3 \\, \\text{wiek} + \\ldots + \\beta_{10} \\, \\text{response rate}⟧ + ⟦5|\\varepsilon⟧",
     notes  = list("ocena kursu", "współczynnik przy beauty", "ocena atrakcyjności",
                   "zmienne kontrolne", "reszta"),
-    colors = c("niebo", "accent", "niebo", "szalwia", "bursztyn"),
-    above  = c(2, 4)
+    colors = c("niebo", "accent", "niebo", "szalwia", "bursztyn")
   ),
 
   lc_p("Zmienne kontrolne dokładamy warstwami, tak jak w kroku 4 wykładu
@@ -134,12 +133,11 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
     i mężczyznami w tym samym modelu (0.20)."),
 
   # Przeliczenie współczynnika na różnicę ocen
-  lc_formula_annotated(
+  lc_formula_steps(
     "⟦1|\\Delta \\text{eval}⟧ = ⟦2|\\beta_1⟧ \\cdot ⟦3|\\Delta \\text{beauty}⟧",
     notes  = list("różnica ocen kursu", "współczynnik przy beauty",
                   "różnica atrakcyjności"),
-    colors = c("niebo", "accent", "niebo"),
-    above  = 2
+    colors = c("niebo", "accent", "niebo")
   ),
 
   lc_p("Te przedziały są jednak zbyt wąskie. Testy i przedziały z regresji

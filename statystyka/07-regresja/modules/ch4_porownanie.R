@@ -91,11 +91,10 @@ ch4_ui <- list(
       dopasowanie z uwzględnieniem liczby predyktorów k:"),
 
     # Skorygowany R² ze znacznikami symboli
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|R^2_{adj}⟧ = 1 - \\frac{(1 - R^2)(⟦2|n⟧ - 1)}{n - ⟦3|k⟧ - 1}",
       notes  = list("skorygowany R²", "liczba obserwacji", "liczba predyktorów"),
-      colors = c("accent", "szalwia", "szalwia"),
-      above  = c(2)
+      colors = c("accent", "szalwia", "szalwia")
     ),
 
     lc_p("Czynnik \\((n-1)/(n-k-1)\\) rośnie z każdym predyktorem, więc nowa
@@ -111,7 +110,7 @@ ch4_ui <- list(
       współczynników i ", gloss("wariancja", "wariancję"), " reszt, razem k + 2 parametry:"),
 
     # AIC i BIC jako dopasowanie + kara
-    lc_formula_annotated(
+    lc_formula_steps(
       "\\text{AIC} = ⟦1|-2\\ln\\hat{L}⟧ + ⟦2|2(k + 2)⟧, \\qquad \\text{BIC} = -2\\ln\\hat{L} + ⟦3|(k + 2)\\ln n⟧",
       notes  = list("niedopasowanie", "kara AIC", "kara BIC"),
       colors = c("niebo", "bursztyn", "terakota")

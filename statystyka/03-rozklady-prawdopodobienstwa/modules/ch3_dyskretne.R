@@ -180,7 +180,7 @@ ch3_ui <- list(
       jest n, liczba możliwych wyników, a prawdopodobieństwo każdego wyniku
       to po prostu 1/n."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "P(X = k) = \\frac{1}{⟦1|n⟧}, \\quad E(X) = \\frac{⟦1|n⟧+1}{2}, \\quad Var(X) = \\frac{⟦1|n⟧^2 - 1}{12}",
       notes  = list("liczba możliwych wyników"),
       colors = c("szalwia")
@@ -259,11 +259,10 @@ ch3_ui <- list(
       )
     ),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "P(X = k) = ⟦1|\\binom{n}{k}⟧ \\, ⟦2|p^k⟧ \\, ⟦3|(1-p)^{n-k}⟧, \\quad E(X) = np, \\quad Var(X) = np(1-p)",
       notes  = list("liczba ułożeń", "k sukcesów", "n − k porażek"),
-      colors = c("szalwia", "terakota", "indygo"),
-      above  = 2
+      colors = c("szalwia", "terakota", "indygo")
     ),
 
     # Wszystkie ciągi czterech prób według liczby sukcesów
@@ -368,11 +367,10 @@ ch3_ui <- list(
       )
     ),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "P(X = ⟦1|k⟧) = \\frac{⟦2|\\lambda⟧^k e^{-⟦2|\\lambda⟧}}{k!}, \\quad E(X) = ⟦2|\\lambda⟧, \\quad Var(X) = ⟦2|\\lambda⟧",
       notes  = list("liczba zdarzeń", "średnia liczba zdarzeń"),
-      colors = c("niebo", "terakota"),
-      above  = 2
+      colors = c("niebo", "terakota")
     ),
 
     lc_p("Rozkład Poissona to granica rozkładu dwumianowego, gdy n jest bardzo
@@ -454,7 +452,7 @@ ch3_ui <- list(
       )
     ),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "P(X = k) = ⟦1|(1-p)^{k-1}⟧ \\cdot ⟦2|p⟧, \\quad E(X) = \\frac{1}{p}, \\quad Var(X) = \\frac{1-p}{p^2}",
       notes  = list("k − 1 porażek", "sukces na końcu"),
       colors = c("indygo", "terakota")

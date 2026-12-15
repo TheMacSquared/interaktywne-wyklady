@@ -256,11 +256,10 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależno�
   ),
 
   # Iloraz szans jako stosunek dwóch szans
-  lc_formula_annotated(
+  lc_formula_steps(
     "⟦1|\\text{OR}⟧ = \\frac{⟦2|p_K⟧ \\, / \\, (1 - p_K)}{⟦3|p_M⟧ \\, / \\, (1 - p_M)}",
     notes  = list("iloraz szans", "prawdopodobieństwo: kobieta", "prawdopodobieństwo: mężczyzna"),
-    colors = c("indygo", "bursztyn", "niebo"),
-    above  = 2
+    colors = c("indygo", "bursztyn", "niebo")
   ),
 
   lc_p("Szanse to nie prawdopodobieństwo. Model przewiduje dla dorosłej

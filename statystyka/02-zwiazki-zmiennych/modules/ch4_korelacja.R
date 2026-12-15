@@ -4,11 +4,10 @@
 
 # Wzór na r ze znacznikami (ten sam zapis co w wykładzie 05, rozdz. 06).
 r_formula <- function() {
-  lc_formula_annotated(
+  lc_formula_steps(
     "⟦1|r⟧ = \\frac{⟦2|\\sum⟧ (⟦3|x_i⟧ - \\bar{x})(⟦4|y_i⟧ - \\bar{y})}{\\sqrt{\\sum(x_i-\\bar{x})^2 \\cdot \\sum(y_i-\\bar{y})^2}}",
     notes  = list("korelacja z próby", "suma", "i-ta obserwacja x", "i-ta obserwacja y"),
-    colors = c("accent", "bursztyn", "niebo", "wrzos"),
-    above  = c(2, 3, 4)
+    colors = c("accent", "bursztyn", "niebo", "wrzos")
   )
 }
 

@@ -241,12 +241,11 @@ ch6_ui <- list(
       różnicy średnich: ", gloss("wariancja", "wariancje"), " obu średnich się dodają."),
 
     # Statystyka t Welcha ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|t⟧ = \\frac{⟦2|\\bar{x}_1⟧ - ⟦3|\\bar{x}_2⟧}{\\sqrt{\\dfrac{⟦4|s_1^2⟧}{⟦5|n_1⟧} + \\dfrac{s_2^2}{n_2}}}",
       notes  = list("statystyka t", "średnia grupy 1", "średnia grupy 2",
                     "wariancja w grupie", "liczebność grupy"),
-      colors = c("indygo", "accent", "niebo", "wrzos", "szalwia"),
-      above  = c(2, 3)
+      colors = c("indygo", "accent", "niebo", "wrzos", "szalwia")
     ),
 
     lc_p("Każda grupa ma tu własne ", gloss("odchylenie standardowe"), ", czyli nie zakładamy
@@ -406,12 +405,11 @@ ch6_ui <- list(
       \\(\\mu_0 = 0\\), policzony na kolumnie różnic:"),
 
     # Test t dla par ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|t⟧ = \\frac{⟦2|\\bar{d}⟧}{⟦3|s_d⟧ / \\sqrt{⟦4|n⟧}}, \\qquad ⟦5|df⟧ = n - 1",
       notes  = list("statystyka t", "średnia różnic", "odchylenie standardowe różnic",
                     "liczba par", "stopnie swobody"),
-      colors = c("indygo", "accent", "wrzos", "szalwia", "szalwia"),
-      above  = c(2)
+      colors = c("indygo", "accent", "wrzos", "szalwia", "szalwia")
     ),
 
     lc_p("Tu \\(\\bar{d}\\) i \\(s_d\\) to średnia i odchylenie standardowe

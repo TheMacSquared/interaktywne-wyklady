@@ -65,11 +65,10 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Liczba obserwacji, pre
     Zależy ona od rozrzutu danych i od liczby obserwacji:"),
 
   # Szerokość przedziału ufności ze znacznikami
-  lc_formula_annotated(
+  lc_formula_steps(
     "\\text{szerokość} = 2 \\cdot ⟦1|t^*_{\\alpha/2,\\, n-1}⟧ \\cdot \\frac{⟦2|s⟧}{\\sqrt{⟦3|n⟧}}",
     notes  = list("wartość krytyczna", "odchylenie standardowe", "liczba obserwacji"),
-    colors = c("indygo", "wrzos", "szalwia"),
-    above  = 2
+    colors = c("indygo", "wrzos", "szalwia")
   ),
 
   lc_p("Z wykładu 05 wiemy z kolei, że ", gloss("moc testu"), " to

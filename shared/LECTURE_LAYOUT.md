@@ -250,7 +250,8 @@ Polskie cudzysłowy typograficzne `„..."` (U+201E/U+201D) mogą być **wewnąt
 | `margin_code_note(code, description, label)` | callout kodu (gold, `⌘`) |
 | `figure_panel(label, ..., title, full_width)` | ramka z plakietką; `full_width=TRUE` czyści floaty |
 | `lc_formula_box(...)` | blok wzoru lub krótkiego zapisu matematycznego |
-| `lc_formula_annotated(tex, notes, colors, side, above)` | wzór ze znacznikami: części `⟦k\|...⟧` w kolorach, krótkie opisy symboli („n: liczba obserwacji”) połączone strzałkami (`shared/lc_formula.js`); `above` stawia wybrane opisy nad wzorem, `side = "right"` daje kolumnę opisów obok wzorów wielowierszowych |
+| `lc_formula_steps(tex, notes, colors, num, footer, attrs)` | wzór z objaśnieniami krokowymi: części `⟦k\|...⟧` w kolorach, pod wzorem karty kroków (cały wzór, kolejne części, wszystkie razem); na telefonie przesuwane palcem (`shared/lc_formula_steps.js`); reguła w `DESIGN_CONTRACT.md` |
+| `lc_formula_annotated(tex, notes, colors, side, above)` | (nie używać w nowych wzorach, zastępuje go `lc_formula_steps()`) wzór ze znacznikami: części `⟦k\|...⟧` w kolorach, krótkie opisy symboli („n: liczba obserwacji”) połączone strzałkami (`shared/lc_formula.js`); `above` stawia wybrane opisy nad wzorem, `side = "right"` daje kolumnę opisów obok wzorów wielowierszowych |
 | `lc_drop_match(input_id, items, zones, colors, item_colors, hint, reset_label)` | ćwiczenie „przypisz karty do pól" — przeciąganie myszą i obsługa klawiatury |
 | `lc_stat_grid(..., columns)` | siatka metryk/statystyk |
 | `lc_stat_box(label, value, ..., caption, color)` | pojedyncza metryka z lewym akcentem |

@@ -197,7 +197,7 @@ ch1_ui <- list(
       liczb jest rozkładem. Prawdopodobieństwa muszą być nieujemne i muszą
       sumować się do 1, bo któryś z wyników na pewno wystąpi."),
 
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|P(X = k)⟧ \\geq 0 \\quad \\text{dla każdego } k, \\qquad ⟦2|\\sum_{k}⟧ P(X = k) = 1",
       notes  = list("prawdopodobieństwo wyniku k", "suma po wynikach"),
       colors = c("indygo", "bursztyn")

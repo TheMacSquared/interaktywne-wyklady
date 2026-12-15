@@ -260,7 +260,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     " \\(\\rho\\) między STR a wynikiem wynosi zero:"),
 
   # Hipotezy testu korelacji ze znacznikami
-  lc_formula_annotated(
+  lc_formula_steps(
     "⟦1|H_0⟧: ⟦2|\\rho⟧ = 0 \\qquad ⟦3|H_a⟧: \\rho \\neq 0",
     notes  = list("hipoteza zerowa", "korelacja w populacji", "hipoteza alternatywna"),
     colors = c("grafit", "param", "wrzos")
@@ -431,12 +431,11 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     gloss("predyktor", "predyktorów"), ". W najszerszym modelu tego kroku:"),
 
   # Model wieloraki ze znacznikami (STR vs zmienne kontrolne)
-  lc_formula_annotated(
+  lc_formula_steps(
     "⟦1|\\text{wynik}⟧ = \\beta_0 + ⟦2|\\beta_1⟧ \\, ⟦3|\\text{STR}⟧ + ⟦4|\\beta_2 \\, \\text{dochód} + \\beta_3 \\, \\text{angielski} + \\beta_4 \\, \\text{dotacje}⟧ + ⟦5|\\varepsilon⟧",
     notes  = list("zmienna zależna", "współczynnik przy STR", "uczniowie na nauczyciela",
                   "zmienne kontrolne", "reszta"),
-    colors = c("niebo", "accent", "niebo", "szalwia", "bursztyn"),
-    above  = c(2, 4)
+    colors = c("niebo", "accent", "niebo", "szalwia", "bursztyn")
   ),
 
   lc_p("Panel buduje cztery modele, za każdym razem dokładając jedną zmienną:

@@ -265,12 +265,11 @@ ch2_ui <- list(
       gloss("test t", "testu t"), " jednej próby:"),
 
     # Statystyka t jednej próby ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|t⟧ = \\frac{⟦2|\\bar{x}⟧ - ⟦3|\\mu_0⟧}{⟦4|s⟧ / \\sqrt{⟦5|n⟧}}, \\quad ⟦6|df⟧ = n - 1",
       notes  = list("statystyka t", "średnia z próby", "wartość referencyjna",
                     "odchylenie standardowe", "liczba obserwacji", "stopnie swobody"),
-      colors = c("indygo", "accent", "param", "wrzos", "szalwia", "szalwia"),
-      above  = c(2, 3)
+      colors = c("indygo", "accent", "param", "wrzos", "szalwia", "szalwia")
     ),
 
     lc_p("Licznik mówi, jak daleko średnia z próby leży od \\(\\mu_0\\)
@@ -377,11 +376,10 @@ ch2_ui <- list(
       poza \\(\\pm|t|\\):"),
 
     # Dwustronna p-wartość testu t ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|p⟧ = P\\left(⟦2|\\left|T\\right|⟧ \\geq ⟦3|\\left|t\\right|⟧ \\;\\middle|\\; H_0\\right), \\qquad T \\sim ⟦4|t_{n-1}⟧",
       notes  = list("p-wartość", "statystyka przy H₀", "statystyka z próby", "rozkład t-Studenta"),
-      colors = c("bursztyn", "niebo", "indygo", "indygo"),
-      above  = c(2)
+      colors = c("bursztyn", "niebo", "indygo", "indygo")
     ),
 
     lc_p("Jak w rozdziale 03, p-wartość to prawdopodobieństwo, że przy
@@ -411,11 +409,10 @@ ch2_ui <- list(
       samego warunku:"),
 
     # Równoważność testu i przedziału ze znacznikami
-    lc_formula_annotated(
+    lc_formula_steps(
       "⟦1|\\left|t\\right|⟧ \\geq ⟦2|t^*_{\\alpha/2,\\, n-1}⟧ \\iff ⟦3|\\mu_0⟧ \\notin ⟦4|\\bar{x} \\pm t^*_{\\alpha/2,\\, n-1} \\cdot \\frac{s}{\\sqrt{n}}⟧",
       notes  = list("statystyka z próby", "wartość krytyczna", "wartość referencyjna", "przedział ufności"),
-      colors = c("indygo", "terakota", "param", "accent"),
-      above  = c(1, 2)
+      colors = c("indygo", "terakota", "param", "accent")
     ),
 
     lc_p("Test dwustronny na poziomie \\(\\alpha\\) odrzuca H₀: μ = μ₀
