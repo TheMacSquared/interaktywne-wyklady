@@ -47,6 +47,7 @@ Kanoniczne komponenty:
 | Wykres, tabela, widget | `figure_panel()` |
 | Wzór | `lc_formula_box()` |
 | Wzór z opisem elementów | `lc_formula_annotated()` |
+| Wzór z objaśnieniami krokowymi (karty, na telefonie przesuwane palcem) | `lc_formula_steps()` |
 | Metryki i statystyki | `lc_stat_grid()` + `lc_stat_box()` |
 | Dynamiczny feedback | `lc_status()` / `lc_caption()` wybrane przez `lc_variants()` albo wpisane przez rycinę lcSF |
 | Notka marginalna | `margin_callout()` albo `margin_note()` |

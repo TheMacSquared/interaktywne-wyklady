@@ -340,10 +340,73 @@ risk_tex_colors <- function(tex, colors) {
   tex
 }
 
-# notes: opisy części wzoru jak w lc_formula_annotated() (znaczniki ⟦k|...⟧ w tex);
-# note_colors i above przechodzą do niej bez zmian. Numer wzoru stoi wtedy
-# przy prawej krawędzi wiersza wzoru. practice: linijka „W praktyce” pod wzorem
-# (risk_practice()).
+# Oznacza we wzorze wystąpienia symboli z legendy jako części ⟦k|…⟧ (k od
+# k0 + 1), żeby krok objaśnienia mógł je podświetlić. Ostrożnie: symbol musi
+# stać we wzorze dosłownie, nie w środku innego znacznika, nazwy polecenia
+# ani \text{…}; pojedyncza litera lub polecenie nie może mieć za sobą litery
+# ani indeksu dolnego (n w n_A to inny symbol). Dłuższe symbole mają
+# pierwszeństwo. Symbol, którego nie da się bezpiecznie znaleźć, zostaje bez
+# znacznika: jego karta tylko go opisuje.
+risk_mark_symbols <- function(tex, syms, k0 = 0L) {
+  spans <- function(pattern) {
+    m <- gregexpr(pattern, tex, perl = TRUE)[[1]]
+    if (m[1] < 0) return(matrix(0L, 0, 2))
+    cbind(as.integer(m), as.integer(m) + attr(m, "match.length") - 1L)
+  }
+  marks <- spans("⟦[0-9]+\\|.*?⟧")
+  texts <- spans("\\\\(text|mathrm|operatorname|mathit)\\{[^{}]*\\}")
+  cmds <- spans("\\\\[A-Za-z]+")
+  chars <- strsplit(tex, "")[[1]]
+  taken <- matrix(0L, 0, 3)
+  ord <- order(-nchar(syms))
+  for (i in ord) {
+    s <- syms[[i]]
+    if (!nzchar(s)) next
+    m <- gregexpr(s, tex, fixed = TRUE)[[1]]
+    if (m[1] < 0) next
+    single <- grepl("^([A-Za-z]|\\\\[A-Za-z]+)$", s)
+    first <- substr(s, 1, 1); last <- substr(s, nchar(s), nchar(s))
+    # Pozycje w znakach (gregexpr z fixed = TRUE liczy znaki w UTF-8).
+    for (a in as.integer(m)) {
+      b <- a + nchar(s) - 1L
+      before <- if (a > 1) chars[[a - 1]] else ""
+      after <- if (b < length(chars)) chars[[b + 1]] else ""
+      if (grepl("[A-Za-z\\\\]", before) && grepl("[A-Za-z\\\\]", first)) next
+      if (grepl("[0-9]", first) && grepl("[0-9.]", before)) next
+      if (grepl("[A-Za-z]", last) && grepl("[A-Za-z]", after) && (single || grepl("\\\\[A-Za-z]+$", s))) next
+      if (grepl("[0-9]", last) && grepl("[0-9]", after)) next
+      if (single && after == "_") next
+      inside <- function(r, cover_ok) any(apply(r, 1, function(x) {
+        overlap <- a <= x[2] && b >= x[1]
+        covers <- a <= x[1] && b >= x[2]
+        overlap && !(cover_ok && covers)
+      }))
+      if (nrow(marks) && inside(marks, FALSE)) next
+      if (nrow(texts) && inside(texts, TRUE)) next
+      if (nrow(cmds) && inside(cmds, TRUE)) next
+      if (nrow(taken) && any(a <= taken[, 2] & b >= taken[, 1])) next
+      taken <- rbind(taken, c(a, b, k0 + i))
+    }
+  }
+  if (!nrow(taken)) return(tex)
+  taken <- taken[order(-taken[, 1]), , drop = FALSE]
+  for (r in seq_len(nrow(taken))) {
+    a <- taken[r, 1]; b <- taken[r, 2]
+    chars <- c(chars[seq_len(a - 1)], paste0("{⟦", taken[r, 3], "|", paste(chars[a:b], collapse = ""), "⟧}"),
+      if (b < length(chars)) chars[(b + 1):length(chars)])
+  }
+  paste(chars, collapse = "")
+}
+
+# Wzór z numerem. Objaśnienia (notes: części oznaczone ⟦k|…⟧ w tex; legend:
+# nazwany wektor symbol w TeX-u = znaczenie) pokazuje lc_formula_steps():
+# karty pod wzorem, krok po kroku, na telefonie przesuwane palcem. Najpierw
+# kroki z notes, potem symbole z legendy (risk_mark_symbols() oznacza je we
+# wzorze, gdzie się da). colors: nazwany wektor litera -> kolor; litery
+# zdarzeń mają we wzorze ten sam kolor co w widgetach. note_colors: kolory
+# kroków z notes (jak w lc_formula_annotated()); symbole z legendy dostają
+# kolejne wolne kolory palety. above: nieużywane (zostaje dla zgodności).
+# practice: linijka „W praktyce” pod wzorem (risk_practice()).
 risk_formula <- function(tex, num = NULL, legend = NULL, colors = NULL,
                          notes = NULL, note_colors = NULL, above = NULL,
                          practice = NULL) {
@@ -352,16 +415,25 @@ risk_formula <- function(tex, num = NULL, legend = NULL, colors = NULL,
   drawer_attrs <- if (!is.null(num)) list(
     `data-lc-anchor` = paste0("wzor-", num), `data-lc-formula` = num,
     `data-lc-tex` = gsub("⟦[0-9]+\\|(.*?)⟧", "\\1", tex, perl = TRUE))
+  steps <- list(); step_colors <- character()
   if (!is.null(notes)) {
-    q <- htmltools::tagQuery(lc_formula_annotated(tex, notes, note_colors, above = above, break_eq = TRUE))
-    if (!is.null(num)) q$find(".lc-fa-tex")$append(tags$div(class = "lc-formula-num", paste0("(", num, ")")))
-    if (!is.null(num)) do.call(q$resetSelected()$filter(".lc-fa")$addAttrs, drawer_attrs)
-    return(tagList(q$allTags(), if (!is.null(legend)) risk_formula_legend(legend),
-      risk_practice(practice)))
+    steps <- notes
+    step_colors <- if (!is.null(note_colors)) note_colors else rep_len(lc_fs_palette, length(notes))
   }
-  if (!is.null(colors)) {
-    tex <- risk_tex_colors(tex, colors)
-    if (!is.null(legend)) names(legend) <- risk_tex_colors(names(legend), colors)
+  if (!is.null(legend)) {
+    syms <- names(legend)
+    tex <- risk_mark_symbols(tex, syms, length(steps))
+    if (!is.null(colors)) syms <- risk_tex_colors(syms, colors)
+    free <- setdiff(lc_fs_palette, step_colors)
+    if (!length(free)) free <- lc_fs_palette
+    step_colors <- c(step_colors, rep_len(free, length(legend)))
+    steps <- c(steps, lapply(seq_along(legend), function(i) list(sym = syms[[i]], text = legend[[i]])))
+  }
+  if (!is.null(colors)) tex <- risk_tex_colors(tex, colors)
+  if (length(steps)) {
+    return(tagList(
+      lc_formula_steps(tex, steps, colors = step_colors, num = num, attrs = if (is.null(drawer_attrs)) list() else drawer_attrs),
+      risk_practice(practice)))
   }
   do.call(lc_formula_box, c(drawer_attrs, list(
     class = "lc-formula-numbered",
@@ -370,17 +442,8 @@ risk_formula <- function(tex, num = NULL, legend = NULL, colors = NULL,
       tags$div(class = "lc-formula-tex", withMathJax(paste0("$$", tex, "$$"))),
       if (!is.null(num)) tags$div(class = "lc-formula-num", paste0("(", num, ")"))
     ),
-    if (!is.null(legend)) risk_formula_legend(legend),
     risk_practice(practice)
   )))
-}
-
-risk_formula_legend <- function(legend) {
-  # Jeden ciąg tekstu: htmltools wstawia odstępy między dziećmi tagu, przez co
-  # przed średnikami i kropką końcową pojawiała się spacja („wymaganie .”).
-  items <- vapply(seq_along(legend), function(i) paste0(
-    "\\(", htmltools::htmlEscape(names(legend)[i]), "\\) — ", htmltools::htmlEscape(legend[[i]])), "")
-  tags$div(class = "lc-formula-legend", HTML(paste0("gdzie: ", paste(items, collapse = "; "), ".")))
 }
 
 # Przykład z rozwiązaniem krok po kroku. Rozwiązanie jest zwinięte, żeby czytelnik

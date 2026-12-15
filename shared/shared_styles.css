@@ -3067,3 +3067,68 @@ html.lc-focus-open body::after {
 .lc-focus-on::backdrop { background: transparent; }
 html.lc-focus-open .lc-main { overflow: hidden; }
 .lc-focus-ph { visibility: hidden; }
+
+/* === Wzór z objaśnieniami krokowymi (lc_formula_steps) ====================
+   Pod wzorem pasek kart (scroll-snap): cały wzór → części po kolei → wszystkie
+   razem. Część wzoru ma klasę .lc-fs-pK; JS (shared/lc_formula_steps.js)
+   nadaje jej .is-on, a pudełku .is-pick (jedna część) albo .is-all. */
+.lc-formula-box.lc-fs { container-type: inline-size; --fa-param: #8f7d22; }
+html[data-lc-theme="dark"] .lc-formula-box.lc-fs { --fa-param: var(--upwr-cat-kurkuma); }
+.lc-fs-tex { display: flex; flex-wrap: wrap; justify-content: safe center; align-items: baseline; transition: color .2s; }
+.lc-fs-chunk { white-space: nowrap; margin: .2em 0; max-width: 100%; }
+/* Kawałek szerszy niż ekran (np. długi ułamek) zmniejsza się zamiast wychodzić
+   poza pudełko: przewijanie w poziomie myliłoby się z przesuwaniem kart. */
+.lc-fs-chunk svg { max-width: 100%; height: auto; }
+.lc-fs-chunk.is-gap { margin-left: 1.6em; }
+.lc-fs [class*="lc-fs-p"] { transition: color .2s; }
+.lc-fs.is-pick .lc-fs-tex { color: var(--upwr-ink-subtle); }
+.lc-fs .lc-fs-p1.is-on, .lc-fs.is-all .lc-fs-p1 { color: var(--fs-1); }
+.lc-fs .lc-fs-p2.is-on, .lc-fs.is-all .lc-fs-p2 { color: var(--fs-2); }
+.lc-fs .lc-fs-p3.is-on, .lc-fs.is-all .lc-fs-p3 { color: var(--fs-3); }
+.lc-fs .lc-fs-p4.is-on, .lc-fs.is-all .lc-fs-p4 { color: var(--fs-4); }
+.lc-fs .lc-fs-p5.is-on, .lc-fs.is-all .lc-fs-p5 { color: var(--fs-5); }
+.lc-fs .lc-fs-p6.is-on, .lc-fs.is-all .lc-fs-p6 { color: var(--fs-6); }
+.lc-fs .lc-fs-p7.is-on, .lc-fs.is-all .lc-fs-p7 { color: var(--fs-7); }
+.lc-fs .lc-fs-p8.is-on, .lc-fs.is-all .lc-fs-p8 { color: var(--fs-8); }
+.lc-fs-track {
+  display: flex; align-items: flex-start; gap: 12px; margin: .5em auto 0; max-width: 40em;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; transition: height .2s; overscroll-behavior-x: contain; scrollbar-width: none;
+  font-family: var(--upwr-sans); font-size: calc(16px * var(--lc-font-scale)); line-height: 1.45;
+}
+.lc-fs-track::-webkit-scrollbar { display: none; }
+.lc-fs-track:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 2px; }
+.lc-fs-card { flex: 0 0 100%; box-sizing: border-box; scroll-snap-align: start; padding: .2em .6em;
+  text-align: center; color: var(--upwr-ink-soft); }
+.lc-fs-h { font-weight: 600; color: var(--fs-c, var(--upwr-ink)); }
+.lc-fs-sym { color: var(--fs-c); font-weight: 400; }
+.lc-fs-card-all ul { list-style: none; margin: .2em 0 0; padding: 0; }
+.lc-fs-card-all li { margin: .2em 0; }
+.lc-fs-nav { display: flex; justify-content: center; align-items: center; gap: .5em; margin-top: .3em; }
+.lc-fs-go { font: 600 calc(13px * var(--lc-font-scale)) var(--upwr-sans); background: var(--upwr-surface);
+  color: var(--upwr-ink-soft); border: 1px solid var(--upwr-rule); border-radius: 6px; padding: .3em .8em; cursor: pointer; }
+.lc-fs-go:disabled { opacity: .4; cursor: default; }
+.lc-fs-dots { display: inline-flex; }
+.lc-fs-dot { position: relative; width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+.lc-fs-dot::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--upwr-rule);
+  transition: background .2s, inset .2s; }
+.lc-fs-dot.is-on::after { background: var(--upwr-ink-soft); inset: 6px; }
+.lc-fs > .risk-practice { margin-top: .6em; }
+@container (max-width: 560px) {
+  .lc-fs .lc-formula-row { flex-wrap: wrap; }
+  .lc-fs .lc-formula-row > .lc-formula-num { order: -1; width: 100%; text-align: right; }
+  .lc-fs-card { flex-basis: 86%; text-align: left; padding: .55em .8em; background: var(--upwr-surface);
+    border: 1px solid var(--upwr-rule); border-left: 4px solid var(--fs-c, var(--upwr-ink-subtle)); border-radius: 8px; }
+  .lc-fs-btxt { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lc-fs-tex, .lc-fs [class*="lc-fs-p"] { transition: none; } }
+@media print {
+  .lc-fs-track { display: block; overflow: visible; }
+  .lc-fs-card { display: none; }
+  .lc-fs-card.lc-fs-card-all { display: block; }
+  .lc-fs-nav { display: none; }
+  .lc-fs .lc-fs-tex { color: inherit; }
+  .lc-fs .lc-fs-p1 { color: var(--fs-1); } .lc-fs .lc-fs-p2 { color: var(--fs-2); }
+  .lc-fs .lc-fs-p3 { color: var(--fs-3); } .lc-fs .lc-fs-p4 { color: var(--fs-4); }
+  .lc-fs .lc-fs-p5 { color: var(--fs-5); } .lc-fs .lc-fs-p6 { color: var(--fs-6); }
+  .lc-fs .lc-fs-p7 { color: var(--fs-7); } .lc-fs .lc-fs-p8 { color: var(--fs-8); }
+}
