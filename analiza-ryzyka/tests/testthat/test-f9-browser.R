@@ -30,7 +30,7 @@ testthat::test_that("wykład 09: prototypy punktów stop są wpięte i działaj�
   testthat::expect_false(res$pending)
 
   # Sceny: kadry z R (P1, P2), drzewa (w tym P14 krok po kroku), dwa światy (P4B) i dwie piaskownice.
-  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 3), rep("drzewo", 14), "lancuch",
+  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 3), rep("drzewo", 11), rep("eksplorator", 3), "lancuch",
     "stany", "parametry")))
   for (cfg in res$configs[res$scenes == "kadry"]) {
     testthat::expect_gte(length(cfg$frames), 3L)

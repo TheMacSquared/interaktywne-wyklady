@@ -82,7 +82,7 @@ ui <- lecture_page(
     includeScript(file.path(project_root, "R", "risk_figures.js")),
     includeScript(file.path(app_dir, "modules", "wykresy.js")),
     # Grupa „dr” nie ma własnego JS: jej sceny rysuje sceny.js.
-    lapply(c("sc", "wy"),
+    lapply(c("sc", "wy", "cs"),
       function(f) includeScript(file.path(app_dir, "modules", paste0("proto_", f, ".js"))))
   )
 )

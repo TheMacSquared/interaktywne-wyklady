@@ -5,6 +5,52 @@
 # Liczby są ilustracyjne; wszystkie wyniki liczone tutaj, nie przepisane.
 
 # ============================================================================
+# EKSPLORATOR DRZEWA BŁĘDÓW (scena „eksplorator”, modules/proto_cs.js)
+# ============================================================================
+# trees: nazwane zapisy drzewa; variants: nazwy zapisów w kolejności trees;
+# p: prawdopodobieństwa zdarzeń bazowych (według ev); per: list(n, what) do
+# przeliczenia na lata; mode: tryb na start.
+
+f9p_explorer_modes <- c("Stany" = "stany", "Przekroje" = "przekroje", "Rachunek" = "rachunek",
+  "Istotność" = "istotnosc", "Parametry" = "parametry")
+
+f9p_explorer_ui <- function(num, title, trees, variants = names(trees), p, top_name, unit, per = NULL, mode = "przekroje") {
+  cfg <- list(trees = trees, variants = lapply(seq_along(trees), function(i) list(key = names(trees)[i], name = variants[i])),
+    p = as.list(p), topName = top_name, unit = unit, per = per, mode = mode)
+  f9p_scene_ui(num, "piaskownica", title, "eksplorator", cfg,
+    tags$div(class = "f9p-nav f9p-ex-nav",
+      if (length(trees) > 1) f9p_seg("variant", "Zapis drzewa", stats::setNames(as.character(seq_along(trees) - 1L), variants)),
+      f9p_seg("mode", "Pokaż", f9p_explorer_modes, selected = mode)),
+    f9p_slider(paste0(tolower(num), "_mult"), "Zmiana P(liścia) w rzędach wielkości (−2: 100 razy mniej; 2: 100 razy więcej)", -2, 2, 0, 0.1),
+    f9p_out("stage"), f9p_out("body"),
+    lc_caption("Stany: klikane liście. Przekroje: lista minimalnych przekrojów z udziałami. Rachunek: wartości przy bramkach. Istotność: I_B i I_CR każdego liścia. Parametry: zmiana prawdopodobieństwa jednego liścia."))
+}
+
+f9p_ex_css <- tags$style(HTML("
+  .f9p-ex-nav { display: flex; flex-wrap: wrap; gap: .6em 1.4em; align-items: flex-end; }
+  .f9p-ex-row { display: flex; flex-direction: column; gap: .4em; }
+  .f9p-ex-side { min-height: 4em; }
+  .f9p-ex-cuts { display: grid; grid-template-columns: repeat(auto-fill, minmax(19em, 1fr)); gap: .35em .6em; }
+  .f9p-ex-tbl { max-width: 34em; }
+  .f9p-ex-cut { position: relative; display: flex; justify-content: space-between; gap: .8em; text-align: left; padding: .35em .6em;
+    border: 1.5px solid var(--upwr-rule); border-radius: 4px; background: var(--upwr-surface); cursor: pointer; overflow: hidden; font: inherit; }
+  .f9p-ex-cut:hover { border-color: var(--upwr-ink-soft); }
+  .f9p-ex-cut.is-sel { border-color: var(--upwr-accent); background: var(--upwr-accent-tint); }
+  .f9p-ex-set { font-family: var(--upwr-mono); font-weight: 700; position: relative; z-index: 1; }
+  .f9p-ex-p { font-family: var(--upwr-mono); font-size: .9em; position: relative; z-index: 1; }
+  .f9p-ex-bar { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--upwr-accent); opacity: .7; }
+  .f9p-ex-big { font-weight: 700; font-size: 1.15em; margin: .2em 0 .4em; font-family: var(--upwr-mono); }
+  .f9p-ex-big.is-bad { color: var(--upwr-accent); } .f9p-ex-big.is-good { color: var(--upwr-sage); }
+  .f9p-ex-hint { font-size: .92em; color: var(--upwr-ink-soft); margin: .2em 0 .5em; }
+  .f9p-ex-warn { font-size: .95em; border-left: 3px solid var(--upwr-accent); padding: .2em .6em; background: var(--upwr-accent-tint); }
+  .f9p-ex-tbl { width: 100%; font-size: .92em; }
+  .f9p-ex-tbl td, .f9p-ex-tbl th { padding: .2em .4em; }
+  .f9p-ex-tbl tr.is-sel td { background: var(--upwr-accent-tint); }
+  .f9p-ex-ibar { display: inline-block; height: .7em; background: var(--upwr-secondary); margin-right: .4em; vertical-align: middle; max-width: 6em; }
+  .f9p-ex-tbl td:last-child { white-space: nowrap; }
+"))
+
+# ============================================================================
 # P21 — THAT’S A LOT OF NUTS: SKAŻONA PARTIA MASŁA ORZECHOWEGO
 # ============================================================================
 
@@ -47,19 +93,10 @@ f9p21_cuts <- with(as.list(f9p21_pv), c(AXL = A * X * L, WXL = W * X * L, ANRL =
 f9p21_share_x <- sum(f9p21_cuts[c("AXL", "WXL")]) / sum(f9p21_cuts)
 f9p21_batches <- 500
 
-f9p_21_ui <- f9p_tree_ui("P21", "przypadek", "That’s a Lot of Nuts: powtórzony czujnik", nav = "seg", seg_label = "Zapis drzewa",
-  trees = list(main = f9p21_tree, one = f9p21_tree1), list(
-  f9p_frame("Czujnik w dwóch gałęziach", "Skażona partia trafia do sklepów, gdy skażenie wejdzie do produkcji, prażenie go nie zabije i kontrola końcowa je przepuści. Ten sam czujnik X steruje piecem i zapisuje dziennik HACCP, więc stoi pod prażeniem i pod kontrolą. Rysunek jest poprawny, ale nie wolno go liczyć bramka po bramce: P(TOP) dają minimalne przekroje.",
-    f9p_view(p = f9p21_p, mark = c("X1", "X2")),
-    read = sprintf("przekroje: {A, X, L}; {W, X, L}; {A, N, R, L}; {W, N, R, L}; z czujnikiem %.0f%% ryzyka; P(TOP) ≈ %s na partię",
-      100 * f9p21_share_x, f9p_num(f9p21_right, 7))),
-  f9p_frame("Czujnik raz", sprintf("Ten sam warunek narysowany tak, żeby czujnik występował raz: prażenie jest za słabe i nikt tego nie widzi, gdy zawyża czujnik albo gdy jednocześnie nastawa jest za niska i przegląd pominięty. Takie drzewo liczymy od dołu. Przy %d partiach rocznie to skażona partia w sklepie raz na około %s lat.",
-      f9p21_batches, format(round(1 / (f9p21_batches * f9p21_right), -1), big.mark = " ")),
-    f9p_view(tree = "one", p = f9p21_p, mark = "X", values = c(G1 = f9p_num(f9p21_s, 5), G6 = f9p_num(f9p21_pv[["N"]] * f9p21_pv[["R"]], 4),
-      G5 = f9p_num(with(as.list(f9p21_pv), risk_gate_or(c(X, N * R))), 5), TOP = f9p_num(f9p21_right, 7))),
-    read = sprintf("P(TOP) = %s · %s · 0.3 ≈ %s na partię", f9p_num(f9p21_s, 5),
-      f9p_num(with(as.list(f9p21_pv), risk_gate_or(c(X, N * R))), 5), f9p_num(f9p21_right, 7)))
-))
+f9p_21_ui <- tagList(f9p_ex_css, f9p_explorer_ui("P21", "That’s a Lot of Nuts: eksplorator drzewa",
+  trees = list(main = f9p21_tree, one = f9p21_tree1), variants = c("Czujnik w dwóch gałęziach", "Czujnik raz"),
+  p = f9p21_pv, top_name = "Skażona partia w sklepie", unit = "na partię",
+  per = list(n = f9p21_batches, what = "partiach")))
 
 # ============================================================================
 # P22 — SZPITAL: PACJENT DOSTAJE NIEWŁAŚCIWY LEK
@@ -86,23 +123,8 @@ f9p22_half_f <- f9p22_top(replace(f9p22_pv, "F", f9p22_pv[["F"]] / 2))
 f9p22_half_k <- f9p22_top(replace(f9p22_pv, "K", f9p22_pv[["K"]] / 2))
 f9p22_drop <- function(x) round(100 * (f9p22_right - x) / f9p22_right)
 
-f9p_22_ui <- f9p_tree_ui("P22", "przypadek", "Szpital: ranking przyczyn podania złego leku",
-  trees = list(main = f9p22_tree), list(
-  f9p_frame("Drzewo", "Niewłaściwy lek może powstać w trzech miejscach: przy zleceniu, w aptece szpitalnej i przy łóżku pacjenta. Każdy błąd ma swoją barierę: zlecenie sprawdza farmaceuta, a wydanie i podanie skaner kodów kreskowych.",
-    f9p_view(p = f9p22_p),
-    read = "prawdopodobieństwa na jedno podanie leku"),
-  f9p_frame("Przekroje", "Skaner K jest w dwóch przekrojach, więc wygląda na najważniejszą barierę. Błędu zlecenia jednak nie widzi: lek na wózku zgadza się ze zleceniem, tylko zlecenie jest złe.",
-    f9p_view(p = f9p22_p, lit = "K", mark = c("K1", "K2")),
-    read = "{E₁, F}; {E₂, K}; {E₃, K}"),
-  f9p_frame("Udziały", sprintf("Przekrój {E₁, F} daje %.0f%% ryzyka, oba przekroje ze skanerem razem %.0f%%. Na 10 000 podań to około %s pomyłek.",
-      100 * f9p22_share_f, 100 * (1 - f9p22_share_f), f9p_num(10000 * f9p22_right, 1)),
-    f9p_view(p = f9p22_p, mark = c("E1", "F"), values = c(B1 = f9p_num(f9p22_cuts[["E1F"]], 5), B2 = f9p_num(f9p22_cuts[["E2K"]], 5), B3 = f9p_num(f9p22_cuts[["E3K"]], 5), TOP = f9p_num(f9p22_right, 5))),
-    read = sprintf("P(TOP) = %s na podanie", f9p_num(f9p22_right, 5))),
-  f9p_frame("Co poprawić", "Budżet starcza na jedną zmianę: wsparcie farmaceuty (system sprawdzający dawki i interakcje) albo pilnowanie skanowania. Każda zmiana zmniejsza o połowę prawdopodobieństwo jednej bariery.",
-    f9p_view(p = f9p22_p, mark = c("F", "K1", "K2")),
-    read = sprintf("P(F) o połowę: %s (−%d%%); P(K) o połowę: %s (−%d%%)",
-      f9p_num(f9p22_half_f, 5), f9p22_drop(f9p22_half_f), f9p_num(f9p22_half_k, 5), f9p22_drop(f9p22_half_k)))
-))
+f9p_22_ui <- f9p_explorer_ui("P22", "Szpital: eksplorator drzewa",
+  trees = list(main = f9p22_tree), p = f9p22_pv, top_name = "Niewłaściwy lek", unit = "na podanie")
 
 # ============================================================================
 # P23 — BAZA PALIW: PRZELANIE ZBIORNIKA (wzorowane na Buncefield, 2005)
@@ -136,17 +158,6 @@ f9p23_vals <- function(v) c(T4 = f9p_num(risk_gate_or(v[c("G", "K")]), 5), T2 = 
   T5 = f9p_num(v[["T"]] * v[["Z"]], 4), T3 = f9p_num(f9p23_sw(v), 4), T1 = f9p_num(f9p23_op(v) * f9p23_sw(v), 6), TOP = f9p_num(f9p23_top(v), 8))
 f9p23_years <- function(x) format(signif(1 / (f9p23_fills * x), 1), big.mark = " ", scientific = FALSE)
 
-f9p_23_ui <- f9p_tree_ui("P23", "przypadek", "Baza paliw: drzewo wielopoziomowe",
-  trees = list(main = f9p23_tree), list(
-  f9p_frame("Drzewo", "To drzewo rośnie w głąb: każda bramka pyta „dlaczego?” o poziom niżej. Zbiornik przelewa się, gdy dostawa jest większa niż wolne miejsce, a napełnianie trwa dalej. Trwa, gdy nie przerwie go ani operator, ani wyłącznik wysokiego poziomu; operator nie przerywa, bo nie patrzy albo wskaźnik pokazuje za mało; wyłącznik nie odcina, bo jest uszkodzony albo po teście został zablokowany.",
-    f9p_view(p = vapply(f9p23_pv, f9p_num, "")),
-    read = "prawdopodobieństwa na jedno napełnienie"),
-  f9p_frame("Przekroje", sprintf("Pięć poziomów bramek spłaszcza się do sześciu przekrojów rzędu 3 i 4, każdy z błędnym planem dostawy. Suma przekrojów to %s wobec dokładnego %s: przybliżenie rzadkich zdarzeń wystarcza. Przy %d napełnieniach rocznie to przelanie raz na około %s lat.",
-      f9p_num(f9p23_sum(f9p23_pv), 8), f9p_num(f9p23_right, 8), f9p23_fills, f9p23_years(f9p23_right)),
-    f9p_view(p = vapply(f9p23_pv, f9p_num, ""), values = f9p23_vals(f9p23_pv)),
-    read = "{N, O, H}; {N, G, H}; {N, K, H}; {N, O, T, Z}; {N, G, T, Z}; {N, K, T, Z}"),
-  f9p_frame("Dane z eksploatacji", sprintf("W Buncefield wskaźnik poziomu zacinał się wielokrotnie w miesiącach przed wypadkiem. Przy P(G) = 0.1 zamiast 0.001 wynik rośnie około %.0f razy: przelanie raz na około %s lat. Struktura drzewa się nie zmieniła, zmieniła się jedna liczba w liściu.",
-      f9p23_right2 / f9p23_right, f9p23_years(f9p23_right2)),
-    f9p_view(p = vapply(f9p23_pv2, f9p_num, ""), values = f9p23_vals(f9p23_pv2), mark = "G"),
-    read = sprintf("P(TOP): %s → %s na napełnienie", f9p_num(f9p23_right, 8), f9p_num(f9p23_right2, 8)))
-))
+f9p_23_ui <- f9p_explorer_ui("P23", "Baza paliw: eksplorator drzewa",
+  trees = list(main = f9p23_tree), p = f9p23_pv, top_name = "Przelanie", unit = "na napełnienie",
+  per = list(n = f9p23_fills, what = "napełnieniach"))
