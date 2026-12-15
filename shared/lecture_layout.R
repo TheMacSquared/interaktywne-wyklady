@@ -373,6 +373,7 @@ lecture_page <- function(lecture_id      = NULL,
       includeScript(file.path(shared_root, "lc_widgets.js")),
       includeScript(file.path(shared_root, "lc_dragdrop.js")),
       includeScript(file.path(shared_root, "lc_formula.js")),
+      includeScript(file.path(shared_root, "lc_formula_steps.js")),
       includeScript(file.path(shared_root, "lc_quiz.js")),
       # Szuflada pojęć: działa tylko, gdy wykład podał `drawer = lc_drawer(...)`.
       includeScript(file.path(shared_root, "lc_drawer.js")),
@@ -768,6 +769,78 @@ lc_formula_annotated <- function(tex, notes, colors = NULL,
     tags$div(class = "lc-fa-notes", note_tags[setdiff(seq_len(n), above)]),
     tags$svg(class = "lc-fa-links", `aria-hidden` = "true")
   ))
+}
+
+# Wzór z objaśnieniami krokowymi: pod wzorem pasek kart, po jednej na krok.
+# Kroki: cały wzór → kolejne części (część w kolorze, reszta wzoru szara) →
+# „Wszystkie części razem” (wszystkie części w kolorach i lista opisów).
+# Na wąskim ekranie karty przesuwa się palcem (przewijanie z przyciąganiem,
+# widać brzeg następnej karty); przyciski ‹ ›, kropki i strzałki klawiatury
+# działają wszędzie. W druku zostaje tylko karta zbiorcza. Obsługa:
+# shared/lc_formula_steps.js, style: .lc-fs w shared_styles.css.
+#
+# tex: wzór; część k oznaczamy ⟦k|…⟧ (może wystąpić w kilku miejscach).
+# notes: lista kroków; element to tekst albo list(sym = "TeX", text = "opis").
+#   Nagłówek karty to sym albo pierwsze wystąpienie części k we wzorze; krok
+#   bez znacznika we wzorze tylko opisuje symbol (wzór się wtedy nie barwi).
+# colors: jak w lc_formula_annotated(); domyślnie kolejne kolory palety.
+# num: numer wzoru; footer: element pod kartami (np. „W praktyce”); attrs:
+# atrybuty pudełka wzoru (np. kotwica szuflady pojęć).
+lc_fs_palette <- c("accent", "niebo", "bursztyn", "szalwia", "wrzos", "terakota", "indygo", "kurkuma")
+
+lc_formula_steps <- function(tex, notes, colors = NULL, num = NULL, footer = NULL, attrs = list()) {
+  n <- length(notes)
+  stopifnot(n >= 1)
+  if (is.null(colors)) colors <- rep_len(lc_fs_palette, n)
+  stopifnot(length(colors) == n, all(colors %in% c("accent", "param") | colors %in% names(upwr_cat)))
+  color_var <- ifelse(colors == "accent", "var(--upwr-accent)",
+                ifelse(colors == "param", "var(--fa-param)", paste0("var(--upwr-cat-", colors, ")")))
+  notes <- lapply(notes, function(x) if (!is.list(x) || inherits(x, "shiny.tag")) list(text = x) else x)
+  fragment <- function(k) {
+    m <- regmatches(tex, regexpr(paste0("⟦", k, "\\|(.*?)⟧"), tex, perl = TRUE))
+    if (length(m)) sub(paste0("^⟦", k, "\\|(.*)⟧$"), "\\1", m, perl = TRUE) else NULL
+  }
+  head_tex <- lapply(seq_len(n), function(k) if (!is.null(notes[[k]]$sym)) notes[[k]]$sym else fragment(k))
+  mark <- function(x) {
+    x <- gsub("⟦([0-9]+)\\|(.*?)⟧", "\\\\class{lc-fs-p\\1}{\\2}", x, perl = TRUE)
+    stopifnot(!grepl("⟦|⟧", x))
+    x
+  }
+  c_style <- function(k) paste0("--fs-c:", color_var[k])
+  head_tag <- function(k) if (!is.null(head_tex[[k]]))
+    tags$span(class = "lc-fs-sym", paste0("\\(", head_tex[[k]], "\\)"))
+  card <- function(k, ...) tags$div(class = "lc-fs-card", `data-k` = k, ...)
+
+  box <- tags$div(
+    class = "lc-formula-box lc-formula-numbered lc-fs", `data-n` = n,
+    style = paste0("--fs-", seq_len(n), ":", color_var, collapse = ";"),
+    tags$div(class = "lc-formula-row",
+      tags$div(class = "lc-formula-tex lc-fs-tex", lapply(.lc_tex_chunks(tex), function(ch)
+        tags$span(class = paste(c("lc-fs-chunk", if (ch$gap) "is-gap"), collapse = " "),
+          paste0("\\(\\displaystyle ", mark(ch$tex), "\\)")))),
+      if (!is.null(num)) tags$div(class = "lc-formula-num", paste0("(", num, ")"))),
+    tags$div(class = "lc-fs-track", role = "region", tabindex = "0",
+      `aria-label` = "Objaśnienie wzoru krok po kroku",
+      card(0, tags$div(class = "lc-fs-h", "Cały wzór"), tags$div("Dalej: jego części po kolei.")),
+      lapply(seq_len(n), function(k) card(k, style = c_style(k),
+        tags$div(class = "lc-fs-h", paste0(k, ". "), head_tag(k)),
+        tags$div(notes[[k]]$text))),
+      tags$div(class = "lc-fs-card lc-fs-card-all", `data-k` = n + 1,
+        tags$div(class = "lc-fs-h", "Wszystkie części razem"),
+        tags$ul(lapply(seq_len(n), function(k) tags$li(style = c_style(k),
+          head_tag(k), if (!is.null(head_tex[[k]])) " — ", notes[[k]]$text))))),
+    tags$div(class = "lc-fs-nav",
+      tags$button(type = "button", class = "lc-fs-go", `data-lc-fs-go` = "-1", `aria-label` = "Poprzedni krok",
+        "‹", tags$span(class = "lc-fs-btxt", " Wstecz")),
+      tags$span(class = "lc-fs-dots", lapply(0:(n + 1), function(i)
+        tags$button(type = "button", class = "lc-fs-dot", `data-lc-fs-dot` = i,
+          `aria-label` = paste0("Krok ", i + 1, " z ", n + 2)))),
+      tags$button(type = "button", class = "lc-fs-go", `data-lc-fs-go` = "1", `aria-label` = "Następny krok",
+        tags$span(class = "lc-fs-btxt", "Dalej "), "›")),
+    footer
+  )
+  if (length(attrs)) box <- do.call(htmltools::tagAppendAttributes, c(list(box), attrs))
+  withMathJax(box)
 }
 
 # Pojedyncza metryka/statystyka. `color` steruje lewym akcentem.

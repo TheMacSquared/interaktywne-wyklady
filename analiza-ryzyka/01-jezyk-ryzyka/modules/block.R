@@ -1263,7 +1263,6 @@ jezyk_block <- list(
                 "\\bigcup_{i} A_i" = "zaszło któreś z nich"
               )
             ),
-            wz_protos,
             risk_derivation("wzory (1.3)–(1.5) z aksjomatów", c(
               "Definicja klasyczna i częstość spełniają aksjomaty (1.7) — łatwo to
                sprawdzić, licząc elementy. Ważniejsze jest odwrócenie: każda własność,

@@ -493,7 +493,6 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
           risk_formula("E(X)=⟦1|n⟧⟦2|p⟧,\\qquad \\operatorname{Var}(X)=⟦1|n⟧⟦2|p⟧⟦3|(1-p)⟧", num = "4.5",
             notes = list("liczba prób", "szansa sukcesu w jednej próbie", "szansa porażki w jednej próbie"),
             note_colors = c("szalwia", "terakota", "indygo")),
-          wzg_45,
           "Wartość oczekiwana opisuje środek ciężkości wielu porównywalnych partii; wariancja — rozrzut wyników wokół tego środka.",
           risk_derivation("E(X) = np i Var(X) = np(1 - p)", c(
             "Nie trzeba sumować wzoru (4.3). Wystarczy zapis \\(X = X_1 + \\ldots + X_n\\) z poprzedniego rozdziału. Średnia sumy to suma średnich, a ze wzoru (4.2) każda \\(X_i\\) ma średnią \\(p\\).",
@@ -631,7 +630,6 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
               "próby: dokładnie k niesprawnych wśród n (sukces = niesprawny zawór)"
             ),
             note_colors = c("accent", "szalwia", "terakota")),
-          wzg_47,
           risk_body(list(
             "Wzór (4.7) ma trzy piętra. Na dole są próby: każdy skontrolowany zawór to próba Bernoulliego, a sukcesem — jak od początku wykładu — jest zawór niesprawny. Wyżej jest reguła planu: liczbę sukcesów \\(X\\) porównujemy z \\(c\\). Na górze jest decyzja „przyjmij” i jej szansa \\(P(\\text{przyjęcia}\\mid p)\\). Wzór nie mówi, czy decyzja jest trafna. To zależy od prawdziwej jakości partii:",
             tags$ul(
