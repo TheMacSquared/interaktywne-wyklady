@@ -18,7 +18,7 @@
 # P10 — SUMA LICZY NAROŻNIK DWA RAZY
 # ============================================================================
 
-f9p_10_ui <- f9p_panel("P10", "przypadek brzegowy", "Suma liczy narożnik dwa razy",
+f9p_10_ui <- f9p_panel("P10", "przypadek brzegowy", "Błąd przybliżenia sumą",
   lc_sf_figure("f9_suma",
     control = list(
       lc_sf_slider("f9p10_d", "d = P(D | I)", 0.01, 0.5, 0.05, 0.01),
@@ -33,7 +33,7 @@ f9p_10_ui <- f9p_panel("P10", "przypadek brzegowy", "Suma liczy narożnik dwa ra
 # P12 — DWA WYSTĄPIENIA, JEDNO ŹRÓDŁO
 # ============================================================================
 
-f9p_12_ui <- f9p_panel("P12", "przypadek brzegowy", "Dwa wystąpienia, jedno źródło",
+f9p_12_ui <- f9p_panel("P12", "przypadek brzegowy", "Powtórzone zdarzenie pod OR i pod AND",
   lc_sf_figure("f9_powtorzenie",
     control = lc_sf_slider("f9p12_q", "q", 0.01, 0.2, 0.05, 0.01),
     toolbar = lc_readouts(f9p_read("q1", "Jedno zdarzenie"),
@@ -47,7 +47,7 @@ f9p_12_ui <- f9p_panel("P12", "przypadek brzegowy", "Dwa wystąpienia, jedno źr
 # P16A — TA SAMA REDUKCJA KAŻDEGO LIŚCIA (piaskownica, słupki)
 # ============================================================================
 
-f9p_16a_ui <- f9p_panel("P16A", "piaskownica", "Ta sama redukcja każdego liścia",
+f9p_16a_ui <- f9p_panel("P16A", "piaskownica", "Ranking liści przy tej samej redukcji P",
   lc_sf_figure("f9_ranking",
     control = lc_sf_slider("f9p16_r", "Redukcja parametru r", 0, 0.9, 0.5, 0.05),
     toolbar = lc_readouts(f9p_read("ri", "Zapłon"), f9p_read("rs", "Tłumienie"),
@@ -61,7 +61,7 @@ f9p_16a_ui <- f9p_panel("P16A", "piaskownica", "Ta sama redukcja każdego liści
 # P18 — PRZEDZIAŁ ZAMIAST PUNKTU (pojęcie, bez kontrolek)
 # ============================================================================
 
-f9p_18_ui <- f9p_panel("P18", "pojęcie", "Przedział zamiast punktu",
+f9p_18_ui <- f9p_panel("P18", "pojęcie", "Niepewność parametrów: przedział P(TOP)",
   lc_sf_figure("f9_przedzial",
     ratio = "2.2/1", max_height = "360px",
     after = tagList(

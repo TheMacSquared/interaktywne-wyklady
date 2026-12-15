@@ -68,7 +68,7 @@ f9p1_wall_css <- tags$style(HTML("
   .f9p1-wall.is-hole { fill: none; stroke: var(--upwr-accent); stroke-width: 1.6; stroke-dasharray: 5 4; }
 "))
 f9p_1_ui <- tagList(f9p1_css, f9p1_wall_css,
-  f9p_frames_ui("P1", "scena", "Protokół po pożarze", f9p1_frames, f9p1_svg))
+  f9p_frames_ui("P1", "scena", "Warunki konieczne pożaru", f9p1_frames, f9p1_svg))
 
 # Panel otwierający rozdział 1: sama kartka „Hala spłonęła” jako obraz statyczny,
 # żeby wprowadzenie miało co pokazać. Ten sam kadr otwiera potem scenę.
@@ -147,7 +147,7 @@ f9p4_ui <- function(num, title, worlds, hint) {
   f9p_scene_ui(num, "scena", title, "lancuch", list(worlds = worlds),
     f9p_out("stage"), lc_caption(hint))
 }
-f9p_4b_ui <- f9p4_ui("P4B", "Te same usterki, dwie instalacje gaśnicze", hint = "Kliknij element, żeby go zepsuć albo naprawić. Cztery etykiety pod schematem to cztery układy usterek: bez usterek, zepsuty pierwszy element, zepsuty drugi, oba naraz; czerwone kończą się pożarem.", worlds = list(
+f9p_4b_ui <- f9p4_ui("P4B", "Bramka OR i bramka AND w dwóch instalacjach", hint = "Kliknij element, żeby go zepsuć albo naprawić. Cztery etykiety pod schematem to cztery układy usterek: bez usterek, zepsuty pierwszy element, zepsuty drugi, oba naraz; czerwone kończą się pożarem.", worlds = list(
   list(title = "Łańcuch: detekcja uruchamia tłumienie", type = "chain", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
     parts = list(list(name = "Detekcja", ok = "wykrywa", bad = "milczy"), list(name = "Tłumienie", ok = "gasi", bad = "nie rusza")),
     ok = "Sygnał dociera, instalacja gasi ogień.", bad = "Łańcuch przerwany. Ogień wymyka się spod kontroli.", count = "Pożar"),
@@ -160,7 +160,7 @@ f9p_4b_ui <- f9p4_ui("P4B", "Te same usterki, dwie instalacje gaśnicze", hint =
 # P6A — DRZEWO BANANPOLU I TABELA STANÓW
 # ============================================================================
 
-f9p_6a_ui <- f9p_scene_ui("P6A", "piaskownica", "Zapal liście, sprawdź szczyt", "stany",
+f9p_6a_ui <- f9p_scene_ui("P6A", "piaskownica", "Tabela stanów drzewa", "stany",
   list(tree = f9p_tree_bananpol),
   f9p_out("stage"), f9p_out("body"),
   tags$div(class = "f9p-nav", f9p_button("clear", "Zgaś wszystko"), f9p_button("reset", "Wyczyść tabelę")),
@@ -170,7 +170,7 @@ f9p_6a_ui <- f9p_scene_ui("P6A", "piaskownica", "Zapal liście, sprawdź szczyt"
 # P9 — PARAMETRY MAŁEGO DRZEWA
 # ============================================================================
 
-f9p_9_ui <- f9p_scene_ui("P9", "piaskownica", "Parametry małego drzewa", "parametry",
+f9p_9_ui <- f9p_scene_ui("P9", "piaskownica", "Wpływ parametrów liści na P(TOP)", "parametry",
   list(tree = f9p_tree_bananpol, base = list(i = f9p_pi, d = f9p_d, s = f9p_s)),
   lc_toolbar(
     f9p_slider("f9p9_i", "P(zapłonu)", 0, .03, f9p_pi, .001),
@@ -217,18 +217,18 @@ f9p_14_ui <- f9p_tree_ui("P14", "scena", "Wspólna przyczyna w drzewie",
       f9p_view(p = f9p_p_bananpol, mark = "TOP", values = c(TOP = "0.00063")), read = "P(TOP) = 0.005 · 0.126 = 0.00063"),
     f9p_frame("Wspólne zasilanie", "Czujka i instalacja biorą prąd z tej samej rozdzielnicy. Każda może zawieść z własnego powodu albo dlatego, że zabrakło prądu. Brak zasilania to jedno zdarzenie, więc dostaje jeden liść C, a nie kopię pod każdym urządzeniem (jak rozdzielnica w poprzedniej sekcji).",
       f9p_view(tree = "c", mark = "C"), read = "TOP = I ∩ (C ∪ D₀ ∪ S₀)"),
-    f9p_frame("Nowy przekrój", "Zapłon i brak prądu wystarczą do pożaru, choć czujka i instalacja są sprawne. Ta droga do szczytu nie przechodzi przez żadne urządzenie.",
+    f9p_frame("Przekrój {I, C}", "Zapłon i brak prądu wystarczą do pożaru, choć czujka i instalacja są sprawne. Ta droga do szczytu nie przechodzi przez żadne urządzenie.",
       f9p_view(tree = "c", lit = c("I", "C")), read = "przekroje: {I, C}; {I, D₀}; {I, S₀}"),
-    f9p_frame("Liczby", "Brak zasilania przy zapłonie zdarza się raz na sto razy. Wynik rośnie o około 7%.",
+    f9p_frame("P(TOP) ze wspólną przyczyną", "Brak zasilania przy zapłonie zdarza się raz na sto razy. Wynik rośnie o około 7%.",
       f9p_view(tree = "c", p = f9p14c_p, mark = c("M", "TOP"), values = c(M = "0.13474", TOP = "0.000674")),
       read = "P(C ∪ D₀ ∪ S₀) = 1 − 0.99 · 0.95 · 0.92 = 0.13474; P(TOP) = 0.005 · 0.13474 ≈ 0.000674 (było 0.00063)"),
-    f9p_frame("Podłoga", "Nawet gdyby czujka i instalacja nigdy się nie psuły, przekrój {I, C} zostaje. Lepsze urządzenia go nie usuną; pomoże tylko pewniejsze albo osobne zasilanie.",
+    f9p_frame("Dolne ograniczenie P(I) · q", "Nawet gdyby czujka i instalacja nigdy się nie psuły, przekrój {I, C} zostaje. Lepsze urządzenia go nie usuną; pomoże tylko pewniejsze albo osobne zasilanie.",
       f9p_view(tree = "c", p = c(I = "0.005", C = "0.01", D0 = "0", S0 = "0"), no = c("D0", "S0"), mark = c("C", "TOP"), values = c(M = "0.01", TOP = "0.00005")),
       read = "P(TOP) ≥ P(I) · P(C | I) = 0.005 · 0.01 = 0.00005"),
-    f9p_frame("Wtrącenie: dwie instalacje", "Inny magazyn ma dwie instalacje gaśnicze A i B, a każda sama gasi pożar. Pożar wymyka się spod kontroli dopiero wtedy, gdy zawiodą obie, więc pod zapłonem stoi bramka AND.",
+    f9p_frame("Redundancja: dwie instalacje gaśnicze", "Inny magazyn ma dwie instalacje gaśnicze A i B, a każda sama gasi pożar. Pożar wymyka się spod kontroli dopiero wtedy, gdy zawiodą obie, więc pod zapłonem stoi bramka AND.",
       f9p_view(tree = "ab", p = f9p14c_pab, mark = c("G", "TOP"), values = c(G = "0.004", TOP = "0.00002")),
       read = "P(TOP) = 0.005 · 0.05 · 0.08 = 0.00002 (31.5 razy mniej niż 0.00063)"),
-    f9p_frame("Słabe ogniwo", "Obie instalacje biorą prąd z jednej rozdzielnicy. Droga przez instalacje wymaga trzech zdarzeń, a droga przez brak zasilania tylko dwóch. Najsłabszym ogniwem staje się zasilanie, nie instalacje.",
+    f9p_frame("Redundancja ze wspólnym zasilaniem", "Obie instalacje biorą prąd z jednej rozdzielnicy. Droga przez instalacje wymaga trzech zdarzeń, a droga przez brak zasilania tylko dwóch. Najsłabszym ogniwem staje się zasilanie, nie instalacje.",
       f9p_view(tree = "abc", p = f9p14c_pab, lit = c("I", "C"), values = c(G = "0.004", M = "0.01396", TOP = "0.0000698")),
       read = "P(TOP) = 0.005 · (0.01 + 0.99 · 0.004) ≈ 0.0000698 (3.5 razy więcej); z tego przekrój {I, C}: 0.00005 (72%)")))
 

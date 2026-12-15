@@ -386,7 +386,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
               lc_col("m", "Liczba przekrojów m", "row"),
               lc_col("exact", "Składniki wzoru (9.6)", "text")
             ),
-            caption = "Ile składników ma P(TOP)?"
+            caption = "Liczba składników wzoru włączeń i wyłączeń"
           ),
           "Drzewa błędów elektrowni czy zakładów chemicznych mają setki i tysiące minimalnych przekrojów. Pełny rachunek z zasady włączeń i wyłączeń jest wtedy poza zasięgiem nawet komputera, więc potrzebny jest skrót."
         )
@@ -597,7 +597,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
         id = "kompletnosc", title = "Kompletność drzewa",
         body = list(
           "Przyczyna nieobecna w drzewie ma w rachunku prawdopodobieństwo zero. Nie dlatego, że jest niemożliwa, lecz dlatego, że nikt o niej nie pomyślał. Niekompletność zawsze działa w jedną stronę: brakujący liść pod bramką OR może tylko podnieść wynik, więc drzewo niekompletne zaniża ryzyko. Nie da się tego wykryć rachunkiem, bo rachunek jest bezbłędny dla drzewa, które dostał. Pomagają listy kontrolne typowych przyczyn, przegląd przez osoby spoza zespołu i porównanie z protokołami z incydentów w podobnych obiektach.",
-          risk_example("9.9", "Zapomniany zawór",
+          risk_example("9.9", "Pominięte zdarzenie bazowe",
             problem = "Przegląd ekspercki wskazuje brakującą przyczynę: po konserwacji zawór zasilający instalację tłumienia bywa pozostawiany zamknięty. Przy zapłonie zdarza się to z prawdopodobieństwem 0.02, niezależnie od D i S. Jak zmienia się P(TOP) i lista minimalnych przekrojów?",
             steps = c(
               "Zamknięty zawór V wystarcza, żeby tłumienie zawiodło, więc dołącza do bramki OR: TOP = I ∩ (D ∪ S ∪ V).",
@@ -647,7 +647,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
       "Drzewo pożaru magazynu miało trzy liście i dwa przekroje, więc każdy krok dało się policzyć w pamięci. Prawdziwe drzewa są większe, a ich pułapki trudniej zauważyć. Trzy przypadki w tym rozdziale są uproszczone, ale ich struktura pochodzi z realnych problemów; liczby są ilustracyjne."
     ),
     body = list(
-      f9p_cards_ui("Trzy przypadki, trzy lekcje", list(
+      f9p_cards_ui("Trzy studia przypadków", list(
         c("That’s a Lot of Nuts", "Powtórzone zdarzenie", "jeden czujnik w dwóch barierach"),
         c("Szpital", "Przekroje i istotność", "skaner w dwóch przekrojach, ryzyko gdzie indziej"),
         c("Baza paliw", "Drzewo w głąb i dane w liściach", "wskaźnik, który zacinał się już wcześniej")))

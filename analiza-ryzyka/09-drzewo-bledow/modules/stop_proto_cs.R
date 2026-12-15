@@ -36,7 +36,7 @@ f9p21_batches <- 500
 f9p21_naive_vals <- c(G1 = f9p_num(f9p21_s, 5), G2 = f9p_num(f9p21_roast, 6), G4 = f9p_num(f9p21_log, 4),
   G3 = f9p_num(f9p21_ctrl, 5), TOP = f9p_num(f9p21_naive, 7))
 
-f9p_21_ui <- f9p_tree_ui("P21", "przypadek", "That’s a Lot of Nuts: jeden czujnik, dwie bariery",
+f9p_21_ui <- f9p_tree_ui("P21", "przypadek", "That’s a Lot of Nuts: powtórzony czujnik",
   trees = list(main = f9p21_tree), list(
   f9p_frame("Drzewo", "Skażona partia trafia do sklepów, gdy skażenie wejdzie do produkcji, prażenie go nie zabije i kontrola końcowa je przepuści. Kontrola ma dwa ogniwa: dziennik temperatur HACCP i badanie laboratoryjne próbki.",
     f9p_view(p = f9p21_p),
@@ -78,7 +78,7 @@ f9p22_half_f <- f9p22_top(replace(f9p22_pv, "F", f9p22_pv[["F"]] / 2))
 f9p22_half_k <- f9p22_top(replace(f9p22_pv, "K", f9p22_pv[["K"]] / 2))
 f9p22_drop <- function(x) round(100 * (f9p22_right - x) / f9p22_right)
 
-f9p_22_ui <- f9p_tree_ui("P22", "przypadek", "Szpital: skaner w dwóch przekrojach",
+f9p_22_ui <- f9p_tree_ui("P22", "przypadek", "Szpital: ranking przyczyn podania złego leku",
   trees = list(main = f9p22_tree), list(
   f9p_frame("Drzewo", "Niewłaściwy lek może powstać w trzech miejscach: przy zleceniu, w aptece szpitalnej i przy łóżku pacjenta. Każdy błąd ma swoją barierę: zlecenie sprawdza farmaceuta, a wydanie i podanie skaner kodów kreskowych.",
     f9p_view(p = f9p22_p),
@@ -128,7 +128,7 @@ f9p23_vals <- function(v) c(T4 = f9p_num(risk_gate_or(v[c("G", "K")]), 5), T2 = 
   T5 = f9p_num(v[["T"]] * v[["Z"]], 4), T3 = f9p_num(f9p23_sw(v), 4), T1 = f9p_num(f9p23_op(v) * f9p23_sw(v), 6), TOP = f9p_num(f9p23_top(v), 8))
 f9p23_years <- function(x) format(signif(1 / (f9p23_fills * x), 1), big.mark = " ", scientific = FALSE)
 
-f9p_23_ui <- f9p_tree_ui("P23", "przypadek", "Baza paliw: dane w liściach",
+f9p_23_ui <- f9p_tree_ui("P23", "przypadek", "Baza paliw: drzewo wielopoziomowe",
   trees = list(main = f9p23_tree), list(
   f9p_frame("Drzewo", "To drzewo rośnie w głąb: każda bramka pyta „dlaczego?” o poziom niżej. Zbiornik przelewa się, gdy dostawa jest większa niż wolne miejsce, a napełnianie trwa dalej. Trwa, gdy nie przerwie go ani operator, ani wyłącznik wysokiego poziomu; operator nie przerywa, bo nie patrzy albo wskaźnik pokazuje za mało; wyłącznik nie odcina, bo jest uszkodzony albo po teście został zablokowany.",
     f9p_view(p = vapply(f9p23_pv, f9p_num, "")),
