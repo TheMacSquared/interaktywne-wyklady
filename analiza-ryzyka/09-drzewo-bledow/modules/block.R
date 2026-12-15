@@ -634,14 +634,10 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
       ),
       list(
         id = "audit", title = "Przegląd ekspercki",
-        text = "Dojrzała analiza kończy się przeglądem, a nie odczytem wyniku. Recenzent drzewa zadaje pięć pytań.",
+        text = "Dojrzała analiza kończy się przeglądem, a nie odczytem wyniku. Recenzent drzewa zadaje pięć pytań: czy zdarzenie szczytowe jest jednoznaczne, czego brakuje na liście przyczyn, gdzie założono niezależność, czy jednostki i horyzonty są zgodne i które dane są niepewne. Przejdźmy je na szkicu drzewa, który oddał praktykant.",
         body = list(
-          f9p_cards_ui("Pięć pytań przeglądu eksperckiego", list(
-            c("Zdarzenie szczytowe", "Czy jest jednoznaczne?", "stan, granice, kryterium, horyzont"),
-            c("Lista przyczyn", "Czego w drzewie brakuje?", "zawór zamknięty po przeglądzie"),
-            c("Niezależność", "Gdzie ją założono?", "wspólne zasilanie, ta sama ekipa"),
-            c("Jednostki i horyzonty", "Czy są zgodne?", "zapłon na rok, bariery na jeden zapłon"),
-            c("Dane", "Które są niepewne albo fikcyjne?", "d między 0.02 a 0.10")))
+          # Scena P26: pięć pytań recenzenta na jednym szkicu drzewa.
+          f9p_get("f9p_26_ui")
         )
       )
     )
