@@ -176,32 +176,6 @@
         S.setValue(root, "par", U.fmt(state.par, 7) + " (" + rel(state.par, state.par0) + ")");
         S.setValue(root, "floor", U.fmt(state.floor, 6));
       }
-    },
-    // P14B (prototyp): ile razy mniej pożarów daje redundancja przy wspólnym zasilaniu q.
-    f9_zysk: {
-      draw: function (v, P, k, state, vals) {
-        var c = state.config, q = Number(vals.f9p14b_q), or = 1 - (1 - c.d) * (1 - c.s), and = c.d * c.s, QM = 0.1;
-        function gain(x) { return (x + (1 - x) * or) / (x + (1 - x) * and); }
-        var pts = []; for (var j = 0; j <= 80; j++) { var x = QM * j / 80; pts.push([x, gain(x)]); }
-        state.chain = 1e5 * c.pi * (q + (1 - q) * or); state.par = 1e5 * c.pi * (q + (1 - q) * and); state.gain = gain(q);
-        var g0 = gain(0);
-        return { x: [0, QM], y: [0, 35],
-          layers: [
-            { type: "line", data: [[0, g0], [QM, g0]], color: P.szalwia, width: 1.6, dash: [6, 4] },
-            { type: "text", x: QM, y: g0 + 1.4, text: "obietnica bez wspólnej przyczyny: " + U.fmt(g0, 1) + " razy mniej", color: P.szalwia, align: "right", valign: "bottom", bold: true },
-            { type: "line", data: pts, color: P.accent, width: 2.8, fill: P.accent, fillAlpha: 0.12 },
-            { type: "vline", x: q, color: P.subtle, width: 1.4, dash: [3, 3] },
-            { type: "point", x: q, y: gain(q), color: P.accent, size: 12 },
-            { type: "text", x: q, y: gain(q) + 1.6, text: U.fmt(gain(q), 1) + " razy", color: P.accent, align: q > 0.07 ? "right" : "left", valign: "bottom", bold: true, mono: true }
-          ],
-          xName: "q = P(C | I): wspólne zasilanie zawodzi", yName: "ile razy mniej pożarów",
-          aria: "Zysk z redundancji, czyli ile razy mniej pożarów mają dwie bariery niż łańcuch, w funkcji q; przy q = " + q + " zysk wynosi " + U.fmt(gain(q), 1) + "." };
-      },
-      update: function (root, state) {
-        S.setValue(root, "chain", U.fmt(state.chain, 1));
-        S.setValue(root, "par", U.fmt(state.par, 1));
-        S.setValue(root, "gain", U.fmt(state.gain, 1) + " razy mniej pożarów");
-      }
     }
   });
 })();

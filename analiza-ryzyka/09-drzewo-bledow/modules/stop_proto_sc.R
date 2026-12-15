@@ -215,117 +215,44 @@ f9p_14_ui <- f9p_tree_ui("P14", "piaskownica", "Wspólna przyczyna jako most", n
     after = lc_caption("Stałe parametry: P(I) = 0.005, P(D₀ | I) = 0.05, P(S₀ | I) = 0.08. Przerywane linie to wyniki bez wspólnej przyczyny. Żadna poprawa urządzeń nie sprowadzi wyniku poniżej samego przekroju {I, C}, czyli P(I) · q.")))
 
 # ============================================================================
-# P14A — WSPÓLNA PRZYCZYNA: KRATKI POŻARÓW (prototyp; kadry, schemat + siatka)
+# P14C — WSPÓLNA PRZYCZYNA KROK PO KROKU (prototyp; jedno drzewo Bananpolu)
 # ============================================================================
-# Każdy kadr: schemat blokowy zabezpieczeń (jak w wykładzie 08) i siatka 10 × 7,
-# w której jedna kratka to jeden nieopanowany pożar na 100 000 magazyno-lat.
-# Kolor kratki mówi, którędy przyszedł pożar: przez urządzenia czy przez C.
+# Bez architektur i wykresu: znane drzewo → brak zasilania pod czujką i instalacją
+# (to samo zdarzenie dwa razy) → jeden liść C → droga {I, C} → liczby → podłoga.
 
-f9p14a_case <- function(arch, q, d0 = f9p_d, s0 = f9p_s) {
-  loc <- if (arch == "chain") risk_gate_or(c(d0, s0)) else d0 * s0
-  dev <- f9p_pi * (1 - q) * loc; cc <- f9p_pi * q
-  list(dev = dev, c = cc, top = dev + cc, n_dev = round(1e5 * dev), n_c = round(1e5 * cc))
-}
+f9p14c_tree_split <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
+  f9p_leaf("I", "Zapłon"),
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_gate("D", c("Czujka", "milczy"), "or",
+      f9p_leaf("C1", c("Brak", "zasilania"), sym = "C", ev = "C"),
+      f9p_leaf("D0", c("Czujka", "uszkodzona"), sym = "D₀")),
+    f9p_gate("S", c("Instalacja", "nie gasi"), "or",
+      f9p_leaf("C2", c("Brak", "zasilania"), sym = "C", ev = "C"),
+      f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀")), short = "D ∪ S"))
+f9p14c_tree_c <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and",
+  f9p_leaf("I", "Zapłon"),
+  f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
+    f9p_leaf("C", c("Brak", "zasilania")),
+    f9p_leaf("D0", c("Czujka", "uszkodzona"), sym = "D₀"),
+    f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀"), short = "C ∪ D₀ ∪ S₀"))
+f9p14c_p <- c(I = "0.005", C = "0.01", D0 = "0.05", S0 = "0.08")
 
-f9p14a_svg <- function(arch, q, d0 = f9p_d, s0 = f9p_s, verdict, tone, labels = c("Detekcja", "Tłumienie")) {
-  k <- f9p14a_case(arch, q, d0, s0)
-  blk <- function(x, y, w, lab, pfail, cls = "f9p14a-blk") paste0(
-    sprintf('<rect class="%s" x="%g" y="%g" width="%g" height="46" rx="5"/>', cls, x, y, w),
-    sprintf('<text x="%g" y="%g" font-size="15" font-weight="600" text-anchor="middle">%s</text>', x + w / 2, y + 20, lab),
-    sprintf('<text class="f9p-mono" x="%g" y="%g" font-size="12.5" text-anchor="middle">zawodzi: %s</text>', x + w / 2, y + 38, pfail))
-  wire <- function(...) sprintf('<path class="f9p14a-wire" d="%s"/>', paste(...))
-  fmt <- function(v) if (v == 0) "0" else format(v, scientific = FALSE)
-  has_c <- q > 0
-  x0 <- if (has_c) 148 else 20
-  sch <- character()
-  cy <- 118
-  sch <- c(sch, sprintf('<circle class="f9p14a-dot" cx="10" cy="%g" r="6"/>', cy))
-  if (has_c) {
-    sch <- c(sch, wire(sprintf("M16,%g H24", cy)), blk(24, cy - 23, 112, "Zasilanie", fmt(q), "f9p14a-blk is-c"),
-      wire(sprintf("M136,%g H%g", cy, x0)))
-  } else sch <- c(sch, wire(sprintf("M16,%g H%g", cy, x0)))
-  if (arch == "chain") {
-    w <- 114
-    sch <- c(sch, blk(x0, cy - 23, w, labels[1], fmt(d0)), wire(sprintf("M%g,%g H%g", x0 + w, cy, x0 + w + 12)),
-      blk(x0 + w + 12, cy - 23, w, labels[2], fmt(s0)))
-    xe <- x0 + 2 * w + 12
-  } else {
-    w <- 120; xa <- x0 + 14
-    sch <- c(sch, wire(sprintf("M%g,%g V%g H%g M%g,%g V%g H%g", x0, cy, cy - 42, xa, x0, cy, cy + 42, xa)),
-      blk(xa, cy - 65, w, labels[1], fmt(d0)), blk(xa, cy + 19, w, labels[2], fmt(s0)),
-      wire(sprintf("M%g,%g H%g V%g M%g,%g H%g V%g", xa + w, cy - 42, xa + w + 14, cy, xa + w, cy + 42, xa + w + 14, cy)))
-    xe <- xa + w + 14
-  }
-  sch <- c(sch, wire(sprintf("M%g,%g H%g", xe, cy, xe + 10)), sprintf('<circle class="f9p14a-dot" cx="%g" cy="%g" r="6"/>', xe + 16, cy))
-  # Siatka 10 × 7: najpierw kratki C (akcent), potem przez urządzenia (kurkuma).
-  gx <- 490; gy <- 44; cs <- 22; n <- 70
-  i <- seq_len(n) - 1L
-  cls <- ifelse(i < k$n_c, "f9p14a-cell is-c", ifelse(i < k$n_c + k$n_dev, "f9p14a-cell is-dev", "f9p14a-cell"))
-  grid <- paste(sprintf('<rect class="%s" x="%g" y="%g" width="%g" height="%g" rx="2"/>', cls,
-    gx + (i %% 10) * cs, gy + (i %/% 10) * cs, cs - 3, cs - 3), collapse = "")
-  head <- sprintf('<text x="%g" y="20" font-size="14" font-weight="600" text-anchor="middle">Pożary na 100 000 magazyno-lat</text>', gx + 5 * cs)
-  big <- sprintf('<text class="f9p-mono" x="%g" y="%g" font-size="30" font-weight="700" text-anchor="end">%d</text>', gx - 14, gy + 40, k$n_c + k$n_dev)
-  leg <- paste0(
-    sprintf('<rect class="f9p14a-cell is-dev" x="%g" y="%g" width="14" height="14" rx="2"/><text class="f9p-mono" x="%g" y="%g" font-size="12.5">zawiodły urządzenia: %d</text>', gx, gy + 7 * cs + 10, gx + 20, gy + 7 * cs + 22, k$n_dev),
-    sprintf('<rect class="f9p14a-cell is-c" x="%g" y="%g" width="14" height="14" rx="2"/><text class="f9p-mono" x="%g" y="%g" font-size="12.5">zawiodło zasilanie: %d</text>', gx, gy + 7 * cs + 32, gx + 20, gy + 7 * cs + 44, k$n_c))
-  tag <- sprintf('<g class="f9p14a-tag is-%s"><rect x="0" y="232" width="420" height="34" rx="6"/><text x="210" y="255" font-size="15" font-weight="700" text-anchor="middle">%s</text></g>', tone, verdict)
-  f9p_svg(712, 268, sprintf("Schemat zabezpieczeń i siatka pożarów: %d na 100 000 magazyno-lat, z tego %d przez zasilanie. %s", k$n_c + k$n_dev, k$n_c, verdict),
-    sch, head, big, grid, leg, tag)
-}
-
-f9p14a_css <- tags$style(HTML("
-  .f9p14a-blk { fill: var(--upwr-surface); stroke: var(--upwr-ink); stroke-width: 1.6; }
-  .f9p14a-blk.is-c { fill: var(--upwr-accent-tint); stroke: var(--upwr-accent); stroke-width: 2.2; }
-  .f9p14a-wire { fill: none; stroke: var(--upwr-ink); stroke-width: 1.6; }
-  .f9p14a-dot { fill: var(--upwr-ink); }
-  .f9p14a-cell { fill: none; stroke: var(--upwr-rule); stroke-width: 1; }
-  .f9p14a-cell.is-dev { fill: var(--upwr-cat-kurkuma); stroke: none; }
-  .f9p14a-cell.is-c { fill: var(--upwr-accent); stroke: none; }
-  .f9p14a-tag rect { fill: var(--upwr-surface-sunken); }
-  .f9p14a-tag.is-good rect { fill: var(--upwr-sage-tint); } .f9p14a-tag.is-good text { fill: var(--upwr-sage) !important; }
-  .f9p14a-tag.is-bad rect { fill: var(--upwr-accent-tint); } .f9p14a-tag.is-bad text { fill: var(--upwr-accent) !important; }
-"))
-
-f9p14a_q <- 0.01
-f9p14a_specs <- list(
-  list(name = "Punkt wyjścia", arch = "chain", q = 0, tone = "neutral", verdict = "Punkt wyjścia: 63 pożary",
-    text = "Drzewo Bananpolu jako schemat blokowy: pożar zostaje opanowany, gdy zadziała i detekcja, i tłumienie. Każda kratka to jeden nieopanowany pożar na 100 000 magazyno-lat.",
-    read = "100 000 · 0.005 · 0.126 = 63"),
-  list(name = "Redundancja", arch = "par", q = 0, tone = "good", verdict = "Dobrze: z 63 pożarów zostają 2", labels = c("Bariera 1", "Bariera 2"),
-    text = "Wyobraźmy sobie dwie bariery, z których każda sama zatrzymuje pożar, z tymi samymi szansami zawodu. Pożar przechodzi tylko wtedy, gdy zawiodą obie. Z 63 kratek zostają 2.",
-    read = "100 000 · 0.005 · 0.05 · 0.08 = 2"),
-  list(name = "Wspólne zasilanie", arch = "par", q = f9p14a_q, tone = "bad", verdict = "Źle: 7 zamiast obiecanych 2", labels = c("Bariera 1", "Bariera 2"),
-    text = "Obie bariery biorą prąd z jednej rozdzielnicy. Gdy ona zawiedzie (q = 0.01), nie działa żadna. Dochodzi 5 czerwonych kratek, czyli więcej, niż zostawiła cała redundancja.",
-    read = "przez urządzenia: 2; przez zasilanie: 100 000 · 0.005 · 0.01 = 5; razem 7"),
-  list(name = "Łańcuch z zasilaniem", arch = "chain", q = f9p14a_q, tone = "neutral", verdict = "Prawie bez zmian: 67 zamiast 63",
-    text = "To samo zasilanie w łańcuchu Bananpolu dokłada te same 5 kratek, ale ginie w tłumie: urządzenia i tak zawodzą często. Wspólna przyczyna boli tam, gdzie zainwestowano w redundancję.",
-    read = "przez urządzenia: 62; przez zasilanie: 5; razem 67 (+7%)"),
-  list(name = "Podłoga", arch = "par", q = f9p14a_q, d0 = 0, s0 = 0, tone = "bad", verdict = "Podłoga: nie mniej niż 5 pożarów", labels = c("Bariera 1", "Bariera 2"),
-    text = "Nawet niezawodne bariery nie usuną czerwonych kratek, bo ten pożar nie przechodzi przez żadną z nich. Poniżej P(I) · q nie da się zejść bez poprawy samego zasilania. To ten sam sufit co w wykładzie 08.",
-    read = "P(I) · q = 0.005 · 0.01 = 0.00005, czyli 5 na 100 000")
-)
-
-f9p_14a_ui <- tagList(f9p14a_css, f9p_frames_ui("P14A", "scena", "Wspólna przyczyna: kratki pożarów",
-  lapply(f9p14a_specs, function(f) list(name = f$name, text = f$text, read = f$read)),
-  svg = function(i) {
-    f <- f9p14a_specs[[i]]
-    f9p14a_svg(f$arch, f$q, if (is.null(f$d0)) f9p_d else f$d0, if (is.null(f$s0)) f9p_s else f$s0,
-      f$verdict, f$tone, if (is.null(f$labels)) c("Detekcja", "Tłumienie") else f$labels)
-  }))
-
-# ============================================================================
-# P14B — WSPÓLNA PRZYCZYNA: ILE ZOSTAJE Z ZYSKU REDUNDANCJI (prototyp; suwak q)
-# ============================================================================
-
-f9p_14b_ui <- f9p_panel("P14B", "piaskownica", "Ile zostaje z zysku redundancji?",
-  lc_sf_figure("f9_zysk",
-    control = list(lc_sf_slider("f9p14b_q", "q = P(C | I)", 0, .1, 0.01, .0025)),
-    toolbar = lc_readouts(f9p_read("chain", "Łańcuch: pożary na 100 000", upwr_secondary),
-      f9p_read("par", "Dwie bariery: pożary na 100 000", unname(upwr_cat["niebo"])),
-      f9p_read("gain", "Redundancja daje", upwr_accent)),
-    ratio = "2.2/1", max_height = "340px",
-    config = list(pi = f9p_pi, d = f9p_d, s = f9p_s),
-    after = lc_caption("Oba układy mają to samo wspólne zasilanie (q). Przerywana linia to zysk obiecany przez redundancję bez wspólnej przyczyny: 63 / 2 = 31.5 razy mniej pożarów. Stałe parametry: P(I) = 0.005, P(D₀ | I) = 0.05, P(S₀ | I) = 0.08.")))
+f9p_14c_ui <- f9p_tree_ui("P14C", "scena", "Wspólna przyczyna w drzewie",
+  trees = list(main = f9p_tree_bananpol, split = f9p14c_tree_split, c = f9p14c_tree_c), list(
+    f9p_frame("Znane drzewo", "Punkt wyjścia: pożar wymyka się spod kontroli, gdy dojdzie do zapłonu i zawiedzie czujka albo instalacja.",
+      f9p_view(p = f9p_p_bananpol, mark = "TOP", values = c(TOP = "0.00063")), read = "P(TOP) = 0.005 · 0.126 = 0.00063"),
+    f9p_frame("Wspólne zasilanie", "Czujka i instalacja biorą prąd z tej samej rozdzielnicy. Każda może zawieść z własnego powodu albo dlatego, że zabrakło prądu. Brak zasilania stoi w drzewie dwa razy, ale to jedno zdarzenie.",
+      f9p_view(tree = "split", mark = c("C1", "C2"))),
+    f9p_frame("Jeden liść", "Dwie bramki OR pod bramką OR łączą się w jedną: zabezpieczenia zawodzą, gdy brakuje prądu, czujka jest uszkodzona albo instalacja jest uszkodzona. Brak zasilania dostaje jeden liść C.",
+      f9p_view(tree = "c", mark = "C"), read = "TOP = I ∩ (C ∪ D₀ ∪ S₀)"),
+    f9p_frame("Nowy przekrój", "Zapłon i brak prądu wystarczą do pożaru, choć czujka i instalacja są sprawne. Ta droga do szczytu nie przechodzi przez żadne urządzenie.",
+      f9p_view(tree = "c", lit = c("I", "C")), read = "przekroje: {I, C}; {I, D₀}; {I, S₀}"),
+    f9p_frame("Liczby", "Brak zasilania przy zapłonie zdarza się raz na sto razy. Wynik rośnie o około 7%.",
+      f9p_view(tree = "c", p = f9p14c_p, mark = c("M", "TOP"), values = c(M = "0.13474", TOP = "0.000674")),
+      read = "P(C ∪ D₀ ∪ S₀) = 1 − 0.99 · 0.95 · 0.92 = 0.13474; P(TOP) = 0.005 · 0.13474 ≈ 0.000674 (było 0.00063)"),
+    f9p_frame("Podłoga", "Nawet gdyby czujka i instalacja nigdy się nie psuły, przekrój {I, C} zostaje. Lepsze urządzenia go nie usuną; pomoże tylko pewniejsze albo osobne zasilanie.",
+      f9p_view(tree = "c", p = c(I = "0.005", C = "0.01", D0 = "0", S0 = "0"), no = c("D0", "S0"), mark = c("C", "TOP"), values = c(M = "0.01", TOP = "0.00005")),
+      read = "P(TOP) ≥ P(I) · P(C | I) = 0.005 · 0.01 = 0.00005")))
 
 # Style scen tej grupy (dołączane raz, przy pierwszym panelu grupy).
 f9p_sc_css <- tags$style(HTML("

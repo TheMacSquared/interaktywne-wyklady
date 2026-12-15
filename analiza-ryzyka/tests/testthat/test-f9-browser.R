@@ -25,12 +25,12 @@ testthat::test_that("wykład 09: prototypy punktów stop są wpięte i działaj�
 
   # Stan po decyzjach z 2026-12-14: 18 przyjętych punktów stop (P6 w dwóch panelach), bez P5 i wariantów odrzuconych.
   expected <- c("P1", "P2", "P3", "P4B", "P6A", "P6B", "P7", "P8", "P9", "P10", "P11A",
-    "P12", "P13", "P14A", "P14B", "P14", "P15", "P16A", "P17", "P18", "P19A", "P20", "P21", "P22", "P23")
+    "P12", "P13", "P14C", "P14", "P15", "P16A", "P17", "P18", "P19A", "P20", "P21", "P22", "P23")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
 
   # Sceny: kadry z R (P1, P2), drzewa (10, w tym P14 z ryciną), dwa światy (P4B) i dwie piaskownice.
-  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 3), rep("drzewo", 14), "lancuch",
+  testthat::expect_equal(sort(res$scenes), sort(c(rep("kadry", 2), rep("drzewo", 15), "lancuch",
     "stany", "parametry")))
   for (cfg in res$configs[res$scenes == "kadry"]) {
     testthat::expect_gte(length(cfg$frames), 3L)
@@ -44,7 +44,7 @@ testthat::test_that("wykład 09: prototypy punktów stop są wpięte i działaj�
       for (p in fr$panels) testthat::expect_true(!is.null(p$svg) || p$tree %in% names(cfg$trees))
     }
   }
-  testthat::expect_setequal(res$figs, c("f9_suma", "f9_powtorzenie", "f9_wspolna", "f9_zysk", "f9_ranking", "f9_przedzial"))
+  testthat::expect_setequal(res$figs, c("f9_suma", "f9_powtorzenie", "f9_wspolna", "f9_ranking", "f9_przedzial"))
   # Dawne ryciny f9m_* (modules/wykresy.js) zastąpiły punkty stop; żadna nie stoi już na stronie.
   testthat::expect_equal(anyDuplicated(res$ids), 0L)
 
