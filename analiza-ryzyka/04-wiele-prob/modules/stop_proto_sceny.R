@@ -109,7 +109,7 @@ p4_banana_phobia <- list(
   list(button = NULL, who = "z zagrożeniem")
 )
 
-p4_proto_bananas_ui <- p4_scene_shell("banany", "Pająk w kiści",
+p4_proto_bananas_ui <- p4_scene_shell("banany", "Próba Bernoulliego: wynik 0/1 wprost z obserwacji",
   tagList(p4s_prev_next(), tags$div(class = "p4s-phobia-slot", `data-p4s-out` = "phobia")),
   list(frames = p4_banana_frames, phobia = p4_banana_phobia, spider = p4_banana_spider))
 
@@ -132,14 +132,14 @@ p4_threshold_frames <- list(
     text = "Kierownik dostawy proponuje „nie przesadzać” i poszerzyć tolerancję do 2.7–3.3 bara. Wady znikają z protokołu, ale zawory są te same.")
 )
 
-p4_proto_threshold_ui <- p4_scene_shell("prog", "Kontroler i próg", p4s_prev_next(),
+p4_proto_threshold_ui <- p4_scene_shell("prog", "Próba Bernoulliego: wynik 0/1 z pomiaru i normy", p4s_prev_next(),
   list(frames = p4_threshold_frames, pressure = p4_valve_pressure, tol = p4_tol, tolLate = p4_tol_late))
 
 # ============================================================================
 # (2) PARTIA NA PALECIE — historia z powtórzeniem
 # ============================================================================
 
-p4_proto_pallet_ui <- p4_scene_shell("paleta", "Partia na palecie",
+p4_proto_pallet_ui <- p4_scene_shell("paleta", "Schemat Bernoulliego: liczba wad w partii",
   tagList(p4s_button("one", "Skontroluj partię", variant = "solid"),
     p4s_button("ten", "+10 partii"), p4s_button("hund", "+100 partii"),
     p4s_button("reset", icon = "reset", variant = "ghost", aria_label = "Nowa paleta od zera")),
@@ -156,7 +156,7 @@ p4_proto_pallet_ui <- p4_scene_shell("paleta", "Partia na palecie",
 # Pod sceną rachunek ryzyka skumulowanego jednego kierowcy, wzór (4.6).
 p4_drivers_first <- local({ set.seed(31); rgeom(100, 1e-4) + 1 })
 
-p4_proto_drivers_ui <- p4_scene_shell("kierowcy", "Hala, 100 kierowców",
+p4_proto_drivers_ui <- p4_scene_shell("kierowcy", "Ryzyko skumulowane: 100 kierowców w hali",
   tagList(p4s_button("next", "Kolejny rok", variant = "solid"),
     p4s_button("reset", icon = "reset", variant = "ghost", aria_label = "Od początku")),
   list(first = p4_drivers_first, captions = c(

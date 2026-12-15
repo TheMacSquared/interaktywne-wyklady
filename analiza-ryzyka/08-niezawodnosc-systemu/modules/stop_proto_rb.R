@@ -53,7 +53,7 @@ s8p6_stages <- list(1, 2, 3)
 s8p6_lab <- c("Cz", "St", "W")
 s8p6_lit <- apply(s8pb_st3, 1, function(up) s8p_rbd_works(s8p6_stages, up))
 
-s8p_6_ui <- s8p_panel("P6", "galeria", "Osiem stanów, jedna wygrana", s8p_css,
+s8p_6_ui <- s8p_panel("P6", "galeria", "Układ szeregowy: osiem stanów trzech elementów", s8p_css,
   s8p_svg(800, s8pb_height(8), "Osiem stanów szeregu czujnik, sterownik, wentylator jako osiem małych schematów. Lampka świeci tylko w stanie, w którym działają wszystkie trzy elementy.",
     s8pb_tiles(s8pb_st3, s8p6_lit, function(cx, y, up) s8pb_mini(cx, y, s8p6_stages, s8p6_lab, up))),
   tags$p(class = "s8p-caption", "Trzy elementy mogą być w ośmiu stanach. Nawias podaje stany czujnika (Cz), sterownika (St) i wentylatora (W): 1 działa, 0 zawiódł. W szeregu lampka świeci w jednym kaflu."),
@@ -83,7 +83,7 @@ s8p8_views <- list(
     "świeci: 0.92 · 0.95 = 0.874")
 )
 
-s8p_8_ui <- s8p_views_ui("P8", "galeria", "Cztery stany, jedna przegrana",
+s8p_8_ui <- s8p_views_ui("P8", "galeria", "Układ równoległy: cztery stany dwóch wentylatorów",
   s8p_seg("view", "Układ", c("Równoległy" = "parallel", "Szeregowy" = "series")), s8p8_views)
 
 # ============================================================================
@@ -133,7 +133,7 @@ s8p13_views <- lapply(names(s8p12_structs), function(key) {
 })
 names(s8p13_views) <- names(s8p12_structs)
 
-s8p_13_ui <- s8p_views_ui("P13", "galeria", "Między szeregiem a układem równoległym",
+s8p_13_ui <- s8p_views_ui("P13", "galeria", "Oszacowanie R systemu koherentnego: między szeregiem a układem równoległym",
   s8p_seg("view", "Układ tych samych elementów", c("Szeregowy" = "series", "Mieszany" = "mixed", "Równoległy" = "parallel"), selected = "series"),
   s8p13_views)
 
@@ -230,7 +230,7 @@ s8p25_views <- list(
   B = list(svg = s8p25_svg("B"), text = s8p25_el_text(3, "wentylatora B", "gdy sterownik działa, a wentylator A stoi"),
     read = sprintf("B rozstrzyga w %d z 4 sytuacji", s8p25_crit[3]))
 )
-s8p_25_ui <- s8p_views_ui("P25", "pojęcie", "Piętra napraw: co znaczy „koherentny”",
+s8p_25_ui <- s8p_views_ui("P25", "pojęcie", "System koherentny: monotoniczność na ośmiu stanach",
   s8p_seg("view", "Pokaż", c("Naprawa nie szkodzi" = "mono", "Czy C jest istotny?" = "C", "Czy A?" = "A", "Czy B?" = "B")),
   s8p25_views,
   lc_caption("System jest koherentny, gdy spełnia oba warunki: żadna strzałka nie gasi lampki i każdy element ma choć jedną grubą strzałkę."))
@@ -253,7 +253,7 @@ s8p14_mini <- function(cx, y, up) {
     sprintf('<circle class="s8p-lamp%s" cx="%g" cy="%g" r="9"/>', if (on) " is-on" else "", cx + 56, y))
 }
 
-s8p_14_ui <- s8p_panel("P14", "przypadek brzegowy", "Naprawa, która gasi system", s8p_css,
+s8p_14_ui <- s8p_panel("P14", "przypadek brzegowy", "Układ niekoherentny: naprawa elementu psuje system", s8p_css,
   s8p_svg(800, 196, "Cztery stany elementów A i B dla funkcji fi równej x A razy jeden minus x B. Lampka świeci tylko w stanie A działa, B zawiódł; po naprawie B gaśnie.",
     s8pb_tiles(s8p14_st, s8p14_lit, s8p14_mini, th = 130),
     # strzałka „naprawa B” od kafla (1, 0) do kafla (1, 1)

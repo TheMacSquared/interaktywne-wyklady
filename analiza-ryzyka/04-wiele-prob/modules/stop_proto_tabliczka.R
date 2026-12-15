@@ -48,7 +48,7 @@ p4_tally_css <- tags$style(HTML("
   @media (prefers-reduced-motion: reduce) { .p4s-slide, .p4s-grow { animation: none !important; } }
 "))
 
-p4_proto_tally_ui <- p4_scene_shell("tabliczka", "Tabliczka magazyniera",
+p4_proto_tally_ui <- p4_scene_shell("tabliczka", "Zmienna losowa: od ciągu kontroli do rozkładu X",
   tagList(p4s_prev_next(),
     tags$div(class = "p4s-phobia-slot", style = "display:flex;gap:.6em;align-items:center;",
       tags$div(`data-p4s-out` = "phobia"), tags$div(`data-p4s-out` = "story"))),

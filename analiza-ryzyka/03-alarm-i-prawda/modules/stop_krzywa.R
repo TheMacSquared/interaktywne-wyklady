@@ -106,7 +106,7 @@ a3_stop_curve_ui <- local({
   out <- function(key, tag = tags$span) tag(`data-pc-out` = key, first[[key]])
   figure_panel(
     label = "Galeria",
-    title = "P(awaria | 🚨) a częstość bazowa: trzy czujniki",
+    title = "P(awaria | alarm) a częstość bazowa: trzy czujniki",
     full_width = TRUE,
     tags$style(HTML(a3_stop_total_css)),
     tags$style(HTML(a3_curve_css)),

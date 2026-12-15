@@ -154,7 +154,7 @@ risk_assessment_ui <- function(prefix, quiz, exercises, exercises_intro = NULL) 
     if (!is.null(exercises_intro)) risk_prose(exercises_intro),
     figure_panel(
       label = "Praca własna",
-      title = "Od rachunku do decyzji",
+      title = "Zadania do samodzielnego rozwiązania",
       tags$ol(lapply(exercises, function(exercise) {
         # Ćwiczenie to tekst albo lista z polami task i answer (odpowiedź zwinięta).
         # `task` może zawierać kontrolki; ich ocena należy wtedy do serwera bloku.

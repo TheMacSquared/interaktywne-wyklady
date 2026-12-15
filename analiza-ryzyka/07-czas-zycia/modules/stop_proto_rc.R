@@ -116,7 +116,7 @@ c7p3_frames <- list(
 )
 
 c7p_3_ui <- tagList(c7pc_css,
-  c7p_frames_ui("P3", "scena", "Badanie kończy się po 1200 h", c7p3_frames, c7p3_svg))
+  c7p_frames_ui("P3", "scena", "Obserwacja cenzorowana: badanie przerwane po 1200 h", c7p3_frames, c7p3_svg))
 
 # ============================================================================
 # PROTOKÓŁ BADANIA — ten sam dokument co rejestr awarii z kadru 1 sceny P3,
@@ -146,7 +146,7 @@ c7p_protocol_svg <- function() {
       col[1], yb + 36, col[2], yb + 36, as.integer(c7pc_total), col[3], yb + 36))
 }
 
-c7p_protocol_ui <- figure_panel("Zapis danych", title = "Ten sam dokument, wypełniony poprawnie", width_mode = "wide",
+c7p_protocol_ui <- figure_panel("Zapis danych", title = "Zapis danych cenzorowanych: protokół wypełniony poprawnie", width_mode = "wide",
   c7pc_css, c7p_css, c7p_protocol_svg(),
   tags$p("Rejestr awarii miał cztery wiersze. Protokół ma osiem: każdy wentylator dostaje parę „czas obserwacji i status”. Cztery pierwsze czasy to czasy życia, cztery ostatnie to tylko dolne granice. W podsumowaniu nie ma średniej, są dwie liczby, których użyjemy dalej: łączny czas pracy i liczba awarii."))
 

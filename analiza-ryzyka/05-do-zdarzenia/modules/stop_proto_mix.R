@@ -26,7 +26,7 @@ d5p_mix_css <- tags$style(HTML("
   }
 "))
 
-d5p_mix_ui <- d5p_panel("Piaskownica", "Plan na 61 a dwóch dostawców",
+d5p_mix_ui <- d5p_panel("Piaskownica", "Limit 61 kontroli przy dwóch dostawcach o różnym p",
   d5p_css, d5p_mix_css,
   tags$div(class = "lc-mix", `data-r` = "3", `data-p` = "0.10", `data-d` = "0.05", `data-n` = "61",
     lc_toolbar(

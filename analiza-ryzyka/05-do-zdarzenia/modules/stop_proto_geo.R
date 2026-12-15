@@ -12,7 +12,7 @@
 # Rysunek, losowanie serii i odczyty: modules/sceny.js (geoSvg, geoReadout,
 # geoCutText). Linia cięcia po kontroli n: serie dłuższe w kolorze akcentu.
 
-d5p_geo_ui <- d5p_scene_ui("Symulacja", "Seria za serią", "geo",
+d5p_geo_ui <- d5p_scene_ui("Symulacja", "Rozkład geometryczny: liczba kontroli do pierwszej wady", "geo",
   list(captions = c(
     "Audytor stoi przy pierwszej palecie. Kliknij „Jedna seria” i zobacz, po ilu kontrolach wypadnie pierwsza wada.",
     "Każda seria kończy się w innym miejscu: raz po jednej kontroli, raz po kilkudziesięciu.",
@@ -127,5 +127,5 @@ d5p_mem_svg <- function(step) {
 }
 
 
-d5p_memory_ui <- d5p_frames_ui("Symulacja", "Po dwudziestu kontrolach bez wady",
+d5p_memory_ui <- d5p_frames_ui("Symulacja", "Brak pamięci rozkładu geometrycznego",
   d5p_mem_frames, d5p_mem_svg, d5p_frame_body)

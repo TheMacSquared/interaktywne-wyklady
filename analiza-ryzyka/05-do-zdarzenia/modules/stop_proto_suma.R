@@ -84,7 +84,7 @@ d5p_sum_svg <- function(step) {
 }
 
 # Kadry P5 zaczynają się od rysunku nr 2 (d5p_sum_svg(step + 1)).
-d5p_sum_ui <- d5p_frames_ui("Pojęcie", "Trzy kolejki czekania", d5p_sum_frames,
+d5p_sum_ui <- d5p_frames_ui("Pojęcie", "Budowa wzoru ujemnego dwumianowego (5.5)", d5p_sum_frames,
   function(i) d5p_sum_svg(i + 1L), d5p_frame_body)
 
 # ============================================================================
@@ -129,5 +129,5 @@ d5p_one_svg <- function(step) {
     rows, more)
 }
 
-d5p_one_ui <- d5p_frames_ui("Pojęcie", "Jeden audyt, trzecia wada w 27. kontroli",
+d5p_one_ui <- d5p_frames_ui("Pojęcie", "Rozkład ujemny dwumianowy: trzecia wada w 27. kontroli",
   d5p_one_frames, d5p_one_svg, d5p_frame_body)

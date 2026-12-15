@@ -44,7 +44,7 @@ z6p20_css <- tags$style(HTML("
 z6p20a_cfg <- list(mu = z6p_mu, sd = z6p_sd, c = z6p_c, n = 8)
 
 z6p_20a_ui <- tagList(z6p20_css,
-  z6p_scene_ui("P20A", "piaskownica", "Redaktor komunikatu", "redaktor", z6p20a_cfg, proto = FALSE,
+  z6p_scene_ui("P20A", "piaskownica", "Komunikat o ryzyku z parametrów μ, σ i progu", "redaktor", z6p20a_cfg, proto = FALSE,
     tags$div(class = "z6p-nav",
       lc_sf_slider("z6p20a_mu", "Średnia μ", 76, 90, z6p_mu, 0.5, suffix = "°C"),
       lc_sf_slider("z6p20a_sd", "Odchylenie σ", 1, 6, z6p_sd, 0.25, suffix = "°C"),
@@ -124,7 +124,7 @@ z6p20b_cfg <- list(reports = list(
 ))
 
 z6p_20b_ui <- tagList(z6p20_css, z6p16a_css,
-  z6p_scene_ui("P20B", "galeria", "Popraw raport", "raporty", z6p20b_cfg, proto = FALSE,
+  z6p_scene_ui("P20B", "galeria", "Błędy w komunikatach o ryzyku: pięć raportów do poprawy", "raporty", z6p20b_cfg, proto = FALSE,
     tags$div(class = "z6p-head", tags$span(class = "z6p-name", "Znajdź błędny wiersz"), z6p_out("step", class = "z6p-step")),
     z6p_out("stage"),
     z6p_out("body"),
@@ -156,7 +156,7 @@ z6p20c_button <- function(a) {
 }
 
 z6p_20c_ui <- tagList(z6p20_css,
-  z6p_scene_ui("P20C", "piaskownica", "Decyzja z budżetem", "budzet", z6p20c_cfg, proto = FALSE,
+  z6p_scene_ui("P20C", "piaskownica", "Wybór działań przy ograniczonym budżecie", "budzet", z6p20c_cfg, proto = FALSE,
     tags$p(class = "z6p-caption",
       "Masz 20 tys. zł. Cel: najwyżej 10 przekroczeń 85°C na 1000 pomiarów. Wybierz pakiet działań."),
     tags$div(class = "z6p20-acts", lapply(z6p20c_cfg$actions, z6p20c_button),

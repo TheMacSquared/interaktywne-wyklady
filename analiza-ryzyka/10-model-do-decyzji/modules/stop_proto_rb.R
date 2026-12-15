@@ -140,7 +140,7 @@ i10p2_frames <- c(
     read = "TOP = I ∩ (D ∪ S)"))
 )
 
-i10p_2_ui <- i10p_frames_ui("P2", "przykłady", "Cztery protokoły okresu pracy", i10p2_frames,
+i10p_2_ui <- i10p_frames_ui("P2", "przykłady", "Kontrakt zdarzeń: cztery protokoły okresu pracy", i10p2_frames,
   function(i) if (i <= length(i10p2_missions)) i10p2_mission_svg(i10p2_missions[[i]]) else i10p2_table_svg())
 
 # ============================================================================
@@ -151,7 +151,7 @@ i10p_2_ui <- i10p_frames_ui("P2", "przykłady", "Cztery protokoły okresu pracy"
 # Dane scenariusza do sceny „rok” (modules/proto_rb.js), nie model Bananpolu.
 i10p3_cfg <- list(days = 365, day = 68, a = list(c(60, 75), c(200, 230)), b = list(c(215, 222)))
 
-i10p_3_ui <- i10p_scene_ui("P3", "przypadek brzegowy", "Awaria to nie brak gotowości", "rok", i10p3_cfg,
+i10p_3_ui <- i10p_scene_ui("P3", "przypadek brzegowy", "Awaria a brak gotowości: definicja zdarzenia", "rok", i10p3_cfg,
   tags$div(class = "i10p-nav",
     i10p_slider("i10p3_day", "Chwila zapotrzebowania: dzień", 1, i10p3_cfg$days, i10p3_cfg$day, 1)),
   i10p_out("stage"), i10p_out("status"),
@@ -219,7 +219,7 @@ i10p4_svg_2 <- function() {
     paste(tiles, collapse = ""), links, box)
 }
 
-i10p_4_ui <- i10p_frames_ui("P4", "domknięcie (mapa kursu)", "Osiem pytań, osiem modeli",
+i10p_4_ui <- i10p_frames_ui("P4", "domknięcie (mapa kursu)", "Mapa kursu: osiem pytań, osiem modeli",
   list(
     list(name = "Osiem pytań",
       text = "Każde pytanie kursu ma swój model. Wybór zaczyna się od pytania, nie od danych.",

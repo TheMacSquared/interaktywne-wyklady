@@ -132,4 +132,4 @@ c7p31_frames <- list(
 )
 
 c7p_31_ui <- tagList(c7pn_css,
-  c7p_frames_ui("P31", "pojęcie", "Cztery funkcje jako podróż", c7p31_frames, c7p31_svg))
+  c7p_frames_ui("P31", "pojęcie", "Cztery funkcje czasu życia: F(t), R(t), f(t), h(t)", c7p31_frames, c7p31_svg))

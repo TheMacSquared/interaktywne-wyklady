@@ -98,11 +98,11 @@ s8p1_svg <- function(step) {
   )
 }
 
-s8p_1_ui <- s8p_frames_ui("P1", "scena", "Nocna awaria, trzy raporty", s8p1_frames, s8p1_svg)
+s8p_1_ui <- s8p_frames_ui("P1", "scena", "Logika sukcesu: trzy odczytania tej samej awarii", s8p1_frames, s8p1_svg)
 
 # Panel otwierający rozdział 1: pierwszy kadr sceny jako obraz statyczny, żeby
 # wprowadzenie miało co pokazać. Ten sam kadr wraca potem w scenie.
-s8p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Dojrzewalnia, 02:40", width_mode = "wide",
+s8p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Logika sukcesu: dwa wentylatory, jeden staje", width_mode = "wide",
   s8p_css, s8p1_svg(1),
   lc_caption("Komorę chłodzą dwa wentylatory. E₂ staje, E₁ pracuje dalej. Czy instalacja chłodzenia zawiodła?"))
 
@@ -110,7 +110,7 @@ s8p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Dojrzewalnia, 02:40",
 # P7 — PIASKOWNICA „DŁUGI ŁAŃCUCH”
 # ============================================================================
 
-s8p_7_ui <- s8p_panel("P7", "piaskownica", "Długi łańcuch",
+s8p_7_ui <- s8p_panel("P7", "piaskownica", "Układ szeregowy: niezawodność a liczba elementów",
   lc_sf_figure("s8_lancuch",
     control = list(lc_sf_slider("s8p7_n", "Liczba ogniw n", 1, 20, 10, 1),
       lc_sf_slider("s8p7_r", "R jednego ogniwa", 0.9, 0.995, 0.95, 0.005)),

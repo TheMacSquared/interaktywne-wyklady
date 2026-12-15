@@ -113,7 +113,7 @@ i10p17_svg <- function() {
   )
 }
 
-i10p_17_ui <- i10p_panel("P17", "domknięcie", "Notatka na jednej stronie", i10p_css, i10p17_css,
+i10p_17_ui <- i10p_panel("P17", "domknięcie", "Notatka decyzyjna na jednej stronie", i10p_css, i10p17_css,
   tags$div(class = "i10p17-card",
     tags$div(class = "i10p17-head",
       sprintf("NOTATKA DECYZYJNA · ochrona termiczna komory · okres pracy %s %s",
@@ -237,7 +237,7 @@ i10p18a_svg <- function(k) {
     i10p18a_arrows())
 }
 
-i10p_18a_ui <- i10p_frames_ui("P18A", "domknięcie kursu (kadry)", "Od danych do decyzji",
+i10p_18a_ui <- i10p_frames_ui("P18A", "domknięcie kursu (kadry)", "Domknięcie kursu: od danych do decyzji",
   i10p18a_frames, i10p18a_svg)
 
 # ============================================================================
@@ -270,7 +270,7 @@ i10p18b_say <- c(
 )
 i10p18b_pills <- c("karta 1 · poza drzewem", "liść drzewa", "pułapka: zgubiony warunek I", "punkt 1 notatki")
 
-i10p_18b_ui <- i10p_panel("P18B", "domknięcie kursu", "Cztery liczby wracają", i10p_css, i10p18b_css,
+i10p_18b_ui <- i10p_panel("P18B", "domknięcie kursu", "Domknięcie kursu: cztery wyniki z teczki przypadku", i10p_css, i10p18b_css,
   tags$div(class = "i10p18b-grid",
     lapply(seq_along(i10p1_notes), function(j) {
       n <- i10p1_notes[[j]]

@@ -15,7 +15,7 @@
 # P19 — PIASKOWNICA „WANNA: SUMA TRZECH MECHANIZMÓW”
 # ============================================================================
 
-c7p_19_ui <- c7p_panel("P19", "piaskownica", "Wanna: suma trzech mechanizmów",
+c7p_19_ui <- c7p_panel("P19", "piaskownica", "Krzywa wannowa jako suma trzech hazardów",
   lc_sf_figure("c7_wanna",
     control = lc_sf_slider("c7p19_w", "Nasilenie zużycia", 0.2, 2, 1, 0.1),
     toolbar = lc_readouts(c7p_read("t", "Dno wanny", upwr_accent), c7p_read("h", "Hazard w dnie")),
@@ -27,7 +27,7 @@ c7p_19_ui <- c7p_panel("P19", "piaskownica", "Wanna: suma trzech mechanizmów",
 # P20 — PRZYPADEK BRZEGOWY „JEDEN WEIBULL NIE ZROBI WANNY”
 # ============================================================================
 
-c7p_20_ui <- c7p_panel("P20", "przypadek brzegowy", "Jeden Weibull nie zrobi wanny",
+c7p_20_ui <- c7p_panel("P20", "przypadek brzegowy", "Krzywa wannowa a pojedynczy rozkład Weibulla",
   lc_sf_figure("c7_jeden_weibull",
     control = lc_sf_slider("c7p20_beta", "Kształt β", 0.3, 4, 1, 0.1),
     toolbar = lc_readouts(c7p_read("dir", "Hazard Weibulla"), c7p_read("fit", "Pasuje do")),
@@ -56,7 +56,7 @@ c7p_21a_ui <- c7p_panel("P21A", "piaskownica", "Termin przeglądu na krzywej R(t
 # P22 — PIASKOWNICA „UŻYWANY CZY NOWY NA KOLEJNE 500 H?”
 # ============================================================================
 
-c7p_22_ui <- c7p_panel("P22", "piaskownica", "Używany czy nowy na kolejne 500 h?",
+c7p_22_ui <- c7p_panel("P22", "piaskownica", "Niezawodność warunkowa: używany czy nowy na kolejne 500 h",
   lc_sf_figure("c7_stary_nowy",
     control = list(
       lc_segmented("c7p22_model", "Mechanizm",

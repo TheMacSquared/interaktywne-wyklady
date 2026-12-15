@@ -11,7 +11,7 @@
 # P19B — RYZYKO GAŁĄŹ PO GAŁĘZI
 # ============================================================================
 
-s8p_19b_ui <- s8p_panel("P19B", "piaskownica", "Ryzyko gałąź po gałęzi",
+s8p_19b_ui <- s8p_panel("P19B", "piaskownica", "Ryzyko awarii a liczba niezależnych gałęzi (skala logarytmiczna)",
   lc_sf_figure("s8_galezie_log",
     control = list(
       lc_sf_slider("s8p19b_r", "R jednej gałęzi", 0.5, 0.99, 0.9, 0.01),
@@ -31,7 +31,7 @@ s8p_19b_ui <- s8p_panel("P19B", "piaskownica", "Ryzyko gałąź po gałęzi",
 # P23 — TA SAMA POPRAWA, TRZY MIEJSCA
 # ============================================================================
 
-s8p_23_ui <- s8p_panel("P23", "piaskownica", "Ta sama poprawa, trzy miejsca",
+s8p_23_ui <- s8p_panel("P23", "piaskownica", "Gdzie poprawić niezawodność: ta sama poprawa w trzech miejscach",
   lc_sf_figure("s8_poprawa",
     control = list(
       lc_sf_slider("s8p23_r1", "R wentylatora teraz", 0.8, 0.98, 0.92, 0.01),

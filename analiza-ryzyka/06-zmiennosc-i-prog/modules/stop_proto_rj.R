@@ -47,6 +47,6 @@ z6p19b_cfg <- list(
   steps = list(list(n = 1, label = "Kolejny pomiar"), list(n = 100, label = "+ 100 pomiarów"), list(n = 1000, label = "+ 1000"))
 )
 
-z6p_19b_ui <- z6p19_ui("P19B", "To samo łożysko w dwóch komorach", z6p19b_cfg,
+z6p_19b_ui <- z6p19_ui("P19B", "Ciężki ogon: to samo łożysko w dwóch komorach", z6p19b_cfg,
   "W komorze 1 automatyczny smarownik podaje smar co godzinę. W komorze 2 konserwator smaruje łożysko raz w tygodniu: zaraz po smarowaniu jest najchłodniej, potem z każdym dniem cieplej, a gdy smarowanie się spóźni, łożysko grzeje się dalej.",
   proto = FALSE)

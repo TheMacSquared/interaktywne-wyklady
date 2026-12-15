@@ -75,7 +75,7 @@ i10p1_svg <- function(step) {
     paste(vapply(seq_along(i10p1_notes), i10p1_card, character(1), step = step), collapse = ""))
 }
 
-i10p_1_ui <- i10p_frames_ui("P1", "scena", "Cztery liczby na biurku", i10p1_frames, i10p1_svg)
+i10p_1_ui <- i10p_frames_ui("P1", "scena", "Cztery wyniki analizy i pytania, na które odpowiadają", i10p1_frames, i10p1_svg)
 
 # ============================================================================
 # P7 — GALERIA „TA SAMA ŚREDNIA, INNE RYZYKO”
@@ -85,7 +85,7 @@ i10p_1_ui <- i10p_frames_ui("P1", "scena", "Cztery liczby na biurku", i10p1_fram
 i10p7_cross <- (i10p_cfg$eta^i10p_cfg$beta / i10p_cfg$mttf)^(1 / (i10p_cfg$beta - 1))
 i10p7_mttf_w <- i10p_cfg$eta * gamma(1 + 1 / i10p_cfg$beta)
 
-i10p_7_ui <- i10p_panel("P7", "galeria", "Ta sama średnia, inne ryzyko",
+i10p_7_ui <- i10p_panel("P7", "galeria", "Ten sam MTTF, różne ryzyko: model wykładniczy a Weibull",
   lc_sf_figure("i10_modele",
     control = list(lc_sf_slider("i10p7_t", "Wymagany czas pracy", 100, i10p_cfg$time_max, i10p_cfg$time, 50, suffix = paste0(" ", i10p_cfg$unit))),
     toolbar = lc_readouts(i10p_read("re", "R wykładniczy", upwr_secondary), i10p_read("rw", "R Weibull", upwr_accent),

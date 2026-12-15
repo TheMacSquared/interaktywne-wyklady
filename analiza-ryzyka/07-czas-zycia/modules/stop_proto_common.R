@@ -41,7 +41,7 @@ c7p_accepted <- c(paste0("P", c(1, 3:5, 7:15, 17:20, 22, 24, 26, 27, 30:33)), "P
 # przyjęty (c7p_accepted) jest zwykłą figurą z etykietą rodzaju.
 c7p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = !(num %in% c7p_accepted)) {
   body <- tags$div(`data-proto` = num, ...)
-  if (!proto) return(figure_panel(label = kind, title = title, width_mode = width_mode, body))
+  if (!proto) return(figure_panel(label = risk_capitalize(kind), title = title, width_mode = width_mode, body))
   figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,
     color = upwr_single_alt, width_mode = width_mode, body)
 }

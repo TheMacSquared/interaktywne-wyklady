@@ -299,7 +299,7 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
           ),
           risk_try("wybierz kolejno trzy scenariusze i przy każdym zapytaj siebie, które z czterech założeń jest zagrożone, zanim przeczytasz diagnozę."),
           figure_panel(
-            label = "Diagnoza", title = "Scenariusz partii",
+            label = "Diagnoza", title = "Założenia schematu Bernoulliego: trzy sytuacje partii",
             lc_toolbar(
               lc_group("Sytuacja", lc_select("p4_scenario", c("Zwykły dzień na linii" = "stable", "Paleta z dwóch magazynów" = "mixture", "Ciasna skrzynia" = "dependent"), aria_label = "Sytuacja")),
               lc_action("p4_scenario_show", "Pokaż diagnozę", variant = "solid")
@@ -438,7 +438,7 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
             answer = "(a) \\(\\approx 0.133\\); (b) \\(\\approx 0.273\\); (c) \\(\\approx 0.677\\); (d) \\(\\approx 0.323\\). Mniej więcej jedna partia na trzy ma trzy lub więcej niesprawnych zaworów."
           ),
           risk_try("przy \\(n = 10\\), \\(p = 0.2\\) i \\(k = 2\\) odczytaj wynik dla „Dokładnie k”. Potem przełącz na „Co najmniej k” i ustaw \\(k = 3\\). Na koniec przesuń \\(p\\) do 0.5, a potem do 0.9, i obserwuj, jak przesuwa się cały rozkład."),
-          figure_panel(label = "Rozkład", title = "Liczba niesprawnych zaworów", width_mode = "wide",
+          figure_panel(label = "Rozkład", title = "Rozkład dwumianowy: liczba niesprawnych zaworów", width_mode = "wide",
             lc_sf_figure("p4_binom",
               control = list(
                 lc_sf_slider("p4_n", "n", 5, 25, 10, 1), lc_sf_slider("p4_p", "p", 0, 1, .2, .01),
@@ -473,7 +473,7 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
         id = "powtorzenia", title = "Średnia nie jest prognozą",
         body = list(
           risk_try("odczytaj, jak wysoki jest słupek przy dwóch wadach w porównaniu z pozostałymi. Histogram pokazuje 500 partii po \\(n = 100\\) zaworów przy \\(p = 0.02\\), więc linia wartości oczekiwanej stoi przy 2. Potem kilka razy wylosuj partie od nowa ikoną ze strzałkami: parametry się nie zmieniają, więc każda różnica między histogramami to sama losowość. Zwróć uwagę, co się przesuwa, a co zostaje."),
-          figure_panel(label = "Powtórzenia", title = "500 partii przy tych samych parametrach", width_mode = "wide",
+          figure_panel(label = "Powtórzenia", title = "Wartość oczekiwana: 500 partii przy tych samych parametrach", width_mode = "wide",
             lc_sf_figure("p4_batches",
               toolbar = tagList(
                 lc_sf_action("redraw", "p4_batches_redraw", icon = "shuffle", variant = "ghost", aria_label = "Wylosuj jeszcze raz"),
@@ -556,7 +556,7 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
             answer = "(a) \\(\\approx 0.867\\); (b) 35 kontroli; (c) 114 kontroli. Przejście od „raczej zobaczymy wadę” do „prawie na pewno zobaczymy” wymaga ponad trzykrotnie więcej prób."
           ),
           risk_try("przy \\(p = 0.02\\) odczytaj wartość dla \\(n = 100\\) i porównaj z przykładem 4.7(a). Następnie zmniejsz \\(p\\) do 0.005 i sprawdź, jak zmienia się kształt krzywej i wartość dla \\(n = 100\\)."),
-          figure_panel(label = "Krzywa", title = "Ryzyko wraz z liczbą prób", width_mode = "wide",
+          figure_panel(label = "Krzywa", title = "Ryzyko skumulowane P(X ≥ 1) a liczba prób", width_mode = "wide",
             lc_sf_figure("p4_one",
               control = lc_sf_slider("p4_curve_p", "p niesprawności", .001, .10, .02, .001),
               toolbar = lc_readouts(p4_sf_read("on1", "Dla n=100", upwr_accent)),
@@ -672,7 +672,7 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
         id = "zero", title = "Zero wad w stu kontrolach",
         body = list(
           "Wszystkie dotychczasowe rachunki zakładały, że \\(p\\) jest znane. W praktyce \\(p\\) pochodzi z danych, a dane bywają skąpe. Najbardziej podchwytliwy przypadek to seria bez żadnego zdarzenia — kusi, żeby uznać, że ryzyka po prostu nie ma.",
-          figure_panel(label = "Od danych do modelu", title = "Zero wad w stu kontrolach", full_width = TRUE,
+          figure_panel(label = "Od danych do modelu", title = "Górna granica p przy zerze wad w 100 kontrolach", full_width = TRUE,
             lc_p("Jeśli \\(p\\) nie podano, szacujemy je z próby. Zero wad w 100 niezależnych kontrolach daje oszacowanie punktowe 0, ale dokładna jednostronna górna granica ufności 95% wynosi \\(1 - 0.05^{1/100} \\approx 0.0295\\). Przy tej wartości szansa zobaczenia zera wynosi jeszcze 5%. Założenia obejmują stałe \\(p\\) i ustaloną z góry liczebność próby."),
             lc_p("Dla następnej partii 100 elementów podstawienie oszacowania \\(p = 0\\) daje prognozę \\(P(\\text{co najmniej jednej wady}) = 0\\), natomiast podstawienie górnej granicy daje 0.95. To wrażliwość prognozy na niepewność p, a nie 95-procentowe prawdopodobieństwo awarii partii. Losowość nowej partii i niepewność oszacowania to dwa różne źródła niepewności.")
           ),
