@@ -99,6 +99,64 @@
       };
     },
 
+    // P25: budowa drzewa — numerowane nazwy elementów albo klikanie i odkrywanie pojęć.
+    budowa: function (cfg, ui) {
+      var st = { mode: "nazwy", sel: null };
+      var T = cfg.terms, order = Object.keys(T);
+      function hot(term, x, y, w, h) {
+        return '<rect class="f9p25-hot' + (st.sel === term ? " is-sel" : "") + '" data-f9p="pick" data-value="' + term + '" role="button" tabindex="0" aria-label="' +
+          esc(T[term].name) + '" x="' + U.g(x) + '" y="' + U.g(y) + '" width="' + U.g(w) + '" height="' + U.g(h) + '" rx="5"/>';
+      }
+      function badge(term, x, y) {
+        var k = order.indexOf(term) + 1;
+        return '<g class="f9p25-badge" data-f9p="pick" data-value="' + term + '"><circle cx="' + U.g(x) + '" cy="' + U.g(y) + '" r="11"/><text x="' + U.g(x) + '" y="' + U.g(y + 4.5) + '">' + k + "</text></g>";
+      }
+      return {
+        on: {
+          mode: function (btn) { st.mode = U.press(btn); st.sel = null; },
+          pick: function (el) { var t = el.getAttribute("data-value"); st.sel = st.sel === t ? null : t; }
+        },
+        render: function () {
+          var tree = cfg.tree, L = U.layout(tree, false), G = L.G, hots = "", badges = "", done = {};
+          var svg = U.tree(tree, { p: cfg.p, values: cfg.values });
+          L.nodes.forEach(function (it) {
+            if (it.leaf) {
+              var cy = it.y + G.r + 2, nl = (it.n.label || []).length, py = it.y + 2 * G.r + 22 + nl * 16 + 4;
+              hots += hot("lisc", it.x - G.r - 2, cy - G.r - 2, 2 * G.r + 4, 2 * G.r + 4 + nl * 16 + 8);
+              hots += hot("p", it.x - 30, py - 14, 60, 19);
+              if (!done.lisc && it.n.id === cfg.badgeLeaf) { badges += badge("lisc", it.x + G.r + 4, cy - G.r + 2); done.lisc = 1; }
+              if (!done.p && it.n.id === cfg.badgeLeaf) { badges += badge("p", it.x + 38, py - 5); done.p = 1; }
+            } else {
+              var term = it.depth === 0 ? "szczyt" : "posrednie", gy = it.y + G.bh + 8;
+              hots += hot(term, it.x - G.bw / 2 - 2, it.y - 2, G.bw + 4, G.bh + 4);
+              hots += hot("bramka", it.x - G.gw / 2 - 2, gy - 2, G.gw + 4, G.gh + 4);
+              hots += hot("wartosc", it.x + G.gw / 2 + 4, gy + 2, 72, G.gh - 4);
+              if (!done[term]) { badges += badge(term, it.x + G.bw / 2 + 4, it.y + 4); done[term] = 1; }
+              if (!done.bramka && it.depth > 0) { badges += badge("bramka", it.x - G.gw / 2 - 16, gy + G.gh / 2); done.bramka = 1; }
+              if (!done.wartosc && it.depth === 0) { badges += badge("wartosc", it.x + G.gw / 2 + 84, gy + G.gh / 2); done.wartosc = 1; }
+              var bus = it.y + G.sy - 16;
+              it.kids.forEach(function (c) {
+                hots += hot("galaz", c.x - 7, bus - 2, 14, c.y - bus + 2);
+                if (!done.galaz && c.n.id === cfg.badgeEdge) { hots += hot("galaz", Math.min(c.x, it.x), bus - 7, Math.abs(it.x - c.x), 14); badges += badge("galaz", (c.x + it.x) / 2, bus - 14); done.galaz = 1; }
+              });
+            }
+          });
+          svg = svg.replace("</svg>", hots + (st.mode === "nazwy" ? badges : "") + "</svg>");
+          var side;
+          if (st.mode === "nazwy") {
+            side = '<ol class="f9p25-legend">' + order.map(function (t) {
+              return '<li class="' + (st.sel === t ? "is-sel" : "") + '"><button type="button" data-f9p="pick" data-value="' + t + '">' + esc(T[t].name) + "</button></li>";
+            }).join("") + "</ol>";
+          } else {
+            side = '<p class="f9p-ex-hint">Kliknij dowolny element drzewa: prostokąt, bramkę, koło, liczbę albo linię.</p>';
+          }
+          var card = st.sel ? '<div class="f9p25-card"><p class="f9p25-name">' + esc(T[st.sel].name) + '</p><p>' + esc(T[st.sel].def) + "</p>" +
+            (T[st.sel].ex ? '<p class="f9p25-ex">W drzewie Bananpolu: ' + esc(T[st.sel].ex) + "</p>" : "") + "</div>" : "";
+          ui.set("stage", '<div class="f9p-row"><div class="f9p-cell" style="flex-grow:2.2">' + svg + '</div><div class="f9p-cell f9p25-side">' + side + card + "</div></div>");
+        }
+      };
+    },
+
     parametry: function (cfg, ui) {
       var base = cfg.base, top0 = base.i * (1 - (1 - base.d) * (1 - base.s));
       function grid(nInit, nTop) {

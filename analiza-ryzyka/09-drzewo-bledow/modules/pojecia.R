@@ -7,11 +7,15 @@
 
 fta_terms <- list(
   lc_term("top", "Zdarzenie szczytowe", at = "def-9.1", symbol = "\\mathrm{TOP}",
-    def = "Niepożądany stan, dla którego budujemy drzewo; TOP od ang. top event, zdarzenie na szczycie drzewa. Definicja musi nazwać stan, granice systemu, horyzont i kryterium, po którym rozstrzygamy, że stan zaszedł."),
+    def = "Niepożądany stan, dla którego budujemy drzewo; korzeń drzewa. TOP od ang. top event, zdarzenie na szczycie drzewa. Definicja musi nazwać stan, granice systemu, horyzont i kryterium, po którym rozstrzygamy, że stan zaszedł."),
   lc_term("bazowe", "Zdarzenie bazowe", at = "def-9.2",
     def = "Liść drzewa: zdarzenie, którego w tej analizie nie rozkładamy dalej i któremu przypisujemy prawdopodobieństwo albo stan. Granica bazowości to decyzja analityka."),
   lc_term("posrednie", "Zdarzenie pośrednie", at = "def-9.2",
     def = "Wynik bramki logicznej łączącej zdarzenia niższego poziomu, np. „zabezpieczenia zawiodły” \\(= D \\cup S\\)."),
+  lc_term("galaz", "Gałąź drzewa", at = "def-9.2",
+    def = "Linia łącząca zdarzenie z bramką piętro wyżej. Drzewo rośnie od korzenia (zdarzenia szczytowego) w dół; droga od liścia do korzenia przechodzi przez kolejne gałęzie i bramki."),
+  lc_term("wartosc", "Prawdopodobieństwo liścia i wartość bramki", at = "def-9.2",
+    def = "Prawdopodobieństwo liścia wpisujemy z danych albo z oceny eksperta. Wartość bramki to prawdopodobieństwo zdarzenia nad nią, policzone z liczb piętro niżej."),
   lc_term("warunkowe", "Parametry barier przy zapłonie", at = "def-9.2", symbol = "d,\\ s",
     def = "\\(d = P(D \\mid I)\\) i \\(s = P(S \\mid I)\\) opisują zachowanie detekcji i tłumienia w chwili, gdy pożar już się zaczął. Są warunkowe względem zapłonu \\(I\\)."),
   lc_term("and", "Bramka AND", at = "def-9.3", symbol = "\\cap",

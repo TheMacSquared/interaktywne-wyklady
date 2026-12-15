@@ -134,6 +134,9 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
           risk_definition("9.2", "Zdarzenie bazowe i zdarzenie pośrednie", c(
             "Zdarzenie bazowe (liść drzewa) to zdarzenie, którego w danej analizie nie rozkładamy dalej; przypisujemy mu prawdopodobieństwo albo stan (zachodzi / nie zachodzi). Zdarzenie pośrednie to zdarzenie, które jest wynikiem bramki logicznej (definicja 9.3) łączącej zdarzenia niższego poziomu."
           )),
+          "Zanim pójdziemy dalej, nazwijmy wszystkie elementy rysunku, bo będą wracać w każdym rozdziale. Drzewo rośnie od korzenia (zdarzenia szczytowego) w dół, a jego liśćmi są zdarzenia bazowe.",
+          # Piaskownica P25: nazwy elementów drzewa, potem klikanie i odkrywanie pojęć.
+          f9p_get("f9p_25_ui"),
           c(
             "W drzewie Bananpolu mamy trzy zdarzenia bazowe: zapłon I (powstanie ognia w magazynie; w literaturze: zdarzenie inicjujące), brak detekcji D (czujka milczy) i niepowodzenie modułu tłumienia S (instalacja nie gasi). Zdarzeniem pośrednim jest „zabezpieczenia zawiodły”, czyli D lub S. Parametry D i S są warunkowe: d = P(D | I) i s = P(S | I) opisują zachowanie barier w chwili, gdy pożar już się zaczął. To ważne, bo czujnik, który jest sprawny w codziennych testach, może zawieść w dymie i temperaturze prawdziwego pożaru.",
             "Granica „bazowości” jest decyzją analityka, nie właściwością świata. Brak detekcji można zostawić jako liść z parametrem z karty czujnika albo rozwinąć w osobne poddrzewo. Reguła praktyczna: rozwijaj dotąd, aż dojdziesz do zdarzeń, dla których masz dane albo które ktoś potrafi bezpośrednio poprawić.",

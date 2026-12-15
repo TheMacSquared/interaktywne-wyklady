@@ -167,6 +167,58 @@ f9p_6a_ui <- f9p_scene_ui("P6A", "piaskownica", "Tabela stanów drzewa", "stany"
   lc_caption("Kliknij koło, żeby zdarzenie bazowe zaszło. Każda sprawdzona kombinacja zostaje w tabeli."))
 
 # ============================================================================
+# P25 — BUDOWA DRZEWA BŁĘDÓW (piaskownica „budowa”: nazwy elementów i klikanie)
+# ============================================================================
+
+f9p25_terms <- list(
+  szczyt = list(name = "Zdarzenie szczytowe (korzeń, TOP)",
+    def = "Niepożądany stan, którego prawdopodobieństwo liczymy. Drzewo ma dokładnie jedno zdarzenie szczytowe; stoi na górze (definicja 9.1).",
+    ex = "nieopanowany pożar magazynu w ciągu roku"),
+  bramka = list(name = "Bramka (AND albo OR)",
+    def = "Łączy zdarzenia z piętra niżej w jedno zdarzenie nad nią. AND: zachodzą wszystkie wejścia; OR: zachodzi co najmniej jedno. Szczegóły w rozdziale 2.",
+    ex = "OR pod „zabezpieczenia zawiodły”, AND pod szczytem"),
+  posrednie = list(name = "Zdarzenie pośrednie",
+    def = "Zdarzenie, które jest wynikiem bramki: ma przyczyny rozpisane niżej. Nie dostaje własnej liczby, tylko liczy się z liści (definicja 9.2).",
+    ex = "zabezpieczenia zawiodły"),
+  lisc = list(name = "Zdarzenie bazowe (liść)",
+    def = "Zdarzenie na samym dole, którego w tej analizie nie rozkładamy dalej. To od liści zaczyna się rachunek (definicja 9.2).",
+    ex = "zapłon I, czujka milczy D, instalacja nie gasi S"),
+  p = list(name = "Prawdopodobieństwo liścia",
+    def = "Liczba przypisana zdarzeniu bazowemu, z danych albo z oceny eksperta. Jedyne liczby, które wpisujemy do drzewa ręcznie.",
+    ex = "P(D | I) = 0.05"),
+  wartosc = list(name = "Wartość bramki",
+    def = "Prawdopodobieństwo zdarzenia nad bramką, policzone z liczb piętro niżej. Liczymy je od liści do korzenia (rozdział 3).",
+    ex = "0.126 przy OR, 0.00063 przy szczycie"),
+  galaz = list(name = "Gałąź (krawędź)",
+    def = "Linia łącząca zdarzenie z bramką piętro wyżej. Droga od liścia do szczytu przechodzi przez kolejne gałęzie i bramki.",
+    ex = "linia od „Instalacja nie gasi” do bramki OR"))
+
+f9p_25_ui <- f9p_scene_ui("P25", "piaskownica", "Budowa drzewa błędów: elementy i ich nazwy", "budowa",
+  list(tree = f9p_tree_bananpol, p = as.list(f9p_p_bananpol), values = list(M = "0.126", TOP = "0.00063"),
+    terms = f9p25_terms, badgeLeaf = "S", badgeEdge = "I"),
+  tags$div(class = "f9p-nav", f9p_seg("mode", "Widok", c("Wszystkie nazwy" = "nazwy", "Klikaj i odkrywaj" = "klik"))),
+  f9p_out("stage"),
+  tags$style(HTML("
+    .f9p25-hot { fill: transparent; stroke: transparent; cursor: pointer; }
+    .f9p25-hot:hover { stroke: var(--upwr-ink-subtle); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .f9p25-hot.is-sel { stroke: var(--upwr-accent); stroke-width: 2.4; stroke-dasharray: none; }
+    .f9p25-badge { cursor: pointer; }
+    .f9p25-badge circle { fill: var(--upwr-accent); }
+    .f9p25-badge text { fill: #fff !important; font-size: 13px; font-weight: 700; text-anchor: middle; }
+    .f9p-cell.f9p25-side { flex: 1 1 15em; max-width: 20em; align-self: center; }
+    .f9p25-legend { padding-left: 1.6em; margin: 0 0 .6em; }
+    .f9p25-legend li { margin: .15em 0; }
+    .f9p25-legend li::marker { color: var(--upwr-accent); font-weight: 700; }
+    .f9p25-legend button { background: none; border: 0; padding: 0; font: inherit; color: var(--upwr-ink); cursor: pointer; text-align: left; }
+    .f9p25-legend li.is-sel button { color: var(--upwr-accent); font-weight: 700; }
+    .f9p25-card { border-left: 3px solid var(--upwr-accent); background: var(--upwr-surface); padding: .4em .7em; }
+    .f9p25-card p { margin: .2em 0; }
+    .f9p25-name { font-weight: 700; }
+    .f9p25-ex { font-size: .92em; color: var(--upwr-ink-soft); }
+  ")),
+  lc_caption("Numery w widoku „Wszystkie nazwy” odpowiadają liście obok drzewa. W widoku „Klikaj i odkrywaj” numerów nie ma: kliknij element, żeby zobaczyć jego nazwę i znaczenie."))
+
+# ============================================================================
 # P9 — PARAMETRY MAŁEGO DRZEWA
 # ============================================================================
 
