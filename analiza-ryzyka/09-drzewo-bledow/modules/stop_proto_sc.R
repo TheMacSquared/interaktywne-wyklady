@@ -202,9 +202,17 @@ f9p14c_tree_c <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "a
     f9p_leaf("D0", c("Czujka", "uszkodzona"), sym = "D₀"),
     f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀"), short = "C ∪ D₀ ∪ S₀"))
 f9p14c_p <- c(I = "0.005", C = "0.01", D0 = "0.05", S0 = "0.08")
+# Wtrącenie: dwie instalacje gaśnicze A i B, każda sama gasi pożar (redundancja).
+f9p14c_g <- f9p_gate("G", c("Obie instalacje", "zawiodły"), "and",
+  f9p_leaf("A0", c("Instalacja A", "uszkodzona"), sym = "A₀"),
+  f9p_leaf("B0", c("Instalacja B", "uszkodzona"), sym = "B₀"), short = "A₀ ∩ B₀")
+f9p14c_tree_ab <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and", f9p_leaf("I", "Zapłon"), f9p14c_g)
+f9p14c_tree_abc <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and", f9p_leaf("I", "Zapłon"),
+  f9p_gate("M", c("Gaszenie", "zawiodło"), "or", f9p_leaf("C", c("Brak", "zasilania")), f9p14c_g, short = "C ∪ (A₀ ∩ B₀)"))
+f9p14c_pab <- c(I = "0.005", C = "0.01", A0 = "0.05", B0 = "0.08")
 
 f9p_14_ui <- f9p_tree_ui("P14", "scena", "Wspólna przyczyna w drzewie",
-  trees = list(main = f9p_tree_bananpol, c = f9p14c_tree_c), list(
+  trees = list(main = f9p_tree_bananpol, c = f9p14c_tree_c, ab = f9p14c_tree_ab, abc = f9p14c_tree_abc), list(
     f9p_frame("Znane drzewo", "Punkt wyjścia: pożar wymyka się spod kontroli, gdy dojdzie do zapłonu i zawiedzie czujka albo instalacja.",
       f9p_view(p = f9p_p_bananpol, mark = "TOP", values = c(TOP = "0.00063")), read = "P(TOP) = 0.005 · 0.126 = 0.00063"),
     f9p_frame("Wspólne zasilanie", "Czujka i instalacja biorą prąd z tej samej rozdzielnicy. Każda może zawieść z własnego powodu albo dlatego, że zabrakło prądu. Brak zasilania to jedno zdarzenie, więc dostaje jeden liść C, a nie kopię pod każdym urządzeniem (jak rozdzielnica w poprzedniej sekcji).",
@@ -216,7 +224,13 @@ f9p_14_ui <- f9p_tree_ui("P14", "scena", "Wspólna przyczyna w drzewie",
       read = "P(C ∪ D₀ ∪ S₀) = 1 − 0.99 · 0.95 · 0.92 = 0.13474; P(TOP) = 0.005 · 0.13474 ≈ 0.000674 (było 0.00063)"),
     f9p_frame("Podłoga", "Nawet gdyby czujka i instalacja nigdy się nie psuły, przekrój {I, C} zostaje. Lepsze urządzenia go nie usuną; pomoże tylko pewniejsze albo osobne zasilanie.",
       f9p_view(tree = "c", p = c(I = "0.005", C = "0.01", D0 = "0", S0 = "0"), no = c("D0", "S0"), mark = c("C", "TOP"), values = c(M = "0.01", TOP = "0.00005")),
-      read = "P(TOP) ≥ P(I) · P(C | I) = 0.005 · 0.01 = 0.00005")))
+      read = "P(TOP) ≥ P(I) · P(C | I) = 0.005 · 0.01 = 0.00005"),
+    f9p_frame("Wtrącenie: dwie instalacje", "Inny magazyn ma dwie instalacje gaśnicze A i B, a każda sama gasi pożar. Pożar wymyka się spod kontroli dopiero wtedy, gdy zawiodą obie, więc pod zapłonem stoi bramka AND.",
+      f9p_view(tree = "ab", p = f9p14c_pab, mark = c("G", "TOP"), values = c(G = "0.004", TOP = "0.00002")),
+      read = "P(TOP) = 0.005 · 0.05 · 0.08 = 0.00002 (31.5 razy mniej niż 0.00063)"),
+    f9p_frame("Słabe ogniwo", "Obie instalacje biorą prąd z jednej rozdzielnicy. Droga przez instalacje wymaga trzech zdarzeń, a droga przez brak zasilania tylko dwóch. Najsłabszym ogniwem staje się zasilanie, nie instalacje.",
+      f9p_view(tree = "abc", p = f9p14c_pab, lit = c("I", "C"), values = c(G = "0.004", M = "0.01396", TOP = "0.0000698")),
+      read = "P(TOP) = 0.005 · (0.01 + 0.99 · 0.004) ≈ 0.0000698 (3.5 razy więcej); z tego przekrój {I, C}: 0.00005 (72%)")))
 
 # Style scen tej grupy (dołączane raz, przy pierwszym panelu grupy).
 f9p_sc_css <- tags$style(HTML("
