@@ -168,7 +168,7 @@
           }
           ui.set("stage", '<div class="f9p-ex-row"><div class="f9p-ex-tree">' + U.tree(tree, view, { click: click }) +
             '</div><div class="f9p-ex-side">' + side + "</div></div>");
-          ui.set("body", '<p class="f9p-read">' + esc(read) + "</p>");
+          ui.set("body", '<p class="f9p-read">' + esc(read).replace(/I_(B|CR)/g, "I<sub>$1</sub>") + "</p>");
         }
       };
     }

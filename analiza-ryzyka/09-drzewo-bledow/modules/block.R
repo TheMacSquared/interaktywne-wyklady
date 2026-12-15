@@ -364,7 +364,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
         body = list(
           "Zdarzenie szczytowe jest sumą przekrojów (9.5), więc P(TOP) to prawdopodobieństwo sumy zdarzeń. Wzoru (9.2) nie wolno tu użyć: przekroje dzielą zdarzenia bazowe (w drzewie Bananpolu oba zawierają zapłon), więc nie są niezależne. Działa za to zasada włączeń i wyłączeń znana z rachunku na zbiorach: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Dodajemy pola obu zbiorów, a część wspólną, policzoną dwa razy, odejmujemy. Przy większej liczbie zbiorów poprawki się przeplatają: odejmujemy części wspólne par, dodajemy trójek, odejmujemy czwórek i tak dalej.",
           risk_formula("\\begin{aligned}P(\\mathrm{TOP}) = {} & \\sum_{j}P(K_j)-\\sum_{j<k}P(K_j\\cap K_k)\\\\ & +\\sum_{j<k<l}P(K_j\\cap K_k\\cap K_l)-\\cdots+(-1)^{m+1}P(K_1\\cap\\cdots\\cap K_m)\\end{aligned}", num = "9.6",
-            legend = c("K_j\\cap K_k" = "jednoczesne zajście obu przekrojów: zachodzą wszystkie zdarzenia bazowe z K_j i z K_k", "m" = "liczba minimalnych przekrojów")),
+            legend = c("K_j\\cap K_k" = "jednoczesne zajście obu przekrojów: zachodzą wszystkie zdarzenia bazowe z Kⱼ i z Kₖ", "m" = "liczba minimalnych przekrojów")),
           risk_example("9.4", "P(TOP) z minimalnych przekrojów",
             problem = "Oblicz P(TOP) drzewa Bananpolu z listy minimalnych przekrojów, z zasady włączeń i wyłączeń.",
             steps = c(
@@ -397,7 +397,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
         body = list(
           "W drzewie Bananpolu suma daje 0.00025 + 0.0004 = 0.00065 wobec dokładnego 0.00063, a przy dwóch źródłach zapłonu 0.00104 wobec 0.00101. W obu przypadkach suma zawyża wynik o około 3%. Dołożenie drugiego wiersza daje oszacowanie z dołu, więc wynik dokładny leży między dwiema prostymi liczbami.",
           risk_formula("\\sum_j P(K_j)-\\sum_{j<k}P(K_j\\cap K_k)\\;\\le\\;P(\\mathrm{TOP})\\;\\le\\;\\sum_j P(K_j)", num = "9.7",
-            legend = c("\\sum_j P(K_j)" = "przybliżenie rzadkich zdarzeń (górne oszacowanie)", "\\sum_{j<k}P(K_j\\cap K_k)" = "części wspólne par przekrojów; to samo działa dla bramki OR, gdy K_j to jej niezależne wejścia, a P(K_j ∩ K_k) = p_j p_k")),
+            legend = c("\\sum_j P(K_j)" = "przybliżenie rzadkich zdarzeń (górne oszacowanie)", "\\sum_{j<k}P(K_j\\cap K_k)" = "części wspólne par przekrojów; to samo działa dla bramki OR, gdy Kⱼ to jej niezależne wejścia, a P(Kⱼ ∩ Kₖ) = pⱼ · pₖ")),
           risk_example("9.5", "Kiedy suma wystarcza?",
             problem = list(
               "Porównaj dokładny wynik bramki OR z przybliżeniem rzadkich zdarzeń (wejścia bramki grają rolę przekrojów):",
