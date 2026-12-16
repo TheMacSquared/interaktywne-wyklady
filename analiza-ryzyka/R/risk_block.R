@@ -635,10 +635,13 @@ risk_chapter_from_config <- function(block, chapter, index, next_chapter = NULL)
   )
 }
 
+# `first_num` w bloku: numer pierwszego rozdziału (domyślnie 1; 0 dla wykładu, który
+# otwiera rozdział 00 „Wprowadzenie”, żeby numery dalszych rozdziałów się nie zmieniły).
 risk_block_chapters <- function(block) {
+  offset <- as.integer(block$first_num %||% 1L) - 1L
   lapply(seq_along(block$chapters), function(index) {
     next_chapter <- if (index < length(block$chapters)) block$chapters[[index + 1L]] else NULL
-    ch <- risk_chapter_from_config(block, block$chapters[[index]], index, next_chapter)
+    ch <- risk_chapter_from_config(block, block$chapters[[index]], index + offset, next_chapter)
     # Indeksy dolne w tekście („R_sys” → R<sub>sys</sub>), poza wzorami TeX.
     ch$content <- risk_subscripts(ch$content)
     ch

@@ -1,11 +1,62 @@
 # Blok 09: Analiza drzewa błędów ----------------------------------------
 
-fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = list(
+# Mapa wykładu: pytania o pożar magazynu i rozdziały, które na nie odpowiadają.
+fta_map_table <- lc_table(
+  data.frame(
+    question = paste0(1:8, ". ", c(
+      "Czego dokładnie się boimy i jak to zapisać?",
+      "Czy do pożaru wystarczy jedna przyczyna, czy potrzebna jest kombinacja?",
+      "Jak prawdopodobny jest nieopanowany pożar w ciągu roku?",
+      "Które najmniejsze kombinacje zdarzeń wystarczą do pożaru?",
+      "Co, jeśli jedna usterka wyłącza kilka zabezpieczeń naraz?",
+      "Które zabezpieczenie poprawić najpierw?",
+      "Czego drzewo nie widzi i kto to sprawdzi?",
+      "Czy ta sama metoda działa poza magazynem?")),
+    chapter = c("Zdarzenie szczytowe", "Bramki AND i OR", "Prawdopodobieństwo zdarzenia szczytowego",
+      "Minimalny przekrój", "Powtórzone zdarzenie i wspólna przyczyna",
+      "Istotność Birnbauma i istotność krytyczna", "Kompletność drzewa i przegląd ekspercki",
+      "Studia przypadków"),
+    tool = c("definicja zdarzenia szczytowego; zdarzenia pośrednie i bazowe",
+      "bramka AND, bramka OR, tabela stanów",
+      "rachunek od liści do korzenia, wrażliwość wyniku",
+      "minimalne przekroje, przybliżenie rzadkich zdarzeń",
+      "jedno zdarzenie w kilku gałęziach, wspólna przyczyna C",
+      "istotność Birnbauma, istotność krytyczna",
+      "granice systemu, niepewność danych, przegląd ekspercki",
+      "drzewa błędów w produkcji żywności, szpitalu i bazie paliw")
+  ),
+  cols = list(
+    lc_col("question", "Pytanie", "row"),
+    lc_col("chapter", "Rozdział", "text"),
+    lc_col("tool", "Narzędzie", "text")
+  ),
+  caption = "Osiem pytań o pożar magazynu",
+  narrow = "cards", prose = TRUE
+)
+
+fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów", chapters = list(
+  list(
+    id = "wstep", title = "Wprowadzenie",
+    lead = "Pożaru magazynu nie policzymy z rejestrów, bo w Bananpolu jeszcze go nie było. Drzewo błędów składa jego prawdopodobieństwo z części, o których dane są.",
+    intro = c(
+      "Najgroźniejsze awarie zdarzają się rzadko, a ich przyczyny rzadko są pojedyncze. Zwykle składa się na nie kilka usterek i zaniedbań, z których każde osobno wyglądało niegroźnie. Analiza drzewa błędów powstała po to, żeby takie kombinacje znaleźć, zanim zdarzy się wypadek. Zaczniemy od historii, po której metoda stała się powszechna."
+    ),
+    body = list(
+      # Prototyp P27: pożar Apollo 1 i historia metody (stop_proto_hi.R).
+      f9p_get("f9p_27_ui"),
+      "Bananpol ma podobny problem, tylko w mniejszej skali. Zarząd pyta, jak prawdopodobny jest nieopanowany pożar magazynu w ciągu roku. Rejestry nie odpowiedzą, bo takiego pożaru jeszcze nie było. Są za to dane o częściach: jak często w magazynach dochodzi do zapłonu, jak często zawodzi czujka dymu i jak często instalacja tryskaczowa nie gasi ognia. To pytanie prowadzi przez cały wykład: jakie kombinacje zdarzeń prowadzą do pożaru i ile każda z nich waży? Jeśli wystarcza jedna usterka, ochrona jest tak słaba jak jej najsłabsze ogniwo. Jeśli potrzeba kilku naraz, ryzyko jest małe, dopóki usterki są od siebie niezależne.",
+      lc_h3("Mapa wykładu"),
+      "Pytanie zarządu rozkłada się na osiem pytań. Każdy rozdział odpowiada na jedno z nich i dokłada jedno narzędzie; ostatni rozdział zbiera wszystko w ściągę.",
+      fta_map_table,
+      lc_h3("Co już umiemy"),
+      "Z wykładu 01 wracają suma i iloczyn zdarzeń, a z wykładu 02 prawdopodobieństwo warunkowe i niezależność: bramki drzewa liczą dokładnie te działania. Wykład 08 dał schemat blokowy, układ szeregowy i równoległy, wspólną przyczynę i istotność Birnbauma. Drzewo błędów używa tych samych narzędzi, ale patrzy z drugiej strony: zamiast pytać, kiedy system działa, zaczyna od jednej nazwanej awarii i szuka jej przyczyn."
+    )
+  ),
   list(
     id = "top", title = "Zdarzenie szczytowe",
     lead = "Najpierw nazwij awarię, której się boisz. Zdarzenie szczytowe musi opisywać konkretny niepożądany stan, system i horyzont; poziomy drzewa rozdzielają skutek, logikę mechanizmu i zdarzenia bez dalszego rozwijania.",
     intro = c(
-      "W Bananpolu nie było dotąd pożaru magazynu, więc w rejestrach nie ma danych, z których dałoby się policzyć jego ryzyko. Są za to protokoły po pożarach w innych firmach z branży. Analiza drzewa błędów (FTA) czyta taki protokół w tym samym kierunku, w którym go spisano: od skutku do przyczyn."
+      "Własnych danych o pożarze magazynu Bananpol nie ma, ale są protokoły po pożarach w innych firmach z branży. Analiza drzewa błędów (FTA) czyta taki protokół w tym samym kierunku, w którym go spisano: od skutku do przyczyn."
     ),
     body = list(
       # Panel otwierający: pierwsza kartka sceny P1 jako obraz do wprowadzenia.

@@ -148,3 +148,18 @@ z pięcioma błędami (zdarzenie szczytowe bez miejsca i horyzontu, brakujący
 zawór Z, dwa liście zasilania C₁ i C₂, P(I) miesięczne, D₀ jako jedna liczba),
 po kadrze na pytanie, na końcu drzewo po przeglądzie (ok. 13 razy większe
 P(TOP)). Pięć pytań stoi też w tekście sekcji.
+
+## Do decyzji: rozdział 00 „Wprowadzenie”, 16 grudnia 2026
+
+Na prośbę prowadzącego wykład otwiera krótki rozdział 00 (numeracja dalszych
+rozdziałów bez zmian: pole `first_num = 0L` w `fta_block`, obsługa w
+`risk_block_chapters()`). Wzór: rozdziały otwierające wykłady 06 i 07.
+
+| Rozdz. | Prototyp | Rodzaj | Plik | Decyzja do podjęcia |
+|---|---|---|---|---|
+| 0 | P27 „Pożar Apollo 1 i początki analizy drzewa błędów” | przypadek (4 kadry) | hi | przyjąć / odrzucić; inna historia (np. sam Minuteman) |
+
+Dalej w rozdziale: pytanie zarządu Bananpolu, mapa wykładu (osiem pytań →
+rozdziały 01–08 → narzędzia) i „Co już umiemy” (wykłady 01, 02, 08).
+Źródła P27: Report of Apollo 204 Review Board (NASA, 1967); C. Ericson,
+„Fault Tree Analysis – A History” (1999).
