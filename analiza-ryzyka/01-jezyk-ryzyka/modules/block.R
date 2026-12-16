@@ -17,8 +17,7 @@ jezyk_sciaga_widget <- tagList(
   lc_note("Pytanie",
     "Jakiego jednego zdania zabrakło w ostatnim raporcie o bezpieczeństwie,
       który czytałeś lub przygotowywałeś?"
-  ),
-  lc_practice_link(1)
+  )
 )
 
 # Schemat łańcucha z definicji 1.1: cztery ogniwa w rzędzie, a pod nimi

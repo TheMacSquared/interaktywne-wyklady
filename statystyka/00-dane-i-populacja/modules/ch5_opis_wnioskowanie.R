@@ -165,9 +165,6 @@ ch5_ui <- list(
        daje taki obraz, zależy od n.",
       "Opis dotyczy próby, wnioskowanie przenosi wynik na populację
        i zawsze niesie niepewność."
-    ),
-
-    # Lista zadań i quizy do wykładu (poza wykładem, .LC_COURSE$practice).
-    lc_practice_link(1)
+    )
   )
 )

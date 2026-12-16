@@ -16,7 +16,6 @@ testthat::test_that("tryb statyczny: wykład 02 ma wszystkie rozdziały w dokume
       shiny_outputs = length(xml2::xml_find_all(doc, "//*[contains(@class, 'shiny-html-output') or contains(@class, 'shiny-plot-output')]")),
       next_links = xml2::xml_attr(xml2::xml_find_all(doc, "//a[@data-lc-next-target]"), "onclick"),
       quiz_button = length(xml2::xml_find_all(doc, "//button[@data-lc-quiz-check]")),
-      practice = xml2::xml_attr(xml2::xml_find_all(doc, "//div[contains(@class, 'lc-practice')]/a"), "href"),
       tabs = xml2::xml_attr(xml2::xml_find_all(doc, "//a[contains(@class, 'lc-tab')]"), "href")
     )
   }, args = list(path = file.path(risk_root, "02-warunki")), timeout = 60)
@@ -29,9 +28,9 @@ testthat::test_that("tryb statyczny: wykład 02 ma wszystkie rozdziały w dokume
   testthat::expect_true(all(grepl("lcGoToChapter(", res$next_links, fixed = TRUE)))
   testthat::expect_false(any(grepl("Shiny", res$next_links, fixed = TRUE)))
 
-  # Quiz i lista zadań są na osobnej stronie kursu; wykład tylko do niej odsyła.
+  # Quiz i lista zadań są poza wykładem: zakładki przypięte w górnym pasku.
   testthat::expect_equal(res$quiz_button, 0L)
-  testthat::expect_equal(res$practice, c("listy-zadan.html#t2", "quizy.html"))
+  testthat::expect_true(all(c("listy-zadan.html", "quizy.html") %in% res$tabs))
 
   # Zakładki prowadzą tylko do wykładów zbudowanych jako strony statyczne.
   testthat::expect_true("03-alarm-i-prawda.html" %in% res$tabs)

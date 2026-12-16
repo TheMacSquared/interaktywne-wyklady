@@ -24,7 +24,7 @@
     # zakładka wyróżniona i prowadząca wprost do pliku (href).
     list(num = "✎", slug = "listy", title = "Listy zadań", short = "Listy",
          href = "listy-zadan.html", kind = "practice"),
-    list(num = "✓", slug = "quizy", title = "Quizy do list", short = "Quizy",
+    list(num = "?", slug = "quizy", title = "Quizy do list", short = "Quizy",
          href = "quizy.html", kind = "practice")
   ),
 
@@ -41,10 +41,6 @@
     "drzewo-bledow"         = "fta",
     "model-do-decyzji"      = "decyzja"
   ),
-
-  # Ćwiczenia kursu poza wykładami: lista zadań (rozdziały #t1, #t2, …) i quizy
-  # do list. Wykład odsyła do swojej listy przez lc_practice_link().
-  practice = list(lists = "listy-zadan.html", quizzes = "quizy.html"),
 
   # chapter_mode "all": wszystkie rozdziały zamontowane od razu, nieaktywne
   # ukryte (kontrolki zachowują wartości).

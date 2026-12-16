@@ -871,7 +871,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
         ),
         pitfall = "Hazard nie jest prawdopodobieństwem ani gęstością: ma jednostkę „na godzinę”, może być większy od 1, a mało awarii w okolicy 3000 h nie znaczy, że stare egzemplarze są bezpieczne. Malejący hazard całej partii też nie dowodzi, że egzemplarze się poprawiają: wystarczy, że wadliwe sztuki odpadają pierwsze."
       ),
-      list(id = "lista", title = "Pięć pytań", bullets = c("Co rozpoczyna i kończy czas życia?", "Jaki jest wspólny czas pracy?", "Czy obserwacje działające są cenzorowane?", "Czy hazard jest stały, rośnie czy maleje?", "Jak wynik zmienia decyzję utrzymaniową?"), widget = lc_practice_link(8)),
+      list(id = "lista", title = "Pięć pytań", bullets = c("Co rozpoczyna i kończy czas życia?", "Jaki jest wspólny czas pracy?", "Czy obserwacje działające są cenzorowane?", "Czy hazard jest stały, rośnie czy maleje?", "Jak wynik zmienia decyzję utrzymaniową?")),
       list(id = "most", title = "Co dalej", text = "Dotąd badaliśmy pojedynczy element. W następnym wykładzie połączymy funkcje niezawodności R_i(t) kilku elementów w niezawodność całego systemu — i okaże się, że wynik zależy nie tylko od elementów, ale i od architektury.")
     )
   )

@@ -670,8 +670,7 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
         # P24B: mapa pięciu kroków z wynikiem każdego kroku (zastąpiła listę punktowaną)
         body = list(
           s8p_get("s8p_24b_ui")
-        ),
-        widget = lc_practice_link(9)),
+        )),
       list(id = "most", title = "Co dalej", text = "Opisaliśmy logikę sukcesu: kiedy system działa. Następny wykład odwróci perspektywę i zapyta, jakie kombinacje przyczyn prowadzą do awarii — to ta sama algebra, ale czytana od strony zdarzenia szczytowego.")
     )
   )

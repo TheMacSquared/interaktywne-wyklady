@@ -45,8 +45,7 @@ proby_sciaga_widget <- tagList(
       ),
       narrow = "cards", prose = TRUE
     )
-  ),
-  lc_practice_link(4)
+  )
 )
 
 proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(

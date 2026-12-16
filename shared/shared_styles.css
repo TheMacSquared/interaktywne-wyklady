@@ -173,25 +173,24 @@ html, body {
   color: var(--upwr-ink-subtle);
 }
 
-/* Listy zadań i quizy (kind = "practice" w course.R): zakładki oddzielone
-   od wykładów i wyróżnione kolorem sprawdzania (szałwia). */
+/* Listy zadań i quizy (kind = "practice" w course.R): zakładki przypięte z prawej,
+   poza przewijanym paskiem wykładów; w kolorystyce paska, z odcieniem akcentu. */
+.lc-tabs-practice { display: flex; flex-shrink: 0; border-left: 1px solid var(--upwr-rule-soft); }
 .lc-tab.lc-tab-practice {
-  background: var(--upwr-sage-tint);
+  background: var(--upwr-accent-tint);
   color: var(--upwr-ink-soft);
-  font-weight: 600;
 }
+.lc-tab.lc-tab-practice:hover { color: var(--upwr-ink); }
 .lc-tab.lc-tab-practice .lc-tab-num,
 .lc-tab.lc-tab-practice:not(.lc-tab-active) .lc-tab-num {
   font-style: normal;
-  color: var(--upwr-sage);
+  font-family: var(--upwr-sans);
+  color: var(--upwr-accent);
 }
-.lc-tabs-practice { display: flex; flex-shrink: 0; border-left: 1px solid var(--upwr-rule-soft); }
 .lc-tab.lc-tab-practice + .lc-tab.lc-tab-practice { border-left: 1px solid var(--upwr-surface); }
+.lc-tabs-menu-item.lc-tabs-menu-item-practice { background: var(--upwr-accent-tint); }
+.lc-tabs-menu-item-practice .lc-tab-num { font-style: normal; font-family: var(--upwr-sans); color: var(--upwr-accent); }
 .lc-tabs-menu-item-practice + .lc-tabs-menu-item:not(.lc-tabs-menu-item-practice) { margin-top: 6px; border-top: 1px solid var(--upwr-rule-soft); }
-.lc-tabs-menu-item.lc-tabs-menu-item-practice {
-  background: var(--upwr-sage-tint);
-}
-.lc-tabs-menu-item-practice .lc-tab-num { font-style: normal; color: var(--upwr-sage); }
 
 .lc-tabs-scroll {
   width: 28px;
@@ -2482,12 +2481,6 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-next-t{display:block;font-weight:700;line-height:1.3;margin-top:.2em}
 .lc-next-num{font-family:var(--upwr-mono);color:var(--upwr-accent);margin-right:.4em}
 .lc-next-lead{display:block;font-size:.84em;line-height:1.45;color:var(--upwr-ink-subtle);margin-top:.2em}
-/* Ćwiczenia do wykładu (lc_practice_link()): lista zadań i quizy poza wykładem. */
-.lc-practice{width:fit-content;max-width:min(100%,26em);margin:2.6em 0 1.2em auto;padding:.55em 0 .6em 1em;border-left:2px solid var(--upwr-sage)}
-.lc-practice-l{font:700 .64em var(--upwr-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--upwr-sage)}
-.lc-practice-link{display:block;font-weight:700;line-height:1.3;margin-top:.3em;color:var(--upwr-ink);text-decoration:none}
-.lc-practice-link:hover,.lc-practice-link:focus-visible{color:var(--upwr-sage);text-decoration:underline}
-.lc-practice-link:focus-visible{outline:2px solid var(--upwr-sage);outline-offset:2px}
 
 /* --- Widget krokowy z paskiem kroków (handoff „Widget krokowy v2”) --- */
 .lc-stepper-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.9em 1.6em;margin-bottom:1.1em}

@@ -22,9 +22,8 @@ testthat::test_that("bloki 01–10 realizują stały rytm dydaktyczny", {
     testthat::expect_gte(lengths(regmatches(controls, gregexpr("sliderInput|selectInput|checkboxGroupInput|actionButton|lc_slider|lc_sf_slider|lc_segmented|lc_action|lc-action|lc_sf_action|_seg\\(|_button\\(", controls, perl = TRUE))), 2, label = app)
     if (!app %in% no_decision) testthat::expect_true(grepl("decision", text, fixed = TRUE))
     testthat::expect_true(grepl("Ściąga", text, fixed = TRUE))
-    # Quiz i lista zadań nie są częścią wykładu: rozdział podsumowujący odsyła
-    # do strony „Quizy i listy zadań” kursu.
-    testthat::expect_true(grepl("lc_practice_link", text, fixed = TRUE))
+    # Quiz i lista zadań nie są częścią wykładu (listy i quizy kursu: <kurs>/cwiczenia/).
+    testthat::expect_false(grepl("risk_assessment_ui", text, fixed = TRUE))
   }
 })
 

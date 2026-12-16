@@ -536,9 +536,6 @@ ch4_ui <- lecture_chapter(
     lc_p("Następny wykład, poświęcony regresji, przenosi te same pomysły na
       modele. Tam założenia dotyczą reszt, a nie samych zmiennych, i ocenia
       się je tymi samymi narzędziami: wykresem Q-Q, porównaniem rozrzutu
-      i wykresem reszt względem wartości przewidywanych."),
-
-    # Lista zadań i quizy do wykładu (poza wykładem, .LC_COURSE$practice).
-    lc_practice_link(9, quiz = FALSE)
+      i wykresem reszt względem wartości przewidywanych.")
   )
 )

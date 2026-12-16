@@ -26,7 +26,7 @@
     # zakładka wyróżniona i prowadząca wprost do pliku (href).
     list(num = "✎", slug = "listy", title = "Listy zadań", short = "Listy",
          href = "listy-zadan.html", kind = "practice"),
-    list(num = "✓", slug = "quizy", title = "Quizy do list", short = "Quizy",
+    list(num = "?", slug = "quizy", title = "Quizy do list", short = "Quizy",
          href = "quizy.html", kind = "practice")
   ),
 
@@ -45,10 +45,6 @@
     "projekt-grupowy-1"           = "projekt-1",
     "projekt-grupowy-2"           = "projekt-2"
   ),
-
-  # Ćwiczenia kursu poza wykładami: lista zadań (rozdziały #t1, #t2, …) i quizy
-  # do list. Wykład odsyła do swojej listy przez lc_practice_link().
-  practice = list(lists = "listy-zadan.html", quizzes = "quizy.html"),
 
   # chapter_mode "single": rozdział wstawiany do strony przy wejściu.
   # plot_scaling FALSE: wykresy R w rozmiarze z theme_upwr(), bez skalowania

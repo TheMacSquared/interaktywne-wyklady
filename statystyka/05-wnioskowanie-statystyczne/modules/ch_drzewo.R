@@ -73,9 +73,6 @@ ch_drzewo_ui <- list(
           tags$li("Box na końcu gałęzi: przykład, hipotezy, test.")
         )
       )
-    ),
-
-    # Lista zadań i quizy do wykładu (poza wykładem, .LC_COURSE$practice).
-    lc_practice_link(6:8)
+    )
   )
 )

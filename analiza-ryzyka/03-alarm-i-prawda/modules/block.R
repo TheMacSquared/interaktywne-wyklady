@@ -316,8 +316,7 @@ alarm_sciaga_widget <- tagList(
   lc_formula_box(
     withMathJax("$$P(A\\mid \\text{🚨})=\\frac{P(\\text{🚨}\\mid A)\\,P(A)}{P(\\text{🚨}\\mid A)\\,P(A)+P(\\text{🚨}\\mid A^{c})\\,P(A^{c})}$$"),
     tags$p("Licznik jest drogą przez awarię; mianownik sumą obu dróg kończących się alarmem.")
-  ),
-  lc_practice_link(3)
+  )
 )
 
 alarm_block <- list(

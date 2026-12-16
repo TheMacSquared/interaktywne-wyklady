@@ -42,8 +42,8 @@ esc <- function(x) gsub(">", "&gt;", gsub("<", "&lt;", gsub("&", "&amp;", x, fix
 
 # Listy zadań i quizy kursu: pliki z <kurs>/cwiczenia/ (nazwa w dist = nazwa pliku).
 practice_pages <- list(
-  list(file = "listy-zadan.html", num = "✎", title = "Listy zadań", sub = "zadania na ćwiczenia, z zaznaczaniem postępu"),
-  list(file = "quizy.html",       num = "✓", title = "Quizy do list", sub = "tryb nauki i tryb rzutnika")
+  list(file = "listy-zadan.html", num = "✎", title = "Listy zadań", sub = "zadania na ćwiczenia"),
+  list(file = "quizy.html",       num = "?", title = "Quizy do list", sub = "nauka i rzutnik")
 )
 practice_of <- function(course) {
   Filter(function(p) file.exists(file.path(repo_root, course, "cwiczenia", p$file)), practice_pages)
@@ -103,7 +103,6 @@ html[data-theme="dark"] body{background:#161412}
   --upwr-rule:#d9cfbc;--upwr-rule-soft:#ebe4d6;
   --upwr-accent:#6b1a2a;--upwr-accent-hover:#8a2535;--upwr-accent-tint:#f4e8ea;
   --upwr-gold:#8a6a1e;--upwr-gold-tint:#f5ecd8;
-  --upwr-sage:#4a8a6a;--upwr-sage-tint:#dee8de;
   --upwr-sans:\'Atkinson Hyperlegible\',-apple-system,sans-serif;
   --upwr-mono:\'JetBrains Mono\',ui-monospace,monospace;
   container-type:inline-size;
@@ -115,7 +114,6 @@ html[data-theme="dark"] .home{
   --upwr-rule:#4a4238;--upwr-rule-soft:#342f29;
   --upwr-accent:#e3a0ad;--upwr-accent-hover:#efbcc5;--upwr-accent-tint:#3f2028;
   --upwr-gold:#d6b15b;--upwr-gold-tint:#3a301c;
-  --upwr-sage:#82bf9c;--upwr-sage-tint:#1f3528;
 }
 .home a{color:inherit}
 .h-in{max-width:72rem;margin:0 auto;padding:0 clamp(18px,5cqi,56px)}
@@ -162,14 +160,14 @@ html[data-theme="dark"] .home{
 .h-off .h-t{color:var(--upwr-ink-subtle)}
 .h-off small{display:block;font-size:.8em}
 
-/* Ćwiczenia: listy zadań i quizy poza wykładami (kolor sprawdzania) */
-.h-practice{margin:18px 0 8px;padding:14px 16px;background:var(--upwr-sage-tint);border-left:4px solid var(--upwr-sage)}
-.h-practice-l{font:700 .66em var(--upwr-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--upwr-sage);margin:0 0 8px}
+/* Ćwiczenia: listy zadań i quizy poza wykładami (barwa kursu) */
+.h-practice{margin:18px 0 8px;padding:14px 16px;background:var(--ct);border-left:4px solid var(--c)}
+.h-practice-l{font:700 .66em var(--upwr-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:0 0 8px}
 .h-practice ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .h-practice a{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;align-items:center;gap:8px;min-height:44px;padding:6px 10px;background:var(--upwr-surface);border:1px solid var(--upwr-rule-soft);border-radius:6px;text-decoration:none;color:var(--upwr-ink)}
-.h-practice a:hover{border-color:var(--upwr-sage)}
-.h-practice a:hover .h-go{color:var(--upwr-sage)}
-.h-practice .h-n{color:var(--upwr-sage);font-size:1em}
+.h-practice a:hover{border-color:var(--c)}
+.h-practice a:hover .h-go{color:var(--c)}
+.h-practice .h-n{color:var(--c);font-size:1em}
 .h-practice small{display:block;font-size:.78em;color:var(--upwr-ink-subtle)}
 
 /* Jak korzystać */

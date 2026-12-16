@@ -429,9 +429,6 @@ ch5_ui <- list(
       współczynniki to estymatory z przedziałami ufności i testami, a założenia
       sprawdza się na wykresach. Następne wykłady wykorzystują te narzędzia
       do oceny jakości danych i całych analiz. Ćwiczenia w rozdziale 06 pozwalają
-      przećwiczyć samodzielną interpretację modelu."),
-
-    # Lista zadań i quizy do wykładu (poza wykładem, .LC_COURSE$practice).
-    lc_practice_link(10, quiz = FALSE)
+      przećwiczyć samodzielną interpretację modelu.")
   )
 )

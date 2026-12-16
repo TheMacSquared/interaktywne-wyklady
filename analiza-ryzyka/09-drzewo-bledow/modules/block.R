@@ -672,8 +672,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             c("Bramka OR", "Wystarczy jedno wejście", "dopełnienie: 1 − 0.95 · 0.92 = 0.126"),
             c("Powtórzony liść", "To jedno zdarzenie", "najpierw przekroje, potem mnożenie"),
             c("Kompletność", "Brakujący liść ma zero", "niekompletne drzewo zaniża ryzyko")))
-        ),
-        widget = lc_practice_link(10)
+        )
       ),
       list(id = "most", title = "Co dalej", text = "Masz komplet narzędzi: od definicji zdarzenia po drzewo błędów. Ostatni wykład połączy je w jedno studium — z teczki danych Bananpolu, przez karty obliczeniowe, do czterozdaniowej rekomendacji dla zarządu.")
     )

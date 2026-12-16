@@ -52,8 +52,7 @@ dozd_sciaga_widget <- tagList(
       ),
       narrow = "cards"
     )
-  ),
-  lc_practice_link(5)
+  )
 )
 
 dozd_block <- list(id = "dozd", title = "Ile prób do zdarzenia", chapters = list(

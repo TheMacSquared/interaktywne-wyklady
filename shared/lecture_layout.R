@@ -1004,29 +1004,6 @@ lc_chapter_next <- function(num, title, lead = NULL, target_id) {
 }
 
 # ============================================================================
-# lc_practice_link() — odsyłacz z wykładu do ćwiczeń: listy zadań kursu
-# (rozdział #tN, .LC_COURSE$practice$lists) i quizów do list. Listy i quizy nie są
-# rozdziałami wykładów; luźne zadania w tekście wykładu zostają na miejscu.
-#   lists — numery list zadań do tego wykładu, np. 4 albo 6:8
-#   quiz  — FALSE, gdy do tych list nie ma quizu
-# ============================================================================
-
-lc_practice_link <- function(lists, quiz = TRUE) {
-  practice <- .LC_COURSE$practice
-  stopifnot(!is.null(practice), is.numeric(lists), length(lists) >= 1)
-  label <- if (length(lists) == 1) paste("Lista zadań", lists)
-           else paste0("Listy zadań ", min(lists), "–", max(lists))
-  tags$div(
-    class = "lc-practice",
-    tags$div(class = "lc-practice-l", "Ćwiczenia do wykładu"),
-    tags$a(class = "lc-practice-link", href = paste0(practice$lists, "#t", lists[[1]]),
-           label, tags$span(`aria-hidden` = "true", " →")),
-    if (isTRUE(quiz)) tags$a(class = "lc-practice-link", href = practice$quizzes,
-                             "Quizy do list", tags$span(`aria-hidden` = "true", " →"))
-  )
-}
-
-# ============================================================================
 # .lc_palette_css() — generuje blok <style> z tokenami --upwr-* pobieranymi
 # z shared/palette.R. Wstrzykiwane w tags$head przez lecture_page() po includeCSS.
 # Jedno źródło prawdy dla wszystkich kolorów projektu (ggplot + CSS + inline).

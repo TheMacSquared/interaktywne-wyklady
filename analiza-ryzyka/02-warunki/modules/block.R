@@ -454,8 +454,7 @@ warunki_sciaga_widget <- tagList(
   lc_formula_box(
     withMathJax("$$P(A)=\\sum_i P(B_i)\\,P(A\\mid B_i)$$"),
     tags$p("Wzór (2.4). Wynik ogólny jest ważoną sumą rozłącznych dróg — wagi są udziałami trybów pracy.")
-  ),
-  lc_practice_link(2)
+  )
 )
 
 warunki_block <- list(

@@ -661,7 +661,6 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
       list(
         id = "sciaga", title = "Ściąga",
         bullets = c("Pytanie: jaka część wyników przekracza próg?", "Model: rozkład zmiennej ciągłej", "Założenia: stabilność, kształt ogona, jednostki", "Wynik: P(X>c) i naturalna częstość", "Interpretacja: oczekiwane przekroczenia w porównywalnych ekspozycjach"),
-        widget = lc_practice_link(7),
         decision = "Najpierw redukuj źródło ryzyka; podniesienie progu wymaga uzasadnienia konstrukcyjnego."
       ),
       list(id = "most", title = "Co dalej", text = "Następny wykład zastosuje ten sam język gęstości, pola i ogona do szczególnej zmiennej ciągłej: czasu do awarii elementu.")
