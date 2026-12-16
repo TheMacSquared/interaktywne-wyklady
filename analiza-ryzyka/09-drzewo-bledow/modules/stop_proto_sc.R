@@ -117,7 +117,7 @@ f9p2_top_svg <- function() f9p_svg(800, 120, "Kartka „Hala spłonęła” ze s
   f9p1_txt(125, 78, "(TOP)", 13, "f9p-subtle", 600),
   '<path class="f9p-line-on" d="M236,61 H318"/><path class="f9p-line-on" d="M324,61 l-11,-6 M324,61 l-11,6"/>')
 f9p2_frames <- list(
-  list(name = "Zdarzenie szczytowe", text = "Protokół po pożarze zaczyna się od skutku: hala spłonęła. Od takiego skutku zaczyna się też drzewo błędów. Skutek, dla którego budujemy drzewo, nazywamy zdarzeniem szczytowym (TOP). Żeby dało się go analizować i policzyć, trzeba go opisać dokładniej niż jednym zdaniem z protokołu."),
+  list(name = "Zdarzenie szczytowe", text = ""),
   list(name = "Cztery składniki", text = "Zdarzenie szczytowe opisujemy czterema składnikami. Każdy odpowiada na inne pytanie i żadnego nie można pominąć."),
   list(name = "Stan", text = "Stan opisuje skutek, którego chcemy uniknąć. Nazwa usterki („awaria”, „problem”) nie wystarcza, bo każdy dopisze do niej inne zdarzenia."),
   list(name = "Granice systemu", text = "Granice mówią, które elementy wchodzą do analizy. Przyczyna spoza granic nie trafia do drzewa, więc granicę trzeba wskazać jawnie."),
