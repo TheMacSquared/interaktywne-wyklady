@@ -82,7 +82,7 @@ f9p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Protokół po pożarz
 # P2 — CZTERY SKŁADNIKI ZDARZENIA SZCZYTOWEGO (przykład 9.1)
 # ============================================================================
 
-# Kadr 1 ma wszystkie składniki ukryte, kadry 2–5 odsłaniają po jednym z objaśnieniem, kadr 6 pokazuje naraz
+# Kadr 1 to zdarzenie szczytowe z protokołu, kadr 2 ma wszystkie składniki ukryte, kadry 3–6 odsłaniają po jednym z objaśnieniem, kadr 7 pokazuje naraz
 # wszystkie cztery na przykładzie „Awarii chłodni” (uwaga prowadzącego 2026-12-14:
 # najpierw pojęcia, sucho, przykład dopiero na końcu).
 f9p2_parts <- list(
@@ -109,7 +109,15 @@ f9p2_stage <- function(k) {
         else tags$span(class = "f9p2-text", "?"))
     }))))
 }
+# Kadr otwierający (prośba prowadzącego 2026-12-16): kartka „Hala spłonęła” z panelu
+# otwierającego rozdział, ze strzałką i podpisem „Zdarzenie szczytowe”.
+f9p2_top_svg <- function() f9p_svg(800, 120, "Kartka „Hala spłonęła” ze strzałką i podpisem: zdarzenie szczytowe.",
+  f9p1_card(330, 30, 300, "Hala spłonęła", "protokół nr 1, godz. 03:40", "f9p1-top"),
+  f9p1_txt(125, 56, "Zdarzenie szczytowe", 17, "f9p-bad", 700),
+  f9p1_txt(125, 78, "(TOP)", 13, "f9p-subtle", 600),
+  '<path class="f9p-line-on" d="M236,61 H318"/><path class="f9p-line-on" d="M324,61 l-11,-6 M324,61 l-11,6"/>')
 f9p2_frames <- list(
+  list(name = "Zdarzenie szczytowe", text = "Protokół po pożarze zaczyna się od skutku: hala spłonęła. Od takiego skutku zaczyna się też drzewo błędów. Skutek, dla którego budujemy drzewo, nazywamy zdarzeniem szczytowym (TOP). Żeby dało się go analizować i policzyć, trzeba go opisać dokładniej niż jednym zdaniem z protokołu."),
   list(name = "Cztery składniki", text = "Zdarzenie szczytowe opisujemy czterema składnikami. Każdy odpowiada na inne pytanie i żadnego nie można pominąć."),
   list(name = "Stan", text = "Stan opisuje skutek, którego chcemy uniknąć. Nazwa usterki („awaria”, „problem”) nie wystarcza, bo każdy dopisze do niej inne zdarzenia."),
   list(name = "Granice systemu", text = "Granice mówią, które elementy wchodzą do analizy. Przyczyna spoza granic nie trafia do drzewa, więc granicę trzeba wskazać jawnie."),
@@ -137,7 +145,8 @@ f9p2_css <- tags$style(HTML("
   .f9p2-slot.is-horyzont { --f9p2-c: var(--upwr-cat-szalwia); }
 "))
 f9p_2_ui <- tagList(f9p2_css,
-  f9p_frames_ui("P2", "pojęcie", "Cztery składniki zdarzenia szczytowego", f9p2_frames, function(i) f9p2_stage(i - 1)))
+  f9p_frames_ui("P2", "pojęcie", "Cztery składniki zdarzenia szczytowego", f9p2_frames,
+    function(i) if (i == 1) f9p2_top_svg() else f9p2_stage(i - 2)))
 
 # ============================================================================
 # P4B — SCENA „ŁAŃCUCH A ZAPAS”

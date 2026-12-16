@@ -93,7 +93,7 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
       ),
       list(
         id = "definicja", title = "Co musi zawierać zdarzenie szczytowe",
-        text = "Dobra definicja zdarzenia szczytowego ma cztery składniki. Panel odsłania je po kolei, a na końcu stosuje do propozycji kierownika logistyki: „Awaria chłodni”.",
+        text = "Dobra definicja zdarzenia szczytowego ma cztery składniki. Panel zaczyna od skutku z protokołu po pożarze, potem odsłania składniki po kolei, a na końcu stosuje do propozycji kierownika logistyki: „Awaria chłodni”.",
         body = list(
           # Kadry P2: cztery składniki definicji, przed definicją 9.1 i przykładem 9.1.
           f9p_get("f9p_2_ui"),
