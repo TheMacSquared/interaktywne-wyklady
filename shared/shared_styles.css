@@ -173,6 +173,33 @@ html, body {
   color: var(--upwr-ink-subtle);
 }
 
+/* Strona „Quizy i listy zadań” (kind = "practice" w course.R): zakładka oddzielona
+   od wykładów i wyróżniona kolorem sprawdzania (szałwia). */
+.lc-tab.lc-tab-practice {
+  margin-left: 8px;
+  border-left: 1px solid var(--upwr-rule-soft);
+  background: var(--upwr-sage-tint);
+  color: var(--upwr-ink-soft);
+  font-weight: 600;
+}
+.lc-tab.lc-tab-practice .lc-tab-num,
+.lc-tab.lc-tab-practice:not(.lc-tab-active) .lc-tab-num {
+  font-style: normal;
+  color: var(--upwr-sage);
+}
+.lc-tab.lc-tab-practice.lc-tab-active {
+  border-bottom-color: var(--upwr-sage);
+}
+.lc-tabs-menu-item.lc-tabs-menu-item-practice {
+  border-top: 1px solid var(--upwr-rule-soft);
+  background: var(--upwr-sage-tint);
+}
+.lc-tabs-menu-item-practice .lc-tab-num { font-style: normal; color: var(--upwr-sage); }
+
+/* Pasek boczny strony z quizami i listami zadań: znacznik w kolorze sprawdzania. */
+.lc-shell-practice .lc-nav-module-label { color: var(--upwr-sage); }
+.lc-shell-practice .lc-nav-module-title { border-bottom: 3px solid var(--upwr-sage); }
+
 .lc-tabs-scroll {
   width: 28px;
   border: none;
@@ -2457,6 +2484,10 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-next-t{display:block;font-weight:700;line-height:1.3;margin-top:.2em}
 .lc-next-num{font-family:var(--upwr-mono);color:var(--upwr-accent);margin-right:.4em}
 .lc-next-lead{display:block;font-size:.84em;line-height:1.45;color:var(--upwr-ink-subtle);margin-top:.2em}
+/* Odsyłacz z wykładu do jego quizu i listy zadań (lc_practice_link()). */
+.lc-next-practice{border-left-color:var(--upwr-sage)}
+.lc-next-practice .lc-next-l,.lc-next-practice:hover .lc-next-l{color:var(--upwr-sage)}
+.lc-next-practice:hover,.lc-next-practice:focus-visible{border-left-color:var(--upwr-sage)}
 
 /* --- Widget krokowy z paskiem kroków (handoff „Widget krokowy v2”) --- */
 .lc-stepper-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.9em 1.6em;margin-bottom:1.1em}
