@@ -163,3 +163,7 @@ Dalej w rozdziale: pytanie zarządu Bananpolu, mapa wykładu (osiem pytań →
 rozdziały 01–08 → narzędzia) i „Co już umiemy” (wykłady 01, 02, 08).
 Źródła P27: Report of Apollo 204 Review Board (NASA, 1967); C. Ericson,
 „Fault Tree Analysis – A History” (1999).
+
+Decyzja 16 grudnia 2026: P27 przyjęty, rozdział 00 zostaje. Przy okazji: stany
+elementów na obrazach (P1, P4B) podpisane „sprawny/niesprawny”, a P2 zaczyna się
+od kadru „Zdarzenie szczytowe” (kartka z protokołu, bez opisu).

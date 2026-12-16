@@ -24,7 +24,7 @@ testthat::test_that("wykład 09: prototypy punktów stop są wpięte i działaj�
   }, args = list(path = file.path(risk_root, "09-drzewo-bledow")), show = FALSE)
 
   # Stan po decyzjach z 2026-12-14: 18 przyjętych punktów stop (P6 w dwóch panelach), bez P5 i wariantów odrzuconych;
-  # P27 (historia w rozdziale 00) czeka na decyzję.
+  # P27 (historia w rozdziale 00) przyjęty 16.12.2026.
   expected <- c("P27", "P1", "P2", "P3", "P4B", "P6A", "P6B", "P7", "P8", "P9", "P10", "P11A",
     "P12", "P13", "P14", "P15", "P16A", "P17", "P18", "P19A", "P20", "P21", "P22", "P23", "P24", "P25", "P26")
   testthat::expect_equal(sort(res$protos), sort(expected))
