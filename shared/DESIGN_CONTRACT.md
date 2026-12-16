@@ -33,6 +33,15 @@ ui <- lecture_page(
 
 Nie używamy `bslib` do budowy strony. Jeżeli aplikacja potrzebuje zasobów w `<head>`, przekazuje je przez `header_extras`.
 
+### Quizy i listy zadań
+
+Reguła obowiązuje w obu kursach, w statystyce i w analizie ryzyka.
+
+- Wykład nie ma rozdziałów z quizem ani z ćwiczeniami, także jako części rozdziału podsumowującego.
+- Pojedyncze pytania i zadania w tekście wykładu zostają: głosowanie „Najpierw zdecyduj”, pytanie kontrolne, ćwiczenie przy widgecie.
+- Listy zadań i quizy do list są stronami kursu poza wykładami. Powstają w folderze przedmiotu (`przedmioty/<kurs>/listy/`), a do repozytorium trafiają gotowe pliki w niezmienionej postaci: `<kurs>/cwiczenia/listy-zadan.html` i `<kurs>/cwiczenia/quizy.html` (`scripts/sync_cwiczenia.sh`). Wersja dla prowadzącego zostaje poza repozytorium.
+- Prowadzą do nich zakładki „Listy zadań” i „Quizy do list” przypięte z prawej strony górnego paska (moduły z `kind = "practice"` w `<kurs>/R/course.R`) oraz blok „Ćwiczenia” w spisie wykładów (`scripts/build_index.R`). Wykład nie dodaje własnych odsyłaczy do list ani quizów.
+
 ## Komponenty Treści
 
 Kanoniczne komponenty:

@@ -37,6 +37,13 @@ Katalog `<kurs>/R/` zawiera tylko pliki własne kursu:
 - pliki przedmiotowe, np. `statystyka/R/ankieta.R`, `statystyka/R/glossary.R`,
   `analiza-ryzyka/R/risk_block.R`.
 
+Listy zadań i quizy kursu leżą obok wykładów, w `<kurs>/cwiczenia/`
+(`listy-zadan.html`, `quizy.html`): gotowe strony z folderu przedmiotu w
+niezmienionej postaci, kopiowane przez `scripts/sync_cwiczenia.sh`. Zakładki do
+nich to moduły z `kind = "practice"` i `href` do pliku w `course.R`;
+`scripts/build_index.R` kopiuje pliki do `dist/<kurs>/` i pokazuje je w spisie
+wykładów. Reguła: `DESIGN_CONTRACT.md`, „Quizy i listy zadań”.
+
 `app.R` wykładu ładuje najpierw `course.R`, potem pliki rdzenia:
 
 ```r
