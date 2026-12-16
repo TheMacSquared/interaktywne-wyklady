@@ -44,9 +44,9 @@ f9p1_svg <- function(step) {
     f9p1_txt(385, 18, "Ochrona", 13, "f9p-subtle", 600),
     f9p1_seg(30, hole_a), f9p1_seg(168, hole_b),
     f9p1_txt(412, 60, "Czujka dymu", 14, "f9p-ink", 700, "start"),
-    f9p1_txt(412, 78, if (hole_a) "milczy" else "sprawna", 12.5, if (hole_a) "f9p-bad" else "f9p-ok", 600, "start"),
+    f9p1_txt(412, 78, if (hole_a) "niesprawna" else "sprawna", 12.5, if (hole_a) "f9p-bad" else "f9p-ok", 600, "start"),
     f9p1_txt(412, 262, "Zawór instalacji", 14, "f9p-ink", 700, "start"),
-    f9p1_txt(412, 280, if (hole_b) "zamknięty" else "otwarty", 12.5, if (hole_b) "f9p-bad" else "f9p-ok", 600, "start"),
+    f9p1_txt(412, 280, if (hole_b) "niesprawny" else "sprawny", 12.5, if (hole_b) "f9p-bad" else "f9p-ok", 600, "start"),
     f9p1_card(30, 130, 170, if (fire) "Zapłon" else "Brak zapłonu", if (fire) "przy ładowarce wózków" else "spokojna noc", if (fire) "f9p1-top" else "f9p-paper", dim = !fire),
     f9p1_card(600, 130, 180, if (burn) "Hala spłonęła" else "Hala stoi", c("ogień zatrzymany", "protokół nr 1", "protokół nr 2", "nie było czego zatrzymywać", "protokoły nr 1 i nr 2")[step], if (burn) "f9p1-top" else "f9p1-safe"),
     if (step == 1) '<path class="f9p-line-on" d="M200,161 H360"/><path class="f9p-line-on" d="M364,147 V175"/>',
@@ -149,10 +149,10 @@ f9p4_ui <- function(num, title, worlds, hint) {
 }
 f9p_4b_ui <- f9p4_ui("P4B", "Bramka OR i bramka AND w dwóch instalacjach", hint = "Kliknij element, żeby go zepsuć albo naprawić. Cztery etykiety pod schematem to cztery układy usterek: bez usterek, zepsuty pierwszy element, zepsuty drugi, oba naraz; czerwone kończą się pożarem.", worlds = list(
   list(title = "Łańcuch: detekcja uruchamia tłumienie", type = "chain", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
-    parts = list(list(name = "Detekcja", ok = "wykrywa", bad = "milczy"), list(name = "Tłumienie", ok = "gasi", bad = "nie rusza")),
+    parts = list(list(name = "Detekcja", ok = "sprawna", bad = "niesprawna"), list(name = "Tłumienie", ok = "sprawne", bad = "niesprawne")),
     ok = "Sygnał dociera, instalacja gasi ogień.", bad = "Łańcuch przerwany. Ogień wymyka się spod kontroli.", count = "Pożar"),
   list(title = "Dwie samodzielne instalacje", type = "par", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
-    parts = list(list(name = "Instalacja A", ok = "gasi", bad = "zawodzi"), list(name = "Instalacja B", ok = "gasi", bad = "zawodzi")),
+    parts = list(list(name = "Instalacja A", ok = "sprawna", bad = "niesprawna"), list(name = "Instalacja B", ok = "sprawna", bad = "niesprawna")),
     ok = "Co najmniej jedna instalacja gasi ogień.", bad = "Zawiodły obie. Ogień wymyka się spod kontroli.", count = "Pożar")
 ))
 
