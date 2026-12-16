@@ -44,9 +44,9 @@ f9p1_svg <- function(step) {
     f9p1_txt(385, 18, "Ochrona", 13, "f9p-subtle", 600),
     f9p1_seg(30, hole_a), f9p1_seg(168, hole_b),
     f9p1_txt(412, 60, "Czujka dymu", 14, "f9p-ink", 700, "start"),
-    f9p1_txt(412, 78, if (hole_a) "milczy" else "sprawna", 12.5, if (hole_a) "f9p-bad" else "f9p-ok", 600, "start"),
+    f9p1_txt(412, 78, if (hole_a) "niesprawna" else "sprawna", 12.5, if (hole_a) "f9p-bad" else "f9p-ok", 600, "start"),
     f9p1_txt(412, 262, "Zawór instalacji", 14, "f9p-ink", 700, "start"),
-    f9p1_txt(412, 280, if (hole_b) "zamknięty" else "otwarty", 12.5, if (hole_b) "f9p-bad" else "f9p-ok", 600, "start"),
+    f9p1_txt(412, 280, if (hole_b) "niesprawny" else "sprawny", 12.5, if (hole_b) "f9p-bad" else "f9p-ok", 600, "start"),
     f9p1_card(30, 130, 170, if (fire) "Zapłon" else "Brak zapłonu", if (fire) "przy ładowarce wózków" else "spokojna noc", if (fire) "f9p1-top" else "f9p-paper", dim = !fire),
     f9p1_card(600, 130, 180, if (burn) "Hala spłonęła" else "Hala stoi", c("ogień zatrzymany", "protokół nr 1", "protokół nr 2", "nie było czego zatrzymywać", "protokoły nr 1 i nr 2")[step], if (burn) "f9p1-top" else "f9p1-safe"),
     if (step == 1) '<path class="f9p-line-on" d="M200,161 H360"/><path class="f9p-line-on" d="M364,147 V175"/>',
@@ -82,7 +82,7 @@ f9p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Protokół po pożarz
 # P2 — CZTERY SKŁADNIKI ZDARZENIA SZCZYTOWEGO (przykład 9.1)
 # ============================================================================
 
-# Kadr 1 ma wszystkie składniki ukryte, kadry 2–5 odsłaniają po jednym z objaśnieniem, kadr 6 pokazuje naraz
+# Kadr 1 to zdarzenie szczytowe z protokołu, kadr 2 ma wszystkie składniki ukryte, kadry 3–6 odsłaniają po jednym z objaśnieniem, kadr 7 pokazuje naraz
 # wszystkie cztery na przykładzie „Awarii chłodni” (uwaga prowadzącego 2026-12-14:
 # najpierw pojęcia, sucho, przykład dopiero na końcu).
 f9p2_parts <- list(
@@ -109,7 +109,15 @@ f9p2_stage <- function(k) {
         else tags$span(class = "f9p2-text", "?"))
     }))))
 }
+# Kadr otwierający (prośba prowadzącego 2026-12-16): kartka „Hala spłonęła” z panelu
+# otwierającego rozdział, ze strzałką i podpisem „Zdarzenie szczytowe”.
+f9p2_top_svg <- function() f9p_svg(800, 120, "Kartka „Hala spłonęła” ze strzałką i podpisem: zdarzenie szczytowe.",
+  f9p1_card(330, 30, 300, "Hala spłonęła", "protokół nr 1, godz. 03:40", "f9p1-top"),
+  f9p1_txt(125, 56, "Zdarzenie szczytowe", 17, "f9p-bad", 700),
+  f9p1_txt(125, 78, "(TOP)", 13, "f9p-subtle", 600),
+  '<path class="f9p-line-on" d="M236,61 H318"/><path class="f9p-line-on" d="M324,61 l-11,-6 M324,61 l-11,6"/>')
 f9p2_frames <- list(
+  list(name = "Zdarzenie szczytowe", text = ""),
   list(name = "Cztery składniki", text = "Zdarzenie szczytowe opisujemy czterema składnikami. Każdy odpowiada na inne pytanie i żadnego nie można pominąć."),
   list(name = "Stan", text = "Stan opisuje skutek, którego chcemy uniknąć. Nazwa usterki („awaria”, „problem”) nie wystarcza, bo każdy dopisze do niej inne zdarzenia."),
   list(name = "Granice systemu", text = "Granice mówią, które elementy wchodzą do analizy. Przyczyna spoza granic nie trafia do drzewa, więc granicę trzeba wskazać jawnie."),
@@ -137,7 +145,8 @@ f9p2_css <- tags$style(HTML("
   .f9p2-slot.is-horyzont { --f9p2-c: var(--upwr-cat-szalwia); }
 "))
 f9p_2_ui <- tagList(f9p2_css,
-  f9p_frames_ui("P2", "pojęcie", "Cztery składniki zdarzenia szczytowego", f9p2_frames, function(i) f9p2_stage(i - 1)))
+  f9p_frames_ui("P2", "pojęcie", "Cztery składniki zdarzenia szczytowego", f9p2_frames,
+    function(i) if (i == 1) f9p2_top_svg() else f9p2_stage(i - 2)))
 
 # ============================================================================
 # P4B — SCENA „ŁAŃCUCH A ZAPAS”
@@ -149,10 +158,10 @@ f9p4_ui <- function(num, title, worlds, hint) {
 }
 f9p_4b_ui <- f9p4_ui("P4B", "Bramka OR i bramka AND w dwóch instalacjach", hint = "Kliknij element, żeby go zepsuć albo naprawić. Cztery etykiety pod schematem to cztery układy usterek: bez usterek, zepsuty pierwszy element, zepsuty drugi, oba naraz; czerwone kończą się pożarem.", worlds = list(
   list(title = "Łańcuch: detekcja uruchamia tłumienie", type = "chain", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
-    parts = list(list(name = "Detekcja", ok = "wykrywa", bad = "milczy"), list(name = "Tłumienie", ok = "gasi", bad = "nie rusza")),
+    parts = list(list(name = "Detekcja", ok = "sprawna", bad = "niesprawna"), list(name = "Tłumienie", ok = "sprawne", bad = "niesprawne")),
     ok = "Sygnał dociera, instalacja gasi ogień.", bad = "Łańcuch przerwany. Ogień wymyka się spod kontroli.", count = "Pożar"),
   list(title = "Dwie samodzielne instalacje", type = "par", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
-    parts = list(list(name = "Instalacja A", ok = "gasi", bad = "zawodzi"), list(name = "Instalacja B", ok = "gasi", bad = "zawodzi")),
+    parts = list(list(name = "Instalacja A", ok = "sprawna", bad = "niesprawna"), list(name = "Instalacja B", ok = "sprawna", bad = "niesprawna")),
     ok = "Co najmniej jedna instalacja gasi ogień.", bad = "Zawiodły obie. Ogień wymyka się spod kontroli.", count = "Pożar")
 ))
 

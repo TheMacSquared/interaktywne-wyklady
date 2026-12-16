@@ -31,7 +31,7 @@ f9p_top <- risk_fta_top(f9p_pi, f9p_d, f9p_s)  # 0.00063
 # Punkty stop przyjęte (KOLEJKA-ZATWIERDZANIA.md, „Decyzje”). Odrzucone warianty
 # (P4A, P5, P11B, P16B, P19B) są usunięte z plików grup.
 f9p_accepted <- c("P1", "P2", "P3", "P4B", "P6A", "P6B", "P7", "P8", "P9", "P10",
-  "P11A", "P12", "P13", "P14", "P15", "P16A", "P17", "P18", "P19A", "P20", "P21", "P22", "P23", "P24", "P25", "P26")
+  "P11A", "P12", "P13", "P14", "P15", "P16A", "P17", "P18", "P19A", "P20", "P21", "P22", "P23", "P24", "P25", "P26", "P27")
 
 f9p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = !(num %in% f9p_accepted)) {
   body <- tags$div(`data-proto` = num, ...)
@@ -206,7 +206,7 @@ f9p_frames_ui <- function(num, kind, title, frames, svg, body = f9p_frame_body, 
 # Treść kadru: opis i (gdy jest) odczyt.
 f9p_frame_body <- function(f) {
   # Indeksy dolne (R_sys → R<sub>sys</sub>): treść kadru trafia do config jako gotowy HTML.
-  tagList(tags$p(class = "f9p-caption", risk_subscripts(f$text)),
+  tagList(if (nzchar(f$text)) tags$p(class = "f9p-caption", risk_subscripts(f$text)),
     if (!is.null(f$read) && !(is.character(f$read) && !nzchar(f$read))) tags$p(class = "f9p-read", risk_subscripts(f$read)))
 }
 
