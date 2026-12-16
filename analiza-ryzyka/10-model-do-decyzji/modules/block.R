@@ -1,66 +1,5 @@
 # Blok 10: Od modelu do decyzji -----------------------------------------
 
-integracja_quiz <- list(questions = list(
-  list(question = "Czy roczna awaria choć raz oznacza brak gotowości podczas zapotrzebowania?", choices = c("Nie, urządzenie mogło zostać naprawione" = "no", "Tak, to ten sam horyzont" = "yes", "Tak, gdy p jest małe" = "rare"), correct = "no", explanation = "Stan podczas zapotrzebowania i awaria w dowolnym momencie roku to różne zdarzenia."),
-  list(question = "Która liczba z karty detekcji trafia do FTA jako przeoczenie?",
-    choices = c("P(I | alarm)" = "a", "FPR" = "b", "1-czułość" = "c"), correct = "c",
-    explanation = "Przeoczenie to brak alarmu przy zapotrzebowaniu; posterior odpowiada na inne pytanie."),
-  list(question = "Zmienia się wymagany czas pracy. Co należy przeliczyć w karcie systemu?",
-    choices = c("Tylko prawdopodobieństwo inicjacji" = "a", "R(t) wszystkich elementów" = "b", "Tylko etykietę czasu" = "c"), correct = "b",
-    explanation = "Elementy muszą mieć wspólny czas; tu R zasilania i sterownika przeliczamy modelem wykładniczym."),
-  list(question = "Co odróżnia R(3000) od R(1000)³ dla Weibulla?",
-    choices = c("Ciągłe starzenie od trzech okresów pracy nowych urządzeń" = "a", "Tylko zaokrąglenie" = "b", "Nic, zawsze są równe" = "c"), correct = "a",
-    explanation = "Potęgowanie identycznego R zakłada identyczny stan początkowy kolejnych okresów pracy, np. odnowę."),
-  list(question = "Najlepsze działanie w budżecie przekracza limit w ostrożnym scenariuszu. Co raportujemy?",
-    choices = c("Zatwierdzamy, bo jest najlepsze" = "a", "Ukrywamy ostrożny scenariusz" = "b", "Kryterium nie jest spełnione; potrzebny inny projekt lub zakres" = "c"), correct = "c",
-    explanation = "Ranking i spełnienie kryterium to odrębne sprawdzenia; potrzebne jest jawne ryzyko po działaniu.")
-))
-integracja_exercises <- list(
-  list(
-    task = "Bananpol: dla okresu pracy 1000 h, p inicjacji 0.005, czułości 0.95, R zasilania 0.98 i sterownika 0.95 policz P(TOP) dla obu modeli wentylatora. Wyjaśnij, które parametry są warunkowe.",
-    answer = c(
-      "Model wykładniczy: R_A = R_B = e^(-1000/1500) ≈ 0.513; gałąź równoległa 1 - 0.487² ≈ 0.763; R_sys = 0.98 · 0.95 · 0.763 ≈ 0.711. Ze wzoru (10.8): P(TOP) = 0.005 · [1 - 0.95 · 0.711] ≈ 0.005 · 0.325 ≈ 0.00162, czyli około 16 na 10 000 okresów pracy.",
-      "Weibull β = 2, η = 1693 h: R_A = e^(-(1000/1693)²) ≈ 0.705; gałąź równoległa ≈ 0.913; R_sys ≈ 0.850; P(TOP) = 0.005 · [1 - 0.95 · 0.850] ≈ 0.00096, czyli około 10 na 10 000 okresów pracy.",
-      "Warunkowe są P(D | I) = 0.05 i P(S | I) = 1 - R_sys: opisują zachowanie barier tylko w okresach pracy, w których zapotrzebowanie wystąpiło. Bezwarunkowe jest P(I) = 0.005 — udział okresów pracy z zapotrzebowaniem."
-    )
-  ),
-  list(
-    task = "Czas: porównaj R(3000), R(1000)³ i R(500)⁶ dla Weibulla β=2, η=1693 h. Nazwij różne polityki odnowy; sprawdź, czy podział czasu bez wymiany może zmienić wynik.",
-    answer = c(
-      "R(3000) ≈ 0.043 — jeden wentylator bez wymiany przez 3000 h. R(1000)³ ≈ 0.351 — wymiana na nowy co 1000 h. R(500)⁶ ≈ 0.593 — wymiana co 500 h. Każda liczba opisuje inną politykę odnowy (Definicja 10.3), a nie inny zapis tego samego zdarzenia.",
-      "Podział czasu bez wymiany niczego nie zmienia: ze wzoru (10.5) R(500) · R(1000 | 500) · … · R(3000 | 2500) = R(3000), bo iloczyn prawdopodobieństw warunkowych się skraca. Zysk daje dopiero odnowa, a przy modelu wykładniczym nawet ona nic nie daje (0.135 we wszystkich trzech wariantach), bo brak pamięci oznacza, że wymiana nie odmładza."
-    )
-  ),
-  list(
-    task = "Decyzja: przy budżecie 2 i demonstracyjnym limicie P(TOP)=0.002 porównaj dopuszczalne działania w trzech scenariuszach. Sprawdź wynik po działaniu; jeśli żadne nie spełnia kryterium, nie deklaruj akceptowalności.",
-    answer = c(
-      "W budżecie 2 mieszczą się lepszy czujnik (koszt 2) i ograniczenie źródła ciepła (koszt 1). Dla modelu wykładniczego, okresu pracy 1000 h i u = 0.2: czujnik daje 0.00092 / 0.00154 / 0.00230 (optymistyczny / bazowy / ostrożny), ograniczenie źródła ciepła 0.00040 / 0.00081 / 0.00144.",
-      "Czujnik przekracza limit 0.002 w scenariuszu ostrożnym, więc nie spełnia kryterium. Ograniczenie źródła ciepła mieści się w limicie we wszystkich trzech scenariuszach i jest najlepsze w każdym z nich — rekomendacja jest odporna w badanym zakresie. Dla Weibulla oba działania spełniają limit (najgorszy wynik czujnika ≈ 0.00131), ale ranking jest ten sam."
-    )
-  ),
-  list(
-    task = "Transfer: zbuduj scenariusz dla innego systemu, wskaż człowieka, procedurę, barierę techniczną i możliwy skutek. Oddaj rekomendację z ryzykiem po działaniu, właścicielem i terminem kontroli.",
-    answer = c(
-      "Odpowiedź jest otwarta; oceniamy kompletność łańcucha. Przykład: rozładunek chemikaliów. Zdarzenie inicjujące — rozszczelnienie złącza węża; bariera techniczna — zawór odcinający z czujnikiem ciśnienia; procedura — kontrola złącza przed rozładunkiem; człowiek — operator, który musi zareagować na alarm w ciągu minuty; skutek — wyciek do kanalizacji deszczowej.",
-      "Notatka powinna mieć strukturę z Przykładu 10.12: kontrakt zdarzeń i jednostkę (jeden rozładunek), P(TOP) przed i po działaniu w kilku scenariuszach, koszt, jawne kryterium, założenia (np. niezależność reakcji operatora od awarii czujnika) oraz właściciela i termin kontroli skuteczności."
-    )
-  ),
-  list(
-    task = "Horyzont roczny: Bananpol wykonuje trzy okresy pracy po 1000 h rocznie, a przed każdym okresem pracy elementy układu są odnawiane. Dla modelu wykładniczego policz roczne prawdopodobieństwo co najmniej jednej utraty ochrony oraz wielkość 1 - R_sys³. Wyjaśnij, dlaczego różnią się ponad stukrotnie.",
-    answer = c(
-      "Ze wzoru (10.9): P_rok = 1 - (1 - 0.00162)³ ≈ 0.0049, prawie dokładnie 3 · P(TOP), bo P(TOP) jest małe.",
-      "1 - R_sys³ = 1 - 0.711³ ≈ 0.641 to prawdopodobieństwo, że układ chłodzenia zawiódłby w co najmniej jednym z trzech okresów pracy, gdyby w każdym musiał pracować. To miara niezawodności układu, przydatna np. do planowania części zamiennych, ale nie ryzyko utraty ochrony: układ jest potrzebny tylko w okresach pracy z zapotrzebowaniem, a te zdarzają się rzadko — co najmniej jedno zapotrzebowanie w roku ma prawdopodobieństwo 1 - 0.995³ ≈ 0.015."
-    )
-  ),
-  list(
-    task = "Odporność: ustaw model Weibulla, budżet 3 i zakres u = 0.5. Które działanie wygrywa w każdym scenariuszu? Wyjaśnij mechanizm ewentualnej zmiany rankingu.",
-    answer = c(
-      "W scenariuszach optymistycznym i bazowym wygrywa ograniczenie źródła ciepła, w ostrożnym — dodatkowy wentylator (≈ 0.00169 wobec ≈ 0.00173).",
-      "Przy m = 1.5 skuteczność ograniczenia źródła ciepła spada do 0.5 · (2 - 1.5) = 0.25, więc redukuje ono ryzyko tylko o jedną czwartą. Redundancja nie ma w modelu parametru skuteczności — trzecia gałąź jest z założenia niezależna i w pełni sprawna. Zmiana rankingu wynika więc z tego, które założenie osłabiono, i powinna trafić do notatki jako warunek rekomendacji."
-    )
-  )
-)
-
 integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chapters = list(
   list(
     id = "teczka", title = "Teczka przypadku i kontrakt zdarzeń",
@@ -615,7 +554,7 @@ integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chap
             c("Rekomendujemy X bez zastrzeżeń, bo scenariusz bazowy jest najbardziej prawdopodobny" = "base", "Rekomendacja X zależy od założenia, które osłabia scenariusz ostrożny; wskazujemy, jak je sprawdzić" = "conditional", "Pomijamy scenariusz ostrożny jako skrajny" = "drop"),
             correct = "conditional",
             explanation = "Scenariusze nie mają przypisanych prawdopodobieństw, więc nie wolno uznać bazowego za rozstrzygający. Zmiana rankingu wskazuje założenie, które trzeba zweryfikować przed wdrożeniem.",
-            hints = c(base = "Czy scenariuszom przypisano prawdopodobieństwa?", drop = "Pominięcie niewygodnego scenariusza to dokładnie to, przed czym ostrzega pytanie 5 quizu.")
+            hints = c(base = "Czy scenariuszom przypisano prawdopodobieństwa?", drop = "Pominięcie niewygodnego scenariusza zaniża ryzyko i podważa całą notatkę.")
           )
         ),
         takeaway = "Scenariusze są jawnym eksperymentem na założeniach, a nie przedziałem ufności ani dowodem odporności na wszystkie możliwe błędy modelu."
@@ -700,7 +639,7 @@ integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chap
         id = "obrona", title = "Ściąga i obrona rekomendacji",
         text = "Zespół objaśnia każdy liść i każdą bramkę. Recenzent pyta o brakujący scenariusz, błąd człowieka, zależność i źródło skuteczności działania. Na koniec trzeba nazwać ryzyko pozostałe po interwencji oraz to, czego model nie obejmuje.",
         bullets = c("Definicje i warunki poprzedzają rachunek", "Model czasu życia zasila system dla tego samego t", "Nie utożsamiamy posterioru z przeoczeniem ani awaryjności z brakiem gotowości", "Porównujemy opcje w każdym scenariuszu i w budżecie", "Notatka zawiera kryterium, ryzyko po działaniu, właściciela i termin przeglądu"),
-        widget = risk_assessment_ui("i10", integracja_quiz, integracja_exercises)
+        widget = lc_practice_link(11)
       )
     )
   )

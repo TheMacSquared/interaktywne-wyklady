@@ -1,66 +1,5 @@
 # Blok 07: Czas życia elementu ------------------------------------------
 
-zycie_quiz <- list(questions = list(
-  list(question = "Co oznacza stały hazard rozkładu wykładniczego?", choices = c("Chwilowe tempo awarii nie zależy od wieku działającego elementu" = "constant", "Każdy element żyje dokładnie tyle samo" = "same", "Ryzyko awarii zawsze rośnie" = "grow"), correct = "constant", explanation = "Brak pamięci dotyczy warunkowego ryzyka dalszego życia, nie identycznych czasów awarii."),
-  list(question = "MTTF=1500 h w modelu wykładniczym. Ile wynosi R(1000)?",
-    choices = c("Około 0.667" = "a", "1500" = "b", "Około 0.513" = "c"), correct = "c",
-    explanation = "R(1000)=exp(-1000/1500)."),
-  list(question = "Element działa na końcu obserwacji po 1200 h. Co zapisujemy?",
-    choices = c("Usuwamy element z danych" = "a", "Czas 1200 h i znacznik cenzorowania" = "b", "Awarię dokładnie po 1200 h" = "c"), correct = "b",
-    explanation = "Wiemy, że T>1200 h; nie znamy dokładnego czasu przyszłej awarii."),
-  list(question = "Hazard wynosi 0.002 na godzinę. Co przybliża 0.002×0.1?",
-    choices = c("Szansę awarii w najbliższej 0.1 h wśród działających" = "a", "Szansę awarii od uruchomienia do teraz" = "b", "Niezawodność 0.1 h każdego modelu" = "c"), correct = "a",
-    explanation = "Dla małego Δt hazard razy Δt przybliża warunkowe prawdopodobieństwo zdarzenia."),
-  list(question = "Co opisuje czas do trzeciego zdarzenia jednorodnego procesu Poissona?",
-    choices = c("Zawsze Weibull z β=3" = "a", "Rozkład dwumianowy" = "b", "Erlang, czyli gamma z α = 3" = "c"), correct = "c",
-    explanation = "Sumujemy trzy niezależne wykładnicze czasy o tej samej intensywności.")
-))
-zycie_exercises <- list(
-  list(
-    task = "Bananpol: dla MTTF=1500 h policz R(1000) w modelu wykładniczym.",
-    answer = c(
-      "Ze wzoru (7.8): λ = 1/MTTF = 1/1500 na godzinę, więc R(1000) = e^(-1000/1500) = e^(-0.667) ≈ 0.513.",
-      "Mimo że średni czas życia wynosi 1500 h, około 49% wentylatorów zawiedzie przed upływem 1000 h. W modelu wykładniczym przed upływem samego MTTF psuje się 1 - e⁻¹ ≈ 63% egzemplarzy."
-    )
-  ),
-  list(
-    task = "Diagnostyka: wskaż, dlaczego widoczne tylko zakończone awarie zaniżają oszacowany czas życia.",
-    answer = c(
-      "Do zbioru zakończonych awarii trafiają wyłącznie czasy krótsze od długości badania — długie życia są z konstrukcji ucięte. Średnia z takiego zbioru jest średnią warunkową E(T | T ≤ c), a ta zawsze leży poniżej E(T).",
-      "W danych z rozdziału o cenzorowaniu po 1200 h naiwna średnia wynosi 612.5 h, podczas gdy średnia wszystkich ośmiu czasów to 1368.75 h. Egzemplarze działające wnoszą informację T > 1200 h; wzór (7.2) wlicza ich czas pracy do mianownika łącznego czasu obserwacji."
-    )
-  ),
-  list(
-    task = "Transfer: wybierz sensowny kształt Weibulla dla elementu zużywającego się i uzasadnij znak zmiany hazardu.",
-    answer = c(
-      "Zużycie oznacza hazard rosnący, więc β > 1 — typowo od około 2 do 4 dla łożysk, pasków czy uszczelek. Ze wzoru (7.13) hazard jest proporcjonalny do t^(β-1); dodatni wykładnik β - 1 sprawia, że h(t) rośnie z wiekiem.",
-      "Przy β = 2 hazard rośnie liniowo: dwa razy starszy element ma dwa razy większe chwilowe tempo awarii. Wybór β jest hipotezą o mechanizmie, którą trzeba potwierdzić danymi i rozmową z utrzymaniem ruchu."
-    )
-  ),
-  list(
-    task = tagList(
-      "Plan wymiany: wentylator ma rozkład Weibulla z β = 2 i η = 1693 h.",
-      risk_parts(
-        "Po ilu godzinach niezawodność spada do 0.80?",
-        "Wentylator przepracował już 800 h bez awarii. Jakie jest prawdopodobieństwo, że przetrwa kolejne 300 h? Porównaj z nowym wentylatorem."
-      )
-    ),
-    answer = list(
-      risk_parts(
-        "Ze wzoru (7.16): t = 1693 · (-ln 0.80)^(1/2) = 1693 · √0.2231 ≈ 1693 · 0.472 ≈ 800 h.",
-        "Ze wzoru (7.17): R(1100)/R(800) = exp[-(1100/1693)² + (800/1693)²] ≈ 0.820. Nowy wentylator przetrwa 300 h z prawdopodobieństwem R(300) = exp[-(300/1693)²] ≈ 0.969. Przy hazardzie rosnącym wiek ma znaczenie: używany egzemplarz jest wyraźnie bardziej ryzykowny."
-      )
-    )
-  ),
-  list(
-    task = "Cenzorowanie w liczbach: badano 10 wentylatorów przez 1000 h. Trzy zawiodły po 200, 500 i 900 h, siedem działało do końca badania. Oszacuj MTTF wzorem (7.2) przy założeniu modelu wykładniczego i porównaj z naiwną średnią z samych awarii.",
-    answer = c(
-      "Łączny czas obserwacji: 200 + 500 + 900 + 7 · 1000 = 8600 h. Liczba awarii: d = 3. Oszacowanie: MTTF ≈ 8600/3 ≈ 2867 h.",
-      "Naiwna średnia z trzech awarii: (200 + 500 + 900)/3 ≈ 533 h — ponad pięciokrotnie mniej. Przy zaledwie trzech awariach oszacowanie jest bardzo niepewne i zależy od założenia stałego hazardu, ale nie jest systematycznie zaniżone przez pominięcie działających egzemplarzy."
-    )
-  )
-)
-
 # Bloki tekstu wykładu na wspólnych komponentach (lc_note, lc_h3).
 zycie_reading <- function(text) {
   labels <- c("Odczyt eksperymentu", "Interpretacja")
@@ -895,11 +834,10 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
     decision = "Podaj model, wymagany czas pracy i prawdopodobieństwo dotrwania. Przegląd sam nie odnawia elementu: trzeba określić, co wykrywa i czy prowadzi do wymiany lub naprawy. MTTF samo nie wyznacza harmonogramu."
   ),
   list(
-    id = "sciaga", title = "Ściąga i sprawdzenie",
+    id = "sciaga", title = "Podsumowanie i ściąga",
     lead = "Najpierw mechanizm, potem termin. Czas → cenzorowanie → R(t) i h(t) → mechanizm → plan; interpretuj funkcje czasu życia; jedyną estymacją w wykładzie jest λ̂ z danych cenzorowanych (7.2).",
     intro = c(
-      "Zanim przejdziesz do quizu, sprawdź, czy umiesz odpowiedzieć na pięć pytań poniżej dla dowolnego elementu ze swojego otoczenia — od baterii w laptopie po pasek rozrządu. To one, a nie wzory, są szkieletem analizy czasu życia.",
-      "Quiz pyta o interpretacje — zwłaszcza o to, co naprawdę znaczy stały hazard — a ćwiczenia prowadzą od rachunku R(t) przez diagnozę cenzorowania po dobór kształtu Weibulla do mechanizmu."
+      "Sprawdź, czy umiesz odpowiedzieć na pięć pytań poniżej dla dowolnego elementu ze swojego otoczenia — od baterii w laptopie po pasek rozrządu. To one, a nie wzory, są szkieletem analizy czasu życia."
     ),
     sections = list(
       list(
@@ -933,7 +871,7 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
         ),
         pitfall = "Hazard nie jest prawdopodobieństwem ani gęstością: ma jednostkę „na godzinę”, może być większy od 1, a mało awarii w okolicy 3000 h nie znaczy, że stare egzemplarze są bezpieczne. Malejący hazard całej partii też nie dowodzi, że egzemplarze się poprawiają: wystarczy, że wadliwe sztuki odpadają pierwsze."
       ),
-      list(id = "lista", title = "Pięć pytań", bullets = c("Co rozpoczyna i kończy czas życia?", "Jaki jest wspólny czas pracy?", "Czy obserwacje działające są cenzorowane?", "Czy hazard jest stały, rośnie czy maleje?", "Jak wynik zmienia decyzję utrzymaniową?"), widget = risk_assessment_ui("c7", zycie_quiz, zycie_exercises)),
+      list(id = "lista", title = "Pięć pytań", bullets = c("Co rozpoczyna i kończy czas życia?", "Jaki jest wspólny czas pracy?", "Czy obserwacje działające są cenzorowane?", "Czy hazard jest stały, rośnie czy maleje?", "Jak wynik zmienia decyzję utrzymaniową?"), widget = lc_practice_link(8)),
       list(id = "most", title = "Co dalej", text = "Dotąd badaliśmy pojedynczy element. W następnym wykładzie połączymy funkcje niezawodności R_i(t) kilku elementów w niezawodność całego systemu — i okaże się, że wynik zależy nie tylko od elementów, ale i od architektury.")
     )
   )

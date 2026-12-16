@@ -59,6 +59,8 @@
 # scripts/build_static.R (lista w options(lc.static.lectures)); wykład jeszcze
 # niezbudowany zostaje placeholderem z course.R.
 .lc_module_link <- function(m, is_active) {
+  # Listy zadań i quizy (kind = "practice") to gotowe pliki obok wykładów.
+  if (identical(m$kind, "practice")) return(m$href)
   hits <- vapply(.LC_LECTURE_MODULE, identical, logical(1), m$slug)
   href <- if (any(hits) && !is_active) .lc_static_href(names(.LC_LECTURE_MODULE)[hits][[1]])
   if (is.null(href)) m$href else href
@@ -89,12 +91,21 @@ module_tabs <- function(current_slug = NULL, chapters_toggle = NULL) {
     )
   )
 
-  tabs <- lapply(.LC_MODULES, function(m) {
+  # Listy zadań i quizy (kind = "practice") stoją poza przewijanym paskiem
+  # wykładów, przypięte z prawej, więc są zawsze widoczne.
+  is_practice <- vapply(.LC_MODULES, function(m) identical(m$kind, "practice"), logical(1))
+  practice_links <- lapply(.LC_MODULES[is_practice], function(m) {
+    tags$a(class = "lc-tab lc-tab-practice", href = m$href, title = m$title,
+           tags$span(class = "lc-tab-num", m$num),
+           tags$span(class = "lc-tab-title-full", m$title),
+           tags$span(class = "lc-tab-title-short", m$short))
+  })
+
+  tabs <- lapply(.LC_MODULES[!is_practice], function(m) {
     is_active <- !is.null(current_slug) && identical(m$slug, current_slug)
     href <- .lc_module_link(m, is_active)
     tags$a(
-      class = paste("lc-tab", if (is_active) "lc-tab-active",
-                    if (identical(m$kind, "practice")) "lc-tab-practice"),
+      class = paste("lc-tab", if (is_active) "lc-tab-active"),
       href  = href,
       title = m$title,
       tags$span(class = "lc-tab-num", m$num),
@@ -103,7 +114,8 @@ module_tabs <- function(current_slug = NULL, chapters_toggle = NULL) {
     )
   })
 
-  menu_items <- lapply(.LC_MODULES, function(m) {
+  # W menu (wąskie ekrany) listy i quizy są na górze, przed wykładami.
+  menu_items <- lapply(c(.LC_MODULES[is_practice], .LC_MODULES[!is_practice]), function(m) {
     is_active <- !is.null(current_slug) && identical(m$slug, current_slug)
     href <- .lc_module_link(m, is_active)
     tags$a(
@@ -159,6 +171,7 @@ module_tabs <- function(current_slug = NULL, chapters_toggle = NULL) {
       tags$div(class = "lc-tabs-list", tabs),
       scroll_controls[[2]]
     ),
+    if (length(practice_links)) tags$div(class = "lc-tabs-practice", practice_links),
     menu
   )
 }
@@ -183,8 +196,6 @@ lecture_chapter <- function(id, num, title, content, duration = NULL) {
 #   module_label   — etykieta modułu w sidebarze, np. "Moduł I"
 #   chapters       — lista list() z lecture_chapter()
 #   header_extras  — tagList z app-specyficznym JS/CSS (Chart.js itp.)
-#   kind           — "practice" dla strony z quizami i listami zadań kursu
-#                    (wyróżnienie w pasku bocznym, .LC_COURSE$practice)
 # ============================================================================
 
 lecture_page <- function(lecture_id      = NULL,
@@ -193,8 +204,7 @@ lecture_page <- function(lecture_id      = NULL,
                          module_label    = "",
                          chapters        = list(),
                          header_extras   = NULL,
-                         drawer          = NULL,
-                         kind            = NULL) {
+                         drawer          = NULL) {
 
   # Ustal aktywny moduł na podstawie lecture_id
   current_module <- if (!is.null(lecture_id))
@@ -442,7 +452,7 @@ document.addEventListener('DOMContentLoaded', lcInitTabsScroll);
 
     # ---- SHELL ----
     tags$div(
-      class = paste("lc-shell", if (identical(kind, "practice")) "lc-shell-practice"),
+      class = "lc-shell",
 
       # --- Górny pasek ---
       # Przycisk „Rozdziały” widać tylko na wąskich ekranach (≤ 768 px), gdzie
@@ -994,24 +1004,25 @@ lc_chapter_next <- function(num, title, lead = NULL, target_id) {
 }
 
 # ============================================================================
-# lc_practice_link() — odsyłacz z wykładu do jego rozdziału na stronie
-# „Quizy i listy zadań” kursu (.LC_COURSE$practice). Quizy i listy zadań nie są
+# lc_practice_link() — odsyłacz z wykładu do ćwiczeń: listy zadań kursu
+# (rozdział #tN, .LC_COURSE$practice$lists) i quizów do list. Listy i quizy nie są
 # rozdziałami wykładów; luźne zadania w tekście wykładu zostają na miejscu.
-#   chapter — id rozdziału na stronie ćwiczeń, np. "w03"
+#   lists — numery list zadań do tego wykładu, np. 4 albo 6:8
+#   quiz  — FALSE, gdy do tych list nie ma quizu
 # ============================================================================
 
-lc_practice_link <- function(chapter, lead = NULL,
-                             title = "Quiz i lista zadań do tego wykładu") {
+lc_practice_link <- function(lists, quiz = TRUE) {
   practice <- .LC_COURSE$practice
-  stopifnot(!is.null(practice), is.character(chapter), nzchar(chapter))
-  page <- .lc_static_href(practice$lecture_id) %||% paste0(practice$folder, ".html")
-  tags$a(
-    class = "lc-next lc-next-practice",
-    href  = paste0(page, "#", chapter),
-    tags$span(class = "lc-next-l", practice$title),
-    tags$span(class = "lc-next-t", title),
-    if (!is.null(lead) && nchar(lead) > 0)
-      tags$span(class = "lc-next-lead", lead)
+  stopifnot(!is.null(practice), is.numeric(lists), length(lists) >= 1)
+  label <- if (length(lists) == 1) paste("Lista zadań", lists)
+           else paste0("Listy zadań ", min(lists), "–", max(lists))
+  tags$div(
+    class = "lc-practice",
+    tags$div(class = "lc-practice-l", "Ćwiczenia do wykładu"),
+    tags$a(class = "lc-practice-link", href = paste0(practice$lists, "#t", lists[[1]]),
+           label, tags$span(`aria-hidden` = "true", " →")),
+    if (isTRUE(quiz)) tags$a(class = "lc-practice-link", href = practice$quizzes,
+                             "Quizy do list", tags$span(`aria-hidden` = "true", " →"))
   )
 }
 

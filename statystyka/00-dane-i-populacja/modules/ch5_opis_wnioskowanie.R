@@ -167,11 +167,7 @@ ch5_ui <- list(
        i zawsze niesie niepewność."
     ),
 
-    lc_chapter_next(
-      num       = "06",
-      title     = "Quiz",
-      lead      = "populacja, próba, parametr czy statystyka?",
-      target_id = "ch-quiz"
-    )
+    # Lista zadań i quizy do wykładu (poza wykładem, .LC_COURSE$practice).
+    lc_practice_link(1)
   )
 )

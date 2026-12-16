@@ -19,10 +19,13 @@
     list(num = "08", slug = "systemy",     title = "Niezawodność systemu", short = "Systemy",    href = "#"),
     list(num = "09", slug = "fta",         title = "Drzewo błędów",        short = "FTA",        href = "#"),
     list(num = "10", slug = "decyzja",     title = "Od modelu do decyzji", short = "Decyzja",    href = "#"),
-    # Strona z quizami i listami zadań do wszystkich wykładów (kind = "practice":
-    # wyróżniona w pasku i w spisie wykładów).
-    list(num = "✎", slug = "cwiczenia", title = "Quizy i listy zadań", short = "Quizy i zadania",
-         href = "#", kind = "practice")
+    # Listy zadań i quizy do ćwiczeń: gotowe strony z folderu przedmiotu, kopiowane
+    # do <kurs>/cwiczenia/ (scripts/sync_cwiczenia.sh). kind = "practice":
+    # zakładka wyróżniona i prowadząca wprost do pliku (href).
+    list(num = "✎", slug = "listy", title = "Listy zadań", short = "Listy",
+         href = "listy-zadan.html", kind = "practice"),
+    list(num = "✓", slug = "quizy", title = "Quizy do list", short = "Quizy",
+         href = "quizy.html", kind = "practice")
   ),
 
   # Mapowanie lecture_id → slug modułu
@@ -36,15 +39,12 @@
     "czas-zycia"            = "czas-zycia",
     "niezawodnosc-systemu"  = "systemy",
     "drzewo-bledow"         = "fta",
-    "model-do-decyzji"      = "decyzja",
-    "quizy-i-zadania"       = "cwiczenia"
+    "model-do-decyzji"      = "decyzja"
   ),
 
-  # Strona „Quizy i listy zadań” (katalog 90-quizy-i-zadania): quizy i listy
-  # zadań nie są rozdziałami wykładów. Wykład odsyła do swojego rozdziału przez
-  # lc_practice_link("wNN").
-  practice = list(folder = "90-quizy-i-zadania", lecture_id = "quizy-i-zadania",
-                  title = "Quizy i listy zadań"),
+  # Ćwiczenia kursu poza wykładami: lista zadań (rozdziały #t1, #t2, …) i quizy
+  # do list. Wykład odsyła do swojej listy przez lc_practice_link().
+  practice = list(lists = "listy-zadan.html", quizzes = "quizy.html"),
 
   # chapter_mode "all": wszystkie rozdziały zamontowane od razu, nieaktywne
   # ukryte (kontrolki zachowują wartości).

@@ -431,11 +431,7 @@ ch5_ui <- list(
       do oceny jakości danych i całych analiz. Ćwiczenia w rozdziale 06 pozwalają
       przećwiczyć samodzielną interpretację modelu."),
 
-    lc_chapter_next(
-      num       = "06",
-      title     = "Ćwiczenia",
-      lead      = "zadania interpretacyjne i porównywanie modeli",
-      target_id = "ch-cwiczenia"
-    )
+    # Lista zadań i quizy do wykładu (poza wykładem, .LC_COURSE$practice).
+    lc_practice_link(10, quiz = FALSE)
   )
 )

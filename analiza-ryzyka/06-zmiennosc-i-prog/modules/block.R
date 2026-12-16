@@ -1,58 +1,5 @@
 # Blok 06: Przekroczenie progu ---------------------------------------------
 
-prog_quiz <- list(questions = list(
-  list(question = "Która zmiana bezpośrednio zmniejsza P(T>85°C), gdy próg jest stały i leży powyżej średniej?", choices = c("Obniżenie średniej lub odchylenia standardowego" = "both", "Zwiększenie średniej" = "mean", "Ignorowanie ogona rozkładu" = "ignore"), correct = "both", explanation = "Położenie i rozrzut rozkładu wspólnie wyznaczają pole za progiem."),
-  list(question = "T~N(82, 3), drugi parametr to σ. Jakie jest P(T>85)?",
-    choices = c("Około 0.841" = "a", "Zero, bo średnia jest niższa" = "b", "Około 0.159" = "c"), correct = "c",
-    explanation = "z=(85-82)/3=1 i liczymy prawy ogon 1-Φ(1)."),
-  list(question = "Próg c leży poniżej μ. Co robi zmniejszenie σ przy stałych c i μ?",
-    choices = c("Zawsze pozostawia 0.5" = "a", "Zwiększa P(T>c)" = "b", "Zmniejsza P(T>c)" = "c"), correct = "b",
-    explanation = "Zwężenie rozkładu skupia więcej masy powyżej progu leżącego poniżej średniej."),
-  list(question = "Jakie zdarzenie opisuje awarię obciążenie–wytrzymałość?",
-    choices = c("S-L<0" = "a", "Nakładanie się gęstości" = "b", "S+L>0" = "c"), correct = "a",
-    explanation = "Awaria zachodzi przy L>S. Pole wspólne gęstości nie mierzy częstości takich par."),
-  list(question = "16% losowych pomiarów przekracza próg. Czy 16% zmian ma co najmniej jedno przekroczenie?",
-    choices = c("Tak, procent nie ma jednostki" = "a", "Tak, jeśli użyto rozkładu normalnego" = "b", "Nie wynika to bez modelu pomiarów w zmianie" = "c"), correct = "c",
-    explanation = "Pojedynczy pomiar i maksimum wielu pomiarów podczas zmiany to różne zmienne.")
-))
-prog_exercises <- list(
-  list(
-    task = "Bananpol: dla T~N(82, 3) policz P(T>85°C) i naturalną częstość na 1000 porównywalnych pomiarów.",
-    answer = c(
-      "Standaryzacja (6.4): z = (85 - 82)/3 = 1. Ze wzoru (6.5): P(T > 85) = 1 - Φ(1) = 1 - 0.841 = 0.159.",
-      "Naturalna częstość: około 159 na 1000 porównywalnych pomiarów w ustalonym trybie pracy. To odsetek pojedynczych pomiarów, a nie odsetek zmian z co najmniej jednym przekroczeniem — do tego potrzebny jest model (6.7)."
-    )
-  ),
-  list(
-    task = "Diagnostyka (rozszerzenie): porównaj histogram i wykres kwantylowy; wskaż, co podważa model normalny.",
-    answer = c(
-      "Histogram pokazuje kształt całego rozkładu, ale przy kilkuset obserwacjach ogony są reprezentowane przez pojedyncze słupki i łatwo je przeoczyć. Wykres kwantylowy (6.11) porównuje każdy uporządkowany pomiar z jego normalnym odpowiednikiem, więc ogony są na nim wyraźnie widoczne.",
-      "Model normalny podważają: systematyczne wygięcie punktów w jedną stronę (skośność — na przykład naturalna dolna granica temperatury), punkty odchodzące od prostej na obu końcach w przeciwnych kierunkach (ogony cięższe niż normalne) oraz pojedyncze skrajne pomiary daleko od prostej. Zgodność w środku wykresu niczego nie dowodzi o ogonie, a to ogon decyduje o ryzyku progowym."
-    )
-  ),
-  list(
-    task = "Transfer: dla obciążenia i wytrzymałości konstrukcji policz ryzyko jako P(L>S), nie jako pole nakładania krzywych.",
-    answer = c(
-      "Przyjmijmy dane liny z rozdziału 6: L ~ N(85; 8) kN, S ~ N(95; 7) kN, niezależne. Ze wzoru (6.9): μ_D = 10 kN, σ_D = √(8² + 7²) = √113 ≈ 10.63 kN. Indeks niezawodności β = 10/10.63 ≈ 0.94, więc ze wzoru (6.10) P(L > S) = Φ(-0.94) ≈ 0.173.",
-      "Pole nakładania się obu gęstości wynosi w tym przykładzie około 0.50 — prawie trzy razy więcej. To liczba bez interpretacji probabilistycznej: nie mówi, jak często losowe obciążenie trafi na słabszą od niego wytrzymałość."
-    )
-  ),
-  list(
-    task = "Cel projektowy: przy μ = 82°C jakie odchylenie standardowe σ zapewni P(T > 85°C) ≤ 0.01? A jaką średnią trzeba osiągnąć, jeśli σ zostaje równe 3°C?",
-    answer = c(
-      "Warunek P(T > 85) ≤ 0.01 oznacza, że 85 ma być co najmniej kwantylem rzędu 0.99, czyli z ≥ z₀,₉₉ = 2.326 (qnorm(0.99)).",
-      "Stabilizacja: (85 - 82)/σ ≥ 2.326, więc σ ≤ 3/2.326 ≈ 1.29°C — rozrzut trzeba zmniejszyć ponad dwukrotnie. Chłodzenie: (85 - μ)/3 ≥ 2.326, więc μ ≤ 85 - 6.98 ≈ 78.0°C — średnią trzeba obniżyć o około 4°C."
-    )
-  ),
-  list(
-    task = "Konwencja zapisu: dokumentacja dostawcy łożysk podaje „T ~ N(82, 9)” w konwencji wariancyjnej. Oblicz P(T > 85) poprawnie oraz wynik, który otrzyma ktoś, kto potraktuje 9 jako σ.",
-    answer = c(
-      "W konwencji N(μ, σ²) liczba 9 to wariancja, więc σ = 3°C i P(T > 85) = 1 - Φ(1) ≈ 0.159.",
-      "Przy błędnym σ = 9: z = 3/9 ≈ 0.33 i P(T > 85) = 1 - Φ(0.33) ≈ 0.369 — ponad dwa razy więcej. Błąd konwencji nie daje drobnej różnicy zaokrągleń, tylko zupełnie inny obraz ryzyka."
-    )
-  )
-)
-
 # Mapa wykładu: wiersze raportu P21 i rozdziały, które je poprawiają.
 prog_map_table <- lc_table(
   data.frame(
@@ -700,11 +647,8 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
     )
   ),
   list(
-    id = "sprawdzenie", title = "Ściąga i sprawdzenie",
-    lead = "Próg to decyzja, nie tylko liczba. Pytanie → model → założenia → P(X > c) → działanie; quiz i ćwiczenia łączą wykres, rachunek i sens inżynierski.",
-    intro = c(
-      "Quiz sprawdza rozumienie mechanizmu — co naprawdę zmniejsza pole ogona — a ćwiczenia prowadzą przez pełny rachunek: od parametrów, przez standaryzację, po naturalną częstość i diagnozę modelu."
-    ),
+    id = "sprawdzenie", title = "Podsumowanie i ściąga",
+    lead = "Próg to decyzja, nie tylko liczba. Pytanie → model → założenia → P(X > c) → działanie.",
     sections = list(
       list(
         id = "podsumowanie", title = "Podsumowanie",
@@ -717,7 +661,7 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
       list(
         id = "sciaga", title = "Ściąga",
         bullets = c("Pytanie: jaka część wyników przekracza próg?", "Model: rozkład zmiennej ciągłej", "Założenia: stabilność, kształt ogona, jednostki", "Wynik: P(X>c) i naturalna częstość", "Interpretacja: oczekiwane przekroczenia w porównywalnych ekspozycjach"),
-        widget = risk_assessment_ui("z6", prog_quiz, prog_exercises),
+        widget = lc_practice_link(7),
         decision = "Najpierw redukuj źródło ryzyka; podniesienie progu wymaga uzasadnienia konstrukcyjnego."
       ),
       list(id = "most", title = "Co dalej", text = "Następny wykład zastosuje ten sam język gęstości, pola i ogona do szczególnej zmiennej ciągłej: czasu do awarii elementu.")

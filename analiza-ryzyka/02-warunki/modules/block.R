@@ -1,57 +1,3 @@
-warunki_quiz <- list(questions = list(
-  list(
-  question = "Co zmienia warunek B w prawdopodobieństwie P(A | B)?",
-  choices = c(
-    "Populację odniesienia" = "den", "Tylko licznik" = "num",
-    "Nazwę zdarzenia A" = "name"
-  ),
-  correct = "den",
-  explanation = "Warunek filtruje świat do przypadków spełniających B; w tej populacji liczymy A."
-),
-  list(question = "P(B)=0.1 i P(A | B)=0.12. Ile wynosi P(A ∩ B)?",
-    choices = c("0.12" = "a", "0.22" = "b", "0.012" = "c"), correct = "c",
-    explanation = "Reguła iloczynu: 0.1 × 0.12 = 0.012."),
-  list(question = "Dodatkowo P(A | Bᶜ)=0.005. Ile wynosi P(A)?",
-    choices = c("0.012" = "a", "0.0165" = "b", "0.125" = "c"), correct = "b",
-    explanation = "Sumujemy ważone drogi: 0.1×0.12 + 0.9×0.005 = 0.0165."),
-  list(question = "Dwa dodatnio prawdopodobne zdarzenia są rozłączne. Czy są niezależne?",
-    choices = c("Nie" = "a", "Tak" = "b", "Tylko gdy oba p są małe" = "c"), correct = "a",
-    explanation = "Przecięcie ma prawdopodobieństwo zero, a iloczyn ich dodatnich prawdopodobieństw jest dodatni."),
-  list(question = "P(A | B)>P(A). Czy usunięcie B na pewno zmniejszy P(A)?",
-    choices = c("Tak, wynika to z definicji" = "a", "Tak, jeśli próba jest duża" = "b", "Nie, związek może wynikać ze wspólnej przyczyny" = "c"), correct = "c",
-    explanation = "Warunkowanie na obserwacji nie jest tym samym co interwencja w proces.")
-))
-warunki_exercises <- list(
-  list(
-    task = "Bananpol: policz P(incydent) z dwóch trybów pracy i zapisz wynik jako częstość na 1000 zmian. Przyjmij udział pracy w przeciążeniu 0.20, P(incydent | przeciążenie) = 0.15 i P(incydent | normalna praca) = 0.01.",
-    answer = c(
-      "Tryby „przeciążenie” i „normalna praca” tworzą układ zupełny, więc stosujemy wzór (2.4): P(incydent) = 0.20 · 0.15 + 0.80 · 0.01 = 0.030 + 0.008 = 0.038.",
-      "W naturalnych częstościach: około 38 incydentów na 1000 zmian, z czego 30 na 200 zmianach w przeciążeniu i 8 na 800 zmianach normalnych."
-    )
-  ),
-  list(
-    task = "Diagnostyka: wskaż, dlaczego wspólne zasilanie narusza założenie niezależności dwóch zabezpieczeń.",
-    answer = c(
-      "Utrata wspólnego zasilania wyłącza oba zabezpieczenia naraz. Informacja, że jedno z nich nie zadziałało, zwiększa więc prawdopodobieństwo, że zasilanie padło, a tym samym — że nie zadziałało również drugie. P(awaria 2 | awaria 1) > P(awaria 2), co z definicji 2.3 oznacza zależność.",
-      "Liczbowo, jak w przykładzie 2.5, przy q = 0.05 i c = 0.01: P(obie) = 0.01 + 0.99 · 0.0025 ≈ 0.0125, czyli mniej więcej pięć razy więcej niż 0.0025 z iloczynu (2.5)."
-    )
-  ),
-  list(
-    task = "Transfer: opisz warunek i właściwy mianownik dla ryzyka wypadku podczas pracy nocnej.",
-    answer = c(
-      "Zdarzenie A: wypadek przy pracy podczas zmiany. Warunek B: zmiana nocna. P(A | B) liczymy wśród wszystkich zmian nocnych w ustalonym okresie (albo wśród przepracowanych godzin nocnych, jeśli zmiany mają różną długość), a nie wśród wszystkich zmian ani wśród wszystkich wypadków.",
-      "Udział wypadków nocnych wśród wszystkich wypadków to P(B | A) — inna liczba, która zależy także od tego, ile pracy w ogóle wykonuje się nocą."
-    )
-  ),
-  list(
-    task = "Test niezależności z tabeli: w 1000 zmian było 400 zmian nocnych i 20 wypadków, z czego 10 nocą. Czy wypadek i zmiana nocna są niezależne?",
-    answer = c(
-      "P(W) = 20/1000 = 0.020, P(N) = 400/1000 = 0.40, P(W ∩ N) = 10/1000 = 0.010. Iloczyn P(W) · P(N) = 0.008 ≠ 0.010, więc zdarzenia są zależne.",
-      "Równoważnie: P(W | N) = 10/400 = 0.025 > 0.020 = P(W), a P(N | W) = 10/20 = 0.50 > 0.40 = P(N). Związek jest słaby, a przy 20 wypadkach może być przypadkowy — rachunek na próbie nie zastępuje oceny niepewności."
-    )
-  )
-)
-
 # Scena „Odprawa”: rejestr 1000 zmian na tablicy (ten sam co w kalendarzu hali)
 # i trzy osoby pytające o incydent. Każdy kadr obrysowuje inny mianownik.
 # Rysunek i kadry działają w przeglądarce (modules/filtr.js).
@@ -509,7 +455,7 @@ warunki_sciaga_widget <- tagList(
     withMathJax("$$P(A)=\\sum_i P(B_i)\\,P(A\\mid B_i)$$"),
     tags$p("Wzór (2.4). Wynik ogólny jest ważoną sumą rozłącznych dróg — wagi są udziałami trybów pracy.")
   ),
-  risk_assessment_ui("w2", warunki_quiz, warunki_exercises)
+  lc_practice_link(2)
 )
 
 warunki_block <- list(
@@ -899,7 +845,7 @@ warunki_block <- list(
       decision = "Przegrzanie uzasadnia dodatkową kontrolę, ale sam związek warunkowy nie dowodzi przyczynowości."
     ),
     list(
-      id = "sprawdzenie", title = "Ściąga i sprawdzenie", lead = "Najpierw warunek, potem liczba. Filtruj mianownik, mnóż wzdłuż drogi i sumuj rozłączne drogi.",
+      id = "sprawdzenie", title = "Podsumowanie i ściąga", lead = "Najpierw warunek, potem liczba. Filtruj mianownik, mnóż wzdłuż drogi i sumuj rozłączne drogi.",
       intro = "Ostatni rozdział łączy rachunek z audytem założeń. Poprawny symbol i poprawne działanie nie wystarczą, jeśli zdarzenie, warunek albo populacja odniesienia są niejasne.",
       sections = list(
         list(

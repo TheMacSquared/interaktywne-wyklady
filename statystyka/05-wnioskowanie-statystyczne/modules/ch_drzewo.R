@@ -75,11 +75,7 @@ ch_drzewo_ui <- list(
       )
     ),
 
-    lc_chapter_next(
-      num       = "12",
-      title     = "Ćwiczenia",
-      lead      = "zadania z testowania hipotez na danych UPWr.",
-      target_id = "ch-cwiczenia"
-    )
+    # Lista zadań i quizy do wykładu (poza wykładem, .LC_COURSE$practice).
+    lc_practice_link(6:8)
   )
 )

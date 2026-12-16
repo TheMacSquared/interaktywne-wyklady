@@ -64,8 +64,6 @@ source(file.path(app_dir, "modules", "ch3_dyskretne.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch4_ciagle.R"),    local = TRUE)
 source(file.path(app_dir, "modules", "ch5_normalny.R"),  local = TRUE)
 source(file.path(app_dir, "modules", "ch6_ctg.R"),       local = TRUE)
-source(file.path(app_dir, "modules", "ch8_quiz.R"),      local = TRUE)
-source(file.path(app_dir, "modules", "ch9_cwiczenia.R"), local = TRUE)
 source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 # ============================================================================
@@ -73,7 +71,7 @@ source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 # ============================================================================
 
 .chapters <- list(ch1_ui, ch2_ev_var_ui, ch3_ui, ch4_ui,
-                  ch5_ui, ch6_ui, ch8_ui, ch9_ui)
+                  ch5_ui, ch6_ui)
 
 ui <- lecture_page(
   lecture_id    = "rozklady-prawdopodobienstwa",
@@ -108,8 +106,6 @@ ui <- lecture_page(
     includeScript(file.path(app_dir, "modules", "cases_chart.js")),
     # Ryciny ECharts z danymi z R: Ryc. 4.2 (lupa), 5.7 (zaznacz przedział), 6.5 (mapa zbieżności)
     includeScript(file.path(app_dir, "modules", "ec_charts.js")),
-    # Quiz: przykładowa realizacja po odpowiedzi (histogram i rozkład teoretyczny)
-    includeScript(file.path(app_dir, "modules", "quiz_chart.js")),
     s3p_ec_css,
     s3p_4ax_css,
     s3p_54_css,
@@ -180,11 +176,6 @@ ui <- lecture_page(
       .lc-area-canvas > canvas { position: absolute; inset: 0; }
       /* Wykresy ECharts wypełniają kontener z aspect-ratio (wszystkie mają position: relative). */
       .lc-ec { position: absolute; inset: 0; }
-      .lc-quizex { margin: .8em 0 1em; }
-      .lc-quizex-sample { margin: .3em 0 0; color: var(--upwr-ink-soft); }
-      .lc-quizex-sample span { font-family: var(--upwr-mono); color: var(--upwr-ink); }
-      .lc-quizex-canvas { position: relative; aspect-ratio: 2.4 / 1; margin-top: .4em; }
-      @media (max-width: 640px) { .lc-quizex-canvas { aspect-ratio: 1.3 / 1; } }
       .lc-area[data-lc-chart-large='true'] .lc-area-canvas { aspect-ratio: 1.65 / 1; }
       @media (max-width: 640px) {
         .lc-area-canvas { aspect-ratio: 1.4 / 1; }

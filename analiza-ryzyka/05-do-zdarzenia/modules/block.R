@@ -31,60 +31,6 @@ d5_geom_defs <- list(
   geom_03 = list(label = "Rzadkie: p = 0.03", p = 0.03)
 )
 
-dozd_quiz <- list(questions = list(
-  list(
-  question = "Co jest ustalone w modelu ujemnym dwumianowym?",
-  choices = c("Liczba oczekiwanych zdarzeń r" = "r", "Łączna liczba prób n" = "n", "Dokładny moment ostatniego zdarzenia" = "time"),
-  correct = "r", explanation = "Eksperyment trwa do r-tego zdarzenia, więc liczba prób jest losowa."
-),
-  list(question = "Przy p=0.1 ile wynosi średnia liczba wszystkich prób do trzeciej wady?",
-    choices = c("3" = "a", "27" = "b", "30" = "c"), correct = "c",
-    explanation = "E(X)=r/p=30; 27 to średnia liczba niepowodzeń przed trzecim sukcesem."),
-  list(question = "R zwrócił 27 niepowodzeń przed trzecim sukcesem. Ile było wszystkich prób?",
-    choices = c("24" = "a", "30" = "b", "27" = "c"), correct = "b",
-    explanation = "Dodajemy trzy próby zakończone sukcesem: X=Y+r."),
-  list(question = "Po 20 próbach bez wady, przy stałym p i niezależności, szansa wady w następnej próbie…",
-    choices = c("nadal wynosi p" = "a", "rośnie do 1" = "b", "spada do zera" = "c"), correct = "a",
-    explanation = "Brak pamięci nie oznacza, że zdarzenie musi wkrótce nastąpić."),
-  list(question = "Między seriami p jest losowe. Jak wyznaczyć średnią liczbę prób do r zdarzeń?",
-    choices = c("r/E(p) zawsze" = "a", "E(p)/r" = "b", "r·E(1/p)" = "c"), correct = "c",
-    explanation = "Warunkowo średnia wynosi r/p; następnie uśredniamy po rozkładzie p. Zmienność zmienia także średnią oczekiwania.")
-))
-dozd_exercises <- list(
-  list(
-    task = "Bananpol: przy \\(p=0.10\\) wyznacz średnią liczbę kontroli do znalezienia trzech wadliwych zabezpieczeń i \\(P(\\text{ukończenia do 40. kontroli})\\).",
-    answer = c(
-      "\\(E(X) = r/p = 3/0.10 = 30\\) kontroli.",
-      "Audyt kończy się do 40. kontroli wtedy i tylko wtedy, gdy w 40 kontrolach znajdziemy co najmniej 3 wady: \\(P(X \\le 40) = P(Y \\ge 3)\\) dla \\(Y \\sim B(40, 0.10) = 1 - [P(Y=0) + P(Y=1) + P(Y=2)] \\approx 0.777\\). Mimo limitu o jedną trzecią wyższego od średniej mniej więcej co piąta seria go przekroczy."
-    )
-  ),
-  list(
-    task = "Diagnostyka: jakość zmienia się między partiami. Wyjaśnij, dlaczego model ze stałym \\(p\\) może zaniżyć niepewność planu.",
-    answer = c(
-      "Przy stałym \\(p\\) cała zmienność liczby kontroli wynika z losowości pojedynczych prób. Gdy \\(p\\) różni się między partiami, dochodzi drugie źródło zmienności — to, na jaką partię trafimy. Rozkład robi się szerszy, a jego prawy ogon grubszy.",
-      "Dodatkowo średnia rośnie: przy losowym \\(p\\) wynosi \\(r \\cdot E(1/p)\\), a funkcja \\(1/p\\) jest wypukła, więc \\(r \\cdot E(1/p) \\ge r/E(p)\\). Plan oparty na stałym \\(p\\) zaniża więc i średnią, i kwantyle."
-    )
-  ),
-  list(
-    task = "Transfer: audyt procedur BHP wykrywa naruszenie w pojedynczym audycie z prawdopodobieństwem \\(p=0.05\\). Ile audytów zaplanować, żeby z prawdopodobieństwem co najmniej 90% zaobserwować dwa naruszenia?",
-    answer = c(
-      "Reguła zatrzymania: \\(r = 2\\) naruszenia, więc \\(X \\sim\\) ujemny dwumianowy z \\(r = 2\\) i \\(p = 0.05\\). Średnia: \\(E(X) = 2/0.05 = 40\\) audytów.",
-      "Szukamy najmniejszego \\(n\\), dla którego \\(P(X \\le n) \\ge 0.90\\). W R: qnbinom(0.9, size = 2, prob = 0.05) + 2 = 77. Plan na 90% wymaga niemal dwukrotności średniej."
-    )
-  ),
-  list(
-    task = "Geometryczny: przy \\(p=0.10\\) oblicz prawdopodobieństwo, że pierwsza wada nie pojawi się w pierwszych 30 kontrolach. Czy taki wynik audytu byłby mocnym dowodem, że \\(p < 0.10\\)?",
-    answer = c(
-      "\\(P(X > 30) = (1 - p)^{30} = 0.9^{30} \\approx 0.042\\).",
-      "To mniej niż 5%, więc wynik jest mało prawdopodobny przy \\(p = 0.10\\) i przemawia za niższym \\(p\\). Nie jest jednak dowodem: zdarza się w mniej więcej jednej serii na 24. Decyzja wymaga jawnego kryterium, a nie samego wrażenia „długo nic”."
-    )
-  ),
-  list(
-    task = "Brak pamięci: po 15 kontrolach bez wykrycia kierownik mówi: „wada musi się zaraz pojawić”. Oblicz \\(P(\\text{wykrycia w kolejnych 5 kontrolach})\\) przy \\(p=0.10\\) i porównaj z prawdopodobieństwem wykrycia w pierwszych 5 kontrolach audytu.",
-    answer = "Z własności braku pamięci oba prawdopodobieństwa są równe: \\(1 - 0.9^{5} \\approx 0.410\\). Piętnaście kontroli bez wykrycia nie przybliża wykrycia — przy stałym \\(p\\) i niezależności proces „zaczyna się od nowa” po każdej kontroli."
-  )
-)
-
 dozd_sciaga_widget <- tagList(
   figure_panel(
     label = "Ściąga 5.1",
@@ -107,7 +53,7 @@ dozd_sciaga_widget <- tagList(
       narrow = "cards"
     )
   ),
-  risk_assessment_ui("d5", dozd_quiz, dozd_exercises)
+  lc_practice_link(5)
 )
 
 dozd_block <- list(id = "dozd", title = "Ile prób do zdarzenia", chapters = list(
@@ -505,8 +451,8 @@ dozd_block <- list(id = "dozd", title = "Ile prób do zdarzenia", chapters = lis
     pitfall = "Uczenie kontrolera, grupowanie wad i zmiana dostawy mogą zmieniać \\(p\\) w czasie."
   ),
   list(
-    id = "sprawdzenie", title = "Ściąga i sprawdzenie", lead = "Najpierw ustal, kiedy kończysz. Reguła zatrzymania → p i r → rozkład → limit → decyzja.",
-    intro = "Masz teraz komplet trzech rozkładów zbudowanych na schemacie Bernoulliego. Ściąga zestawia je obok siebie — w quizie i ćwiczeniach najważniejsze będzie rozpoznanie, które pytanie prowadzi do którego rozkładu.",
+    id = "sprawdzenie", title = "Podsumowanie i ściąga", lead = "Najpierw ustal, kiedy kończysz. Reguła zatrzymania → p i r → rozkład → limit → decyzja.",
+    intro = "Masz teraz komplet trzech rozkładów zbudowanych na schemacie Bernoulliego. Ściąga zestawia je obok siebie; najważniejsze jest rozpoznanie, które pytanie prowadzi do którego rozkładu.",
     sections = list(
       list(
         id = "podsumowanie", title = "Podsumowanie",

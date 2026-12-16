@@ -350,11 +350,7 @@ ch5_ui <- list(
       spokrewnione z testem statystycznym, a rolę poziomu ufności przejmie ",
       gloss("poziom istotności", "poziom istotności"), "."),
 
-    lc_chapter_next(
-      num       = "06",
-      title     = "Ćwiczenia",
-      lead      = "czas zastosować tę wiedzę na rzeczywistym zbiorze danych",
-      target_id = "ch-cwiczenia"
-    )
+    # Lista zadań i quizy do wykładu (poza wykładem, .LC_COURSE$practice).
+    lc_practice_link(5)
   )
 )

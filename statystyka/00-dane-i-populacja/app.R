@@ -55,10 +55,9 @@ source(file.path(app_dir, "modules", "ch2_populacja.R"),      local = TRUE)
 source(file.path(app_dir, "modules", "ch3_parametr.R"),       local = TRUE)
 source(file.path(app_dir, "modules", "ch4_przypadek.R"),          local = TRUE)
 source(file.path(app_dir, "modules", "ch5_opis_wnioskowanie.R"), local = TRUE)
-source(file.path(app_dir, "modules", "ch7_quiz.R"),           local = TRUE)
 source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
-.chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch7_ui)
+.chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui)
 
 ui <- lecture_page(
   lecture_id    = "dane-i-populacja",

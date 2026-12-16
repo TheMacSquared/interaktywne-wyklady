@@ -361,11 +361,7 @@ ch6_ui <- list(
 
     s3p_d2_ui,
 
-    lc_chapter_next(
-      num       = "07",
-      title     = "Quiz",
-      lead      = "rozpoznawanie rozkładów w praktyce.",
-      target_id = "ch-quiz"
-    )
+    # Lista zadań i quizy do wykładu (poza wykładem, .LC_COURSE$practice).
+    lc_practice_link(4)
   )
 )

@@ -208,6 +208,9 @@ ch5_ui <- list(
        przyczyną.",
       "Wszystkie te liczby opisują próbę. Czy związek wykracza poza nią,
        rozstrzygają testy z wykładu 05."
-    )
+    ),
+
+    # Lista zadań i quizy do wykładu (poza wykładem, .LC_COURSE$practice).
+    lc_practice_link(3)
   )
 )
