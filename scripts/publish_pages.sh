@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Publikacja stron statycznych na GitHub Pages (gałąź gh-pages).
 #
-# Bierze zbudowane strony z dist/ (spis dist/index.html, spisy kursów i pliki
-# wykładów dist/<kurs>/*.html), kopiuje je na gałąź gh-pages i ją wypycha.
+# Bierze zbudowane strony z dist/ (spis dist/index.html, spisy kursów, pliki
+# wykładów dist/<kurs>/*.html oraz listy zadań i quizy), kopiuje je na gałąź gh-pages i ją wypycha.
 # Bieżący katalog roboczy zostaje bez zmian: gałąź gh-pages obsługuje
 # tymczasowy git worktree. Strony mają <meta name="robots" content="noindex">
 # (scripts/build_static.R, scripts/build_index.R) — nie trafiają do wyszukiwarek,
@@ -88,6 +88,10 @@ cp dist/index.html "$WT"/
 for c in $COURSES; do
   mkdir -p "$WT/$c"
   cp dist/"$c"/index.html dist/"$c"/[0-9][0-9]-*.html "$WT/$c"/
+  # Listy zadań i quizy (scripts/build_index.R kopiuje je z <kurs>/cwiczenia/).
+  for f in listy-zadan.html quizy.html; do
+    [ -f dist/"$c"/"$f" ] && cp dist/"$c"/"$f" "$WT/$c"/
+  done
 done
 touch "$WT/.nojekyll"   # bez przetwarzania przez Jekyll
 

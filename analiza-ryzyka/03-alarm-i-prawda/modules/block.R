@@ -1,77 +1,5 @@
 # Blok 03: Alarm i prawda -------------------------------------------------
 
-alarm_quiz <- list(questions = list(
-  list(
-  question = "Czujnik ma czułość 95%. Czy po alarmie prawdopodobieństwo awarii wynosi 95%?",
-  choices = c(
-    "Nie — zależy także od częstości bazowej i fałszywych alarmów" = "no",
-    "Tak — czułość jest odpowiedzią na to pytanie" = "yes",
-    "Tak, jeśli awarie są rzadkie" = "rare"
-  ),
-  correct = "no",
-  explanation = "Czułość to P(alarm | awaria), a pytanie po alarmie dotyczy P(awaria | alarm)."
-),
-  list(question = "Na 10 000 zmian: 100 awarii, czułość 0.95, FPR 0.05. Ile alarmów jest prawdziwych?",
-    choices = c("95 z 100" = "a", "9500 z 10 000" = "b", "95 z 590" = "c"), correct = "c",
-    explanation = "Jest 95 prawdziwych alarmów i 495 fałszywych, więc posterior wynosi 95/590≈0.161."),
-  list(question = "Przy stałej czułości i FPR maleje częstość awarii. Co dzieje się z P(awaria | alarm)?",
-    choices = c("Zawsze rośnie" = "a", "Maleje, jeśli FPR>0" = "b", "Nie zmienia się" = "c"), correct = "b",
-    explanation = "Maleje udział prawdziwych alarmów wśród wszystkich alarmów."),
-  list(question = "Kiedy wolno ponownie użyć Bayesa z tymi samymi parametrami drugiego czujnika?",
-    choices = c("Gdy wyniki są niezależne warunkowo przy awarii i przy jej braku" = "a", "Gdy czujniki mają różne numery seryjne" = "b", "Gdy oba alarmy wystąpiły jednocześnie" = "c"), correct = "a",
-    explanation = "Potrzebna jest niezależność warunkowa w obu stanach, a nie tylko niezależność bezwarunkowa."),
-  list(question = "Reakcja kosztuje 100 zł i zapobiega stracie 2000 zł. Kiedy minimalizuje oczekiwany koszt?",
-    choices = c("Dopiero powyżej 0.5" = "a", "Przy każdym dodatnim posteriorze" = "b", "Gdy posterior przekracza 0.05" = "c"), correct = "c",
-    explanation = "Porównujemy 100 z 2000q; przy q=0.05 koszty są równe.")
-))
-alarm_exercises <- list(
-  list(
-    task = "Bananpol: dla 10 000 zmian, częstości awarii 0.01, czułości 0.95 i FPR 0.05 policz, ile alarmów będzie prawdziwych.",
-    answer = c(
-      "Awarie: 0.01 · 10 000 = 100 zmian; zmiany bez awarii: 9900.",
-      "Prawdziwe alarmy: 0.95 · 100 = 95. Fałszywe alarmy: 0.05 · 9900 = 495. Wszystkich alarmów jest 95 + 495 = 590.",
-      "Prawdziwych jest 95 z 590 alarmów, czyli P(awaria | alarm) = 95/590 ≈ 0.161 — zgodnie ze wzorem (3.4). Pięć na sześć alarmów jest fałszywych."
-    )
-  ),
-  list(
-    task = "Diagnostyka: wyjaśnij, dlaczego dwóch czujników z tym samym zasilaniem nie wolno automatycznie traktować jako niezależnych.",
-    answer = c(
-      "Wspólne zasilanie jest wspólną przyczyną wyników obu czujników. Spadek napięcia może wywołać fałszywy alarm na obu naraz, a utrata zasilania wycisza oba jednocześnie — także wtedy, gdy awaria trwa. Przy ustalonym stanie instalacji P(oba alarmy | stan) jest wtedy większe niż iloczyn P(alarm | stan) · P(alarm | stan), więc warunek z definicji 3.7 nie zachodzi.",
-      "Skutek rachunkowy: wzór (3.8) mnoży iloraz wiarygodności przez siebie i zawyża posterior. W skrajnym przypadku, gdy drugi czujnik tylko powtarza pierwszy, drugi alarm nie wnosi żadnej informacji i posterior zostaje na poziomie 0.161 zamiast 0.785."
-    )
-  ),
-  list(
-    task = "Transfer: zaproponuj naturalne częstości dla testu przesiewowego w medycynie i nazwij właściwy mianownik.",
-    answer = c(
-      "Przykład: 1000 badanych, choroba u 1% (10 osób), czułość 0.90, FPR 0.09. Wynik dodatni: 9 chorych i około 89 zdrowych, razem około 98 osób.",
-      "Pacjent z wynikiem dodatnim pyta o P(choroba | wynik dodatni), więc mianownikiem są wszystkie osoby z wynikiem dodatnim (około 98), a nie wszyscy chorzy (10) ani wszyscy badani (1000). Odpowiedź: 9/98 ≈ 0.09."
-    )
-  ),
-  list(
-    task = "Druga informacja o innej jakości: po alarmie czujnika (czułość 0.95, FPR 0.05, częstość awarii 0.01) dyżurny prosi operatora o odczyt ręczny termometru. Odczyt wskazuje przegrzanie w 80% zmian z awarią i w 10% zmian bez awarii. Przyjmij warunkową niezależność obu źródeł i oblicz posterior po alarmie i dodatnim odczycie ręcznym.",
-    answer = c(
-      "Szanse a priori: 0.01/0.99 = 1/99. Iloraz wiarygodności czujnika: 0.95/0.05 = 19; odczytu ręcznego: 0.80/0.10 = 8.",
-      "Ze wzoru (3.8): szanse a posteriori = (1/99) · 19 · 8 = 152/99 ≈ 1.535.",
-      "Prawdopodobieństwo: 1.535/(1 + 1.535) ≈ 0.606. Słabsze źródło (LR = 8) podnosi posterior z 0.161 do około 0.61 — mniej niż drugi taki sam czujnik (0.785), ale wciąż wyraźnie."
-    )
-  ),
-  list(
-    task = "Sprzeczne sygnały: pierwszy czujnik alarmuje, a drugi, identyczny i warunkowo niezależny, milczy. Jakie jest P(awaria) po obu wynikach? Zinterpretuj.",
-    answer = c(
-      "Iloraz wiarygodności braku alarmu: P(brak alarmu | awaria) / P(brak alarmu | brak awarii) = 0.05/0.95 = 1/19.",
-      "Szanse a posteriori: (1/99) · 19 · (1/19) = 1/99, czyli prawdopodobieństwo 0.01 — dokładnie częstość bazowa.",
-      "Przy identycznych czujnikach alarm i milczenie znoszą się: wracamy do stanu wiedzy sprzed obu odczytów. To nie znaczy, że awarii na pewno nie ma; znaczy, że sytuacja wymaga trzeciej, niezależnej informacji."
-    )
-  ),
-  list(
-    task = "Odwrócenie warunku: w Bananpolu 20% zmian przebiega w przeciążeniu, P(incydent | przeciążenie) = 0.15 i P(incydent | normalna praca) = 0.01. Doszło do incydentu. Jakie jest prawdopodobieństwo, że zmiana była przeciążona? Porównaj wynik z udziałem przeciążenia wśród wszystkich zmian.",
-    answer = c(
-      "Mianownik ze wzoru na prawdopodobieństwo całkowite: P(incydent) = 0.20 · 0.15 + 0.80 · 0.01 = 0.038. Ze wzoru Bayesa (3.6): P(przeciążenie | incydent) = 0.030 / 0.038 ≈ 0.789.",
-      "Przeciążenie to tylko 20% zmian, ale około 79% incydentów. Informacja o incydencie prawie czterokrotnie podnosi ocenę, że zmiana była przeciążona."
-    )
-  )
-)
-
 alarm_terms_table <- figure_panel(
   label = "Słownik",
   title = "Cztery liczby opisujące detektor",
@@ -388,8 +316,7 @@ alarm_sciaga_widget <- tagList(
   lc_formula_box(
     withMathJax("$$P(A\\mid \\text{🚨})=\\frac{P(\\text{🚨}\\mid A)\\,P(A)}{P(\\text{🚨}\\mid A)\\,P(A)+P(\\text{🚨}\\mid A^{c})\\,P(A^{c})}$$"),
     tags$p("Licznik jest drogą przez awarię; mianownik sumą obu dróg kończących się alarmem.")
-  ),
-  risk_assessment_ui("a3", alarm_quiz, alarm_exercises)
+  )
 )
 
 alarm_block <- list(
@@ -937,9 +864,9 @@ alarm_block <- list(
       decision = "Ustal próg reakcji jawnie na podstawie kosztów i wykonalności, nie na podstawie samego posteriora."
     ),
     list(
-      id = "sprawdzenie", title = "Ściąga i sprawdzenie",
+      id = "sprawdzenie", title = "Podsumowanie i ściąga",
       lead = "Alarm to dopiero początek pytania. Pytanie → populacja → detektor → posterior → konsekwencje.",
-      intro = "Największym ryzykiem tego wykładu nie jest błąd rachunkowy, lecz odpowiedź na niewłaściwe pytanie. Ściąga porządkuje audyt alarmu od pytania do decyzji; quiz i ćwiczenia sprawdzają, czy odróżniasz kierunki warunkowania bez podpowiedzi.",
+      intro = "Największym ryzykiem tego wykładu nie jest błąd rachunkowy, lecz odpowiedź na niewłaściwe pytanie. Ściąga porządkuje audyt alarmu od pytania do decyzji.",
       sections = list(list(
         id = "serpuchow-policzony", title = "Serpuchów, policzony",
         body = list(a3_stop_serpuchow_case_ui)

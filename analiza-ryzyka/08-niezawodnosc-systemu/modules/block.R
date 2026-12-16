@@ -1,64 +1,5 @@
 # Blok 08: Niezawodność systemu -----------------------------------------
 
-system_quiz <- list(questions = list(
-  list(question = "Dla dwóch niezależnych gałęzi równoległych system zawodzi, gdy…", choices = c("zawiodą obie gałęzie" = "both", "zawiedzie dowolna jedna" = "one", "zawsze po średnim czasie życia" = "mean"), correct = "both", explanation = "W układzie równoległym sukces wymaga co najmniej jednej działającej gałęzi."),
-  list(question = "Niezależne elementy w szeregu mają R=0.9 i 0.8. Jakie jest R systemu?",
-    choices = c("0.98" = "a", "0.85" = "b", "0.72" = "c"), correct = "c",
-    explanation = "System wymaga obu elementów: 0.9×0.8=0.72."),
-  list(question = "Dwie gałęzie mają R=0.9 i wspólne zasilanie o R=0.99. Jakie jest R układu?",
-    choices = c("0.81" = "a", "0.9801" = "b", "0.99" = "c"), correct = "b",
-    explanation = "Warunkowo bez utraty zasilania redundancja daje 0.99; całość 0.99×0.99."),
-  list(question = "φ(x_A,x_B,x_C)=x_A. Czy ten trzyczęściowy model jest koherentny?",
-    choices = c("Nie, B i C są nieistotne" = "a", "Tak, bo φ jest niemalejąca" = "b", "Nie, bo φ czasami wynosi zero" = "c"), correct = "a",
-    explanation = "Koherentność wymaga monotoniczności i istotności każdego uwzględnionego elementu."),
-  list(question = "Czy zwykły wzór na równoległe R wystarcza dla rezerwy uruchamianej po awarii?",
-    choices = c("Tak, zawsze są dwa elementy" = "a", "Tak, jeśli mają identyczny MTTF" = "b", "Nie, trzeba określić oczekiwanie i przełączenie" = "c"), correct = "c",
-    explanation = "Rezerwa oczekująca ma inny czas pracy i dodatkowy mechanizm przełączenia.")
-))
-system_exercises <- list(
-  list(
-    task = "Struktura: zapisz tabelę ośmiu stanów dla φ=x_C·[1-(1-x_A)(1-x_B)]. Sprawdź monotoniczność i istotność każdego elementu; porównaj z φ=x_A, gdy w modelu pozostają także B i C.",
-    answer = c(
-      "Stany zapisujemy jako (x_A, x_B, x_C). φ = 1 tylko dla (1, 0, 1), (0, 1, 1) i (1, 1, 1); w pozostałych pięciu stanach — (0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (0, 0, 1) — φ = 0.",
-      "Monotoniczność: zmiana dowolnego x_i z 0 na 1 nigdy nie zamienia jedynki w zero, bo φ jest iloczynem x_C i funkcji niemalejącej względem x_A i x_B. Istotność: A rozstrzyga przy (x_B, x_C) = (0, 1), bo φ(0, 0, 1) = 0 i φ(1, 0, 1) = 1; B symetrycznie przy (x_A, x_C) = (0, 1); C rozstrzyga przy (x_A, x_B) = (1, 1). Funkcja jest koherentna.",
-      "Dla φ = x_A stany B i C nigdy nie zmieniają wyniku, więc są nieistotne i model trzyelementowy nie jest koherentny — albo B i C są w nim zbędne, albo pominięto drogę sukcesu, na której mają znaczenie."
-    )
-  ),
-  list(
-    task = "Bananpol: policz R systemu szeregowego dla R1=0.92, R2=0.95 i R3=0.98.",
-    answer = "Ze wzoru (8.2): R_s = 0.92 · 0.95 · 0.98 = 0.85652 ≈ 0.857. Prawdopodobieństwo awarii systemu w wymaganym czasie pracy to około 0.143 — więcej niż awaria najsłabszego elementu (0.08). Wynik jest poprawny tylko przy wspólnym czasie pracy i niezależności elementów."
-  ),
-  list(
-    task = "Diagnostyka: wskaż, dlaczego wspólne zasilanie podważa zwykły rachunek redundancji.",
-    answer = c(
-      "Wzór (8.3) mnoży prawdopodobieństwa awarii gałęzi, a to wymaga niezależności. Wspólne zasilanie jest zdarzeniem, które samo wyłącza obie gałęzie naraz, więc awarie gałęzi są dodatnio zależne: P(obie zawodzą) jest większe od iloczynu P(A zawodzi) · P(B zawodzi).",
-      "Poprawny rachunek wydziela wspólne zasilanie jako osobny blok szeregowy albo jawne zdarzenie wspólne (wzór 8.10). Przy q = 0.01 i wentylatorach 0.92 i 0.95 ryzyko rośnie z 0.004 do około 0.014, a ponad 70% tego ryzyka pochodzi z jednej wspólnej przyczyny."
-    )
-  ),
-  list(
-    task = "Transfer: zapisz logikę sukcesu systemu hamulcowego z dwiema niezależnymi gałęziami i wspólnym sterownikiem.",
-    answer = c(
-      "Sukces: sterownik S działa oraz działa co najmniej jedna gałąź hamulcowa. Funkcja struktury: φ = x_S · [1 - (1 - x_1)(1 - x_2)]. Niezawodność: R = R_S · [1 - (1 - R_1)(1 - R_2)] — ta sama postać co wzór (8.4).",
-      "Na przykład przy R_S = 0.99 i R_1 = R_2 = 0.95 dostajemy 0.99 · (1 - 0.05²) = 0.99 · 0.9975 ≈ 0.988. Sterownik jest wąskim gardłem: jego istotność Birnbauma wynosi 0.9975, a każdej gałęzi tylko 0.99 · 0.05 ≈ 0.05."
-    )
-  ),
-  list(
-    task = "Beta-factor: dwa jednakowe wentylatory mają niezawodność 0.92 na 1000 h (model wykładniczy), a udział awarii ze wspólnej przyczyny wynosi β = 0.05. Oblicz R układu równoległego i porównaj z rachunkiem przy pełnej niezależności.",
-    answer = c(
-      "Niezależnie: 1 - 0.08² = 0.9936, czyli ryzyko 0.0064.",
-      "Ze wzoru (8.12): λ = -ln 0.92 / 1000 ≈ 8.34 · 10⁻⁵ na godzinę. Część wspólna: e^(-0.05·λ·1000) ≈ 0.99584; część niezależna: (1 - e^(-0.95·λ·1000))² ≈ 0.00580. R ≈ 0.99584 · (1 - 0.00580) ≈ 0.9901, czyli ryzyko około 0.0099.",
-      "Pięcioprocentowy udział wspólnej przyczyny zwiększa ryzyko o około 55% (0.0099 / 0.0064 ≈ 1.55)."
-    )
-  ),
-  list(
-    task = "Ile gałęzi: jedna gałąź ma R = 0.8. Ile niezależnych gałęzi równoległych potrzeba do R ≥ 0.999? Co się zmieni, jeśli wszystkie gałęzie dzielą zasilanie o q = 0.01?",
-    answer = c(
-      "Ze wzoru (8.14): n ≥ ln(0.001) / ln(0.2) ≈ 4.29, więc n = 5. Sprawdzenie: 1 - 0.2⁴ = 0.9984 < 0.999, a 1 - 0.2⁵ = 0.99968.",
-      "Przy wspólnym zasilaniu R = 0.99 · [1 - 0.2ⁿ] < 0.99 dla każdego n. Cel 0.999 jest nieosiągalny samą liczbą gałęzi; trzeba poprawić zasilanie albo je zdublować."
-    )
-  )
-)
-
 system_sciaga_widget <- figure_panel(
   label = "Ściąga 8.1",
   title = "Architektury, funkcje struktury i wzory",
@@ -701,11 +642,10 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
     )
   ),
   list(
-    id = "sciaga", title = "Ściąga i sprawdzenie",
+    id = "sciaga", title = "Podsumowanie i ściąga",
     lead = "Najpierw architektura, potem rachunek. Funkcja → wymagany czas pracy → architektura → zależności → wynik; rachunek ma odzwierciedlać fizyczną architekturę.",
     intro = c(
-      "Rachunek systemowy sprowadza się do dwóch wzorów i jednej dyscypliny: iloczyn dla szeregu, dopełnienie iloczynu dla redundancji, i bezwzględny wymóg wspólnego czasu pracy oraz jawnych wspólnych przyczyn. Pięć kroków poniżej wystarcza do audytu każdej analizy — własnej i cudzej.",
-      "Quiz sprawdza logikę sukcesu i porażki w obu układach, koherentność modelu i rezerwę oczekującą. Ćwiczenia zaczynają się od zapisu funkcji struktury, prowadzą przez rachunek szeregowy, diagnozę wspólnego zasilania i logikę systemu hamulcowego — transfer warsztatu poza chłodnię — a kończą na modelu beta-factor i doborze liczby gałęzi."
+      "Rachunek systemowy sprowadza się do dwóch wzorów i jednej dyscypliny: iloczyn dla szeregu, dopełnienie iloczynu dla redundancji, i bezwzględny wymóg wspólnego czasu pracy oraz jawnych wspólnych przyczyn. Pięć kroków poniżej wystarcza do audytu każdej analizy — własnej i cudzej."
     ),
     sections = list(
       list(
@@ -730,8 +670,7 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
         # P24B: mapa pięciu kroków z wynikiem każdego kroku (zastąpiła listę punktowaną)
         body = list(
           s8p_get("s8p_24b_ui")
-        ),
-        widget = risk_assessment_ui("s8", system_quiz, system_exercises)),
+        )),
       list(id = "most", title = "Co dalej", text = "Opisaliśmy logikę sukcesu: kiedy system działa. Następny wykład odwróci perspektywę i zapyta, jakie kombinacje przyczyn prowadzą do awarii — to ta sama algebra, ale czytana od strony zdarzenia szczytowego.")
     )
   )

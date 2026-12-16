@@ -401,13 +401,6 @@ ch5_ui <- list(
       kurtoza bywa więc wskazówką, żeby obejrzeć histogram i sprawdzić,
       czy w danych nie kryje się kilka grup."),
 
-    lc_chapter_next(
-      num       = "06",
-      title     = "Quiz",
-      lead      = "sprawdź się — rozpoznawanie typów zmiennych w praktyce.",
-      target_id = "ch-quiz"
-    ),
-
     br(), br()
   )
 )

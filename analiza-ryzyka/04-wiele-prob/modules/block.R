@@ -1,69 +1,5 @@
 # Blok 04: Wiele prób -----------------------------------------------------
 
-proby_quiz <- list(questions = list(
-  list(
-  question = "Który warunek jest konieczny dla prostego modelu dwumianowego?",
-  choices = c(
-    "Stała liczba prób i to samo p w każdej próbie" = "fixed",
-    "Rosnące p po każdej awarii" = "growing",
-    "Co najmniej trzy możliwe wyniki próby" = "three"
-  ),
-  correct = "fixed",
-  explanation = "Model wymaga ustalonego n, dwóch wyników, stałego p i niezależności prób."
-),
-  list(question = "Dla n=100 i p=0.02 ile wynosi E(X)?",
-    choices = c("0.02" = "a", "98" = "b", "2" = "c"), correct = "c",
-    explanation = "E(X)=np=2; pojedyncza partia może dać inny wynik."),
-  list(question = "Jak policzyć co najmniej jedną wadę?",
-    choices = c("p^n" = "a", "1-(1-p)^n" = "b", "np w każdym przypadku" = "c"), correct = "b",
-    explanation = "Przez dopełnienie zdarzenia, że wszystkie próby zakończą się bez wady."),
-  list(question = "Co oznacza P(X≤2) w planie akceptacji c=2?",
-    choices = c("Prawdopodobieństwo przyjęcia partii" = "a", "Prawdopodobieństwo dokładnie dwóch wad" = "b", "Prawdopodobieństwo odrzucenia partii" = "c"), correct = "a",
-    explanation = "Przyjmujemy partię, gdy liczba wad nie przekracza limitu."),
-  list(question = "Zero wad w 100 niezależnych próbach przy ustalonym n. Jaki wniosek jest poprawny?",
-    choices = c("Udowodniono p=0" = "a", "Następna partia na pewno nie ma wad" = "b", "Górna jednostronna granica 95% dla p wynosi około 0.0295" = "c"), correct = "c",
-    explanation = "Niezaobserwowanie wady pozostawia niepewność parametru; granica wynika z (1-p)^100=0.05.")
-))
-proby_exercises <- list(
-  list(
-    task = tagList(tags$p("Bananpol: dla \\(n = 100\\) i \\(p = 0.02\\) policz:"), risk_parts("\\(P(X = 0)\\);", "\\(P(X = 2)\\);", "\\(P(X \\ge 1)\\).")),
-    answer = c(
-      "Ze wzoru (4.3): \\(P(X = 0) = 0.98^{100} \\approx 0.133\\); \\(P(X = 2) = \\binom{100}{2} \\cdot 0.02^2 \\cdot 0.98^{98} = 4950 \\cdot 0.0004 \\cdot 0.1381 \\approx 0.273\\).",
-      "Ze wzoru (4.6): \\(P(X \\ge 1) = 1 - P(X = 0) = 1 - 0.98^{100} \\approx 0.867\\). Co najmniej jeden niesprawny zawór pojawi się w około 87% partii, choć pojedynczy zawór zawodzi tylko w 2% przypadków."
-    )
-  ),
-  list(
-    task = "Diagnostyka: partia pochodzi z dwóch dostaw o różnej jakości. Które założenie modelu dwumianowego jest zagrożone?",
-    answer = c(
-      "Zagrożona jest stałość \\(p\\): zawory z dwóch dostaw mają różne prawdopodobieństwa niesprawności, więc próby nie są jednakowe.",
-      "Jak w przykładzie 4.3, średnia liczba wad może pozostać taka sama, ale rozkład robi się szerszy: częściej zdarzają się partie bez wad i partie z wieloma wadami. Rozwiązaniem jest podział na warstwy — osobny model dla każdej dostawy."
-    )
-  ),
-  list(
-    task = "Transfer: zdefiniuj próbę, sukces i \\(n\\) dla kontroli 30 mocowań rusztowania.",
-    answer = c(
-      "Próba: kontrola jednego mocowania według tej samej procedury. Sukces (zdarzenie liczone): mocowanie niesprawne. \\(n = 30\\), ustalone przed kontrolą.",
-      "Jeśli \\(p = 0.01\\), to \\(E(X) = 30 \\cdot 0.01 = 0.3\\), a \\(P(X \\ge 1) = 1 - 0.99^{30} \\approx 0.260\\). Warto też zapytać, czy mocowania montowała ta sama ekipa — wspólna przyczyna błędów podważyłaby niezależność."
-    )
-  ),
-  list(
-    task = tagList(tags$p("Plan odbioru: losujemy \\(n = 80\\) zaworów i przyjmujemy partię, gdy niesprawnych jest co najwyżej \\(c = 2\\). Oblicz prawdopodobieństwo przyjęcia partii:"),
-      risk_parts("dobrej (\\(p = 0.01\\));", "słabej (\\(p = 0.05\\)).")),
-    answer = c(
-      "Ze wzoru (4.7): \\(P(\\text{przyjęcia}) = P(X \\le 2)\\) dla \\(X \\sim B(80, p)\\).",
-      "Dla \\(p = 0.01\\): \\(P(X \\le 2) \\approx 0.953\\), więc dobra partia jest odrzucana w około 5% przypadków. Dla \\(p = 0.05\\): \\(P(X \\le 2) \\approx 0.231\\), więc słaba partia przechodzi mniej więcej raz na cztery–pięć odbiorów."
-    )
-  ),
-  list(
-    task = tagList(tags$p("Ekspozycja skumulowana: pracownik magazynu wykonuje codziennie czynność, przy której ryzyko urazu wynosi 0.001 na dzień. Rok ma 250 dni roboczych."),
-      risk_parts("Oblicz \\(P(\\text{co najmniej jednego urazu})\\) w ciągu roku.", "Wyznacz, po ilu dniach ryzyko skumulowane przekroczy 50%.")),
-    answer = c(
-      "Ze wzoru (4.6): po 250 dniach \\(1 - 0.999^{250} \\approx 0.221\\).",
-      "Szukamy najmniejszego \\(n\\), dla którego \\(1 - 0.999^{n} \\ge 0.5\\), czyli \\(n \\ge \\ln 0.5 / \\ln 0.999 \\approx 692.8\\). Odpowiedź: 693 dni, czyli niecałe trzy lata pracy (około 2.8 roku)."
-    )
-  )
-)
-
 proby_variable_widget <- figure_panel(
   label = "Słownik",
   title = "Jedna kontrola zaworu jako zmienna losowa",
@@ -109,8 +45,7 @@ proby_sciaga_widget <- tagList(
       ),
       narrow = "cards", prose = TRUE
     )
-  ),
-  risk_assessment_ui("p4", proby_quiz, proby_exercises)
+  )
 )
 
 proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
@@ -703,9 +638,9 @@ proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
     decision = "Porównaj kilka jakości partii, zanim wybierzesz \\(n\\) i limit akceptacji."
   ),
   list(
-    id = "sprawdzenie", title = "Ściąga i sprawdzenie",
+    id = "sprawdzenie", title = "Podsumowanie i ściąga",
     lead = "Najpierw jednostka, potem wzór. Jednostka → założenia → B(n,p) → co najmniej / co najwyżej k → decyzja.",
-    intro = "Model dwumianowy jest pierwszym „gotowym” rozkładem w kursie i łatwo go nadużyć: wystarczy przeoczyć zmienne \\(p\\) albo zależność prób. Ściąga zbiera pytania i zapisy; quiz oraz ćwiczenia sprawdzają, czy potrafisz zarówno policzyć wynik, jak i zauważyć, kiedy liczyć nie wolno.",
+    intro = "Model dwumianowy jest pierwszym „gotowym” rozkładem w kursie i łatwo go nadużyć: wystarczy przeoczyć zmienne \\(p\\) albo zależność prób. Ściąga zbiera pytania i zapisy potrzebne, by zarówno policzyć wynik, jak i zauważyć, kiedy liczyć nie wolno.",
     sections = list(
       list(
         id = "podsumowanie", title = "Podsumowanie",

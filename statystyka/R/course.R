@@ -20,7 +20,14 @@
     list(num = "VIII", slug = "projekt-1",  title = "Projekt grupowy I",           short = "Projekt cz. I",  href = "#"),
     list(num = "IX",   slug = "dane",       title = "Dobre dane",                  short = "Dane",         href = "#"),
     list(num = "X",    slug = "projekt-2",  title = "Projekt grupowy II",          short = "Projekt cz. II", href = "#"),
-    list(num = "XI",   slug = "case",       title = "Case studies",                short = "Case studies", href = "#")
+    list(num = "XI",   slug = "case",       title = "Case studies",                short = "Case studies", href = "#"),
+    # Listy zadań i quizy do ćwiczeń: gotowe strony z folderu przedmiotu, kopiowane
+    # do <kurs>/cwiczenia/ (scripts/sync_cwiczenia.sh). kind = "practice":
+    # zakładka wyróżniona i prowadząca wprost do pliku (href).
+    list(num = "✎", slug = "listy", title = "Listy zadań", short = "Listy",
+         href = "listy-zadan.html", kind = "practice"),
+    list(num = "?", slug = "quizy", title = "Quizy do list", short = "Quizy",
+         href = "quizy.html", kind = "practice")
   ),
 
   # Mapowanie lecture_id → slug modułu

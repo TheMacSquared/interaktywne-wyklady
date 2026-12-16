@@ -59,6 +59,8 @@
 # scripts/build_static.R (lista w options(lc.static.lectures)); wykład jeszcze
 # niezbudowany zostaje placeholderem z course.R.
 .lc_module_link <- function(m, is_active) {
+  # Listy zadań i quizy (kind = "practice") to gotowe pliki obok wykładów.
+  if (identical(m$kind, "practice")) return(m$href)
   hits <- vapply(.LC_LECTURE_MODULE, identical, logical(1), m$slug)
   href <- if (any(hits) && !is_active) .lc_static_href(names(.LC_LECTURE_MODULE)[hits][[1]])
   if (is.null(href)) m$href else href
@@ -89,7 +91,17 @@ module_tabs <- function(current_slug = NULL, chapters_toggle = NULL) {
     )
   )
 
-  tabs <- lapply(.LC_MODULES, function(m) {
+  # Listy zadań i quizy (kind = "practice") stoją poza przewijanym paskiem
+  # wykładów, przypięte z prawej, więc są zawsze widoczne.
+  is_practice <- vapply(.LC_MODULES, function(m) identical(m$kind, "practice"), logical(1))
+  practice_links <- lapply(.LC_MODULES[is_practice], function(m) {
+    tags$a(class = "lc-tab lc-tab-practice", href = m$href, title = m$title,
+           tags$span(class = "lc-tab-num", m$num),
+           tags$span(class = "lc-tab-title-full", m$title),
+           tags$span(class = "lc-tab-title-short", m$short))
+  })
+
+  tabs <- lapply(.LC_MODULES[!is_practice], function(m) {
     is_active <- !is.null(current_slug) && identical(m$slug, current_slug)
     href <- .lc_module_link(m, is_active)
     tags$a(
@@ -102,11 +114,13 @@ module_tabs <- function(current_slug = NULL, chapters_toggle = NULL) {
     )
   })
 
-  menu_items <- lapply(.LC_MODULES, function(m) {
+  # W menu (wąskie ekrany) listy i quizy są na górze, przed wykładami.
+  menu_items <- lapply(c(.LC_MODULES[is_practice], .LC_MODULES[!is_practice]), function(m) {
     is_active <- !is.null(current_slug) && identical(m$slug, current_slug)
     href <- .lc_module_link(m, is_active)
     tags$a(
-      class = paste("lc-tabs-menu-item", if (is_active) "lc-tabs-menu-item-active"),
+      class = paste("lc-tabs-menu-item", if (is_active) "lc-tabs-menu-item-active",
+                    if (identical(m$kind, "practice")) "lc-tabs-menu-item-practice"),
       href  = href,
       title = m$title,
       tags$span(class = "lc-tab-num", m$num),
@@ -157,6 +171,7 @@ module_tabs <- function(current_slug = NULL, chapters_toggle = NULL) {
       tags$div(class = "lc-tabs-list", tabs),
       scroll_controls[[2]]
     ),
+    if (length(practice_links)) tags$div(class = "lc-tabs-practice", practice_links),
     menu
   )
 }

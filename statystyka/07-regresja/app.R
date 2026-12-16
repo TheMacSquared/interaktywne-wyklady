@@ -58,7 +58,6 @@ source(file.path(app_dir, "modules", "ch3_wieloraka.R"),   local = TRUE)
 source(file.path(app_dir, "modules", "ch3b_kontekst.R"),   local = TRUE)
 source(file.path(app_dir, "modules", "ch4_porownanie.R"),  local = TRUE)
 source(file.path(app_dir, "modules", "ch5_logistyczna.R"), local = TRUE)
-source(file.path(app_dir, "modules", "ch7_cwiczenia.R"),   local = TRUE)
 source(file.path(app_dir, "modules", "pojecia.R"),        local = TRUE)
 
 # ============================================================================
@@ -67,7 +66,7 @@ source(file.path(app_dir, "modules", "pojecia.R"),        local = TRUE)
 
 .chapters <- list(
   ch0_map_ui, ch1_ui, ch2_ui, ch3_ui, ch3b_ui,
-  ch4_ui, ch5_ui, ch7_ui
+  ch4_ui, ch5_ui
 )
 
 ui <- lecture_page(

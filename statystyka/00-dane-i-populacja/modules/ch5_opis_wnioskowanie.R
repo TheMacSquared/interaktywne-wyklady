@@ -165,13 +165,6 @@ ch5_ui <- list(
        daje taki obraz, zależy od n.",
       "Opis dotyczy próby, wnioskowanie przenosi wynik na populację
        i zawsze niesie niepewność."
-    ),
-
-    lc_chapter_next(
-      num       = "06",
-      title     = "Quiz",
-      lead      = "populacja, próba, parametr czy statystyka?",
-      target_id = "ch-quiz"
     )
   )
 )

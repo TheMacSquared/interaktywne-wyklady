@@ -4,6 +4,8 @@
 # <out>/<kurs>/index.html. Lista powstaje z katalogów kursów (app.R: numer
 # i tytuł wykładu); odnośnik dostaje każdy wykład, którego strona jest już
 # zbudowana przez scripts/build_static.R, pozostałe są oznaczone jako niedostępne.
+# Listy zadań i quizy kursu (<kurs>/cwiczenia/, scripts/sync_cwiczenia.sh) są
+# kopiowane do <out>/<kurs>/ i mają w karcie kursu osobny, wyróżniony blok.
 #
 # Użycie (z katalogu repozytorium):
 #   Rscript scripts/build_index.R              # dist/
@@ -37,6 +39,36 @@ app_field <- function(txt, field) {
   if (length(hit)) sub("^[^\"]*\"([^\"]*)\"$", "\\1", hit) else NA_character_
 }
 esc <- function(x) gsub(">", "&gt;", gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE), fixed = TRUE)
+
+# Listy zadań i quizy kursu: pliki z <kurs>/cwiczenia/ (nazwa w dist = nazwa pliku).
+practice_pages <- list(
+  list(file = "listy-zadan.html", num = "✎", title = "Listy zadań", sub = "zadania na ćwiczenia"),
+  list(file = "quizy.html",       num = "?", title = "Quizy do list", sub = "nauka i rzutnik")
+)
+practice_of <- function(course) {
+  Filter(function(p) file.exists(file.path(repo_root, course, "cwiczenia", p$file)), practice_pages)
+}
+
+# Kopia strony ćwiczeń do <out>/<kurs>/ bez zmian w treści; dopisany tylko
+# znacznik noindex, jak w wykładach i spisach.
+copy_practice <- function(course) {
+  for (p in practice_of(course)) {
+    html <- read_text(file.path(repo_root, course, "cwiczenia", p$file))
+    if (!grepl('name="robots"', html, fixed = TRUE)) {
+      html <- sub("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', html, fixed = TRUE)
+    }
+    writeLines(html, file.path(out_root, course, p$file), useBytes = TRUE)
+  }
+}
+
+practice_block <- function(course, prefix) {
+  pages <- practice_of(course)
+  if (!length(pages)) return("")
+  items <- vapply(pages, function(p) sprintf(
+    '<li><a href="%s%s"><span class="h-n" aria-hidden="true">%s</span><span class="h-t">%s<small>%s</small></span><span class="h-go" aria-hidden="true">→</span></a></li>',
+    prefix, p$file, p$num, esc(p$title), esc(p$sub)), "")
+  paste0('<div class="h-practice"><p class="h-practice-l">Ćwiczenia</p><ul>', paste(items, collapse = ""), "</ul></div>")
+}
 
 lectures_of <- function(course) {
   dirs <- sort(list.dirs(file.path(repo_root, course), recursive = FALSE, full.names = FALSE))
@@ -128,6 +160,16 @@ html[data-theme="dark"] .home{
 .h-off .h-t{color:var(--upwr-ink-subtle)}
 .h-off small{display:block;font-size:.8em}
 
+/* Ćwiczenia: listy zadań i quizy poza wykładami (barwa kursu) */
+.h-practice{margin:18px 0 8px;padding:14px 16px;background:var(--ct);border-left:4px solid var(--c)}
+.h-practice-l{font:700 .66em var(--upwr-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:0 0 8px}
+.h-practice ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.h-practice a{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;align-items:center;gap:8px;min-height:44px;padding:6px 10px;background:var(--upwr-surface);border:1px solid var(--upwr-rule-soft);border-radius:6px;text-decoration:none;color:var(--upwr-ink)}
+.h-practice a:hover{border-color:var(--c)}
+.h-practice a:hover .h-go{color:var(--c)}
+.h-practice .h-n{color:var(--c);font-size:1em}
+.h-practice small{display:block;font-size:.78em;color:var(--upwr-ink-subtle)}
+
 /* Jak korzystać */
 .h-how{border-top:2px solid var(--upwr-ink);padding-block:22px 48px;display:grid;grid-template-columns:12em repeat(3,minmax(0,1fr));gap:20px 32px}
 .h-how-l{font:700 .7em/2 var(--upwr-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--upwr-ink)}
@@ -145,6 +187,7 @@ html[data-theme="dark"] .home{
 }
 @container (max-width:480px){
   .home{font-size:16px}
+  .h-practice ul{grid-template-columns:minmax(0,1fr)}
   .h-nav a{display:none}
 }
 '
@@ -190,7 +233,8 @@ course_card <- function(course, index, prefix) {
     sprintf('<section class="h-course %s" id="%s" aria-labelledby="%s">', info$cls, info$anchor, head_id),
     sprintf('<div class="h-c-head"><span class="h-c-tag">Kurs %d</span><span class="h-c-count">%s</span></div>', index, n_lectures(nrow(lec))),
     sprintf('<h2 class="h-c-title" id="%s">%s</h2>', head_id, esc(info$title)),
-    start, '<ol class="h-list">', paste(items, collapse = ""), "</ol></section>"
+    start, '<ol class="h-list">', paste(items, collapse = ""), "</ol>",
+    practice_block(course, prefix), "</section>"
   )
 }
 
@@ -249,6 +293,7 @@ writeLines(page("Interaktywne wykłady", "", nav_home, paste(titles, collapse = 
 for (i in seq_along(courses)) {
   course <- names(courses)[i]
   dir.create(file.path(out_root, course), showWarnings = FALSE)
+  copy_practice(course)
   nav <- paste0('<a href="../index.html">Wszystkie kursy</a>',
                 paste(vapply(setdiff(names(courses), course), function(other) {
                   sprintf('<a href="../%s/index.html">%s</a>', other, esc(courses[[other]]$title))

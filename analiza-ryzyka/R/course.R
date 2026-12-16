@@ -18,7 +18,14 @@
     list(num = "07", slug = "czas-zycia",  title = "Czas życia",           short = "Czas życia", href = "#"),
     list(num = "08", slug = "systemy",     title = "Niezawodność systemu", short = "Systemy",    href = "#"),
     list(num = "09", slug = "fta",         title = "Drzewo błędów",        short = "FTA",        href = "#"),
-    list(num = "10", slug = "decyzja",     title = "Od modelu do decyzji", short = "Decyzja",    href = "#")
+    list(num = "10", slug = "decyzja",     title = "Od modelu do decyzji", short = "Decyzja",    href = "#"),
+    # Listy zadań i quizy do ćwiczeń: gotowe strony z folderu przedmiotu, kopiowane
+    # do <kurs>/cwiczenia/ (scripts/sync_cwiczenia.sh). kind = "practice":
+    # zakładka wyróżniona i prowadząca wprost do pliku (href).
+    list(num = "✎", slug = "listy", title = "Listy zadań", short = "Listy",
+         href = "listy-zadan.html", kind = "practice"),
+    list(num = "?", slug = "quizy", title = "Quizy do list", short = "Quizy",
+         href = "quizy.html", kind = "practice")
   ),
 
   # Mapowanie lecture_id → slug modułu

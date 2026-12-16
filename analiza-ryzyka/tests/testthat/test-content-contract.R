@@ -22,35 +22,8 @@ testthat::test_that("bloki 01–10 realizują stały rytm dydaktyczny", {
     testthat::expect_gte(lengths(regmatches(controls, gregexpr("sliderInput|selectInput|checkboxGroupInput|actionButton|lc_slider|lc_sf_slider|lc_segmented|lc_action|lc-action|lc_sf_action|_seg\\(|_button\\(", controls, perl = TRUE))), 2, label = app)
     if (!app %in% no_decision) testthat::expect_true(grepl("decision", text, fixed = TRUE))
     testthat::expect_true(grepl("Ściąga", text, fixed = TRUE))
-    testthat::expect_true(grepl("risk_assessment_ui", text, fixed = TRUE))
-    testthat::expect_true(grepl("exercises", text, fixed = TRUE))
+    # Quiz i lista zadań nie są częścią wykładu (listy i quizy kursu: <kurs>/cwiczenia/).
+    testthat::expect_false(grepl("risk_assessment_ui", text, fixed = TRUE))
   }
 })
 
-testthat::test_that("każdy blok ma pięć własnych pytań z poprawnymi kluczami", {
-  env <- new.env(parent = globalenv())
-  sys.source(file.path(risk_root, "R", "risk_block.R"), envir = env)
-  files <- file.path(risk_root, names(expected_apps), "modules", "block.R")
-  all_questions <- character()
-  for (file in files) {
-    # Oceniamy sam zestaw treści: przypisanie obiektu o nazwie *_quiz. Nie musi być
-    # pierwszym wyrażeniem pliku (w 05 przed quizem stoją obiekty karty planu).
-    expressions <- parse(file)
-    is_quiz <- vapply(expressions, function(e) {
-      is.call(e) && identical(e[[1]], as.name("<-")) && is.name(e[[2]]) && grepl("_quiz$", as.character(e[[2]]))
-    }, logical(1))
-    testthat::expect_true(any(is_quiz), info = file)
-    quiz_expr <- expressions[[which(is_quiz)[1]]]
-    eval(quiz_expr, envir = env)
-    quiz <- get(as.character(quiz_expr[[2]]), envir = env)
-    questions <- env$risk_quiz_questions(quiz)
-    testthat::expect_length(questions, 5)
-    for (question in questions) {
-      testthat::expect_true(question$correct %in% unname(question$choices))
-      testthat::expect_true(nzchar(question$explanation))
-      testthat::expect_true(!anyDuplicated(unname(question$choices)))
-      all_questions <- c(all_questions, question$question)
-    }
-  }
-  testthat::expect_false(anyDuplicated(all_questions) > 0)
-})

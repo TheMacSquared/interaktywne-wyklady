@@ -39,14 +39,14 @@ testthat::test_that("dane pingwinów są kompletne dla modeli dydaktycznych", {
   )
 })
 
-testthat::test_that("synteza zachowuje dwanaście jawnych tematów", {
+testthat::test_that("synteza zachowuje jedenaście jawnych tematów (ćwiczenia są poza wykładem)", {
   env <- new.env(parent = globalenv())
   expressions <- parse(file.path(
     stat_root, "07-regresja", "modules", "ch0_mapa.R"
   ))
   eval(expressions[[1]], envir = env)
 
-  testthat::expect_equal(nrow(env$.regression_topics), 12)
+  testthat::expect_equal(nrow(env$.regression_topics), 11)
   testthat::expect_true(all(c("rdzeń", "pogłębienie") %in% env$.regression_topics$level))
   testthat::expect_false(anyDuplicated(env$.regression_topics$order) > 0)
 })

@@ -95,7 +95,7 @@ Tytuł:
 - nazywa wprost pojęcia, które rozdział definiuje, w brzmieniu z `risk_definition()` i szuflady pojęć; gdy rozdział wprowadza dwa pojęcia, wymienia oba („Układ mieszany i funkcja struktury”);
 - forma rzeczownikowa, bez pytań, bez kropki i bez dopisków po dwukropku;
 - bez haseł i metafor („Te same części, trzy różne systemy”) oraz bez ogólnych etykiet, z których nie wynika treść („Struktura systemu”, „Założenia modelu”);
-- rozdziały podsumowujące mają tytuł funkcjonalny „Ściąga i sprawdzenie”;
+- rozdziały podsumowujące mają tytuł funkcjonalny „Podsumowanie i ściąga”; quiz i ćwiczenia nie są ich częścią (`shared/DESIGN_CONTRACT.md`, „Quizy i listy zadań”);
 - test: student szukający pojęcia przed kolokwium trafia do rozdziału po samym tytule.
 
 Akapit wprowadzający (`lead`):

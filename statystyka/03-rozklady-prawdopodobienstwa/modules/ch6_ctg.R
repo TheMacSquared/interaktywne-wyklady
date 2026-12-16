@@ -359,13 +359,6 @@ ch6_ui <- list(
     # Ryc. 6.7: domknięcie „Drzewo rodu rozkładów” (stops_ch6.R)
     lc_h2("ch6-domkniecie", "Domknięcie wykładu"),
 
-    s3p_d2_ui,
-
-    lc_chapter_next(
-      num       = "07",
-      title     = "Quiz",
-      lead      = "rozpoznawanie rozkładów w praktyce.",
-      target_id = "ch-quiz"
-    )
+    s3p_d2_ui
   )
 )

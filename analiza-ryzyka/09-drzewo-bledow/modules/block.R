@@ -1,65 +1,5 @@
 # Blok 09: Analiza drzewa błędów ----------------------------------------
 
-fta_quiz <- list(questions = list(
-  list(question = "Czy dla bramki OR wolno zawsze dodać prawdopodobieństwa wejść?", choices = c("Nie — suma podwójnie liczy część wspólną" = "no", "Tak — OR z definicji jest sumą" = "yes", "Tylko gdy wartości są większe od 0.5" = "large"), correct = "no", explanation = "Dla niezależnych wejść używamy 1-∏(1-p_i); dla zdarzeń rozłącznych suma jest dokładna; dla niezależnych rzadkich zdarzeń stanowi przybliżenie."),
-  list(question = "Dla I ∩ (D ∪ S), jakie są minimalne przekroje?",
-    choices = c("{D,S}" = "a", "{I,D,S} jako jedyny" = "b", "{I,D} i {I,S}" = "c"), correct = "c",
-    explanation = "Każdy z dwóch zestawów wystarcza; usunięcie dowolnego jego elementu odbiera wystarczalność."),
-  list(question = "Ten sam liść C o q=0.05 pojawia się dwa razy pod AND. Ile wynosi P(C ∩ C)?",
-    choices = c("0.0975" = "a", "0.05" = "b", "0.0025" = "c"), correct = "b",
-    explanation = "C ∩ C=C; powtórzenie rysunku nie tworzy niezależnego zdarzenia."),
-  list(question = "Magazyn ma dwie instalacje gaśnicze, z których każda sama gasi pożar. Kiedy zawodzi ochrona?",
-    choices = c("Gdy zawiodą obie — AND" = "a", "Gdy zawiedzie jedna — OR" = "b", "Zawsze przy zapłonie" = "c"), correct = "a",
-    explanation = "Logika jest inna niż w łańcuchu, w którym detekcja i wykonanie są wymagane razem."),
-  list(question = "Co trzeba założyć w P(I)[1-(1-d)(1-s)], gdzie d=P(D | I), s=P(S | I)?",
-    choices = c("Niezależność I od skutku TOP" = "a", "Rozłączność D i S" = "b", "Niezależność D i S warunkowo przy I" = "c"), correct = "c",
-    explanation = "Reguła iloczynu z warunkowaniem jest ogólna; niezależność potrzebna jest do dopełnienia iloczynu wewnątrz OR.")
-))
-fta_exercises <- list(
-  list(
-    task = "Architektura: dla P(I)=0.005, d=0.05 i s=0.08 porównaj łańcuch wymagający obu funkcji z dwiema instalacjami gaśniczymi, z których każda sama gasi pożar i zawodzi z prawdopodobieństwem 0.05 albo 0.08. Następnie dodaj wspólną przyczynę q=0.01 do łańcucha i wyznacz minimalne przekroje.",
-    answer = c(
-      "Łańcuch (obie funkcje wymagane, niepowodzenia łączy OR): P(TOP) = 0.005 · [1 - 0.95 · 0.92] = 0.005 · 0.126 = 0.00063. Dwie instalacje gaśnicze (niepowodzenia łączy AND): P(TOP) = 0.005 · 0.05 · 0.08 = 0.00002. Te same liczby dają ryzyko różne o czynnik 31.5, wyłącznie przez architekturę.",
-      "Wspólna przyczyna w łańcuchu: TOP = I ∩ (C ∪ D₀ ∪ S₀), a d = 0.05 i s = 0.08 traktujemy jako lokalne niepowodzenia bez C. Ze wzoru (9.8): P(TOP) = 0.005 · [0.01 + 0.99 · 0.126] ≈ 0.000674, o około 7% więcej niż bez C. Minimalne przekroje: {I, C}, {I, D₀}, {I, S₀}."
-    )
-  ),
-  list(
-    task = "Bananpol: policz P(TOP) dla zapłonu 0.005 oraz OR warunkowych niepowodzeń detekcji 0.05 i modułu tłumienia 0.08 przy I.",
-    answer = c(
-      "Bramka OR przy I, wzór (9.2): P(D ∪ S | I) = 1 - (1 - 0.05)(1 - 0.08) = 1 - 0.874 = 0.126.",
-      "Bramka AND z zapłonem, wzór (9.4): P(TOP) = 0.005 · 0.126 = 0.00063, czyli około 6.3 nieopanowanego pożaru na 10 000 magazyno-lat. Przybliżenie rzadkich zdarzeń dałoby 0.005 · 0.13 = 0.00065 — o około 3% za dużo."
-    )
-  ),
-  list(
-    task = "Diagnostyka: znajdź powtórzone zdarzenie bazowe i wyjaśnij ryzyko podwójnego liczenia.",
-    answer = c(
-      "Szukamy liści o tej samej nazwie albo tym samym fizycznym źródle w różnych gałęziach: wspólne zasilanie, ta sama ekipa serwisowa, ta sama partia czujników, ta sama procedura. W drzewie Bananpolu powtarza się zapłon I — występuje w obu minimalnych przekrojach — a po dodaniu wspólnej przyczyny także C, które wyłącza detekcję i tłumienie.",
-      "Rachunek bramka po bramce traktuje każde wystąpienie jak osobne, niezależne zdarzenie. Pod OR zawyża to wynik (to samo zdarzenie liczymy dwa razy), pod AND zaniża go, często o rząd wielkości (q² zamiast q). Poprawna droga: redukcja boolowska do minimalnych przekrojów, w których każde zdarzenie występuje raz, i rachunek na przekrojach (przykłady 9.5 i 9.6)."
-    )
-  ),
-  list(
-    task = "Transfer: zbuduj małe drzewo utraty zasilania aparatury medycznej, oddzielając wspólną przyczynę.",
-    answer = c(
-      "Przykładowe zdarzenie szczytowe: przerwa w zasilaniu respiratora na sali intensywnej terapii dłuższa niż 10 sekund w ciągu roku. Zasilanie sieciowe S i zasilacz awaryjny U zastępują się nawzajem, więc ich niepowodzenia łączy AND. Oba źródła przechodzą jednak przez wspólną listwę rozdzielczą W przy łóżku.",
-      "Poprawny zapis nie kopiuje W do obu gałęzi, tylko wyciąga je jako osobny liść pod bramką OR na szczycie: TOP = W ∪ (S ∩ U). Minimalne przekroje: {W} oraz {S, U}. Przekrój jednoelementowy {W} to pojedynczy punkt awarii — pierwszy kandydat do przeprojektowania, na przykład przez zasilanie UPS z osobnej listwy."
-    )
-  ),
-  list(
-    task = "Istotność: dla drzewa Bananpolu (P(I)=0.005, d=0.05, s=0.08) oblicz istotność Birnbauma każdego liścia i spadek P(TOP) po obniżeniu każdego parametru o 20%. Czy kolejność zależy od wielkości redukcji?",
-    answer = c(
-      "Ze wzoru (9.9): I_B(I) = 1 - 0.95 · 0.92 = 0.126; I_B(D) = 0.005 · 0.92 = 0.0046; I_B(S) = 0.005 · 0.95 = 0.00475.",
-      "Ze wzoru (9.10) przy r = 0.2: zapłon 0.2 · 0.005 · 0.126 = 0.000126; tłumienie 0.2 · 0.08 · 0.00475 = 0.000076; detekcja 0.2 · 0.05 · 0.0046 = 0.000046. Kolejność nie zależy od r, bo spadek jest proporcjonalny do r dla każdego liścia; od r zależy tylko skala słupków."
-    )
-  ),
-  list(
-    task = "Przybliżenie: przy P(I)=0.005 i gorszych barierach d=s=0.30 porównaj dokładne P(TOP) z przybliżeniem rzadkich zdarzeń. Czy przybliżenie wolno tu zastosować bez komentarza?",
-    answer = c(
-      "Dokładnie: P(D ∪ S | I) = 1 - 0.7 · 0.7 = 0.51, więc P(TOP) = 0.005 · 0.51 = 0.00255. Przybliżenie: 0.005 · (0.30 + 0.30) = 0.003.",
-      "Przybliżenie zawyża wynik o około 18%. Samo P(TOP) jest małe, ale wejścia bramki OR już nie — a to od nich zależy błąd przybliżenia. Tu trzeba liczyć dokładnie albo przynajmniej podać, że wynik jest górnym oszacowaniem."
-    )
-  )
-)
-
 fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = list(
   list(
     id = "top", title = "Zdarzenie szczytowe",
@@ -704,8 +644,8 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
     takeaway = "Duże drzewo nie wybacza skrótów: powtórzone zdarzenie zmienia wynik kilkukrotnie, liczba wystąpień na rysunku myli przy ustalaniu priorytetów, a jedna nieaktualna liczba w liściu przesuwa wynik o rząd wielkości."
   ),
   list(
-    id = "sprawdzenie", title = "Ściąga i sprawdzenie",
-    lead = "Najpierw logika, potem liczby. Zdarzenie szczytowe → bramki → rachunek → przekroje → istotność; quiz i ćwiczenia sprawdzają zarówno logikę drzewa, jak i rachunek.",
+    id = "sprawdzenie", title = "Podsumowanie i ściąga",
+    lead = "Najpierw logika, potem liczby. Zdarzenie szczytowe → bramki → rachunek → przekroje → istotność.",
     intro = c(
       "Cały wykład szedł na jednym drzewie, które odpowiadało po kolei na pięć pytań: co, jak, ile, którędy i co najpierw."
     ),
@@ -724,7 +664,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
       ),
       list(
         id = "sciaga", title = "Ściąga",
-        text = "Pięć reguł wystarcza do audytu małego drzewa, własnego i cudzego. Quiz sprawdza regułę OR i rozumienie przekrojów; ćwiczenia prowadzą przez rachunek małego drzewa, polowanie na powtórzone zdarzenia bazowe i budowę własnego drzewa poza Bananpolem.",
+        text = "Pięć reguł wystarcza do audytu małego drzewa, własnego i cudzego.",
         body = list(
           f9p_cards_ui("Pięć reguł drzewa błędów", list(
             c("Najpierw logika", "Liczby wchodzą na końcu", "tabela stanów przed rachunkiem"),
@@ -732,8 +672,7 @@ fta_block <- list(id = "fta", title = "Analiza drzewa błędów", chapters = lis
             c("Bramka OR", "Wystarczy jedno wejście", "dopełnienie: 1 − 0.95 · 0.92 = 0.126"),
             c("Powtórzony liść", "To jedno zdarzenie", "najpierw przekroje, potem mnożenie"),
             c("Kompletność", "Brakujący liść ma zero", "niekompletne drzewo zaniża ryzyko")))
-        ),
-        widget = risk_assessment_ui("f9", fta_quiz, fta_exercises)
+        )
       ),
       list(id = "most", title = "Co dalej", text = "Masz komplet narzędzi: od definicji zdarzenia po drzewo błędów. Ostatni wykład połączy je w jedno studium — z teczki danych Bananpolu, przez karty obliczeniowe, do czterozdaniowej rekomendacji dla zarządu.")
     )

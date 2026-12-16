@@ -27,9 +27,9 @@ Po wykładzie student potrafi:
 3. Siatka palet dla klasycznej definicji prawdopodobieństwa i dopełnienia.
 4. Siatka stu kontroli dla sumy, części wspólnej i dopełnienia zdarzeń.
 5. Porównanie prawdopodobieństwa, skutków i kryteriów decyzji.
-6. Rozdział „Ściąga i sprawdzenie”: ściąga, quiz z pięcioma pytaniami i dwanaście
-   ćwiczeń — cztery interaktywne (raport, zbiory, dobór modelu, transfer kontekstu)
-   i osiem z odpowiedziami zwiniętymi pod treścią.
+6. Rozdział „Podsumowanie i ściąga”: podsumowanie, ściąga i wzorzec poprawionego
+   komunikatu. Quiz i lista zadań do bloku są poza wykładem (zakładki „Listy zadań”
+   i „Quizy do list” w górnym pasku).
 
 Treść jest zapisana w `modules/block.R` w tym samym formacie co wykłady 02–10
 (`risk_block_chapters()` z `R/risk_block.R`); `modules/helpers.R` zawiera czyste

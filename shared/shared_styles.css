@@ -173,6 +173,25 @@ html, body {
   color: var(--upwr-ink-subtle);
 }
 
+/* Listy zadań i quizy (kind = "practice" w course.R): zakładki przypięte z prawej,
+   poza przewijanym paskiem wykładów; w kolorystyce paska, z odcieniem akcentu. */
+.lc-tabs-practice { display: flex; flex-shrink: 0; border-left: 1px solid var(--upwr-rule-soft); }
+.lc-tab.lc-tab-practice {
+  background: var(--upwr-accent-tint);
+  color: var(--upwr-ink-soft);
+}
+.lc-tab.lc-tab-practice:hover { color: var(--upwr-ink); }
+.lc-tab.lc-tab-practice .lc-tab-num,
+.lc-tab.lc-tab-practice:not(.lc-tab-active) .lc-tab-num {
+  font-style: normal;
+  font-family: var(--upwr-sans);
+  color: var(--upwr-accent);
+}
+.lc-tab.lc-tab-practice + .lc-tab.lc-tab-practice { border-left: 1px solid var(--upwr-surface); }
+.lc-tabs-menu-item.lc-tabs-menu-item-practice { background: var(--upwr-accent-tint); }
+.lc-tabs-menu-item-practice .lc-tab-num { font-style: normal; font-family: var(--upwr-sans); color: var(--upwr-accent); }
+.lc-tabs-menu-item-practice + .lc-tabs-menu-item:not(.lc-tabs-menu-item-practice) { margin-top: 6px; border-top: 1px solid var(--upwr-rule-soft); }
+
 .lc-tabs-scroll {
   width: 28px;
   border: none;
@@ -1615,6 +1634,11 @@ mjx-container mjx-text {
   }
 
   .lc-tabs-strip {
+    display: none;
+  }
+
+  /* Listy i quizy są wtedy na górze menu modułów. */
+  .lc-tabs-practice {
     display: none;
   }
 

@@ -348,13 +348,6 @@ ch5_ui <- list(
       Takie pytania są tematem wykładu 05 o testowaniu hipotez. Zobaczymy tam,
       że sprawdzenie, czy przedział obejmuje wartość progową, jest blisko
       spokrewnione z testem statystycznym, a rolę poziomu ufności przejmie ",
-      gloss("poziom istotności", "poziom istotności"), "."),
-
-    lc_chapter_next(
-      num       = "06",
-      title     = "Ćwiczenia",
-      lead      = "czas zastosować tę wiedzę na rzeczywistym zbiorze danych",
-      target_id = "ch-cwiczenia"
-    )
+      gloss("poziom istotności", "poziom istotności"), ".")
   )
 )

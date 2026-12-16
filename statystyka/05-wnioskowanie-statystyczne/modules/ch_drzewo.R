@@ -73,13 +73,6 @@ ch_drzewo_ui <- list(
           tags$li("Box na końcu gałęzi: przykład, hipotezy, test.")
         )
       )
-    ),
-
-    lc_chapter_next(
-      num       = "12",
-      title     = "Ćwiczenia",
-      lead      = "zadania z testowania hipotez na danych UPWr.",
-      target_id = "ch-cwiczenia"
     )
   )
 )

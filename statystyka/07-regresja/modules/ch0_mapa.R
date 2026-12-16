@@ -3,7 +3,7 @@
 # ============================================================================
 
 .regression_topics <- data.frame(
-  order = 1:12,
+  order = 1:11,
   topic = c(
     "Po co model regresji?",
     "Regresja liniowa w praktyce",
@@ -15,16 +15,15 @@
     "Pominięta zmienna i paradoks Simpsona",
     "Interakcje",
     "Porównywanie modeli",
-    "Regresja logistyczna",
-    "Ćwiczenia"
+    "Regresja logistyczna"
   ),
   chapter = c(
     "01", "01", "01", "02", "02", "03",
-    "03B", "03B", "03B", "04", "05", "06"
+    "03B", "03B", "03B", "04", "05"
   ),
   level = c(
     "rdzeń", "rdzeń", "rdzeń", "rdzeń", "pogłębienie", "rdzeń",
-    "pogłębienie", "pogłębienie", "pogłębienie", "rdzeń", "rdzeń", "rdzeń"
+    "pogłębienie", "pogłębienie", "pogłębienie", "rdzeń", "rdzeń"
   ),
   stringsAsFactors = FALSE
 )

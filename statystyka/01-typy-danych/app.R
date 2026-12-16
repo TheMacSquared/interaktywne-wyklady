@@ -76,8 +76,6 @@ source(file.path(app_dir, "modules", "ch2_jakosciowe.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch3_polozenie.R"),  local = TRUE)
 source(file.path(app_dir, "modules", "ch4_rozrzut.R"),    local = TRUE)
 source(file.path(app_dir, "modules", "ch5_ksztalt.R"),    local = TRUE)
-source(file.path(app_dir, "modules", "ch7_quiz.R"),       local = TRUE)
-source(file.path(app_dir, "modules", "ch8_cwiczenia.R"),  local = TRUE)
 source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 # ============================================================================
@@ -291,7 +289,7 @@ app_extras <- tagList(
 # ============================================================================
 
 .chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui,
-                  ch5_ui, ch7_ui, ch8_ui)
+                  ch5_ui)
 
 ui <- lecture_page(
   lecture_id    = "typy-danych",
