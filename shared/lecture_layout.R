@@ -68,7 +68,7 @@
 # module_tabs() — górny pasek zakładek modułów
 # ============================================================================
 
-module_tabs <- function(current_slug = NULL) {
+module_tabs <- function(current_slug = NULL, chapters_toggle = NULL) {
   current_module <- NULL
   if (!is.null(current_slug)) {
     idx <- which(vapply(.LC_MODULES, function(m) identical(m$slug, current_slug), logical(1)))
@@ -149,6 +149,7 @@ module_tabs <- function(current_slug = NULL) {
 
   tags$nav(
     class = "lc-tabs",
+    chapters_toggle,
     logo,
     tags$div(
       class = "lc-tabs-strip",
@@ -439,7 +440,19 @@ document.addEventListener('DOMContentLoaded', lcInitTabsScroll);
       class = "lc-shell",
 
       # --- Górny pasek ---
-      module_tabs(current_module),
+      # Przycisk „Rozdziały” widać tylko na wąskich ekranach (≤ 768 px), gdzie
+      # lewy pasek jest wysuwanym panelem (shared_toc.js, sekcja „Menu rozdziałów”).
+      module_tabs(current_module, chapters_toggle = if (n_chapters > 0) tags$button(
+        class = "lc-chapters-toggle",
+        type  = "button",
+        title = "Rozdziały wykładu",
+        `aria-label`    = "Rozdziały wykładu",
+        `aria-controls` = "lc-sidebar",
+        `aria-expanded` = "false",
+        tags$span(class = "lc-chapters-toggle-icon", `aria-hidden` = "true",
+                  tags$span(), tags$span(), tags$span()),
+        tags$span(class = "lc-chapters-toggle-label", "Rozdziały")
+      )),
 
       # --- Body: sidebar + main ---
       tags$div(
@@ -449,6 +462,11 @@ document.addEventListener('DOMContentLoaded', lcInitTabsScroll);
         tags$aside(
           class = "lc-nav",
           id    = "lc-sidebar",
+          `aria-label` = "Rozdziały wykładu",
+          # Zamknięcie wysuwanego panelu (tylko wąskie ekrany).
+          tags$button(class = "lc-nav-close", type = "button",
+                      `data-lc-nav-close` = "true",
+                      title = "Zamknij menu", `aria-label` = "Zamknij menu", "×"),
           if (nchar(module_label) > 0)
             tags$div(class = "lc-nav-module-label", module_label),
           if (nchar(lecture_title) > 0)
@@ -458,6 +476,8 @@ document.addEventListener('DOMContentLoaded', lcInitTabsScroll);
           font_size_control,
           theme_control
         ),
+        tags$div(class = "lc-nav-backdrop", `data-lc-nav-close` = "true",
+                 `aria-hidden` = "true"),
 
         # Główna treść: wszystkie rozdziały w dokumencie, widoczny pierwszy;
         # przełącza je shared/shared_toc.js.

@@ -292,6 +292,74 @@ html, body {
   text-overflow: ellipsis;
 }
 
+/* === Menu rozdziałów na wąskich ekranach ===
+   Przycisk w górnym pasku i tło pod wysuwanym panelem; widoczne tylko
+   w media query ≤ 768 px (sekcja „Responsywność”). */
+.lc-chapters-toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  align-self: center;
+  flex-shrink: 0;
+  margin-right: 12px;
+  padding: 9px 11px;
+  border: 1px solid var(--upwr-rule);
+  background: var(--upwr-surface);
+  color: var(--upwr-ink);
+  font-family: var(--upwr-sans);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.lc-chapters-toggle:hover,
+.lc-chapters-toggle[aria-expanded="true"] {
+  background: var(--upwr-panel);
+}
+
+.lc-chapters-toggle-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 16px;
+  height: 12px;
+}
+
+.lc-chapters-toggle-icon > span {
+  display: block;
+  height: 2px;
+  background: var(--upwr-accent);
+}
+
+.lc-nav-close {
+  display: none;
+  align-self: flex-end;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: -6px -8px 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--upwr-reference);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lc-nav-close:hover { color: var(--upwr-ink); }
+
+.lc-nav-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  background: rgba(28, 26, 23, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-nav { transition: none !important; }
+}
+
 /* === Body (sidebar + main) === */
 .lc-body {
   flex: 1;
@@ -1567,7 +1635,35 @@ mjx-container mjx-text {
 }
 
 @media (max-width: 768px) {
-  .lc-nav { display: none; }
+  /* Lewy pasek jako wysuwany panel (przycisk „Rozdziały” w górnym pasku). */
+  .lc-nav {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 950;
+    width: min(320px, 86vw);
+    padding-top: 16px;
+    box-shadow: 0 0 40px rgba(28, 26, 23, 0.22);
+    transform: translateX(-102%);
+    visibility: hidden;
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
+    overscroll-behavior: contain;
+  }
+  html.lc-nav-open .lc-nav {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.22s ease;
+  }
+  html.lc-nav-open .lc-nav-backdrop {
+    display: block;
+  }
+  .lc-chapters-toggle,
+  .lc-nav-close {
+    display: flex;
+  }
+  .lc-nav-chapter-btn { padding-block: 11px; }
+  .lc-nav-toc a { padding-block: 7px; font-size: 13px; }
   .lc-content-wrap { padding: 0 20px 80px; }
   .lc-chapter-num { font-size: calc(72px * var(--lc-font-scale)); }
   .lc-chapter-title { font-size: calc(34px * var(--lc-font-scale)); }
@@ -1586,12 +1682,20 @@ mjx-container mjx-text {
     display: none;
   }
 
+  .lc-chapters-toggle {
+    margin-right: 10px;
+  }
+
+  .lc-chapters-toggle-label {
+    display: none;
+  }
+
   .lc-tabs-menu {
-    max-width: calc(100vw - 92px);
+    max-width: calc(100vw - 150px);
   }
 
   .lc-tabs-menu-summary {
-    max-width: calc(100vw - 92px);
+    max-width: calc(100vw - 150px);
   }
 }
 

@@ -233,10 +233,70 @@
   };
 
   // -------------------------------------------------------------------------
+  // Menu rozdziałów na wąskich ekranach: lewy pasek jako wysuwany panel.
+  // Przycisk .lc-chapters-toggle w górnym pasku; zamyka tło, ×, Escape,
+  // wybór rozdziału albo sekcji. Na szerokim ekranie panel jest zwykłym paskiem.
+  // -------------------------------------------------------------------------
+  var navMedia = window.matchMedia ? window.matchMedia("(max-width: 768px)") : null;
+
+  function navToggle() {
+    return document.querySelector(".lc-chapters-toggle");
+  }
+
+  function navIsOpen() {
+    return document.documentElement.classList.contains("lc-nav-open");
+  }
+
+  function setNavOpen(open, restoreFocus) {
+    var root = document.documentElement;
+    if (open === navIsOpen()) return;
+    root.classList.toggle("lc-nav-open", open);
+    var toggle = navToggle();
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      if (!sidebar) sidebar = document.getElementById("lc-sidebar");
+      var active = sidebar && (sidebar.querySelector(".lc-nav-chapter-btn.lc-active") ||
+        sidebar.querySelector(".lc-nav-chapter-btn"));
+      if (active) {
+        active.scrollIntoView({ block: "center" });
+        try { active.focus({ preventScroll: true }); } catch (e) { active.focus(); }
+      }
+    } else if (restoreFocus && toggle) {
+      toggle.focus();
+    }
+  }
+
+  function initNavMenu() {
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest) return;
+      if (e.target.closest(".lc-chapters-toggle")) {
+        setNavOpen(!navIsOpen(), false);
+        return;
+      }
+      if (!navIsOpen()) return;
+      if (e.target.closest("[data-lc-nav-close]")) {
+        setNavOpen(false, true);
+      } else if (e.target.closest(".lc-nav-chapter-btn, .lc-nav-toc a")) {
+        setNavOpen(false, false);
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navIsOpen()) setNavOpen(false, true);
+    });
+    // Po poszerzeniu okna pasek wraca na stałe miejsce: zdejmij stan „otwarty”.
+    if (navMedia) {
+      var onChange = function () { if (!navMedia.matches) setNavOpen(false, false); };
+      if (navMedia.addEventListener) navMedia.addEventListener("change", onChange);
+      else if (navMedia.addListener) navMedia.addListener(onChange);
+    }
+  }
+
+  // -------------------------------------------------------------------------
   // Start
   // -------------------------------------------------------------------------
   function start() {
     init();
+    initNavMenu();
     if (isStatic()) initStatic();
   }
   if (document.readyState === "complete" || document.readyState === "interactive") {
