@@ -55,37 +55,6 @@ sch_preview_cols <- list(
   lc_col("liczba_spacerow_wolontariuszy", "liczba_spacerow_wolontariuszy")
 )
 
-# Słownik zmiennych: rola w projekcie.
-sch_dictionary <- data.frame(
-  grupa = c("Identyfikacja", "Przyjęcie", "Cechy psa", "Zdrowie i zachowanie",
-            "Ogłoszenie i opieka", "Wynik pobytu"),
-  kolumny = c(
-    "id_psa, imie",
-    "miesiac_przyjecia, powod_przyjecia, czip_przy_przyjeciu",
-    "wiek_lata, plec, wielkosc, masa_kg, typ_rasy, umaszczenie, kastracja",
-    "stan_zdrowia, ocena_zachowania, akceptuje_psy, akceptuje_koty",
-    "liczba_zdjec, dlugosc_opisu_slow, liczba_spacerow_wolontariuszy",
-    "wynik, dni_w_schronisku"
-  ),
-  opis = c(
-    "Numer w rejestrze i imię nadane w schronisku.",
-    "Miesiąc przyjęcia w 2023 roku, powód (znaleziony, oddany przez właściciela, interwencja), czy pies miał czip.",
-    "Wiek oszacowany przez weterynarza, płeć, wielkość w trzech kategoriach, masa, typ rasy, umaszczenie, kastracja.",
-    "Stan zdrowia przy przyjęciu, ocena zachowania przez behawiorystę (1–5), stosunek do innych psów i kotów.",
-    "Liczba zdjęć i długość opisu w ogłoszeniu adopcyjnym, liczba spacerów z wolontariuszami.",
-    "Jak zakończył się pobyt (adopcja, powrót do właściciela, nadal w schronisku 31 grudnia) i ile trwał."
-  ),
-  rola = c(
-    "Sprawdzenie, czy każdy pies występuje raz.",
-    "Zmienne kontrolne; powód przyjęcia odróżnia psy, które mają właściciela.",
-    "Predyktory (H1–H4).",
-    "Predyktory (H5) i zmienne kontrolne.",
-    "Predyktory (H6); pytania o pracę schroniska.",
-    "Zmienna zależna, po ustaleniu jej definicji."
-  ),
-  stringsAsFactors = FALSE
-)
-
 # Ilustracja: cztery psy, cztery znaczenia „dni w schronisku”.
 sch_outcome_rows <- data.frame(
   id_psa           = c("P0187", "P0344", "P0251", "P0298"),
@@ -100,7 +69,7 @@ sch_karta <- function() pg_karta(c(
       temat        = "Jakie cechy psa i jego ogłoszenia współwystępują z czasem oczekiwania na adopcję w schronisku.",
       zrodlo       = "Zanonimizowany rejestr schroniska za 2023 rok, udostępniony grupie przez schronisko (zbiór wymyślony na potrzeby wykładu); zgoda na wykorzystanie i data przekazania do wpisania.",
       jednostka    = "Pies przyjęty do schroniska w 2023 roku (ok. 1200 psów); czas do adopcji dla psów adoptowanych.",
-      zmienne      = "Wszystkie 21 kolumn opisane w słowniku zmiennych zespołu. Zmienna zależna: czas do adopcji w dniach (ilościowa) i wynik pobytu (jakościowa, 3 kategorie). Predyktory: wiek, wielkość, umaszczenie, stan zdrowia, ocena zachowania, liczba zdjęć, długość opisu. Zmienne kontrolne: powód przyjęcia, miesiąc przyjęcia, wiek i wielkość. Opis próby: płeć, typ rasy, kastracja, czip.",
+      zmienne      = "Zmienna zależna: czas do adopcji w dniach (ilościowa) i wynik pobytu (jakościowa, 3 kategorie). Predyktory: wiek, wielkość, umaszczenie, stan zdrowia, ocena zachowania, liczba zdjęć, długość opisu. Zmienne kontrolne: powód przyjęcia, miesiąc przyjęcia, wiek i wielkość. Opis próby: płeć, typ rasy, kastracja, czip.",
       pytania      = "1. Czy starsze psy czekają na adopcję dłużej? 2. Czy duże psy czekają dłużej niż małe, także przy podobnym wieku? 3. Czy psy o czarnym umaszczeniu czekają dłużej niż jasne? 4. Czy psy wymagające leczenia czekają na adopcję dłużej? 5. Czy wyższa ocena zachowania wiąże się z krótszym czekaniem? 6. Czy ogłoszenia z większą liczbą zdjęć i dłuższym opisem wiążą się z szybszą adopcją? 7. Czy psy oddane przez właścicieli różnią się czasem oczekiwania od znalezionych?",
       hipotezy     = "H1: starsze psy czekają na adopcję dłużej. H2: duże psy czekają dłużej niż małe w tej samej grupie wieku. H3: czas oczekiwania psów czarnych różni się od czasu psów jasnych. H4: psy wymagające leczenia czekają na adopcję dłużej niż psy zdrowe. H5: wyższa ocena zachowania współwystępuje z krótszym czekaniem. H6: więcej zdjęć w ogłoszeniu współwystępuje z krótszym czekaniem, także przy podobnym wieku i wielkości.",
       plan         = "H1, H5: związek dwóch zmiennych ilościowych (wiek, ocena zachowania i czas do adopcji), wykres rozrzutu. H2, H3: różnica między grupami psów (wielkość, umaszczenie) w tych samych grupach wieku, wykresy pudełkowe. H4: różnica w czasie do adopcji według stanu zdrowia, wykres pudełkowy. H6: związek liczby zdjęć z czasem do adopcji, osobno dla psów w podobnym wieku i o podobnej wielkości. Pytanie 7: różnica według powodu przyjęcia.",
@@ -111,19 +80,6 @@ sch_fig_preview <- function(label) figure_panel(label = label,
   title = "Rejestr schroniska, wszystkie kolumny i kilka wierszy",
   lc_table(sch_preview, cols = sch_preview_cols, scroll = TRUE, sticky_first = TRUE,
            label = "Podgląd rejestru schroniska")
-)
-
-sch_fig_dict <- function(label) figure_panel(label = label,
-  title = "Zmienne w rejestrze i ich rola w projekcie",
-  lc_table(sch_dictionary,
-    cols = list(
-      lc_col("grupa", "Grupa", "row"),
-      lc_col("kolumny", "Kolumny", "text"),
-      lc_col("opis", "Co opisują", "text"),
-      lc_col("rola", "Rola w projekcie", "text")
-    ),
-    narrow = "cards", prose = TRUE, label = "Słownik zmiennych"
-  )
 )
 
 sch_fig_outcome <- function(label) figure_panel(label = label,
@@ -166,13 +122,13 @@ sch_fig_question <- function(label) figure_panel(label = label, width_mode = "te
     .sv_text(228, 152, "9 dni"), .sv_text(309, 152, "18 dni"), .sv_text(405, 152, "96 dni"))
 )
 
-# --- Kłopot z danymi: znaczenie kolumny (wspólny dla obu układów) ---------------------
+# --- Kłopot z danymi: znaczenie kolumny ---------------------
 
-sch_problem <- function(k) tagList(
+sch_problem <- function() tagList(
   lc_p("Zespół pyta, od czego zależy, jak długo pies czeka na adopcję.
     Kolumna dni_w_schronisku wygląda na gotową zmienną zależną, ale jej
     znaczenie zależy od kolumny wynik."),
-  sch_fig_outcome(ryc(k))
+  sch_fig_outcome("Ryc. 5.2")
 )
 
 sch_decision <- function() tagList(

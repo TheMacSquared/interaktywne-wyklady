@@ -327,16 +327,7 @@ pg_fig_sources <- function(label) figure_panel(label = label, width_mode = "text
 
 # --- P6, Ryc. 2.6: cztery pytania o zbiór (karty) ------------------------------
 
-pg_criteria_cards <- if (in_b) list(
-  list(head = "Skąd jest?", q = "kto zebrał, jak, na jakiej licencji",
-       ex = "zbiór bez opisu: nie wiadomo", color = "indygo"),
-  list(head = "Co jest wierszem?", q = "jednostka obserwacji, liczba wierszy",
-       ex = "mieszkaniec czy powiat?", color = "niebo"),
-  list(head = "Czy mierzy to, o co pytam?", q = "zmienne i ich definicje",
-       ex = "liczba lekarzy to nie to samo co dostęp do lekarza", color = "szalwia"),
-  list(head = "Ile pracy?", q = "droga do jednej tabeli",
-       ex = "12 tabel GUS z różnych lat", color = "terakota")
-) else list(
+pg_criteria_cards <- list(
   list(head = "Skąd jest?", q = "kto zebrał, jak, na jakiej licencji",
        ex = "badacze ze stacji Palmer, 2007–2009, CC0", color = "indygo"),
   list(head = "Co jest wierszem?", q = "jednostka obserwacji, liczba wierszy",
@@ -350,10 +341,10 @@ pg_criteria_cards <- if (in_b) list(
 pg_fig_criteria <- function(label) figure_panel(label = label, width_mode = "text",
   title = "Cztery pytania o zbiór",
   pg_cards(pg_criteria_cards, cols = 4),
-  lc_caption(if (in_a) "Kursywą: odpowiedzi zespołu od pingwinów." else "Kursywą: przykładowe odpowiedzi i wątpliwości.")
+  lc_caption("Kursywą: odpowiedzi zespołu od pingwinów.")
 )
 
-# --- P7, Ryc. 3.1: drabina ogólności (schemat z przełącznikiem) ----------------
+# --- P7, Ryc. 3.1: drabina ogólności (schemat) ----------------
 
 pg_ladder_levels <- c("Obszar badawczy", "Cel badania", "Pytanie badawcze", "Hipoteza badawcza")
 pg_ladder_steps  <- c("+ zjawisko", "+ zmienne i porównanie", "+ oczekiwany wynik")
@@ -380,47 +371,19 @@ pg_fig_ladder <- function(label, ex) figure_panel(label = label, width_mode = "t
 
 # --- P9, Ryc. 4.1: od pytania ogólnego do hipotez szczegółowych (schemat) ------
 
-pg_hyp_examples <- list(
-  schronisko = list(
-    q = "Od czego zależy, jak długo pies czeka w schronisku na adopcję?",
-    h = list(
-      list(a = "cechy psa", t = "Starsze psy czekają na adopcję dłużej.",
-           v = "wiek i czas do adopcji", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
-      list(a = "cechy psa", t = "Duże psy czekają dłużej niż małe psy w tym samym wieku.",
-           v = "wielkość, czas do adopcji, wiek", k = "różnica między grupami", w = "wykres pudełkowy"),
-      list(a = "ogłoszenie", t = "Psy z większą liczbą zdjęć w ogłoszeniu czekają krócej.",
-           v = "liczba zdjęć i czas do adopcji", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
-      list(a = "historia psa", t = "Psy wymagające leczenia czekają na adopcję dłużej.",
-           v = "stan zdrowia i czas do adopcji", k = "różnica między grupami", w = "wykres pudełkowy")
-    )
-  ),
-  pingwiny = list(
-    q = "Od czego zależy, ile waży pingwin?",
-    h = list(
-      list(a = "ptak", t = "Średnia masa różni się między gatunkami.",
-           v = "gatunek i masa", k = "różnica między grupami", w = "wykres pudełkowy"),
-      list(a = "ptak", t = "Samce są cięższe od samic.",
-           v = "płeć i masa", k = "różnica między grupami", w = "wykres pudełkowy"),
-      list(a = "budowa ciała", t = "Pingwiny z dłuższymi płetwami są cięższe.",
-           v = "długość płetwy i masa", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
-      list(a = "budowa ciała", t = "Pingwiny z wyższym dziobem są cięższe.",
-           v = "wysokość dzioba i masa", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
-      list(a = "miejsce", t = "Średnia masa różni się między wyspami.",
-           v = "wyspa i masa", k = "różnica między grupami", w = "wykres pudełkowy")
-    )
-  ),
-  telefon = list(
-    q = "Od czego zależy wynik testu koncentracji?",
-    h = list(
-      list(a = "eksperyment", t = "Studenci z telefonem na biurku mają niższy średni wynik niż studenci z telefonem w plecaku.",
-           v = "grupa i wynik testu", k = "różnica między grupami", w = "wykres pudełkowy"),
-      list(a = "nawyki", t = "Osoby, które dłużej korzystają z telefonu w ciągu dnia, mają niższy wynik.",
-           v = "czas w telefonie i wynik testu", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
-      list(a = "forma dnia", t = "Osoby, które dłużej spały, mają wyższy wynik.",
-           v = "długość snu i wynik testu", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
-      list(a = "nawyki i eksperyment", t = "Różnica między grupami jest większa u osób, które dużo korzystają z telefonu.",
-           v = "grupa, czas w telefonie, wynik testu", k = "różnica między grupami", w = "wykres pudełkowy")
-    )
+pg_hypotheses <- list(
+  q = "Od czego zależy, ile waży pingwin?",
+  h = list(
+    list(a = "ptak", t = "Średnia masa różni się między gatunkami.",
+         v = "gatunek i masa", k = "różnica między grupami", w = "wykres pudełkowy"),
+    list(a = "ptak", t = "Samce są cięższe od samic.",
+         v = "płeć i masa", k = "różnica między grupami", w = "wykres pudełkowy"),
+    list(a = "budowa ciała", t = "Pingwiny z dłuższymi płetwami są cięższe.",
+         v = "długość płetwy i masa", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
+    list(a = "budowa ciała", t = "Pingwiny z wyższym dziobem są cięższe.",
+         v = "wysokość dzioba i masa", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
+    list(a = "miejsce", t = "Średnia masa różni się między wyspami.",
+         v = "wyspa i masa", k = "różnica między grupami", w = "wykres pudełkowy")
   )
 )
 
@@ -442,8 +405,8 @@ pg_hyp_examples <- list(
   )
 }
 
-pg_fig_hypotheses <- function(label, example) figure_panel(label = label, width_mode = "text",
+pg_fig_hypotheses <- function(label) figure_panel(label = label, width_mode = "text",
   title = "Od pytania ogólnego do hipotez i wstępnego planu",
-  .pg_hyp_tree(pg_hyp_examples[[example]]),
+  .pg_hyp_tree(pg_hypotheses),
   lc_caption("Każda hipoteza zawęża pytanie do kilku zmiennych. Plan mówi tylko, co z czym porównać i jak to pokazać.")
 )

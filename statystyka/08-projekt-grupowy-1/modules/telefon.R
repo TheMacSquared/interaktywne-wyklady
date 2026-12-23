@@ -135,40 +135,6 @@ tel_fig_series <- function(label, id = "tel_series_steps") figure_panel(label = 
   lc_caption("Dane wymyślone.")
 )
 
-tel_dictionary <- data.frame(
-  grupa = c("Identyfikacja", "Eksperyment", "Osoba", "Nawyki i forma dnia", "Test koncentracji"),
-  kolumny = c("kod_osoby", "grupa", "wiek, plec, kierunek, samoocena_1_5",
-              "telefon_godziny, powiadomienia, sen_godziny, kawa_przed", "seria, wynik, bledy"),
-  opis = c(
-    "Kod nadany przez prowadzących badanie, ten sam w obu tabelach.",
-    "Wylosowane miejsce telefonu: plecak albo biurko.",
-    "Wiek, płeć, kierunek studiów, ocena własnej koncentracji (1–5).",
-    "Czas korzystania z telefonu i liczba powiadomień w ciągu dnia, długość snu przed testem, czy osoba piła kawę.",
-    "Numer serii (1–3), wynik od 0 do 100 i liczba błędów w serii."
-  ),
-  rola = c(
-    "Klucz do połączenia tabel.",
-    "Predyktor (H1 i H4).",
-    "Opis próby.",
-    "Czas w telefonie i sen: predyktory (H2–H4). Pozostałe: opis próby.",
-    "Wynik: zmienna zależna, po ustaleniu, co jest wierszem."
-  ),
-  stringsAsFactors = FALSE
-)
-
-tel_fig_dict <- function(label) figure_panel(label = label,
-  title = "Zmienne w obu tabelach i ich rola w projekcie",
-  lc_table(tel_dictionary,
-    cols = list(
-      lc_col("grupa", "Grupa", "row"),
-      lc_col("kolumny", "Kolumny", "text"),
-      lc_col("opis", "Co opisują", "text"),
-      lc_col("rola", "Rola w projekcie", "text")
-    ),
-    narrow = "cards", prose = TRUE, label = "Słownik zmiennych"
-  )
-)
-
 tel_karta <- function() pg_karta(c(
   temat        = "Od czego zależy koncentracja studentów: czy wiąże się z położeniem telefonu, nawykami i snem.",
   zrodlo       = "Dwie zanonimizowane tabele z eksperymentu na uczelni: ankieta i wyniki testu (zbiór wymyślony na potrzeby wykładu, inspirowany badaniem Ward i in., 2017).",
@@ -202,24 +168,24 @@ tel_fig_question <- function(label) figure_panel(label = label, width_mode = "te
     .sv_text(300, 152, "na biurku"), .sv_text(400, 152, "w plecaku"))
 )
 
-# --- Kłopot z danymi: dwie tabele (wspólny dla obu układów) ---------------------------
+# --- Kłopot z danymi: dwie tabele ---------------------------
 
-tel_problem <- function(k) tagList(
+tel_problem <- function() tagList(
   lc_p("Zespół dostał dwie tabele. W pierwszej wiersz to osoba, w drugiej
     pojedyncza seria testu, a każdy pisał trzy serie. Do analizy potrzebna
     jest jedna tabela, więc najpierw trzeba zdecydować, co będzie jej
     wierszem."),
-  tel_fig_levels(ryc(k)),
+  tel_fig_levels("Ryc. 5.5"),
   lc_p("Trzy serie tej samej osoby są do siebie podobne. Kto dobrze wypadł
     w pierwszej, zwykle dobrze wypada w pozostałych."),
-  tel_fig_series(ryc(k))
+  tel_fig_series("Ryc. 5.6")
 )
 
-tel_decision <- function(k) tagList(
+tel_decision <- function() tagList(
   lc_p("Pytania zespołu dotyczą osób, więc wierszem zostaje osoba. Trzy serie
     zastępuje ich średnia. Dopiero wtedy zespół łączy obie tabele po kodzie
     osoby."),
-  tel_fig_merge(ryc(k)),
+  tel_fig_merge("Ryc. 5.7"),
   tags$ol(
     tags$li(b_("Wspólny klucz."), " Kod osoby jest w obu tabelach i w obu znaczy to samo."),
     tags$li(b_("Łączenie."), " Do ankiety dołączamy średni wynik testu. Osoba bez wyniku zostaje w zbiorze z brakiem danych, zamiast zniknąć bez śladu."),

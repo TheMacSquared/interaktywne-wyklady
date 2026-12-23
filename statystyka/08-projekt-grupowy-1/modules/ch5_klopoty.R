@@ -1,5 +1,5 @@
 # ============================================================================
-# Układ A, rozdział 5: Definicja zmiennej zależnej i łączenie tabel
+# Rozdział 5: Definicja zmiennej zależnej i łączenie tabel
 # ============================================================================
 # Dwa kłopoty z danymi w tym samym schemacie: sytuacja, kłopot, decyzja.
 
@@ -26,13 +26,13 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Dwa częste kłopoty z
     że niektóre psy znajdują dom po kilku dniach, a inne czekają miesiącami.
     Schronisko udostępnia im rejestr z 2023 roku: około 1200 psów
     i 21 kolumn."),
-  sch_fig_question(ryc(5)),
+  sch_fig_question("Ryc. 5.1"),
   lc_h3("Kłopot"),
-  sch_problem(5),
+  sch_problem(),
   lc_h3("Decyzja"),
   sch_decision(),
   lc_more("Rejestr i gotowa karta tego zespołu",
-    sch_fig_preview(ryc(5)), sch_karta()),
+    sch_fig_preview("Ryc. 5.3"), sch_karta()),
 
   lc_h2("ch5-sec-02", "Dane w dwóch tabelach"),
   lc_h3("Sytuacja"),
@@ -41,11 +41,11 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Dwa częste kłopoty z
     w plecaku, na końcu test koncentracji. Zespół pyta szerzej, od czego
     zależy koncentracja, więc oprócz wyników testu chce wykorzystać ankietę
     o śnie i nawykach."),
-  tel_fig_question(ryc(5)),
+  tel_fig_question("Ryc. 5.4"),
   lc_h3("Kłopot"),
-  tel_problem(5),
+  tel_problem(),
   lc_h3("Decyzja"),
-  tel_decision(5),
+  tel_decision(),
   lc_more("Gotowa karta tego zespołu", tel_karta()),
 
   lc_recap(

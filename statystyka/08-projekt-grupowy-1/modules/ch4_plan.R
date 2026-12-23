@@ -13,14 +13,10 @@ ch4_map <- data.frame(
     "dwie zmienne ilościowe",
     "dwie zmienne jakościowe"
   ),
-  przyklad = if (in_a) c(
+  przyklad = c(
     "masa pingwinów trzech gatunków",
     "długość płetwy i masa",
     "gatunek i wyspa"
-  ) else c(
-    "współczynnik zgonów w powiatach ziemskich i grodzkich",
-    "liczba lekarzy i współczynnik zgonów",
-    "typ powiatu i to, czy działa w nim szpital"
   ),
   wykres = c("wykres pudełkowy", "wykres rozrzutu", "wykres słupkowy procentów"),
   stringsAsFactors = FALSE
@@ -42,20 +38,12 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
 
   lc_h2("ch4-sec-01", "Pytanie ogólne i hipotezy szczegółowe"),
 
-  if (in_a) lc_p("Projekt zwykle zaczyna się od jednego ogólnego pytania,
+  lc_p("Projekt zwykle zaczyna się od jednego ogólnego pytania,
     u nas: „od czego zależy, ile waży pingwin?”. Na tak postawione pytanie
     nie da się odpowiedzieć jednym porównaniem, dlatego zespół rozłożył je
     na pięć hipotez. Teraz do każdej dopisuje zmienne, porównanie i wykres."),
 
-  if (in_a) pg_fig_hypotheses(ryc(4), "pingwiny"),
-
-  if (in_b) lc_p("Projekt zwykle zaczyna się od jednego ogólnego pytania, na
-    przykład „od czego zależy stan zdrowia mieszkańców powiatów?”. Na tak
-    postawione pytanie nie da się odpowiedzieć jednym porównaniem. Zespół
-    rozkłada je więc na kilka hipotez, z których każda wskazuje konkretne
-    zmienne. Pomaga w tym znajomość tematu: kto rozumie zjawisko, ten widzi,
-    że znaczenie mogą mieć lekarze, wiek mieszkańców i ich zarobki, i do
-    każdej z tych stron stawia osobne przypuszczenie."),
+  pg_fig_hypotheses("Ryc. 4.1"),
 
   lc_p("Liczba hipotez zależy od tematu i od tego, ile zespół zauważy
     w danych. Ważne, żeby każda była konkretna: wskazywała zmienne, które
@@ -70,7 +58,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
     gdy zobaczycie dane."),
 
   figure_panel(
-    label = ryc(4),
+    label = "Ryc. 4.2",
     title = "Trzy rodzaje porównań",
     lc_table(
       ch4_map,
@@ -84,21 +72,13 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
     )
   ),
 
-  if (in_a) tagList(
-    lc_p("W planie warto też zapisać, co jeszcze może tłumaczyć oczekiwany
-      wynik. Zespół podejrzewał, że na wyspach mogą żyć różne gatunki.
-      Sprawdza to w zbiorze, jeszcze bez patrzenia na masę."),
-    pgw_fig_islands(ryc(4)),
-    lc_p("Podejrzenie było słuszne. Jeśli wyspy różnią się masą ptaków, to może
-      to być różnica gatunków. Zespół zapisuje więc w planie, że porówna
-      wyspy także w obrębie jednego gatunku.")
-  ),
-
-  if (in_b) lc_p("W planie warto też zapisać, co jeszcze może tłumaczyć oczekiwany
-    wynik. Jeśli powiaty z dużą liczbą lekarzy to częściej duże miasta, to
-    różnica między powiatami może być w części różnicą między miastem i wsią.
-    Taką zmienną uwzględniamy, porównując powiaty w obrębie grup, na przykład
-    osobno grodzkie i osobno ziemskie."),
+  lc_p("W planie warto też zapisać, co jeszcze może tłumaczyć oczekiwany
+    wynik. Zespół podejrzewał, że na wyspach mogą żyć różne gatunki.
+    Sprawdza to w zbiorze, jeszcze bez patrzenia na masę."),
+  pgw_fig_islands("Ryc. 4.3"),
+  lc_p("Podejrzenie było słuszne. Jeśli wyspy różnią się masą ptaków, to może
+    to być różnica gatunków. Zespół zapisuje więc w planie, że porówna
+    wyspy także w obrębie jednego gatunku."),
 
   lc_h2("ch4-sec-03", "Ograniczenia i ryzyka"),
 
@@ -115,13 +95,11 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
     razem z planem awaryjnym, na przykład innym zbiorem albo inną
     jednostką obserwacji."),
 
-  if (in_a) tagList(
-    lc_p("Zespół dopisuje do karty dwa ostatnie pola. Karta jest gotowa, mieści
-      się na jednej stronie i nie zawiera żadnego wyniku. Z tą kartą zespół
-      wróci w wykładzie „Projekt grupowy II”."),
-    figure_panel(label = ryc(4), title = "Gotowa karta projektu o pingwinach",
-      pg_karta(pgw_karta_values, label = "Karta projektu: pingwiny Palmera"))
-  ),
+  lc_p("Zespół dopisuje do karty dwa ostatnie pola. Karta jest gotowa, mieści
+    się na jednej stronie i nie zawiera żadnego wyniku. Z tą kartą zespół
+    wróci w wykładzie „Projekt grupowy II”."),
+  figure_panel(label = "Ryc. 4.4", title = "Gotowa karta projektu o pingwinach",
+    pg_karta(pgw_karta_values, label = "Karta projektu: pingwiny Palmera")),
 
   lc_recap(
     "Każda pozycja karty jest wypełniona i nie zawiera ogólników.",
@@ -132,8 +110,6 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
     label = "Lista kontrolna przed oddaniem karty"
   ),
 
-  if (in_a) lc_chapter_next("05", "Definicja zmiennej zależnej i łączenie tabel",
+  lc_chapter_next("05", "Definicja zmiennej zależnej i łączenie tabel",
     "Dwa kłopoty z danymi, na które trafiły inne zespoły.", "ch5")
-  else lc_chapter_next("05", "Predyktory i alternatywne wyjaśnienie",
-    "Pierwszy z trzech projektów: pingwiny Palmera.", "ch5")
 ))

@@ -53,12 +53,6 @@ ch3_levels <- data.frame(
     "Wskazuje zmienne i porównanie, na które odpowiadają dane.",
     "Mówi, jakiego wyniku się spodziewamy: że jest różnica lub związek, a jeśli mamy powód, to w którą stronę."
   ),
-  przyklad = c(
-    "Zdrowie i ochrona zdrowia w Polsce",
-    "Sprawdzić, czy dostęp do lekarzy różnicuje stan zdrowia mieszkańców powiatów",
-    "Czy w powiatach z większą liczbą lekarzy na 10 tys. mieszkańców niższy jest współczynnik zgonów niemowląt?",
-    "Powiaty z większą liczbą lekarzy na 10 tys. mieszkańców mają niższy współczynnik zgonów niemowląt"
-  ),
   stringsAsFactors = FALSE
 )
 
@@ -98,15 +92,15 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
     odpowiedzi na pytanie się spodziewamy. Wykład „Projekt grupowy II”
     przechodzi tę drogę na zbiorze ocen zajęć."),
 
-  if (in_a) lc_p("Zespół od pingwinów ma już temat i zbiór. Teraz schodzi po
+  lc_p("Zespół od pingwinów ma już temat i zbiór. Teraz schodzi po
     kolejnych poziomach. Rycina pokazuje tę drogę dla jednego z jego pytań,
     o wyspę."),
 
-  pg_fig_ladder(ryc(3), if (in_a) pgw_ladder else ch3_levels$przyklad),
+  pg_fig_ladder("Ryc. 3.1", pgw_ladder),
 
   lc_more("Funkcja każdego poziomu w karcie",
     lc_table(
-      ch3_levels[c("poziom", "funkcja")],
+      ch3_levels,
       cols = list(
         lc_col("poziom", "Poziom", "row"),
         lc_col("funkcja", "Funkcja w karcie", "text")
@@ -158,16 +152,14 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
      po fakcie zawsze się potwierdza i dlatego niczego nie sprawdza."
   ),
 
-  if (in_a) tagList(
-    lc_p("Zespół od pingwinów zapisuje pięć hipotez. Każda bierze się
-      z czegoś, co zespół wie albo podejrzewa, i przy każdej od razu
-      stoi inne wyjaśnienie tego samego wyniku."),
-    pgw_fig_hyp(ryc(3)),
-    lc_p("Trzy hipotezy mają kierunek, a dwie nie. O gatunkach zespół sądzi,
-      że się różnią, ale o Adelie i Chinstrap nic nie wie. O wyspach wie
-      jeszcze mniej, więc zapisuje tylko, że spodziewa się różnicy."),
-    figure_panel(label = ryc(3), title = "Karta zespołu po zapisaniu hipotez", pgw_karta(3))
-  ),
+  lc_p("Zespół od pingwinów zapisuje pięć hipotez. Każda bierze się
+    z czegoś, co zespół wie albo podejrzewa, i przy każdej od razu
+    stoi inne wyjaśnienie tego samego wyniku."),
+  pgw_fig_hyp("Ryc. 3.2"),
+  lc_p("Trzy hipotezy mają kierunek, a dwie nie. O gatunkach zespół sądzi,
+    że się różnią, ale o Adelie i Chinstrap nic nie wie. O wyspach wie
+    jeszcze mniej, więc zapisuje tylko, że spodziewa się różnicy."),
+  figure_panel(label = "Ryc. 3.3", title = "Karta zespołu po zapisaniu hipotez", pgw_karta(3)),
 
   lc_h2("ch3-sec-03", "Poprawianie roboczych hipotez"),
 
@@ -177,7 +169,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
     wskazać, co jest nie tak, a dopiero potem przeczytać komentarz."),
 
   figure_panel(
-    label = ryc(3),
+    label = "Ryc. 3.4",
     title = "Od roboczej hipotezy do hipotezy badawczej",
     lc_toolbar(
       lc_segmented("ch3_example", "Przykład", choices = c(

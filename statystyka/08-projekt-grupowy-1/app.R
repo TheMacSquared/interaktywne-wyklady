@@ -41,7 +41,6 @@ source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
 # MODUŁY
 # ============================================================================
 
-source(file.path(app_dir, "modules", "uklad.R"), local = TRUE)
 source(file.path(app_dir, "modules", "helpers.R"), local = TRUE)
 source(file.path(app_dir, "modules", "panels.R"), local = TRUE)
 source(file.path(app_dir, "modules", "pingwiny.R"), local = TRUE)
@@ -51,11 +50,10 @@ source(file.path(app_dir, "modules", "ch1_etapy.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch2_zrodla.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch3_hipotezy.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch4_plan.R"), local = TRUE)
-source(file.path(app_dir, "modules", if (in_a) "ch5a_klopoty.R" else "ch5b_projekty.R"), local = TRUE)
-source(file.path(app_dir, "modules", "ch7_model_jezykowy.R"), local = TRUE)
+source(file.path(app_dir, "modules", "ch5_klopoty.R"), local = TRUE)
+source(file.path(app_dir, "modules", "ch6_model_jezykowy.R"), local = TRUE)
 
-.chapters <- if (in_a) list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch7_ui) else
-  list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch6_ui, ch7b_ui, ch7_ui)
+.chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch6_ui)
 
 ui <- lecture_page(
   lecture_id    = "projekt-grupowy-1",

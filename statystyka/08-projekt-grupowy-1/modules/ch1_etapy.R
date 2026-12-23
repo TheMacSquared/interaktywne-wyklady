@@ -19,7 +19,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     wyniki i odpowiada na pytania prowadzącego. Oto jedno z takich pytań,
     z obrony projektu o pingwinach z Antarktydy."),
 
-  pg_fig_defense(ryc(1)),
+  pg_fig_defense("Ryc. 1.1"),
 
   lc_p("Na to pytanie nie odpowiada ani test, ani wykres. Odpowiada wiedza
     o zjawisku, którą grupa zdobywa, zanim zacznie liczyć: przy wyborze
@@ -32,7 +32,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     trzy takie porównania bez tego szerszego obrazu, odpowiada na pytania,
     ale nie wyjaśnia zjawiska."),
 
-  if (in_a) lc_p("Cofnijmy się teraz do początku pracy tego zespołu. Będziemy
+  lc_p("Cofnijmy się teraz do początku pracy tego zespołu. Będziemy
     mu towarzyszyć od pierwszego pomysłu do gotowej karty projektu. Które
     z jego przypuszczeń się potwierdziły, pokaże wykład „Projekt grupowy II”."),
 
@@ -43,7 +43,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     wyników przed prowadzącym i resztą roku."),
 
   figure_panel(
-    label = ryc(1),
+    label = "Ryc. 1.2",
     title = "Etapy projektu grupowego",
     pg_stage_map()
   ),
@@ -65,7 +65,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     analizą są później punktem odniesienia na obronie."),
 
   figure_panel(
-    label = ryc(1),
+    label = "Ryc. 1.3",
     title = "Pola karty projektu",
     tags$div(class = "pg-karta-hover",
     pg_karta(c(
@@ -81,18 +81,12 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     pg_download("karta-projektu.docx", "Pobierz kartę projektu (Word)")
   ),
 
-  if (in_a) lc_p("W kolejnych rozdziałach zespół od pingwinów wypełnia tę
+  lc_p("W kolejnych rozdziałach zespół od pingwinów wypełnia tę
     kartę pole po polu. W rozdziale 2 wybiera temat i zbiór danych,
     w rozdziale 3 zapisuje pytania i hipotezy, w rozdziale 4 plan
     i ograniczenia. Rozdział 5 pokazuje dwa kłopoty z danymi, których ten
     zespół nie miał, a które zdarzają się często. Rozdział 6 opisuje, jak
     korzystać z modelu językowego przy szukaniu danych."),
-
-  if (in_b) lc_p("Rozdziały 2–4 omawiają pola karty po kolei: temat i źródło
-    danych, pytania i hipotezy, plan i ograniczenia. Rozdziały 5–7 pokazują
-    trzy projekty, każdy opowiedziany w tej samej kolejności: pomysł, dane,
-    trudność, pytania i hipotezy, karta. Rozdział 8 opisuje, jak korzystać
-    z modelu językowego przy szukaniu danych."),
 
   lc_note("Zasada", rule = TRUE,
     "Najpierw karta, potem analiza. Zmiana hipotezy po obejrzeniu danych
