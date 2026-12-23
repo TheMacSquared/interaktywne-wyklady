@@ -49,14 +49,63 @@ practice_of <- function(course) {
   Filter(function(p) file.exists(file.path(repo_root, course, "cwiczenia", p$file)), practice_pages)
 }
 
-# Kopia strony ćwiczeń do <out>/<kurs>/ bez zmian w treści; dopisany tylko
-# znacznik noindex, jak w wykładach i spisach.
+# Odnośnik powrotny do spisu wykładów kursu (index.html w tym samym katalogu).
+# Strony ćwiczeń powstają poza repozytorium i nie wiedzą, gdzie są opublikowane,
+# więc odnośnik dokleja się przy kopiowaniu. Miejsca wstawienia to elementy
+# stron z przedmiotów: górna część spisu i pasek telefonu na listach, prawa
+# pigułka narzędzi w quizach. Gdy żadnego nie ma, odnośnik pływa w lewym
+# dolnym rogu.
+practice_back_css <- paste0(
+  '<style id="lc-powrot-css">',
+  '.lc-powrot{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;',
+  'border:1px solid var(--upwr-rule-soft,rgba(0,0,0,.15));border-radius:4px;',
+  'font-family:var(--upwr-mono,ui-monospace,monospace);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;',
+  'color:var(--upwr-ink-soft,inherit);text-decoration:none;white-space:nowrap}',
+  '.lc-powrot:hover{color:var(--upwr-accent,inherit);border-color:var(--upwr-accent,currentColor)}',
+  '.topbar .lc-powrot{margin-left:auto;flex:none}',
+  '.lc-powrot-q{text-decoration:none}',
+  '.lc-powrot-float{position:fixed;left:.8rem;bottom:.7rem;z-index:4;background:var(--upwr-bg,#fff)}',
+  '@media print{.lc-powrot,.lc-powrot-q{display:none!important}}',
+  '</style>')
+practice_back_link <- '<a class="lc-powrot" href="index.html" title="Spis wykładów kursu"><span aria-hidden="true">←</span>Wykłady</a>'
+practice_back_tool <- paste0(
+  '<a class="tool lc-powrot-q" href="index.html" aria-label="Spis wykładów" title="Spis wykładów">',
+  '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+  '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>')
+
+add_practice_back <- function(html) {
+  if (grepl('lc-powrot', html, fixed = TRUE)) return(html)
+  placed <- FALSE
+  put_after <- function(anchor, what) {
+    if (!grepl(anchor, html, fixed = TRUE)) return(invisible(FALSE))
+    html <<- sub(anchor, paste0(anchor, what), html, fixed = TRUE)
+    placed <<- TRUE
+  }
+  # Lista zadań: spis po lewej (komputer) i pasek górny (telefon).
+  put_re <- function(pattern, what) {
+    if (!grepl(pattern, html, perl = TRUE)) return(invisible(FALSE))
+    html <<- sub(pattern, paste0("\\1", what, "\\2"), html, perl = TRUE)
+    placed <<- TRUE
+  }
+  put_re('(?s)(<div class="side-top">.*?</a>)()', paste0("\n", practice_back_link))
+  put_re('(?s)(<div class="topbar">.*?)(\n</div>)', paste0("\n", practice_back_link))
+  # Quizy: pierwsza ikona w prawej pigułce narzędzi.
+  put_after('<div class="pill right">', paste0("\n    ", practice_back_tool))
+  if (!placed) {
+    html <- sub("</body>", paste0(sub('class="lc-powrot"', 'class="lc-powrot lc-powrot-float"', practice_back_link, fixed = TRUE), "\n</body>"), html, fixed = TRUE)
+  }
+  sub("</head>", paste0(practice_back_css, "\n</head>"), html, fixed = TRUE)
+}
+
+# Kopia strony ćwiczeń do <out>/<kurs>/ bez zmian w treści; dopisane tylko
+# znacznik noindex, jak w wykładach i spisach, oraz odnośnik powrotny.
 copy_practice <- function(course) {
   for (p in practice_of(course)) {
     html <- read_text(file.path(repo_root, course, "cwiczenia", p$file))
     if (!grepl('name="robots"', html, fixed = TRUE)) {
       html <- sub("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', html, fixed = TRUE)
     }
+    html <- add_practice_back(html)
     writeLines(html, file.path(out_root, course, p$file), useBytes = TRUE)
   }
 }
