@@ -1,20 +1,19 @@
 # ============================================================================
-# PANELE NARRACYJNE WYKŁADU 11 (PUNKTY-STOP-PROPOZYCJA.md)
+# PANELE NARRACYJNE WYKŁADU „Projekt grupowy I”
 # ============================================================================
 #
 # Panele bez liczenia w przeglądarce: kadry przez lc_step_widget() z odsłanianiem
 # w CSS (modules/panels.css), przełączniki lc_segmented() + lc_variants(),
 # wykresy jako statyczny SVG składany w R z danych wymyślonych (ziarno stałe).
 #
-#   pg_fig_defense   Ryc. 1.1  Obrona projektu                    kadry: pytanie i czynniki (P1)
-#   pg_fig_answers   Ryc. 2.1  Jedno pytanie, dwie odpowiedzi      kadry, powrót sceny (P3)
-#   pg_fig_topic     Ryc. 2.2  Pytania przed wyborem tematu        lista (P4)
-#   pg_fig_routes    Ryc. 2.3  Dwie drogi do tematu                dwa slajdy z ogólną narracją (P4a)
-#   pg_fig_sources   Ryc. 2.4  Ile pracy dzieli źródło od analizy  zestawienie (P5)
-#   pg_fig_criteria  Ryc. 2.6  Cztery pytania o zbiór              karty (P6)
-#   pg_fig_ladder    Ryc. 3.1  Drabina ogólności                   schemat z przełącznikiem (P7)
-#   pg_fig_hypotheses Ryc. 4.1 Od pytania do hipotez i planu       schemat z przełącznikiem (P9)
-#   pg_fig_courses   Ryc. 6.3  Obecność a wynik końcowy           kadry z wykresem (P14)
+#   pg_fig_defense  Obrona projektu                    kadry: pytanie i czynniki (P1)
+#   pg_fig_answers  Jedno pytanie, dwie odpowiedzi      kadry, powrót sceny (P3)
+#   pg_fig_topic  Pytania przed wyborem tematu        lista (P4)
+#   pg_fig_routes  Dwie drogi do tematu                dwa slajdy z ogólną narracją (P4a)
+#   pg_fig_sources  Ile pracy dzieli źródło od analizy  zestawienie (P5)
+#   pg_fig_criteria  Cztery pytania o zbiór              karty (P6)
+#   pg_fig_ladder  Drabina ogólności                   schemat (P7)
+#   pg_fig_hypotheses Ryc. 4.1 Od pytania do hipotez i planu       schemat (P9)
 
 # --- Wspólne klocki ------------------------------------------------------------
 # Kolor panelu: nazwa z palety kategorii (szalwia, indygo…), „accent” albo kolor CSS.
@@ -77,19 +76,23 @@ pg_scatter_svg <- function(pts, xlim, ylim, xticks, yticks, xlab, ylab, aria,
 
 .pg_defense_slide <- function() {
   tags$div(class = "pg-slide",
-    tags$span(class = "pg-slide-k", "Slajd 7 · grupa 3"),
-    tags$span(class = "pg-slide-t", "Tryb kursu a ukończenie kursu"),
+    tags$span(class = "pg-slide-k", "Slajd 7 · zespół od pingwinów"),
+    tags$span(class = "pg-slide-t", "Wyspa a masa ciała pingwinów"),
     tags$div(class = "pg-bars",
-      tags$div(class = "pg-bar-row",
-        tags$span(class = "pg-bar-l", "online"),
-        tags$span(class = "pg-bar", tags$i(style = "width:62%;")),
-        tags$span(class = "pg-bar-v", "62%")),
       tags$div(class = "pg-bar-row is-hi",
-        tags$span(class = "pg-bar-l", "stacjonarne"),
-        tags$span(class = "pg-bar", tags$i(style = "width:81%;")),
-        tags$span(class = "pg-bar-v", "81%"))
+        tags$span(class = "pg-bar-l", "Biscoe"),
+        tags$span(class = "pg-bar", tags$i(style = "width:94%;")),
+        tags$span(class = "pg-bar-v", "4716 g")),
+      tags$div(class = "pg-bar-row",
+        tags$span(class = "pg-bar-l", "Dream"),
+        tags$span(class = "pg-bar", tags$i(style = "width:74%;")),
+        tags$span(class = "pg-bar-v", "3713 g")),
+      tags$div(class = "pg-bar-row",
+        tags$span(class = "pg-bar-l", "Torgersen"),
+        tags$span(class = "pg-bar", tags$i(style = "width:74%;")),
+        tags$span(class = "pg-bar-v", "3706 g"))
     ),
-    tags$span(class = "pg-slide-s", "odsetek osób, które ukończyły kurs; test chi-kwadrat, p < 0.01")
+    tags$span(class = "pg-slide-s", "średnia masa ciała, 342 pingwiny; ANOVA, p < 0.001")
   )
 }
 
@@ -99,13 +102,12 @@ pg_scatter_svg <- function(pts, xlim, ylim, xticks, yticks, xlab, ylab, aria,
     tags$span(class = "pg-bubble-t", text))
 }
 
-pg_defense_question <- "„Czy to wina trybu online, czy tego, kto wybiera kursy online?”"
+pg_defense_question <- "„Czy to zasługa wyspy, czy tego, jakie pingwiny na niej żyją?”"
 
-pg_defense_factors <- c("tryb kursu", "czas uczestnika: praca, dojazdy", "cel nauki",
-                        "poziom na starcie", "wielkość grupy", "pora zajęć",
-                        "prowadzący", "cena kursu")
+pg_defense_factors <- c("wyspa, na której żyje", "gatunek", "płeć", "budowa ciała",
+                        "pożywienie", "wiek", "moment sezonu lęgowego")
 
-pg_fig_defense <- figure_panel(label = "Ryc. 1.1", width_mode = "text",
+pg_fig_defense <- function(label) figure_panel(label = label, width_mode = "text",
   lc_step_widget("pg_defense",
     steps = c("Pytanie z obrony", "Co właściwie wpływa"),
     body = tags$div(class = "pg-ans",
@@ -114,23 +116,23 @@ pg_fig_defense <- figure_panel(label = "Ryc. 1.1", width_mode = "text",
         .pg_bubble("Prowadzący", pg_defense_question, "is-teacher")
       ),
       tags$div(class = "pg-factors pg-f2",
-        tags$span(class = "pg-factors-q", "Od czego w ogóle zależy, czy ktoś kończy kurs?"),
+        tags$span(class = "pg-factors-q", "Od czego w ogóle zależy, ile waży pingwin?"),
         tags$div(class = "pg-factors-list",
           lapply(pg_defense_factors, function(f)
-            tags$span(class = paste("pg-factor", if (f == "tryb kursu") "is-hi"), f)))
+            tags$span(class = paste("pg-factor", if (f == pg_defense_factors[1]) "is-hi"), f)))
       )
     ),
     texts = list(
-      "Grupa porównała tryb kursu z ukończeniem i dostała istotną różnicę. Prowadzący pyta, skąd ta różnica się bierze.",
-      "Pytanie o tryb to punkt wyjścia. Za nim stoi pytanie ogólniejsze: co właściwie wpływa na ukończenie kursu? Tryb jest jednym z wielu czynników, a każdy z pozostałych może dać osobne pytanie badawcze."
+      "Zespół porównał masę pingwinów z trzech wysp i dostał istotną różnicę. Prowadzący pyta, skąd ta różnica się bierze.",
+      "Pytanie o wyspę to punkt wyjścia. Za nim stoi pytanie ogólniejsze: od czego zależy masa pingwina? Wyspa jest jednym z wielu czynników, a każdy z pozostałych może dać osobne pytanie badawcze."
     )
   ),
-  lc_caption("Jak odpowiedziałaby na to pytanie wasza grupa? Wrócimy do niego w rozdziale 2. Dane na slajdzie są wymyślone.")
+  lc_caption("Jak odpowiedziałaby na to pytanie wasza grupa? Wrócimy do niego w rozdziale 2. Zespół jest wymyślony, dane są prawdziwe.")
 )
 
 # --- P3, Ryc. 2.1: jedno pytanie, dwie odpowiedzi (kadry) ----------------------
 
-pg_fig_answers <- figure_panel(label = "Ryc. 2.1", width_mode = "text",
+pg_fig_answers <- function(label) figure_panel(label = label, width_mode = "text",
   title = "Jedno pytanie, dwie odpowiedzi",
   lc_step_widget("pg_answers",
     steps = c("Pytanie", "Grupa A", "Grupa B", "Co je różni"),
@@ -138,17 +140,17 @@ pg_fig_answers <- figure_panel(label = "Ryc. 2.1", width_mode = "text",
       .pg_bubble("Prowadzący", pg_defense_question, "is-teacher"),
       tags$div(class = "pg-ans-row",
         tags$div(class = "pg-ans-col pg-f2",
-          .pg_bubble("Grupa A", "„Tak wyszło w danych. Różnica jest istotna, p < 0.01.”", "is-a"),
+          .pg_bubble("Grupa A", "„Tak wyszło w danych. Różnica jest istotna, p < 0.001.”", "is-a"),
           tags$span(class = "pg-ans-tag pg-f4", "powtarza wynik")),
         tags$div(class = "pg-ans-col pg-f3",
-          .pg_bubble("Grupa B", "„Tryb to tylko jeden z czynników. Online częściej zapisują się osoby pracujące, które mają mniej czasu. Sprawdzaliśmy więc także czas, cel nauki i poziom na starcie, a tryb porównaliśmy u osób podobnych pod tymi względami.”", "is-b"),
+          .pg_bubble("Grupa B", "„Wyspa to tylko jeden z czynników. Masa może zależeć też od gatunku, płci i budowy ciała, a na każdej wyspie mogą żyć inne ptaki. Porównaliśmy więc wyspy także dla ptaków podobnych pod tymi względami.”", "is-b"),
           tags$span(class = "pg-ans-tag pg-f4", "patrzy na całe zjawisko"))
       )
     ),
     texts = list(
       "Pytanie z obrony z rozdziału 1. Obie grupy policzyły to samo i dostały ten sam wynik.",
       "Grupa A wybrała zbiór, bo nadawał się do analizy. Odpowiada tym, co już jest na slajdzie.",
-      "Grupa B sama uczy się języków na kursach. Zanim zaczęła liczyć, zapytała szerzej: od czego w ogóle zależy, czy ktoś kończy kurs? Dlatego ma odpowiedź i wie, jak ją sprawdzić.",
+      "Grupa B zna się na ptakach. Zanim zaczęła liczyć, zapytała szerzej: od czego w ogóle zależy, ile waży pingwin? Dlatego ma odpowiedź i wie, jak ją sprawdzić.",
       "Różnicy nie zrobił test ani zbiór, tylko zrozumienie tematu: od jednego wyniku do pytania, co właściwie na niego wpływa."
     )
   )
@@ -167,7 +169,7 @@ pg_topic_questions <- list(
        text = "Czy potrafilibyście przez dziesięć minut rozmawiać o tym zjawisku, zanim zobaczycie jakiekolwiek dane?")
 )
 
-pg_fig_topic <- figure_panel(label = "Ryc. 2.2", width_mode = "text",
+pg_fig_topic <- function(label) figure_panel(label = label, width_mode = "text",
   title = "Pytania przed wyborem tematu",
   tags$ol(class = "pg-qlist",
     lapply(seq_along(pg_topic_questions), function(i) {
@@ -287,7 +289,7 @@ pg_routes_stories <- list(
   )
 }
 
-pg_fig_routes <- figure_panel(label = "Ryc. 2.3", width_mode = "text",
+pg_fig_routes <- function(label) figure_panel(label = label, width_mode = "text",
   title = "Dwie drogi do tematu",
   lc_toolbar(
     lc_segmented("pg_routes", "Droga", choices = c(
@@ -310,7 +312,7 @@ pg_fig_routes <- figure_panel(label = "Ryc. 2.3", width_mode = "text",
     tags$span(class = "pg-src-x", warn))
 }
 
-pg_fig_sources <- figure_panel(label = "Ryc. 2.4", width_mode = "text",
+pg_fig_sources <- function(label) figure_panel(label = label, width_mode = "text",
   title = "Ile pracy dzieli źródło od analizy",
   tags$div(class = "pg-srcs",
     .pg_source_card("Badania i repozytoria", "wiersz = obserwacja, słownik zmiennych",
@@ -327,35 +329,25 @@ pg_fig_sources <- figure_panel(label = "Ryc. 2.4", width_mode = "text",
 
 pg_criteria_cards <- list(
   list(head = "Skąd jest?", q = "kto zebrał, jak, na jakiej licencji",
-       ex = "zbiór bez opisu: nie wiadomo", color = "indygo"),
+       ex = "badacze ze stacji Palmer, 2007–2009, CC0", color = "indygo"),
   list(head = "Co jest wierszem?", q = "jednostka obserwacji, liczba wierszy",
-       ex = "kursant czy kurs?", color = "niebo"),
+       ex = "pingwin, 344 wiersze", color = "niebo"),
   list(head = "Czy mierzy to, o co pytam?", q = "zmienne i ich definicje",
-       ex = "dni w schronisku ≠ czas do adopcji", color = "szalwia"),
+       ex = "jest masa, gatunek, płeć i wyspa, nie ma wieku", color = "szalwia"),
   list(head = "Ile pracy?", q = "droga do jednej tabeli",
-       ex = "12 tabel GUS z różnych lat", color = "terakota")
+       ex = "jedna gotowa tabela z opisem", color = "terakota")
 )
 
-pg_fig_criteria <- figure_panel(label = "Ryc. 2.6", width_mode = "text",
+pg_fig_criteria <- function(label) figure_panel(label = label, width_mode = "text",
   title = "Cztery pytania o zbiór",
-  pg_cards(pg_criteria_cards, cols = 4)
+  pg_cards(pg_criteria_cards, cols = 4),
+  lc_caption("Kursywą: odpowiedzi zespołu od pingwinów.")
 )
 
-# --- P7, Ryc. 3.1: drabina ogólności (schemat z przełącznikiem) ----------------
+# --- P7, Ryc. 3.1: drabina ogólności (schemat) ----------------
 
 pg_ladder_levels <- c("Obszar badawczy", "Cel badania", "Pytanie badawcze", "Hipoteza badawcza")
 pg_ladder_steps  <- c("+ zjawisko", "+ zmienne i porównanie", "+ oczekiwany wynik")
-
-pg_ladder_examples <- list(
-  kursy = c("Nauka języków obcych",
-            "Jak tryb kursu wiąże się z jego ukończeniem",
-            "Czy kursanci kursów online rzadziej kończą kurs niż kursanci kursów stacjonarnych?",
-            "Odsetek osób, które ukończyły kurs, jest niższy w kursach online niż w stacjonarnych"),
-  schronisko = c("Adopcje zwierząt ze schronisk",
-                 "Jakie cechy psa wiążą się z czasem oczekiwania na adopcję",
-                 "Czy psy o czarnym umaszczeniu czekają na adopcję dłużej niż psy jasne?",
-                 "Mediana czasu do adopcji jest wyższa dla psów czarnych niż dla psów jasnych")
-)
 
 .pg_ladder <- function(ex) {
   cols <- c("grafit", "indygo", "niebo", "accent")
@@ -371,49 +363,32 @@ pg_ladder_examples <- list(
   )
 }
 
-pg_fig_ladder <- figure_panel(label = "Ryc. 3.1", width_mode = "text",
+pg_fig_ladder <- function(label, ex) figure_panel(label = label, width_mode = "text",
   title = "Drabina ogólności",
-  lc_toolbar(
-    lc_segmented("pg_ladder", "Przykład", choices = c("Kursy" = "kursy", "Schronisko" = "schronisko"),
-                 selected = "kursy")
-  ),
-  lc_variants("pg_ladder", lapply(pg_ladder_examples, .pg_ladder)),
+  .pg_ladder(ex),
   lc_caption("Każdy szczebel w dół dokłada jedną decyzję. Do analizy potrzebne są dwa najniższe.")
 )
 
 # --- P9, Ryc. 4.1: od pytania ogólnego do hipotez szczegółowych (schemat) ------
 
-pg_hyp_examples <- list(
-  schronisko = list(
-    q = "Od czego zależy, jak długo pies czeka w schronisku na adopcję?",
-    h = list(
-      list(a = "cechy psa", t = "Starsze psy czekają na adopcję dłużej.",
-           v = "wiek i czas do adopcji", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
-      list(a = "cechy psa", t = "Duże psy czekają dłużej niż małe psy w tym samym wieku.",
-           v = "wielkość, czas do adopcji, wiek", k = "różnica między grupami", w = "wykres pudełkowy"),
-      list(a = "ogłoszenie", t = "Psy z większą liczbą zdjęć w ogłoszeniu czekają krócej.",
-           v = "liczba zdjęć i czas do adopcji", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
-      list(a = "historia psa", t = "Psy wymagające leczenia czekają na adopcję dłużej.",
-           v = "stan zdrowia i czas do adopcji", k = "różnica między grupami", w = "wykres pudełkowy")
-    )
-  ),
-  kursy = list(
-    q = "Co sprzyja ukończeniu kursu językowego?",
-    h = list(
-      list(a = "kursant", t = "Osoby, które częściej chodzą na zajęcia, częściej kończą kurs.",
-           v = "obecność i ukończenie kursu", k = "różnica między grupami", w = "wykres pudełkowy"),
-      list(a = "kursant", t = "Osoby uczące się do egzaminu częściej kończą kurs niż uczące się dla podróży.",
-           v = "cel nauki i ukończenie kursu", k = "związek dwóch cech jakościowych", w = "wykres słupkowy procentów"),
-      list(a = "kurs", t = "Kursanci kursów online rzadziej kończą kurs niż kursanci stacjonarni.",
-           v = "tryb i ukończenie kursu", k = "związek dwóch cech jakościowych", w = "wykres słupkowy procentów"),
-      list(a = "kurs", t = "W mniejszych grupach odsetek ukończeń jest wyższy.",
-           v = "liczebność grupy i odsetek ukończeń (kurs)", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu")
-    )
+pg_hypotheses <- list(
+  q = "Od czego zależy, ile waży pingwin?",
+  h = list(
+    list(a = "ptak", t = "Średnia masa różni się między gatunkami.",
+         v = "gatunek i masa", k = "różnica między grupami", w = "wykres pudełkowy"),
+    list(a = "ptak", t = "Samce są cięższe od samic.",
+         v = "płeć i masa", k = "różnica między grupami", w = "wykres pudełkowy"),
+    list(a = "budowa ciała", t = "Pingwiny z dłuższymi płetwami są cięższe.",
+         v = "długość płetwy i masa", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
+    list(a = "budowa ciała", t = "Pingwiny z wyższym dziobem są cięższe.",
+         v = "wysokość dzioba i masa", k = "związek dwóch zmiennych ilościowych", w = "wykres rozrzutu"),
+    list(a = "miejsce", t = "Średnia masa różni się między wyspami.",
+         v = "wyspa i masa", k = "różnica między grupami", w = "wykres pudełkowy")
   )
 )
 
 .pg_hyp_tree <- function(ex) {
-  cols <- c("indygo", "niebo", "szalwia", "bursztyn")
+  cols <- c("indygo", "niebo", "szalwia", "bursztyn", "terakota")
   tags$div(class = "pg-htree",
     tags$div(class = "pg-hq", tags$span(class = "pg-hq-l", "Pytanie ogólne"), tags$span(class = "pg-hq-t", ex$q)),
     tags$ol(class = "pg-hlist",
@@ -430,74 +405,8 @@ pg_hyp_examples <- list(
   )
 }
 
-pg_fig_hypotheses <- figure_panel(label = "Ryc. 4.1", width_mode = "text",
+pg_fig_hypotheses <- function(label) figure_panel(label = label, width_mode = "text",
   title = "Od pytania ogólnego do hipotez i wstępnego planu",
-  lc_toolbar(
-    lc_segmented("pg_hyp", "Przykład", choices = c("Schronisko" = "schronisko", "Kursy" = "kursy"),
-                 selected = "schronisko")
-  ),
-  lc_variants("pg_hyp", lapply(pg_hyp_examples, .pg_hyp_tree)),
+  .pg_hyp_tree(pg_hypotheses),
   lc_caption("Każda hipoteza zawęża pytanie do kilku zmiennych. Plan mówi tylko, co z czym porównać i jak to pokazać.")
-)
-
-# --- P14, Ryc. 6.3: zmienna kontrolna i obserwacje zależne (kadry z wykresem) --
-
-# Dane wymyślone: 300 kursantów w 25 grupach po 12 osób. Wynik końcowy zależy
-# głównie od testu wstępnego, słabiej od obecności, i ma wspólny składnik grupy.
-pg_courses_data <- local({
-  set.seed(2311)
-  g <- rep(1:25, each = 12)
-  start <- pmin(pmax(rnorm(300, 55, 15), 10), 95)
-  obec <- pmin(pmax(60 + 0.35 * (start - 55) + rnorm(300, 0, 13), 30), 100)
-  ce <- rnorm(25, 0, 6)[g]
-  fin <- pmin(pmax(15 + 0.6 * start + 0.18 * (obec - 70) + ce + rnorm(300, 0, 6), 5), 100)
-  data.frame(obec = obec, fin = fin, hi = start >= 55, g = g)
-})
-
-pg_courses_r <- with(pg_courses_data, c(
-  all = stats::cor(obec, fin),
-  lo = stats::cor(obec[!hi], fin[!hi]),
-  hi = stats::cor(obec[hi], fin[hi])))
-
-.pg_courses_svg <- function(mode) {
-  d <- pg_courses_data
-  cls <- switch(mode,
-    all = rep("", nrow(d)),
-    start = ifelse(d$hi, "is-hi", "is-lo"),
-    group = ifelse(d$g == 7, "is-grp", "is-dim"))
-  lines <- switch(mode,
-    all = list(.pg_fit_line(d$obec, d$fin, "is-all")),
-    start = list(.pg_fit_line(d$obec[!d$hi], d$fin[!d$hi], "is-lo"),
-                 .pg_fit_line(d$obec[d$hi], d$fin[d$hi], "is-hi")),
-    group = list())
-  labels <- if (mode == "start") list(
-    list(x = 99, y = 20, text = "test wstępny ≥ 55", cls = "is-hi", anchor = "end"),
-    list(x = 99, y = 11, text = "test wstępny < 55", cls = "is-lo", anchor = "end")) else list()
-  ord <- if (mode == "group") order(d$g == 7) else seq_len(nrow(d))
-  pg_scatter_svg(data.frame(x = d$obec, y = d$fin, cls = cls)[ord, ],
-    xlim = c(28, 102), ylim = c(0, 100), xticks = seq(30, 100, 10), yticks = seq(0, 100, 20),
-    xlab = "obecność na zajęciach (%)", ylab = "wynik testu końcowego (0–100)",
-    aria = switch(mode,
-      all = "Wykres rozrzutu 300 kursantów: wyższa obecność, wyższy wynik końcowy",
-      start = "Ten sam wykres w podziale na wynik testu wstępnego: w obrębie grup związek słabszy",
-      group = "Ten sam wykres z wyróżnioną jedną grupą kursową; jej wyniki są do siebie podobne"),
-    lines = lines, labels = labels, r = 3.6)
-}
-
-pg_fig_courses <- figure_panel(label = "Ryc. 6.3", width_mode = "text",
-  title = "Obecność a wynik końcowy w 25 grupach kursowych",
-  lc_step_widget("pg_courses",
-    steps = c("Cały zbiór", "Test wstępny", "Jedna grupa"),
-    body = tags$div(class = "pg-cstack",
-      tags$div(class = "pg-s1", .pg_courses_svg("all")),
-      tags$div(class = "pg-s2", .pg_courses_svg("start")),
-      tags$div(class = "pg-s3", .pg_courses_svg("group"))),
-    texts = list(
-      sprintf("Każdy punkt to kursant. Im wyższa obecność, tym wyższy wynik testu końcowego, r = %s. Dane są wymyślone.",
-              lc_fmt(pg_courses_r[["all"]], 2)),
-      sprintf("Kolor to wynik testu wstępnego. Osoby, które zaczynały z wyższego poziomu, częściej chodzą na zajęcia i mają wyższe wyniki. W obrębie obu grup związek obecności z wynikiem jest słabszy: r = %s i %s. Test wstępny jest zmienną kontrolną.",
-              lc_fmt(pg_courses_r[["lo"]], 2), lc_fmt(pg_courses_r[["hi"]], 2)),
-      "Wyróżnione punkty to jedna grupa kursowa: ten sam lektor, te same zajęcia. Wyniki osób z jednej grupy są do siebie podobne, więc kursanci nie są od siebie całkiem niezależni."
-    )
-  )
 )

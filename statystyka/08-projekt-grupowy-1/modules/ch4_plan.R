@@ -14,9 +14,9 @@ ch4_map <- data.frame(
     "dwie zmienne jakościowe"
   ),
   przyklad = c(
-    "czas do adopcji psów małych, średnich i dużych",
-    "wiek psa i czas do adopcji",
-    "tryb kursu i to, czy kursant go ukończył"
+    "masa pingwinów trzech gatunków",
+    "długość płetwy i masa",
+    "gatunek i wyspa"
   ),
   wykres = c("wykres pudełkowy", "wykres rozrzutu", "wykres słupkowy procentów"),
   stringsAsFactors = FALSE
@@ -38,20 +38,16 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
 
   lc_h2("ch4-sec-01", "Pytanie ogólne i hipotezy szczegółowe"),
 
-  lc_p("Projekt zwykle zaczyna się od jednego ogólnego pytania, na przykład
-    „od czego zależy, jak długo pies czeka na adopcję?”. Na tak postawione
-    pytanie nie da się odpowiedzieć jednym porównaniem. Zespół rozkłada je
-    więc na kilka hipotez, z których każda wskazuje konkretne zmienne.
-    Pomaga w tym znajomość tematu: kto rozumie zjawisko, ten widzi, że na
-    czas oczekiwania mogą wpływać cechy samego psa, jego ogłoszenie i jego
-    historia, i do każdej z tych stron stawia osobne przypuszczenie."),
+  lc_p("Projekt zwykle zaczyna się od jednego ogólnego pytania,
+    u nas: „od czego zależy, ile waży pingwin?”. Na tak postawione pytanie
+    nie da się odpowiedzieć jednym porównaniem, dlatego zespół rozłożył je
+    na pięć hipotez. Teraz do każdej dopisuje zmienne, porównanie i wykres."),
 
-  pg_fig_hypotheses,
+  pg_fig_hypotheses("Ryc. 4.1"),
 
-  lc_p("Hipotez nie musi być dokładnie tyle co na rycinie. Ich liczba zależy
-    od tematu i od tego, ile zespół zauważy w danych. Ważne, żeby każda była
-    konkretna: wskazywała zmienne, które naprawdę są w zbiorze, i dało się
-    ją sprawdzić jednym porównaniem."),
+  lc_p("Liczba hipotez zależy od tematu i od tego, ile zespół zauważy
+    w danych. Ważne, żeby każda była konkretna: wskazywała zmienne, które
+    naprawdę są w zbiorze, i dało się ją sprawdzić jednym porównaniem."),
 
   lc_h2("ch4-sec-02", "Co zapisujemy w planie"),
 
@@ -77,10 +73,12 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
   ),
 
   lc_p("W planie warto też zapisać, co jeszcze może tłumaczyć oczekiwany
-    wynik. Jeśli duże psy w schronisku są częściej starsze, to różnica
-    w czasie oczekiwania między psami dużymi i małymi może być w części
-    różnicą wieku. Taką zmienną porównujemy wtedy w obrębie grup, na
-    przykład zestawiając psy duże i małe w tym samym wieku."),
+    wynik. Zespół podejrzewał, że na wyspach mogą żyć różne gatunki.
+    Sprawdza to w zbiorze, jeszcze bez patrzenia na masę."),
+  pgw_fig_islands("Ryc. 4.3"),
+  lc_p("Podejrzenie było słuszne. Jeśli wyspy różnią się masą ptaków, to może
+    to być różnica gatunków. Zespół zapisuje więc w planie, że porówna
+    wyspy także w obrębie jednego gatunku."),
 
   lc_h2("ch4-sec-03", "Ograniczenia i ryzyka"),
 
@@ -97,6 +95,12 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
     razem z planem awaryjnym, na przykład innym zbiorem albo inną
     jednostką obserwacji."),
 
+  lc_p("Zespół dopisuje do karty dwa ostatnie pola. Karta jest gotowa, mieści
+    się na jednej stronie i nie zawiera żadnego wyniku. Z tą kartą zespół
+    wróci w wykładzie „Projekt grupowy II”."),
+  figure_panel(label = "Ryc. 4.4", title = "Gotowa karta projektu o pingwinach",
+    pg_karta(pgw_karta_values, label = "Karta projektu: pingwiny Palmera")),
+
   lc_recap(
     "Każda pozycja karty jest wypełniona i nie zawiera ogólników.",
     "Zbiór danych jest pobrany i otwarty, a liczba obserwacji sprawdzona.",
@@ -106,7 +110,6 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
     label = "Lista kontrolna przed oddaniem karty"
   ),
 
-  lc_chapter_next("05", "Słownik zmiennych i definicja zmiennej zależnej",
-    "Pierwszy przykład: projekt o adopcjach psów w schronisku.",
-    "ch5")
+  lc_chapter_next("05", "Definicja zmiennej zależnej i łączenie tabel",
+    "Dwa kłopoty z danymi, na które trafiły inne zespoły.", "ch5")
 ))

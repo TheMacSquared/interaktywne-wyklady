@@ -2,7 +2,7 @@
 # Rozdział 3: Cel badania, pytanie badawcze i hipoteza badawcza
 # ============================================================================
 
-# Galeria: robocze hipotezy i ich poprawione wersje (Ryc. 3.2).
+# Galeria: robocze hipotezy i ich poprawione wersje.
 ch3_examples <- list(
   sport = list(
     robocza   = "Sport wpływa na zdrowie.",
@@ -45,6 +45,17 @@ ch3_examples <- list(
   )
 )
 
+ch3_levels <- data.frame(
+  poziom = c("Obszar badawczy", "Cel badania", "Pytanie badawcze", "Hipoteza badawcza"),
+  funkcja = c(
+    "Wskazuje dziedzinę i źródła, w których szukamy tematu i danych.",
+    "Mówi, czego chcemy się dowiedzieć i po co; spina pytania w jedną historię.",
+    "Wskazuje zmienne i porównanie, na które odpowiadają dane.",
+    "Mówi, jakiego wyniku się spodziewamy: że jest różnica lub związek, a jeśli mamy powód, to w którą stronę."
+  ),
+  stringsAsFactors = FALSE
+)
+
 ch3_example_view <- function(x) {
   tagList(
     lc_note("Wersja robocza", p(tags$em(x$robocza))),
@@ -81,37 +92,18 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
     odpowiedzi na pytanie się spodziewamy. Wykład „Projekt grupowy II”
     przechodzi tę drogę na zbiorze ocen zajęć."),
 
-  pg_fig_ladder,
+  lc_p("Zespół od pingwinów ma już temat i zbiór. Teraz schodzi po
+    kolejnych poziomach. Rycina pokazuje tę drogę dla jednego z jego pytań,
+    o wyspę."),
 
-  lc_more("Cztery poziomy w tabeli: funkcja w karcie i dwa przykłady",
+  pg_fig_ladder("Ryc. 3.1", pgw_ladder),
+
+  lc_more("Funkcja każdego poziomu w karcie",
     lc_table(
-      data.frame(
-        poziom = c("Obszar badawczy", "Cel badania", "Pytanie badawcze", "Hipoteza badawcza"),
-        funkcja = c(
-          "Wskazuje dziedzinę i źródła, w których szukamy tematu i danych.",
-          "Mówi, czego chcemy się dowiedzieć i po co; spina pytania w jedną historię.",
-          "Wskazuje zmienne i porównanie, na które odpowiadają dane.",
-          "Mówi, jakiego wyniku się spodziewamy: że jest różnica lub związek, a jeśli mamy powód, to w którą stronę."
-        ),
-        przyklad_a = c(
-          "Zdrowie i ochrona zdrowia w Polsce.",
-          "Sprawdzić, czy dostęp do lekarzy różnicuje stan zdrowia mieszkańców powiatów.",
-          "Czy w powiatach z większą liczbą lekarzy na 10 tys. mieszkańców niższy jest współczynnik zgonów niemowląt?",
-          "Powiaty z większą liczbą lekarzy na 10 tys. mieszkańców mają niższy współczynnik zgonów niemowląt."
-        ),
-        przyklad_b = c(
-          "Adopcje zwierząt ze schronisk.",
-          "Ustalić, jakie cechy psa i jego ogłoszenia współwystępują z czasem oczekiwania na adopcję.",
-          "Czy psy, które w ogłoszeniu mają więcej zdjęć, czekają na adopcję krócej?",
-          "Psy z większą liczbą zdjęć w ogłoszeniu mają krótszy czas do adopcji."
-        ),
-        stringsAsFactors = FALSE
-      ),
+      ch3_levels,
       cols = list(
         lc_col("poziom", "Poziom", "row"),
-        lc_col("funkcja", "Funkcja w karcie", "text"),
-        lc_col("przyklad_a", "Przykład: zdrowie", "text"),
-        lc_col("przyklad_b", "Przykład: schronisko", "text")
+        lc_col("funkcja", "Funkcja w karcie", "text")
       ),
       narrow = "cards", prose = TRUE, label = "Cztery poziomy ogólności"
     )
@@ -160,15 +152,24 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
      po fakcie zawsze się potwierdza i dlatego niczego nie sprawdza."
   ),
 
+  lc_p("Zespół od pingwinów zapisuje pięć hipotez. Każda bierze się
+    z czegoś, co zespół wie albo podejrzewa, i przy każdej od razu
+    stoi inne wyjaśnienie tego samego wyniku."),
+  pgw_fig_hyp("Ryc. 3.2"),
+  lc_p("Trzy hipotezy mają kierunek, a dwie nie. O gatunkach zespół sądzi,
+    że się różnią, ale o Adelie i Chinstrap nic nie wie. O wyspach wie
+    jeszcze mniej, więc zapisuje tylko, że spodziewa się różnicy."),
+  figure_panel(label = "Ryc. 3.3", title = "Karta zespołu po zapisaniu hipotez", pgw_karta(3)),
+
   lc_h2("ch3-sec-03", "Poprawianie roboczych hipotez"),
 
   lc_p("Pierwsze wersje hipotez są zwykle zbyt ogólne. Poniżej cztery robocze
-    sformułowania, jakie często pojawiają się w kartach projektów, wraz
+    sformułowania z różnych tematów, jakie często pojawiają się w kartach projektów, wraz
     z opisem problemu i wersją poprawioną. Warto najpierw samodzielnie
     wskazać, co jest nie tak, a dopiero potem przeczytać komentarz."),
 
   figure_panel(
-    label = "Ryc. 3.2",
+    label = "Ryc. 3.4",
     title = "Od roboczej hipotezy do hipotezy badawczej",
     lc_toolbar(
       lc_segmented("ch3_example", "Przykład", choices = c(
