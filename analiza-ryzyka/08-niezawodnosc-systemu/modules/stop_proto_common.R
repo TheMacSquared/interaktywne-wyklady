@@ -112,7 +112,6 @@ s8p_css <- tags$style(HTML("
   .s8p-caption { min-height: 3em; margin: .4em 0; }
   .s8p-read { font-family: var(--upwr-mono); font-weight: 600; margin: .2em 0 .6em; }
   .s8p-nav { display: flex; gap: .6em 1.2em; flex-wrap: wrap; align-items: flex-end; margin-bottom: .5em; }
-  .s8p-nav .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
   .s8p-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: .6em 1.4em; align-items: start; }
   .s8p-row h4 { margin: .2em 0; font-size: 1em; }
   .s8p-stack > div { border-top: 1px solid var(--upwr-rule); padding: .5em 0 .2em; }

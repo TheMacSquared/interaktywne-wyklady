@@ -87,6 +87,7 @@
 
     function drawStage(g, step, anim) {
       var line = st.line, w = anim ? anim.w : st.last;
+      lcStory.street(g);
       // zegar
       svg("rect", { x: 24, y: 16, width: 176, height: 74, rx: 8, class: "lc-sc-clock" }, g);
       svg("text", { x: 112, y: 36, "text-anchor": "middle", class: "lc-sc-sub" }, g,
@@ -100,10 +101,6 @@
       svg("line", { x1: 470, x2: 470, y1: 74, y2: 180, class: "lc-sc-pole" }, g);
       svg("rect", { x: 452, y: 60, width: 36, height: 30, rx: 4, class: "lc-sc-stop " + lineCls(line) }, g);
       svg("text", { x: 470, y: 82, "text-anchor": "middle", class: "lc-sc-stop-t" }, g, lineName(line));
-      // student
-      var px = 540;
-      svg("circle", { cx: px, cy: 128, r: 10, class: "lc-sc-person" }, g);
-      svg("rect", { x: px - 12, y: 140, width: 24, height: 38, rx: 9, class: "lc-sc-person" }, g);
       // dymek tylko przy spóźnieniu ponad zapas
       if (w && (!anim || anim.u >= 1) && w.x > LIM) {
         svg("rect", { x: 488, y: 18, width: 146, height: 34, rx: 9, class: "lc-sc-bubble" }, g);
@@ -115,6 +112,7 @@
         var bx = anim ? -10 + (STOP_X + 10) * ease(Math.min(1, anim.u * 1.02)) : STOP_X;
         drawBus(g, bx, w.line);
         if (!anim || anim.u >= 1) {
+          svg("rect", { x: STOP_X - 157, y: 82, width: 154, height: 31, rx: 5, fill: "#fffaf0" }, g);
           svg("text", { x: STOP_X - 80, y: 106, "text-anchor": "middle", class: "lc-sc-read" }, g,
             "x = " + fmt(w.x, 1) + " min");
         }
@@ -252,26 +250,25 @@
       render();
     }
 
-    // Suwak limitu: wartość czytamy z kontrolki strony (ionRangeSlider albo zwykły suwak).
+    // Suwak limitu: wartość czytamy z kontrolki strony.
     if (cfg.limit_input) {
       var onLimit = function (e) {
         if (!e.target || e.target.id !== cfg.limit_input) return;
-        var sl = window.jQuery && window.jQuery(e.target).data("ionRangeSlider");
-        var v = Number(sl ? sl.result.from : e.target.value);
+        var v = Number(e.target.value);
         if (!isFinite(v)) return;
         limSel = v;
         if (!api.busy()) render();
       };
-      // ionRangeSlider zgłasza zmianę przez jQuery (trigger), więc nasłuch przez jQuery, gdy jest.
-      if (window.jQuery) window.jQuery(document).on("input change", "#" + cfg.limit_input, onLimit);
-      else { document.addEventListener("input", onLimit); document.addEventListener("change", onLimit); }
+      document.addEventListener("input", onLimit);
     }
 
     return {
       render: render,
       reset: function () {
-        var sl = cfg.limit_input && window.jQuery && window.jQuery("#" + cfg.limit_input).data("ionRangeSlider");
-        if (sl) sl.update({ from: LIM0 });
+        if (cfg.limit_input) {
+          var range = document.getElementById(cfg.limit_input);
+          if (range) { range.value = LIM0; window.lcSliders.sync(range); }
+        }
         limSel = LIM0;
         st.waits = []; st.last = null;
         st.counts = { A: new Array(NB).fill(0), B: new Array(NB).fill(0) };

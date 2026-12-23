@@ -38,3 +38,38 @@
 .lc-sc-fit { stroke: var(--upwr-accent); stroke-width: 2.6; stroke-linecap: round; }
 .lc-sc-ghost { stroke: var(--upwr-ink-subtle); stroke-width: 1; opacity: .22; }
 .lc-sc-halo { paint-order: stroke; stroke: var(--upwr-surface); stroke-width: 4px; stroke-linejoin: round; }
+
+.rtm-strip {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;margin-bottom:.6em;container-type:inline-size}
+.rtm-strip>svg {display:block;width:100%;grid-column:1/-1}
+.rtm-strip button {border:1px solid transparent;border-radius:6px;cursor:pointer;background:var(--upwr-surface-sunken);color:var(--upwr-ink);padding:3px 0;font:600 clamp(11px,2.1cqw,16px)/1.5 var(--upwr-sans);white-space:nowrap}
+.rtm-strip button svg {display:block;width:88%;max-width:64px;margin:auto}
+.rtm-strip button small {display:block;font:inherit;color:var(--upwr-ink-soft)}
+.rtm-strip .rtm-active,.rtm-strip button:focus-visible {border-color:var(--upwr-accent);box-shadow:inset 0 0 0 1px var(--upwr-accent)}
+@media(max-width:600px){.rtm-strip {grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Sceny regresji: osobne wiersze ustawień i akcji. */
+:is(#ch1_sc_rtm,#ch1_sc_slope) .lc-stepper-head {container-type:inline-size}
+:is(#ch1_sc_rtm,#ch1_sc_slope) .lc-toolbar {
+  flex:1 0 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.65em 1em;align-items:end;justify-content:stretch
+}
+:is(#ch1_sc_rtm,#ch1_sc_slope) .lc-toolbar>* {min-width:0;width:100%;margin:0}
+:is(#ch1_sc_rtm,#ch1_sc_slope) .lc-grp {width:100%;min-width:0}
+:is(#ch1_sc_rtm,#ch1_sc_slope) .lc-seg {display:flex;width:100%;flex-wrap:nowrap;box-sizing:border-box}
+:is(#ch1_sc_rtm,#ch1_sc_slope) .lc-seg button {
+  flex:1 1 auto;min-width:0;padding-inline:.35em
+}
+@container (max-width:34em) {
+  :is(#ch1_sc_rtm,#ch1_sc_slope) .lc-toolbar {grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:16em) {
+  :is(#ch1_sc_rtm,#ch1_sc_slope) .lc-step-ctl[data-lc-from="1"] .lc-seg {display:grid;grid-template-columns:1fr 1fr}
+  :is(#ch1_sc_rtm,#ch1_sc_slope) .lc-step-ctl[data-lc-from="2"] .lc-seg {flex-direction:column}
+}
+
+#ch1_sc_slope .lc-stepper-title {flex:1 1 0;min-width:0}
+.slope-eye {margin-inline-start:auto;flex:none;width:34px;height:32px;padding:4px;color:var(--upwr-accent);background:transparent;border:1px solid currentColor;border-radius:5px;cursor:pointer}
+.slope-eye svg {width:100%;height:100%}
+.slope-eye:hover,.slope-eye:focus-visible {background:var(--upwr-accent);color:white}
+.slope-hide .lc-sc-ghost,.slope-eye .slash {display:none}
+.slope-hide .slope-eye .slash {display:inline}

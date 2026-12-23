@@ -1,0 +1,146 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pracownia wykładów · Interfejs rycin</title>
+<style>
+*{box-sizing:border-box}body{--wine:#6b1a2a;--line:#d9cfbc;--sand:#f7f4ed;--rose:#f6edef;--muted:#685f53;--ok:#286848;margin:0;background:#f5f0e6;color:#241e19;font:16px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:26px 4vw 50px}header,.bar,footer,.row,.title,.tools,.group,.steps,.choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,footer,.title{justify-content:space-between}small,.tag,dt{font:700 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--wine)}
+h1{font:normal clamp(27px,4vw,40px)/1.1 Georgia;margin:5px 0 15px}button,select{line-height:1.25;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--wine);border:1px solid var(--line);border-radius:6px;background:white;padding:9px 14px;min-height:42px}
+button:disabled{opacity:.42;cursor:default}button:hover:enabled,select:hover{border-color:var(--wine);background:var(--rose)}:focus-visible{outline:3px solid #347395;outline-offset:3px}
+.group{gap:0;flex-wrap:nowrap}.group button{border-radius:0;color:#39332e}.group button+button{margin-left:-1px}.group button:first-child{border-radius:6px 0 0 6px}.group button:last-child{border-radius:0 6px 6px 0}
+#styles [aria-pressed=true],button.primary,button.primary:hover:enabled{color:white;background:var(--wine);border-color:var(--wine)}
+.bar{margin:4px 0 28px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:26px}
+article{position:relative;background:white;border:2px solid #d6aa35;padding:28px clamp(14px,2.4vw,30px) 20px;min-width:0;align-self:start}
+.tag{position:absolute;top:-12px;left:20px;padding:4px 12px;background:#805d09;color:white}
+h2,h3,p{margin:0}h2{font-size:clamp(18px,2vw,23px);line-height:1.2;flex:1}h3{font:normal 25px Georgia}aside p{font-size:15px;margin:5px 0 16px}aside{padding-top:8px}aside h3{margin-bottom:20px}
+.title{padding-bottom:12px;border-bottom:3px double var(--line);flex-wrap:nowrap}.icon{width:42px;height:42px;flex:none}.bare{border:0;background:transparent;padding:7px;color:var(--muted);min-width:42px}.bare svg{width:21px;vertical-align:middle}
+.steps{gap:0;margin:13px 0 17px;flex-wrap:nowrap}.steps button{flex:1;position:relative;padding:6px 3px;color:var(--muted);background:none;border:0;border-radius:0;font-size:14px;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.steps b{font:700 14px monospace;display:grid;place-items:center;margin:auto auto 4px;width:28px;height:28px}.steps [aria-current=step]{color:var(--wine);font-weight:750}
+.A .steps button{border-top:3px solid var(--line);text-align:left}.A .steps b{display:inline;margin-right:8px}.A .steps [aria-current=step]{border-color:var(--wine)}
+.B .steps button:before{content:"";position:absolute;top:20px;left:0;right:0;border-top:1px solid var(--line)}.B .steps b{position:relative;border:1px solid var(--line);border-radius:50%;background:white}.B .steps [aria-current=step] b{color:white;background:var(--wine);border-color:var(--wine)}.B .done b{border-color:#827664}
+.C .steps{gap:6px}.C .steps button{background:var(--sand);border-radius:8px}.C .steps [aria-current=step]{background:var(--rose);box-shadow:inset 0 -3px var(--wine)}
+.tools{justify-content:space-between;margin:12px 0}.tools button{padding:8px 11px}.tools [aria-pressed=true]{color:var(--wine);background:var(--rose);box-shadow:inset 0 -3px var(--wine)}
+.A article button{border-radius:2px}.A .title{border-bottom:0}.A .steps{margin-top:0}.A .tools [aria-pressed=true]{background:white}.C article button:not(.group *){border-radius:10px}.C .tools [aria-pressed=true]{background:var(--wine);color:white}
+figure{margin:0;overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:7px 10px;border-bottom:1px solid #e8e1d3;white-space:nowrap}th{font-size:14px;background:var(--sand)}table.data :is(td,th):nth-child(3),table.data :is(td,th):last-child,table.alarm :is(td,th):not(:first-child){text-align:left}
+.A table{border-block:2px solid #423832}.A th{background:white;border-bottom:1px solid #423832}.A td{padding-block:5px}.C tbody tr:nth-child(even){background:var(--sand)}.C th{background:#eee8db}.C td{padding-block:10px}
+article .hi{background:#f4e7e0;color:var(--wine);font-weight:700}th.hi{box-shadow:inset 0 -3px var(--wine)}
+footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}footer p{flex:1 1 220px;font-size:15px}.C footer{background:var(--sand);padding:12px;border:0;border-radius:10px}.B footer{border-top:3px double var(--line)}
+.status{color:var(--ok);font-weight:700}.bad{color:#982735;font-weight:700}.note{font-size:14px;color:var(--muted);margin:10px 0}
+details{margin-top:25px;border-block:1px solid var(--line);padding:15px 0}summary{cursor:pointer;font-weight:700;color:var(--wine)}dl{display:grid;grid-template-columns:150px 1fr;gap:14px}dd{margin:0}
+article.big{position:fixed;inset:2vh 3vw;z-index:5;overflow:auto;box-shadow:0 0 0 100vmax #221d19aa;max-height:96vh;padding:36px 5vw;align-self:auto}article.big .tag{top:0}.big td{padding:1.3vh 12px;font-size:19px}
+.choices button{flex:1;min-width:46px}.choices{gap:6px}.choices button:not(:disabled){border-top:4px solid var(--ink)}.order{padding:14px;background:var(--sand);margin:12px 0}.order button{border-style:dashed}
+@media(max-width:930px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}aside h3{grid-column:1/-1;margin-bottom:0}}
+@media(max-width:610px){main{padding:20px 12px}aside,dl{display:block}dd{margin-bottom:14px}#styles{width:100%}#styles button{flex:1;font-size:13px;padding:7px 3px}.tools button,footer button{padding:7px 8px;font-size:14px}.steps button{font-size:12px}th,td{padding:6px;font-size:14px}.row{gap:5px}.title{gap:5px}.icon{width:34px}.A .steps b{display:block;margin:auto}select{max-width:100%}}
+</style>
+<link rel="stylesheet" href="lab.css">
+<main><section id="projekcja">
+<header><div><small>Otwarta ramka &nbsp; / &nbsp; Widok na rzutnik</small><h1>Jeden zbiór, dwa układy</h1></div>
+<div class="row"><label>Wykres <select id="projectionGraph"><option>Punkty</option><option selected>Słupki</option><option>Oś liczbowa</option></select></label><a href="#marginalia">Pracownia ↓</a></div></header>
+<div id="twins"></div></section><section id="marginalia">
+<header><div><small>Pracownia wykładów &nbsp; / &nbsp; A+B</small><h1>Pięć sposobów na przycisk</h1></div><a href="#porownanie">Pozostałe makiety ↓</a></header>
+<a href="#projekcja">A+B i F z otwartą ramką ↑</a><p class="sampleHint">Wybierz kolumnę, żeby wypróbować jej przyciski w tabeli poniżej.</p>
+<div id="five" role="group" aria-label="Porównanie stylów przycisków"></div>
+<div class="layout">
+<article id="family">
+<span class="tag">Prototyp · Rodzina kontrolek</span>
+<div class="title"><span id="familyIcon" class="icon"></span><h2>Student wchodzi do tabeli</h2><button id="enlarge" class="bare" aria-label="Powiększ" title="Powiększ"></button></div>
+<nav class="steps" aria-label="Etapy przykładu"><button><b>1</b> Obserwacja</button><button><b>2</b> Zmienna</button><button><b>3</b> Rośnie n</button></nav>
+<div class="mbar">
+<div><small>Podświetl zmienną</small><div class="mrow" id="variables" role="group" aria-label="Zmienna"><button>Rok</button><button>Akademik</button><button>Dojazd</button></div></div>
+<div><small>Dodaj obserwacje</small><div class="mrow" id="draw"><button>Losuj</button><button>+10</button><button>+100</button></div></div>
+</div>
+<figure><table class="data"><thead><tr><th>Nr</th><th>Rok studiów</th><th>Akademik</th><th>Dojazd (min)</th><th>Praca</th></tr></thead><tbody id="people"></tbody></table></figure>
+<div id="total" aria-live="polite"></div>
+<div class="mbar question"><span id="question"></span><button id="reveal" aria-controls="answer"></button></div>
+<p id="answer" hidden></p>
+<footer><p id="guide"></p><div class="mrow"><button id="restart" class="bare" aria-label="Zacznij od nowa" title="Zacznij od nowa"></button><button id="prev">Wstecz</button><button id="advance">Dalej</button></div></footer>
+</article>
+<aside id="buttonNotes" aria-live="polite"></aside></aside></div></section><header id="porownanie"><div><small>Statystyka &nbsp; / &nbsp; Analiza ryzyka</small><h1>Interfejs punktów stop</h1></div><select id="example" aria-label="Przykład"><option>01 · Student w tabeli</option><option>02 · Awaria i alarm</option><option>03 · Kolejność produktów</option><option selected>04 · Dojazd i średnia</option></select></header>
+<div class="bar"><div id="styles" class="group"></div><span class="note">Zmiana makiety zachowuje krok i dane.</span></div>
+<div id="switch"><label>Przyciski &nbsp;<select id="buttons"><option>Tekst i kreska</option><option selected>Cienki obrys</option><option>Jeden akcent</option></select></label><label>Wykres &nbsp;<select id="graph"><option>Punkty</option><option>Słupki</option><option>Oś liczbowa</option></select></label><span id="why" aria-live="polite"></span><div id="samples" role="group" aria-label="Wybierz styl przycisków"></div></div>
+<div class="layout"><article id="demo"></article><aside id="review"></aside></div>
+<details open><summary>Proponowany zestaw wspólnych elementów</summary><dl>
+<dt>Rama ryciny</dt><dd>Numer, jedna ikona SVG, tytuł i powiększenie. Żółta ramka oznacza wyłącznie prototyp. W trybie prezentacji zostają te same kontrolki i stan.</dd>
+<dt>Kroki</dt><dd>Tylko dla sekwencji. Numer i nazwa nad treścią, bieżący etap wyróżniony kształtem i pogrubieniem. Odwiedzony krok nie oznacza poprawnej odpowiedzi. Przy wielu krokach na telefonie pokazujemy „3 z 8” i nazwę.</dd>
+<dt>Wybór</dt><dd>Segmenty zmieniają widok tych samych danych. Powyżej czterech opcji lub przy długich nazwach stosujemy listę rozwijaną. Suwak służy do zmiany wielkości z widoczną wartością i jednostką.</dd>
+<dt>Akcje</dt><dd>Jedna wyróżniona akcja prowadzi dalej. Przyciski z obrysem zmieniają dane lub cofają krok. Reset i powiększenie mają stałe ikony z opisem. Niedostępne akcje pozostają na miejscu.</dd>
+<dt>Układ</dt><dd>A+B jest podstawą. Gdy tabela jest krótka i wąska, a kliknięcie wiersza wskazuje konkretny element wykresu, stosujemy powiązania z F.</dd>
+<dt>Tabela</dt><dd>Tekst do lewej, wartości liczbowe do prawej, cyfry równej szerokości. Jednostki w nagłówkach. Wyróżnienie obejmuje całą kolumnę lub wiersz. Na małym ekranie przewijamy tylko tabelę.</dd>
+<dt>Wykresy</dt><dd>Wspólna skala i jednostka. Punkty ułatwiają porównywanie wartości, słupki wielkości względem zera, oś liczbowa pokazuje skupienia. Kolor oznacza wybraną obserwację, linia przerywana oznacza średnią.</dd>
+<dt>Wzory</dt><dd>Osobna nawigacja wewnątrz wzoru. Strzałki i kropki zmieniają objaśnienie, Wstecz i Dalej zmieniają etap opowieści. Na telefonie karty można przesuwać palcem.</dd>
+<dt>Wynik</dt><dd>Kolor stanu ma podpis i symbol. Zieleń może oznaczać sprawność albo poprawność. Wykresy zachowują własne legendy. Wyjaśnienie odsłaniamy dopiero po decyzji.</dd>
+<dt>Stopka</dt><dd>Krótka wskazówka po lewej. Po prawej reset, Wstecz i Dalej. W zadaniu bez sekwencji zostaje reset oraz Sprawdź lub Pokaż odpowiedź. Szczegóły można rozwinąć bez zmiany kroku.</dd>
+</dl></details></main>
+<script>
+const $=id=>document.getElementById(id),demo=$('demo'),names=['A · Linie','B · Oś','C · Karty'];
+const notes=[
+['Linie','Tabele, dłuższe opisy i porównania, gdy trzeba zmieścić dużo danych na ekranie.','Najmniej miejsca zajmuje nawigacja. Mocne linie zamykają tabelę, a kolumny łatwo porównać.','Samą kreskę łatwo pomylić z separatorem. Z dalszych rzędów słabiej widać aktywny krok.'],
+['Oś','Wspólny wzorzec obu kursów. Szczególnie przy opowiadaniu historii i symulacjach.','Pełne koło wskazuje bieżący etap. Podkreślenie oznacza wybór zmiennej. Pełny prostokąt prowadzi dalej.','Oś zajmuje dwa wiersze. Długie nazwy kroków trzeba skrócić, zwłaszcza na telefonie.'],
+['Karty','Krótkie ćwiczenia z dwoma lub trzema etapami, szczególnie na ekranie dotykowym.','Wyraźne pola łatwo trafić palcem. Pasy pomagają śledzić szeroki wiersz tabeli.','Karty konkurują z ilustracją. Pełny kolor wyboru może wyglądać jak przycisk akcji. Na ekranie mieści się mniej danych.']];
+const icons=['M4 5H20V19H4ZM4 10H20M4 14H20M10 10V19','M4 18H20L18 15V10A6 6 0 0 0 6 10V15ZM10 21H14M12 2V4','M3 19H21M6 16V10M12 16V4M18 16V7','M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14','M4 4V10H10M4 10A8 8 0 1 1 5 17'];
+const svg=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>';
+const btn=(a,t,attrs='')=>'<button data-action="'+a+'" '+attrs+'>'+t+'</button>';
+const icon=(a,i,t)=>btn(a,svg(i),'class="bare" title="'+t+'" aria-label="'+t+'"');
+let v=6,x=3,k=1,col=2,n=6,show=false,order=[],big=false;
+const data=[[39,1,'nie',17,'nie'],[1203,3,'nie',21,'tak'],[1481,3,'nie',39,'nie'],[82,1,'tak',5,'nie'],[1881,4,'nie',34,'tak'],[246,1,'nie',91,'nie']];
+const vals=[25,5,45,10,15],colors=['#2d3b3d','#c08540','#6a9dc4','#4a8a6a','#cbb858'],letter=i=>'ABCDE'[i];
+function reset(){picked=5;k=0;col=2;n=6;show=false;order=[]}
+function render(){
+ const oldBox=demo.querySelector('.lc-fs');
+ const oldStep=Number(oldBox?.dataset.step);
+ $('graph').disabled=x!==3;
+ $('graph').parentElement.style.display=x===3?'':'none';
+ $('switch').inert=big;
+ document.body.className='ABCDEFM'[v];
+ $('styles').innerHTML=names.map((s,i)=>btn('v'+i,s,'aria-pressed="'+(v===i)+'"')).join('');
+ $('review').innerHTML='<h3>'+notes[v][0]+'</h3>'+['Kiedy pasuje','Zaleta','Koszt'].map((s,i)=>'<div><small>'+s+'</small><p>'+notes[v][i+1]+'</p></div>').join('');
+ const steps=[['Obserwacja','Zmienna','Rośnie n'],['Urządzenie','Sygnał','Ocena'],[],['Tabela','Wykres','Wzór']][x];
+ let html='<span class="tag">Prototyp '+ (v===6?'A+B':'ABCDEF'[v])+' · 0'+(x+1)+'</span><div class="title"><span class="icon">'+svg(x===3?2:x)+'</span><h2>'+['Student wchodzi do tabeli','Czy alarm oznacza awarię?','Od najmniejszego udziału','Ile trwa dojazd na uczelnię?'][x]+'</h2>'+icon('zoom',3,big?'Zamknij':'Powiększ')+'</div>';
+ if(steps.length)html+='<div class="steps">'+steps.map((s,i)=>btn('k'+i,'<b>'+(i+1)+'</b>'+s,i===k?'aria-current="step"':i<k?'class="done"':'')).join('')+'</div>';
+ let tip='',action='';
+ if(x===3){
+ html+=study();
+ tip=['Każdy wiersz to czas dojazdu jednej osoby.','Wskaż osobę na wykresie. Który czas najbardziej odbiega od reszty?','Przesuwaj karty pod wzorem, aby poznać jego części.'][k];
+ action=btn('back','‹ Wstecz',k?'':'disabled')+btn('next','Dalej ›','class="primary" '+(k===2?'disabled':''));
+ }else if(x!==2){
+ const labels=x?['Awaria','Alarm']:['Rok','Akademik','Dojazd'];
+ const rows=x?[[1,'tak','tak','Trafienie'],[2,'nie','tak','Fałszywy alarm'],[3,'nie','nie','Spokój'],[4,'tak','nie','Przeoczenie']]:Array.from({length:6},(_,j)=>{let i=n-6+j;return i<6?data[i]:[2000+i,i%5+1,i%3?'nie':'tak',5+i*13%90,i%2?'tak':'nie']});
+ const heads=x?['Nr','Awaria','Alarm','Ocena']:['Nr','Rok studiów','Akademik','Dojazd (min)','Praca'];
+ const count=x?k+2:5;
+ html+='<div class="tools">'+(k===0?'<b>'+(x?'Stan urządzenia':'Jedna osoba')+'</b>':'<div class="group" role="group" aria-label="Podświetl zmienną">'+labels.map((s,i)=>btn('c'+i,s,'aria-pressed="'+(col===i)+'"')).join('')+'</div>')+(x?'': '<div class="row">'+btn('add','+ Student')+btn('ten','+10',k===2?'':'disabled')+'<b>n = '+n+'</b></div>')+'</div>';
+ const tr=(r,j,tag)=>'<tr>'+r.slice(0,count).map((s,i)=>'<'+tag+((k?i===col+1:j===rows.length-1&&!x)?' class="hi"':'')+'>'+(x&&j>=0&&i===3?'<span class="'+([0,2].includes(j)?'status">✓ ':'bad">× ')+s+'</span>':s)+'</'+tag+'>').join('')+'</tr>';
+ html+='<figure><table class="'+(x?'alarm':'data')+'"><thead>'+tr(heads,-1,'th')+'</thead><tbody>'+rows.map((r,j)=>tr(r,j,'td')).join('')+'</tbody></table></figure>';
+ if(!x&&n>6)html+='<div class="note">Ostatnie 6 z '+n+' obserwacji</div>';
+ tip=(x?['Które urządzenia uległy awarii?','Porównaj sygnał alarmu ze stanem urządzenia.','Alarm w drugim przypadku był fałszywy. W czwartym awaria pozostała niewykryta.']:['Jeden wiersz opisuje jednego studenta.','Wybierz kolumnę. Każdy student ma w niej jedną wartość.','Dodaj 10 osób. Liczba kolumn pozostanie taka sama.'])[k];
+ action=btn('back','‹ Wstecz',k?'':'disabled')+btn('next','Dalej ›','class="primary" '+(k===2?'disabled':''));
+ }else{
+ let start=0;
+ html+='<div class="row" style="justify-content:space-evenly;margin:18px 0"><svg width="170" viewBox="0 0 120 120" role="img" aria-label="Udziały produktów A do E">'+vals.map((z,i)=>{const a=(start+z/2)*Math.PI/50;const s='<circle cx="60" cy="60" r="36" fill="none" stroke="'+colors[i]+'" stroke-width="29" pathLength="100" stroke-dasharray="'+z+' '+(100-z)+'" stroke-dashoffset="-'+start+'"/><text x="'+(60+36*Math.cos(a))+'" y="'+(63+36*Math.sin(a))+'" text-anchor="middle" font-size="9" font-weight="bold" fill="'+(i===0?'white':'black')+'">'+letter(i)+'</text>';start+=z;return s}).join('')+'</svg><div>'+ (show?[1,3,4,0,2].map(i=>'<div>'+letter(i)+' <span style="display:inline-block;background:'+colors[i]+';height:12px;width:'+vals[i]*2+'px"></span> '+vals[i]+'%</div>').join(''):'Wybieraj od najmniejszego<br>do największego wycinka.')+'</div></div>';
+ html+='<div class="choices">'+vals.map((_,i)=>btn('p'+i,letter(i),'style="--ink:'+colors[i]+'" '+(show||order.includes(i)?'disabled':''))).join('')+'</div><div class="choices order">'+vals.map((_,i)=>btn('remove'+i,order[i]==null?i+1+'. …':letter(order[i]),order[i]==null||show?'disabled':'title="Usuń z kolejności"')).join('')+'</div>';
+ tip=show?(order.join()==='1,3,4,0,2'?'✓ Poprawna kolejność.':'Kolejność od najmniejszego udziału to B, D, E, A, C.'):'Kliknij literę w dolnym rzędzie, żeby ją usunąć.';
+ action=btn('show',show?'Ukryj odpowiedź':'Pokaż odpowiedź','class="primary"');
+ }
+ demo.className=big?'big':'';
+ demo.innerHTML=html+'<footer><p aria-live="polite">'+tip+'</p><div class="row">'+icon('reset',4,'Zacznij od nowa')+action+'</div></footer>';
+ dressButtons();
+ if(oldBox&&x===3&&k===2){
+   demo.querySelector('.lc-fs').replaceWith(oldBox);
+   if(oldStep>0){
+     const track=oldBox.querySelector('.lc-fs-track');
+     track.scrollLeft=track.children[oldStep].offsetLeft-track.children[0].offsetLeft;
+     oldBox.querySelectorAll('.lc-fs-dot')[oldStep].click();
+     track.scrollTo({left:track.children[oldStep].offsetLeft-track.children[0].offsetLeft,behavior:'instant'});
+   }
+ }
+}
+$('example').onchange=e=>{x=e.target.selectedIndex;reset();render()};
+document.onclick=e=>{
+ const person=e.target.closest('[data-pick]');if(person){selectPerson(person);return}
+ const b=e.target.closest('button[data-action]');if(!b)return;const a=b.dataset.action,i=+a.slice(-1);
+ if(a==='pick'){selectPerson({dataset:{pick:(picked+1)%6},tagName:'button'});return}if(a==='zoom'){big=!big;document.querySelector('.bar').inert=big;document.querySelector('header').inert=big;document.querySelector('details').inert=big}
+ else if(a==='reset')reset();else if(a==='next')k++;else if(a==='back')k--;else if(a==='ten')n+=10;else if(a==='add')n++;else if(a==='show')show=!show;
+ else if(a[0]==='v')v=i;else if(a[0]==='k')k=i;else if(a[0]==='c')col=i;else if(a[0]==='p')order.push(i);else order.splice(i,1);
+ if(x===1)col=k===0?0:Math.min(col,1);
+ render();const target=document.querySelector('[data-action="'+a+'"]');(target.disabled?demo.querySelector('[aria-current=step],button:not(:disabled)'):target).focus({preventScroll:true});
+};
+document.onkeydown=e=>{if(e.key==='Escape'&&$('family').classList.contains('big'))$('enlarge').click();if(big&&e.key==='Escape')demo.querySelector('[data-action=zoom]').click()};
+</script><script src="../shared/lc_formula_steps.js"></script><script src="lab.js"></script><script>render()</script></html>

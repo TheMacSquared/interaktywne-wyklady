@@ -212,6 +212,7 @@
       var p = zprob(type, a, b);
       layers.push({ type: "text", x: 0, y: 0.2, text: "P = " + C.fmt(p, 4), color: P.secondary, bold: true, size: 1.45, valign: "middle" });
       return { x: [-4.2, 4.2], y: [0, 0.42], xName: "z", yName: "f(z)", layers: layers,
+               handles: [{id:"ch5_prob_a", x:a, y:0.32, symbol:"a"}].concat(type==="between"?[{id:"ch5_prob_b",x:b,y:0.09,symbol:"b"}]:[]),
                aria: "Pole pod krzywą N(0, 1): P = " + C.fmt(p, 4) };
     },
     update: function (root, state, type) {

@@ -13,7 +13,6 @@
 .p41-cap.is-ci { stroke: var(--upwr-accent); stroke-width: 4; }
 .p41-bar.is-se { stroke: var(--upwr-ink); stroke-width: 4; }
 .p41-cap.is-se { stroke: var(--upwr-ink); stroke-width: 3; }
-.p41-pt { fill: var(--upwr-surface); stroke: var(--upwr-ink); stroke-width: 4; }
 .p41-val { font: 700 19px var(--upwr-mono); text-anchor: middle; paint-order: stroke; stroke: var(--upwr-surface); stroke-width: 5px; stroke-linejoin: round; }
 .p41-val.is-p { fill: var(--upwr-ink); }
 .p41-val.is-ci { fill: var(--upwr-accent); }

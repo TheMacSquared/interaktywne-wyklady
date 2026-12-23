@@ -63,6 +63,8 @@ source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 .chapters <- jezyk_chapters
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "jezyk-ryzyka",
   lecture_num   = "01",
@@ -72,6 +74,7 @@ ui <- lecture_page(
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer        = jezyk_drawer,
   header_extras = tagList(
+    prototype_assets("R01", shared_root),
     # Łańcuch, ćwiczenia 1.1–1.2, częstość, Venn i siatka zdarzeń działają w przeglądarce
     # (modules/jezyk.js; ryciny lcSF na ECharts), więc także offline.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
@@ -84,7 +87,6 @@ ui <- lecture_page(
     includeScript(file.path(app_dir, "modules", "riskmatrix.js")),
     tags$style(HTML("
       .lc-om-stage { margin: .6em 0 .2em; }
-      .lc-om .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
       .lc-om-svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
       .lc-om-omega { fill: var(--upwr-panel); stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
       .lc-om-gap { fill: var(--upwr-panel); }
@@ -108,7 +110,6 @@ ui <- lecture_page(
       .lc-om-omega-l { font: italic 700 15px var(--upwr-sans); fill: var(--upwr-ink); }
       .lc-om-status { margin: .3em 0 0; min-height: 1.5em; color: var(--upwr-ink-soft); }
       .lc-om-status.is-hit { color: var(--upwr-accent); }
-      .lc-rm .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
       .lc-rm-svg { display: block; width: 100%; max-width: 760px; height: auto; margin: .4em auto 0; }
       .lc-rm-cell { stroke: var(--upwr-surface); stroke-width: 2; }
       .lc-rm-cell.z1 { fill: color-mix(in srgb, var(--upwr-cat-szalwia) 30%, var(--upwr-surface)); }

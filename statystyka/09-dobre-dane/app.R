@@ -77,6 +77,8 @@ source(file.path(app_dir, "modules", "pojecia.R"),          local = TRUE)
 .chapters <- list(ch0_ui, ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch6_ui,
                   ch7_ui, ch8_ui, ch9_ui)
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "dobre-dane",
   lecture_num   = "09",
@@ -86,6 +88,7 @@ ui <- lecture_page(
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer        = jakosc_drawer,
   header_extras = tagList(
+    prototype_assets("09", shared_root),
     # Ryciny liczone w przeglądarce: silnik lcSF na ECharts i ryciny wykładu.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),
@@ -94,11 +97,6 @@ ui <- lecture_page(
     includeScript(file.path(shared_root, "lc_stat_figures.js")),
     includeScript(file.path(app_dir, "modules", "figures.js")),
     lc_sf_styles(),
-    tags$style(HTML("
-      .lc-stepper-head .lc-toolbar > .lc-grp { flex: 0 0 auto; }
-      .lc-stepper-head .lc-toolbar .lc-seg { flex-wrap: nowrap; }
-      .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
-    ")),
     # CSS diagramów (modules/diagramy.R)
     tags$style(HTML(dd_proto_css))
   )

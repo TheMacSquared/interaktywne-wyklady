@@ -70,8 +70,8 @@
 
     // Dyżurny i jego karty
     var duty = svg("g", { transform: "translate(585 54)" }, s);
-    svg("circle", { cx: 0, cy: -14, r: 13, class: "lc-sp-face" }, duty);
-    svg("path", { d: "M-22 30 q0 -26 22 -26 q22 0 22 26 z", class: "lc-sp-body" }, duty);
+    svg("g", {fill:"none", stroke:"#243d50", "stroke-width":3, "stroke-linejoin":"round"}, duty)
+      .innerHTML = riskFactory().worker(0,-29,-0.39,"#5b7467","#50655a");
     svg("text", { x: 0, y: 48, "text-anchor": "middle", class: "lc-sp-who" }, duty, "dyżurny oficer");
 
     var cards = {};

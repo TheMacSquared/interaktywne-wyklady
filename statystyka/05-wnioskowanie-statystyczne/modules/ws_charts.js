@@ -103,8 +103,7 @@
     var el = document.getElementById("ch2h_alpha"), q = window.lcDist && window.lcDist.qnorm;
     if (!el || !q) return;
     var radio = document.querySelector('input[name="ch2h_sided"]:checked'), sided = radio ? radio.value : "two.sided";
-    var slider = window.jQuery && window.jQuery(el).data("ionRangeSlider");
-    var alpha = Number(slider ? slider.result.from : el.value) || 0.05;
+    var alpha = Number(el.value) || 0.05;
     var crit = sided === "two.sided" ? q(1 - alpha / 2) : sided === "greater" ? q(1 - alpha) : q(alpha);
     window.wsRenderWhenReady("sided", { id: "ch2h_sided_chart", sided: sided, crit: crit });
   }

@@ -112,6 +112,8 @@ case_extras <- tags$style(HTML("
 
 .chapters <- list(ch1_ui, ch2_ui, ch3_ui)
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "case-studies",
   lecture_num   = "11",
@@ -122,6 +124,7 @@ ui <- lecture_page(
   drawer        = studia_drawer,
   # Ryciny rysuje przeglądarka z opisów policzonych w R (rycina lc_spec silnika lcSF).
   header_extras = tagList(
+    prototype_assets("11", shared_root),
     case_extras,
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),

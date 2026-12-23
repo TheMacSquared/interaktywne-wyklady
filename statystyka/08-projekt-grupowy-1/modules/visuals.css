@@ -9,8 +9,8 @@
 }
 .lc-figure-panel.pg-preview { border:2px solid var(--upwr-single-alt) }
 .pg-selected > .lc-figure-panel-title {
-  display:flex; align-items:center; gap:.68em; border-bottom:3px double var(--edge);
-  padding-bottom:.6em; font:600 1.35em/1.2 var(--upwr-serif);
+  display:flex; align-items:center; gap:.68em;
+  padding:0; margin-bottom:.75em; font:600 1.2em/1.2 var(--upwr-serif);
 }
 .pg-selected > .lc-figure-panel-title svg { width:2em; flex:0 0 2em; color:var(--upwr-ink) }
 .pg-preview > .lc-figure-panel-badge { background:var(--upwr-single-alt) }
@@ -90,13 +90,11 @@
 .pg-print :is(.pg-src-f,.pg-src-x,.pg-card-q,.pg-card-ex) { font-size:.95em; line-height:1.4 }
 
 /* Tabele i karta projektu. */
-.pg-print-A .lc-tbl tbody th,.pg-print-A .pgw-field.is-new dt { background:var(--tint); border-left:4px solid var(--sea); padding:12px }
-.pg-print-A .lc-tbl tbody tr:nth-child(even) th { border-left-color:var(--upwr-cat-szalwia) }
+.pg-print-A .pgw-field.is-new dt { background:var(--tint); border-left:4px solid var(--sea); padding:12px }
 .pg-print-A .pgw-field { border:0; align-items:center; padding:6px; grid-template-columns:32% 1fr }
-.pg-print-B .lc-tbl tbody,.pg-print-B .pgw-karta { counter-reset:entry }
-.pg-print-B .lc-tbl tbody tr,.pg-print-B .pgw-field { counter-increment:entry }
-.pg-print-B .lc-tbl tbody th::before,.pg-print-B .pgw-field dt::before { content:counter(entry,decimal-leading-zero); display:block; font:italic 24px/1.3 Georgia,serif; color:var(--upwr-accent) }
-.pg-print-B .lc-tbl tbody tr:nth-child(odd) > * { background:var(--tint) }
+.pg-print-B .pgw-karta { counter-reset:entry }
+.pg-print-B .pgw-field { counter-increment:entry }
+.pg-print-B .pgw-field dt::before { content:counter(entry,decimal-leading-zero); display:block; font:italic 24px/1.3 Georgia,serif; color:var(--upwr-accent) }
 .pg-print-B .pgw-field { grid-template-columns:1fr; border:none; border-radius:0; border-bottom:1px solid var(--edge) }
 .pg-print-B .pgw-field dt::before { display:inline; margin-right:12px }
 .pg-print-B .pgw-field.is-new { background:var(--tint); padding:12px 18px }
@@ -123,7 +121,6 @@
 
 /* Zwarta karta B. Puste pola bez uchwytu, aktywne nagłówki działają z klawiatury. */
 .pg-folds .lc-toolbar { justify-content:flex-end; margin-bottom:10px }
-.pg-folds .lc-action { white-space:normal }
 .pg-fold,.pg-fold-empty { border-bottom:1px solid var(--edge); border-left:3px solid transparent }
 .pg-fold.is-new { background:var(--tint); border-left-color:var(--sea) }
 .pg-fold.is-done { border-left-color:var(--upwr-cat-szalwia) }

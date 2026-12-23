@@ -1,0 +1,35 @@
+.reg header{padding-top:20px}
+.reg header p{max-width:90ch}
+.reg .formula{display:block;color:var(--wine);font:italic 20px/1.5 Georgia;margin:9px 0}
+.reg .name{min-width:94px;line-height:1.25}
+.reg .name i{display:block;font:italic 18px Georgia;color:var(--wine)}
+.reg .val{font-size:14px;width:50px}
+.reg .track{margin-inline:8px}
+.reg .rail{background:linear-gradient(to right,#dbd3c6 var(--lo),var(--wine) var(--lo) var(--hi),#dbd3c6 var(--hi))}
+.reg .slope .track:before{content:'';position:absolute;left:50%;height:14px;width:1px;background:#857763}
+.reg .A .rail{background:#a89c87}
+.reg .A .control:last-child .track:before,.reg .A .control:last-child .track:after{display:none}
+.reg .A .val{left:clamp(18px,var(--at),100% - 18px)}
+.reg .A .rail:before{background:repeating-linear-gradient(90deg,#736a5b 0 1px,transparent 1px 25%)}
+.reg .limits{display:flex;justify-content:space-between;font:11px monospace;color:var(--muted);margin:0 6px 0 114px}
+.reg .D .scrub{background:linear-gradient(90deg,#ddd5c8 var(--lo),var(--wine) var(--lo) var(--hi),#ddd5c8 var(--hi)) bottom/100% 2px no-repeat}
+.reg .D input{width:4em}
+.reg .E .track{height:48px}
+.reg .E .rail{position:static;height:3px}
+.reg .E .knob{height:19px;bottom:auto}
+.reg .E .mini{position:static;width:82px;height:auto;flex:none}
+.reg .F .plot{margin:0;background:none;border:0}
+.reg .F .control{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+.reg .F .single .control{grid-template-columns:1fr}
+.reg .F .control>div:first-child:nth-last-child(5){grid-column:1/-1}
+.reg .F .control>div:first-child:nth-last-child(5) svg{height:145px}
+.reg .chart{display:block;width:100%;height:auto;max-height:215px;overflow:visible}
+.reg .F .chart{cursor:ns-resize;touch-action:none;user-select:none;outline-offset:1px}
+.reg .F .chart:hover circle,.reg .F .chart:focus circle{stroke-width:4}
+.reg .caption{display:flex;align-items:baseline;justify-content:space-between;font-weight:600;font-size:14px;margin:9px 0 3px}
+.reg .caption output{color:var(--wine);font:600 15px monospace}
+.reg .equation{font:italic 18px/1.5 Georgia;color:var(--wine);margin:12px 0 0;background:#f8f5ee;padding:7px 10px;text-align:center}
+.reg .hint{font-size:13px;color:var(--muted);margin-top:8px}
+.reg .B .control{min-height:44px}
+.reg .A .control{min-height:64px}
+@container(max-width:415px){.reg .E .mini{width:55px}.reg .control{gap:4px}.reg .name{min-width:80px;font-size:12px}.reg .limits{margin-left:90px}.reg .F .control{grid-template-columns:1fr}.reg .F .control>div:first-child:nth-last-child(5) svg{height:auto}}

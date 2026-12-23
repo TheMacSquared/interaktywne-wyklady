@@ -72,6 +72,7 @@
         var upper = curve(fc, 0, b, step), lower = curve(fs, 0, b, step).reverse();
         return {
           x: [0, b], y: [0, 1.05], xLabelEvery: 500,
+          handles: [{id:"s8p11a_t",x:t,y:fs(t)}],
           layers: [
             { type: "polygon", points: upper.concat(lower), fill: C.alpha(P.accent, 0.12) },
             { type: "line", data: curve(fa, 0, b, step), color: P.niebo, width: 1.8 },

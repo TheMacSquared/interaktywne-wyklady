@@ -113,7 +113,61 @@
     return den === 0 ? NaN : sens * prev / den;
   }
 
+  // Aparatura i operator mają tę samą skalę i kolory co w pozostałych halach.
+  function detectorFrame(f, table) {
+    if (f === 1) return table;
+    const {framed, room, fan, crate, worker} = riskFactory();
+    if (f === 0) {
+      return framed("Czujnik temperatury w komorze chłodniczej Bananpolu", room+
+        crate(-23,51)+crate(-23,112)+crate(55,141)+crate(785,60)+crate(785,120)+crate(707,144)+
+        fan(271,"A")+fan(629,"B")+
+        '<path stroke-width="6" d="M451 0V41M424 101V135H399V156"/>'+
+        '<rect x="409" y="33" width="82" height="81" rx="6" fill="#6c919e"/>'+
+        '<rect x="415" y="39" width="70" height="69" rx="3" fill="#fff5d8"/>'+
+        '<path fill="#ed9846" d="M431 80V54a5 5 0 0 1 10 0V80a10 10 0 1 1-10 0Z"/>'+
+        '<path d="M452 52h22M452 63h13M452 74h22M452 85h13"/>'+
+        '<path fill="#dae5dc" d="M393 137h12v29h-12Z"/><circle cx="472" cy="96" r="5" fill="#419779"/>')+table;
+    }
+    const operator = f === 2;
+    const radio = worker(85,17,1.02,'#397581','#ffbd51')+
+      '<g transform="translate(137 88) rotate(12)"><path stroke-width="5" d="M7 1V-27"/><rect width="25" height="45" rx="4" fill="#314b60"/><path stroke="#bce2db" d="M6 9h13M6 15h13M6 21h13"/></g>'+
+      '<path fill="#edb178" d="M113 126L131 109Q142 104 146 115L142 128L123 139Z"/>'+
+      '<path fill="#397581" d="M51 112Q45 125 64 153Q73 166 94 156L129 138L116 117L84 130L75 111"/>';
+    const analyst = '<path fill="#3c5980" d="M35 165L45 115Q49 93 76 90L105 91Q134 95 138 165Z"/>'+
+      '<path fill="#ca895b" d="M74 94V67Q60 39 85 27L113 35L114 55L123 66L115 68Q114 84 104 82L95 81V96L88 107Z"/>'+
+      '<path fill="#3b3038" d="M74 80Q49 66 56 34Q66 9 96 17Q120 9 123 34L88 44L85 60Q73 50 74 66Z"/>'+
+      '<path d="M97 49H117L114 61H99ZM97 52L80 49M107 54v1M104 74q4 2 9-1"/>'+
+      '<path fill="#fff6de" d="M68 88L87 106L99 89L109 98L89 132Z"/>'+
+      '<path fill="#fff7df" d="M109 113L168 94L180 150L124 165Z"/><path d="M121 120l37-12M124 129l30-10M127 138l34-11"/>'+
+      '<path fill="#ca895b" d="M93 142L115 128Q133 121 130 134L120 147L98 156Z"/>'+
+      '<path fill="#50719a" d="M55 113Q37 117 45 148L51 165H87L108 155L99 133L71 140L68 120"/>';
+    const question = operator ? "Czy mogę wierzyć alarmowi?" : "Jak często detektor przeoczy zagrożenie?";
+    return `<div class="detector-pair"><div class="detector-speaker"><div>${question}</div>
+      <svg viewBox="0 0 190 165" role="img" aria-label="${operator?'Operator z krótkofalówką':'Analityk z dokumentacją'}">
+        <circle cx="93" cy="91" r="74" fill="#dceae9"/>
+        <g fill="none" stroke="#243d50" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">${operator?radio:analyst}</g>
+      </svg></div>${table}</div>`;
+  }
+
   var scenes = {
+    desk: function (cfg, ui) {
+      const root = ui.root, names = root.querySelectorAll("[data-name][data-desk]");
+      const vote = root.querySelector("#i10_vote_check");
+      let f = 0, checked = false;
+      function render() {
+        const name = Array.from(names).find(el=>+el.dataset.desk===f).dataset.name;
+        ui.set("head",head(name,"Kadr " + (f+1) + " z " + names.length));
+        root.querySelectorAll("[data-desk]").forEach(el=>el.hidden = +el.dataset.desk!==f);
+        root.querySelectorAll("[data-from]").forEach(el=>el.hidden = +el.dataset.from>f);
+        root.querySelector(".case-slip:last-child").classList.toggle("is-analyst", f===4);
+        ui.ends(f,names.length);
+        if (f===1 && !checked) root.querySelector('[data-i10p="next"]').disabled = true;
+        vote.disabled = !root.querySelector('input[name="i10_vote"]:checked');
+      }
+      vote.addEventListener("click",()=>{checked=true;render()});
+      root.addEventListener("change",e=>{if(e.target.name==="i10_vote"){checked=false;render()}});
+      return {render, on:{prev:()=>{f=Math.max(0,f-1)},next:()=>{f=Math.min(names.length-1,f+1)}}};
+    },
     // Kadry policzone w R: config.frames = [{name, svg, body}].
     kadry: function (cfg, ui) {
       var f = 0, n = cfg.frames.length;
@@ -125,7 +179,7 @@
         render: function () {
           var fr = cfg.frames[f];
           ui.set("head", head(fr.name, "Kadr " + (f + 1) + " z " + n));
-          ui.set("stage", fr.svg);
+          ui.set("stage", ui.root.closest('[data-proto="P5A"]') ? detectorFrame(f, fr.svg) : fr.svg);
           ui.set("body", fr.body);
           ui.ends(f, n);
         }

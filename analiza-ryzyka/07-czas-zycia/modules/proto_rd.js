@@ -71,7 +71,7 @@
       cfg.times.forEach(function (t, j) { yLabels[j + 1] = String(j + 1); });
 
       return {
-        x: X4, y: Y4, xLabelEvery: 500, xName: "Czas pracy (h)", yLabels: yLabels, noYGrid: true,
+        handles: [{id:"c7p4_c",x:c,y:1.5}], x: X4, y: Y4, xLabelEvery: 500, xName: "Czas pracy (h)", yLabels: yLabels, noYGrid: true,
         // Bez legendy: kolory znaczników powtarzają kolory odczytów nad wykresem.
         layers: layers,
         aria: "Osiem wentylatorów, badanie przerwane po " + c + " godzinach. Awarii: " + m.d +

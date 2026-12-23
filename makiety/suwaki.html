@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suwaki · Pracownia wykładów</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#26221e;--wine:#721d30;--muted:#6b6257;--rule:#d8cebb;--sand:#f5f0e6;--key:#eee7da;--blue:#477695}
+body{margin:0;color:var(--ink);background:var(--sand);font:16px/1.45 'IBM Plex Sans',system-ui,sans-serif}
+main,nav{max-width:1230px;margin:auto;padding:0 3vw}
+header{padding:30px 0 16px}
+small,.tag,.cap,nav a{font:700 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--wine)}
+h1{font:normal clamp(30px,4vw,44px)/1.15 Georgia;margin:6px 0 10px}
+p{margin:0;color:var(--muted)}
+aside{position:sticky;top:0;background:var(--sand);z-index:5;border-bottom:1px solid var(--rule)}
+nav,section h2,.head,.tools,.control,.foot{display:flex;align-items:center;gap:12px}
+nav{padding-block:10px;gap:7px;flex-wrap:wrap}
+a{text-decoration:none}
+nav a,button{padding:8px 13px;color:var(--wine);background:#fff;border:1px solid var(--rule);border-radius:4px;cursor:pointer}
+nav a:hover,nav a.current{color:white;background:var(--wine);border-color:var(--wine)}
+button{font:600 14px/1.2 inherit;font-family:inherit;font-weight:600;background:var(--key);border-color:#d6b7b9;box-shadow:0 2px var(--wine)}
+button:active{transform:translateY(2px);box-shadow:none}
+nav button,.head small,.tools{margin-left:auto}
+section{scroll-margin-top:70px;margin:32px 0 44px}
+h2{font-size:23px;margin:0 0 13px;letter-spacing:-.02em}
+.tag{color:white;background:var(--wine);padding:4px 11px;font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+article{position:relative;background:white;border:1px solid var(--rule);border-top:3px solid #d5ab39;padding:18px clamp(14px,2vw,26px) 20px;min-width:0;container-type:inline-size}
+.head{margin-bottom:14px;justify-content:space-between}
+.head b{font-size:17px}
+.head small{color:var(--muted);font-size:11px}
+.control{min-height:44px;position:relative;font-size:14px}
+.name{font-weight:550;min-width:68px}
+.val,input[type=number]{font:600 15px ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--wine);width:47px;text-align:right}
+.track{position:relative;flex:1;height:44px;min-width:0;display:flex;align-items:center}
+.rail{width:100%;height:4px;background:linear-gradient(to right,var(--wine) var(--at),#dbd3c6 var(--at));border-radius:2px}
+.knob{position:absolute;left:var(--at);translate:-50% 0;background:var(--wine);width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px white}
+input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;appearance:none;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:1px;height:36px}
+input[type=range]::-moz-range-thumb{width:1px;border:0}
+.track:focus-within,:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+.track:hover .knob{outline:3px solid #721d3022}
+.foot{font-size:14px;align-items:baseline;margin-top:12px;color:var(--muted);gap:8px}
+.foot b{color:var(--wine);font-weight:600}
+.note{font-size:13px;margin-top:12px}
+.A .track{height:64px;padding-top:6px}
+.A .rail{height:1.5px;background:#a89c87}
+.A .rail:after,.F .rail:after{content:"";position:absolute;inset:calc(50% + 4px) 0 auto;height:6px;background:repeating-linear-gradient(90deg,#c1b6a4 0 1px,transparent 1px 5%)}
+.A .rail:before{content:"";position:absolute;inset:calc(50% + 4px) 0 auto;height:10px;background:repeating-linear-gradient(90deg,#736a5b 0 1px,transparent 1px 25%);border-right:1px solid #736a5b}
+.A .knob{border-radius:0;width:3px;height:22px;box-shadow:none}
+.A .val{position:absolute;left:clamp(12px,var(--at),100% - 12px);translate:-50% 0;text-align:center;top:1px;font-size:14px}
+.A .track{margin-inline:9px}
+.A .control:last-child .track:after,.A .control:last-child .track:before{position:absolute;bottom:-4px;font:11px monospace;color:var(--muted);content:'0'}
+.A .control:last-child .track:after{right:0;content:'100'}
+.B .control+.control,.D .control+.control{border-top:1px solid #eee8dd}
+.B .knob{width:6px;height:22px;border-radius:1px}
+.B .control{min-height:40px}
+.B .track{height:40px}
+.C .knob{width:30px;height:24px;border:1px solid #cfb7ad;background:var(--key);border-radius:5px;box-shadow:0 2px var(--wine);display:grid;place-items:center}
+.C .knob:after{content:'';width:10px;height:10px;background:repeating-linear-gradient(90deg,#906553 0 2px,transparent 2px 4px)}
+.C .track{margin:0 12px}
+.C .track:active .knob{translate:-50% 2px;box-shadow:none}
+.D .control{min-height:56px}
+.D .scrub{flex:1;display:flex;justify-content:flex-end;align-items:center;cursor:ew-resize;touch-action:none;user-select:none;gap:12px;padding:4px 0 7px;background:linear-gradient(90deg,var(--wine) var(--at),#ddd5c8 var(--at)) bottom/100% 2px no-repeat}
+.D .scrub:before{content:'↔';color:var(--muted);font:20px system-ui}
+.D input{border:none;background:none;appearance:textfield;cursor:ew-resize;font-size:21px;width:3.3em;padding:2px}
+.D input:focus{cursor:text}
+.D input::-webkit-inner-spin-button{appearance:none}
+.E .track{height:68px}
+.E .rail{height:1px;background:#aea390;position:absolute;bottom:11px}
+.E .knob{width:3px;height:44px;bottom:11px;border-radius:0;box-shadow:none}
+.E .track svg{position:absolute;inset:0;width:100%;height:100%}
+.F .plot{position:relative;background:repeating-linear-gradient(to right,#ded7c9 0 1px, transparent 1px 25%) 80px 0/calc(100% - 81px) 100% no-repeat;border-right:1px solid #ded7c9;margin-right:12px}
+.F .track{height:49px}
+.F .rail{height:14px;background:linear-gradient(90deg,#709ab6 var(--at),transparent var(--at));border-radius:0}
+.F .rail:after{display:none}
+.F .knob{width:4px;height:26px;box-shadow:none;border-radius:1px}
+.F .val{position:absolute;left:clamp(4px,calc(var(--at) + 10px),100% - 32px);width:auto}
+.F .high .val{left:calc(var(--at) - 39px);background:white;text-align:center;width:34px;border-radius:2px}
+.axis{margin:0 12px 0 80px;position:relative;height:20px;color:var(--muted);font:12px monospace;border-top:1px solid #aaa08c}
+.axis span{position:absolute;translate:-50% 0;top:4px}
+#all{padding-bottom:22vh}
+@media(max-width:850px){nav a span{display:none}.pair{gap:9px}nav a{padding:8px 11px}}
+@media(max-width:660px){.pair{grid-template-columns:1fr}nav{gap:4px}nav button{padding:7px;font-size:12px}nav a{padding:7px 9px}.head b{font-size:16px}section{margin:24px 0}.foot{display:block}}
+@container(max-width:330px){.control{gap:7px}.name{min-width:57px;font-size:13px}.F .name{min-width:73px}.head small{letter-spacing:0}.head b{font-size:14px}.val{width:32px}}
+header a{color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+</style>
+<main><header><small>Pracownia wykładów &nbsp; / &nbsp; Prototypy</small> · <a href="?model=regresja">Porównaj z regresją →</a>
+<h1>Sześć sposobów sterowania średnią</h1>
+<p>Średni wynik kolokwium w punktach od 0 do 100. Zmień grupę A w dowolnej makiecie i porównaj ten sam wynik w pozostałych.</p></header></main>
+<aside><nav aria-label="Warianty"></nav></aside>
+<main id="all"></main>
+<link rel="stylesheet" href="regresja.css">
+<script>
+const regression=new URLSearchParams(location.search).get('model')==='regresja';
+if(!regression){
+const variants=[
+['Linijka','Podziałka','Wartość podąża za znacznikiem.','Podziałka pomaga odczytać położenie. Przy pięciu grupach powtarza się pięć razy.'],
+['Mikser','Mikser','Przesuń bordowy znacznik lub kliknij na skali.','Wspólne kolumny ułatwiają porównywanie wyników. Odczyt jest oddalony od uchwytu.'],
+['Klawisz na prowadnicy','Klawisz','Chwyć klawisz z trzema nacięciami.','Uchwyt łatwo rozpoznać. W długim zestawie klawisze mogą konkurować z przyciskami akcji.'],
+['Edytowalna wartość','Liczba','Przeciągnij liczbę w poziomie albo kliknij i wpisz wynik.','Dobre do dokładnych wpisów. Gest przeciągania wymaga podpowiedzi.'],
+['Suwak kontekstowy','Rozkład','Przesuń średnią krzywej. Odchylenie standardowe wynosi 10 pkt.','Widać, co zmienia parametr. Pięć krzywych zajmuje więcej miejsca niż pięć prostych torów.'],
+['Sterowanie na wykresie','Wykres','Przeciągnij koniec słupka. Oś pokazuje wynik w punktach.','Wykres służy jednocześnie do porównania i zmiany danych. Trzeba wskazać, że słupki są ruchome.']
+];
+const initial=[68,42,81,56,31], values=initial.slice(), controls=[],nav=document.querySelector('nav');
+function update(i,v,editing){
+ values[i]=Math.max(0,Math.min(100,Math.round(v)));
+ for(const {row,input,output,curve,index} of controls){
+  if(index!==i)continue;
+  const x=values[i];
+  row.style.setProperty('--at',x+'%');
+  row.classList.toggle('high',x>85);
+  if(input!==editing)input.value=x;
+  input.setAttribute('aria-valuetext',x+' pkt');
+  if(output)output.textContent=x;
+  if(curve){
+   const path=Array.from({length:101},(_,t)=>t+','+(56-45*Math.exp(-.5*((t-x)/10)**2))).join(' L');
+   curve.setAttribute('d','M0,56 L'+path+' L100,56 Z');
+  }
+ }
+}
+function makeControl(letter,i,count){
+ const row=document.createElement('div'),name='Grupa '+'ABCDE'[i];
+ row.className='control';
+ const track='<div class="track">'+(letter==='E'?'<svg aria-hidden="true" viewBox="0 0 100 68" preserveAspectRatio="none"><path fill="#dbe8ef" stroke="#477695" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>':'')+'<div class="rail"></div><div class="knob"></div>' + ('AF'.includes(letter)?'<span class="val"></span>':'')+'<input type="range" min="0" max="100" step="1"></div>';
+ row.innerHTML='<span class="name">'+name+'</span>'+(letter==='D'?'<div class="scrub"><input type="number" step="1" min="0" max="100"></div>':track+('AF'.includes(letter)?'':'<span class="val"></span>'));
+ const input=row.querySelector('input');
+ input.setAttribute('aria-label',letter+' · '+count+' · '+name+', średni wynik w punktach');
+ controls.push({row,input,index:i,output:row.querySelector('.val'),curve:row.querySelector('path')});
+ input.oninput=()=>{if(input.value!=='')update(i,input.valueAsNumber,letter==='D'?input:null)};
+ if(letter==='D'){
+  input.onblur=()=>input.value=values[i];
+  input.onkeydown=e=>{if(e.key==='Enter')input.blur()};
+  const zone=row.querySelector('.scrub');
+  let drag;
+  zone.onpointerdown=e=>{
+   if(e.button!==0)return;
+   drag={start:e.clientX,base:values[i],moved:false};
+   zone.setPointerCapture(e.pointerId);
+  };
+  zone.onpointermove=e=>{
+   if(!drag)return;
+   const delta=e.clientX-drag.start;
+   if(Math.abs(delta)>3)drag.moved=true;
+   if(drag.moved)update(i,drag.base+delta/(e.shiftKey?6:2));
+  };
+  zone.onpointerup=()=>{if(drag&&!drag.moved){input.focus();input.select()}drag=null};
+  zone.onpointercancel=()=>drag=null;
+ }
+ return row;
+}
+variants.forEach(([title,short,tip,reason],j)=>{
+ const letter='ABCDEF'[j],section=document.createElement('section');
+ nav.insertAdjacentHTML('beforeend','<a href="#'+letter+'">'+letter+'<span> · '+short+'</span></a>');
+ section.id=letter;section.className=letter;
+ section.innerHTML='<h2><span class="tag">'+letter+'</span>'+title+'</h2><div class="pair"></div><div class="foot"><b>Na zajęciach</b> '+reason+'</div>';
+ for(const count of [1,5]){
+  const panel=document.createElement('article');
+  panel.innerHTML='<div class="head"><b>'+(count===1?'Jedna grupa':'Pięć grup')+'</b><small>Średnia · pkt</small></div><div class="plot"></div>';
+  for(let i=0;i<count;i++)panel.querySelector('.plot').append(makeControl(letter,i,count));
+  if(letter==='F')panel.insertAdjacentHTML('beforeend','<div class="axis">'+[0,25,50,75,100].map(n=>'<span style="left:'+n+'%">'+n+'</span>').join('')+'</div>');
+  if(count===1)panel.insertAdjacentHTML('beforeend','<p class="note">'+tip+'</p>');
+  section.querySelector('.pair').append(panel);
+ }
+ document.querySelector('#all').append(section);
+});
+const reset=document.createElement('button');
+reset.textContent='↺ Reset';
+reset.onclick=()=>initial.forEach((v,i)=>update(i,v));
+nav.append(reset);reset.click();
+function active(){
+ const current=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<=125).pop();
+ for(const a of nav.querySelectorAll('a'))a.classList.toggle('current',a.hash==='#'+(current?.id||'A'));
+}
+addEventListener('scroll',active);active();
+}
+</script>
+<script src="regresja.js"></script>
+</html>

@@ -28,7 +28,7 @@
         state.t = t; state.m = m;
         var gapText = "1/h(t) ≈ " + hours(gap) + (inside ? "" : " →");
         return {
-          x: [0, X], y: [0, 1.2], xLabelEvery: 1000, yInterval: 0.25,
+          handles: [{id:"c7p25a_t",x:t,y:F,color:col}], x: [0, X], y: [0, 1.2], xLabelEvery: 1000, yInterval: 0.25,
           layers: [
             { type: "segs", items: [{ from: [0, 1], to: [X, 1] }], color: P.subtle, width: 1.2, dash: [4, 4] },
             { type: "segs", items: [{ from: [t, 0], to: [t, F] }], color: P.subtle, width: 1.2, dash: [3, 3] },

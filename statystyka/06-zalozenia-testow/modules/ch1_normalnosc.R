@@ -257,8 +257,8 @@ ch1_ui <- lecture_chapter(
         steps = c("20 jabłek", "2000 jabłek"),
         labels = rep("Nowy zbiór", 2),
         more = NULL,
-        config = list(kind = "sw", pool = p6_sw_pool(), ymin = 120, ymax = 300,
-                      alpha = 0.05, height = 420,
+        config = list(kind = "sw", pool = p6_sw_pool(), ymin = 120, ymax = 310,
+                      alpha = 0.05, height = 500,
                       aria = "Dwa wykresy kwantyl-kwantyl masy jabłek z tego samego lekko skośnego rozkładu: przy 20 sztukach test Shapiro-Wilka zwykle nie odrzuca normalności, przy 2000 odrzuca ją zawsze"),
         texts = list(
         tagList("Dwadzieścia jabłek z sadu. Punkty lekko odginają się od prostej,

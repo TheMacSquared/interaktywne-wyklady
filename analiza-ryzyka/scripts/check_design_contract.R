@@ -26,8 +26,8 @@ rules <- c(
   "\\btabPanel\\s*\\(" = "Rozdziały mają być obiektami lecture_chapter().",
   "\\blibrary\\s*\\(\\s*bslib\\s*\\)|\\bbs_theme\\s*\\(" = "Nie buduj shell aplikacji przez bslib.",
   "class\\s*=\\s*['\"](section-title|chapter-title|widget-block|narrative)" = "Użyj komponentów lc_*.",
-  "(?<!lc-)\\bbtn-(primary|secondary|success|warning|danger|info|default|outline|sm|lg)\\b" = "Użyj klas lc-btn-*.",
-  "class\\s*=\\s*['\"]table(\\s|['\"])" = "Użyj klas lc-table*.",
+  "\\b(?:lc-)?btn-(primary|secondary|success|warning|danger|info|default|outline|sm|lg)\\b" = "Użyj lc_action().",
+  "class\\s*=\\s*['\"](?:lc-)?table(\\s|['\"])" = "Użyj lc_table() i lc_col().",
   "\\btheme_(educational|minimal)\\s*\\(" = "Użyj theme_upwr()."
 )
 

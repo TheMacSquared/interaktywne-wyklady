@@ -48,7 +48,7 @@ lc_sf_figure <- function(fig, control = NULL, ratio = "2/1", max_height = "340px
                          charts = 1, headings = NULL, notes = NULL, legend = FALSE,
                          selected = NULL, toolbar = NULL, body = NULL, after = NULL,
                          bare = FALSE, config = NULL, chartless = FALSE, pair = FALSE,
-                         triple = FALSE) {
+                         triple = FALSE, model_layout = FALSE) {
   if (is.null(body)) {
     boxes <- lapply(seq_len(charts), function(k) {
       box <- lc_sf_chart(k - 1, ratio, max_height)
@@ -69,10 +69,15 @@ lc_sf_figure <- function(fig, control = NULL, ratio = "2/1", max_height = "340px
     # Bez kontrolek: sama lupa w rogu, bez pustego paska.
     tags$div(class = "lc-sf-zoom", lc_chart_zoom_button())
   } else {
-    lc_toolbar(control, toolbar, lc_chart_zoom_button())
+    lc_toolbar(control, toolbar, if (!model_layout) lc_chart_zoom_button())
+  }
+  if (model_layout) {
+    # Lupa pozostaje przy wykresie także po złożeniu kolumn.
+    stopifnot(length(body) == 2L, inherits(body[[2]], "shiny.tag"))
+    body[[2]] <- htmltools::tagAppendChild(body[[2]], tags$div(class = "lc-sf-zoom", lc_chart_zoom_button()))
   }
   # chartless: rycina bez wykresu (same odczyty albo rysunek z R w body, liczby w lc_sf_value()).
-  tags$div(class = "lc-sf", `data-fig` = fig, `data-lc-nochart` = if (isTRUE(chartless)) NA,
+  tags$div(class = if (model_layout) "lc-sf lc-sf-model" else "lc-sf", `data-fig` = fig, `data-lc-nochart` = if (isTRUE(chartless)) NA,
     `data-config` = if (!is.null(config)) as.character(jsonlite::toJSON(config, auto_unbox = TRUE, digits = NA)),
     bar,
     if (legend) tags$div(class = "lc-sf-legend", hidden = NA),

@@ -6,6 +6,11 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap&subset=latin-ext');
 @import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
 
+/* Duże powierzchnie widgetów korzystają z tła bieżącego motywu. */
+:root {
+  --lc-widget-bg: color-mix(in srgb, var(--upwr-bg) 70%, var(--upwr-surface));
+}
+
 /* === Tokeny typograficzne === */
 /* Kolorowe tokeny --upwr-* są generowane dynamicznie z shared/palette.R przez
    .lc_palette_css() w lecture_layout.R (wstrzykiwane w tags$head po tym CSS).
@@ -42,7 +47,6 @@ html, body {
 }
 
 /* Shiny wrappers — nie przeszkadzają w full-height */
-#shiny-wrapper, .shiny-html-output, #shiny-app { height: 100%; }
 
 /* === Shell === */
 .lc-shell {
@@ -712,23 +716,18 @@ html, body {
   box-sizing: border-box;
   background: var(--upwr-surface);
   border: 1px solid var(--upwr-rule);
-  padding: 28px 28px 24px;
+  padding: 1.5em clamp(.9em, 3.5vw, 2em) 1.2em;
   margin: 2em 0;
-  max-width: 680px;  /* zgodność z .lc-p — domyślnie w kolumnie tekstu */
+  width: 100%;
+  max-width: none;
   box-shadow: 0 1px 2px rgba(0,0,0,0.04);
 }
 
-/* Pełna szerokość — opt-in przez full_width = TRUE */
-.lc-figure-panel.lc-full { max-width: none; }
-
-/* Jawne warianty panelu: zwarty, tekstowy i szeroki. */
 .lc-figure-panel.lc-panel-compact {
   width: fit-content;
-  max-width: min(100%, 680px);
+  max-width: 100%;
   min-width: 0;
 }
-.lc-figure-panel.lc-panel-text { width: 100%; max-width: 680px; }
-.lc-figure-panel.lc-panel-wide { width: 100%; max-width: 980px; }
 .lc-table-region { min-width: 0; max-width: 100%; overflow-x: auto; }
 .lc-chapter .lc-figure-panel .lc-table-region table {
   width: 100%; max-width: none;
@@ -911,34 +910,6 @@ html[data-lc-theme="dark"] .quiz-tiles .quiz-tile .tile-letter {
   color: #fff;
 }
 
-/* === Przejście do następnego rozdziału (lc_chapter_next) === */
-
-.lc-chapter-next-title {
-  font-family: var(--upwr-serif);
-  font-size: calc(15px * var(--lc-font-scale));
-  font-weight: 700;
-  color: var(--upwr-ink);
-  line-height: 1.25;
-  font-style: normal;
-}
-
-.lc-chapter-next-num {
-  font-family: var(--upwr-mono);
-  font-size: calc(13px * var(--lc-font-scale));
-  font-weight: 700;
-  color: var(--upwr-accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.lc-chapter-next-lead {
-  font-family: var(--upwr-serif);
-  font-size: calc(12.5px * var(--lc-font-scale));
-  line-height: 1.45;
-  color: var(--upwr-reference);
-  font-style: italic;
-  margin-top: 3px;
-}
-
 /* === Tabular numerals dla cyfr w nagłówkach/tabach === */
 .lc-tab-num,
 .lc-nav-toc-num,
@@ -969,82 +940,6 @@ html[data-lc-theme="dark"] .quiz-tiles .quiz-tile .tile-letter {
 .drzewo-wrap:-webkit-full-screen .visNetwork,
 .drzewo-wrap:-webkit-full-screen > div[id$="_visnet"] {
   height: calc(100vh - 60px) !important;
-}
-
-/* Tabele wbudowane w narrację — rozciągamy na pełną szerokość kolumny tekstu.
-   Bez tego domyślny styl tabeli kurczy ją do zawartości komórek. */
-.lc-chapter table.lc-table {
-  width: 100%;
-  max-width: 680px;
-  margin: 14px 0;
-  border-collapse: collapse;
-  font-size: calc(14px * var(--lc-font-scale));
-  color: var(--upwr-ink);
-}
-
-/* Opt-in: tabela na pełną szerokość kontentu (poza kolumną tekstu) */
-.lc-chapter table.lc-table.lc-wide {
-  max-width: none;
-}
-
-.lc-table th,
-.lc-table td {
-  padding: 8px 10px;
-  vertical-align: top;
-}
-
-.lc-table-bordered th,
-.lc-table-bordered td {
-  border: 1px solid var(--upwr-rule);
-}
-
-.lc-table-striped tbody tr:nth-child(odd) {
-  background: var(--upwr-surface-sunken);
-}
-
-.lc-table-sm th,
-.lc-table-sm td {
-  padding: 4px 8px;
-}
-
-/* Tabele generowane przez Shiny renderTable() dostają klasy Bootstrapa,
-   więc wymagają osobnego mapowania na tokeny motywu. */
-.lc-chapter table.table,
-.lc-chapter table.shiny-table {
-  width: 100%;
-  color: var(--upwr-ink);
-  background: var(--upwr-surface);
-  border-color: var(--upwr-rule);
-}
-
-.lc-chapter table.table th,
-.lc-chapter table.table td,
-.lc-chapter table.shiny-table th,
-.lc-chapter table.shiny-table td {
-  color: var(--upwr-ink) !important;
-  background-color: var(--upwr-surface) !important;
-  border-color: var(--upwr-rule) !important;
-}
-
-.lc-chapter table.table thead th,
-.lc-chapter table.shiny-table thead th {
-  color: var(--upwr-ink) !important;
-  background-color: var(--upwr-surface-sunken) !important;
-  border-bottom-color: var(--upwr-rule) !important;
-}
-
-.lc-chapter table.table-striped tbody tr:nth-of-type(odd) th,
-.lc-chapter table.table-striped tbody tr:nth-of-type(odd) td,
-.lc-chapter table.shiny-table tbody tr:nth-of-type(odd) th,
-.lc-chapter table.shiny-table tbody tr:nth-of-type(odd) td {
-  background-color: var(--upwr-panel) !important;
-}
-
-.lc-chapter table.table-striped tbody tr:nth-of-type(even) th,
-.lc-chapter table.table-striped tbody tr:nth-of-type(even) td,
-.lc-chapter table.shiny-table tbody tr:nth-of-type(even) th,
-.lc-chapter table.shiny-table tbody tr:nth-of-type(even) td {
-  background-color: var(--upwr-surface) !important;
 }
 
 /* === Utility layoutu treści === */
@@ -1095,7 +990,6 @@ pre { padding: 12px 16px; }
   font-size: calc(13px * var(--lc-font-scale));
 }
 
-/* === Przyciski — nowy styl === */
 /* === sliderInput (IonRangeSlider) — przemalowanie na paletę UPWr === */
 /* Shiny slider używa klas .irs-* z pakietu ionRangeSlider (domyślnie niebieski). */
 
@@ -1144,32 +1038,10 @@ input[type="range"] {
 }
 
 .lc-chapter .form-control,
-.lc-chapter .form-select,
-.lc-chapter .selectize-input,
-.lc-chapter .selectize-dropdown,
-.lc-chapter .selectize-dropdown-content {
-  color: var(--upwr-ink) !important;
-  background: var(--upwr-surface) !important;
-  border-color: var(--upwr-rule) !important;
-}
-
-.lc-chapter .selectize-input input {
-  color: var(--upwr-ink) !important;
-}
-
-.lc-chapter .selectize-input::after {
-  border-top-color: var(--upwr-ink-soft) !important;
-}
-
-.lc-chapter .selectize-dropdown .option,
-.lc-chapter .selectize-dropdown .optgroup-header {
-  color: var(--upwr-ink) !important;
-  background: var(--upwr-surface) !important;
-}
-
-.lc-chapter .selectize-dropdown .active {
-  color: var(--upwr-ink) !important;
-  background: var(--upwr-panel) !important;
+.lc-chapter .form-select {
+  color: var(--upwr-ink);
+  background: var(--upwr-surface);
+  border-color: var(--upwr-rule);
 }
 
 .lc-chapter .shiny-input-container {
@@ -1192,189 +1064,12 @@ input[type="range"] {
   color: var(--upwr-ink);
 }
 
-/* Focus ring formularzy i przycisków zgodny z paletą UPWr */
+/* Fokus pól formularza */
 .form-control:focus,
 .form-select:focus {
   border-color: var(--upwr-accent) !important;
   box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--upwr-accent) 25%, transparent) !important;
 }
-
-.lc-btn:focus,
-[class*="lc-btn-"]:focus {
-  border-color: var(--upwr-accent) !important;
-  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--upwr-accent) 25%, transparent) !important;
-}
-
-/* === Przyciski lecture components ===
-   Mapowanie ról semantycznych na kolory UPWr:
-   - primary   → upwr-accent (burgund) — główna akcja
-   - ok        → upwr-sage   (zielony) — potwierdzenie, "pokaż odpowiedź"
-   - danger    → upwr-accent (burgund) — akcja destrukcyjna/ostrzegawcza
-   - warning   → upwr-single-alt (złoto) — zwróć uwagę
-   - info      → upwr-cat-niebo (niebieski) — informacja neutralna
-   - secondary → szary z palety — akcja wtórna */
-
-.lc-btn,
-[class*="lc-btn-"] {
-  font-family: var(--upwr-sans) !important;
-  border-radius: 4px !important;
-  font-weight: 700 !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-  line-height: 1.2 !important;
-  margin-bottom: 7px !important;
-}
-
-.lc-btn-sm {
-  font-size: calc(12px * var(--lc-font-scale)) !important;
-  padding: 4px 9px !important;
-}
-
-.lc-btn-lg {
-  font-size: calc(16px * var(--lc-font-scale)) !important;
-  padding: 10px 16px !important;
-}
-
-.lc-btn-primary {
-  background: var(--upwr-accent) !important;
-  border-color: var(--upwr-accent) !important;
-  color: #fff !important;
-}
-.lc-btn-primary:hover,
-.lc-btn-primary:focus,
-.lc-btn-primary:active {
-  background: var(--upwr-accent-hover) !important;
-  border-color: var(--upwr-accent-hover) !important;
-  color: #fff !important;
-}
-.lc-btn-outline {
-  color: var(--upwr-accent) !important;
-  border-color: var(--upwr-accent) !important;
-  background: transparent !important;
-}
-.lc-btn-outline:hover,
-.lc-btn-outline:focus,
-.lc-btn-outline:active {
-  background: var(--upwr-accent) !important;
-  color: #fff !important;
-}
-
-.lc-btn-ok {
-  background: var(--upwr-sage) !important;
-  border-color: var(--upwr-sage) !important;
-  color: #fff !important;
-}
-.lc-btn-ok:hover,
-.lc-btn-ok:focus,
-.lc-btn-ok:active {
-  background: var(--upwr-cat-szalwia) !important;
-  border-color: var(--upwr-cat-szalwia) !important;
-  filter: brightness(0.9);
-  color: #fff !important;
-}
-.lc-btn-ok-outline {
-  color: var(--upwr-sage) !important;
-  border-color: var(--upwr-sage) !important;
-  background: transparent !important;
-}
-.lc-btn-ok-outline:hover {
-  background: var(--upwr-sage) !important;
-  color: #fff !important;
-}
-
-.lc-btn-danger {
-  background: var(--upwr-accent) !important;
-  border-color: var(--upwr-accent) !important;
-  color: #fff !important;
-}
-.lc-btn-danger:hover,
-.lc-btn-danger:focus,
-.lc-btn-danger:active {
-  background: var(--upwr-accent-hover) !important;
-  border-color: var(--upwr-accent-hover) !important;
-  color: #fff !important;
-}
-.lc-btn-danger-outline {
-  color: var(--upwr-accent) !important;
-  border-color: var(--upwr-accent) !important;
-  background: transparent !important;
-}
-.lc-btn-danger-outline:hover {
-  background: var(--upwr-accent) !important;
-  color: #fff !important;
-}
-
-.lc-btn-warning {
-  background: var(--upwr-single-alt) !important;
-  border-color: var(--upwr-single-alt) !important;
-  color: #fff !important;
-}
-.lc-btn-warning:hover,
-.lc-btn-warning:focus,
-.lc-btn-warning:active {
-  background: var(--upwr-single-alt) !important;
-  border-color: var(--upwr-single-alt) !important;
-  filter: brightness(0.9);
-  color: #fff !important;
-}
-.lc-btn-warning-outline {
-  color: var(--upwr-single-alt) !important;
-  border-color: var(--upwr-single-alt) !important;
-  background: transparent !important;
-}
-.lc-btn-warning-outline:hover {
-  background: var(--upwr-single-alt) !important;
-  color: #fff !important;
-}
-
-.lc-btn-info {
-  background: var(--upwr-cat-niebo) !important;
-  border-color: var(--upwr-cat-niebo) !important;
-  color: #fff !important;
-}
-.lc-btn-info:hover,
-.lc-btn-info:focus,
-.lc-btn-info:active {
-  background: var(--upwr-cat-indygo) !important;
-  border-color: var(--upwr-cat-indygo) !important;
-  color: #fff !important;
-}
-.lc-btn-info-outline {
-  color: var(--upwr-cat-niebo) !important;
-  border-color: var(--upwr-cat-niebo) !important;
-  background: transparent !important;
-}
-.lc-btn-info-outline:hover {
-  background: var(--upwr-cat-niebo) !important;
-  color: #fff !important;
-}
-
-.lc-btn-secondary {
-  background: var(--upwr-reference) !important;
-  border-color: var(--upwr-reference) !important;
-  color: #fff !important;
-}
-.lc-btn-secondary:hover,
-.lc-btn-secondary:focus,
-.lc-btn-secondary:active {
-  background: var(--upwr-ink-soft) !important;
-  border-color: var(--upwr-ink-soft) !important;
-  color: #fff !important;
-}
-.lc-btn-secondary-outline {
-  color: var(--upwr-ink-soft) !important;
-  border-color: var(--upwr-rule) !important;
-  background: transparent !important;
-}
-.lc-btn-secondary-outline:hover {
-  background: var(--upwr-rule) !important;
-  color: var(--upwr-ink) !important;
-}
-
-/* === Pasek kroków === */
-.step-buttons { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-.step-buttons .lc-btn,
-.step-buttons [class*="lc-btn-"] { flex: 1; min-width: 110px; margin-bottom: 0 !important; }
 
 /* === Quiz tiles — nowy wygląd === */
 .quiz-tiles { display: grid; gap: 10px; margin: 14px 0; }
@@ -1390,7 +1085,8 @@ input[type="range"] {
   padding: 16px 12px;
   text-align: center;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color .15s, border-color .15s;
+  font: inherit;
   display: block;
   width: 100%;
   min-width: 0;              /* pozwala zwężać się wewnątrz grid-minmax(0,1fr) */
@@ -1996,93 +1692,6 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
   clip-path: inset(50%);
 }
 
-/* === zoom_plot: przycisk powiększ + modal ================================= */
-.lc-zoom-plot-wrap { position: relative; }
-
-.lc-zoom-btn {
-  position: absolute; top: 8px; right: 8px; z-index: 5;
-  background: rgba(255,255,255,.92);
-  border: 1px solid var(--upwr-rule, #ccc);
-  border-radius: 4px;
-  padding: 3px 8px;
-  font-size: 14px; line-height: 1.2;
-  opacity: 0; transition: opacity .15s;
-}
-.lc-zoom-plot-wrap:hover .lc-zoom-btn,
-.lc-zoom-btn:focus-visible { opacity: 1; }
-/* Na urządzeniach dotykowych (brak hover) przycisk zawsze widoczny */
-@media (hover: none) { .lc-zoom-btn { opacity: 1 !important; } }
-
-/* Szerokie okno modalne dla powiększonego wykresu */
-.modal-dialog { width: 90vw !important; max-width: 1400px !important; }
-
-/* ============================================================================
-   Plot fullscreen — globalny wrapper dla wykresów Shiny
-   Funkcja R: lc_plot_fullscreen()
-   JS w shared_toc.js (sekcja "Plot fullscreen").
-   ============================================================================ */
-
-.lc-plot-fullscreen-wrap {
-  position: relative;
-}
-
-.lc-plot-fullscreen-btn {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 5;
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--upwr-rule);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--upwr-surface) 92%, transparent);
-  color: var(--upwr-ink);
-  font-size: 17px;
-  line-height: 1;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity .15s ease-out, background .15s ease-out;
-}
-
-.lc-plot-fullscreen-wrap:hover .lc-plot-fullscreen-btn,
-.lc-plot-fullscreen-wrap:focus-within .lc-plot-fullscreen-btn,
-.lc-plot-fullscreen-wrap:fullscreen .lc-plot-fullscreen-btn {
-  opacity: 1;
-}
-
-.lc-plot-fullscreen-btn:hover,
-.lc-plot-fullscreen-btn:focus {
-  background: var(--upwr-surface);
-}
-
-.lc-plot-fullscreen-wrap:fullscreen {
-  box-sizing: border-box;
-  width: 100vw;
-  height: 100vh;
-  padding: 24px;
-  background: var(--upwr-bg);
-  display: flex;
-  align-items: stretch;
-}
-
-.lc-plot-fullscreen-wrap:fullscreen .shiny-plot-output {
-  width: 100% !important;
-  height: calc(100vh - 48px) !important;
-}
-
-.lc-plot-fullscreen-wrap:fullscreen .shiny-plot-output img {
-  object-fit: contain;
-}
-
-@media (hover: none) {
-  .lc-plot-fullscreen-btn {
-    opacity: 1;
-  }
-}
-
 /* ==========================================================================
    WIDGETY V2 I TABELE V2
    Źródło: handoffy „Widgety v2” i „Tabele v2” (CSS dostosowany do klas repo:
@@ -2094,12 +1703,9 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 /* Panel. Panel zwarty (szerokość z treści) nie może być kontenerem
    inline-size, bo zwinąłby się do zera. */
 .lc-figure-panel:not(.lc-panel-compact) { container: lc-fig / inline-size; }
-.lc-figure-panel {
-  padding: 1.5em clamp(.9em, 3.5vw, 2em) 1.2em;
-}
 
 /* Pasek sterowania: zastępuje fluidRow(column(4), column(8)) */
-.lc-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.9em 1.6em;padding-bottom:1em;margin-bottom:.6em;border-bottom:1px solid var(--upwr-rule-soft)}
+.lc-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.9em 1.6em;margin-bottom:1em}
 .lc-toolbar>*{min-width:0}
 .lc-toolbar .lc-grow{flex:1 1 14em}
 .lc-toolbar .lc-push{margin-left:auto}
@@ -2147,24 +1753,40 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-legend-i{display:inline-flex;align-items:center;white-space:nowrap}
 
 /* Segment: grupa akcji albo radio ≤ 4 krótkie opcje */
-.lc-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--upwr-rule);border-radius:6px;overflow:hidden;background:var(--upwr-surface);max-width:100%}
-.lc-seg>*{border:0;border-left:1px solid var(--upwr-rule);background:none;font:500 .86em var(--upwr-mono);color:var(--upwr-ink);min-height:2.6em;padding:0 .9em;cursor:pointer;display:flex;align-items:center;margin:0}
-.lc-seg>:first-child{border-left:0}
-.lc-seg button:hover{background:var(--upwr-accent-tint);color:var(--upwr-accent)}
-.lc-seg button:active{background:var(--upwr-accent);color:var(--upwr-surface)}
-.lc-seg button:focus-visible{outline:2px solid var(--upwr-accent);outline-offset:-3px}
-.lc-seg label{position:relative;font-family:var(--upwr-sans);font-weight:400;max-width:none}
+/* Klawisz. Kontur jest węższy od pola kliknięcia. */
+.lc-seg{display:inline-flex;flex-wrap:wrap;gap:.32em;max-width:100%;align-items:stretch}
 .lc-seg input{position:absolute;opacity:0;pointer-events:none}
-.lc-seg label:has(input:checked){background:var(--upwr-accent);color:var(--upwr-surface)}
-.lc-seg label:has(input:focus-visible){outline:2px solid var(--upwr-accent);outline-offset:-3px}
-.lc-seg label:has(input:disabled){opacity:.35;pointer-events:none}
-
-/* Przyciski v2: bez klas Bootstrapa i prefiksu lc-btn- */
-.lc-action{display:inline-flex;align-items:center;gap:.45em;min-height:2.6em;max-width:100%;padding:.35em 1em;border-radius:6px;font:700 .84em/1.25 var(--upwr-sans);white-space:normal;text-align:left;cursor:pointer;border:1px solid var(--upwr-accent);background:var(--upwr-surface);color:var(--upwr-accent)}
+.lc-seg label{margin:0;max-width:100%}
+.lc-seg label:has(input:disabled),.lc-seg button:disabled{opacity:.4;cursor:default}
+.lc-seg label:has(input:focus-visible),.lc-seg button:focus-visible,.lc-chip:focus-visible{outline:2px solid var(--upwr-accent);outline-offset:1px}
+.lc-action,.lc-seg>:is(label,button),.lc-chip{
+  display:inline-flex;align-items:center;justify-content:center;gap:.35em;box-sizing:border-box;
+  min-height:max(2.6em,44px);max-width:100%;padding:.42em .76em;
+  font:450 .86em/1.25 var(--upwr-sans);text-align:center;white-space:normal;
+  border:0;border-radius:0;background:none;color:var(--upwr-ink-soft);cursor:pointer
+}
+.lc-action:not(.is-icon,.is-ghost),.lc-seg>:is(label,button),.lc-chip{
+  position:relative;isolation:isolate;--lc-edge:var(--upwr-reference);--lc-face:var(--upwr-surface-sunken);--lc-depth:0 2px var(--lc-edge)
+}
+:is(.lc-action:not(.is-icon,.is-ghost),.lc-seg>:is(label,button),.lc-chip)::before{
+  content:"";position:absolute;inset:5px 0;pointer-events:none;z-index:-1;
+  border:1px solid color-mix(in srgb,var(--lc-edge) 32%,var(--upwr-surface));
+  border-radius:4px;background:var(--lc-face);box-shadow:var(--lc-depth)
+}
+.lc-action.is-solid,.lc-action[aria-pressed="true"],.lc-seg>:is(label:has(input:checked),button[aria-pressed="true"]),.lc-chip[aria-pressed="true"]{
+  color:var(--upwr-accent);--lc-edge:var(--upwr-accent);font-weight:600
+}
+.lc-seg>:is(label:has(input:checked),button[aria-pressed="true"]),.lc-chip[aria-pressed="true"],.lc-action[aria-pressed="true"]{
+  --lc-depth:inset 0 -2px var(--lc-edge);--lc-face:color-mix(in srgb,var(--upwr-accent) 8%,var(--upwr-surface))
+}
+:is(.lc-seg>:is(label,button),.lc-chip,.lc-action):not(:disabled,:has(input:disabled)):hover::before{
+  background:color-mix(in srgb,var(--lc-edge) 9%,var(--lc-face))
+}
+:is(.lc-action:not(.is-icon,.is-ghost),.lc-seg>:is(label,button),.lc-chip):not(:disabled,:has(input:disabled)):active::before{
+  transform:translateY(2px);box-shadow:none
+}
+.lc-chip:disabled{opacity:.4;cursor:default}
 .lc-action svg{width:1.05em;height:1.05em;flex:none}
-.lc-action.is-outline:hover{background:var(--upwr-accent);color:var(--upwr-surface)}
-.lc-action.is-solid{background:var(--upwr-accent);color:var(--upwr-surface)}
-.lc-action.is-solid:hover{background:var(--upwr-accent-hover)}
 .lc-action.is-ghost{border-color:transparent;background:none;color:var(--upwr-ink-subtle)}
 .lc-action.is-ghost:hover{background:var(--upwr-surface-sunken);color:var(--upwr-ink)}
 .lc-action.is-icon{width:2.6em;padding:0;justify-content:center}
@@ -2175,7 +1797,7 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 
 /* Odczyty: zastępują lc_stat_box w widgetach */
 .lc-reads{display:flex;flex-wrap:wrap;gap:.6em 1.6em}
-.lc-reads>.shiny-html-output,.lc-reads>.lc-variants,.lc-reads>.lc-variants>[data-lc-variant]:not([hidden]),.lc-reads>[data-lc-quiz-slot]{display:contents}
+.lc-reads>.lc-variants,.lc-reads>.lc-variants>[data-lc-variant]:not([hidden]),.lc-reads>[data-lc-quiz-slot]{display:contents}
 .lc-read{display:flex;flex-direction:column;gap:.15em;padding-left:.7em;border-left:2px solid var(--lc-read-color,var(--upwr-accent))}
 .lc-read-label{font:500 .72em var(--upwr-mono);letter-spacing:.02em;color:var(--upwr-ink-subtle);display:flex;align-items:center;gap:.5em}
 .lc-read-value{font:700 1.35em/1.1 var(--upwr-mono);color:var(--upwr-ink);font-variant-numeric:tabular-nums}
@@ -2191,13 +1813,6 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-reads.is-balanced{display:grid;align-items:stretch}
 
 /* Suwak (ionRangeSlider): bez siatki i dymka, cienki tor; wartość w etykiecie */
-.lc-slider .irs-grid,.lc-slider .irs-single,.lc-slider .irs-from,.lc-slider .irs-to,.lc-slider .irs-min,.lc-slider .irs-max{display:none!important}
-.lc-slider .irs--shiny{height:44px}
-.lc-slider .irs--shiny .irs-line{height:4px;top:20px;background:var(--upwr-rule)!important;border:0!important;border-radius:2px}
-.lc-slider .irs--shiny .irs-bar{height:4px;top:20px;background:var(--upwr-accent)!important;border:0}
-.lc-slider .irs--shiny .irs-handle{width:18px;height:18px;top:13px;border:2px solid var(--upwr-accent)!important;background:var(--upwr-surface);box-shadow:0 1px 2px rgba(0,0,0,.15)}
-.lc-slider .irs--shiny .irs-handle>i:nth-child(1){display:none}
-.lc-slider .shiny-input-container{width:100%!important}
 .lc-slider-label{display:flex;justify-content:space-between;gap:1em;font-size:.78em;font-weight:700;color:var(--upwr-ink-soft)}
 .lc-slider-label label{margin:0;font-weight:700}
 .lc-slider-label output{font-family:var(--upwr-mono);color:var(--upwr-accent);padding:0}
@@ -2213,8 +1828,6 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 /* Wykres: wysokość z proporcji, nie z px */
 .lc-plot{width:100%;aspect-ratio:var(--lc-plot-ratio,2.2/1);min-height:200px;max-height:var(--lc-plot-max,440px)}
 @container lc-fig (max-width:480px){.lc-plot{aspect-ratio:var(--lc-plot-ratio-narrow,4/3)}}
-.lc-plot>.lc-zoom-plot-wrap{height:100%}
-.lc-plot .shiny-plot-output{width:100%!important;height:100%!important}
 .lc-plots{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2em}
 @container lc-fig (min-width:760px){.lc-plots{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-plots .lc-plot{--lc-plot-ratio:1.6/1}}
 /* Para wykresów do porównania obok siebie już w kolumnie tekstu. */
@@ -2244,8 +1857,8 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-step-nav{display:flex;align-items:center;gap:.8em;flex-wrap:nowrap;flex:none}
 .lc-step-dots{display:flex;gap:.2em}
 .lc-step-dot{width:2.2em;height:2.2em;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
-.lc-step-dot::before{content:"";width:.6em;height:.6em;border-radius:50%;background:var(--upwr-rule);transition:.2s}
-.lc-step-dot[aria-current="step"]::before{background:var(--upwr-accent);width:1.6em;border-radius:.3em}
+.lc-step-dot::before{content:"";width:80%;height:2px;background:var(--upwr-reference)}
+.lc-step-dot[aria-current="step"]::before{background:var(--upwr-accent);height:4px}
 .lc-step-dot:focus-visible{outline:2px solid var(--upwr-accent);outline-offset:-2px;border-radius:6px}
 
 /* --- Tabele v2 ----------------------------------------------------------- */
@@ -2261,17 +1874,15 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-tbl.is-fit{width:auto;min-width:min(100%,30em)}
 .lc-tbl.is-fit th,.lc-tbl.is-fit td{padding-left:1em;padding-right:1em}
 .lc-tbl th,.lc-tbl td{padding:.5em .75em;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--upwr-rule-soft)}
-.lc-tbl thead th{font-weight:700;font-size:.86em;line-height:1.25;color:var(--upwr-ink-soft);vertical-align:bottom;border-bottom:1.5px solid var(--upwr-ink)}
+.lc-tbl thead th{font-weight:700;font-size:.86em;line-height:1.25;color:var(--upwr-ink-soft);vertical-align:bottom;background:var(--lc-widget-bg);border-bottom:1.5px solid var(--upwr-rule)}
 .lc-tbl tbody th{font-weight:400}
-/* Kolumny z liczbami są wyśrodkowane; lc_num() dopełnia cyfry niewidocznymi
+/* Liczby wyrównujemy do prawej; lc_num() dopełnia cyfry niewidocznymi
    zerami, więc kropki dziesiętne i jedności stoją w jednej linii. */
-.lc-tbl .n{text-align:center;white-space:nowrap}
+.lc-tbl .n{text-align:right;white-space:nowrap}
 .lc-tbl td.n,.lc-tbl tbody th.n,.lc-tbl tfoot .n{font-family:var(--upwr-mono);font-size:.94em}
 .lc-tbl abbr{text-decoration:none;border-bottom:0;cursor:inherit}
 .lc-tbl .lc-th-sub{display:block;font:500 .78em var(--upwr-mono);letter-spacing:.04em;color:var(--upwr-ink-subtle);font-weight:500}
 .lc-pad{visibility:hidden}
-.lc-tbl th:first-child,.lc-tbl td:first-child{padding-left:0!important}
-.lc-tbl th:last-child,.lc-tbl td:last-child{padding-right:0!important}
 .lc-tbl .lc-tbl-span{text-align:left;font:500 .7em var(--upwr-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--upwr-ink-subtle);border-bottom:1px solid var(--upwr-rule);padding-bottom:.35em}
 .lc-tbl .lc-tbl-corner{font-weight:700;color:var(--upwr-ink)}
 .lc-th-swatch{display:inline-block;width:.8em;height:.8em;border-radius:2px;background:var(--lc-sw);margin-right:.35em;vertical-align:-.05em}
@@ -2441,15 +2052,11 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 /* Status widgetu: wewnątrz panelu, pod wykresem */
 .lc-status{border-top:1px solid var(--upwr-rule-soft);margin-top:1em;padding-top:.75em;font-size:.92em;line-height:1.5;color:var(--upwr-ink-soft)}
 .lc-status b{color:var(--upwr-ink)}
-.lc-status-num{font-family:var(--upwr-mono);color:var(--upwr-ink)}
 .lc-status-ok{color:var(--upwr-sage)}.lc-status-danger{color:var(--upwr-accent)}.lc-status-warning{color:var(--upwr-warning)}
 
 /* Przełączniki dodatkowe (np. hipotezy) — drugorzędne wobec kroków */
 .lc-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .5em;font-size:.84em}
 .lc-chips-l{color:var(--upwr-ink-subtle);margin-right:.2em}
-.lc-chip{min-height:2.4em;padding:0 .95em;border-radius:999px;border:1px solid var(--upwr-rule);background:var(--upwr-surface);color:var(--upwr-ink-soft);font:700 1em var(--upwr-sans);cursor:pointer}
-.lc-chip:hover{border-color:var(--upwr-ink-subtle)}
-.lc-chip[aria-pressed="true"]{background:var(--upwr-ink);border-color:var(--upwr-ink);color:var(--upwr-surface)}
 
 @container (max-width:560px){
   .lc-note{grid-template-columns:minmax(0,1fr);gap:0}
@@ -2463,10 +2070,8 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-content-wrap{--lc-col:51.25em}
 .lc-chapter.lc-content-wrap{max-width:calc(var(--lc-col) + 96px)}
 .lc-chapter .lc-p,.lc-chapter>p,.lc-chapter>ul,.lc-chapter>ol,.lc-chapter>h4,.lc-chapter>h5,
-.lc-chapter table.lc-table,.lc-formula-box,.lc-feedback,.hypothesis-practice,.lc-tbl-prose,
+.lc-formula-box,.lc-feedback,.hypothesis-practice,.lc-tbl-prose,
 .lc-warn,.lc-recap,.lc-index,.lc-more{max-width:none}
-.lc-figure-panel,.lc-figure-panel.lc-panel-text,.lc-figure-panel.lc-panel-wide{width:100%;max-width:none}
-.lc-figure-panel.lc-panel-compact{width:fit-content;max-width:100%}
 .lc-chapter .lc-p,.lc-chapter>p,.lc-note-b,.lc-warn-b,.lc-more-b,.lc-recap li{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
 @container (max-width:35em){
   .lc-chapter .lc-p,.lc-chapter>p,.lc-note-b,.lc-warn-b,.lc-more-b,.lc-recap li{text-align:left;-webkit-hyphens:manual;hyphens:manual}
@@ -2485,13 +2090,14 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 /* --- Widget krokowy z paskiem kroków (handoff „Widget krokowy v2”) --- */
 .lc-stepper-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.9em 1.6em;margin-bottom:1.1em}
 .lc-stepper-title{margin:0;font-size:1.18em;font-weight:700;line-height:1.25;color:var(--upwr-ink)}
-.lc-stepper-head .lc-toolbar{flex:1 1 22em;justify-content:flex-end;border:0;padding:0;margin:0}
+.lc-stepper-head .lc-toolbar{flex:1 1 22em;justify-content:flex-end;margin:0}
 .lc-stepper-head .lc-toolbar>*{flex:0 1 14em}
 .lc-stepper-head .lc-toolbar>*:has(.lc-chips){flex:0 1 auto}
 /* Segmenty: szerokość z treści, w jednym rzędzie; wąsko — jeden pod drugim z poziomymi liniami */
 .lc-stepper-head .lc-toolbar>.lc-seg-input{flex:0 1 auto}
-.lc-stepper-head .lc-seg{flex-wrap:nowrap}
-.lc-stepper-head .lc-seg>*{white-space:nowrap}
+.lc-stepper-head .lc-toolbar > :has(.lc-seg){flex:0 1 auto;min-width:0;max-width:100%}
+.lc-stepper-head .lc-toolbar .lc-seg>*{padding-inline:.5em}
+
 
 /* Kontrolka nieaktywna w bieżącym kroku: widoczna, wyszarzona */
 .lc-is-off{opacity:.45;pointer-events:none}
@@ -2499,24 +2105,25 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 
 /* Pasek kroków */
 .lc-step-track{list-style:none;margin:0 0 .4em;padding:0;display:grid;grid-template-columns:repeat(var(--lc-steps,8),minmax(0,1fr));gap:.25em}
-.lc-step-tab{all:unset;box-sizing:border-box;width:100%;min-height:3.75em;display:flex;flex-direction:column;gap:.3em;padding:.5em .1em .25em;border-top:3px solid var(--upwr-rule);font-size:.74em;line-height:1.25;color:var(--upwr-ink-subtle);cursor:pointer;text-wrap:balance}
+.lc-step-tab{all:unset;box-sizing:border-box;width:100%;min-height:44px;display:flex;align-items:baseline;gap:.5em;padding:.55em .15em .35em;border-top:2.5px solid color-mix(in srgb,var(--upwr-rule) 80%,var(--upwr-reference));font-size:.74em;line-height:1.25;color:var(--upwr-ink-subtle);cursor:pointer;text-wrap:balance}
+.lc-step-tab span{min-width:0;overflow-wrap:anywhere}
 .lc-step-tab b{font:700 1em var(--upwr-mono)}
 .lc-step-tab:hover{color:var(--upwr-ink)}
 .lc-step-tab:focus-visible{outline:2px solid var(--upwr-accent);outline-offset:2px}
 .lc-step-tab.is-done{border-top-color:color-mix(in oklab,var(--upwr-accent) 45%,var(--upwr-rule))}
-.lc-step-tab[aria-current="step"]{border-top-color:var(--upwr-accent);color:var(--upwr-ink);font-weight:700}
+.lc-step-tab[aria-current="step"]{border-top-color:var(--upwr-accent);color:var(--upwr-accent);font-weight:700}
 .lc-step-tab[aria-current="step"] b{color:var(--upwr-accent)}
+.lc-step-track[data-dense] .lc-step-tab{justify-content:center}
 .lc-step-track[data-dense] .lc-step-tab span{display:none}
 
 /* Wykres: ta sama proporcja we wszystkich krokach */
-.lc-step-plot{--lc-plot-ratio:2.5/1}
 .lc-step-body{margin:.4em 0 .2em}
 /* Treść nad wykresem: np. tabela kroku po lewej, odczyty (legenda) po prawej */
 .lc-step-above{display:flex;flex-wrap:wrap;align-items:flex-start;gap:1em 2.4em;margin:.5em 0 .9em}
 .lc-step-above>*{min-width:0}
-/* Tabela kroku: dawniej uiOutput (.shiny-html-output), na stronie statycznej [data-role="table"]. Bez tej reguły
+/* Tabela kroku: [data-role="table"]. Bez tej reguły
    blok tabeli (kontener o inline-size) kurczy się w rzędzie flex do zerowej szerokości. */
-.lc-step-above>.shiny-html-output:first-child,.lc-step-above>[data-role="table"]:first-child{flex:1 1 22em}
+.lc-step-above>[data-role="table"]:first-child{flex:1 1 22em}
 .lc-step-above>.lc-reads{flex:0 1 auto;flex-direction:column;margin-left:auto}
 
 /* Stopka: opis kroku + nawigacja */
@@ -2531,15 +2138,12 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
   .lc-stepper-head .lc-toolbar{justify-content:stretch}
   .lc-stepper-head .lc-toolbar>*{flex:1 1 12em}
   .lc-stepper-head .lc-seg{flex-direction:column}
-  .lc-stepper-head .lc-seg>*{border-left:0;border-top:1px solid var(--upwr-rule)}
-  .lc-stepper-head .lc-seg>:first-child{border-top:0}
-  .lc-step-tab{align-items:center;padding-top:.4em}
+  .lc-step-tab{align-items:center;justify-content:center;padding-top:.4em}
   .lc-step-tab span{display:none}
   .lc-stepper-kicker{display:block}
   .lc-stepper-text{flex-basis:100%}
   .lc-stepper-actions{width:100%;margin:0}
   .lc-stepper-actions .lc-action.is-solid{flex:1;justify-content:center}
-  .lc-step-plot{--lc-plot-ratio-narrow:5/4}
 }
 
 /* === lc_drop_match: przypisywanie kart do pól ============================= */
@@ -3235,18 +2839,20 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fs { --fa-param: var(--upwr-cat-ku
 .lc-fs-go { font: 600 calc(13px * var(--lc-font-scale)) var(--upwr-sans); background: var(--upwr-surface);
   color: var(--upwr-ink-soft); border: 1px solid var(--upwr-rule); border-radius: 6px; padding: .3em .8em; cursor: pointer; }
 .lc-fs-go:disabled { opacity: .4; cursor: default; }
-.lc-fs-dots { display: inline-flex; }
-.lc-fs-dot { position: relative; width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; }
-.lc-fs-dot::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--upwr-rule);
-  transition: background .2s, inset .2s; }
-.lc-fs-dot.is-on::after { background: var(--upwr-ink-soft); inset: 6px; }
+.lc-fs-dots { display:inline-flex; min-width:0; }
+.lc-fs-dot { position:relative; width:28px; min-width:0; height:36px; padding:0; border:0; background:none; cursor:pointer; }
+.lc-fs-dot::after { content:"";position:absolute;inset:50% 10% auto;height:2px;transform:translateY(-50%);
+  background:color-mix(in srgb,var(--upwr-rule) 70%,var(--upwr-reference));transition:background .2s,height .2s }
+.lc-fs-dot.is-on::after { background:var(--upwr-accent);height:4px }
+.lc-fs-dot:hover::after { background:var(--upwr-ink-soft) }
+.lc-fs-dot:focus-visible,.lc-fs-go:focus-visible { outline:2px solid var(--upwr-accent);outline-offset:-2px }
+.lc-fs .lc-fs-go { flex:none;border:none;background:none;min-height:36px;padding:0 .45em;font-size:1.2em }
 .lc-fs > .risk-practice { margin-top: .6em; }
 @container (max-width: 560px) {
   .lc-fs .lc-formula-row { flex-wrap: wrap; }
   .lc-fs .lc-formula-row > .lc-formula-num { order: -1; width: 100%; text-align: right; }
   .lc-fs-card { flex-basis: 86%; text-align: left; padding: .55em .8em; background: var(--upwr-surface);
     border: 1px solid var(--upwr-rule); border-left: 4px solid var(--fs-c, var(--upwr-ink-subtle)); border-radius: 8px; }
-  .lc-fs-btxt { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lc-fs-tex, .lc-fs [class*="lc-fs-p"] { transition: none; } }
 @media print {
@@ -3260,3 +2866,80 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fs { --fa-param: var(--upwr-cat-ku
   .lc-fs .lc-fs-p5 { color: var(--fs-5); } .lc-fs .lc-fs-p6 { color: var(--fs-6); }
   .lc-fs .lc-fs-p7 { color: var(--fs-7); } .lc-fs .lc-fs-p8 { color: var(--fs-8); }
 }
+
+/* F: ta sama obserwacja, przedział lub model w dwóch zapisach. */
+.lc-linked{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:.9em}
+.lc-linked>*{min-width:0}
+.lc-linked-hint{grid-column:1/-1;color:var(--upwr-ink-subtle);font-size:.84em}
+.lc-linked-table table.is-fit{min-width:0}
+.lc-linked-table .lc-tbl :is(th,td){padding:.38em .48em}
+.lc-linked [data-link-key]{cursor:pointer}
+.lc-linked .lc-link-pick{background:none;border:none;padding:0;color:inherit;font:inherit;text-align:inherit;text-decoration:underline;text-decoration-color:var(--upwr-reference);text-underline-offset:.23em}
+.lc-link-pick:focus-visible{outline:2px solid var(--upwr-accent);outline-offset:3px}
+.lc-linked :is(tr.is-linked>*,td.is-linked){background:var(--upwr-accent-tint);color:var(--upwr-accent)}
+.lc-linked tr.is-linked>:first-child,.lc-linked td.is-linked{box-shadow:inset 3px 0 var(--upwr-accent)}
+.lc-linked g.is-linked rect{fill:var(--upwr-accent)!important;stroke:var(--upwr-reference);stroke-width:4}
+.lc-linked .lc-ec{cursor:pointer}
+/* Model: kontrolki po lewej, współczynniki po prawej. Wykres pod nimi. */
+.lc-sf-model{display:grid;grid-template-columns:minmax(0,1fr);gap:1em}
+.lc-sf-model>*{min-width:0}
+.lc-sf-model>.lc-toolbar{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;margin:0;gap:1em .5em}
+.lc-sf-model .lc-sf-ctl{grid-column:1/-1;width:100%}
+.lc-sf-model .shiny-options-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6em),1fr));gap:.35em .6em;font-size:.92em}
+.lc-sf-model .shiny-options-group label{display:flex;align-items:baseline;gap:.45em;margin:0;padding:0}
+.lc-sf-model .shiny-options-group input{position:static;margin:0;flex:none}
+.lc-sf-model .lc-reads{margin:0;gap:.7em 1em}
+.lc-sf-model .lc-sf-chart{grid-column:1/-1}
+.lc-sf-model [data-role="coefs"] .lc-tbl.is-fit{width:100%;min-width:0}
+.lc-sf-model [data-role="coefs"] :is(td,th){padding:.38em .48em}
+@container lc-fig (min-width:42em){
+  .lc-sf-model{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}
+  .lc-sf-model .lc-reads{display:grid;grid-template-columns:1fr 1fr}
+}
+/* Krótka seria modeli ma kompaktowe kolumny i mieści się przed progiem zwykłej tabeli. */
+@container lc-tbl (min-width:22em){
+  .lc-linked-table .lc-tbl-v-wide{display:block}
+  .lc-linked-table .lc-tbl-v-narrow{display:none}
+}
+@container lc-fig (min-width:42em){
+  .lc-linked:has(.lc-tbl-v-wide):not(:has([data-lc-chart-large="true"])){grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+}
+@container lc-fig (min-width:670px){
+  .lc-linked:has(.lc-tbl.is-data):not(:has([data-lc-chart-large="true"])){grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+}
+@container lc-fig (min-width:900px){
+  .lc-linked[data-lc-values]:not(:has([data-lc-chart-large="true"])){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+}
+@container lc-fig (min-width:800px){
+  .lc-linked-tree{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+}
+
+/* Suwaki G/H. Odczyt kończy tor, ten sam element pozwala pisać. */
+.lc-range-host output,.lc-range-host .lc-slider-ends{display:none!important}
+.lc-range-host.lc-grp{gap:.15em}
+.lc-range-host.p5-range{width:min(100%,32em)}
+.lc-range-host .lc-range{display:flex;align-items:center;gap:.7em;min-width:0;flex:1 1 11em;width:100%;color:var(--upwr-accent)}
+.lc-range-host.lc-grp .lc-range{flex:none}
+.lc-range-track{position:relative;display:block;flex:1;min-width:5em;height:3em;margin-inline:.5em}
+.lc-range-track::before,.lc-range-track::after{content:"";position:absolute;bottom:.74em;transform:translateY(50%)}
+.lc-range-track::before{width:100%;height:3px;background:linear-gradient(to right,var(--upwr-rule) var(--lo),currentColor var(--lo) var(--hi),var(--upwr-rule) var(--hi))}
+.lc-range-track::after{left:var(--base);height:.65em;width:1px;background:var(--upwr-ink-subtle);pointer-events:none}
+.lc-range-track i{position:absolute;bottom:.74em;left:var(--pos);transform:translate(-50%,50%);width:.95em;height:.95em;border:solid .24em currentColor;border-radius:50%;box-sizing:border-box;background:var(--upwr-surface);z-index:1;pointer-events:none}
+.lc-range-track input[type=range]{appearance:none;position:absolute;inset:auto 0 0;width:100%!important;height:1.55em;margin:0;padding:0;opacity:0;cursor:ew-resize;font:inherit;z-index:2}
+.lc-range-track input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.lc-range-track input::-moz-range-thumb{width:1px;border:none}
+.lc-range-track input:focus-visible+i{outline:2px solid var(--upwr-ink);outline-offset:3px}
+.lc-range-track input:hover+i{box-shadow:0 0 0 3px var(--upwr-rule)}
+.lc-range-track input.lc-range-value{position:absolute;top:0;right:0;width:100%;max-width:10ch;height:1.45em;text-align:right;font:600 1em var(--upwr-mono);background:transparent;color:var(--upwr-accent);padding:0;border:0;border-radius:0;box-shadow:none}
+.lc-range-track input.lc-range-value:focus{outline:2px solid currentColor;outline-offset:1px;background:var(--upwr-surface)}
+.lc-range svg{width:min(26%,5em);flex:none}
+.lc-range:has(:disabled){opacity:.55}
+.lc-toolbar:has(.lc-range svg){row-gap:.2em}
+.lc-toolbar>.lc-sf-slider:has(.lc-range svg){display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);align-items:center;gap:.6em;flex-basis:100%}
+.lc-toolbar>.lc-sf-slider:has(.lc-range svg) .lc-grp-l{margin:0}
+.lc-range-host:has(.lc-range svg){container-type:inline-size}
+@container(max-width:21em){.lc-range-host .lc-grp-l:has(+.lc-range svg),.lc-range-host .lc-range:has(svg){grid-column:1/-1}}
+.lc-sf-chart .lc-chart-handle.lc-param{z-index:2;border:0;background:transparent;box-shadow:none;line-height:1}
+.lc-chart-handle.lc-param.has-dot::before{width:1em;height:1em;box-sizing:border-box}
+.lc-param[data-symbol="σ"]::before{border-radius:1px;transform:rotate(45deg)}
+.lc-param span{position:absolute;bottom:calc(50% + .55em);left:50%;transform:translateX(-50%);font-weight:700;text-shadow:0 0 3px var(--upwr-surface),0 0 5px var(--upwr-surface)}

@@ -76,12 +76,12 @@
     draw: function (v, P, k, state) {
       var cfg = state.config, labels = {}, layers = [], top = Math.max.apply(null, cfg.beta.concat([0])), low = Math.min.apply(null, cfg.beta.concat([0]));
       cfg.beta.forEach(function (b, i) {
-        labels[i + 1] = cfg.models[i];
+        labels[i + 1] = String(i + 1);
         layers.push({ type: "bins", data: [[i + 0.7, i + 1.3, b]], color: cfg.significant[i] ? P.szalwia : P.ref, stroke: P.surface });
       });
       layers.push({ type: "line", data: [[0.4, 0], [cfg.beta.length + 0.6, 0]], color: P.ref, width: 1.4 });
-      return { x: [0.4, cfg.beta.length + 0.6], y: [low * 1.08, top * 1.08], layers: layers, xLabels: labels, xRotate: 20, yNegative: true,
-        xName: "", yName: "Współczynnik przy beauty", aria: "Współczynnik przy atrakcyjności w czterech kolejnych modelach kontrolnych." };
+      return { x: [0.4, cfg.beta.length + 0.6], y: [low * 1.08, top * 1.08], layers: layers, xLabels: labels, yNegative: true,
+        xName: "Model", yName: "β beauty", aria: "Współczynnik przy atrakcyjności w czterech kolejnych modelach kontrolnych." };
     }
   };
 

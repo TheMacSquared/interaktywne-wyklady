@@ -59,6 +59,8 @@ source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 .chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui)
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "dane-i-populacja",
   lecture_num   = "00",
@@ -69,12 +71,9 @@ ui <- lecture_page(
   drawer = dane_drawer,
   # Sceny SVG (worek, herbata, latarka): rozdz. 3 i 4
   header_extras = tagList(
+    prototype_assets("00", shared_root),
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
-    includeScript(file.path(app_dir, "modules", "scenes.js")),
-    tags$style(HTML("
-      .lc-stepper-head .lc-toolbar > .lc-grp { flex: 0 0 auto; }
-      .lc-stepper-head .lc-toolbar .lc-seg { flex-wrap: nowrap; }
-      .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
-    "))
+    includeScript(file.path(project_root, "R", "story_art.js")),
+    includeScript(file.path(app_dir, "modules", "scenes.js"))
   )
 )

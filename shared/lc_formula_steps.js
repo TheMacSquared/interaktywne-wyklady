@@ -2,7 +2,7 @@
 // Pasek kart pod wzorem: krok 0 to cały wzór, kroki 1…n barwią część k
 // (reszta wzoru szara), krok n + 1 barwi wszystkie części. Karty przewija
 // przeglądarka (scroll-snap), więc na telefonie przesuwa się je palcem;
-// przyciski, kropki i strzałki klawiatury przewijają do wskazanej karty.
+// przyciski, kreski i strzałki klawiatury przewijają do wskazanej karty.
 (function () {
   'use strict';
 

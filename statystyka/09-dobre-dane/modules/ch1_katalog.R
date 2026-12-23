@@ -259,7 +259,10 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
   figure_panel(
     label = "Ryc. 1.2",
     title = "Sześć ankiet",
-    s08_static_figure(cat1_plot_gg(), cat1_table_html(), "Histogram średnich ocen sześciu ankietowanych.")
+    lc_linked_views(cat1_table_html(),
+      lc_sf_ggplot(cat1_plot_gg(), aria = "Histogram średnich ocen sześciu ankietowanych.",
+        body = lc_sf_chart(0, "1.4/1", "280px")),
+      cat_small$oceny, "Wybierz wiersz lub słupek, aby wyróżnić osoby z tego samego przedziału ocen.")
   ),
 
   lc_p("Histogram z sześciu wartości ma cztery słupki o wysokości jednej

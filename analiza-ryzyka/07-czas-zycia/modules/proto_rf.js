@@ -78,7 +78,7 @@
         if (k === 0) {
           var X = [0, 5000];
           return {
-            x: X, y: [0, 1], xLabelEvery: 1000, alignLeft: true,
+            handles: [{id:"c7p16_eta",x:eta,y:e1,color:P.bursztyn}], x: X, y: [0, 1], xLabelEvery: 1000, alignLeft: true,
             xName: "Czas pracy (h)", yName: "R(t)",
             layers: [
               { type: "line", data: U.fcurve(function (t) { return U.wR(t, 1, eta); }, X[0], X[1]), color: P.ref, width: 1.6, dash: [5, 4] },
@@ -150,7 +150,7 @@
           });
           lines.push({ type: "vline", x: t, color: P.ink, width: 1.8, dash: [6, 4] });
           return {
-            x: X, y: [0, 3 * block], xLabelEvery: 500, hideY: true, noYGrid: true,
+            handles: [{id:"c7p17_t",x:t,y:block-8}], x: X, y: [0, 3 * block], xLabelEvery: 500, hideY: true, noYGrid: true,
             xName: "Czas pracy (h)", yName: "",
             layers: lines,
             legend: models.map(function (m) { return { text: m.text, color: m.color }; }),
@@ -170,7 +170,7 @@
           layers.push({ type: "point", x: t, y: U.wR(t, m.beta, m.eta), color: m.color, size: 11 });
         });
         return {
-          x: X, y: [0, 1], xLabelEvery: 500,
+          handles: [{id:"c7p17_t",x:t,y:0.43}], x: X, y: [0, 1], xLabelEvery: 500,
           xName: "Czas pracy (h)", yName: "R(t)",
           layers: layers,
           legend: [

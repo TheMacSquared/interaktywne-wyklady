@@ -72,7 +72,6 @@ z6p_css <- tags$style(HTML("
   .z6p-caption { min-height: 3em; margin: .4em 0; }
   .z6p-read { font-family: var(--upwr-mono); font-weight: 600; margin: .2em 0 .6em; }
   .z6p-nav { display: flex; gap: .6em; flex-wrap: wrap; align-items: center; }
-  .z6p-nav .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
 "))
 
 # Owija fragmenty SVG w <svg> o szerokości w (viewBox w × h).

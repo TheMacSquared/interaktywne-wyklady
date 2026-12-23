@@ -52,6 +52,8 @@ lc_apply_ggplot_defaults()
 
 .chapters <- warunki_chapters
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id = "warunki",
   lecture_num = "02",
@@ -61,6 +63,7 @@ ui <- lecture_page(
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer = warunki_drawer,
   header_extras = tagList(
+    prototype_assets("R02", shared_root),
     # Monty Hall (monty.js) z ryciną lcSF na ECharts: działa bez serwera, także offline.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),
@@ -91,7 +94,6 @@ ui <- lecture_page(
       .lc-cal-group.is-hot.is-acc { color: var(--upwr-accent); }
       .lc-cal-group.is-hot.is-neutral { color: var(--upwr-ink-soft); }
       .lc-cal-board.is-sorted .lc-cal-group { opacity: 1; }
-      .lc-cal .lc-action[aria-pressed='true'] { background: var(--upwr-surface); color: var(--upwr-accent); }
       .lc-cal .lc-read[hidden] { display: none; }
       .lc-cal-status { margin: .3em 0 0; min-height: 1.5em; color: var(--upwr-ink-soft); }
       .lc-mz-svg { display: block; width: 100%; max-width: 680px; height: auto; margin: .4em auto 0; }
@@ -105,7 +107,6 @@ ui <- lecture_page(
       .lc-mz-ref { stroke: var(--upwr-ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
       .lc-mz-lab { font: 600 12px var(--upwr-mono); fill: var(--upwr-ink-soft); }
       .lc-mz-lab.is-hot { fill: var(--upwr-cat-bursztyn); }
-      .lc-il .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
       .lc-il-svg { display: block; width: 100%; max-width: 720px; height: auto; margin: .4em auto .6em; }
       .lc-il-svg text { font-family: var(--upwr-sans); fill: var(--upwr-ink); }
       .lc-il-svg .lc-il-num { font-family: var(--upwr-mono); fill: var(--upwr-ink-soft); }
@@ -185,11 +186,7 @@ ui <- lecture_page(
       .lc-od-svg { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto; }
       .lc-od-person { transition: opacity .4s ease; }
       .lc-od-person.is-off { opacity: .35; }
-      .lc-od-face { fill: color-mix(in srgb, var(--upwr-cat-bursztyn) 25%, var(--upwr-surface)); stroke: var(--upwr-ink-soft); stroke-width: 1.5; }
-      .lc-od-body { fill: var(--upwr-secondary); }
-      .lc-od-body.is-vest { fill: color-mix(in srgb, var(--upwr-cat-kurkuma, #d4a72c) 85%, var(--upwr-surface)); stroke: var(--upwr-ink-soft); stroke-width: 1; }
       .lc-od-tie { fill: var(--upwr-accent); }
-      .lc-od-helmet { fill: var(--upwr-cat-bursztyn); }
       .lc-od-name { font: 13px var(--upwr-sans); fill: var(--upwr-ink-soft); }
       .lc-od-person.is-on .lc-od-name { font-weight: 700; fill: var(--upwr-ink); }
       .lc-od-bubble { opacity: 0; transition: opacity .3s ease; }
@@ -208,7 +205,6 @@ ui <- lecture_page(
       .lc-od-frac .is-num { fill: var(--upwr-accent); }
       .lc-od-caption { min-height: 3em; margin: .5em 0 .3em; color: var(--upwr-ink-soft); }
       .lc-od-nav { display: flex; justify-content: space-between; }
-      .lc-od-nav .lc-action[disabled] { opacity: .35; cursor: default; }
       .lc-rk-stage { position: relative; width: 100%; aspect-ratio: 720 / 340; background: var(--upwr-panel); border: 1px solid var(--upwr-rule); overflow: hidden; }
       .lc-rk-hall { position: absolute; border-radius: 4px; }
       .lc-rk-hall.is-over { background: color-mix(in srgb, var(--upwr-cat-bursztyn) 22%, var(--upwr-surface)); border: 1.5px solid var(--upwr-cat-bursztyn); }

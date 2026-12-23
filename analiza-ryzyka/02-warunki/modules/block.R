@@ -262,7 +262,7 @@ warunki_views_counts <- data.frame(
 )
 warunki_views_params <- c(share = 0.10, hot = 0.12, normal = 5 / 900)
 
-# Drzewo dróg z góry na dół, same liczebności (bez podświetleń i prawdopodobieństw):
+# Drzewo dróg z góry na dół, liczebności powiązane z tabelami:
 # statyczny SVG z tokenami motywu, skaluje się z szerokością (dawniej ggplot na serwerze).
 warunki_views_tree_svg <- function(d = warunki_views_counts) {
   px <- function(x) 380 + x * 62
@@ -285,6 +285,7 @@ warunki_views_tree_svg <- function(d = warunki_views_counts) {
       else sprintf('<text x="%g" y="%g" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--upwr-surface)">%s</text>',
         x, y + 7, nodes$a[i]))
   }, "")
+  boxes[4:7] <- sprintf('<g data-link-key="%d">%s</g>', 1:4, boxes[4:7])
   HTML(paste0('<svg viewBox="0 0 760 340" style="display:block;width:100%;max-width:760px;height:auto;margin:0 auto 1.2em" role="img" ',
     'aria-label="Drzewo dróg: 1000 zmian dzieli się na 100 z przegrzaniem i 900 bez; w każdej grupie zmiany z incydentem i bez.">',
     paste(lines, collapse = ""), paste(boxes, collapse = ""), "</svg>"))
@@ -306,9 +307,10 @@ warunki_views_table <- function(d = warunki_views_counts) {
 
 warunki_views_widget <- figure_panel(
   label = "Trzy widoki", title = "Reguła iloczynu w trzech zapisach: drzewo, tabela, dane do jUPWR",
-  warunki_views_tree_svg(),
-  lc_plots(
-    warunki_views_table(),
+  tags$div(class = "lc-linked lc-linked-tree",
+    tags$div(class = "lc-linked-chart", warunki_views_tree_svg()),
+    tags$div(class = "lc-linked-table",
+      warunki_views_table(),
     # Układ „długi”, jak przy wpisywaniu danych do jUPWR: wiersz = kombinacja
     # zdarzeń, liczność = liczba zmian z tą kombinacją.
     lc_table(
@@ -321,7 +323,8 @@ warunki_views_widget <- figure_panel(
       ),
       foot = list(przegrzanie = "Razem", incydent = "", licznosc = 1000L),
       label = "Dane do jUPWR"
-    )
+    )),
+    tags$div(class = "lc-linked-hint", "Wybierz wynik w drzewie lub w tabeli, aby odszukać tę samą liczbę w pozostałych zapisach.")
   ),
   lc_caption(
     "Zmiana widoku nie zmienia zdarzenia ani mianownika.",

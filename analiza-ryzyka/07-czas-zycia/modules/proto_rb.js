@@ -81,6 +81,7 @@
         if (k === 0) {
           return {
             x: [0, 4000], y: [0, 1], xLabelEvery: 1000, alignLeft: true,
+            handles: [{id:"c7p8_t",x:t,y:F(t)}],
             layers: [
               curve(F, 0, 4000, P.accent, 2.4),
               curve(R, 0, 4000, P.szalwia, 2.4),
@@ -131,6 +132,7 @@
         if (k === 0) {
           return {
             x: [0, 3000], y: [0, 0.0025], xLabelEvery: 500, alignLeft: true,
+            handles: [{id:"c7p10_t",x:t,y:hA(t),color:P.niebo}],
             layers: [
               { type: "line", data: U.fcurve(hA, 0, t, 60), color: P.niebo, width: 0, fill: P.niebo, fillAlpha: 0.25 },
               { type: "line", data: U.fcurve(hB, 0, t, 120), color: P.bursztyn, width: 0, fill: P.bursztyn, fillAlpha: 0.25 },

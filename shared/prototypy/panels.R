@@ -29,10 +29,11 @@ prototype_assets <- function(number, root) {
                                         encoding = "UTF-8", warn = FALSE), collapse = "\n")
   data <- if (number == "02") prototype_scatter() else NULL
   htmltools::tagList(
+    if (startsWith(number, "R")) htmltools::tags$script(htmltools::HTML(read("factory.js"))),
     htmltools::tags$style(id = "st-prototype-theme", htmltools::HTML(read("panels.css"))),
     htmltools::tags$script(id = "st-prototypes", `data-course-number` = number,
       htmltools::HTML(paste0("(() => {\n'use strict';\nconst scatterData = ",
         jsonlite::toJSON(data, auto_unbox = TRUE, digits = 8, null = "null"), ";\n",
-        paste(vapply(c("art.js", if (startsWith(number, "R")) "risk.js", "design.js", "panels.js"), read, ""), collapse = "\n"),
+        paste(vapply(c("art.js", if (startsWith(number, "R")) c("risk.js", if (number != "R09") "risk-scenes.js") else c("statistics.js", "panoramas.js"), "design.js", "panels.js"), read, ""), collapse = "\n"),
         "\n})();"))))
 }

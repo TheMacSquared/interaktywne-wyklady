@@ -190,6 +190,42 @@
   };
 
   // ---- Ryc. 2.3: ubezpieczenie telefonu -----------------------------------------
+  function phoneScene(insured) {
+    var phone = '<g transform="'+(insured?'translate(51 79) rotate(-13)':'translate(44 111) rotate(-31)')+'">'+
+      '<rect x="-13" y="-23" width="26" height="46" rx="4" fill="#263e50"/><rect x="-10" y="-19" width="20" height="36" rx="2" fill="#c6edf5" stroke="none"/>'+
+      '<path stroke-width="1.3" fill="none" d="M-10 -15L1 -3L-6 4L-4 17M10 -9L1 -3L10 6M-6 4L-10 5M1 -3L0 -10"/><path stroke="white" d="M-2 20H2"/></g>';
+    return '<svg viewBox="0 0 320 152" aria-hidden="true" style="display:block;width:100%;margin:0 0 10px" fill="#213b4d" stroke="#213b4d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+
+      '<g stroke="none"><path fill="#b9dfeb" d="M0 0H320V152H0Z"/><circle cx="249" cy="31" r="22" fill="#ffda87"/>'+
+      '<path fill="#fff8e6" d="M8 22Q18 13 29 16Q44 -1 58 16Q76 13 85 22Z"/><path fill="#84a7af" d="M0 40L93 59L165 28L218 61L320 31V120H0Z"/>'+
+      [0,64,128,192,256].map(function(x,i){return '<g transform="translate('+x+' '+[47,34,52,68,49][i]+')"><path fill="'+['#f5d6a5','#c48565','#ffe5bb'][i%3]+'" d="M0 0H64V75H0Z"/><path fill="#95533e" d="M0 0L10 -12H54L64 0Z"/><path stroke="#52758b" stroke-width="13" stroke-linecap="butt" stroke-dasharray="10 9" d="M8 16H57M8 39H57"/></g>';}).join('')+
+      '<path fill="#537d76" d="M0 70Q20 57 33 87Q68 77 79 105H253Q254 73 282 80Q294 43 320 61V120H0Z"/><path fill="#71828a" d="M0 110H320V152H0Z"/><path fill="#dfceae" d="M0 126H320V152H0Z"/><path stroke="#b09b82" d="M0 132H320M69 132L55 152M245 132L268 152"/></g>'+
+      '<path fill="#a24d3c" d="M104 84Q76 79 74 105V152H106Z"/>'+
+      '<path fill="#e2a04b" d="M88 152L92 100Q94 84 120 79H159Q184 83 189 106L202 152Z"/>'+
+      '<path fill="#f3b77f" d="M123 79L121 57Q108 12 158 24L168 47L174 54L168 56Q170 76 149 73V84L135 96Z"/>'+
+      '<path fill="#423332" d="M120 68Q97 55 107 34Q98 18 118 16Q123 3 142 12Q161 4 168 17Q187 23 168 37L139 32L129 50Q113 37 120 56Z"/>'+
+      '<path fill="#fff3dc" d="M117 77L135 95L126 104L108 83ZM135 95L152 78L164 82L146 104Z"/>'+
+      '<path fill="none" stroke="#693e32" d="'+(insured?'M138 40L148 39M157 39L163 40':'M136 39L147 34M158 34L165 39')+'"/>'+
+      '<circle cx="142" cy="46" r="2"/><circle cx="161" cy="46" r="2"/>'+
+      (insured?'<path fill="none" d="M145 60Q154 69 162 60"/>':'<ellipse cx="153" cy="63" rx="5" ry="6"/><path stroke="#fff9e6" stroke-width="4" d="M92 29L84 21M90 41L76 40M186 31L193 23"/>')+
+      '<path fill="none" stroke="#733f33" stroke-width="8" d="M103 89Q93 100 102 152"/>'+
+      (insured?
+        '<path fill="#f3b77f" d="M56 104Q40 96 39 85L42 76L66 82L67 99Z"/>'+phone+
+        '<path fill="#f3b77f" d="M55 103Q53 96 58 89L59 82Q60 78 64 81Q69 86 67 99M40 77Q35 76 36 81L39 91Q40 95 45 93L48 91Q50 88 47 86Q49 83 46 81Q47 77 43 77Z"/>'+
+        '<path fill="none" stroke-width="1.4" d="M38 83L46 81M39 88L47 86"/>'+
+        '<path fill="#e2a04b" d="M103 91Q93 94 87 118L69 96L51 105L77 144Q86 155 98 144L113 117"/><path fill="#c68132" d="M51 105L69 96L73 102L55 111Z"/>':
+        '<path fill="#f3b77f" d="M74 103L64 96Q57 96 50 91L37 80Q34 75 40 76L54 84L42 73Q40 69 45 70L59 80L51 71Q50 67 55 69L69 81L66 73Q66 69 70 71Q76 76 78 86L84 93Z"/>'+
+        '<path fill="#e2a04b" d="M104 91Q96 92 90 112L83 89L66 102L81 138Q90 153 103 138L116 114"/><path fill="#c68132" d="M66 102L83 89L86 96L69 109Z"/>'+
+        '<path fill="none" stroke="#fff8e6" stroke-width="3" d="M14 62L22 80M25 61L32 75M22 133L12 138M33 140L30 146M57 137L67 143"/>'+phone)+
+      (insured?'<path fill="#e2a04b" d="M173 87Q184 89 190 118L199 106L217 120L202 143Q193 155 180 144L163 117"/><path fill="#c68132" d="M195 111L201 104L218 118L213 125Z"/>'+
+      '<path fill="#f3b77f" d="M199 104Q197 94 207 90L219 88L223 103L214 116Z"/>'+
+      '<rect x="205" y="38" width="95" height="85" rx="4" fill="#fff9e7"/><path stroke="#b79059" d="M216 66H289M222 98H282M222 105H264"/>'+
+      '<g stroke="none" text-anchor="middle" font-weight="700"><text x="252" y="58" font-size="13" letter-spacing="2">POLISA</text><text x="252" y="88" data-v="policy-price" fill="#771c34" font-size="19"></text></g>'+
+      '<path fill="#f3b77f" d="M200 105Q198 99 203 96L215 91Q220 91 218 96L210 103Q213 109 211 114"/>':
+      '<path fill="#f3b77f" d="M190 81L182 70Q174 65 172 55L169 40Q170 36 173 39L178 50L176 32Q177 28 180 31L185 47L184 33Q186 29 189 34L194 54Q196 61 194 66L200 76Z"/>'+
+      '<path fill="#e2a04b" d="M171 86Q181 89 186 112L183 79L202 71L213 126Q216 143 201 147Q189 151 180 138L162 113"/><path fill="#c68132" d="M183 79L202 71L204 79L184 87Z"/>')+
+      '</svg>';
+  }
+
   FIGS.phone = {
     prepare: function (state, v) { state.prem = Number(v) || 250; },
     draw: function (v, P, k, state) {
@@ -207,6 +243,12 @@
     },
     update: function (root, state) {
       var prem = state.prem, cfg = state.config;
+      if (!root.querySelector('[data-v="policy-price"]')) {
+        root.querySelectorAll("h4").forEach(function (heading, i) {
+          heading.insertAdjacentHTML("afterend", phoneScene(i === 1));
+        });
+      }
+      S.setValue(root, "policy-price", fmt(prem) + " zł");
       S.setValue(root, "e2", fmt(-prem));
       S.setValue(root, "withp", fmt(-prem));
       S.setValue(root, "cap", prem > cfg.phone * cfg.risk
@@ -218,6 +260,41 @@
 
   // ---- Ryc. 2.4: dwie trasy na egzamin ------------------------------------------
   function routeColors() { return { A: H.cat("indygo", "#3a5a8a"), B: H.cat("terakota", "#b25838") }; }
+  function roadScene(key) {
+    var city = key === "B", color = routeColors()[key];
+    function car(x, y, scale, body, driver) {
+      return '<g transform="translate('+x+' '+y+') scale('+scale+')">'+
+        '<ellipse cy="-2" rx="53" ry="4" fill="#435563" stroke="none"/>'+
+        '<path fill="'+body+'" d="M-50 -11V-26L-38 -29L-27 -45H12L30 -28L48 -23L52 -10H-50Z"/>'+
+        '<path fill="#d2e8ec" d="M-32 -28L-24 -41H-9V-28ZM-4 -41H10L24 -28H-4Z"/>'+
+        (driver?'<path fill="#edb581" d="M1 -28V-35Q4 -42 10 -36L12 -32L9 -31V-28Z"/><path fill="#453130" d="M1 -32Q-4 -40 6 -40L10 -37L4 -36Z"/>':'')+
+        '<path stroke="#fff7cf" stroke-width="4" d="M43 -20H48"/><path stroke="#a13234" stroke-width="4" d="M-48 -22H-44"/>'+
+        '<path d="M-7 -26V-13M-2 -23H3"/>'+[-31,31].map(function(a){return '<circle cx="'+a+'" cy="-10" r="10" fill="#25394b"/><circle cx="'+a+'" cy="-10" r="5" fill="#dce4e1"/>';}).join('')+'</g>';
+    }
+    var landscape = '<g stroke="none"><path fill="#8eb1b6" d="M0 74Q76 30 157 61T320 44V101H0Z"/>'+
+      '<path fill="#92aa79" d="M0 78Q100 43 203 71T320 59V104H0Z"/><path fill="#e1b661" d="M0 91L320 68V105H0Z"/></g>'+
+      '<path fill="#a5a9a0" d="M156 61H168V94H156ZM274 61H286V94H274Z"/><path fill="#f3e7d2" d="M114 51H320V61H114Z"/>'+
+      '<path fill="none" d="M123 45H320M150 45V51M180 45V51M210 45V51M240 45V51M270 45V51M300 45V51"/>'+
+      car(246,50,.39,'#b85439',false)+'<path stroke="#f8efd9" stroke-width="4" d="M0 90H320"/>';
+    var buildings = [0,64,128,192,256].map(function(x,i){
+      return '<g transform="translate('+x+' '+[29,16,32,20,13][i]+')"><path fill="'+['#e1ab79','#d1d6c6','#c88062'][i%3]+'" d="M0 0H64V90H0Z"/>'+
+       '<path fill="#844c41" d="M0 0L12 -12H52L64 0Z"/><path stroke="#fff2d6" stroke-width="4" d="M1 4H63M1 34H63"/><path stroke="#4e6574" stroke-linecap="butt" stroke-width="15" stroke-dasharray="10 9" d="M8 19H57M8 49H57"/></g>';
+    }).join('');
+    var centre = buildings+'<path fill="none" d="M0 5L320 40M177 52L193 26L220 52"/>'+
+      '<rect x="76" y="51" width="172" height="46" rx="6" fill="#b8563b"/><path stroke="#fff0ca" stroke-width="5" d="M78 83H247"/>'+
+      '<path stroke="#bce0ed" stroke-width="19" stroke-linecap="butt" stroke-dasharray="17 5" d="M91 67H221"/><path fill="#3c5967" d="M223 57H243V76H223Z"/>'+
+      '<path stroke-width="5" d="M276 91V45"/><rect x="265" y="8" width="22" height="53" rx="6" fill="#253a49"/>'+
+      '<circle cx="276" cy="19" r="7" stroke="#ffd6aa" fill="#f34330"/><circle cx="276" cy="35" r="6" fill="#706554"/><circle cx="276" cy="50" r="6" fill="#496460"/>';
+    return '<svg viewBox="0 0 320 146" aria-hidden="true" style="width:100%;display:block" stroke="#233d4d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path fill="#b8dfea" stroke="none" d="M0 0H320V146H0Z"/><circle fill="#ffdc8c" stroke="none" cx="279" cy="27" r="19"/>'+
+      (city?centre:landscape)+'<path stroke="none" fill="#768797" d="M0 94H320V146H0Z"/><path stroke="#fff5da" stroke-dasharray="30 20" stroke-width="3" d="M0 136H320"/>'+
+      (city?car(64,112,.77,'#ede3ce',false)+car(288,112,.78,'#6f979e',false)+car(17,130,1,'#a24e3d',false)+car(255,130,1,'#577eac',false):'')+
+      '<path stroke-width="5" d="M26 50V94"/><path fill="'+color+'" d="M5 8H132L149 33L132 58H5Z"/>'+
+      '<path fill="#fff9e9" stroke="none" d="M9 34H135L123 54H9Z"/><g stroke="none" font-weight="700" font-size="15" text-anchor="middle">'+
+      '<text x="69" y="27" fill="white">'+(city?'B · Centrum':'A · Obwodnica')+'</text><text x="67" y="49" fill="#213b4d" font-size="12">Spóźnienie <tspan data-v="late'+key+'"></tspan></text></g>'+
+      car(141,130,1.08,'#f3b84d',true)+'</svg>';
+  }
+  function latePct(p) { return p < 0.001 ? "< 0.1%" : pct(p); }
   function late(state) {
     var out = {}, rt = state.config.routes;
     Object.keys(rt).forEach(function (key) { out[key] = D.pgamma(state.t, rt[key].shape, rt[key].scale, false); });
@@ -242,15 +319,20 @@
                  return { text: r.name + " (średnio " + r.mean + " min, SD " + r.sd + " min)", color: col[key] };
                }),
                aria: "Gęstości czasu przejazdu dwiema trasami; egzamin za " + t + " min; szansa spóźnienia: A " +
-                     pct(l.A) + ", B " + pct(l.B) };
+                     latePct(l.A) + ", B " + latePct(l.B) };
     },
     update: function (root, state) {
       var l = late(state);
-      S.setValue(root, "lateA", pct(l.A));
-      S.setValue(root, "lateB", pct(l.B));
-      S.setValue(root, "cap", "Trasa B jest średnio o 5 minut szybsza. Przy tym czasie bezpieczniej jechać " +
-        (l.A < l.B ? "obwodnicą (A)" : "przez centrum (B)") +
-        ". Gdy liczy się termin, o wyborze decyduje rozrzut, a nie średnia.");
+      if (!root.querySelector(".lc-road-scenes")) {
+        root.querySelector(".lc-sf-legend").insertAdjacentHTML("beforebegin",
+          '<div class="lc-road-scenes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin:10px 0">'+
+          roadScene("A")+roadScene("B")+'</div>');
+      }
+      S.setValue(root, "lateA", latePct(l.A));
+      S.setValue(root, "lateB", latePct(l.B));
+      S.setValue(root, "cap", "Obie trasy mają tę samą średnią, ale różny rozrzut czasów przejazdu. Gdy do egzaminu zostaje " +
+        state.t + " min, mniejsze ryzyko spóźnienia daje " +
+        (l.A < l.B ? "obwodnica (A)." : "trasa przez centrum (B)."));
     }
   };
 

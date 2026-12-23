@@ -308,10 +308,11 @@
 
     var people = OD_PEOPLE.map(function (p, i) {
       var g = svg("g", { class: "lc-od-person", transform: "translate(" + p.x + ",0)" }, s);
-      if (p.helmet) svg("path", { d: "M-15 14 Q0 -2 15 14 Z", class: "lc-od-helmet" }, g);
-      svg("circle", { cx: 0, cy: 22, r: 12, class: "lc-od-face" }, g);
-      svg("path", { d: "M-22 70 Q-22 40 0 40 Q22 40 22 70 Z", class: "lc-od-body" + (p.vest ? " is-vest" : "") }, g);
-      if (p.tie) svg("path", { d: "M0 41 L-4 48 L0 62 L4 48 Z", class: "lc-od-tie" }, g);
+      const portrait = svg("g", {fill:"none", stroke:"#243d50", "stroke-width":3, "stroke-linejoin":"round"}, g);
+      portrait.innerHTML = riskFactory().worker(0,7,i===2 ? -.42 : .42,
+        p.vest ? "#e5a944" : p.tie ? "#465978" : "#397581", p.helmet ? "#ffbd51" : "#fff5d8", i===2 ? "#c88459" : "#edb178");
+      if (p.tie) svg("path", { d:"M0 42l-2 4 3 16 3-4-2-12Z", class:"lc-od-tie" }, g);
+      if (p.vest) svg("path", { d:"M-13 57H14M-15 63H16", stroke:"#fff4c4","stroke-width":3 }, g);
       svg("text", { x: 0, y: 88, "text-anchor": "middle", class: "lc-od-name" }, g, p.name);
       var bubble = svg("g", { class: "lc-od-bubble" }, g);
       svg("rect", { x: 26, y: 2, width: 30, height: 26, rx: 9 }, bubble);

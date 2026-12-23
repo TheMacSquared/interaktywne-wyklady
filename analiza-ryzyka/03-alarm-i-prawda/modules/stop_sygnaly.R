@@ -65,7 +65,6 @@ a3_signals_summary <- list(
 
 a3_stop_signals_css <- "
 .lc-sg-top { display: flex; flex-wrap: wrap; gap: .5em; margin: .1em 0 .7em; }
-.lc-sg .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
 .lc-sg-text { font-size: 1.05em; color: var(--upwr-ink-soft); min-height: 4.8em; margin: 0 0 .6em; max-width: 52em; }
 .lc-sg-chain { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.15fr); align-items: start; gap: 0 .5em; margin: .2em 0 .4em; }
 .lc-sg-step { text-align: center; border-top: 4px solid var(--sg-c); padding-top: .35em; }

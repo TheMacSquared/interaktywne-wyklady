@@ -117,7 +117,7 @@
     fill(id, "options", s.finished || s.answered ? "" :
       '<div class="quiz-tiles ' + esc(cfg.tiles_class || "quiz-cols-2") + '">' + s.order.map(function (k, i) {
         var letter = cfg.option_colors ? cfg.option_colors[k] : colors.letter;
-        return '<button type="button" class="btn btn-default quiz-tile" data-lc-quiz-answer="' + esc(id) +
+        return '<button type="button" class="quiz-tile" data-lc-quiz-answer="' + esc(id) +
           '" data-i="' + i + '"><div class="tile-letter"' +
           (letter ? ' style="background:' + esc(letter) + ';"' : "") + ">" + LETTERS.charAt(i) +
           '</div><div class="tile-text">' + esc(q.options[k]) + "</div></button>";

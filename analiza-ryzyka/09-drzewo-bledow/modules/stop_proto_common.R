@@ -94,7 +94,6 @@ f9p_css <- tags$style(HTML("
   .f9p-caption { min-height: 3em; margin: .4em 0; }
   .f9p-read { font-family: var(--upwr-mono); font-weight: 600; margin: .2em 0 .6em; }
   .f9p-nav { display: flex; gap: .6em; flex-wrap: wrap; align-items: center; margin-top: .4em; }
-  .f9p-nav .lc-seg button[aria-pressed='true'], .f9p-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
   .f9p-row { display: flex; flex-wrap: wrap; gap: .6em 1.6em; align-items: flex-start; justify-content: center; }
   .f9p-cell { flex: 1 1 15em; min-width: 0; }
   .f9p-cell > h4 { margin: .2em 0 .1em; font-size: .98em; text-align: center; }

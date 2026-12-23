@@ -151,6 +151,8 @@ header_extras <- tagList(
 .chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui,
                   ch6_ui, ch7_ui, ch8_ui)
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "projekt-grupowy-2",
   lecture_num   = "10",
@@ -159,5 +161,5 @@ ui <- lecture_page(
   chapters      = .chapters,
   # Szuflada pojęć (modules/pojecia.R, shared/lc_drawer.js).
   drawer        = projekt_drawer,
-  header_extras = header_extras
+  header_extras = tagList(header_extras, prototype_assets("10", shared_root))
 )

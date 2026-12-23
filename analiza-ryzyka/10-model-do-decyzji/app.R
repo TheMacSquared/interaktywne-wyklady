@@ -60,6 +60,8 @@ lc_apply_ggplot_defaults()
 
 .chapters <- integracja_chapters
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id = "model-do-decyzji",
   lecture_num = "10",
@@ -72,6 +74,7 @@ ui <- lecture_page(
   # (modules/sceny.js, window.lcI10) i ryciny lcSF na ECharts; pliki
   # modules/proto_*.js rejestrują sceny i ryciny poszczególnych rozdziałów.
   header_extras = tagList(
+    prototype_assets("R10", shared_root),
     includeScript(file.path(app_dir, "modules", "sceny.js")),
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),

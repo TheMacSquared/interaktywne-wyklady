@@ -181,13 +181,18 @@
   // Ryc. 1.2: prosta o zadanych β₀ i β₁ z szumem o odchyleniu σ (te same losowania co w R: config.z).
   figures.s07_beta = {
     draw: function (v, P, k, state, vals) {
-      var b0 = Number(vals.ch1_beta_b0), b1 = Number(vals.ch1_beta_b1), sigma = Number(vals.ch1_beta_sigma), z = state.config.z, pts = [], ys = [0, b0];
+      var b0 = Number(vals.ch1_beta_b0), b1 = Number(vals.ch1_beta_b1), sigma = Number(vals.ch1_beta_sigma), z = state.config.z, pts = [], ys = [-10, 15, b0, b0 + 5*b1 + sigma];
       z.forEach(function (e, i) { var x = 10 * i / (z.length - 1), y = b0 + b1 * x + sigma * e; pts.push([x, y]); ys.push(y, b0 + b1 * x); });
       return { x: [-0.5, 10.5], y: pad(range(ys)), yNegative: true,
         layers: [{ type: "points", data: pts, color: P.secondary, size: 6, alpha: 0.45 },
                  { type: "line", data: [[0, b0], [10, b0 + 10 * b1]], color: P.niebo, width: 2.8 },
                  { type: "vline", x: 0, from: Math.min(0, b0), to: Math.max(0, b0), color: P.bursztyn, width: 2.4 },
-                 { type: "text", x: 0.6, y: b0, text: "β₀ = " + b0, color: P.bursztyn, bold: true, align: "left", valign: "middle" }],
+                 { type: "vline", x: 5, from: b0+5*b1, to: b0+5*b1+sigma, color: P.accent, dash: DASH }],
+        handles: [
+          {id:"ch1_beta_b0", axis:"y", x:0, y:b0, symbol:"β₀", color:P.bursztyn},
+          {id:"ch1_beta_b1", axis:"y", x:10, y:b0+10*b1, factor:0.1, symbol:"β₁", color:P.niebo},
+          {id:"ch1_beta_sigma", axis:"y", x:5, y:b0+5*b1+sigma, symbol:"σ"}
+        ],
         xName: "X", yName: "Y", aria: "Prosta o zadanym wyrazie wolnym i nachyleniu z punktami rozproszonymi przez szum." };
     },
     update: function (el) {
@@ -499,7 +504,7 @@
       var g0 = Math.min(1, xv - 2), g1 = Math.max(80, xv + 2), at = function (x) { return c.b0 + c.b1 * x; };
       var col = xv >= lo && xv <= hi ? P.niebo : P.terakota;
       var xr = pad([g0, g1]), yr = pad(range(c.y.concat([at(g0), at(g1)])));
-      return { x: xr, y: yr, layers: [
+      return { x: xr, y: yr, handles:[{id:"ch2_extrap_x", x:xv, y:at(xv), color:col}], layers: [
         { type: "rect", x0: lo, x1: hi, y0: yr[0], y1: yr[1], fill: P.secondary, alpha: 0.08, z: 1 },
         { type: "points", data: pairs(c.x, c.y), color: P.secondary, alpha: 0.35, size: 5 },
         { type: "line", data: [[lo, at(lo)], [hi, at(hi)]], color: P.niebo, width: 2.2 },
@@ -788,7 +793,8 @@
       var c = state.config, m = state.m, cols = [grafit(), P.szalwia];
       var legend = [{ text: "nie zdał", color: cols[0], box: true }, { text: "zdał", color: cols[1], box: true }];
       if (k === 0) {
-        return { x: pad(range(c.income)), y: pad(range(c.read)), legend: legend, xName: "Dochód okręgu (tys. USD)", yName: "Wynik z czytania",
+        return { x: pad(range(c.income)), y: pad(range(c.read)), legend: legend,
+          handles:[{id:"ch5_cas_y_cut", axis:"y", x:Math.max.apply(null,c.income), y:state.cut}], xName: "Dochód okręgu (tys. USD)", yName: "Wynik z czytania",
           layers: [{ type: "points", data: pairs(c.income, c.read), colors: m.y.map(function (q) { return cols[q]; }), alpha: 0.62, size: 7 },
             { type: "line", data: [[-1e3, state.cut], [1e3, state.cut]], color: P.accent, width: 2, dash: DASH },
             { type: "text", x: Math.min.apply(null, c.income), y: state.cut, text: "próg zaliczenia: " + state.cut + " pkt", color: P.accent, align: "left", valign: "bottom", halo: true }],
@@ -819,7 +825,7 @@
       var c = state.config, x0 = Number(vals.ch5_lin_log_x), lin = [], lg = [];
       function pl(x) { return 1 / (1 + Math.exp(-(c.log[0] + c.log[1] * x))); }
       for (var i = 0; i < 300; i++) { var x = 40 * i / 299; lin.push([x, c.lin[0] + c.lin[1] * x]); lg.push([x, pl(x)]); }
-      return { x: [-2, 42], y: [-0.25, 1.25], yNegative: true, xName: "Godziny nauki", yName: "P(zdanie)",
+      return { x: [-2, 42], y: [-0.25, 1.25], handles:[{id:"ch5_lin_log_x", x:x0, y:pl(x0), color:wrzos()}], yNegative: true, xName: "Godziny nauki", yName: "P(zdanie)",
         layers: [{ type: "line", data: [[-2, 0], [42, 0]], color: P.rule, width: 1.2, dash: [2, 3] },
           { type: "line", data: [[-2, 1], [42, 1]], color: P.rule, width: 1.2, dash: [2, 3] },
           { type: "points", data: pairs(c.x, c.y), color: P.secondary, alpha: 0.34, size: 5 },

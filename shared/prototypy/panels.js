@@ -27,6 +27,15 @@ for (const panel of panels) {
     heading.append(caption);
     continue;
   }
+  if (lecture.startsWith('R') && selectRiskPanel(panel,lecture,key,title,chapter.id,label)) continue;
+  if (!lecture.startsWith('R')) {
+    const point = reviewPoint(lecture,key,title);
+    if (!point) {
+      selectStatsPanel(panel,lecture,key,title,chapter.id,label);
+      continue;
+    }
+    panel.dataset.review = point;
+  }
   const model = panel.cloneNode(true);
   model.querySelector('.lc-figure-panel-badge').remove();
   model.classList.add('st-model');
@@ -89,6 +98,8 @@ for (const panel of panels) {
 // Każda kopia ma własny dokument. Identyfikatory, sterowanie i stan losowań
 // zostają lokalne. Te same zasoby z pliku HTML są współdzielone przez URL blob.
 document.addEventListener('DOMContentLoaded', () => {
+  if (!lecture.startsWith('R')) startStats();
+  if (!items.length) return;
   const blob = (body,type) => URL.createObjectURL(new Blob([body], {type}));
   const sheets = new Set([...document.querySelectorAll('style:not(#st-prototype-theme)')].map(e=>e.textContent));
   sheets.add(document.getElementById('st-prototype-theme').textContent);

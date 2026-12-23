@@ -324,9 +324,9 @@
       '<label class="s8b-field s8b-field-r">Niezawodność R <output data-s8b-out="r">' + fx(b.r, 3) + "</output>" +
         '<input type="range" data-s8b-edit="r" min="0.5" max="0.999" step="0.001" value="' + b.r + '"/></label>' +
       '<div class="s8b-actions">' +
-        '<button type="button" class="s8b-btn" data-s8b-act="add-series"' + (full ? " disabled" : "") + ">Dodaj blok szeregowo</button>" +
-        '<button type="button" class="s8b-btn" data-s8b-act="add-parallel"' + (full ? " disabled" : "") + ">Dodaj blok równolegle</button>" +
-        '<button type="button" class="s8b-btn s8b-btn-danger" data-s8b-act="remove"' + (one ? " disabled" : "") + ">Usuń blok</button></div>";
+        '<button type="button" class="lc-action is-outline" data-s8b-act="add-series"' + (full ? " disabled" : "") + ">Dodaj blok szeregowo</button>" +
+        '<button type="button" class="lc-action is-outline" data-s8b-act="add-parallel"' + (full ? " disabled" : "") + ">Dodaj blok równolegle</button>" +
+        '<button type="button" class="lc-action is-solid" data-s8b-act="remove"' + (one ? " disabled" : "") + ">Usuń blok</button></div>";
   }
 
   function init(el) {
@@ -346,7 +346,7 @@
     function render(keepEditor) {
       stage.innerHTML = drawSvg(st.tree, st.sel, st.drag && st.drag.moving ? st.drag.id : null);
       results.innerHTML = drawResults(st.tree);
-      if (!keepEditor) editor.innerHTML = drawEditor(st);
+      if (!keepEditor) { editor.innerHTML = drawEditor(st); window.lcSliders.init(editor); }
       var full = count() >= MAX_BLOCKS;
       chip.classList.toggle("is-off", full);
       chip.setAttribute("aria-disabled", String(full));

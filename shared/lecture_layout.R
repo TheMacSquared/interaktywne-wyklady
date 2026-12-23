@@ -386,6 +386,7 @@ lecture_page <- function(lecture_id      = NULL,
       includeScript(file.path(shared_root, "shared_toc.js")),
       includeScript(file.path(shared_root, "winter.js")),
       includeScript(file.path(shared_root, "halloween.js")),
+      includeScript(file.path(shared_root, "lc_sliders.js")),
       includeScript(file.path(shared_root, "lc_widgets.js")),
       includeScript(file.path(shared_root, "lc_dragdrop.js")),
       includeScript(file.path(shared_root, "lc_formula.js")),
@@ -866,12 +867,12 @@ lc_formula_steps <- function(tex, notes, colors = NULL, num = NULL, footer = NUL
           head_tag(k), if (!is.null(head_tex[[k]])) " — ", notes[[k]]$text))))),
     tags$div(class = "lc-fs-nav",
       tags$button(type = "button", class = "lc-fs-go", `data-lc-fs-go` = "-1", `aria-label` = "Poprzedni krok",
-        "‹", tags$span(class = "lc-fs-btxt", " Wstecz")),
+        "‹"),
       tags$span(class = "lc-fs-dots", lapply(0:(n + 1), function(i)
         tags$button(type = "button", class = "lc-fs-dot", `data-lc-fs-dot` = i,
           `aria-label` = paste0("Krok ", i + 1, " z ", n + 2)))),
       tags$button(type = "button", class = "lc-fs-go", `data-lc-fs-go` = "1", `aria-label` = "Następny krok",
-        tags$span(class = "lc-fs-btxt", "Dalej "), "›")),
+        "›")),
     footer
   )
   if (length(attrs)) box <- do.call(htmltools::tagAppendAttributes, c(list(box), attrs))
@@ -1139,8 +1140,7 @@ lc_icon <- function(name = c("reset", "shuffle", "prev", "next", "eye")) {
   ))
 }
 
-# Przycisk akcji Shiny (input$<id> jak w actionButton) w stylu v2.
-# Nie używa klas Bootstrapa ani prefiksu lc-btn-, więc nie dziedziczy ich reguł.
+# Klawisz akcji obsługiwany przez skrypt widgetu.
 lc_action <- function(input_id, label = NULL, icon = NULL,
                       variant = c("outline", "solid", "ghost"),
                       aria_label = NULL) {
@@ -1262,29 +1262,13 @@ lc_fmt <- function(x, digits = 0, big_mark = "") {
   }, character(1), USE.NAMES = FALSE)
 }
 
-# Suwak v2: wartość w etykiecie (aktualizuje shared/lc_widgets.js), min i max pod
-# torem, bez siatki. digits domyślnie z kroku suwaka (także domyślnego kroku Shiny).
-lc_slider <- function(input_id, label, min, max, value, step = NULL,
+# Natywny suwak także dla scen bez lcSF.
+lc_slider <- function(input_id, label, min, max, value, step = 1,
                       digits = NULL, suffix = "") {
-  if (is.null(digits)) {
-    # Bez step Shiny sam dobiera krok; liczba miejsc po kropce wynika z niego.
-    eff_step <- if (!is.null(step)) step else tryCatch(
-      shiny:::findStepSize(min, max, NULL), error = function(e) 1)
-    digits <- max(.lc_decimals(eff_step), .lc_decimals(value))
-  }
-  fmt <- function(x) paste0(lc_fmt(x, digits), suffix)
   tags$div(class = "lc-grp lc-grow lc-slider",
-    tags$div(class = "lc-slider-label",
-      tags$label(`for` = input_id, label),
-      tags$output(`data-lc-slider` = input_id, `data-digits` = digits,
-                  `data-suffix` = suffix, fmt(value))
-    ),
-    sliderInput(input_id, label = NULL, min = min, max = max, value = value,
-                step = step, ticks = FALSE, width = "100%"),
-    tags$div(class = "lc-slider-ends", `aria-hidden` = "true",
-      tags$span(fmt(min)), tags$span(fmt(max))
-    )
-  )
+    tags$label(class = "lc-grp-l", `for` = input_id, label, suffix),
+    tags$input(id = input_id, type = "range", min = min, max = max,
+               value = value, step = step, `data-digits` = digits))
 }
 
 # Odczyt liczby w pasku zamiast lc_stat_box(). Z swatch = TRUE pełni rolę
@@ -1376,7 +1360,7 @@ lc_drop_match <- function(input_id, items, zones, colors = NULL,
     tags$div(class = "lc-dm-actions",
       tags$button(
         type = "button",
-        class = "btn lc-btn-outline lc-dm-reset",
+        class = "lc-action is-outline lc-dm-reset",
         `data-lc-dm-reset` = "true",
         reset_label
       ),
@@ -1705,6 +1689,15 @@ lc_table <- function(df, cols = NULL, foot = NULL, caption = NULL, number = NULL
       nav_button(page + 1, "Następna strona", "next", page >= n_pages)
     )
   )
+}
+
+# Układ F. Wartości osi X odpowiadają kolejnym wierszom tabeli.
+lc_linked_views <- function(table, chart, x, hint = "Wybierz wiersz lub słupek, aby zobaczyć powiązanie.") {
+  stopifnot(is.numeric(x), length(x) > 0L, all(is.finite(x)))
+  tags$div(class = "lc-linked", `data-lc-values` = paste(x, collapse = ","),
+    tags$div(class = "lc-linked-table", table),
+    tags$div(class = "lc-linked-chart", chart),
+    tags$div(class = "lc-linked-hint", hint))
 }
 
 # Jedna szeroka tabela, a na wąskim kontenerze (< 34em) kilka węższych

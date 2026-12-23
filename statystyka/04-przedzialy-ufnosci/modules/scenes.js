@@ -172,12 +172,12 @@
         for (var j = 5; j >= 0; j--) {
           var id = d ? (active + j + 1) % d.n : j;
           var h = d ? d.h[id] : [168,178,163,174,181,169][j];
-          art.person(illustration,398+j*67,258,h*.80,id+2,"wait");
+          art.person(illustration,398+j*67,258,h*.80,id,"wait");
         }
-        art.person(illustration,199,258,158,8,"observer");
+        art.person(illustration,211,258,158,8,"observer",258-height*.86);
         art.person(illustration,307,258,height*.86,active,"measure");
         art.station(illustration,258-height*.86);
-        if(d) svg("text",{x:339,y:258-height*.86-8,class:"lc-sc-tick"},illustration,fmt(height,1)+" cm");
+        if(d) svg("text",{x:306,y:55,"text-anchor":"middle",style:"fill:#223c4c;font:bold 17px sans-serif"},illustration,fmt(height,1)+" cm");
       } else drawRoom(g);
       drawAxis(g);
       if (!d) return;

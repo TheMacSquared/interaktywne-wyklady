@@ -38,7 +38,6 @@
 .lc-sc-dot.is-focus { fill: var(--upwr-accent); }
 .lc-sc-dot.is-con { fill: var(--upwr-accent); }
 .lc-sc-dot.is-dis { fill: var(--upwr-sage); }
-.lc-sc-person.is-staz { fill: var(--upwr-cat-wrzos); }
 .lc-sc-card { fill: var(--upwr-surface); stroke: var(--upwr-ink-subtle); stroke-width: 1.2; }
 .lc-sc-card-t { font: 500 16px var(--upwr-mono); fill: var(--upwr-ink); }
 .lc-sc-guide { stroke: var(--upwr-accent); stroke-width: 1.2; stroke-dasharray: 4 4; }

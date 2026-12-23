@@ -39,8 +39,6 @@
     }
     if (button) button.addEventListener("click", run);
     if (slider) {
-      // ionRangeSlider zgłasza zmianę przez jQuery; zwykłe pole przez zdarzenie input.
-      if (window.jQuery) window.jQuery(slider).on("change", run);
       slider.addEventListener("input", run);
     }
     run();

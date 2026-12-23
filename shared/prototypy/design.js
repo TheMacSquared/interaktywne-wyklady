@@ -24,7 +24,7 @@ function scatterArt(key, data, variant) {
     out+=path(ends.map((v,j)=>(j?'L':'M')+X(v)+' '+Y(fit[0]+fit[1]*v)).join(''),'var(--upwr-accent)',
       'stroke-width="2.5"'+(key==='5.2'?' stroke-dasharray="7 4"':''));
     out+=x.map((v,j)=>'<circle cx="'+X(v)+'" cy="'+Y(y[j])+'" r="'+(quartet?5:3.4)+'" fill="'+
-      (variant==='A'?'var(--sea)':'var(--paper)')+'" fill-opacity=".8" stroke="var(--sea)" stroke-width="1.5"/>').join('');
+      (quartet || variant==='A'?'var(--sea)':'var(--paper)')+'" fill-opacity=".8" stroke="var(--sea)" stroke-width="1.5"/>').join('');
     return '<svg viewBox="0 0 '+(w+66)+' 257" role="img" aria-label="'+label+'">'+out+'</svg>';
   }).join('')+'</div>';
 }
@@ -105,7 +105,7 @@ function adaptLists(copy,variant,label) {
   function addToggle(list){
     const button=document.createElement('button');
     button.type='button';
-    button.className='st-toggle';
+    button.className='st-toggle lc-action is-outline';
     button.textContent='Rozwiń wszystkie';
     list.before(button);
   }
@@ -182,7 +182,7 @@ function drawStudent(doc,variant){
 // Zmieniamy wyłącznie sylwetki. Zachowujemy wysokość, szerokość,
 // położenie, kodowanie grup kolorem oraz transformacje animowanych rodziców.
 function styleScenes(doc,variant){
-  const scene=doc.querySelector('.lc-sc-svg,.lc-exp-svg');
+  const scene=doc.querySelector('.lc-sc,.lc-exp') || doc.querySelector('.lc-sc-svg,.lc-exp-svg');
   if(!scene) return;
   const a=variant==='A';
   const selector='g.lc-sc-person > circle,circle.lc-sc-person,circle.lc-sc-man,rect.lc-sc-bus,rect.lc-exp-die';

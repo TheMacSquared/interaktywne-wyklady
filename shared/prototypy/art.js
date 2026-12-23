@@ -30,7 +30,7 @@ function illustration(number, key, title, chapter, variant) {
   const stats = {'00':'student','01':'scale','02':'lens','03':'dice','04':'interval',
     '05':'scale','06':'lens','07':'lens','09':'survey','10':'school',
     '11':({ch1:'school',ch2:'penguin',ch3:'ship'})[chapter]};
-  const name = number.startsWith('R') ? riskSubject(number,subject) :
+  const name = number.startsWith('R') ? riskSubject(number,subject) : statsIcon(number,key,title,chapter) ||
     topics.find(([test])=>test.test(subject))?.[1] || stats[number] || 'lens';
   const a = variant === 'A';
   return '<svg class="st-art" aria-hidden="true" viewBox="0 0 96 64">'+

@@ -351,9 +351,9 @@
         render: function () {
           var fr = cfg.frames[f];
           if (cfg.nav === "kadry") ui.set("head", head(fr.name, "Kadr " + (f + 1) + " z " + n));
-          const approved = ui.root.closest(".st-approved-b");
-          const id = ui.root.closest("[data-proto]")?.dataset.proto;
-          const intro = f < 2 ? window.f9Story(id, f) : "";
+          const approved = ui.root?.closest(".st-approved-b");
+          const id = ui.root?.closest("[data-proto]")?.dataset.proto;
+          const intro = id && f < 2 ? window.f9Story(id, f) : "";
           ui.set("stage", intro + panels(cfg.trees, fr.panels, {icons: !!approved}));
           ui.set("body", fr.body || "");
           ui.ends(f, n);

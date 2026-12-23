@@ -13,12 +13,7 @@ s8b_css <- tags$style(HTML("
     color: var(--upwr-accent); background: var(--upwr-surface); cursor: grab; touch-action: none; user-select: none; }
   .s8b-chip:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 2px; }
   .s8b-chip.is-off { opacity: .45; cursor: not-allowed; }
-  .s8b-btn { font: inherit; font-size: .92rem; padding: .36rem .8rem; border-radius: 6px; cursor: pointer;
-    border: 1.4px solid var(--upwr-rule); background: var(--upwr-surface); color: var(--upwr-ink); }
-  .s8b-btn:hover:not(:disabled) { border-color: var(--upwr-ink-soft); }
-  .s8b-btn:disabled { opacity: .45; cursor: not-allowed; }
-  .s8b-btn-danger { color: var(--upwr-accent); border-color: var(--upwr-accent); }
-  .s8b-stage { overflow-x: auto; padding: .4rem 0 .2rem; border-top: 1px solid var(--upwr-rule); border-bottom: 1px solid var(--upwr-rule); }
+  .s8b-stage { overflow-x: auto; padding: .4rem 0 .2rem; }
   .s8b-svg { user-select: none; }
   .s8b-blk { cursor: grab; touch-action: none; }
   .s8b-blk:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 2px; }
@@ -60,7 +55,7 @@ s8b_css <- tags$style(HTML("
   .s8b-more { color: var(--upwr-ink-subtle); font-size: .9rem; }
 "))
 
-s8b_preset <- function(act, label) tags$button(type = "button", class = "s8b-btn", `data-s8b-act` = act, label)
+s8b_preset <- function(act, label) tags$button(type = "button", class = "lc-action is-outline", `data-s8b-act` = act, label)
 
 s8p_27_ui <- s8p_panel("P27", "piaskownica", "Zbuduj własny schemat blokowy", s8p_css, s8b_css,
   tags$div(class = "s8b", `data-s8b` = "1",

@@ -19,7 +19,6 @@ d5p_mix_css <- tags$style(HTML("
   .lc-mix .lc-area-canvas > .lc-chart-zoom { position: absolute; top: 0; left: 0; z-index: 1; }
   .lc-mix[data-lc-chart-large='true'] .lc-area-canvas { aspect-ratio: 1.65 / 1; }
   .lc-mix .lc-chart-handle { cursor: ew-resize; }
-  .lc-mix .lc-seg > * { padding: 0 .65em; }
   @media (max-width: 640px) {
     .lc-mix .lc-area-canvas { aspect-ratio: 1.05 / 1; }
     .lc-mix[data-lc-chart-large='true'] .lc-area-canvas { aspect-ratio: 1 / 1; }

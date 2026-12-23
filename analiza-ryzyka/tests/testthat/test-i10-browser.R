@@ -14,7 +14,7 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
       protos = xml2::xml_attr(xml2::xml_find_all(doc, "//div[@data-proto]"), "data-proto"),
       pending = grepl("w budowie", html, fixed = TRUE),
       scenes = xml2::xml_attr(scenes, "data-scene"),
-      configs = lapply(xml2::xml_attr(scenes, "data-config"), jsonlite::fromJSON, simplifyVector = FALSE),
+      configs = lapply(xml2::xml_attr(scenes, "data-config"), function(x) if (is.na(x)) list() else jsonlite::fromJSON(x, simplifyVector = FALSE)),
       figs = xml2::xml_attr(xml2::xml_find_all(doc, "//div[contains(@class, 'lc-sf') and @data-fig]"), "data-fig"),
       ids = xml2::xml_attr(xml2::xml_find_all(doc, "//*[@id]"), "id"),
       head = paste(t$head, t$html),
@@ -24,15 +24,15 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
     )
   }, args = list(path = file.path(risk_root, "10-model-do-decyzji")), show = FALSE)
 
-  # P1 stoi dwa razy (przed głosowaniem i po nim), pozostałe po razie.
-  expected <- c("P1", "P1", "P2", "P3", "P4", "P5A", "P5B", "P6A", "P6B", "P7", "P8", "P9", "P10",
+  # P1 obejmuje głosowanie, P5B przejmuje kontrolki detektora.
+  expected <- c("P1", "P2", "P3", "P4", "P5A", "P5B", "P6A", "P6B", "P7", "P8", "P9", "P10",
     "P11A", "P11B", "P12", "P13A", "P13B", "P14", "P15", "P16", "P17", "P18A", "P18B")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
 
-  # Sceny: kadry (P1 ×2, P2, P4, P5A, P9, P11B, P12, P18A) i interaktywne.
+  # Sceny: kadry (P2, P4, P5A, P9, P11B, P12, P18A) i interaktywne.
   testthat::expect_equal(sort(res$scenes),
-    sort(c(rep("kadry", 9), "rok", "detektor", "uklad", "drzewo", "drzewo")))
+    sort(c(rep("kadry", 7), "desk", "rok", "detektor", "uklad", "drzewo", "drzewo")))
   for (cfg in res$configs[res$scenes == "kadry"]) {
     testthat::expect_gte(length(cfg$frames), 2L)
     for (fr in cfg$frames) testthat::expect_true(grepl("^<svg", fr$svg))
@@ -45,9 +45,10 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
   }
   testthat::expect_setequal(res$figs, c("i10_modele", "i10_zero", "i10_zero_n", "i10_odnowa",
     "i10_opcje", "i10_scen", "i10_odwrocenie", "i10_kryterium",
-    # Osiem głównych rycin wykładu (dawniej wykresy i odczyty z serwera): modules/wykresy.js.
-    "i10m_alarm", "i10m_inspection", "i10m_life", "i10m_system", "i10m_fta", "i10m_interventions",
+    # Siedem głównych rycin wykładu (dawniej wykresy i odczyty z serwera): modules/wykresy.js.
+    "i10m_inspection", "i10m_life", "i10m_system", "i10m_fta", "i10m_interventions",
     "i10m_scenarios", "i10m_memo"))
+  testthat::expect_true(all(c("i10_init","i10_sens","i10_fpr") %in% res$ids))
   testthat::expect_equal(anyDuplicated(res$ids), 0L)
 
   # Liczby sceny P1 i stan bazowy zgadzają się z tekstem wykładu.

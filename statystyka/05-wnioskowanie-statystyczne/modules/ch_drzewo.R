@@ -48,8 +48,8 @@ ch_drzewo_ui <- list(
       full_width = TRUE,
       div(id = "drzewo-fullscreen-wrap", class = "drzewo-wrap",
         div(class = "drzewo-toolbar",
-          actionButton("drzewo_fullscreen", HTML("&#x26F6; Pełny ekran"),
-            class = "lc-btn-secondary-outline lc-btn-sm",
+          tags$button(id = "drzewo_fullscreen", type = "button", HTML("&#x26F6; Pełny ekran"),
+            class = "lc-action is-outline",
             onclick = paste0(
               "var el = document.getElementById('drzewo-fullscreen-wrap');",
               "if (document.fullscreenElement) { document.exitFullscreen(); }",

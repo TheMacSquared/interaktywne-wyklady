@@ -66,6 +66,8 @@ lc_apply_ggplot_defaults()
 
 .chapters <- alarm_chapters
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id = "alarm-i-prawda",
   lecture_num = "03",
@@ -75,6 +77,7 @@ ui <- lecture_page(
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer = alarm_drawer,
   header_extras = tagList(
+    prototype_assets("R03", shared_root),
     # Detektor (tablica 2×2, drzewo, dwa alarmy, próg, Serpuchów) liczy przeglądarka;
     # ryciny lcSF rysuje ECharts. Działa też offline.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
@@ -205,8 +208,6 @@ ui <- lecture_page(
       .lc-sp-cloud { fill: #dfe6e3; fill-opacity: .85; }
       .lc-sp-ray { stroke: #e8c25a; stroke-width: 1.2; stroke-dasharray: 3 4; }
       .lc-sp-count { font: 600 15px var(--upwr-mono); fill: var(--upwr-ink); }
-      .lc-sp-face { fill: color-mix(in srgb, var(--upwr-cat-bursztyn) 25%, var(--upwr-surface)); stroke: var(--upwr-ink-soft); stroke-width: 1.5; }
-      .lc-sp-body { fill: var(--upwr-secondary); }
       .lc-sp-who { font: 13px var(--upwr-sans); fill: var(--upwr-ink-soft); }
       .lc-sp-card { opacity: 0; transition: opacity .5s ease; }
       .lc-sp-card.is-on { opacity: 1; }
@@ -219,7 +220,6 @@ ui <- lecture_page(
       .lc-sp-card.is-decyzja text { fill: #ffffff; }
       .lc-sp-caption { min-height: 3em; margin: .5em 0 .3em; color: var(--upwr-ink-soft); }
       .lc-sp-nav { display: flex; justify-content: space-between; }
-      .lc-sp-nav .lc-action[disabled] { opacity: .35; cursor: default; }
       .a3-tree-svg { display: block; width: 100%; max-width: 760px; height: auto; margin: .2em auto .4em; }
       .a3-tree-svg text { font-family: var(--upwr-sans); fill: var(--upwr-ink); }
       .a3-tree-svg .a3-tree-p { font: 13px var(--upwr-mono); fill: var(--upwr-ink-soft); }

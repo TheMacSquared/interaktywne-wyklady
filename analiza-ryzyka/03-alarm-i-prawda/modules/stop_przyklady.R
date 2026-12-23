@@ -49,7 +49,6 @@ a3_examples_summary <- list(
 
 a3_stop_examples_css <- "
 .lc-ex-top { display: flex; flex-wrap: wrap; gap: .5em; margin: .1em 0 .7em; }
-.lc-ex .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
 .lc-ex-text { font-size: 1.05em; color: var(--upwr-ink-soft); min-height: 3em; margin: 0 0 .6em; max-width: 52em; }
 .lc-ex-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6em; margin: 0 0 .7em; }
 .lc-ex-tile { border: 1px solid var(--upwr-rule); border-radius: 8px; padding: .45em .7em .5em; background: var(--upwr-surface); }

@@ -118,7 +118,6 @@ i10p_css <- tags$style(HTML("
   .i10p-caption { min-height: 3em; margin: .4em 0; }
   .i10p-read { font-family: var(--upwr-mono); font-weight: 600; margin: .2em 0 .6em; }
   .i10p-nav { display: flex; gap: .6em; flex-wrap: wrap; align-items: center; }
-  .i10p-nav .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
   .i10p-slider { min-width: min(100%, 14em); flex: 1 1 14em; }
   .i10p-slider input[type='range'] { width: 100%; accent-color: var(--upwr-accent); cursor: pointer; }
   .i10p-slider output { display: inline !important; font-family: var(--upwr-mono); color: var(--upwr-ink); }
@@ -188,8 +187,8 @@ i10p_slider <- function(id, label, min, max, value, step, suffix = NULL) {
 }
 
 # Kontener sceny: ... to treść w kolejności (sloty i10p_out() i zwykłe tagi).
-i10p_scene_ui <- function(num, kind, title, scene, config, ..., width_mode = "wide") {
-  i10p_panel(num, kind, title, width_mode = width_mode, i10p_css,
+i10p_scene_ui <- function(num, kind, title, scene, config, ..., width_mode = "wide", proto = TRUE) {
+  i10p_panel(num, kind, title, width_mode = width_mode, proto = proto, i10p_css,
     tags$div(class = "i10p-scene", `data-scene` = scene,
       `data-config` = jsonlite::toJSON(config, auto_unbox = TRUE, digits = NA), ...))
 }
@@ -197,7 +196,7 @@ i10p_out <- function(name, ...) tags$div(`data-i10p-out` = name, ...)
 
 # Scena z kadrami policzonymi w R. frames: lista list(name, text, read); svg(i)
 # zwraca rysunek kadru i (i10p_svg).
-i10p_frames_ui <- function(num, kind, title, frames, svg, body = i10p_frame_body, width_mode = "wide") {
+i10p_frames_ui <- function(num, kind, title, frames, svg, body = i10p_frame_body, width_mode = "wide", proto = TRUE) {
   cfg <- list(frames = lapply(seq_along(frames), function(i) list(
     name = frames[[i]]$name,
     svg = as.character(svg(i)),
@@ -205,7 +204,7 @@ i10p_frames_ui <- function(num, kind, title, frames, svg, body = i10p_frame_body
   )))
   i10p_scene_ui(num, kind, title, "kadry", cfg,
     i10p_out("head"), i10p_out("stage"), i10p_out("body"),
-    tags$div(class = "i10p-nav", i10p_prev_next()), width_mode = width_mode)
+    tags$div(class = "i10p-nav", i10p_prev_next()), width_mode = width_mode, proto = proto)
 }
 
 # Treść kadru: opis i (gdy jest) odczyt.

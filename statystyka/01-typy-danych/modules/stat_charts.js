@@ -888,8 +888,16 @@
       prepare: function (state, v) { if (state.pal !== v) { state.random = null; state.pal = v; } },
       act: function (state) { state.random = shuffle(this.SAFE).slice(0, 4); },
       noteKey: function (vals, state) { return state.random ? "random" : vals.ch2_color_palette; },
+      update: function (root, state) {
+        var panel = root.closest(".lc-figure-panel");
+        if (!panel || !state.paint) return;
+        panel.querySelectorAll(".st-art [data-paint]").forEach(function (dot, i) {
+          dot.setAttribute("fill", state.paint[i]);
+        });
+      },
       draw: function (v, P, k, state) {
         var pal = this.palette(v, P, state.random);
+        state.paint = pal.cat;
         if (k === 0) {
           var lv = U.surveyMeta("kierunek").levels, n = U.counts(U.survey("kierunek"), lv);
           var rows = catRows(n, 0.7), top = Math.max.apply(null, n) * 1.15;

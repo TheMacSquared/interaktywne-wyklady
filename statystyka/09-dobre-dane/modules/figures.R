@@ -110,7 +110,7 @@ s08_tab4_quiz <- function() {
     `data-config` = as.character(jsonlite::toJSON(list(results = stats::setNames(
       lapply(choices, function(o) result(o$value)), vapply(choices, `[[`, "", "value"))), auto_unbox = TRUE)),
     tags$div(class = "quiz-tiles quiz-cols-4", `data-role` = "tiles",
-      lapply(choices, function(opt) tags$button(type = "button", class = "btn btn-default quiz-tile",
+      lapply(choices, function(opt) tags$button(type = "button", class = "quiz-tile",
         `data-stat-act` = paste0("ans:", opt$value),
         tags$div(class = "tile-letter", opt$letter), tags$div(class = "tile-text", opt$text)))),
     tags$div(`data-role` = "result"))

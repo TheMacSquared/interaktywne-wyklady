@@ -9,7 +9,6 @@
 // rozdziałach; settings() czyta je z całego dokumentu, a zmiana dowolnego z nich
 // odświeża wszystkie ryciny (zdarzenie lc:sf-redraw).
 //
-//   i10m_alarm          — Karta 1: P(I | alarm) i P(D | I) (same odczyty)
 //   i10m_inspection     — Karta 2: partia zaworów (same odczyty)
 //   i10m_life           — Karta 3: oba modele czasu życia wentylatora
 //   i10m_system         — Redukcja: elementy systemu w tym samym okresie pracy (same odczyty)
@@ -105,14 +104,6 @@
   function byId(options, id) { return options.filter(function (o) { return o.id === id; })[0]; }
   function ids(options) { return options.map(function (o) { return o.id; }); }
 
-  figures.i10m_alarm = {
-    update: function (el) {
-      var s = settings();
-      S.setValue(el, "alarm_post", R.fmtP(bayes(s.init, s.sens, Number(el.querySelector("#i10_fpr").value))));
-      S.setValue(el, "alarm_miss", R.fmtP(1 - s.sens));
-    }
-  };
-
   figures.i10m_inspection = {
     update: function (el) {
       var n = Number(el.querySelector("#i10_n").value), p = Number(el.querySelector("#i10_p").value);
@@ -128,6 +119,7 @@
     draw: function (v, P) {
       var s = settings(), other = s.model === "exp" ? "weibull" : "exp";
       return { x: [0, 3000], y: [0, 1], xTicks: [0, 500, 1000, 1500, 2000, 2500, 3000],
+        handles: [{id:"i10_time",x:s.time,y:lifeCurve(s.model,s.time)}],
         layers: [{ type: "line", data: R.curve(function (t) { return lifeCurve(other, t); }, 0, 3000, 400), color: P.ref, width: 1.8, dash: DASH },
                  { type: "line", data: R.curve(function (t) { return lifeCurve(s.model, t); }, 0, 3000, 400), color: P.accent, width: 2.2 },
                  { type: "vline", x: s.time, color: P.ref, width: 1.4, dash: DASH },

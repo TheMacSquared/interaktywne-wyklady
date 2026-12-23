@@ -420,7 +420,66 @@
   }
 
   // Figura: funkcja draw(v, P, k) albo obiekt {init, prepare, act, draw, update}.
+  // Współrzędne w jednostkach modelu. Ruch o jedną jednostkę osi
+  // zmienia parametr o factor (np. nachylenie mierzone przy X = 10).
+  function parameterHandles(root, canvas, chart, redraw) {
+    const layer=C.handleLayer(root), handles=new Map();
+    let drag=null;
+    function create(point) {
+      const input=root.querySelector('#'+point.id), vertical=point.axis==='y';
+      const name=window.lcSliders.labelOf(input);
+      const handle=layer.add(canvas,{
+        label:name,orientation:vertical?'vertical':'horizontal',
+        hint:'Przeciągnij '+(vertical?'w pionie':'w poziomie')+' lub użyj strzałek.',
+        onKey(e) {
+          const step=Number(input.step||1);
+          const n=C.keyValue(e,+input.value,+input.min,+input.max,step,10*step);
+          if(n===null)return false;
+          window.lcSliders.change(input,n);
+          return true;
+        },
+        onPointerDown(e) {
+          if(e.button||drag||input.disabled)return;
+          const index=vertical?1:0;
+          const origin=chart.convertFromPixel({gridIndex:0},[0,0]);
+          const unit=chart.convertFromPixel({gridIndex:0},[1,1]);
+          drag={id:e.pointerId,start:vertical?e.clientY:e.clientX,value:+input.value,
+            scale:(unit[index]-origin[index])*(point.factor||1)};
+          handle.element.setPointerCapture(e.pointerId);
+          e.preventDefault();
+        }
+      });
+      const el=handle.element;
+      el.classList.add('lc-param','has-dot');
+      el.title=name+' · przeciągnij '+(vertical?'w pionie':'w poziomie');
+      if(point.symbol){
+        el.dataset.symbol=point.symbol;
+        el.appendChild(document.createElement('span')).textContent=point.symbol;
+      }
+      el.onpointermove=e=>{
+        if(!drag||drag.id!==e.pointerId||!el.hasPointerCapture(e.pointerId))return;
+        window.lcSliders.change(input,drag.value+((vertical?e.clientY:e.clientX)-drag.start)*drag.scale);
+      };
+      el.onlostpointercapture=e=>{if(drag&&drag.id===e.pointerId){drag=null;redraw();}};
+      return {handle,input};
+    }
+    return function(points) {
+      handles.forEach(({handle},id)=>{if(!points.some(p=>p.id===id))handle.element.hidden=true;});
+      points.forEach(point=>{
+        if(!handles.has(point.id))handles.set(point.id,create(point));
+        const {handle,input}=handles.get(point.id);
+        const xy=chart.convertToPixel({gridIndex:0},[point.x,point.y]);
+        handle.element.hidden=!xy||!xy.every(Number.isFinite)||input.disabled;
+        if(handle.element.hidden)return;
+        handle.position(xy[0],xy[1]);
+        handle.element.style.color=point.color||'var(--upwr-accent)';
+        handle.value(input.value,input.min,input.max,input.value.replace('.',','));
+      });
+    };
+  }
+
   function mount(root) {
+    const positionHandles=[];
     var def = FIGURES[root.dataset.fig], els = root.querySelectorAll(".lc-ec");
     // Bez wykresów montuje się tylko rycina z update(): same odczyty albo rysunek z R
     // z liczbami w elementach [data-v].
@@ -428,8 +487,23 @@
     var fig = typeof def === "function" ? { draw: def } : def, state = {};
     var ctls = root.querySelectorAll(".lc-sf-ctl"), ctl = ctls[0] || null;
     var legend = root.querySelector(".lc-sf-legend"), charts = [];
+    // F: dopasowanie przez zakresy już narysowanych słupków, także dla histogramów.
+    var linked = root.closest(".lc-linked[data-lc-values]"), bins = [], selectedBin = -1;
+    function binIndex(x) {
+      return bins.findIndex(function (r) { return x >= r[0] && x <= r[1]; });
+    }
+    function selectBin(index) {
+      selectedBin = index;
+      var keys = linked.dataset.lcValues.split(",").filter(function (x) {
+        return index >= 0 && binIndex(Number(x)) === index;
+      });
+      root.dispatchEvent(new CustomEvent("lc:link-select", { bubbles: true, detail: keys }));
+      draw();
+    }
     var cfg = root.getAttribute("data-config");
     state.config = cfg ? JSON.parse(cfg) : null;
+    // Wiersz można wybrać przed pierwszym rysowaniem wykresu poza ekranem.
+    if (linked && state.config && state.config.layers) bins = state.config.layers.filter(l => l.type === "bins").flatMap(l => l.data);
     if (fig.init) fig.init(state, root);
     function value(ctl) {
       if (!ctl) return null;
@@ -480,11 +554,23 @@
         var spec = fig.draw(v, P, k, state, vals, st), box = els[k].closest(".lc-sf-chart") || els[k].parentNode;
         if (box) box.hidden = !spec;
         if (!spec) return;
+        if (linked && k === 0) {
+          bins = spec.layers.filter(l => l.type === "bins").flatMap(l => l.data);
+          var r = bins[selectedBin];
+          if (r) spec = Object.assign({}, spec, { layers: spec.layers.concat([{
+            type: "rect", x0: r[0], x1: r[1], y0: 0, y1: r[2], z: 8,
+            stroke: P.ink, lineWidth: 3
+          }]) });
+        }
         chart.setOption(option(spec, P, fs, els[k].clientWidth || 640), true);
+        if (spec.handles && !positionHandles[k])
+          positionHandles[k]=parameterHandles(root,els[k],chart,draw);
+        if (positionHandles[k]) positionHandles[k](spec.handles||[]);
         els[k].setAttribute("aria-label", spec.aria);
         if (legend && (k === 0 || spec.legend)) legendItems(legend, spec.legend);
       });
       if (fig.update) fig.update(root, state, v);
+      root.querySelectorAll('input[type=range]').forEach(window.lcSliders.sync);
       if (stepOut) { stepOut.innerHTML = fig.text(state, v, vals, st); typeset(stepOut); }
       if (fig.table) {
         var tbl = root.querySelector('[data-role="table"]');
@@ -516,6 +602,17 @@
       var input = root.querySelector("#" + out.getAttribute("data-value"));
       if (input) C.listen(input, "input", function () { out.textContent = input.value; });
     });
+    if (linked && charts.length) {
+      C.listen(root, "lc:link-row", function (event) {
+        selectBin(event.detail === null ? -1 : binIndex(Number(event.detail)));
+      });
+      charts[0].getZr().on("click", function (event) {
+        var pt = [event.offsetX, event.offsetY];
+        if (!charts[0].containPixel({ gridIndex: 0 }, pt)) return;
+        var index = binIndex(charts[0].convertFromPixel({ gridIndex: 0 }, pt)[0]);
+        selectBin(index === selectedBin ? -1 : index);
+      });
+    }
     C.zoomControl(root);
     C.onTheme(root, draw);
     draw();

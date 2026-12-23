@@ -69,6 +69,8 @@ source(file.path(app_dir, "modules", "pojecia.R"),        local = TRUE)
   ch4_ui, ch5_ui
 )
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "regresja",
   lecture_num   = "07",
@@ -78,6 +80,7 @@ ui <- lecture_page(
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer        = regr_drawer,
   header_extras = tagList(
+    prototype_assets("07", shared_root),
     # Ryciny liczone w przeglądarce: silnik lcSF na ECharts, rozkłady, testy i ryciny wykładu.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),

@@ -1,5 +1,7 @@
 # Kontrakt Designu
 
+Dla punktów stop obowiązuje [wspólny standard A+B, F, klawiszy i kresek we wzorach](../../shared/DESIGN_CONTRACT.md#interfejs-punktów-stop-w-obu-kursach).
+
 Ten dokument opisuje docelowy system dla interaktywnych wykładów z analizy
 ryzyka. Jest adaptacją wspólnego kontraktu `shared/DESIGN_CONTRACT.md` sprzed
 scalenia rdzenia (listopad 2026) i nie został jeszcze z nim uzgodniony punkt po
@@ -76,7 +78,7 @@ Kanoniczne komponenty:
 | Wzór | `lc_formula_box()` |
 | Wzór z objaśnieniem części lub symboli | `risk_formula(notes = …, legend = …)` → `lc_formula_steps()` |
 | Wzór z adnotacjami | `risk_annotated_formula()` |
-| Metryki i statystyki | `lc_stat_grid()` + `lc_stat_box()` |
+| Metryki i statystyki | `lc_readouts()` + `lc_readout()` |
 | Dynamiczny feedback | `lc_status()` / `lc_caption()` wybrane przez `lc_variants()` albo wpisane przez rycinę lcSF |
 | Notka marginalna | `margin_callout()` albo `margin_note()` |
 | Notka z kodem | `margin_code_note()` |
@@ -138,8 +140,8 @@ W nowym kodzie nie dodajemy:
 - `bslib::page_*()`, `bs_theme()`, lokalnych motywów Bootswatch
 - klas strukturalnych `section-title`, `chapter-title`, `widget-block`, `narrative`
 - klas calloutów `callout-info`, `callout-warning`, `callout-success`, `callout-danger`
-- klas przycisków Bootstrap typu `btn-primary`, `btn-outline-*`, `btn-sm`, `btn-lg`; używaj `lc-btn-*`
-- klas tabel Bootstrap typu `table`, `table-bordered`, `table-striped`, `table-sm`; używaj `lc-table*`
+- klas przycisków Bootstrap typu `btn-primary`, `btn-outline-*`, `btn-sm`, `btn-lg`; używaj `lc_action()`
+- klas tabel Bootstrap typu `table`, `table-bordered`, `table-striped`, `table-sm`; używaj `lc_table()`
 - dawnych aliasów kolorów typu `col_primary`, `col_secondary`, `col_success`, `col_warning`, `col_dark`
 - dawnych hexów UI typu `#7f8c8d`, `#f8f9fa`, `#2c3e50`, `#3498db`; używaj `upwr_*` albo `var(--upwr-*)`
 - `theme_educational()` i `theme_minimal()` jako lokalnego standardu wizualizacji
@@ -155,13 +157,13 @@ Migracja dawnych fragmentów powinna iść wprost:
 | Blok narracji | `lc_p()` albo `lc_grid()` |
 | Panel z widgetem | `figure_panel()` |
 | Blok wzoru | `lc_formula_box()` |
-| Kafelki metryk | `lc_stat_grid()` + `lc_stat_box()` |
+| Kafelki metryk | `lc_readouts()` + `lc_readout()` |
 | Feedback po interakcji | `lc_status()` + `lc_verdict()`; jedno zdanie: `lc_caption()` |
 | Notka boczna | `margin_callout()` albo `margin_note()` |
-| Przycisk | klasy `lc-btn-primary`, `lc-btn-outline`, `lc-btn-ok`, `lc-btn-warning`, `lc-btn-danger`, `lc-btn-secondary-outline` |
-| Tabela HTML | klasy `lc-table`, `lc-table-bordered`, `lc-table-striped`, `lc-table-sm` |
+| Przycisk | `lc_action()` lub `button.lc-action` z wariantem `is-solid`, `is-outline` lub `is-ghost` |
+| Tabela HTML | `lc_table()` + `lc_col()` |
 | Pionowa grupa kontrolek | `lc_stack()` |
-| Krótki rząd kontrolek | `lc_inline_row()` albo `step-buttons` dla kroków |
+| Krótki rząd kontrolek | `lc_toolbar()`, a dla kroków `lc_step_widget()` |
 | Wyśrodkowany blok statusu | `lc_center()` |
 | Świadomy odstęp końcowy | `lc_spacer()` |
 
@@ -209,28 +211,25 @@ Style specyficzne dla jednego wykładu mogą trafić do `header_extras`, ale pow
 
 ## Kontrola
 
-Uruchom:
+Z katalogu głównego uruchom kontrolę obu kursów. Pierwszy skrypt szuka
+pozostałości starego formatowania w plikach R, CSS i JS, także w rdzeniu
+i kodzie prototypów. Pozostałe skrypty sprawdzają konwencje wykładów.
 
 ```sh
-Rscript analiza-ryzyka/scripts/check_design_contract.R
-```
-
-Na razie skrypt raportuje naruszenia informacyjnie. Tryb twardy:
-
-```sh
+Rscript scripts/check_widget_styles.R
+Rscript statystyka/scripts/check_design_contract.R --strict
 Rscript analiza-ryzyka/scripts/check_design_contract.R --strict
 ```
 
-Tryb `--strict` kończy się błędem, jeśli znajdzie zakazane wzorce.
+Przed usunięciem klasy sprawdź też stany generowane przez JS, warianty
+odsłaniane po kliknięciu oraz widok wąski i pełnoekranowy.
 
 ## Szerokość paneli i układ widgetów
 
-Nowe i przebudowywane panele wybierają `figure_panel(width_mode = ...)`:
-
-- `"compact"`: szerokość wynikająca z zawartości, do 680 px i dostępnego miejsca;
-  krótkie tabele i proste treści bez wykresów oraz procentowych siatek.
-- `"text"`: stabilna kolumna 680 px; opisowe lub dynamiczne tabele i pojedyncze wykresy.
-- `"wide"`: stabilna kolumna do 980 px; uzasadnione porównania i większe diagramy.
+W `figure_panel(width_mode = ...)` tryb `compact` dopasowuje szerokość
+do treści w granicach kolumny. Używamy go do krótkich tabel i prostych
+treści. Tryby `text` i `wide` zajmują dostępną szerokość kolumny.
+O podziale na kolumny wewnątrz ryciny decyduje jej rzeczywista szerokość.
 
 Istniejące wywołania bez `width_mode` zachowują dotychczasowe zachowanie.
 Nie łącz `width_mode` z `full_width` w jednym wywołaniu. Nie stosuj trybu
@@ -256,8 +255,7 @@ identyczna we wszystkich kursach; zmiany wprowadzamy równolegle.
 Style v2 obejmują każdy `figure_panel()`; nie ma osobnej flagi. Elementy
 sprzed v2 (`fluidRow`, `sliderInput()`, `lc_stat_box()`, stare tabele,
 wykresy o stałej wysokości) nadal działają i są migrowane widget po widgecie.
-Wygląd suwaka v2 dotyczy tylko `lc_slider()`; zwykły `sliderInput()` zachowuje
-dymek z wartością. W analizie ryzyka `risk_widget_panel()` składa pasek
+Suwaki obu kursów korzystają z `shared/lc_sliders.js` i wspólnego arkusza stylów. W analizie ryzyka `risk_widget_panel()` składa pasek
 z odczytami, wykres i podpis.
 
 ### Widgety
@@ -270,7 +268,7 @@ z odczytami, wykres i podpis.
 | Odpowiedzi-zdania (quiz, „Najpierw zdecyduj”) | `radioButtons()` / `checkboxGroupInput()` w `tags$div(class = "lc-choices", …)` |
 | Seria akcji (np. +1 · +10 · +100) | `lc_action_group()` |
 | Pojedyncza akcja | `lc_action(variant = "outline" / "solid" / "ghost")` |
-| Suwak z wartością w etykiecie | `lc_slider()` |
+| Suwak z edycją liczby nad torem | `lc_sf_slider()` lub `lc_slider()` |
 | Liczba w pasku zamiast pudełka | `lc_readouts()` + `lc_readout()` |
 | Jedno zdanie pod wykresem | `lc_caption(tone = "ok" / "info")` |
 | Wykres z wysokością z proporcji | `lc_sf_chart(k, ratio, max_height)` w rycinie lcSF, dwa obok siebie: `lc_plots()` |
@@ -302,7 +300,7 @@ Zasady:
    `ggtitle()`, tytuły `plot_annotation()`). Opis idzie do tytułu panelu,
    a wyniki liczbowe do `lc_readout()` albo `lc_caption()`.
    Symbole (x̄, p̂, μ₁, σ, β₀) w etykietach piszemy wprost w Unicode (zob. „Kroje”).
-6. Suwak bez podziałki i dymka; wartość w etykiecie, min i max pod torem.
+6. Suwak ma widoczny uchwyt i edytowalną wartość nad prawym końcem toru. Obowiązuje sekcja „Suwaki G i H” w `shared/DESIGN_CONTRACT.md`.
 7. Feedback pod wykresem to jedno zdanie `lc_caption()`, dłuższy wynik lub
    odpowiedź quizu `lc_status()`. `lc_feedback()` jest przestarzały.
 8. Wykres ma wysokość z proporcji (`lc_sf_chart()`), nie `height = "250px"`.
@@ -332,7 +330,7 @@ Zasady:
 
 1. Liczby: kropka dziesiętna i zwykły minus `-` (jak w R i jamovi), bez
    końcowych zer, mono z cyframi tabelarycznymi.
-2. Kolumny z liczbami są wyśrodkowane. `lc_num()` dopełnia brakujące cyfry
+2. Kolumny z liczbami wyrównujemy do prawej. `lc_num()` dopełnia brakujące cyfry
    niewidocznymi zerami (z lewej do najdłuższej części całkowitej w kolumnie,
    z prawej do liczby miejsc po kropce), więc kropki i jedności stoją w jednej
    linii. Tekst i nagłówki wierszy są wyrównane do lewej.
@@ -402,7 +400,7 @@ Zasady:
    osobnej ramki pod widgetem. Kolor niesie tylko werdykt
    (`lc_verdict(type = "ok" | "warning" | "danger")`), nie tło.
 5. Kroki demonstracji: `lc_step_widget()` (pasek z nazwami) albo
-   `lc_step_nav()` (kropki); zob. „Widgety krokowe”. Opcje dodatkowe obok
+   `lc_step_nav()` (kreski); zob. „Widgety krokowe”. Opcje dodatkowe obok
    kroków: `lc_chips()`.
 6. Bez emoji w tytułach, listach, trackerze i statusach. Kod przykładu (A1, B2)
    trafia do plakietki panelu albo do `lc_index()`.
@@ -442,7 +440,7 @@ Dwa wzorce, wybierane per widget:
   Rysunek i opis kroku: rycina lcSF (`fig.text`, pole `<id>_text`) albo `texts = `;
   kontrolka aktywna od kroku k w
   `lc_step_from(k, ...)` (wcześniej wyszarzona).
-- `lc_step_nav()` + `lc_step_text()` — kropki i „Dalej”, gdy liczy się
+- `lc_step_nav()` + `lc_step_text()` — kreski i „Dalej”, gdy liczy się
   miejsce (np. krótka sekwencja tabeli).
 
 Zasady wspólne: kroki od 1 (bez pustego kroku startowego, chyba że widget

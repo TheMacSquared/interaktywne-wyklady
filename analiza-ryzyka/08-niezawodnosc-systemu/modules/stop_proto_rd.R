@@ -207,20 +207,7 @@ s8p15_fans <- round(s8p15_n * (1 - s8p_q) * (1 - s8p_r_ab))   # 4 okresy pracy (
 s8p15_grid <- function(y, counts, label) paste0(
   s8p_text(25, y - 8, label, 13, "s8p-subtle"),
   s8p_cells(counts, 100, 25, y, size = 6, gap = 1.5))
-# Hala: rozdzielnica i dwa wentylatory na jej kablach.
-s8p15_hall <- function(up) {
-  col <- if (up) "var(--upwr-ink-soft)" else "var(--upwr-accent)"
-  paste0(
-    '<rect class="s8p-sunken" x="120" y="14" width="560" height="190" rx="8"/>',
-    s8p_text(136, 38, "Hala dojrzewalni", 13, "s8p-subtle"),
-    sprintf('<path d="M250,110 H360 M360,70 V150 M360,70 H470 M360,150 H470" fill="none" stroke="%s" stroke-width="3"/>', col),
-    sprintf('<rect x="170" y="70" width="80" height="80" rx="6" fill="%s" stroke="%s" stroke-width="2.4"/>',
-      if (up) "var(--upwr-surface)" else "color-mix(in srgb, var(--upwr-accent) 16%, var(--upwr-surface))", col),
-    sprintf('<path d="M214,84 l-16,26 h13 l-8,24 l23,-32 h-13 l8,-18 z" fill="%s"/>', col),
-    s8p_text(210, 172, if (up) "rozdzielnica" else "rozdzielnica pada", 14, if (!up) "s8p-bad", "middle", 600),
-    s8p_fan(500, 70, 26, up), s8p_text(540, 75, if (up) "wentylator A" else "A stoi", 14, if (!up) "s8p-bad", weight = 600),
-    s8p_fan(500, 150, 26, up), s8p_text(540, 155, if (up) "wentylator B" else "B stoi", 14, if (!up) "s8p-bad", weight = 600))
-}
+# Dwa stany tej samej hali rysuje sceny.js, zachowując położenie wirników.
 s8p15_frames <- list(
   list(name = "Obietnica", text = "Schemat dwóch wentylatorów obiecuje R = 0.996. Na tysiąc okresów pracy zawodzą cztery: te, w których stają oba naraz.",
     read = sprintf("nieudane: %d na 1000", s8p15_fans0)),
@@ -235,10 +222,15 @@ s8p15_svg <- function(step) {
     s8p_svg(800, 280, "Schemat równoległy dwóch wentylatorów i tysiąc okresów pracy, z których cztery są nieudane.",
       s8p_rbd_center(400, 84, stages = list(c(1, 2)), labels = lab, sub = sub, bw = 132),
       s8p15_grid(196, c("s8p-cell-bad" = s8p15_fans0, "s8p-cell-ok" = s8p15_n - s8p15_fans0), "tysiąc okresów pracy; burgund: stają oba wentylatory")),
-    s8p_svg(800, 218, "Hala: rozdzielnica zasila kablami oba wentylatory.", s8p15_hall(TRUE)),
-    s8p_svg(800, 218, "Rozdzielnica pada, oba wentylatory stoją.", s8p15_hall(FALSE)),
+    "hall-on", "hall-off",
     s8p_svg(800, 280, "Schemat z blokiem rozdzielnicy w szeregu przed wentylatorami i tysiąc okresów pracy, z których czternaście jest nieudanych.",
       s8p_rbd_center(400, 84, stages = list(3, c(1, 2)), labels = lab, sub = sub, mark = 3, bw = 132),
+      '<g transform="translate(256 5)" stroke="#243d50" stroke-width="2" stroke-linejoin="round">
+        <rect width="34" height="41" rx="3" fill="#a2c6cd"/>
+        <path fill="#fff9df" d="M4 4H30V37H4Z"/>
+        <path fill="#ffbc46" d="M17 7L6 27H28Z"/>
+        <path fill="#243d50" stroke="none" d="M17 12L13 20H17L15 25L22 17H18L20 12Z"/>
+        <path d="M12 32H22"/></g>',
       s8p15_grid(196, c("s8p-cell-alt" = s8p15_pow, "s8p-cell-bad" = s8p15_fans, "s8p-cell-ok" = s8p15_n - s8p15_pow - s8p15_fans),
         "tysiąc okresów pracy; złote: pada rozdzielnica; burgund: stają oba wentylatory"))
   )

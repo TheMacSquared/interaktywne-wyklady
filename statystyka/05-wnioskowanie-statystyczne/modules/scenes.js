@@ -89,12 +89,6 @@
     svg("rect", { x: x - 7 * s, y: y - 10.5 * s, width: 14 * s, height: 4 * s, rx: 1 * s, class: "lc-sc-lid" }, g);
   }
 
-  // Postać pracownika (jak person() w scenach 00/02, mniejsza).
-  function person(g, x, y, s) {
-    svg("circle", { cx: x, cy: y - 9 * s, r: 4 * s, class: "lc-sc-person" }, g);
-    svg("rect", { x: x - 5 * s, y: y - 4 * s, width: 10 * s, height: 13 * s, rx: 4 * s, class: "lc-sc-person" }, g);
-  }
-
   var KINDS = {};
 
   // =========================================================================
@@ -292,7 +286,7 @@
         transform: "rotate(-90 40 " + (YT + YB) / 2 + ")" }, g, "stres (pkt)");
       cfg.groups.forEach(function (name, j) {
         svg("text", { x: CX[j], y: YB + 20, "text-anchor": "middle", class: "lc-sc-sub" }, g, name);
-        pos[j].forEach(function (p) { person(g, p.x, p.y + 2, 1); });
+        pos[j].forEach(function (p) { lcStory.bust(g, p.x, p.y, .87, "#536e82", null); });
         var my = Y(cfg.means[j]);
         svg("line", { x1: CX[j] - 46, x2: CX[j] + 46, y1: my, y2: my, class: "lc-sc-gmean" }, g);
       });

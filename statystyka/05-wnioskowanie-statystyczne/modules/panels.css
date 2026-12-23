@@ -39,8 +39,6 @@
 .p5q-hyp-l { font: 700 22px var(--upwr-sans); color: var(--upwr-ink); display: grid; }
 .p5q-hyp-l small { font: 500 12px/1.25 var(--upwr-sans); color: var(--upwr-ink-subtle); }
 .p5q-words { margin: 0; font: 16px/1.7 var(--upwr-sans); color: var(--upwr-ink); }
-.p5q-sym { margin: .35em 0 0; font: 600 22px/1.5 var(--upwr-mono); color: var(--upwr-ink); display: flex; gap: .35em; flex-wrap: wrap; }
-.p5q-sym sub { font-size: .6em; }
 
 /* Kadry: element z klasą p5q-fK jest widoczny od kroku K. */
 [class*="p5q-f"] { transition: opacity .4s ease, transform .4s ease; }

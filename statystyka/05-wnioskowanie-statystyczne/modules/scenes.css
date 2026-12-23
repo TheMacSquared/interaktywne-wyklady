@@ -1,7 +1,4 @@
 .lc-sc-svg { display: block; width: 100%; height: auto; }
-.lc-sc-host .lc-toolbar { margin-bottom: .4em; }
-.lc-sc-host .lc-seg button[aria-pressed='true'],
-.lc-stepper .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
 .lc-sc-axis { stroke: var(--upwr-ink-subtle); }
 .lc-sc-grid { stroke: var(--upwr-rule-soft); }
 .lc-sc-tick { font: 12px var(--upwr-mono); fill: var(--upwr-ink-subtle); }
@@ -21,7 +18,6 @@
 .lc-sc-bar-w { fill: var(--upwr-cat-niebo); }
 
 /* stres: postacie, średnie grup, lampka, pary */
-.lc-sc-person { fill: var(--upwr-ink-subtle); opacity: .75; }
 .lc-sc-gmean { stroke: var(--upwr-ink); stroke-width: 3; stroke-linecap: round; }
 .lc-sc-halo { fill: var(--upwr-accent); opacity: .16; }
 .lc-sc-bulb { fill: var(--upwr-accent); stroke: var(--upwr-ink-soft); stroke-width: 1.2; }

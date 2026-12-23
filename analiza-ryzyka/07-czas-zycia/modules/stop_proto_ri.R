@@ -145,9 +145,62 @@ c7p18_mark <- function(k, x, y, late = FALSE, s = 7) {
     sprintf('<circle class="%s" cx="%.1f" cy="%.1f" r="%g"/>', cls, x, y, s + 0.5),
     sprintf('<path class="%s" d="M%.1f,%.1fl%g,%gh%gz"/>', cls, x, y - s - 1, s + 1, 2 * s + 1, -2 * (s + 1)))
 }
-c7p18_legend <- function(y) paste(vapply(1:3, function(k) paste0(
-  c7p18_mark(k, 90 + (k - 1) * 200, y, s = 6),
-  sprintf('<text x="%g" y="%g" font-size="13">%s</text>', 104 + (k - 1) * 200, y + 5, c7p18_names[k])), character(1)), collapse = "")
+# Te same trzy powiększenia wracają jako legenda nad liniami życia.
+c7p18_detail <- function(k, x, y, scale) {
+  body <- switch(k,
+    '<circle r="49" fill="#397878"/>
+     <path stroke="#eeb762" stroke-width="5" d="M-42-13h19l10 13M-32 31h13l16-18M37 24H21L9 12M33-29L13-9"/>
+     <circle r="23" fill="#98b1be"/><circle r="13" fill="#dbe8e8"/>
+     <path fill="#d7a260" d="M-8 0v-39H8V0Q1 9-8 0Z"/>
+     <path stroke-width="5" d="M-20 10l10-4 4 9 10-7 6 6 11-7"/>',
+    '<circle r="49" fill="#254766"/>
+     <path stroke="#94d6ef" stroke-width="4" d="M-40 5h12l5-18 7 31 7-14h14l8-18 9 25 6-10h13"/>
+     <path fill="#ffd45c" d="M4-39L-21 6H-5L-13 40 23-8H6L19-39Z"/>',
+    paste0('<circle r="49" fill="#9db4c5"/><circle r="40" fill="#40596b"/>',
+      paste(sprintf('<circle transform="rotate(%d)" cy="-30" r="9" fill="#e1edef"/>',seq(0,315,45)),collapse=""),
+      '<circle r="21" fill="#a5becc"/><circle r="12" fill="#254055"/>
+       <path fill="#ed9045" d="M17-35L25-26L22-19L33-14L27-29Z"/>
+       <path d="M30-36L26-30L36-27L32-20L43-18"/>'))
+  sprintf('<g transform="translate(%g %g) scale(%g)" stroke="#20394b" stroke-width="3" stroke-linejoin="round" fill="none">
+    <circle r="56" fill="#fff9e9"/>%s</g>',x,y,scale,body)
+}
+
+c7p18_studio <- paste0(
+  '<g stroke="#223c50" stroke-width="3" stroke-linejoin="round" fill="none">
+   <path fill="#dbe8e7" stroke="none" d="M0 0H860V208H0Z"/>',
+  paste(sprintf('<path stroke="#bed2d3" stroke-width="2" d="M%d 0v207"/>',seq(30,850,80)),collapse=""),
+  '<path fill="#a1bec3" stroke="none" d="M0 155H860V208H0Z"/>
+   <path fill="#fffae2" stroke="#99b2b8" d="M43 0H242L231 13H54ZM618 0H817L806 13H629Z"/>
+   <path stroke="#7ea2ae" stroke-width="21" d="M0 44H860M0 72H860"/>
+   <path stroke="#bdd5d8" stroke-width="5" d="M0 40H860M0 68H860"/>
+   <ellipse cx="432" cy="187" rx="172" ry="12" fill="#75989f" stroke="none"/>
+   <path fill="#45647b" d="M300 177V37L334 15H568V158L540 177Z"/>
+   <rect x="300" y="34" width="240" height="145" rx="6" fill="#91b7c3"/>
+   <path fill="#38536b" d="M312 179v8h41v-8ZM491 179v8h41v-8Z"/>
+   <rect x="311" y="50" width="69" height="105" rx="4" fill="#e2ece9"/>
+   <path fill="#437872" d="M320 58H371V112H320Z"/>
+   <path stroke="#ffcd69" d="M326 66h28v40M366 77h-15l-19 22"/>
+   <circle cx="343" cy="85" r="7" fill="#abbfca"/>
+   <path stroke="#b95239" stroke-width="5" d="M329 113v20h19v33H225Q215 166 215 155V130H0"/>
+   <path stroke-width="5" d="M360 112v43h17v11h37"/>
+   <g transform="translate(460 106)">
+   <circle r="68" fill="#e9f1e8"/><circle r="62" fill="#233e56"/>',
+  paste(sprintf('<path transform="rotate(%d)" fill="#87c7ce" d="M0 0C-55-27-33-58-6-58Q19-55 0 0Z"/>',seq(0,288,72)),collapse=""),
+  '<circle r="21" fill="#e7ac55"/><circle r="13" fill="#c6d9db"/><circle r="6" fill="#355266"/>
+   <path fill="#cadbe0" d="M0-10H75L91-3V6L75 10H0Q-10 0 0-10Z"/>
+   <path fill="#ecb05c" d="M41-19H61V19H41V10H50V-10H41Z"/>
+   </g>
+   <path d="M343 85H236L151 172M348 153L430 210M516 106H636L709 172" stroke="#fff9e6" stroke-width="7"/>
+   <path d="M343 85H236L151 172M348 153L430 210M516 106H636L709 172"/>
+   <g fill="#fff4cc"><circle cx="343" cy="85" r="5"/><circle cx="348" cy="153" r="5"/><circle cx="516" cy="106" r="5"/></g></g>')
+
+c7p18_legend <- function(intro) paste(vapply(1:3, function(k) {
+  x <- c(142,430,718)[k]
+  y <- if (intro) 298 else 34
+  paste0(c7p18_detail(k, if (intro) x else x-80, if (intro) 218 else 34, if (intro) 1 else .49),
+    c7p18_mark(k, x-44, y, s=7),
+    sprintf('<text x="%g" y="%g" font-size="18" font-weight="600">%s</text>', x-28, y+6, c7p18_names[k]))
+}, character(1)), collapse = "")
 
 c7p18_row <- function(i, y, colored = FALSE, label = NULL) {
   m <- c7p18_m[i, ]; life <- c7p18_life[i]; who <- c7p18_who[i]
@@ -165,20 +218,20 @@ if (is.na(c7p18_one)) c7p18_one <- which(c7p18_who == 2 & c7p18_m[, 3] < c7p18_t
 c7p18_svg <- function(step) {
   if (step == 1) {
     i <- c7p18_one
-    return(c7p_svg(860, 170, "Jeden wentylator z trzema zegarami na osi czasu; linia życia kończy się na pierwszym z nich.",
-      c7p18_legend(22), c7p18_row(i, 78),
-      sprintf('<text class="c7p-mono" x="%.1f" y="60" font-size="13" text-anchor="middle">awaria: %s</text>',
+    return(c7p_svg(860, 454, "Przekrój wentylatora z powiększeniem lutu, zasilania i łożyska. Jeden wentylator z trzema zegarami na osi czasu; linia życia kończy się na pierwszym z nich.",
+      c7p18_studio, c7p18_legend(TRUE), c7p18_row(i, 362),
+      sprintf('<text class="c7p-mono" x="%.1f" y="344" font-size="16" text-anchor="middle">awaria: %s</text>',
         max(c7p18_x(c7p18_life[i]), 150), c7p18_names[c7p18_who[i]]),
-      c7p_axis(c7p18_x, 118, seq(0, 5000, 1000), "czas pracy (h)")))
+      c7p_axis(c7p18_x, 402, seq(0, 5000, 1000), "czas pracy (h)")))
   }
   idx <- if (step == 3) order(c7p18_life) else seq_len(c7p18_n)
-  y <- 54 + (seq_len(c7p18_n) - 1) * 22
+  y <- 86 + (seq_len(c7p18_n) - 1) * 22
   aria <- c("", "Dwanaście wentylatorów, każdy z trzema zegarami; linia życia kończy się na pierwszym.",
     sprintf("Wentylatory uporządkowane według czasu życia: %d zepsuł lut, %d przepięcie, %d łożysko.",
       sum(c7p18_who == 1), sum(c7p18_who == 2), sum(c7p18_who == 3)))[step]
-  c7p_svg(860, 368, aria, c7p18_legend(22),
+  c7p_svg(860, 400, aria, c7p18_legend(FALSE),
     paste(vapply(seq_along(idx), function(r) c7p18_row(idx[r], y[r], colored = step == 3, label = r), character(1)), collapse = ""),
-    c7p_axis(c7p18_x, 322, seq(0, 5000, 1000), "czas pracy (h)"))
+    c7p_axis(c7p18_x, 354, seq(0, 5000, 1000), "czas pracy (h)"))
 }
 
 c7p18_frames <- list(

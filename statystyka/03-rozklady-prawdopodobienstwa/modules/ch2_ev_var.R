@@ -117,9 +117,9 @@ ch2_ev_var_ui <- list(
     # ========================================================================
     lc_h2("ch2-wariancja", "Wariancja — rozrzut wokół oczekiwania"),
 
-    lc_p("Zacznijmy od sytuacji, w której sama średnia nie wystarcza. Na egzamin
-      prowadzą dwie trasy: obwodnica, gdzie przejazd trwa prawie zawsze tyle samo,
-      i trasa przez centrum, średnio szybsza, ale nieprzewidywalna. Suwak ustawia,
+    lc_p("Dojazd na egzamin obiema trasami zajmuje średnio 25 minut.
+      Na obwodnicy czas przejazdu jest dość przewidywalny. W centrum raz trafiasz
+      na zieloną falę, a innym razem stoisz w korku. Ustaw suwakiem,
       ile czasu zostało do egzaminu."),
 
     # Ryc. 2.4: „Dwie trasy na egzamin”, wprowadzenie wariancji (stops_ch2.R)

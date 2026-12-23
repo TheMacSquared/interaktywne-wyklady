@@ -70,6 +70,8 @@ source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
 .chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui)
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "zwiazki-zmiennych",
   lecture_num   = "02",
@@ -82,7 +84,9 @@ ui <- lecture_page(
   # ECharts do wykresów rozrzutu (Ryc. 4.3, 4.4, 5.3, 5.4): scatter_charts.js;
   # tabela krzyżowa i pudełka w grupach (Ryc. 2.2, 3.2): survey_charts.js.
   header_extras = tagList(
+    prototype_assets("02", shared_root),
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
+    includeScript(file.path(project_root, "R", "story_art.js")),
     includeScript(file.path(app_dir, "modules", "scenes.js")),
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),
@@ -100,7 +104,6 @@ ui <- lecture_page(
       .lc-scat-canvas > .lc-ec { position: absolute; inset: 0; }
       .lc-outlier .lc-scat-canvas, .lc-simpson .lc-scat-canvas { aspect-ratio: 1.7 / 1; }
       @media (max-width: 640px) { .lc-scat-canvas, .lc-outlier .lc-scat-canvas, .lc-simpson .lc-scat-canvas { aspect-ratio: 1.15 / 1; } }
-      .lc-scat .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
       .lc-scat [hidden] { display: none !important; }
     "))
   )

@@ -56,9 +56,9 @@
 
     // Dyżurny z telefonem
     var duty = svg("g", { transform: "translate(587 40)" }, s);
-    svg("circle", { cx: 0, cy: -8, r: 12, class: "lc-sp-face" }, duty);
-    svg("path", { d: "M-20 30 q0 -24 20 -24 q20 0 20 24 z", class: "lc-sp-body" }, duty);
-    svg("rect", { x: 10, y: -16, width: 7, height: 15, rx: 2, class: "lc-tf-phone" }, duty);
+    svg("g", {fill:"none", stroke:"#243d50", "stroke-width":3, "stroke-linejoin":"round"}, duty)
+      .innerHTML = riskFactory().worker(0,-29,-0.39,"#397581","#ffbd51");
+    svg("rect", { x: -4, y: -21, width: 7, height: 15, rx: 2, class: "lc-tf-phone" }, duty);
 
     var els = {};
     cards.forEach(function (c, i) {

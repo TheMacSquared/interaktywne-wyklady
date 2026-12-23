@@ -60,6 +60,8 @@ lc_apply_ggplot_defaults()
 
 .chapters <- zycie_chapters
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id = "czas-zycia",
   lecture_num = "07",
@@ -72,6 +74,7 @@ ui <- lecture_page(
   # (modules/sceny.js, window.lcC7) i ryciny lcSF na ECharts; pliki
   # modules/proto_*.js rejestrują sceny i ryciny poszczególnych grup.
   header_extras = tagList(
+    prototype_assets("R07", shared_root),
     includeCSS(file.path(app_dir, "assets", "pilot.css")),
     includeScript(file.path(app_dir, "modules", "sceny.js")),
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),

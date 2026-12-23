@@ -100,8 +100,12 @@ check_page <- function(file) {
   note(isTRUE(fonts$sans) && isTRUE(fonts$mono) && fonts$loaded > 0 && !length(fonts$failed),
        sprintf("kroje IBM Plex wczytane z pliku (%d odmian w użyciu)", fonts$loaded))
 
-  sliders <- jsonlite::fromJSON(ev("JSON.stringify(Array.from(document.querySelectorAll('.js-range-slider')).map(
-    el => !!(window.jQuery && window.jQuery(el).data('ionRangeSlider'))))"))
+  sliders <- jsonlite::fromJSON(ev("JSON.stringify(Array.from(document.querySelectorAll('input[type=range]')).map(el => {
+    const box = el.closest('.lc-range-track');
+    const field = box && box.querySelector('.lc-range-value');
+    return !!field && !!box.querySelector('i') &&
+      Number(field.value.replace(',', '.').replace('−', '-')) === el.valueAsNumber;
+  }))"))
   if (length(sliders)) note(all(sliders), sprintf("suwaki uruchomione: %d z %d", sum(sliders), length(sliders)))
 
   quiz <- ev("(function(){ var btn = document.querySelector('[data-lc-quiz-check]'); if (!btn) return 'brak';

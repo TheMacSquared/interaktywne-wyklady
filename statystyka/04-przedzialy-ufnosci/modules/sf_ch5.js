@@ -47,6 +47,55 @@
   // ---- Ryc. 5.1: pracownia dokupuje ankiety --------------------------------------
   // Margines błędu proporcji przy p(1 − p) = 0.25, z* = 1.96.
   function pollMe(n) { return 1.96 * Math.sqrt(0.25 / n); }
+  function pollOffice(root, n) {
+    var panel = root.querySelector(".lc-poll-office");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.className = "lc-poll-office";
+      panel.setAttribute("aria-hidden", "true");
+      root.querySelector(".lc-sf-chart").before(panel);
+    }
+    if (panel.dataset.n === String(n)) return;
+    panel.dataset.n = n;
+    function interviewer(x, shirt, hair, skin, bun) {
+      return '<g transform="translate('+x+' 0)">'+
+        '<rect x="-33" y="51" width="32" height="45" rx="8" fill="#435c70"/>'+
+        (bun?'<circle cx="-19" cy="24" r="9" fill="'+hair+'"/>':'')+
+        '<path fill="'+skin+'" d="M-9 53V39Q-23 13 3 14Q14 15 14 29L19 35L14 36Q14 46 4 44V54Z"/>'+
+        '<path fill="'+hair+'" d="M-11 43Q-28 17 -8 11Q10 6 17 20L14 24L3 21L-2 32Z"/>'+
+        '<circle cx="9" cy="30" r="1.5"/><path d="M10 40H14M-5 35Q-5 44 8 42M-6 28Q-7 6 3 10" fill="none" stroke-width="2.8"/>'+
+        '<rect x="-13" y="25" width="11" height="15" rx="5" fill="#506a77"/>'+
+        '<path fill="'+shirt+'" d="M-22 87L-20 61Q-20 51 -9 48L1 56L6 49Q17 52 19 84Z"/>'+
+        '<path fill="'+skin+'" d="M13 73L25 71Q34 70 36 78H13Z"/><path fill="'+shirt+'" d="M-17 62Q-19 82 -10 82L18 79L17 70L-5 71L-5 62"/>'+
+        '<path fill="#405769" d="M31 38H79L72 69H24ZM46 69H52V79H62V82H36V79H46Z"/><path stroke="#b3d4d7" d="M35 43H72"/><circle cx="52" cy="55" r="3" fill="#e1cfad" stroke="none"/></g>';
+    }
+    // Wysokość stosu rośnie logarytmicznie, licznik podaje dokładne n.
+    var height = 8 + 62 * (1 - Math.pow(100/n, .45)), sheets = "";
+    for (var y=81; y>85-height; y-=4) {
+      sheets += '<path d="M302 '+y+'h80" stroke="#af9780" stroke-width="1"/>';
+    }
+    var mood = n < 300 ? 'M491 40Q497 46 503 40' : n < 800 ? 'M491 42H502' : 'M491 44Q496 38 502 44';
+    panel.innerHTML = '<svg viewBox="0 0 680 100" style="display:block;width:100%;margin:7px 0" stroke="#233d4d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+
+      '<g stroke="none"><path fill="#efe2c7" d="M0 0H680V100H0Z"/><path fill="#a3c4c6" d="M0 57H680V100H0Z"/>'+
+      '<path fill="#afd9e6" d="M9 5H395V63H9Z"/><circle fill="#ffdb85" cx="265" cy="26" r="16"/>'+
+      '<path fill="#71939e" d="M9 34H66V47H113V30H158V49H208V37H247V50H291V22H332V42H395V63H9Z"/>'+
+      '<path stroke="#fff9e6" stroke-width="4" d="M9 19H395M105 4V64M201 4V64M297 4V64M9 64H395"/>'+
+      '<path fill="#aa7752" d="M0 81H680V100H0Z"/><path fill="#e1b688" d="M0 81H680V91H0Z"/></g>'+
+      interviewer(46,"#b95d41","#613b31","#efb683",true)+interviewer(173,"#527c93","#293b49","#c68455",false)+
+      '<path fill="#fff9ec" d="M300 85v-'+height+'h84v'+height+'Z"/>'+sheets+
+      '<g transform="translate(0 '+(85-height)+')"><path fill="#fffef4" d="M300 0l11 -7h81l-8 7Z"/><path stroke="#829ba2" stroke-width="1" d="M316 -4h39M312 -2h44"/><path stroke="#852337" stroke-width="3" d="M370 -5v8"/></g>'+
+      '<circle cx="431" cy="26" r="18" fill="#fff9e6"/><path fill="none" d="M431 13V26L442 31"/>'+
+      '<path fill="#623e36" d="M480 65Q468 9 501 12Q527 12 524 65Z"/><circle fill="#623e36" cx="517" cy="14" r="10"/>'+
+      '<path fill="#e6a574" d="M491 54V45Q482 45 483 37L479 35L485 21L502 17L512 29L505 42V56Z"/>'+
+      '<path fill="#623e36" d="M482 26Q485 9 502 12L517 25L509 37L505 29L498 20Z"/>'+
+      '<path fill="none" d="M481 29H493V33Q487 39 482 33ZM493 30H497V33Q503 39 507 33V29H497M488 31v1M502 31v1'+mood+'"/>'+
+      '<path fill="#87354a" d="M469 83L473 63Q475 53 490 50L498 60L506 49Q522 50 525 66L531 84Z"/>'+
+      '<path fill="#fff9e6" d="M485 52L490 48L498 60L505 47L511 51L498 72Z"/>'+
+      '<g transform="translate(450 55) rotate(-13)"><rect width="22" height="32" rx="3" fill="#365568"/><path fill="#deeee2" d="M3 4H19V12H3Z"/><path stroke="#ffedc8" stroke-dasharray="1 5" d="M5 17H19M5 22H19M5 27H19"/></g>'+
+      '<path fill="#edb381" d="M480 69L469 64Q465 64 467 69L472 73L464 77Q464 83 481 80Z"/><path fill="#9d4253" d="M518 62L511 73L480 67L478 81Q526 95 529 79L524 63"/>'+
+      '<path fill="#986449" d="M544 11H665V85H544Z"/><path fill="#fffcef" d="M549 16H660V80H549Z"/><rect x="583" y="8" width="43" height="12" rx="3" fill="#637d89"/>'+
+      '<path stroke="#d7bb93" d="M557 44H652M557 71H652"/><g stroke="none" font-weight="700" text-anchor="middle"><text x="605" y="37" fill="#34495a" font-size="12" letter-spacing="1">KOSZT BADANIA</text><text x="605" y="63" font-size="16" fill="#781c35" data-v="poll_cost"></text></g></svg>';
+  }
   var POLL = {
     init: function (state) { state.ns = [100]; },
     act: function (state, a) {
@@ -86,6 +135,7 @@
     },
     update: function (root, state) {
       var n = state.ns[state.ns.length - 1];
+      pollOffice(root, n);
       S.setValue(root, "poll_n", C.fmt(n, 0, true));
       S.setValue(root, "poll_me", "± " + fmt(100 * pollMe(n), 1) + " pkt proc.");
       S.setValue(root, "poll_cost", C.fmt(20 * n, 0, true) + " zł");

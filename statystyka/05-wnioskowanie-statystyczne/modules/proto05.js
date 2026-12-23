@@ -138,9 +138,59 @@
       svg("circle", { cx: x, cy: 35, r: 3.6, class: "p5-det-led" }, g);
     }
 
+    // Dwa przykłady błędów. Suwak zmienia ich częstość, sytuacje pozostają te same.
+    function kitchen(fire) {
+      var scene = svg("svg", { viewBox: "0 0 310 141", "aria-hidden": "true", width: "100%" }, panels);
+      var art = svg("g", { stroke: "#213b4d", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round" }, scene);
+      art.insertAdjacentHTML("beforeend",
+        '<g stroke="none"><path fill="#f3e5cd" d="M0 0H310V112H0Z"/><path fill="#a5c9ca" d="M0 56H310V106H0Z"/>'+
+        '<path stroke="#deeee6" d="M0 76H310M0 96H310M25 56V98M65 56V98M105 56V98M145 56V98M185 56V98M225 56V98M265 56V98"/>'+
+        '<path fill="#75503f" d="M0 96H310V112H0Z"/><path fill="#c5906a" d="M0 100H310V112H0Z"/></g>'+
+        '<path fill="#bf8157" d="M0 6H103V56H0ZM245 6H310V56H245Z"/><path fill="#e1ae76" d="M5 11H47V51H5ZM54 11H98V51H54ZM250 11H304V51H250Z"/>'+
+        '<path stroke-width="3" d="M41 39V46M60 39V46M257 39V46"/><path stroke="#825843" stroke-width="7" d="M0 3H310"/>'+
+        '<path fill="#fef8e8" d="M117 7H165V14H117ZM121 14Q141 35 161 14Z"/><circle cx="141" cy="19" r="2.6" fill="'+(fire?'#687986':'#dc3023')+'"/>'+
+        '<path fill="#fffdf3" d="M183 9H233Q239 9 239 15V28Q239 34 233 34H183Q177 34 177 28V25L164 18L177 19V15Q177 9 183 9Z"/>'+
+        '<text x="208" y="26" text-anchor="middle" stroke="none" fill="#782335" font-size="14" font-weight="800">'+(fire?'…':'BIP! BIP!')+'</text>'+
+        '<path fill="#81472e" d="M43 81V66Q51 59 59 66V81ZM63 81V66Q71 59 79 66V81Z"/><rect x="34" y="74" width="56" height="22" rx="6" fill="#b94d39"/>'+
+        '<path stroke="#ffdda3" d="M42 78H81"/><circle cx="79" cy="87" r="4" fill="#ffefcb"/><path stroke-width="4" d="M90 84H96"/>'+
+        '<path fill="#fff7de" d="M270 79H291V96H270ZM291 82Q306 82 291 92"/>');
+      if (fire) {
+        art.insertAdjacentHTML("beforeend",'<path fill="#58606a" opacity=".8" stroke="none" d="M0 0H106Q124 15 96 23Q122 43 90 55L0 76Z"/>');
+        [[20,62,1.4],[55,47,1.9],[89,65,1.45],[39,78,1.1],[72,79,1.05]].forEach(function(p){
+          flame(svg("g",{transform:"translate("+p[0]+" "+p[1]+") scale("+p[2]+")"},scene),0,0);
+        });
+      } else {
+        art.insertAdjacentHTML("beforeend",'<path fill="none" stroke="#535463" stroke-width="4" opacity=".76" d="M51 58C31 42 79 42 53 24M72 58C55 44 96 39 76 25"/><path stroke="#bb392b" stroke-width="3" d="M112 20L103 27M122 28L117 38M154 28L159 38M140 31V41"/>');
+      }
+      art.insertAdjacentHTML("beforeend",
+        '<path fill="#5583a0" d="M171 112L175 92Q179 80 197 79H218Q242 81 246 112Z"/>'+
+        '<path fill="#f2b57d" d="M200 86V78Q187 80 187 68L182 65L188 58Q187 40 206 42Q232 43 218 70V84L208 94Z"/>'+
+        '<path fill="#463533" d="M189 54Q176 48 191 42Q195 31 208 38Q225 32 227 43Q242 48 219 74L215 62L210 65L206 51Z"/>'+
+        '<path fill="#fff7df" d="M196 78L208 93L200 99L189 82ZM208 93L219 78L226 82L216 99Z"/>'+
+        (fire?
+        '<circle cx="194" cy="59" r="2"/><ellipse cx="195" cy="71" rx="3" ry="4"/><path d="M190 54L196 52"/>'+
+        '<path fill="#f2b57d" d="M133 71L131 59L140 36Q144 32 145 38L142 51L149 54Q153 56 149 64L145 68L146 73Z"/>'+
+        '<path fill="#5583a0" d="M190 85Q184 82 175 87L151 95L148 68L129 70L133 102Q134 115 147 111L190 102"/><path fill="#344e68" d="M129 70L148 68L149 74L130 76Z"/>':
+        '<path fill="none" d="M192 57L198 61L192 62M191 72Q195 67 200 72"/>'+
+        '<path fill="#f2b57d" d="M183 80L177 66L179 54Q183 50 185 56L187 69L191 76Z"/>'+
+        '<path fill="#5583a0" d="M190 84L179 94L191 77L177 69L160 94Q152 110 169 111L189 105"/>'+
+        '<path fill="#f2b57d" d="M216 78L209 66L208 54Q209 50 212 54L215 61L215 49Q218 45 220 50L222 59L224 51Q228 50 228 55L227 68L230 74Z"/>'+
+        '<path fill="#6494ae" d="M232 91L226 99L214 77L231 70L245 94Q252 110 236 112H224L217 101"/><path fill="#344e68" d="M214 77L231 70L234 76L217 83Z"/>'));
+      svg("rect",{x:0,y:114,width:310,height:27,fill:"var(--upwr-surface-sunken)"},scene);
+      svg("rect",{x:0,y:114,width:6,height:27,fill:fire?"var(--upwr-single-alt)":"var(--upwr-accent)"},scene);
+      svg("text",{x:13,y:132,fill:"var(--upwr-ink)","font-size":14,"font-weight":600},scene,fire?"II · Przeoczony pożar":"I · Fałszywy alarm");
+      return svg("text",{x:301,y:133,"text-anchor":"end",fill:"var(--upwr-ink)","font-size":16,"font-weight":700},scene);
+    }
+    var panels = document.createElement("div");
+    panels.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;margin:6px 0";
+    api.stage.ownerSVGElement.before(panels);
+    var falseRate = kitchen(false), missedRate = kitchen(true);
+
     function render() {
       var g = api.stage; g.textContent = ""; api.low.textContent = "";
       var t = st.t, fa = 1 - pnorm((t - M0) / S0), miss = pnorm((t - M1) / S1);
+      falseRate.textContent = pct(fa);
+      missedRate.textContent = pct(miss);
       var tx = X(t);
       svg("rect", { x: tx, y: 46, width: PR - tx, height: PB - 46, class: "p5-zone-alarm" }, g);
       svg("path", { d: areaPath(X, Y, f0, t, HI), class: "p5-area-fa" }, g);

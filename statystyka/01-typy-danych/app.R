@@ -87,11 +87,9 @@ source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 app_extras <- tagList(
   # Sceny SVG (autobusy w rozdz. 4, Ryc. 4.1)
   tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
+  includeScript(file.path(project_root, "R", "story_art.js")),
   includeScript(file.path(app_dir, "modules", "scenes.js")),
   tags$style(HTML("
-    .lc-stepper-head .lc-toolbar:has([data-sc-act]) > .lc-grp { flex: 0 0 auto; }
-    .lc-stepper-head .lc-toolbar:has([data-sc-act]) .lc-seg { flex-wrap: nowrap; }
-    .lc-seg button[data-sc-opt][aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
   ")),
   # Szósta obserwacja we wzorach (rozdz. 3, Ryc. 3.5)
   tags$style(HTML("
@@ -141,9 +139,6 @@ app_extras <- tagList(
       .lc-kurt-tail { aspect-ratio: 2 / 1; }
     }
     .lc-salary .lc-tbl-block { margin-top: 1em; }
-    .lc-salary .lc-action:disabled, .lc-guess .lc-action:disabled { opacity: .35; }
-    .lc-pctl .lc-seg button[aria-pressed='true'], .lc-kurt .lc-seg button[aria-pressed='true'] {
-      background: var(--upwr-accent); color: var(--upwr-surface); }
   ")),
   includeScript(file.path(app_dir, "modules", "scenario_chart.js")),
   includeScript(file.path(app_dir, "modules", "six_obs.js")),
@@ -291,6 +286,8 @@ app_extras <- tagList(
 .chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui,
                   ch5_ui)
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "typy-danych",
   lecture_num   = "01",
@@ -299,5 +296,5 @@ ui <- lecture_page(
   chapters      = .chapters,
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer = typy_drawer,
-  header_extras = app_extras
+  header_extras = tagList(app_extras, prototype_assets("01", shared_root))
 )

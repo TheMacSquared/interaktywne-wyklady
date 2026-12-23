@@ -63,7 +63,6 @@ a3_total_cases <- lapply(a3_total_raw, function(s) {
 a3_stop_total_css <- "
 .lc-pc { container-type: inline-size; }
 .lc-pc-top { display: flex; flex-wrap: wrap; gap: .5em; margin: .1em 0 .7em; }
-.lc-pc .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
 .lc-pc-text { font-size: 1.05em; color: var(--upwr-ink-soft); min-height: 1.6em; margin: 0 0 .9em; max-width: 52em; }
 .lc-pc-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6em; justify-items: center; margin: .2em 0 .9em; transition: opacity .35s ease; }
 .lc-pc[data-swap='1'] .lc-pc-body { opacity: .15; transition: none; }

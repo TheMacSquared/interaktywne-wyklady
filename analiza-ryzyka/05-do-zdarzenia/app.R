@@ -62,6 +62,8 @@ lc_apply_ggplot_defaults()
 
 .chapters <- dozd_chapters
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id = "do-zdarzenia",
   lecture_num = "05",
@@ -75,6 +77,7 @@ ui <- lecture_page(
   # „Limit, średnia i rezerwa” (plan_chart.js) i P11 (mix_chart.js) też na ECharts;
   # plan_chart.js korzysta z rachunku w nb_chart.js, więc kolejność skryptów ma znaczenie.
   header_extras = tagList(
+    prototype_assets("R05", shared_root),
     # Zapisy matematyczne w zwykłym tekście (\\( … \\) w akapicie albo punkcie listy)
     # dostają jasne tło z ramką, jak w wykładzie 04. Wzory numerowane stoją w <div>.
     tags$style(HTML("

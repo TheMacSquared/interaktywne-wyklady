@@ -154,12 +154,26 @@ p4_proto_pallet_ui <- p4_scene_shell("paleta", "Schemat Bernoulliego: liczba wad
 
 # Ziarno 31: po 10 latach 22 kierowców z kolizją, zgodnie z modelem (22.1).
 # Pod sceną rachunek ryzyka skumulowanego jednego kierowcy, wzór (4.6).
-p4_drivers_first <- local({ set.seed(31); rgeom(100, 1e-4) + 1 })
+# Najpierw losujemy pierwsze kolizje całej setki, żeby zachować dotychczasowe
+# wyniki. Po każdej kolizji liczymy kolejne przejazdy do następnej.
+p4_drivers_history <- local({
+  set.seed(31)
+  wait <- function(n) rgeom(n, 1e-4) + 1
+  first <- wait(100)
+  lapply(first, function(trip) {
+    events <- list()
+    while (trip <= 2500) {
+      events[[length(events) + 1L]] <- trip
+      trip <- trip + wait(1)
+    }
+    events
+  })
+})
 
 p4_proto_drivers_ui <- p4_scene_shell("kierowcy", "Ryzyko skumulowane: 100 kierowców w hali",
   tagList(p4s_button("next", "Kolejny rok", variant = "solid"),
     p4s_button("reset", icon = "reset", variant = "ghost", aria_label = "Od początku")),
-  list(first = p4_drivers_first, captions = c(
+  list(history = p4_drivers_history, captions = c(
     "Sto kierowców wózków w hali Bananpolu. Każdy raz dziennie przejeżdża przez skrzyżowanie, na którym kolizja zdarza się raz na 10 000 przejazdów.",
     "Każdy przejazd jest prawie bezpieczny. Kolejny rok — kolejne 250 przejazdów na kierowcę.",
     "Po dziesięciu latach kolizję ma za sobą {k} kierowców na 100. Rzadko na przejazd nie znaczy rzadko w karierze.")),

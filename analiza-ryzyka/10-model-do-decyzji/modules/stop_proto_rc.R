@@ -125,7 +125,7 @@ i10p5a_svg <- function(step) {
     sprintf("Tabela z wierszem zapotrzebowań wyróżnionym: %s alarmów i %s przeoczeń z %s okresów pracy.",
       num(t$true_al), num(t$miss), num(t$need))
   )[step]
-  i10p_svg(800, 312, aria, paste(unlist(body), collapse = ""))
+  i10p_svg(750, 312, aria, paste(unlist(body), collapse = ""))
 }
 
 i10p5a_frames <- list(
@@ -147,19 +147,20 @@ i10p5a_frames <- list(
       i10p_num(i10p5_t$miss), i10p_num(i10p5_t$need), i10p_p(i10p5_dI)))
 )
 
-i10p_5a_ui <- i10p_frames_ui("P5A", "pojęcie (kadry)", "Detektor potrzeby chłodzenia: czułość a wartość predykcyjna",
-  i10p5a_frames, i10p5a_svg)
+i10p_5a_ui <- i10p_frames_ui("P5A", "pojęcie", "Detektor potrzeby chłodzenia: czułość a wartość predykcyjna",
+  i10p5a_frames, i10p5a_svg, proto = FALSE)
 
 # ============================================================================
 # P5B — PIASKOWNICA „CO ZMIENIA FPR, A CO CZUŁOŚĆ”
 # ============================================================================
 
 # Scena „detektor” w modules/proto_rc.js; parametry z i10p_cfg i populacji i10p5_n.
-i10p_5b_ui <- i10p_scene_ui("P5B", "piaskownica", "Co zmienia FPR, a co czułość", "detektor",
+i10p_5b_ui <- i10p_scene_ui("P5B", "piaskownica", "Co wpływa na wiarygodność alarmu i ryzyko przeoczenia?", "detektor", proto = FALSE,
   c(i10p_cfg, list(n = i10p5_n)),
-  tags$div(class = "i10p-nav",
-    i10p_slider("i10p5b_fpr", "FPR: P(alarm | brak I)", 0, 0.2, i10p_cfg$fpr, 0.005),
-    i10p_slider("i10p5b_sens", "Czułość: P(alarm | I)", 0.5, 1, i10p_cfg$sens, 0.01)),
+  tags$div(class = "i10p-nav detector-controls",
+    i10p_slider("i10_init", "Zapotrzebowanie P(I)", 0.001, 0.03, i10p_cfg$init, 0.001),
+    i10p_slider("i10_fpr", "FPR: P(alarm | brak I)", 0, 0.2, i10p_cfg$fpr, 0.005),
+    i10p_slider("i10_sens", "Czułość: P(alarm | I)", 0.5, 1, i10p_cfg$sens, 0.01)),
   i10p_out("stage"),
   i10p_out("read"),
   lc_caption("Do drzewa trafia tylko P(D | I). FPR zmienia zaufanie do alarmu i koszt zbędnych reakcji."))

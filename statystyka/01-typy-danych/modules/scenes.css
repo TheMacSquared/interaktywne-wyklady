@@ -12,7 +12,6 @@
 .lc-sc-log.is-x { fill: var(--upwr-ink); font-weight: 700; }
 .lc-sc-param { stroke: var(--upwr-ink); stroke-width: 2; stroke-dasharray: 5 4; }
 .lc-sc-param-t { font: 700 13px var(--upwr-mono); fill: var(--upwr-ink); }
-.lc-sc-person { fill: var(--upwr-ink-subtle); }
 .lc-sc-bubble { fill: var(--upwr-surface); stroke: var(--upwr-ink-subtle); stroke-width: 1.2; }
 .lc-sc-bubble-t { font: 13px var(--upwr-sans); fill: var(--upwr-ink-soft); }
 .lc-sc-bubble-t.is-late { fill: var(--upwr-accent); font-weight: 600; }
@@ -41,5 +40,4 @@
 .lc-sc-token.is-late { fill: var(--upwr-accent); opacity: .9; }
 .lc-sc-risk { fill: var(--upwr-accent-tint); opacity: .55; }
 .lc-sc-limit { stroke: var(--upwr-accent); stroke-width: 2; }
-.lc-sc-limit-t { font: 600 13px var(--upwr-sans); fill: var(--upwr-accent); }
 .lc-sc-n .lc-sc-row-t { font-size: 13px; }

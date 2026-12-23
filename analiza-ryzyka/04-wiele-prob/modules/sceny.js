@@ -209,17 +209,82 @@
 
   // --- (9) Hala, 100 kierowców -------------------------------------------------
 
-  function driversSvg(year, first) {
-    var nHit = 0;
-    var figs = first.map(function (f, i) {
-      var cx = 40 + (i % 20) * 36, cy = 40 + Math.floor(i / 20) * 56, hit = f <= 250 * year;
+  function crossing() {
+    const {room, repeat, worker, crate} = riskFactory();
+    const racks = repeat(2,539,()=>repeat(2,180,()=>`<g>
+      <path fill="#496179" d="M0 0H178V131H0Z"/>
+      ${repeat(2,0,i=>`<g transform="translate(9 ${15+i*58}) scale(.55)">${crate(0,0)+crate(149,0)}</g>`)}
+      <path fill="#ce6c38" d="M0 49H180V57H0ZM0 107H180V115H0Z"/>
+      <path fill="#7197a7" d="M0 0H9V131H0ZM171 0H180V131H171Z"/>
+    </g>`));
+    const wheel = '<circle r="23" fill="#263849"/><circle r="13" fill="#a9c5cb"/><circle r="5" fill="#557288"/>';
+    return svgWrap(900,242,"Skrzyżowanie alejek Bananpolu. Jeden wózek nadjeżdża z lewej, drugi wyjeżdża spomiędzy regałów.",
+      `<g fill="none" stroke="#20394b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      ${room}
+      <path fill="#b3c5bf" stroke="none" d="M0 116H900V242H0Z"/>
+      <path fill="#658593" d="M376 115V19H524V115Z"/>
+      ${repeat(6,0,i=>`<path stroke="#98b9be" d="M381 ${28+14*i}h138"/>`)}
+      ${racks}
+      <path stroke="#fff1b2" stroke-width="5" d="M0 145H346L357 133M542 133L554 145H900M0 223H285L272 242M628 242L615 223H900"/>
+      <path stroke="#fff9dc" stroke-width="3" stroke-dasharray="20 14" d="M0 184H320M579 184H900"/>
+      <path fill="#ffce41" d="M621 31L658 96H584Z"/><path stroke-width="10" d="M621 58V73M605 73H637M621 73V85"/>
+      <g transform="translate(450 22)">
+        <ellipse cy="111" rx="72" ry="9" stroke="none" fill="#829e9d"/>
+        <path fill="#263849" d="M-48 75H-27V110H-48ZM27 75H48V110H27Z"/>
+        <path fill="#a5d1d6" d="M-44 78L-38 4H38L44 78Z"/>
+        <path fill="#365777" d="M-28 71Q-26 42 0 42T28 71Z"/>
+        <path fill="#d58a57" d="M-16 25H16V34Q13 50 0 49Q-16 47-16 25Z"/>
+        <path fill="#ffbc41" d="M-19 25Q-17 8 0 8Q18 8 19 25Z"/>
+        <path d="M-22 25H22M-7 32h1M6 32h1M-4 40h8"/>
+        <circle cy="69" r="13"/><path fill="#eaa646" d="M-49 64H49V97H-49Z"/>
+        ${[-1,1].map(s=>`<g transform="scale(${s} 1)"><path fill="#365167" d="M26 2H34V102L42 116H33L26 104Z"/><circle fill="#fff7cd" cx="42" cy="74" r="5"/></g>`).join('')}
+        <path stroke-width="6" d="M-42 2H42M-31 86H31"/>
+      </g>
+      <g transform="translate(45 27)">
+        <ellipse cx="145" cy="180" rx="151" ry="12" stroke="none" fill="#829e9d"/>
+        <path fill="#83b9c9" d="M63 113V15H164L186 113Z"/>
+        <path fill="#263849" d="M78 52H88V98H126V116H78Z"/>
+        ${worker(110,27,.56,'#346581','#ffca55')}
+        <path stroke-width="6" d="M166 121L153 82M141 88L165 77"/>
+        <path fill="#eeb27c" d="M132 83L146 77Q153 73 156 82L155 88L138 94Z"/>
+        <path fill="#467ca0" d="M96 74Q83 75 91 91L104 106L144 94L139 79L112 86L104 76"/>
+        <path fill="#efac39" d="M8 152V95H89L111 117H197V157H8Z"/>
+        <path fill="#39556c" d="M56 96V9H171L196 117H185L162 20H67V96ZM202 0H214V155H322V161H202Z"/>
+        <path fill="#ec6b34" d="M80 9V0H96V9Z"/>
+        <path stroke-width="5" d="M23 109H58M23 120H58"/>
+        <g transform="translate(50 156)">${wheel}</g><g transform="translate(162 156)">${wheel}</g>
+        <g transform="translate(221 111) scale(.71)">${crate(0,0)}</g>
+      </g></g>`);
+  }
+
+  function driversSvg(year, events) {
+    let nHit = 0;
+    const figs = events.map((trips,i)=>{
+      const hit = trips.length > 0;
+      const years = trips.map(t=>Math.ceil(t/250));
+      const counts = [...new Set(years)].map(y=>{
+        const count = years.filter(v=>v===y).length;
+        return 'rok '+y+(count>1?' (×'+count+')':'');
+      });
+      const info = 'Kierowca nr '+(i+1)+' · '+(hit?counts.join(', '):'bez kolizji');
       if (hit) nHit++;
-      var cls = hit ? "p4s-bad" : "p4s-idle";
-      return '<circle class="' + cls + '" cx="' + g(cx) + '" cy="' + g(cy) + '" r="7"/><rect class="' + cls + '" x="' + g(cx - 8) + '" y="' + g(cy + 9) +
-        '" width="16" height="20" rx="5"/>' + (hit ? '<text class="p4s-mono" x="' + g(cx) + '" y="' + g(cy + 42) +
-        '" text-anchor="middle" font-size="10" fill="var(--upwr-accent)">r' + Math.ceil(f / 250) + "</text>" : "");
-    }).join("");
-    return svgWrap(760, 300, "Sto kierowców wózków po " + year + " latach; " + nHit + " miało co najmniej jedną kolizję.", figs);
+      const color = hit ? 'var(--upwr-accent)' : '#98aeb8';
+      const edge = hit ? 'var(--upwr-accent)' : '#577080';
+      return `<g class="p4s-driver" data-info="${info}" aria-label="${info}" ${hit?'tabindex="0"':''} transform="translate(${38+i%20*36} ${17+Math.floor(i/20)*52})">
+        <rect x="-17" y="-13" width="34" height="51" rx="4" fill="transparent"/>
+        <g class="${years.includes(year)?'p4s-new-hit':''}" stroke="${edge}" stroke-width="1.3" stroke-linejoin="round">
+          <path fill="${color}" d="M-12 21L-11 13Q-10 8 0 8T11 13L12 21Z"/>
+          <path fill="#fff5da" d="M-7 0H7V3Q6 10 0 10Q-7 9-7 0Z"/>
+          <path fill="${hit?color:'#d9e3e5'}" d="M-9 0V-2H-7Q-7-9 0-9T7-2H9V0Z"/>
+          <path stroke="#fff9df" stroke-width="2" d="M-6 12L-5 20M6 12L5 20"/>
+        </g>
+        ${hit?`<text class="p4s-mono" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="var(--upwr-accent)">${trips.length}</text>`:''}
+      </g>`;
+    }).join('');
+    const time = year===1?'roku':'latach';
+    return (year===0 ? crossing() : '') + svgWrap(760,264,
+      "Stu kierowców wózków po " + year + " "+time+". Liczba osób z co najmniej jedną kolizją wynosi " + nHit + ".", figs).replace('role="img"', 'role="group"') +
+      (year ? '<div class="p4s-history" aria-live="polite">Liczba pod sylwetką oznacza liczbę kolizji. Wskaż kierowcę, by zobaczyć lata.</div>' : '');
   }
 
   // Rachunek pod sceną: ryzyko skumulowane jednego kierowcy po y latach, wzór (4.6),
@@ -405,15 +470,25 @@
     },
     kierowcy: function (cfg, ui) {
       var s = { y: 0 };
+      const first = cfg.history.map(trips=>trips[0] ?? Infinity);
+      const stage = ui.root.querySelector('[data-p4s-out="stage"]');
+      function showHistory(e) {
+        const driver = e.target.closest('.p4s-driver');
+        const line = stage.querySelector('.p4s-history');
+        if (driver && line) line.textContent = driver.dataset.info;
+      }
+      for (const event of ['pointerover','focusin','click']) stage.addEventListener(event,showHistory);
       return {
         on: { next: function () { s.y = Math.min(10, s.y + 1); }, reset: function () { s.y = 0; } },
         render: function () {
-          var y = s.y, k = cfg.first.filter(function (f) { return f <= 250 * y; }).length;
-          ui.set("head", head("Rok " + y + ": " + big(250 * y) + " przejazdów na kierowcę", "Z kolizją: " + k + " na 100"));
-          ui.set("stage", driversSvg(y, cfg.first));
-          ui.set("calc", driversCalc(y, cfg.first));
+          const y = s.y, events = cfg.history.map(trips=>trips.filter(t=>t<=250*y));
+          const k = events.filter(trips=>trips.length).length;
+          const total = events.reduce((n,trips)=>n+trips.length,0);
+          ui.set("head", head("Rok " + y + " · " + big(250 * y) + " przejazdów na kierowcę", "Kierowcy z kolizją: " + k + "/100 · Kolizje: " + total));
+          ui.set("stage", driversSvg(y, events));
+          ui.set("calc", driversCalc(y, first));
           ui.set("caption", caption(y === 0 ? cfg.captions[0] : y < 10 ? cfg.captions[1] :
-            cfg.captions[2].replace("{k}", cfg.first.filter(function (f) { return f <= 2500; }).length)));
+            cfg.captions[2].replace("{k}", k)));
           var next = ui.root.querySelector('[data-p4s="next"]');
           if (next) next.disabled = y >= 10;
         }

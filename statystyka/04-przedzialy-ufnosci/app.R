@@ -75,6 +75,8 @@ source(file.path(app_dir, "modules", "pojecia.R"),       local = TRUE)
 
 .chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui)
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "przedzialy-ufnosci",
   lecture_num   = "04",
@@ -85,6 +87,7 @@ ui <- lecture_page(
   drawer        = przedzialy_drawer,
   # Sceny SVG z grupką spod sali (scenes.js): rozdz. 1–3
   header_extras = tagList(
+    prototype_assets("04", shared_root),
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
     includeScript(file.path(app_dir, "modules", "scenes.js")),
     # Wykresy JS: ECharts SVG ze wspólną obsługą lc_charts.js
@@ -114,9 +117,6 @@ ui <- lecture_page(
            includeScript),
     lc_sf_styles(),
     tags$style(HTML("
-      .lc-stepper-head .lc-toolbar > .lc-grp { flex: 0 0 auto; }
-      .lc-stepper-head .lc-toolbar .lc-seg { flex-wrap: nowrap; }
-      .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
       /* Wykresy ECharts wypełniają kontener z aspect-ratio. */
       .lc-ec { position: absolute; inset: 0; }
       .fig-zero-canvas { position: relative; aspect-ratio: 2.4 / 1; touch-action: none; margin-top: .6em; }

@@ -23,7 +23,7 @@ ch2_quiz_ui <- function() {
     tags$style(HTML(".c04-quiz [hidden] { display: none !important; }")),
     div(class = "quiz-tiles quiz-cols-4",
       lapply(ch2_quiz_choices, function(opt) {
-        tags$button(type = "button", class = "btn btn-default quiz-tile", `data-quiz-choice` = opt$value,
+        tags$button(type = "button", class = "quiz-tile", `data-quiz-choice` = opt$value,
           div(class = "tile-letter", opt$value),
           div(class = "tile-text", opt$text)
         )

@@ -60,12 +60,6 @@
   function normPdf(x, m, s) { var z = (x - m) / s; return Math.exp(-z * z / 2) / (s * Math.sqrt(2 * Math.PI)); }
 
   // Postać: głowa w (cx, cy), skala s.
-  function person(g, cx, cy, s, cls) {
-    var q = svg("g", { class: "lc-sc-person" + (cls ? " " + cls : "") }, g);
-    svg("circle", { cx: cx, cy: cy, r: 7 * s }, q);
-    svg("rect", { x: cx - 8 * s, y: cy + 9 * s, width: 16 * s, height: 20 * s, rx: 6 * s }, q);
-    return q;
-  }
   function bubble(g, x, y, w, text) {
     svg("rect", { x: x, y: y, width: w, height: 24, rx: 10, class: "lc-sc-bubble" }, g);
     svg("text", { x: x + w / 2, y: y + 16, "text-anchor": "middle", class: "lc-sc-bubble-t" }, g, text);
@@ -151,12 +145,14 @@
     function drawStage(o, shown) {
       var g = api.stage;
       g.textContent = "";
+      lcStory.room(g, 0, 115);
+      svg("rect", { x: 233, y: 9, width: 395, height: 94, rx: 6, fill: "#fffcf4", opacity: .95 }, g);
       bubble(g, 6, 2, 206, "Jak oceniasz prowadzącego?");
-      person(g, 46, 52, 1.2, "is-caller");
+      lcStory.actor(g, 131, 113, .83, "phone");
       var x0 = 240, x1 = 624, dx = (x1 - x0) / N;
       for (var i = 0; i < N; i++) {
         var cx = x0 + dx * (i + 0.5), known = o && i < shown;
-        person(g, cx, 52, 1, known ? "" : "is-wait");
+        lcStory.bust(svg("g", {opacity: known ? 1 : .45}, g), cx, 69, Math.min(2, dx / 24), "#50748a", null, i);
         if (known) svg("text", { x: cx, y: 36, "text-anchor": "middle", class: "lc-sc-ans" }, g, String(o.vals[i]));
       }
       if (o && shown >= N) {
@@ -274,12 +270,13 @@
     function drawStage(o, u) {
       var g = api.stage, t = st.t;
       g.textContent = "";
+      lcStory.town(svg("g", {transform: "scale(.38 .68)"}, g));
       // kiosk
       for (var k = 0; k < 6; k++) svg("rect", { x: 12 + k * 22, y: 14, width: 22, height: 18, class: "lc-sc-awning" + (k % 2 ? " is-alt" : "") }, g);
       svg("rect", { x: 16, y: 32, width: 124, height: 86, class: "lc-sc-kiosk" }, g);
       svg("text", { x: 78, y: 52, "text-anchor": "middle", class: "lc-sc-kiosk-t" }, g, "KIOSK");
       svg("rect", { x: 32, y: 62, width: 92, height: 40, class: "lc-sc-kiosk-win" }, g);
-      person(g, 196, 52, 1.2, "is-caller");
+      lcStory.actor(g, 190, 121, 1.06, "student", true);
       // los
       var x0 = 252, y0 = 14;
       svg("rect", { x: x0, y: y0, width: 246, height: 104, rx: 8, class: "lc-sc-ticket" }, g);
@@ -447,20 +444,60 @@
       var y = u * u * PY + 2 * u * (1 - u) * cy + (1 - u) * (1 - u) * BY;
       return [x + (off || 0), y];
     }
-    function walker(g, x, y, color, s) {
-      s = s || 0.62;
-      svg("circle", { cx: x, cy: y - 22 * s, r: 7 * s, class: "lc-sc-trail-head" }, g);
-      svg("rect", { x: x - 8 * s, y: y - 13 * s, width: 16 * s, height: 20 * s, rx: 6 * s, fill: color, class: "lc-sc-trail-body" }, g);
+    function walker(g, x, y, color, size, dir, phase) {
+      var h = svg("g", { transform: "translate(" + x + " " + y + ") scale(" + dir * size + " " + size + ")",
+        stroke: "#203749", "stroke-width": 1.6, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+      function shape(d, fill, width) {
+        svg("path", { d: d, fill: fill || "none", "stroke-width": width || 1.6 }, h);
+      }
+      var stride = 4 + 3 * Math.cos(phase * 12 * Math.PI);
+      shape("M-2 -15L-3 -8L-" + stride + " -2h3M1 -15L6 -10L" + stride + " -2h3", null, 4);
+      shape("M-6 -29Q-14 -33 -14 -26L-15 -17Q-14 -14 -7 -16Z", "#d49042");
+      shape("M-6 -13L-5 -27Q0 -32 6 -26L5 -13Z", color);
+      shape("M-5 -27L0 -16M11 -23L14 0");
+      shape("M2 -25L5 -19L11 -22", null, 5);
+      svg("path", { d: "M2 -25L5 -19L11 -22", stroke: color, "stroke-width": 2.5 }, h);
+      svg("circle", { cx: 11, cy: -22, r: 2, fill: "#ffd1a0" }, h);
+      shape("M-4 -37H8L9 -31L6 -28H0L-4 -32Z", "#ffd1a0");
+      shape("M-4 -32Q-9 -42 1 -42Q7 -42 8 -37H12L10 -36H0L-1 -32Z", color);
+      shape("M5 -34v.4", null, 2);
     }
 
     function drawMountain(g, used) {
-      svg("path", { d: "M 0 " + (BY + 8) + " Q " + PX + " " + (PY - 165) + " 640 " + (BY + 8) + " Z", class: "lc-sc-mount" }, g);
-      svg("text", { x: PX + 22, y: PY - 14, "text-anchor": "start", class: "lc-sc-trail-peak" }, g, MOUNT);
+      function land(d, fill) { svg("path", { d: d, fill: fill }, g); }
+      land("M0 0H640V196H0Z", "#c5e1e4");
+      svg("circle", { cx: 534, cy: 42, r: 25, fill: "#ffda8b" }, g);
+      land("M17 37Q28 24 48 27Q68 3 91 28Q110 23 125 37ZM421 50Q437 34 449 39Q464 18 485 41Q503 37 516 50Z", "#fff9e6");
+      land("M0 82Q51 46 122 82L206 63L340 110L466 71Q511 55 547 78Q600 46 640 71V201H0Z", "#86adb2");
+      land("M0 110L58 87L112 100L150 83L293 119L491 92L574 108L640 73V201H0Z", "#558688");
+      // Wieża i kościół na zalesionym grzbiecie Ślęży.
+      land("M248 65V38H270V24L277 12L284 24V55Z", "#fff0cd");
+      land("M242 41L251 32H269L277 9L287 27H268V41ZM274 31H279V39H274Z", "#914937");
+      svg("path", { d: "M292 50L297 4L302 50M293 37L300 28L295 21L299 14M291 18H303M290 26H304", fill: "none", stroke: "#385567", "stroke-width": 1.6 }, g);
+      land("M0 176Q75 150 130 102Q194 54 255 47Q320 30 380 48Q455 61 512 113Q569 155 640 166V207H0Z", "#608e71");
+      land("M39 184Q140 147 185 103Q254 39 320 44Q438 59 474 110Q525 155 613 194V208H39Z", "#a3b984");
+      land("M90 186Q189 153 212 115Q256 55 320 44Q287 74 300 110Q303 149 240 193Z", "#bed096");
+      land("M320 44Q394 70 398 110Q410 161 548 190L320 195Q374 157 355 122Z", "#8cad7e");
+      land("M0 172Q111 194 210 180T427 180T640 164V211H0Z", "#86a873");
+      [0,1].forEach(function (side) {
+        var forest = svg("g", { transform: side ? "translate(640 0) scale(-1 1)" : "translate(0 0)" }, g);
+        for (var i = 0; i < 21; i++) {
+          var x = 8 + i * 8, y = 201 - (i * 13 % 34), size = (1.3 - i / 24) * (1 + (i % 3) * .24);
+          svg("path", { transform: "translate(" + x + " " + y + ") scale(" + size + ")",
+            d: "M-2 0V-6H-12L-6 -16H-10L-5 -25H-8L0 -42L8 -25H5L10 -16H6L12 -6H2V0Z",
+            fill: ["#234f50","#386b60","#457b68"][i % 3] }, forest);
+        }
+      });
+      land("M232 208L283 182H357L408 208Z", "#c4b598");
+      svg("text", { x: PX + 22, y: PY - 14, style: "fill:#203749", class: "lc-sc-trail-peak" }, g, MOUNT);
       for (var t = 0; t < NT; t++) {
         var d = [];
         for (var s = 0; s <= 1.0001; s += 0.05) d.push(pt(t, s).join(","));
-        svg("polyline", { points: d.join(" "), fill: "none", class: "lc-sc-trail" + (used && used[t] ? " is-used" : "") }, g);
-        sign(g, pt(t, 0.22)[0], pt(t, 0.22)[1], t);
+        svg("polyline", { points: d.join(" "), fill: "none", stroke: "#fff2cc", "stroke-width": 6 }, g);
+        svg("polyline", { style: "stroke:" + (used && used[t] ? MARKC[MARK[t]] : "#4b5148") + ";opacity:1;stroke-width:" + (used && used[t] ? 3.5 : 1.6), points: d.join(" "), fill: "none", class: "lc-sc-trail" + (used && used[t] ? " is-used" : "") }, g);
+      }
+      for (var t = 0; t < NT; t++) {
+        sign(g, pt(t, 0.34)[0], pt(t, 0.34)[1], t);
       }
       // parking: znak „P” pod punktem startu
       svg("rect", { x: PX - 9, y: BY + 6, width: 18, height: 18, rx: 3, class: "lc-sc-trail-park" }, g);
@@ -473,25 +510,34 @@
     }
 
     // walkers: [{t, down, color, off}]; u = postęp marszu 0..1; para spotyka się w połowie drogi.
+    var backdrop, actors, lastRoutes;
     function drawStage(pairs, u) {
-      var g = api.stage;
-      g.textContent = "";
+      var g = svg("g", {}, api.stage);
       var used = {};
       if (pairs) pairs.forEach(function (q) { used[q.a] = true; used[q.b] = true; });
-      drawMountain(g, pairs ? used : null);
+      var routes = Object.keys(used).join(",");
+      if (!backdrop || backdrop.parentNode !== api.stage || routes !== lastRoutes) {
+        if (backdrop) backdrop.remove();
+        backdrop = svg("g", {}, api.stage);
+        drawMountain(backdrop, used);
+        lastRoutes = routes;
+      }
+      if (actors) actors.remove();
+      actors = api.stage.appendChild(g);
       if (!pairs) {
-        if (api.step() === 1) { walker(g, PX, PY + 2, "var(--upwr-ink-soft)", 0.75); walker(g, PX, BY + 2, "var(--upwr-ink-soft)", 0.75); }
+        if (api.step() === 1) { walker(g, PX, PY, "#c94d32", 1, 1, 0); walker(g, PX, BY, "#2378aa", 1, -1, 0); }
         return;
       }
       var one = pairs.length === 1;
       pairs.forEach(function (q, k) {
         var col = one ? "var(--upwr-ink-soft)" : SHIRT[k % SHIRT.length];
-        var off = one ? 0 : (k - (pairs.length - 1) / 2) * 3.5;
+        var off = one ? 0 : (k - (pairs.length - 1) / 2) * (7 + 10 * Math.pow(2 * (q.meet ? Math.min(u, 0.5) : u) - 1, 4));
         var v = q.meet ? Math.min(u, 0.5) : u;
         var A = pt(q.a, 1 - v, off), B = pt(q.b, v, off);
-        walker(g, A[0], A[1], col, one ? 0.75 : 0.6);
-        walker(g, B[0], B[1], col, one ? 0.75 : 0.6);
-        if (q.meet && u >= 0.5) svg("circle", { cx: A[0], cy: A[1] - 10, r: one ? 22 : 15, class: "lc-sc-trail-meet" }, g);
+        var separation = q.meet ? Math.max(0, (v - .38) / .12) * (one ? 12 : 6) : 0;
+        walker(g, A[0] - separation, A[1], one ? "#c94d32" : col, one ? 1 : .53, 1, v);
+        walker(g, B[0] + separation, B[1], one ? "#2378aa" : col, one ? 1 : .53, -1, v);
+        if (q.meet && u >= 0.5) svg("circle", { cx: A[0], cy: A[1] - (one ? 20 : 10), r: one ? 33 : 18, class: "lc-sc-trail-meet" }, g);
       });
     }
 
@@ -664,6 +710,7 @@
       svg("rect", { x: W / 2 - 112, y: 4, width: 224, height: 26, rx: 4, class: "lc-sc-plate" }, g);
       svg("text", { x: W / 2, y: 22, "text-anchor": "middle", class: "lc-sc-plate-t" }, g,
         "UDŹWIG " + LIM + " kg · " + N + " OSÓB");
+      lcStory.paint(g, '<path fill="#bacbd0" d="M5 0H195V33H445V0H635V126H5Z"/><path fill="#415969" d="M21 36H619V123H21Z"/><path fill="#fff6d8" d="M39 14H172V22H39ZM466 14H599V22H466Z"/>');
       svg("rect", { x: CL, y: CT, width: CR - CL, height: CB - CT, rx: 3, class: "lc-sc-cabin" }, g);
       svg("line", { x1: CL, x2: CR, y1: CB, y2: CB, class: "lc-sc-cabin-floor" }, g);
       var dx = (CR - CL - 20) / N, s = 0;
@@ -671,9 +718,8 @@
         var cx = CL + 10 + dx * (i + 0.5), known = o && i < shown;
         if (known) {
           var f = Math.max(0.7, Math.min(1.35, o.w[i] / MU));
-          var q = svg("g", { class: "lc-sc-person" }, g);
-          svg("circle", { cx: cx, cy: 74, r: 7 }, q);
-          svg("rect", { x: cx - 8 * f, y: 83, width: 16 * f, height: 38, rx: 6 }, q);
+          var q = svg("g", { transform: "translate(" + cx + " 0) scale(" + f + " 1)" }, g);
+          lcStory.actor(q, 0, 122, .55, ["friend", "student", "phone"][i % 3], i > N / 2);
           svg("text", { x: cx, y: 60, "text-anchor": "middle", class: "lc-sc-ans is-small" }, g, String(o.w[i]));
           s += o.w[i];
         }

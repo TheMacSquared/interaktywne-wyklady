@@ -11,6 +11,14 @@ Object.assign(motifs,{
 });
 
 function riskSubject(number,t){
+  if (number !== 'R09') {
+    const detail = [[/zawor|zawó/,'valve'],[/linie dźwigu|wytrzymałość/,'hook'],
+      [/rejestr|kalendarz|dziennik|tablic|mianownik/,'register'],[/układ|szeregow|równoleg|redundanc|koherent|blokow/,'circuit'],
+      [/odchylen|przedział|granica/,'interval'],[/obserwacja|kontrol[ai]|diagnoz/,'lens'],[/prawdopodobieństwo warunkowe|iloczyn/,'link'],
+      [/palet|banan|dostaw/,'boxes'],[/hazard|weibull|kwantyl|ogon/,'curve']];
+    const match = detail.find(([test])=>test.test(t));
+    if(match) return match[1];
+  }
   const special=[[/wentyl|chłodz/,'fan'],[/przegrz|temperatur|ciepl/,'temp'],[/pożar|ogień/,'fire'],
     [/bramk|drzwi/,'doors'],[/alarm|czuj|sygnał/,'alarm'],[/drzew|gałę|węz/,'tree'],
     [/raport|notatk|audyt|kontrol/,'survey'],[/próg|kryteri|porówn|decyzj|ranking/,'scale'],

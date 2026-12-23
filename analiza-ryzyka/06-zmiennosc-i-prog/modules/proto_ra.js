@@ -18,7 +18,9 @@
         var cfg = state.config, mu = Number(vals.z6p4_mu), sd = Number(vals.z6p4_sd), c = cfg.c;
         state.mu = mu; state.sd = sd;
         var tail = U.curve(mu, sd, c, X[1]);
-        return { x: X, y: [0, YMAX], xLabelEvery: 5,
+        return { x: X, y: [0, YMAX],
+          handles: [{id:"z6p4_mu",x:mu,y:U.dnorm(mu,mu,sd),symbol:"μ",color:P.bursztyn},
+                    {id:"z6p4_sd",x:mu+sd,y:U.dnorm(mu+sd,mu,sd),symbol:"σ",color:P.niebo}], xLabelEvery: 5,
           layers: [
             { type: "line", data: tail, color: P.accent, width: 0, fill: P.accent, fillAlpha: 0.4 },
             { type: "line", data: U.curve(cfg.mu, cfg.sd, X[0], X[1]), color: P.ref, width: 1.6, dash: [5, 4] },

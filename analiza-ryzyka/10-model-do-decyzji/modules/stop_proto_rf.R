@@ -246,11 +246,6 @@ i10p_18a_ui <- i10p_frames_ui("P18A", "domknięcie kursu (kadry)", "Domknięcie 
 
 i10p18b_css <- tags$style(HTML("
   .i10p18b-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8em; margin: .4em 0; }
-  .i10p18b-card { background: var(--upwr-surface); border: 1px solid var(--upwr-rule); border-radius: 6px;
-    padding: .9em 1em 1em; display: flex; flex-direction: column; gap: .4em; }
-  .i10p18b-card.is-analyst { border: 2px solid var(--upwr-sage); }
-  .i10p18b-who { font-family: var(--upwr-mono); font-size: .75em; letter-spacing: .06em; color: var(--upwr-ink-subtle); }
-  .i10p18b-num { font-family: var(--upwr-mono); font-size: 2em; font-weight: 700; line-height: 1.1; }
   .i10p18b-say { margin: 0; line-height: 1.45; }
   .i10p18b-f { white-space: nowrap; }
   .i10p18b-pill { align-self: flex-start; margin-top: auto; font-family: var(--upwr-mono); font-size: .72em;
@@ -273,10 +268,7 @@ i10p18b_pills <- c("karta 1: poza drzewem", "liść drzewa", "pułapka: zgubiony
 i10p_18b_ui <- i10p_panel("P18B", "domknięcie kursu", "Domknięcie kursu: cztery wyniki z teczki przypadku", i10p_css, i10p18b_css,
   tags$div(class = "i10p18b-grid",
     lapply(seq_along(i10p1_notes), function(j) {
-      n <- i10p1_notes[[j]]
-      tags$article(class = paste("i10p18b-card", if (j == length(i10p1_notes)) "is-analyst"),
-        tags$span(class = "i10p18b-who", n$who),
-        tags$span(class = "i10p18b-num", n$num),
+      i10p1_card(j, highlight = j == length(i10p1_notes),
         tags$p(class = "i10p18b-say", HTML(i10p18b_say[j])),
         tags$span(class = "i10p18b-pill", i10p18b_pills[j]))
     })),

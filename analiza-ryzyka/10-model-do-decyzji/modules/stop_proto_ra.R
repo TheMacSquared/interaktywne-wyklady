@@ -1,6 +1,6 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — P1 i P7 (wzorzec dla pozostałych) ---------
 #
-#   i10p_1_ui — Scena „Cztery liczby na biurku” (P1), 4 kadry policzone w R: kartki →
+#   i10p_1_ui — Scena „Cztery liczby na biurku” (P1), kartki → głosowanie →
 #               pytania → warunki → która odpowiada zarządowi. Liczby z i10p_cfg:
 #               1 − P(I | alarm), P(S | I), 1 − R_sys³ i P(TOP) na 10 000 okresów pracy.
 #               Dane kartek (i10p1_notes) wracają w domknięciu P18B.
@@ -29,28 +29,6 @@ i10p1_notes <- list(
     ask = c("Jak często okres pracy", "zostaje bez ochrony?"), cond = "wśród wszystkich okresów pracy", back = "odpowiada zarządowi")
 )
 
-i10p1_card <- function(j, step) {
-  n <- i10p1_notes[[j]]; w <- 184; x <- 14 + (j - 1) * (w + 12); cx <- x + w / 2
-  last <- j == length(i10p1_notes)
-  paste0(
-    sprintf('<g%s>', if (step == 4 && !last) ' opacity=".5"' else ""),
-    sprintf('<rect class="%s" x="%g" y="10" width="%g" height="%g" rx="6"/>',
-      if (step == 4 && last) "i10p-box-ok" else "i10p-paper", x, w, if (step >= 4) 296 else if (step == 3) 262 else if (step == 2) 212 else 136),
-    sprintf('<text class="i10p-mono i10p-subtle" x="%g" y="34" font-size="12" text-anchor="middle" letter-spacing="1">%s</text>', cx, n$who),
-    sprintf('<text class="i10p-mono" x="%g" y="78" font-size="34" font-weight="700" text-anchor="middle">%s</text>', cx, n$num),
-    paste(sprintf('<text x="%g" y="%g" font-size="14" text-anchor="middle">%s</text>', cx, 104 + 18 * (seq_along(n$says) - 1), n$says), collapse = ""),
-    if (step >= 2) paste0(
-      sprintf('<line class="i10p-grid" x1="%g" x2="%g" y1="146" y2="146"/>', x + 14, x + w - 14),
-      sprintf('<text class="i10p-subtle" x="%g" y="166" font-size="11" text-anchor="middle">pytanie</text>', cx),
-      paste(sprintf('<text x="%g" y="%g" font-size="13" font-style="italic" text-anchor="middle">%s</text>', cx, 185 + 17 * (seq_along(n$ask) - 1), n$ask), collapse = "")),
-    if (step >= 3) paste0(
-      sprintf('<rect class="i10p-fill-idle" x="%g" y="224" width="%g" height="28" rx="14"/>', x + 8, w - 16),
-      sprintf('<text x="%g" y="243" font-size="12.5" text-anchor="middle">%s</text>', cx, n$cond)),
-    if (step >= 4) sprintf('<text class="i10p-mono %s" x="%g" y="286" font-size="12" font-weight="%s" text-anchor="middle">%s</text>',
-      if (last) "i10p-ok" else "i10p-subtle", cx, if (last) "700" else "400", n$back),
-    "</g>")
-}
-
 i10p1_frames <- list(
   list(name = "Biurko",
     text = "Zarząd pyta, czy ryzyko w komorze chłodniczej jest akceptowalne. Dostaje cztery kartki o tej samej komorze, każdą od kogoś innego.",
@@ -66,16 +44,67 @@ i10p1_frames <- list(
     read = sprintf("P(TOP) ≈ %s na okres pracy %s %s", i10p_p(i10p1_base$top), i10p_cfg$time, i10p_cfg$unit))
 )
 
-i10p1_svg <- function(step) {
-  aria <- c("Cztery kartki z liczbami o tej samej komorze: 91 procent, 29 procent, 64 procent i 16 na 10 000.",
-    "Te same kartki z pytaniem, na które odpowiada każda liczba.",
-    "Te same kartki z warunkiem, przy którym policzono każdą liczbę.",
-    "Kartka analityka wyróżniona: tylko ona odpowiada na pytanie zarządu.")[step]
-  i10p_svg(800, c(156, 232, 282, 316)[step], aria,
-    paste(vapply(seq_along(i10p1_notes), i10p1_card, character(1), step = step), collapse = ""))
+# Identyczne nagłówki notatek w otwarciu i w domknięciu P18B.
+i10p1_card <- function(j, ..., highlight = FALSE) {
+  n <- i10p1_notes[[j]]
+  tags$article(class = paste("case-slip", if (highlight) "is-analyst"),
+    tags$span(class = "case-author", n$who),
+    tags$strong(class = "case-value", n$num), ...)
 }
 
-i10p_1_ui <- i10p_frames_ui("P1", "scena", "Cztery wyniki analizy i pytania, na które odpowiadają", i10p1_frames, i10p1_svg)
+i10p1_office <- HTML('<svg viewBox="0 0 800 164" style="display:block;width:100%" role="img" aria-label="Kierownik przy biurku zarządu. Za oknem hala Bananpolu.">
+<g stroke="#243c50" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path fill="#ebdfc4" stroke="none" d="M0 0H800V164H0Z"/>
+<path fill="#9dc8d9" d="M16 0H542V144H16Z"/>
+<circle cx="414" cy="39" r="31" fill="#ffdb8d" stroke="none"/>
+<path fill="#749ba0" stroke="none" d="M16 75Q98 2 194 59T371 63Q455 20 542 60V144H16Z"/>
+<path fill="#c4d2cc" d="M41 142V68L136 36V68L231 36V68L326 36V68H462L514 92V142Z"/>
+<path stroke="#b65c3e" stroke-width="6" d="M41 68L136 36M136 68L231 36M231 68L326 36M326 68H462L514 92"/>
+<path fill="#496880" d="M57 81H225V100H57ZM359 91H443V143H359Z"/>
+<path stroke="#97b1b8" d="M359 102H443M359 113H443M359 124H443M86 81V100M114 81V100M142 81V100M170 81V100M198 81V100"/>
+<text x="250" y="100" font-size="16" font-weight="800" fill="#233e56" stroke="none">BANANPOL</text>
+<path stroke="#fff9e3" stroke-width="7" d="M16 22H542M158 0V144M344 0V144M16 140H542"/>
+<path fill="#41647b" d="M570 152V66Q570 52 585 52H659Q679 52 679 73V152Z"/>
+<path fill="#416384" d="M548 149L561 112Q568 97 602 91H634Q679 96 685 123L692 151Z"/>
+<path fill="#fdf8e8" d="M593 96L612 149L643 94Z"/>
+<path fill="#8a3440" d="M611 109L620 108L618 117L622 139L612 149L607 135L614 117Z"/>
+<path fill="#e6a674" d="M632 94V70Q655 38 627 20L589 30L585 54L576 66L586 67Q585 83 596 84L606 83V97L616 107Z"/>
+<path fill="#42454e" d="M635 79L626 72Q637 51 625 55L618 60L615 40L588 42Q570 30 589 20Q603 6 620 16Q648 10 650 38Q655 59 635 79Z"/>
+<path stroke="#a0a9ac" stroke-width="5" d="M639 42L634 56"/>
+<path d="M590 74l9-2M584 49H604L602 61H586ZM604 51L624 48M594 54v1"/>
+<path fill="#2c4864" d="M595 91L573 106L587 112L579 119L611 149ZM638 91L658 106L644 113L651 119L613 149Z"/>
+<path fill="#faf2d9" d="M733 99H783L777 150H739Z"/>
+<path fill="#5b8579" d="M756 99Q712 90 708 47Q747 50 756 99ZM756 99Q742 41 770 15Q784 57 756 99ZM758 99Q772 61 800 63Q796 91 758 99Z"/>
+<path fill="#b8784e" d="M0 146H800V164H0Z"/>
+<path fill="#fbf4d8" d="M44 145L28 63H138L157 145Z"/>
+<path fill="#47647a" d="M20 64H137L154 143H37Z"/><path stroke-width="6" d="M35 145H209"/>
+<path fill="#f3b84e" d="M417 147L396 115H459L467 124H537L547 147Z"/>
+<path fill="#fffdf3" d="M421 144L411 119H452L468 130H530L540 144Z"/>
+<path fill="#efb345" d="M416 149L426 130H556L549 149Z"/>
+</g></svg>')
+
+i10p_1_ui <- i10p_panel("P1", "scena", "Cztery wyniki analizy i pytania, na które odpowiadają",
+  i10p_css, proto = FALSE,
+  tags$div(class = "i10p-scene", `data-scene` = "desk",
+    i10p_out("head"),
+    tags$div(`data-desk` = "0", i10p1_office),
+    tags$div(class = "case-desk", lapply(seq_along(i10p1_notes), function(j) {
+      n <- i10p1_notes[[j]]
+      i10p1_card(j, tags$span(paste(n$says, collapse=" ")),
+        tags$em(`data-from` = "2", paste(n$ask, collapse=" ")),
+        tags$strong(`data-from` = "3", n$cond),
+        tags$span(`data-from` = "4", n$back))
+    })),
+    lapply(seq_along(i10p1_frames), function(i) tags$div(`data-desk` = c(0,2,3,4)[i],
+      `data-name` = i10p1_frames[[i]]$name, i10p_frame_body(i10p1_frames[[i]]))),
+    tags$div(`data-desk` = "1", `data-name` = "Głosowanie",
+      tags$h4("Od czego zacząć analizę przypadku?"),
+      tags$div(class = "lc-choices", `data-correct` = "audit", `data-reveal` = "i10_vote_check",
+        radioButtons("i10_vote", NULL, choices = c("Od definicji i audytu danych" = "audit", "Od wzoru" = "model", "Od najtańszego działania" = "cost"), selected = character(0))),
+      lc_check_button("i10_vote_check", "Sprawdź intuicję", "i10_vote"),
+      lc_choice_feedback("i10_vote", "i10_vote_feedback", list(".other" = lc_caption("Najpierw definicje, czas, warunki i źródła danych.")))),
+    tags$div(class="i10p-nav", i10p_prev_next())))
+
 
 # ============================================================================
 # P7 — GALERIA „TA SAMA ŚREDNIA, INNE RYZYKO”

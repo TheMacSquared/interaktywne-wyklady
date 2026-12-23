@@ -6,7 +6,63 @@ Ten dokument opisuje docelowy system dla interaktywnych wykładów. Nie jest ins
 
 Kontrakt dotyczy wszystkich aplikacji w `statystyka/` i `analiza-ryzyka/` opartych o `lecture_page()`. Listy aplikacji znajdują się w [README statystyki](../statystyka/README.md) i [README analizy ryzyka](../analiza-ryzyka/README.md). Reguły własne analizy ryzyka (komponenty `risk_*`, nagłówki rozdziałów) uzupełnia `analiza-ryzyka/R/DESIGN_CONTRACT.md`.
 
+## Interfejs punktów stop w obu kursach
+
+Wspólne style definiuje `shared/shared_styles.css`. Wybór ilustracji w prototypie
+nie zmienia wyglądu kroków, przycisków, tabel ani nawigacji wzoru.
+
+- **A+B jest standardem.** Nad treścią widać numer i nazwę kroku przy prostej
+  linii o grubości 2,5 px. Bieżący krok wyróżnia bordo i pogrubienie.
+  W stopce po lewej stoi objaśnienie, po prawej reset, Wstecz i Dalej.
+  W ćwiczeniu bez sekwencji pomijamy kroki.
+- **Tabela B** ma spokojne tło nagłówka, cienkie poziome linie i cyfry
+  tabelaryczne. Tekst wyrównujemy do lewej, liczby do prawej. Zaznaczenie
+  dotyczy całej wybranej kolumny lub wiersza. Zachowujemy kolory danych.
+- **F stosujemy przy bezpośrednim powiązaniu.** Krótka tabela i wykres lub
+  diagram przedstawiają te same obiekty na tym samym etapie. Wybór w jednym
+  widoku wyróżnia odpowiedniki w drugim. Ponowny wybór usuwa wyróżnienie.
+  Dla słupków użyj `lc_linked_views(table, chart, x)` z wartościami osi X
+  w kolejności wierszy. Na wąskim ekranie widoki ustawiamy jeden pod drugim.
+  Gdy tabela zawiera inne miary lub zdradza kolejny krok, zachowujemy A+B.
+- **Klawisze** stosujemy do akcji tekstowych, segmentów i wyboru opcji.
+  Jasne tło, obrys 1 px, narożniki o promieniu 4 px i dolna krawędź 2 px
+  sygnalizują możliwość naciśnięcia. Główna akcja ma bordowy napis i dolną
+  krawędź. Wybrana opcja ma lekko zabarwione tło i krawędź od wewnątrz.
+  Przy naciśnięciu klawisz osiada o 2 px. Pole kliknięcia ma co najmniej
+  44 px wysokości. Niedostępny klawisz blednie.
+  Reset i powiększenie pozostają ikonami z opisem dla czytników ekranu.
+- **Wzory** mają własne strzałki i poziome kreski. Kreska ma 2 px, bieżąca
+  ma 4 px i kolor akcentu. Dotyk, klawiatura i zmiana objaśnienia działają
+  niezależnie od kroków opowieści. Wydruk pokazuje kartę zbiorczą.
+
+### Separatory i układ ryciny
+
+- Tytuł, sterowanie, odczyty i wykres oddzielamy odstępem około 1 em.
+  Nie obrysowujemy pola wykresu ani nie dokładamy linii pod tytułem.
+  Na granicy dwóch części może być najwyżej jedna cienka linia, zwykle
+  nad stopką z objaśnieniem. Linie kroków, osi i wierszy mają własne zadania.
+- W prostym eksperymencie akcja i odczyty dzielą jeden zawijany pasek.
+  Wykres zajmuje pełną szerokość poniżej. Akcent odczytu jest pionowy.
+- W układzie F decyduje dostępna szerokość ryciny. Dla krótkiej serii
+  modeli od 42 em tabela stoi po lewej, a wykres po prawej. Numery modeli
+  na osi odpowiadają numerom w tabeli. Przy powiększeniu wykresu lub braku
+  miejsca widoki ustawiamy jeden pod drugim.
+- W edytorze modelu stosujemy `lc_sf_figure(..., model_layout = TRUE)`.
+  Od 42 em lewa kolumna mieści wybór zmiennych i odczyty, prawa tabelę
+  współczynników w `data-role="coefs"`. Wykres pod nimi zajmuje oba pola.
+  W jednej kolumnie zachowujemy kolejność sterowanie, tabela, wykres.
+- Arkusz prototypów odpowiada za ilustracje i lokalną kompozycję.
+  Typografia tabel, obramowania i odstępy wspólnych kontrolek są w
+  `shared/shared_styles.css`. Nie powielamy ich w stylach wariantów.
+
 ## Ilustracje i prototypy punktów stop
+
+Duże powierzchnie widgetu (pasek kroków, nagłówek tabeli, tło opisu)
+wyprowadzaj z tła i powierzchni bieżącego motywu. Bieżący krok wyróżnij
+kolorem akcentu strony i podkreśleniem. Dekoracyjną zieleń ogranicz do detali.
+Gdy kolor niesie informację, zachowaj go także na dużej powierzchni. Dotyczy
+to m.in. par „działa / awaria”, „poprawne / błędne” i „trafienie / chybienie”
+oraz kodowania kategorii na wykresach.
 
 Przy zmianie wyglądu istniejącego widgetu zachowaj treść, liczby, kontrolki,
 liczbę i kolejność kadrów oraz moment ujawnienia informacji. Sprawdź, co
@@ -20,6 +76,14 @@ wcześniej niż opowieść, przenieś go do kadru z odkryciem.
 | Przejście od historii do modelu | Pokaż scenę w kadrze, w którym jest potrzebna. Potem zostaw diagram z rozpoznawalnymi ikonami tych samych obiektów. |
 | Zmiana stanu | Zachowaj kompozycję i położenie urządzeń. Zmień widoczne skutki zdarzenia. Oprócz koloru użyj kształtu lub znaku, np. krzyżyka przy niesprawnej czujce. |
 | Długa lista lub karta etapowa | Rozwiń pozycje istotne w bieżącym kroku. Pozostałe można zwinąć, zachowując nazwy, status i możliwość ręcznego rozwinięcia. Zmiana rozwinięcia nie przesuwa narracji. |
+
+**Trzy role ilustracji w punkcie stop**
+
+1. **Scena otwierająca**. Jeśli można wskazać bohatera, miejsce i pytanie, pokaż je w pierwszym kadrze. Dymek może wyrażać przypuszczenie bohatera. Wynik należy do późniejszego kroku. Jeśli tekst od razu mówi o obserwacjach, zmieść scenę i dane w jednym widoku (statystyka 00, ryc. 2.1 oraz 02, ryc. 2.1).
+2. **Scena zintegrowana**. Gdy działanie studenta zmienia sytuację, powiąż rekwizyty ze stanem symulacji. Przykładowo zegar i autobus w 01, ryc. 4.1 korzystają z tego samego czasu. Przy przejściu od osoby do punktu zachowaj jej wartości i położenie początkowe animacji (02, ryc. 4.1).
+3. **Ilustracja pomocnicza**. Gdy najważniejsze jest porównanie liczb, wystarczy mały portret lub przedmiot. Jeśli znak reprezentuje obserwację, zachowaj jego liczebność, pozycję i znaczenie w legendzie. Nie dodawaj rekwizytów, które można pomylić z obserwacjami. W doświadczeniu z dziesięcioma filiżankami ma być widocznych dokładnie dziesięć filiżanek.
+
+Najpierw wykorzystaj istniejący krok. Nowy panel wymagający dodatkowego kliknięcia, zmiana momentu odsłonięcia albo wybór między dwiema interpretacjami wymaga wspólnego przeglądu. Przy wykresie bez historii można zupełnie pominąć ilustrację. Sprawdź widok początkowy, stan po akcji, skrajne liczebności i powrót. Wspólne elementy scen statystyki znajdują się w [story_art.js](../statystyka/R/story_art.js).
 
 Ilustracje i ikony rysuj jako edytowalne elementy SVG, bez generowanych
 obrazów rastrowych osadzonych w pliku. Zachowuj wygląd powracających
@@ -92,7 +156,7 @@ Kanoniczne komponenty:
 | Wykres, tabela, widget | `figure_panel()` |
 | Wzór | `lc_formula_box()` |
 | Wzór z opisem elementów (karty kroków, na telefonie przesuwane palcem) | `lc_formula_steps()` |
-| Metryki i statystyki | `lc_stat_grid()` + `lc_stat_box()` |
+| Metryki i statystyki | `lc_readouts()` + `lc_readout()` |
 | Dynamiczny feedback | `lc_status()` / `lc_caption()` wybrane przez `lc_variants()` albo wpisane przez rycinę lcSF |
 | Notka marginalna | `margin_callout()` albo `margin_note()` |
 | Notka z kodem | `margin_code_note()` |
@@ -103,7 +167,7 @@ TOC wykrywa tylko sekcje tworzone przez `lc_h2()` albo zgodne z atrybutem `data-
 
 ### Wzór z objaśnieniami krokowymi
 
-Objaśnienia części wzoru pokazuje `lc_formula_steps()`: pod wzorem pasek kart, krok po kroku. Kroki: cały wzór, potem kolejne części (część w kolorze, reszta wzoru szara), na końcu „Wszystkie części razem”. Na telefonie karty przesuwa się palcem (widać brzeg następnej karty i kropki), na rzutniku klika się ‹ ›, kropki albo strzałki klawiatury; w druku zostaje karta zbiorcza. Decyzja z 2026-12-15: zastępuje strzałki od części do opisów (`lc_formula_annotated()`), które na wąskim ekranie rozjeżdżały się i nachodziły na siebie. Obowiązuje w obu kursach.
+Objaśnienia części wzoru pokazuje `lc_formula_steps()`: pod wzorem pasek kart, krok po kroku. Kroki: cały wzór, potem kolejne części (część w kolorze, reszta wzoru szara), na końcu „Wszystkie części razem”. Na telefonie karty przesuwa się palcem (widać brzeg następnej karty i kreski), na rzutniku klika się ‹ ›, kreski albo strzałki klawiatury; w druku zostaje karta zbiorcza. Decyzja z 2026-12-15: zastępuje strzałki od części do opisów (`lc_formula_annotated()`), które na wąskim ekranie rozjeżdżały się i nachodziły na siebie. Obowiązuje w obu kursach.
 
 - Części oznaczamy w `tex` znacznikami ⟦k|…⟧; ta sama część może stać w kilku miejscach wzoru. Krok bez znacznika we wzorze tylko opisuje symbol (wtedy podaj `sym`).
 - Opis części: krótka nazwa albo jedno, dwa zdania; nagłówek karty to sama część wzoru w jej kolorze, więc opis nie powtarza symbolu.
@@ -136,8 +200,8 @@ W nowym kodzie nie dodajemy:
 - `bslib::page_*()`, `bs_theme()`, lokalnych motywów Bootswatch
 - klas strukturalnych `section-title`, `chapter-title`, `widget-block`, `narrative`
 - klas calloutów `callout-info`, `callout-warning`, `callout-success`, `callout-danger`
-- klas przycisków Bootstrap typu `btn-primary`, `btn-outline-*`, `btn-sm`, `btn-lg`; używaj `lc-btn-*`
-- klas tabel Bootstrap typu `table`, `table-bordered`, `table-striped`, `table-sm`; używaj `lc-table*`
+- klas przycisków Bootstrap typu `btn-primary`, `btn-outline-*`, `btn-sm`, `btn-lg`; używaj `lc_action()`
+- klas tabel Bootstrap typu `table`, `table-bordered`, `table-striped`, `table-sm`; używaj `lc_table()`
 - dawnych aliasów kolorów typu `col_primary`, `col_secondary`, `col_success`, `col_warning`, `col_dark`
 - dawnych hexów UI typu `#7f8c8d`, `#f8f9fa`, `#2c3e50`, `#3498db`; używaj `upwr_*` albo `var(--upwr-*)`
 - `theme_educational()` i `theme_minimal()` jako lokalnego standardu wizualizacji
@@ -153,13 +217,13 @@ Migracja dawnych fragmentów powinna iść wprost:
 | Blok narracji | `lc_p()` albo `lc_grid()` |
 | Panel z widgetem | `figure_panel()` |
 | Blok wzoru | `lc_formula_box()` |
-| Kafelki metryk | `lc_stat_grid()` + `lc_stat_box()` |
+| Kafelki metryk | `lc_readouts()` + `lc_readout()` |
 | Feedback po interakcji | `lc_status()` + `lc_verdict()`; jedno zdanie: `lc_caption()` |
 | Notka boczna | `margin_callout()` albo `margin_note()` |
-| Przycisk | klasy `lc-btn-primary`, `lc-btn-outline`, `lc-btn-ok`, `lc-btn-warning`, `lc-btn-danger`, `lc-btn-secondary-outline` |
-| Tabela HTML | klasy `lc-table`, `lc-table-bordered`, `lc-table-striped`, `lc-table-sm` |
+| Przycisk | `lc_action()` lub `button.lc-action` z wariantem `is-solid`, `is-outline` lub `is-ghost` |
+| Tabela HTML | `lc_table()` + `lc_col()` |
 | Pionowa grupa kontrolek | `lc_stack()` |
-| Krótki rząd kontrolek | `lc_inline_row()` albo `step-buttons` dla kroków |
+| Krótki rząd kontrolek | `lc_toolbar()`, a dla kroków `lc_step_widget()` |
 | Wyśrodkowany blok statusu | `lc_center()` |
 | Świadomy odstęp końcowy | `lc_spacer()` |
 
@@ -414,28 +478,25 @@ Style specyficzne dla jednego wykładu mogą trafić do `header_extras`, ale pow
 
 ## Kontrola
 
-Uruchom:
+Z katalogu głównego uruchom kontrolę obu kursów. Pierwszy skrypt szuka
+pozostałości starego formatowania w plikach R, CSS i JS, także w rdzeniu
+i kodzie prototypów. Pozostałe skrypty sprawdzają konwencje wykładów.
 
 ```sh
-Rscript statystyka/scripts/check_design_contract.R
-```
-
-Na razie skrypt raportuje naruszenia informacyjnie. Tryb twardy:
-
-```sh
+Rscript scripts/check_widget_styles.R
 Rscript statystyka/scripts/check_design_contract.R --strict
+Rscript analiza-ryzyka/scripts/check_design_contract.R --strict
 ```
 
-Tryb `--strict` kończy się błędem, jeśli znajdzie zakazane wzorce.
+Przed usunięciem klasy sprawdź też stany generowane przez JS, warianty
+odsłaniane po kliknięciu oraz widok wąski i pełnoekranowy.
 
 ## Szerokość paneli i układ widgetów
 
-Nowe i przebudowywane panele wybierają `figure_panel(width_mode = ...)`:
-
-- `"compact"`: szerokość wynikająca z zawartości, do 680 px i dostępnego miejsca;
-  krótkie tabele i proste treści bez wykresów oraz procentowych siatek.
-- `"text"`: stabilna kolumna 680 px; opisowe lub dynamiczne tabele i pojedyncze wykresy.
-- `"wide"`: stabilna kolumna do 980 px; uzasadnione porównania i większe diagramy.
+W `figure_panel(width_mode = ...)` tryb `compact` dopasowuje szerokość
+do treści w granicach kolumny. Używamy go do krótkich tabel i prostych
+treści. Tryby `text` i `wide` zajmują dostępną szerokość kolumny.
+O podziale na kolumny wewnątrz ryciny decyduje jej rzeczywista szerokość.
 
 Istniejące wywołania bez `width_mode` zachowują dotychczasowe zachowanie.
 Nie łącz `width_mode` z `full_width` w jednym wywołaniu. Nie stosuj trybu
@@ -461,8 +522,7 @@ identyczna we wszystkich kursach; zmiany wprowadzamy równolegle.
 Style v2 obejmują każdy `figure_panel()`; nie ma osobnej flagi. Elementy
 sprzed v2 (`fluidRow`, `sliderInput()`, `lc_stat_box()`, stare tabele,
 wykresy o stałej wysokości) nadal działają i są migrowane widget po widgecie.
-Wygląd suwaka v2 dotyczy tylko `lc_slider()`; zwykły `sliderInput()` zachowuje
-dymek z wartością. W analizie ryzyka `risk_widget_panel()` składa pasek
+Suwaki obu kursów korzystają z `shared/lc_sliders.js` i wspólnego arkusza stylów. W analizie ryzyka `risk_widget_panel()` składa pasek
 z odczytami, wykres i podpis.
 
 ### Widgety
@@ -475,7 +535,7 @@ z odczytami, wykres i podpis.
 | Odpowiedzi-zdania (quiz, „Najpierw zdecyduj”) | `radioButtons()` / `checkboxGroupInput()` w `tags$div(class = "lc-choices", …)` |
 | Seria akcji (np. +1 · +10 · +100) | `lc_action_group()` |
 | Pojedyncza akcja | `lc_action(variant = "outline" / "solid" / "ghost")` |
-| Suwak z wartością w etykiecie | `lc_slider()` |
+| Suwak z edycją liczby nad torem | `lc_sf_slider()` lub `lc_slider()` |
 | Liczba w pasku zamiast pudełka | `lc_readouts()` + `lc_readout()` |
 | Jedno zdanie pod wykresem | `lc_caption(tone = "ok" / "info")` |
 | Wykres z wysokością z proporcji | `lc_sf_chart(k, ratio, max_height)` w rycinie lcSF, dwa obok siebie: `lc_plots()` |
@@ -507,7 +567,7 @@ Zasady:
    `ggtitle()`, tytuły `plot_annotation()`). Opis idzie do tytułu panelu,
    a wyniki liczbowe do `lc_readout()` albo `lc_caption()`.
    Symbole (x̄, p̂, μ₁, σ, β₀) w etykietach piszemy wprost w Unicode (zob. „Kroje”).
-6. Suwak bez podziałki i dymka; wartość w etykiecie, min i max pod torem.
+6. Suwak ma widoczny uchwyt i edytowalną wartość nad prawym końcem toru. Obowiązuje sekcja „Suwaki G i H” w `shared/DESIGN_CONTRACT.md`.
 7. Feedback pod wykresem to jedno zdanie `lc_caption()`, dłuższy wynik lub
    odpowiedź quizu `lc_status()`. `lc_feedback()` jest przestarzały.
 8. Wykres ma wysokość z proporcji (`lc_sf_chart()`), nie `height = "250px"`.
@@ -537,7 +597,7 @@ Zasady:
 
 1. Liczby: kropka dziesiętna i zwykły minus `-` (jak w R i jamovi), bez
    końcowych zer, mono z cyframi tabelarycznymi.
-2. Kolumny z liczbami są wyśrodkowane. `lc_num()` dopełnia brakujące cyfry
+2. Kolumny z liczbami wyrównujemy do prawej. `lc_num()` dopełnia brakujące cyfry
    niewidocznymi zerami (z lewej do najdłuższej części całkowitej w kolumnie,
    z prawej do liczby miejsc po kropce), więc kropki i jedności stoją w jednej
    linii. Tekst i nagłówki wierszy są wyrównane do lewej.
@@ -607,7 +667,7 @@ Zasady:
    osobnej ramki pod widgetem. Kolor niesie tylko werdykt
    (`lc_verdict(type = "ok" | "warning" | "danger")`), nie tło.
 5. Kroki demonstracji: `lc_step_widget()` (pasek z nazwami) albo
-   `lc_step_nav()` (kropki); zob. „Widgety krokowe”. Opcje dodatkowe obok
+   `lc_step_nav()` (kreski); zob. „Widgety krokowe”. Opcje dodatkowe obok
    kroków: `lc_chips()`.
 6. Bez emoji w tytułach, listach, trackerze i statusach. Kod przykładu (A1, B2)
    trafia do plakietki panelu albo do `lc_index()`.
@@ -647,7 +707,7 @@ Dwa wzorce, wybierane per widget:
   Rysunek i opis kroku: rycina lcSF (`fig.text`, pole `<id>_text`) albo `texts = `;
   kontrolka aktywna od kroku k w
   `lc_step_from(k, ...)` (wcześniej wyszarzona).
-- `lc_step_nav()` + `lc_step_text()` — kropki i „Dalej”, gdy liczy się
+- `lc_step_nav()` + `lc_step_text()` — kreski i „Dalej”, gdy liczy się
   miejsce (np. krótka sekwencja tabeli).
 
 Zasady wspólne: kroki od 1 (bez pustego kroku startowego, chyba że widget
@@ -661,3 +721,16 @@ kroków), `background` (niebo, mocno przezroczyste). Kontury słupków i pudełe
 czarne (`step_result()`), linie pomocnicze przerywane (`step_line()`), stała
 rama osi we wszystkich krokach (`step_frame()`), etykiety przy elementach
 (`step_label()`), bez tytułów i legend.
+
+
+## Suwaki G i H
+
+W obu kursach stosujemy jedną kontrolkę. Natywny `input[type=range]` wyznacza zakres, krok i bieżącą wartość. Etykieta zawiera nazwę i ewentualną jednostkę. W grupie suwaki mają wspólne wyrównanie. Cienki tor ma okrągły uchwyt z jasnym środkiem i zaznaczony odcinek od zera lub najbliższego końca skali. Kolor domyślny to bordo.
+
+Liczba leży nad prawym końcem toru, bez osobnego podkreślenia, ramki ani dymka. Kliknięcie zaznacza wartość i pokazuje fokus. Działają przecinek, kropka i klawisze strzałek. Po zakończeniu edycji widoczna jest wartość zgodna z krokiem i granicami suwaka. Zmiana przez wykres, klawiaturę, ustawienie gotowe lub reset aktualizuje wszystkie widoki.
+
+- **H** jest wariantem podstawowym. Stosujemy go dla liczebności, prostych słupków, czasu i pojedynczych progów.
+- **G** dodaje małą ilustrację SVG, jeśli pozwala odróżnić wpływ składowych modelu. Przykłady to przesunięcie prostej, obrót, rozrzut, położenie i szerokość rozkładu. Miniatura izoluje pojedynczy parametr przy stałych pozostałych. Kolor łączy ją z odpowiednim uchwytem.
+- **Manipulacja na wykresie** jest niezależna od miniaturek. Dodajemy ją, kiedy punkt, granica lub odcinek ma jednoznaczne przełożenie na parametr. Ruch zachowuje krok i ograniczenia suwaka. Wynik obliczeń, losowanie czy kilka możliwych interpretacji ruchu pozostawiamy bez uchwytu. Zawsze dostępne są suwak i wpisanie liczby.
+
+W rycinie lcSF pole `handles` specyfikacji wykresu opisuje uchwyty przez `id` suwaka, współrzędne `x` i `y`, oś ruchu `axis` (domyślnie x) i opcjonalnie mnożnik `factor`, symbol i kolor. Dla kontrolek tworzonych dynamicznie wywołujemy `lcSliders.init(kontener)`. Po programowym ustawieniu wartości poza lcSF wywołujemy `lcSliders.sync(input)`. Makiety porównawcze są w `makiety/beta.html#G`.

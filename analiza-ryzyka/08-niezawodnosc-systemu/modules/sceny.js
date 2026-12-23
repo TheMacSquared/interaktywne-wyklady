@@ -103,6 +103,27 @@
     return (k >= 10 ? k.toFixed(0) : k >= 0.95 ? k.toFixed(0) : k.toFixed(1)) + " na 1000";
   }
 
+  function showCoolingRoom(stage, outage) {
+    let hall = stage.querySelector(".s8-hall");
+    if (!hall) {
+      const {framed, coolingRoom} = riskFactory();
+      const lamp = (x,y) => `<g transform="translate(${x} ${y})">
+        <circle r="14" class="s8-lamp" stroke="#fff9df" stroke-width="3"/>
+        <g stroke="white" stroke-width="3.5">
+          <path class="s8-running" d="M-7 0L-2 5L7-5"/>
+          <path class="s8-stopped" d="M-5-5L5 5M-5 5L5-5"/>
+        </g></g>`;
+      stage.innerHTML = '<div class="s8-hall">'+framed("Dojrzewalnia",
+        '<g class="s8-machines">'+coolingRoom()+'</g>'+
+        lamp(222,31)+lamp(678,31)+lamp(495,62))+'</div>';
+      hall = stage.firstElementChild;
+    }
+    hall.classList.toggle("is-outage",outage);
+    hall.querySelector("svg").setAttribute("aria-label",outage ?
+      "Awaria rozdzielnicy Z. Wentylatory A i B stoją." :
+      "Hala dojrzewalni. Rozdzielnica Z zasila oba pracujące wentylatory A i B.");
+  }
+
   var scenes = {
     // Kadry policzone w R: config.frames = [{name, svg, body}].
     kadry: function (cfg, ui) {
@@ -115,7 +136,9 @@
         render: function () {
           var fr = cfg.frames[f];
           ui.set("head", head(fr.name, "Kadr " + (f + 1) + " z " + n));
-          ui.set("stage", fr.svg);
+          if (fr.svg === "hall-on" || fr.svg === "hall-off") {
+            showCoolingRoom(ui.slot("stage"), fr.svg === "hall-off");
+          } else ui.set("stage", fr.svg);
           ui.set("body", fr.body);
           ui.ends(f, n);
         }

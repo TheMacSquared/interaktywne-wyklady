@@ -24,6 +24,7 @@
         state.re = re; state.rw = rw;
         var left = t > cfg.time_max * 0.8;  // napisy przy prawej krawędzi stają po lewej stronie kreski
         return { x: [0, cfg.time_max], y: [0, 1], xLabelEvery: 500,
+          handles: [{id:"i10p7_t",x:t,y:0.35}],
           layers: [
             { type: "vline", x: cfg.cross, color: P.subtle, width: 1.2, dash: [3, 3] },
             { type: "text", x: cfg.cross, y: "top", text: "przecięcie " + Math.round(cfg.cross) + " " + cfg.unit, color: P.subtle, align: "left", mono: true },

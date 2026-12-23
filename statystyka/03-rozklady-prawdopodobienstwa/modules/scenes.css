@@ -23,11 +23,6 @@
 .lc-sc-curve { stroke: var(--upwr-ink); stroke-width: 2.5; }
 
 /* postaci i dymki */
-.lc-sc-person { fill: var(--upwr-ink-soft); }
-.lc-sc-person.is-wait { fill: var(--upwr-ink-subtle); opacity: .35; }
-.lc-sc-person.is-caller { fill: var(--upwr-ink); }
-.lc-sc-person.is-pass { fill: var(--upwr-ink-soft); }
-.lc-sc-phone { fill: var(--upwr-ink); stroke: var(--upwr-surface); stroke-width: 1; }
 .lc-sc-bubble { fill: var(--upwr-surface); stroke: var(--upwr-ink-subtle); stroke-width: 1.2; }
 .lc-sc-bubble-t { font: 13px var(--upwr-sans); fill: var(--upwr-ink-soft); }
 .lc-sc-ans { font: 700 15px var(--upwr-mono); fill: var(--upwr-ink); }
@@ -52,7 +47,6 @@
 .lc-sc-run { stroke: var(--upwr-accent); stroke-width: 2; }
 .lc-sc-run-dot { fill: var(--upwr-accent); }
 .lc-sc-price { stroke: var(--upwr-ink-soft); stroke-width: 1.5; stroke-dasharray: 2 3; }
-.lc-sc-price-t { font: 12px var(--upwr-mono); fill: var(--upwr-ink-soft); }
 .lc-sc-val.is-in { fill: var(--upwr-surface); }
 /* przełączniki scen nie kurczą się (dłuższe podpisy niż same liczby) */
 .lc-stepper:has(.lc-sc) .lc-stepper-head .lc-toolbar > .lc-step-ctl:has([data-sc-opt]) { flex: 0 1 auto; }
@@ -65,13 +59,10 @@
 .lc-sc-limit { stroke: var(--upwr-ink-soft); stroke-width: 2.5; }
 
 /* góra i szlaki */
-.lc-sc-mount { fill: var(--upwr-sage-tint); stroke: var(--upwr-rule); stroke-width: 1; }
 .lc-sc-trail { stroke: var(--upwr-ink-subtle); stroke-width: 2; stroke-dasharray: 4 4; opacity: .55; }
 .lc-sc-trail.is-used { stroke: var(--upwr-ink); opacity: .9; }
 .lc-sc-trail-sign { fill: #fff; stroke: var(--upwr-ink-subtle); stroke-width: .8; }
 .lc-sc-trail-peak { font: 700 15px var(--upwr-sans); fill: var(--upwr-ink); }
-.lc-sc-trail-head { fill: var(--upwr-ink); }
-.lc-sc-trail-body { stroke: var(--upwr-ink); stroke-width: .8; }
 .lc-sc-trail-meet { fill: none; stroke: var(--upwr-accent); stroke-width: 3; }
 .lc-sc-trail-shirt { stroke: var(--upwr-ink); stroke-width: 1; }
 .lc-sc-trail-res { font: 700 22px var(--upwr-mono); fill: var(--upwr-ink-subtle); }

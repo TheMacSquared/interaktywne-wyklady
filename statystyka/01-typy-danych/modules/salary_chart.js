@@ -11,6 +11,54 @@
   var U = window.lc01;
   if (!U) return;
 
+  // Ryc. 3.4. Pracownicy tworzą tło, liczebność próby odczytujemy z wykresu.
+  function office(hist, handle) {
+    var head = '<path fill="#edb581" d="M-9 12Q-10 0 3 2Q14 2 11 17L7 22V28H-5V21Q-10 21 -9 16L-13 15Z"/>'+
+      '<path fill="#a5adb0" d="M-10 9Q-14 3 -5 1Q7 -4 12 5Q15 12 8 19L6 12L3 15L1 7Q-5 10 -10 9Z"/>'+
+      '<path fill="#f3e8cd" d="M-11 11H-3V15Q-7 19 -10 15Z"/><path d="M-3 12L5 11M-8 18L-5 19"/>'+
+      '<path fill="#263e56" d="M-18 46L-16 32Q-16 27 -6 24L1 29L7 23Q17 25 18 34L19 46Z"/>'+
+      '<path fill="#fffdf3" d="M-6 24L1 29L7 23L1 44Z"/><path fill="#903449" stroke="none" d="M-2 29H4L2 33L3 39L1 44L-2 38L0 33Z"/>';
+    function desk(x, flip, shirt, hair, skin, bun) {
+      return '<g transform="translate('+x+' 0) scale('+(flip?-1:1)+' 1)">'+
+        '<rect x="-47" y="58" width="31" height="49" rx="8" fill="#4a6070"/>'+
+        (bun?'<circle cx="-38" cy="33" r="9" fill="'+hair+'"/>':'')+
+        '<path fill="'+skin+'" d="M-31 60L-31 46Q-42 26 -20 26Q-11 26 -11 38L-7 43L-11 44Q-10 52 -21 50V60Z"/>'+
+        '<path fill="'+hair+'" d="M-32 49Q-48 24 -26 22Q-10 20 -9 32L-23 30L-25 39L-30 37Z"/>'+
+        '<circle cx="-16" cy="38" r="1.5" stroke="none"/><path d="M-11 46L-15 47"/>'+
+        '<path fill="'+shirt+'" d="M-39 99L-38 66Q-38 55 -31 53L-22 60L-20 54Q-12 57 -11 71L-7 99Z"/>'+
+        '<path fill="'+skin+'" d="M-1 82Q10 77 17 86H-1Z"/><path fill="'+shirt+'" d="M-35 67L-30 86H1V78L-19 76L-24 64"/>'+
+        '<path fill="#384e5d" d="M14 48H57L51 76H8ZM29 76H36V84H45V87H20V84H29Z"/><path stroke="#b6ced0" d="M18 53H51"/>'+
+        '<path fill="#d3a377" d="M-51 87H69V96H-51Z"/><path fill="#926849" d="M-44 96H-35V112H-44ZM55 96H63V112H55Z"/></g>';
+    }
+    hist.insertAdjacentHTML('beforebegin',
+      '<svg viewBox="0 0 640 112" aria-hidden="true" style="display:block;width:100%;margin:12px 0" stroke="#223b4c" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">'+
+      '<g stroke="none"><path fill="#eadfc7" d="M0 0H640V112H0Z"/><path fill="#a3c6c7" d="M0 65H640V102H0Z"/><path fill="#ad9d89" d="M0 102H640V112H0Z"/>'+
+      '<path fill="#aed4e2" d="M14 8H443V74H14Z"/><circle cx="301" cy="32" r="19" fill="#ffda87"/>'+
+      '<path fill="#7795a2" d="M14 43H60V56H91V34H152V47H195V28H233V61H270V42H318V54H385V26H426V51H443V74H14Z"/>'+
+      '<path stroke="#fff9e6" stroke-width="5" fill="none" d="M14 8H443V74H14ZM14 26H443M112 8V74M224 8V74M341 8V74"/>'+
+      '<path fill="#694c40" d="M498 6H600V103H498Z"/><path fill="#95b5bd" d="M504 12H594V102H504Z"/></g>'+
+      desk(78,false,'#bf7940','#533830','#edb98b',true)+desk(224,true,'#52778c','#253745','#bd794c',false)+desk(364,false,'#94475a','#733f31','#edb17b',false)+
+      '<path fill="#507875" d="M467 86Q437 81 440 54Q459 57 467 86Q453 41 472 33Q481 53 470 80Q480 49 493 58Q493 78 467 86Z"/><path fill="#bf7549" d="M453 81H484L479 106H458Z"/>'+
+      '<g data-office-door=""><path fill="#af714c" d="M504 12H594V102H504Z"/><path fill="#ffebbc" d="M518 30H580V47H518Z"/><text x="549" y="42" stroke="none" fill="#24394b" text-anchor="middle" font-weight="700" font-size="10">PREZES</text><path stroke="#ffe0a2" stroke-width="4" d="M514 64H529"/></g>'+
+      '<g data-office-boss="" style="display:none"><path fill="#b77950" d="M594 12L628 2V111L594 102Z"/><path stroke="#ffdc8a" stroke-width="4" d="M611 62L622 63"/>'+
+      '<g transform="translate(538 14)"><path fill="#354a5b" d="M-14 43H15L20 89H10L1 59L-9 90H-21Z"/><path d="M-21 85H-10V91H-28ZM9 85H20V91H4Z" fill="#253442"/>'+
+      '<path fill="#263e56" d="M-16 33H16L19 56H-18Z"/>'+head+
+      '<path fill="#efb880" d="M10 58H19V64Q16 70 11 64Z"/><path fill="#263e56" d="M18 33L20 59H9L8 37"/><path fill="none" d="M9 69V64H21V69"/><rect x="0" y="68" width="31" height="17" rx="2" fill="#995338"/><path stroke="#f1c47e" d="M2 75H29"/></g></g></svg>');
+    var scene = hist.previousElementSibling;
+    if (handle) {
+      handle.element.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="-25 -5 50 55" style="position:absolute;left:50%;bottom:calc(50% + 6px);transform:translateX(-50%);width:32px;height:36px;overflow:visible" stroke="#25394b" stroke-width="2" stroke-linejoin="round"><path fill="#fff6de" stroke="var(--upwr-accent)" stroke-width="3" d="M0 52L-8 42A23 23 0 1 1 8 42Z"/><g transform="translate(0 1) scale(.84)">'+head+'</g></svg>');
+      handle.element.parentElement.style.minHeight = 'max(148px, 9em)';
+    }
+    var door = scene.querySelector('[data-office-door]'), boss = scene.querySelector('[data-office-boss]');
+    return function (present) {
+      if (present === (boss.style.display !== 'none')) return;
+      door.style.display = present ? 'none' : '';
+      boss.style.display = present ? '' : 'none';
+      if (present && boss.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        boss.lastElementChild.animate([{transform:'translate(559px, 14px)',opacity:0},{transform:'translate(538px, 14px)',opacity:1}], {duration:420,easing:'ease-out'});
+    };
+  }
+
   function init(root) {
     var cfg = JSON.parse(root.dataset.config || "{}");
     var eHist = root.querySelector('.lc-ec[data-role="hist"]');
@@ -63,6 +111,7 @@
       }
     });
     if (bossHandle) bossHandle.element.hidden = true;
+    var showBoss = btn.ceo ? office(eHist.parentElement, bossHandle) : null;
     function positionBoss() {
       var boss = ceo(); if (!bossHandle || !boss) return;
       var q = chStrip.convertToPixel({ gridIndex: 0 }, [boss.v, boss.j]);
@@ -169,7 +218,7 @@
         set("d-median", Charts.fmtSigned(med - baseStats.median, 0, true));
         set("d-trim", Charts.fmtSigned(tr - baseStats.trim, 0, true));
       }
-      if (btn.ceo) btn.ceo.disabled = !!ceo();
+      if (btn.ceo) { btn.ceo.disabled = !!ceo(); showBoss(btn.ceo.disabled); }
       if (bossHandle) {
         var bs = ceo(); bossHandle.element.hidden = !bs;
         if (bs) {

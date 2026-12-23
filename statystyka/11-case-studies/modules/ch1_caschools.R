@@ -442,14 +442,14 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     sam STR, potem dochód, odsetek uczniów uczących się angielskiego
     i odsetek dotacji do obiadu. Tabela podaje współczynnik przy STR,
     jego ", gloss("p-wartość"), " oraz dwie miary porównawcze z rozdziału 04 wykładu 07:
-    ", gloss("skorygowany R²"), " i ", gloss("AIC"), ". Wykres pod tabelą
+    ", gloss("skorygowany R²"), " i ", gloss("AIC"), ". Wykres
     pokazuje współczynnik STR w kolejnych modelach."),
 
   figure_panel(
     label = "Ryc. 1.8",
     title = "Seria modeli i współczynnik przy STR",
-    ch1_model_comparison_ui(),
-    ch1_beta_str_fig()
+    lc_linked_views(ch1_model_comparison_ui(), ch1_beta_str_fig(),
+      seq_len(nrow(ch1_models_data())))
   ),
 
   case_quiz_ui("ch1_quiz_drop",

@@ -71,7 +71,116 @@
     rect(g,235,151,10,5,soft,1);line(g,239,164,248,161,soft,1);line(g,242,173,251,170,soft,1);
   }
   // Wspólne elementy ilustracji dla sceny z siatkami w rozdziale 2.
-  window.lcEditorialScene = {room: room, person: editorialPerson, station: station};
+  // Korytarz przy sali 21. Tło nie zmienia się między pomiarami.
+  var outline="#223c4c", hall;
+  function corridor(parent) {
+    if(hall) { parent.appendChild(hall); return; }
+    var g=hall=e("g",{"stroke-linejoin":"round"},parent);
+    rect(g,0,0,840,280,"#e8e2cd");
+    rect(g,0,144,840,86,"#85b1ad");
+    rect(g,0,139,840,6,"#477677");
+    rect(g,0,223,840,9,outline);
+    rect(g,0,232,840,48,"#c0c5b8");
+    for(var i=-4;i<=4;i++)line(g,420+i*90,232,420+i*125,280,"#8daba8",2);
+    line(g,0,252,840,252,"#8daba8",2);
+    path(g,"M0 0H840V17H0Z","#b5c9be");
+    [175,510].forEach(function(x){
+      rect(g,x,6,139,14,"#7f9895",3);
+      rect(g,x+3,6,133,10,"#fff9da",2);
+    });
+    // W otwartych drzwiach widać tablicę i ławki.
+    rect(g,36,64,126,171,outline);
+    rect(g,43,71,112,155,"#859892");
+    rect(g,56,94,99,66,"#244d50",1,"#e7c18e");
+    path(g,"M79 138L95 122L113 131L142 105M85 148H135M84 101V148",null,"#cbdad0",2);
+    [176,202].forEach(function(y){
+      rect(g,66,y,90,25,"#664e41");
+      rect(g,65,y,91,7,"#da9a5c",1,outline);
+    });
+    path(g,"M43 71L9 57V255L43 231Z","#ad6545",outline,3);
+    path(g,"M17 81L36 87V147L17 150Z","#acd6dc",outline,2);
+    line(g,15,175,25,172,"#ffcf75",5);
+    rect(g,49,30,99,27,outline,3);
+    text(g,98,49,"SALA 21","",16,"middle").style.cssText="fill:#fff6dd;font-weight:700;letter-spacing:1.6px";
+    rect(g,259,34,14,191,"#d1cbb7");
+    // Okna wychodzą na kampus.
+    rect(g,435,31,379,137,"#fff7dd",1,outline);
+    rect(g,443,39,363,120,"#a4ced9");
+    ellipse(g,718,73,25,25,"#ffdc8c");
+    path(g,"M443 104Q490 74 542 99T664 98T806 90V159H443Z","#719fa4");
+    rect(g,540,95,132,64,"#cb9068");
+    path(g,"M524 96L551 75H662L686 96Z","#914e3b");
+    for(i=0;i<6;i++)rect(g,550+i*20,106,10,23,"#426475");
+    for(i=0;i<13;i++)ellipse(g,468+i*26,148,23,20+i%4*6,i%2?"#508579":"#78a288");
+    rect(g,443,154,363,7,"#fff7dd");
+    [498,624,750].forEach(function(x){rect(g,x,38,7,121,"#fff7dd");});
+    rect(g,440,64,368,5,"#fff7dd");
+    rect(g,429,165,391,7,"#526d71");
+    ellipse(g,389,57,24,24,outline);
+    ellipse(g,389,57,20,20,"#fff9e6");
+    path(g,"M389 41V57L400 63",null,outline,3);
+    rect(g,269,68,15,190,"#ffcb64",2,outline);
+    for(i=0;i<=23;i++)line(g,270,254-i*8,i%5?275:280,254-i*8,outline,1.6);
+    rect(g,260,256,77,5,outline,2);
+  }
+
+  function student(parent,x,base,height,index,pose,head) {
+    var observer=pose==="observer", waiting=pose==="wait";
+    var s=height/160, dir=observer?1:-1;
+    var g=e("g",{transform:"translate("+x+" "+base+") scale("+dir*s+" "+s+")",
+      "stroke-linejoin":"round","stroke-linecap":"round"},parent);
+    var coat=observer?"#307977":["#b94e39","#47739a","#d99939","#397970","#94607a","#527f8d","#b65f43"][index%7];
+    var skin=observer?"#e8a975":skins[index%5],hair=["#3c3437","#703e2c","#233949","#954f2c"][index%4];
+    function shape(d,c){path(g,d,c,outline,2.4);}
+    ellipse(g,0,2,27,4,"#78958e").setAttribute("opacity",".55");
+    shape("M-17 -69L-15 -8H-4L1 -52L7 -7H18L17 -69Z",index%3?"#39546a":"#47505b");
+    shape("M-16 -9H-4L4 -4V0H-17ZM7 -9H18L26 -4V0H7Z","#fff1d2");
+    if(waiting && index%2===0)shape("M-14 -113Q-34 -117 -32 -96L-30 -72Q-29 -65 -13 -69Z","#bd7544");
+    if(index%3===1)shape("M-13 -145Q-25 -145 -23 -119L-28 -108Q-12 -103 -8 -125Z",hair);
+    shape("M-8 -130V-112L10 -110V-130Z",skin);
+    shape("M-9 -118Q-20 -117 -20 -99L-19 -66H19L17 -104Q16 -115 9 -118L3 -109Z",coat);
+    path(g,"M-18 -81L-10 -106L-6 -76L17 -71V-67H-18Z","#193748").setAttribute("opacity",".22");
+    if(index%2===0)shape("M-13 -118L-4 -105L3 -110L10 -104L13 -116L9 -120L3 -111L-8 -121Z","#fff0d6");
+    else path(g,"M-16 -117Q1 -98 13 -117M1 -110V-96M7 -110V-99",null,"#fff0d6",2);
+    shape("M-13 -144Q-11 -157 6 -154L15 -148L16 -140L21 -133L16 -132Q16 -119 7 -121L-5 -124L-12 -134Z",skin);
+    shape(["M-10 -126Q-23 -145 -12 -153Q-6 -162 9 -158Q21 -159 18 -149L2 -145L-2 -135L-9 -139Z",
+      "M-12 -127Q-26 -151 -6 -158Q13 -164 17 -146L3 -150L-5 -135L-10 -137Z",
+      "M-12 -128Q-22 -131 -18 -142Q-24 -153 -12 -154Q-10 -163 1 -158Q10 -163 15 -155Q24 -149 15 -145L0 -145L-3 -136L-10 -138Z"][index%3],hair);
+    ellipse(g,10,-139,1.9,2,outline);
+    path(g,"M8 -127Q11 -125 15 -128",null,outline,1.5);
+    if(observer||index%4===1){
+      e("circle",{cx:11,cy:-139,r:6,fill:"none",stroke:outline,"stroke-width":2},g);
+      line(g,-5,-142,5,-140,outline,2);
+    }
+    if(observer){
+      // Przedramię i dłoń podtrzymują ruchomy suwak wzrostomierza.
+      var y=(head-base)/s;
+      shape("M11 -110L31 -101L51 "+(y+2)+"l8 5L39 -85Q36 -81 29 -84L15 -90Z",coat);
+      ellipse(g,56,y+2,6,7,skin);
+      shape("M12 -98L38 -104L46 -66L20 -60Z","#da9e55");
+      shape("M16 -95L35 -99L41 -70L22 -66Z","#fff5d8");
+      shape("M-18 -108Q-25 -110 -24 -94L-21 -75Q-20 -68 -12 -68L19 -76L16 -88L-9 -85L-8 -100",coat);
+      shape("M16 -88L24 -91Q33 -87 24 -78L19 -76Z",skin);
+    } else if(waiting && index%2){
+      // Zeszyt podtrzymywany zgiętym ramieniem.
+      shape("M4 -99L23 -103L28 -75L10 -71Z","#f8e6bf");
+      path(g,"M8 -98L13 -73",null,"#bd7544",2);
+      shape("M12 -87L18 -90Q22 -92 22 -89L20 -87L25 -88Q29 -87 27 -82Q26 -78 19 -77L14 -77Z",skin);
+      shape("M-12 -111C-20 -111 -24 -103 -23 -94L-21 -81Q-20 -71 -11 -72L16 -76L13 -88L-8 -86L-9 -102",coat);
+      path(g,"M9 -87L11 -76",null,outline,1.5);
+    } else {
+      shape("M-17 -76L-16 -62Q-9 -53 -6 -64L-7 -76Z",skin);
+      shape("M-17 -109Q-24 -105 -22 -93L-19 -72H-5L-7 -101",coat);
+      if(waiting)path(g,"M-14 -113Q2 -110 -5 -84",null,outline,4);
+    }
+  }
+
+  function slider(g,head) {
+    rect(g,265,head-9,65,9,"#bc5038",2,outline);
+    rect(g,265,head-13,21,17,"#de6849",3,outline);
+    ellipse(g,275,head-5,3,3,"#ffda88");
+  }
+  window.lcEditorialScene = {room: corridor, person: student, station: slider};
 
   function init(root) {
     var art=root.querySelector(".vs-art"),read=root.querySelector(".vs-read");

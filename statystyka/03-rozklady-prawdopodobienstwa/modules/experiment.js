@@ -369,10 +369,8 @@
         if (o) {
           var bw = 12 + (Math.min(HI, Math.max(LO, x)) - LO) / (HI - LO) * 16;
           var cx = PX - 130 * Math.pow(1 - walk, 2), stepping = walk < 1, bob = stepping ? Math.sin(f * 90) * 2.5 : 0;
-          svg("circle", { cx: cx, cy: 14 - Math.abs(bob) * 0.4, r: 7, class: "lc-exp-person" }, g);
-          svg("rect", { x: cx - bw / 2, y: 24 - Math.abs(bob) * 0.4, width: bw, height: 24, rx: 7, class: "lc-exp-person" }, g);
-          svg("rect", { x: cx - bw / 4 - 3, y: 46 - Math.max(0, bob), width: 6, height: 14 + Math.max(0, bob), rx: 2, class: "lc-exp-person" }, g);
-          svg("rect", { x: cx + bw / 4 - 3, y: 46 - Math.max(0, -bob), width: 6, height: 14 + Math.max(0, -bob), rx: 2, class: "lc-exp-person" }, g);
+          var walker = svg("g", { transform: "translate(" + cx + " 0) scale(" + bw / 17 + " 1)" }, g);
+          lcStory.actor(walker, 0, 60 - Math.abs(bob) * .4, .53, "weigh", false, bob * 5);
         }
         var v = LO + (x - LO) * (1 - Math.pow(1 - ng, 3) * Math.cos(ng * 10)), tip = pt(v, GR - 10);
         svg("line", { x1: GX, y1: GY, x2: tip[0], y2: tip[1], class: "lc-exp-needle" }, g);

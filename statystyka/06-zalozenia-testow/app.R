@@ -65,6 +65,8 @@ source(file.path(app_dir, "modules", "pojecia.R"),        local = TRUE)
 
 .chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui)
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "zalozenia-testow",
   lecture_num   = "06",
@@ -75,6 +77,7 @@ ui <- lecture_page(
   drawer        = zal_drawer,
   # Scena SVG (dwie zmiany w hali montażowej): rozdz. 2
   header_extras = tagList(
+    prototype_assets("06", shared_root),
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
     includeScript(file.path(app_dir, "modules", "scenes.js")),
     # Ryciny liczone w przeglądarce: silnik lcSF na ECharts, rozkłady, testy i ryciny wykładu.
@@ -86,9 +89,6 @@ ui <- lecture_page(
     includeScript(file.path(app_dir, "modules", "figures.js")),
     lc_sf_styles(),
     tags$style(HTML("
-      .lc-stepper-head .lc-toolbar > .lc-grp { flex: 0 0 auto; }
-      .lc-stepper-head .lc-toolbar .lc-seg { flex-wrap: nowrap; }
-      .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
       .lc-sf-empty { text-align: center; color: var(--upwr-reference); font-size: 1.2em; padding: 3em 0; }
     "))
   )

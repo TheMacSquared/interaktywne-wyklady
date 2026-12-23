@@ -134,6 +134,8 @@
       var cfg = state.config, mu = cfg.mu, sd = cfg.sd;
       var s = sliders(state.root), lo = Math.min(s.a, s.b), hi = Math.max(s.a, s.b);
       return { x: X, y: [0, 0.16], xTicks: XT, xName: "Temperatura łożyska (°C)", yName: "Gęstość",
+        handles: [{id:"z6p3_a",x:s.a,y:U.dnorm(s.a,mu,sd),symbol:"a"},
+                  {id:"z6p3_b",x:s.b,y:U.dnorm(s.b,mu,sd)*0.45,symbol:"b"}],
         layers: [
           { type: "line", data: U.curve(mu, sd, lo, hi), color: P.niebo, width: 0, fill: P.niebo, fillAlpha: 0.45 },
           { type: "line", data: U.curve(mu, sd, X[0], X[1]), color: P.secondary, width: 2.2 },

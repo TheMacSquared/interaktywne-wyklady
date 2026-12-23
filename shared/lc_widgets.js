@@ -6,55 +6,6 @@
   // Język strony: potrzebny do dzielenia wyrazów (hyphens: auto) w justowanym tekście.
   document.documentElement.setAttribute('lang', 'pl');
 
-  // --- Liczby jak lc_fmt() w R: kropka dziesiętna, bez końcowych zer ---
-  function lcFormat(value, digits, suffix) {
-    var x = Number(value);
-    if (!isFinite(x)) return String(value);
-    var s = Math.abs(x).toFixed(digits);
-    if (digits > 0) s = s.replace(/\.?0+$/, '');
-    var neg = x < 0 && Number(s) !== 0;
-    return (neg ? '-' : '') + s + (suffix || '');
-  }
-
-  // --- Suwak: wartość w etykiecie ---
-  function updateSliderOutput(input) {
-    if (!input || !input.id) return;
-    var outputs = document.querySelectorAll('output[data-lc-slider="' + input.id + '"]');
-    if (!outputs.length) return;
-    var slider = window.jQuery && window.jQuery(input).data('ionRangeSlider');
-    var value = slider ? slider.result.from : input.value;
-    outputs.forEach(function(o) {
-      var digits = Number(o.getAttribute('data-digits')) || 0;
-      var suffix = o.getAttribute('data-suffix');
-      o.textContent = lcFormat(value, digits, suffix);
-      // Końce toru: aktualne min i max suwaka.
-      var group = o.closest('.lc-slider');
-      var ends = group && group.querySelectorAll('.lc-slider-ends span');
-      if (slider && ends && ends.length === 2) {
-        ends[0].textContent = lcFormat(slider.result.min, digits, suffix);
-        ends[1].textContent = lcFormat(slider.result.max, digits, suffix);
-      }
-    });
-  }
-  document.addEventListener('input', function(e) {
-    if (e.target.classList && e.target.classList.contains('js-range-slider')) updateSliderOutput(e.target);
-  });
-  if (window.jQuery) {
-    window.jQuery(document).on('change', '.js-range-slider', function() { updateSliderOutput(this); });
-  }
-
-  // Suwaki uruchamiamy sami. ionRangeSlider czyta konfigurację z atrybutów data-*
-  // i sam zgłasza zdarzenia input i change.
-  function initStaticSliders() {
-    var $ = window.jQuery;
-    if (!$ || !$.fn || !$.fn.ionRangeSlider) return;
-    $('.js-range-slider').each(function() {
-      if (!$(this).data('ionRangeSlider')) $(this).ionRangeSlider();
-      updateSliderOutput(this);
-    });
-  }
-  document.addEventListener('DOMContentLoaded', initStaticSliders);
-
   // --- Segment: wyłączenie wartości wybranej w segmencie powiązanym ---
   function syncExclusive(group) {
     var otherId = group.getAttribute('data-lc-exclusive');
@@ -418,7 +369,7 @@
     var el = document.getElementById(id);
     if (el && el.classList.contains('lc-step-nav')) return Number(el.getAttribute('data-step')) || 0;
     if (el && el.tagName === 'INPUT' && el.type === 'checkbox') return el.checked;
-    if (el && el.tagName === 'INPUT' && (el.type === 'number' || el.classList.contains('js-range-slider'))) {
+    if (el && el.tagName === 'INPUT' && (el.type === 'number' || el.type === 'range')) {
       var raw = el.value !== '' ? el.value : el.getAttribute('data-from');
       return raw === null || raw === '' ? null : Number(raw);
     }
@@ -520,4 +471,64 @@
   }
   document.addEventListener('DOMContentLoaded', initReads);
   window.addEventListener('load', initReads);
+})();
+
+// Wspólne zaznaczenie w układzie F. Przyciski w komórkach zachowują semantykę tabeli.
+(function () {
+  function mark(node, key, cell) {
+    node.dataset.linkKey = key;
+    if (cell.querySelector('button')) return;
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'lc-link-pick';
+    control.setAttribute('aria-pressed', 'false');
+    while (cell.firstChild) control.appendChild(cell.firstChild);
+    cell.appendChild(control);
+  }
+  function prepare(box) {
+    if (box.classList.contains('lc-linked-tree')) {
+      const tables = box.querySelectorAll('table');
+      tables[0].tBodies[0].querySelectorAll('tr').forEach((row,i)=>{
+        [1,2].forEach(j=>mark(row.cells[j],2*i+j,row.cells[j]));
+      });
+      tables[1].tBodies[0].querySelectorAll('tr').forEach((row,i)=>mark(row,i+1,row.cells[2]));
+    } else {
+      const values = box.dataset.lcValues.split(',');
+      box.querySelectorAll('tbody').forEach(body=>{
+        if (body.rows.length !== values.length) return;
+        Array.from(body.rows).forEach((row,i)=>mark(row,values[i],row.cells[0]));
+      });
+    }
+  }
+  document.addEventListener('lc:link-select',function(e){
+    const box=e.target.closest('.lc-linked');
+    if (!box) return;
+    const keys=e.detail.map(String);
+    box.querySelectorAll('[data-link-key]').forEach(node=>{
+      const on=keys.includes(node.dataset.linkKey);
+      node.classList.toggle('is-linked',on);
+      node.querySelector('.lc-link-pick')?.setAttribute('aria-pressed',String(on));
+    });
+  });
+  document.addEventListener('click',function(e){
+    const item=e.target.closest('.lc-linked [data-link-key]');
+    if (!item) return;
+    const box=item.closest('.lc-linked');
+    const key=item.classList.contains('is-linked') ? null : item.dataset.linkKey;
+    if (box.dataset.lcValues) {
+      box.querySelector('.lc-sf').dispatchEvent(new CustomEvent('lc:link-row',{detail:key}));
+    } else {
+      box.dispatchEvent(new CustomEvent('lc:link-select',{bubbles:true,detail:key?[key]:[]}));
+    }
+  });
+  function scan(){
+    document.querySelectorAll('.lc-linked:not([data-link-ready])').forEach(box=>{
+      box.dataset.linkReady='1';
+      prepare(box);
+    });
+  }
+  document.addEventListener('DOMContentLoaded',scan);
+  new MutationObserver(records=>{
+    if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1 && (n.matches('.lc-linked')||n.querySelector('.lc-linked')))))scan();
+  }).observe(document.documentElement,{subtree:true,childList:true});
 })();

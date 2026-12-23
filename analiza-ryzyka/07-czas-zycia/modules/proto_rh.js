@@ -155,6 +155,7 @@
         var X = [0, 3000];
         return {
           x: X, y: [0, 1], xLabelEvery: 500,
+          handles: [{id:"c7p21a_t",x:t,y:rW}],
           layers: [
             { type: "line", data: U.fcurve(function (x) { return U.wR(x, EXP.beta, EXP.eta); }, X[0], X[1], 300),
               color: P.niebo, width: 1.8, dash: [5, 4] },

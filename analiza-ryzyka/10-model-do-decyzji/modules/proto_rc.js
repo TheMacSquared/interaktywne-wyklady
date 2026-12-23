@@ -4,7 +4,7 @@
 //
 //   detektor — Piaskownica „Co zmienia FPR, a co czułość” (P5B): dwa paski 100%.
 //              Pasek 1: P(D | I) = 1 − czułość (do drzewa). Pasek 2: P(I | alarm)
-//              dla operatora przy P(I) z konfiguracji. Suwaki FPR i czułości.
+//              dla operatora przy wybranym P(I), FPR i czułości.
 (function () {
   "use strict";
   var Z = window.lcI10;
@@ -49,9 +49,9 @@
       return {
         on: {},
         render: function () {
-          var fpr = U.sliderValue(ui.root, "i10p5b_fpr", cfg.fpr);
-          var sens = U.sliderValue(ui.root, "i10p5b_sens", cfg.sens);
-          var prev = cfg.init, n = cfg.n;
+          var fpr = U.sliderValue(ui.root, "i10_fpr", cfg.fpr);
+          var sens = U.sliderValue(ui.root, "i10_sens", cfg.sens);
+          var prev = U.sliderValue(ui.root, "i10_init", cfg.init), n = cfg.n;
           var post = U.bayes(prev, sens, fpr);
           var miss = 1 - sens;
           var postOk = isFinite(post) ? post : 0;

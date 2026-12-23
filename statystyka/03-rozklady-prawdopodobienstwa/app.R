@@ -73,6 +73,8 @@ source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 .chapters <- list(ch1_ui, ch2_ev_var_ui, ch3_ui, ch4_ui,
                   ch5_ui, ch6_ui)
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "rozklady-prawdopodobienstwa",
   lecture_num   = "03",
@@ -83,6 +85,7 @@ ui <- lecture_page(
   drawer = rozklady_drawer,
   # Wykresy JS w ECharts (lc_charts.js); sceny w scenes.js / scenes.css
   header_extras = tagList(
+    prototype_assets("03", shared_root),
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),
     # Ryciny liczone w przeglądarce: silnik lcSF, rozkłady lcDist, ryciny wykładu.
@@ -109,6 +112,7 @@ ui <- lecture_page(
     s3p_ec_css,
     s3p_4ax_css,
     s3p_54_css,
+    includeScript(file.path(project_root, "R", "story_art.js")),
     includeScript(file.path(app_dir, "modules", "experiment.js")),
     # Sceny „od intuicji do formalizmu” (scenes.js, scenes.css)
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
@@ -138,13 +142,10 @@ ui <- lecture_page(
       .lc-exp-axtitle { font: 13px var(--upwr-sans); fill: var(--upwr-ink-soft); }
       .lc-exp-n { font: 13px var(--upwr-mono); fill: var(--upwr-ink-subtle); }
       .lc-exp-ball { fill: var(--upwr-accent); }
-      .lc-stepper-head .lc-toolbar > .lc-grp { flex: 0 0 auto; }
-      .lc-stepper-head .lc-toolbar .lc-seg { flex-wrap: nowrap; }
       .lc-exp-cloud { fill: var(--upwr-ink-subtle); opacity: .55; stroke: none; }
       .lc-exp-drop { stroke: var(--upwr-cat-niebo); stroke-width: 2; stroke-linecap: round; }
       .lc-exp-sun { fill: var(--upwr-single-alt); }
       .lc-exp-sunray { stroke: var(--upwr-single-alt); stroke-width: 2.5; stroke-linecap: round; }
-      .lc-exp-person { fill: var(--upwr-ink-soft); }
       .lc-exp-scale { fill: var(--upwr-rule); stroke: var(--upwr-ink-subtle); }
       .lc-exp-gauge { fill: none; stroke: var(--upwr-rule); stroke-width: 6; }
       .lc-exp-gaugetick { stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
@@ -152,7 +153,6 @@ ui <- lecture_page(
       .lc-exp-needlehub { fill: var(--upwr-accent); }
       .lc-exp-trail { stroke: var(--upwr-accent); stroke-width: 2; opacity: .55; }
       .lc-exp-curve { stroke: var(--upwr-ink); stroke-width: 2.5; }
-      .lc-seg button[aria-pressed='true'] { background: var(--upwr-accent); color: var(--upwr-surface); }
       .lc-exp-slot { fill: none; stroke: var(--upwr-rule); stroke-width: 1.5; stroke-dasharray: 3 4; }
       .lc-exp-event { fill: var(--upwr-ink-subtle); stroke: var(--upwr-surface); stroke-width: 1.5; }
       .lc-exp-event.is-hit { fill: var(--upwr-accent); }

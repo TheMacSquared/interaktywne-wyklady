@@ -6,19 +6,13 @@
 .lc-sc-sub { font: 13px var(--upwr-sans); fill: var(--upwr-ink-subtle); }
 .lc-sc-n { font: 13px var(--upwr-mono); fill: var(--upwr-ink-subtle); }
 .lc-sc-n.is-hit { fill: var(--upwr-accent); font-weight: 600; }
-.lc-sc-big { font: 700 54px var(--upwr-serif); fill: var(--upwr-ink-subtle); opacity: .6; }
 .lc-sc-read { font: 700 20px var(--upwr-mono); fill: var(--upwr-accent); }
 .lc-sc-read.is-plain { font: 500 15px var(--upwr-mono); fill: var(--upwr-ink-soft); }
 .lc-sc-log { font: 500 15px var(--upwr-mono); fill: var(--upwr-ink-soft); }
 .lc-sc-log.is-x { fill: var(--upwr-ink); font-weight: 700; }
 
 /* worek i kulki */
-.lc-sc-sack { fill: #cdb98f; stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
-.lc-sc-sack-top { fill: #b8a278; stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
-.lc-sc-rope { stroke: var(--upwr-ink-subtle); stroke-width: 3; stroke-linecap: round; }
 .lc-sc-jar { fill: var(--upwr-surface); stroke: var(--upwr-ink-subtle); stroke-width: 2; }
-.lc-sc-ball { fill: var(--upwr-cat-niebo); stroke: var(--upwr-surface); stroke-width: 1; }
-.lc-sc-ball.is-hit { fill: var(--upwr-accent); }
 .lc-sc-token { fill: var(--upwr-accent); opacity: .85; stroke: var(--upwr-surface); stroke-width: 1; }
 .lc-sc-param { stroke: var(--upwr-ink); stroke-width: 2; stroke-dasharray: 5 4; }
 .lc-sc-param-t { font: 700 14px var(--upwr-mono); fill: var(--upwr-ink); }
@@ -33,8 +27,6 @@
 .lc-sc-mark.is-ok { fill: var(--upwr-cat-szalwia, #3f8f5f); }
 .lc-sc-mark.is-no { fill: var(--upwr-accent); }
 .lc-sc-person { fill: var(--upwr-ink-subtle); }
-.lc-sc-person.is-lady { fill: var(--upwr-accent); }
-.lc-sc-bow { fill: var(--upwr-single-alt); }
 .lc-sc-bar { fill: var(--upwr-ink-subtle); opacity: .55; }
 .lc-sc-bar.is-hit { fill: var(--upwr-accent); opacity: .85; }
 .lc-sc-theory { fill: var(--upwr-surface); stroke: var(--upwr-ink); stroke-width: 2; }
@@ -43,9 +35,7 @@
 .lc-sc-dot { fill: var(--upwr-cat-niebo); opacity: .55; }
 .lc-sc-dot.is-dorm { fill: var(--upwr-cat-indygo); opacity: .7; }
 .lc-sc-dot.is-sel { opacity: 1; stroke: var(--upwr-accent); stroke-width: 1.8; }
-.lc-sc-beam { fill: var(--upwr-single-alt); opacity: .22; }
 .lc-sc-lamp { fill: var(--upwr-single-alt); stroke: var(--upwr-ink-soft); stroke-width: 1.5; }
-.lc-sc-lamp-handle { fill: var(--upwr-ink-soft); }
 .lc-sc-strip-bg { fill: var(--upwr-surface-sunken); opacity: .5; }
 .lc-sc-xbar.is-rand { fill: var(--upwr-cat-niebo); }
 .lc-sc-xbar.is-spot { fill: var(--upwr-single-alt); }
@@ -77,7 +67,6 @@
 .lc-sc-pbar.is-sample { fill: var(--upwr-accent); }
 .lc-sc-bubble { fill: var(--upwr-surface); stroke: var(--upwr-ink-subtle); stroke-width: 1.2; }
 .lc-sc-bubble-t { font: 13px var(--upwr-sans); fill: var(--upwr-ink-soft); }
-.lc-sc-phone { fill: var(--upwr-ink); }
 .lc-sc-face.is-pass { fill: var(--upwr-cat-szalwia, #3f8f5f); }
 .lc-sc-face.is-fail { fill: var(--upwr-accent); }
 .lc-sc-face-f { fill: var(--upwr-surface); }
@@ -87,11 +76,4 @@
 .lc-sc-sign { fill: var(--upwr-ink-soft); }
 .lc-sc-sign-t { font: 700 16px var(--upwr-mono); fill: var(--upwr-surface); letter-spacing: .12em; }
 .lc-sc-door { fill: #a9784a; stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
-.lc-sc-door-panel { fill: none; stroke: #7d5532; stroke-width: 2; }
-.lc-sc-handle { fill: var(--upwr-single-alt); stroke: var(--upwr-ink-soft); }
 .lc-sc-room { fill: var(--upwr-surface-sunken); stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
-.lc-sc-roof { fill: var(--upwr-ink-soft); }
-.lc-sc-lib { fill: var(--upwr-surface-sunken); stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
-.lc-sc-lib-t { font: 700 12px var(--upwr-mono); fill: var(--upwr-surface); letter-spacing: .1em; }
-.lc-sc-lib-door { fill: #a9784a; stroke: var(--upwr-ink-subtle); }
-.lc-sc-clip { fill: var(--upwr-surface); stroke: var(--upwr-ink-soft); stroke-width: 1; }

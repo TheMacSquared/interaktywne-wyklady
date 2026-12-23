@@ -1,5 +1,4 @@
 /* PROTOTYPY 5A–5E (2026-11-09), rysowane w proto05.js; tokeny --upwr-* */
-.p5-host .lc-toolbar { margin-bottom: .4em; }
 .p5-range { display: flex; align-items: center; gap: .6em; font: 14px var(--upwr-sans); color: var(--upwr-ink-soft); flex-wrap: wrap; }
 .p5-range input[type=range] { width: min(320px, 70vw); accent-color: var(--upwr-accent); }
 .p5-range output { font: 600 14px var(--upwr-mono); color: var(--upwr-ink); min-width: 3ch; }
@@ -10,9 +9,6 @@
 .p5-lamp { fill: var(--upwr-surface-sunken); stroke: var(--upwr-ink-subtle); stroke-width: 1.2; }
 .p5-lamp.is-alarm { fill: var(--upwr-accent); stroke: var(--upwr-accent); }
 .p5-lamp.is-ok { fill: var(--upwr-cat-szalwia, #3f8f5f); stroke: var(--upwr-cat-szalwia, #3f8f5f); }
-.p5-frame { fill: none; stroke: var(--upwr-rule-soft); }
-.p5-sign { fill: var(--upwr-ink-soft); }
-.p5-sign-t { font: 700 12px var(--upwr-mono); fill: var(--upwr-surface); letter-spacing: .08em; }
 
 /* Ryc. 3.1 (dawny 5A): krzywe i pola */
 .p5-curve0 { fill: none; stroke: var(--upwr-ink-subtle); stroke-width: 2; }
@@ -68,6 +64,4 @@
 .p5-ring { fill: none; stroke-width: 2; }
 .p5-ring.is-gap { stroke: var(--upwr-cat-niebo); stroke-dasharray: 3 2; }
 .p5-ring.is-extra { stroke: var(--upwr-ink); }
-.p5-chi { fill: var(--upwr-accent); opacity: .85; }
-.p5-chi.is-no { opacity: .45; }
 .lc-sc-halo { fill: var(--upwr-accent); opacity: .16; }

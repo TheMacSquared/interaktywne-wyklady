@@ -80,6 +80,7 @@ source(file.path(app_dir, "modules", "pojecia.R"),             local = TRUE)
 header_extras <- tagList(
   # Sceny SVG ANOVA (Ryc. 9.3, 9.4, 9.6): modules/scenes.js + modules/scenes.css
   tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
+  includeScript(file.path(project_root, "R", "story_art.js")),
   includeScript(file.path(app_dir, "modules", "scenes.js")),
   # Sceny Ryc. 3.1, 7.1, 9.1 (dawne prototypy 5A, 5E, 5D): modules/proto05.js + modules/proto05.css
   tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "proto05.css"), warn = FALSE), collapse = "\n"))),
@@ -141,6 +142,8 @@ header_extras <- tagList(
 .chapters <- list(ch1_ui, ch2h_ui, ch1d_ui, ch2_ui, ch3_ui, ch4_ui,
                   ch5_ui, ch6_ui, ch7_ui, ch10_ui, ch_drzewo_ui)
 
+source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
+
 ui <- lecture_page(
   lecture_id    = "wnioskowanie-statystyczne",
   lecture_num   = "05",
@@ -149,5 +152,5 @@ ui <- lecture_page(
   chapters      = .chapters,
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer        = wnioskowanie_drawer,
-  header_extras = header_extras
+  header_extras = tagList(header_extras, prototype_assets("05", shared_root))
 )

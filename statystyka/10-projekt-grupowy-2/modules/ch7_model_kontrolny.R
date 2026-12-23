@@ -43,12 +43,13 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
     liczba punktów, liczba odpowiedzi), na końcu odsetek odpowiedzi. Tabela
     podaje współczynnik przy atrakcyjności, jego ", gloss("p-wartość"), " oraz dwie miary
     porównawcze z rozdziału 04 wykładu 07: ",
-    gloss("skorygowany R²"), " i ", gloss("AIC"), ". Wykres pod tabelą
+    gloss("skorygowany R²"), " i ", gloss("AIC"), ". Wykres
     pokazuje współczynnik w kolejnych modelach."),
 
   figure_panel(label = "Ryc. 7.1", title = "Seria modeli kontrolnych",
-    ch7_models_table_ui(),
-    lc_sf_figure("s10_beta", ratio = "2.4/1", max_height = "280px", config = s10_beta_config)
+    lc_linked_views(ch7_models_table_ui(),
+      lc_sf_figure("s10_beta", ratio = "1.4/1", max_height = "280px", config = s10_beta_config),
+      seq_along(s10_beta_config$beta))
   ),
 
   lc_p("Współczynnik przy atrakcyjności prawie się nie zmienia: 0.133 w modelu
@@ -81,7 +82,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
   figure_panel(label = "Ryc. 7.2", title = "Własny model kontrolny",
     # Model liczy przeglądarka (shared/lc_stats.js) z kolumn danych podanych w config
     # (modules/figures.R, rycina s10_custom).
-    lc_sf_figure("s10_custom",
+    lc_sf_figure("s10_custom", model_layout = TRUE,
       control = checkboxGroupInput("ch7_vars", "Dodaj kontrole", inline = TRUE,
         choices = c(
           "Płeć" = "gender",

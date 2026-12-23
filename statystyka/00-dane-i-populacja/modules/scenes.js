@@ -105,7 +105,7 @@
     })();
 
     function bagBall(g, x, y, r, v) {
-      drawFace(g, x, y, r, v ? "is-pass" : "is-fail", v ? "smile" : "frown");
+      lcStory.bust(g, x, y, r / 11, v ? "var(--upwr-cat-szalwia)" : "var(--upwr-accent)", !!v, Math.round(x / (r * 2.5)));
     }
     function binOf(ph) { return Math.max(0, Math.min(NB - 1, Math.round(ph * 20))); }
     function slotX(i) { return PL + (PR - PL) * (i + 0.5) / NB; }
@@ -120,15 +120,12 @@
     }
 
     function drawBag(g, reveal) {
+      lcStory.room(g, 0, 208);
+      if (st.last) svg("rect", { x: 224, y: 8, width: 407, height: 196, rx: 5, fill: "#fffdf6", opacity: .94 }, g);
       // drzwi z napisem EGZAMIN; po odsłonięciu otwarte, widać salę pełną studentów
       svg("rect", { x: 40, y: 14, width: 160, height: 28, rx: 5, class: "lc-sc-sign" }, g);
       svg("text", { x: 120, y: 34, "text-anchor": "middle", class: "lc-sc-sign-t" }, g, "EGZAMIN");
       if (!reveal) {
-        svg("rect", { x: 46, y: 50, width: 148, height: 156, rx: 4, class: "lc-sc-door" }, g);
-        svg("rect", { x: 62, y: 66, width: 52, height: 56, rx: 3, class: "lc-sc-door-panel" }, g);
-        svg("rect", { x: 126, y: 66, width: 52, height: 56, rx: 3, class: "lc-sc-door-panel" }, g);
-        svg("rect", { x: 62, y: 134, width: 116, height: 56, rx: 3, class: "lc-sc-door-panel" }, g);
-        svg("circle", { cx: 176, cy: 134, r: 5, class: "lc-sc-handle" }, g);
         svg("text", { x: 120, y: 226, "text-anchor": "middle", class: "lc-sc-sub" }, g, "wydział za drzwiami");
       } else {
         svg("rect", { x: 46, y: 50, width: 148, height: 156, rx: 4, class: "lc-sc-room" }, g);
@@ -233,7 +230,10 @@
           }
         }
       } else {
-        svg("text", { x: 428, y: 100, "text-anchor": "middle", class: "lc-sc-sub" }, g, "tu wyjdzie grupka");
+        lcStory.actor(g, 250, 199, 1.48, "friend");
+        lcStory.actor(g, 328, 200, 1.65, "student", true);
+        svg("rect", { x: 381, y: 63, width: 222, height: 45, fill: "#fff9ec", rx: 8 }, g);
+        svg("text", { x: 492, y: 91, "text-anchor": "middle", class: "lc-sc-sub" }, g, "tu wyjdzie grupka");
       }
     }
 
@@ -313,11 +313,6 @@
     function cupX(i) { return 108 + i * 50; }
     function slotX(i) { return PL + (PR - PL) * (i + 0.5) / NBINS; }
 
-    function person(g, x, y, cls) {
-      svg("circle", { cx: x, cy: y - 18, r: 8, class: cls }, g);
-      svg("rect", { x: x - 10, y: y - 8, width: 20, height: 28, rx: 8, class: cls }, g);
-    }
-
     function cup(g, x, y, state, lift) {
       var q = svg("g", { transform: "translate(" + x + "," + (y - lift) + ")" }, g);
       svg("ellipse", { cx: 0, cy: 24, rx: 20, ry: 5, class: "lc-sc-saucer" }, q);
@@ -335,14 +330,13 @@
 
     // row: {res:[1/0/null…], who:"lady"|"guess", hits}
     function drawRow(g, row, tasting) {
-      var lady = !row || row.who === "lady";
-      person(g, 50, 50, lady ? "lc-sc-person is-lady" : "lc-sc-person");
-      if (lady) svg("circle", { cx: 50, cy: 36, r: 3.5, class: "lc-sc-bow" }, g);
-      svg("text", { x: 50, y: 96, "text-anchor": "middle", class: "lc-sc-sub" }, g,
-        row ? (lady ? "pani" : "zgadujący") : "");
+      var opening = !row && api.step() === 1;
+      var lady = row ? row.who === "lady" : opening;
+      lcStory.tea(g, lady, opening);
+      if (row) svg("text", { x: 50, y: 132, "text-anchor": "middle", class: "lc-sc-sub" }, g, lady ? "pani" : "zgadujący");
       for (var i = 0; i < C; i++) {
         var r = row ? row.res[i] : null;
-        cup(g, cupX(i), 40, r === null || r === undefined ? -1 : r, tasting === i ? 8 : 0);
+        cup(g, cupX(i), opening ? 118 : 40, r === null || r === undefined ? -1 : r, tasting === i ? 8 : 0);
       }
       if (row) {
         var n = row.res.filter(function (v) { return v === 1; }).length;
@@ -350,7 +344,7 @@
         svg("text", { x: 340, y: 150, "text-anchor": "middle", class: "lc-sc-read" + (done ? "" : " is-plain") }, g,
           "trafień: " + n + " z " + C);
       } else {
-        svg("text", { x: 340, y: 150, "text-anchor": "middle", class: "lc-sc-sub" }, g,
+        svg("text", { x: 320, y: opening ? 205 : 150, "text-anchor": "middle", class: "lc-sc-sub" }, g,
           "dziesięć filiżanek: w każdej mleko nalano przed herbatą albo po niej");
       }
     }
@@ -498,7 +492,7 @@
     var pos = (function () {
       var r = rng(11), out = [];
       for (var i = 0; i < N; i++) {
-        if (A[i]) out.push([30 + r() * 132, 66 + r() * 130]);
+        if (A[i]) out.push([32 + r() * 126, 70 + r() * 103]);
         else out.push([200 + r() * 420, 16 + r() * 190]);
       }
       return out;
@@ -523,12 +517,72 @@
     function mean(idx) { return idx.reduce(function (s, i) { return s + D[i]; }, 0) / idx.length; }
     function ax(v) { return AX0 + (AX1 - AX0) * (Math.min(AMAX, Math.max(AMIN, v)) - AMIN) / (AMAX - AMIN); }
 
+    function drawLibrary(parent) {
+      var g = svg("g", { "aria-hidden": "true" }, parent);
+      var ink = "#233e50", teal = "#306167", gold = "#efba63", stone = "#e3c39b", light = "#fff2d6";
+      function path(d, fill, stroke, width) {
+        svg("path", { d: d, fill: fill, stroke: stroke || "none", "stroke-width": width || 1,
+          "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
+      }
+      function box(x, y, w, h, color) {
+        svg("rect", { x: x, y: y, width: w, height: h, fill: color }, g);
+      }
+
+      // Jasne pole czytelni pozostaje wolne dla losowanych osób.
+      box(14, 53, 162, 162, ink);
+      box(20, 56, 150, 152, "#f7f4e9");
+      box(20, 57, 150, 5, "#e5ddcd");
+      [11, 165].forEach(function (x) {
+        box(x, 58, 14, 150, ink);
+        box(x + 1, 58, 12, 150, stone);
+        box(x + 2, 65, 7, 136, light);
+        box(x + 5, 65, 1, 136, stone);
+        box(x + 9, 65, 1, 136, "#be946f");
+        [57, 201].forEach(function (y) {
+          box(x - 2, y, 18, 7, ink);
+          box(x - 1, y + 1, 16, 5, stone);
+          box(x - 1, y + 1, 16, 2, light);
+        });
+      });
+      // Fronton z otwartą książką i fryzem.
+      path("M4 35L95 3L186 35V39H4Z", stone, ink, 2);
+      path("M18 33L95 7L172 33Z", teal, ink);
+      path("M76 17Q87 15 95 20Q103 15 114 17V29Q104 28 95 32Q86 28 76 29Z", gold, ink);
+      path("M79 14Q89 14 95 18Q101 14 111 14V26Q101 26 95 30Q89 26 79 26ZM95 18V30", light, ink);
+      path("M79 20L61 25M79 24L67 28M111 20L129 25M111 24L123 28", "none", gold, 1.6);
+      box(8, 36, 174, 22, ink);
+      box(8, 56, 174, 2, gold);
+      svg("text", { x: 95, y: 51, "text-anchor": "middle",
+        style: "font:700 13px var(--upwr-sans,sans-serif);letter-spacing:1.6px;fill:#fff2d6" }, g, "BIBLIOTEKA");
+      [23, 167].forEach(function (x) { box(x, 45, 5, 3, gold); });
+
+      // Portal, przeszklone drzwi i stopnie.
+      box(8, 208, 174, 10, ink);
+      box(9, 209, 172, 6, stone);
+      path("M71 215V199A24 19 0 0 1 119 199V215Z", stone, ink, 1.6);
+      path("M76 215V199A19 15 0 0 1 114 199V215Z", ink);
+      path("M79 196A16 11 0 0 1 111 196Z", "#a9d8da");
+      path("M95 197V184M95 197L83 188M95 197L107 188", "none", ink, 1.6);
+      [79, 96].forEach(function (x) {
+        box(x, 199, 15, 15, "#ab603e");
+        box(x + 2, 200, 11, 9, "#91bec5");
+        box(x + 2, 211, 11, 2, "#793f30");
+      });
+      box(91, 205, 2, 5, gold);
+      box(97, 205, 2, 5, gold);
+      [0, 1, 2].forEach(function (i) {
+        box(68 - 5*i, 214 + 4*i, 54 + 10*i, 5, ink);
+        box(69 - 5*i, 214 + 4*i, 52 + 10*i, 3, light);
+      });
+      [0, 1].forEach(function (side) {
+        svg("path", { transform: side ? "translate(190 0) scale(-1 1)" : "",
+          d: "M3 220Q1 210 9 210Q8 198 18 201Q26 188 34 204Q44 201 46 211Q56 209 54 220Z",
+          fill: teal, stroke: ink, "stroke-width": 1.4 }, g);
+      });
+    }
+
     function drawCrowd(g, sel, mode) {
-      // budynek biblioteki
-      svg("path", { d: "M 8 50 L 94 20 L 180 50 Z", class: "lc-sc-roof" }, g);
-      svg("rect", { x: 14, y: 50, width: 160, height: 158, class: "lc-sc-lib" }, g);
-      svg("text", { x: 94, y: 44, "text-anchor": "middle", class: "lc-sc-lib-t" }, g, "BIBLIOTEKA");
-      svg("rect", { x: 78, y: 188, width: 32, height: 20, class: "lc-sc-lib-door" }, g);
+      drawLibrary(g);
       var inSel = {};
       (sel || []).forEach(function (i) { inSel[i] = 1; });
       for (var i = 0; i < N; i++) {
@@ -541,9 +595,7 @@
       });
       if (mode === "spot") {
         // ankieter z podkładką przy wejściu do biblioteki
-        svg("circle", { cx: 196, cy: 168, r: 7, class: "lc-sc-person" }, g);
-        svg("rect", { x: 188, y: 177, width: 16, height: 22, rx: 6, class: "lc-sc-person" }, g);
-        svg("rect", { x: 202, y: 180, width: 9, height: 13, rx: 1.5, class: "lc-sc-clip" }, g);
+        lcStory.actor(g, 196, 203, .45, "student");
       }
     }
 
@@ -572,7 +624,7 @@
         }
       });
       if (!st.rand.length && !st.spot.length) {
-        svg("text", { x: W / 2, y: 330, "text-anchor": "middle", class: "lc-sc-sub" }, g,
+        svg("text", { x: step === 1 ? 385 : W / 2, y: step === 1 ? 368 : 330, "text-anchor": "middle", class: "lc-sc-sub" }, g,
           "Tu pojawią się średnie z kolejnych prób.");
       }
     }
@@ -848,14 +900,17 @@
       ["No dobra, zobaczmy, jak bardzo", "się pomyliłem."]
     ];
     function drawStudent(g, step) {
+      if (step === 1) {
+        lcStory.exam(svg("g", { transform: "translate(0 260)" }, g));
+        svg("rect", { x: 247, y: 350, width: 276, height: 26, rx: 4, fill: "#fffaf0" }, g);
+        g = svg("g", { transform: "translate(-40 -65)" }, g);
+      }
       var say = SAY[Math.min(step, 4) - 1];
       svg("rect", { x: 318, y: 362, width: 214, height: 46, rx: 10, class: "lc-sc-bubble" }, g);
       svg("path", { d: "M 532 380 L 548 388 L 532 394 Z", class: "lc-sc-bubble" }, g);
       svg("text", { x: 330, y: 382, class: "lc-sc-bubble-t" }, g, say[0]);
       svg("text", { x: 330, y: 399, class: "lc-sc-bubble-t" }, g, say[1]);
-      svg("circle", { cx: 578, cy: 376, r: 10, class: "lc-sc-person" }, g);
-      svg("rect", { x: 566, y: 388, width: 24, height: 22, rx: 8, class: "lc-sc-person" }, g);
-      svg("rect", { x: 592, y: 390, width: 7, height: 12, rx: 2, class: "lc-sc-phone" }, g);
+      if (step !== 1) lcStory.actor(g, 578, 411, .62, "phone", true);
     }
 
     function render(prog, fly) {
@@ -868,7 +923,7 @@
         else drawTray(api.low, prog);
         if (step >= 4) drawBars(api.low);
       } else if (!st.sel) {
-        svg("text", { x: W / 2, y: 330, "text-anchor": "middle", class: "lc-sc-sub" }, api.low,
+        svg("text", { x: step === 1 ? 385 : W / 2, y: step === 1 ? 368 : 330, "text-anchor": "middle", class: "lc-sc-sub" }, api.low,
           step === 1 ? "Każda kropka to jedna osoba po egzaminie." : "Nie wszyscy są na liście obecności.");
       } else {
         var k = st.sel.reduce(function (a, i) { return a + cfg.z[i]; }, 0);

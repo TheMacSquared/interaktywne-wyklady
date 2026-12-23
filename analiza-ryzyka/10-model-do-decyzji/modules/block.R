@@ -22,13 +22,6 @@ integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chap
             "Teczka przypadku to zestawienie wszystkich wejść analizy przed rachunkiem: definicji zdarzeń, jednostki analizy i horyzontu czasu, stanu początkowego elementów, źródeł danych z warunkami pomiaru oraz jawnej listy braków i niepewności.",
             "Teczka nie zawiera jeszcze wyników. Jej zadaniem jest sprawić, żeby każda liczba użyta później miała nazwę, jednostkę i pochodzenie."
           )),
-          # PROTOTYP P1 (wariant B): scena przed głosowaniem
-          i10p_variant("scena P1 przed głosowaniem (wariant B). Ta sama scena stoi też po głosowaniu (wariant A)."),
-          i10p_get("i10p_1_ui"),
-          risk_vote_panel("i10_vote", "i10_vote_feedback", "Od czego zacząć analizę przypadku?", c("Od definicji i audytu danych" = "audit", "Od wzoru" = "model", "Od najtańszego działania" = "cost"), correct = "audit",
-            feedback = list(".other" = lc_caption("Najpierw definicje, czas, warunki i źródła danych."))),
-          # PROTOTYP P1 (wariant A): scena po głosowaniu
-          i10p_variant("scena P1 po głosowaniu (wariant A)."),
           i10p_get("i10p_1_ui"),
           "Wybór „od wzoru” wydaje się efektywny, ale wzór zakłada już odpowiedź na pytanie, co jest zdarzeniem i w jakim czasie je liczymy. Wybór „od najtańszego działania” odwraca kolejność całkiem: decyzję podejmuje się przed oceną, którą barierę warto wzmacniać. W obu przypadkach błąd definicji przechodzi niezauważony przez wszystkie kolejne kroki i wraca dopiero w pytaniu recenzenta.",
           risk_try("zaznacz w audycie te elementy teczki Bananpolu, które uważasz za kompletne na podstawie opisu powyżej i ramki z danymi. Dla każdego pola spróbuj powiedzieć jednym zdaniem, gdzie w tekście jest jego uzasadnienie."),
@@ -180,18 +173,8 @@ integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chap
             ),
             answer = "Tylko około 9% alarmów oznacza rzeczywistą potrzebę chłodzenia, a mimo to detektor przeocza zaledwie 5% zapotrzebowań. Do drzewa trafia 0.05; liczba 0.087 opisuje wiarygodność alarmu dla operatora."
           ),
-          # PROTOTYP P5A: 10 000 okresów pracy, dwa pytania do tej samej tabeli
-          i10p_variant("P5A — kadry przy przykładzie 10.3. Może zostać razem z P5B."),
           i10p_get("i10p_5a_ui"),
           risk_try("zmień FPR z 0.05 na 0.02, a potem na 0.20, obserwując obie liczby w panelu. Następnie przywróć FPR = 0.05 i zmień czułość na 0.90."),
-          figure_panel(label = "Karta 1", title = "Detektor potrzeby chłodzenia", i10_reads_figure("i10m_alarm", lc_toolbar(
-              lc_sf_slider("i10_init", "P(I): zapotrzebowanie na początku okresu pracy", .001, .03, bananpol$integration$initiation, .001),
-              lc_sf_slider("i10_sens", "Czułość P(alarm | I)", .5, 1, bananpol$integration$sensitivity, .01),
-              lc_sf_slider("i10_fpr", "FPR P(alarm | brak I)", 0, .2, bananpol$integration$false_positive_rate, .005),
-              lc_readouts(risk_sf_read("alarm_post", "P(I | alarm)"), risk_sf_read("alarm_miss", "P(D | I) — wejście do FTA"))
-            )), full_width = TRUE),
-          # PROTOTYP P5B: piaskownica detektora w przeglądarce
-          i10p_variant("P5B — piaskownica zamiast panelu „Karta 1”."),
           i10p_get("i10p_5b_ui"),
           c(
             "Przy FPR = 0.02 prawdopodobieństwo a posteriori rośnie do około 0.193, a przy FPR = 0.20 spada do około 0.023. Wejście do drzewa, P(D | I) = 0.050, nie drgnie ani razu. Dopiero zmiana czułości na 0.90 podwaja przeoczenia do 0.100. Suwaki P(I) i czułości są jednak wspólne dla całego wykładu: zmiana tutaj przenosi się do końcowego drzewa w następnym rozdziale.",

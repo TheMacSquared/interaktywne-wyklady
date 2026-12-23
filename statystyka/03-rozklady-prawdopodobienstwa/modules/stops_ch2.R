@@ -94,7 +94,7 @@ s3p_2a_ui <- s3p_panel("Ryc. 2.2", "Ile wraca z 1 zł",
 
 # Czas przejazdu jako rozkład gamma (zawsze dodatni) o zadanej średniej i SD.
 s3p_2b_routes <- list(
-  A = list(name = "Trasa A: obwodnica", mean = 30, sd = 2),
+  A = list(name = "Trasa A: obwodnica", mean = 25, sd = 2),
   B = list(name = "Trasa B: przez centrum", mean = 25, sd = 12)
 )
 s3p_2b_shape <- function(r) (r$mean / r$sd)^2
