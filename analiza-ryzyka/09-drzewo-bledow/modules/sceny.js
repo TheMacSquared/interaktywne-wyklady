@@ -181,6 +181,68 @@
       " Q" + g(cx + w) + "," + g(yt + G.gh * 0.3) + " " + g(cx + w) + "," + g(yb) +
       " Q" + g(cx) + "," + g(yb - G.gh * 0.3) + " " + g(cx - w) + "," + g(yb) + " Z";
   }
+  // Symbole wspólne dla drzew, schematów instalacji i kart.
+  const icons = (() => {
+    const flame = '<path fill="#e05229" stroke="none" d="M-9 12Q-19 4-10-6L-7-1Q1-8-3-18Q8-13 8-4L12-9Q19 5 8 12Z"/>' +
+      '<path fill="#ffce88" stroke="none" d="M-5 12Q-9 7 0-5L3 3L6 0Q11 7 4 12Z"/>';
+    const icons = {
+      TOP: '<path fill="#eab478" d="M-19 14V-2L0-10L19-2V14Z"/><path fill="#365475" d="M-14 14V2H-3V14M3 14V2H14V14"/>' +
+        '<g transform="translate(2 -7) scale(.8)">' + flame + '</g>',
+      M: '<path fill="#adcfd6" d="M0-17L15-11Q15 9 0 18Q-15 9-15-11Z"/><path stroke="#942728" stroke-width="4" d="M-6-7L6 6M6-7L-6 6"/>',
+      I: flame,
+      D: '<path fill="#98bfce" d="M-18-6H18L14 5Q0 15-14 5Z"/><ellipse cy="-6" rx="18" ry="6" fill="#f3fbfd"/><ellipse cy="-6" rx="6" ry="2" fill="#609aa9"/><path d="M-9 1V5M-3 2V7M3 2V7M9 1V5"/>',
+      S: '<path fill="#98bfce" d="M-19 0H19V9H-19Z"/><path fill="#fffdf3" d="M-11-4L11 13V-4L-11 13Z"/><path d="M0-10V3"/><rect x="-12" y="-15" width="24" height="6" rx="2" fill="#ed8544"/>'
+    };
+    return Object.assign(icons, {
+      and: '<path fill="#adcfd6" d="M-15 13V0a15 15 0 0 1 30 0V13Z"/><path d="M-8 13V19M8 13V19"/>',
+      or: '<path fill="#adcfd6" d="M-16 14Q-16-9 0-17Q16-9 16 14Q0 5-16 14Z"/><path d="M-8 11V19M8 11V19"/>',
+      repeat: '<circle cx="-6" r="12" fill="#adcfd6"/><circle cx="6" r="12" fill="#f3c683" fill-opacity=".72"/>',
+      subset: '<circle r="17" fill="#adcfd6"/><circle cx="4" r="8" fill="#f3c683"/>',
+      valve: '<path fill="#94b7c2" d="M-19 6H19V15H-19Z"/><path fill="#ffe5ab" d="M-11 3L11 18V3L-11 18Z"/><path d="M0-6V10" stroke-width="3"/>'+
+        '<circle cy="-7" r="10" fill="#fff3db"/><path stroke="#bc3026" stroke-width="3" d="M-9-7H9M0-16V2"/>'+
+        '<circle cy="-7" r="10" stroke="#bc3026" stroke-width="4" fill="none"/><circle cy="-7" r="2" fill="#ffd47a"/>',
+      power: '<path fill="#ffbc58" d="M1-18L-14 3H-2L-6 18L15-6H4L9-18Z"/>',
+      panel: '<path fill="#a8cbd3" d="M-15-17H15V17H-15Z"/><path fill="#ffce88" d="M0-12L-11 5H11Z"/><path d="M0-6V-2M0 1v1M-7 11H7"/>',
+      fan: '<circle r="18" fill="#ecf7f6"/>'+[0,120,240].map(a=>'<path transform="rotate('+a+')" fill="#6ba6b7" d="M0 0Q-16-16 1-15Q11-13 0 0Z"/>').join('')+'<circle r="4" fill="#ffb562"/>',
+      signal: '<path fill="none" d="M-16-5Q0-21 16-5M-10 1Q0-9 10 1M-4 7Q0 3 4 7"/><circle cy="13" r="2"/><path stroke="#b53a2a" stroke-width="4" d="M-14 15L14-15"/>',
+      nut: '<path fill="#eab478" d="M-3-7C8-27 28-6 10 3C3 6 6 19-9 16C-22 13-19-3-3-7Z"/><path d="M-10 3L-4 9M-11 10L-3 2M4-9L10-3"/>',
+      heat: '<path fill="#fff" d="M-5 1V-12a5 5 0 0 1 10 0V1a9 9 0 1 1-10 0Z"/><circle fill="#e05229" cy="8" r="5"/><path stroke="#e05229" stroke-width="4" d="M0 7V-7"/><path d="M9-12H15M9-6H13"/>',
+      check: '<path fill="#fffaf0" d="M-13-14H13V17H-13Z"/><path fill="#98bfce" d="M-6-17H6V-10H-6Z"/><path fill="none" stroke="#317667" stroke-width="4" d="M-7 3L-2 8L8-3"/>',
+      lab: '<path fill="#d6ebed" d="M-6-16V-5L-17 14Q-17 17-11 17H12Q18 17 16 13L6-5V-16Z"/><path fill="#59a9aa" d="M-9 3H9L15 14H-15Z"/><path d="M-10-16H10"/>',
+      pill: '<g transform="rotate(40)"><rect x="-9" y="-18" width="18" height="36" rx="9" fill="#fff"/><path fill="#e56a46" d="M-9 0H9V9a9 9 0 0 1-18 0Z"/></g>',
+      scan: '<path stroke-width="3" d="M-14-10V10M-8-10V10M0-10V10M5-10V10M14-10V10"/><path stroke="#ec6239" stroke-width="3" d="M-19 0H19"/>',
+      tank: '<path fill="#acd1db" d="M-16-11H16V12Q0 21-16 12Z"/><ellipse cy="-11" rx="16" ry="5" fill="#faf7ec"/><path stroke="#d65932" stroke-width="5" d="M-15 2Q0 7 15 2" fill="none"/>',
+      gauge: '<circle r="17" fill="#fdf9ea"/><path d="M-12 0A12 12 0 0 1 12 0" fill="none" stroke="#db7440" stroke-width="4"/><path d="M0 4L8-5" stroke-width="3"/><circle cy="4" r="3"/>',
+      lock: '<path d="M-9 0V-8a9 9 0 0 1 18 0V0" fill="none" stroke-width="4"/><path fill="#ffbc58" d="M-14-2H14V16H-14Z"/><path stroke-width="4" d="M0 4V10"/>',
+      person: '<circle cy="-7" r="9" fill="#f0bc86"/><path fill="#609aa9" d="M-16 16Q-15 3 0 3Q15 3 16 16Z"/><path fill="#ffbc58" d="M-13-8Q0-27 13-8Z"/>',
+      line: '<rect x="-18" y="1" width="36" height="13" rx="6" fill="#adcfd6"/><path fill="#eab478" d="M-12 0V-13H0V0M3 0V-13H15V0"/><path stroke-width="4" d="M-11 7h1M0 7h1M10 7h1"/>'
+    });
+  })();
+  function icon(key, x, y, scale = 1) {
+    return icons[key] ? '<g aria-hidden="true" class="f9p-event-icon" transform="translate('+x+' '+y+') scale('+scale+')" fill="none" stroke="var(--upwr-ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+icons[key]+'</g>' : '';
+  }
+  // Litery zdarzeń mają różne znaczenie w różnych studiach przypadku.
+  const subjects = [
+    [/pożar/i,'TOP'], [/zapłon/i,'I'], [/zabezpieczenia|gaszenie/i,'M'],
+    [/brak (prądu|zasilania)|zwarcie|iskra|spawalnicze/i,'power'], [/czujka/i,'D'],
+    [/zawór|instalacj/i,'S'], [/sygnał/i,'signal'], [/rozdzielnica/i,'panel'],
+    [/wentylator|chłodzenie/i,'fan'], [/orzech/i,'nut'], [/partia|na linii|w produkcji/i,'line'],
+    [/prażenie|czujnik/i,'heat'], [/badanie/i,'lab'], [/skan/i,'scan'],
+    [/lekarz|farmaceuta|operator/i,'person'], [/lek |apteka|pacjent|łóżku/i,'pill'],
+    [/zbiornik|dostawa|napełnianie/i,'tank'], [/blokada|zablokowany/i,'lock'],
+    [/wyłącznik/i,'power'], [/wskaźnik|pływak|kalibracji|nastawa/i,'gauge'],
+    [/przegląd|test|kontrola|dziennik|zlecenia/i,'check']
+  ];
+  function eventIcon(it, G) {
+    const label = [].concat(it.n.label || []).join(' ');
+    if (it.n.id === "V" && /zawór/i.test(label)) return icon("valve", it.x - G.r - 27, it.y + G.r + 2);
+    const match = subjects.find(([pattern]) => pattern.test(label));
+    if (!match) return '';
+    const scale = G === GEO.tight ? .76 : 1;
+    const x = it.x - (it.leaf ? G.r : G.bw / 2) - 27 * scale;
+    const y = it.y + (it.leaf ? G.r + 2 : G.bh / 2);
+    return icon(match[1], x, y, scale);
+  }
   // Rysunek drzewa jako <svg>. view: {lit, no, mark, dim, ghost, hide, values, p, mini};
   // opts.click — nazwa akcji: liście stają się klikalne (data-f9p, data-value = ev).
   function tree(spec, view, opts) {
@@ -206,7 +268,7 @@
       if (hidden(it)) return;
       var n = it.n, cls = "f9p-node" + (on[n.id] ? " is-on" : "") + (has(view.no, it) ? " is-no" : "") +
         (has(view.mark, it) ? " is-mark" : "") + (has(view.dim, it) ? " is-dim" : "") + (has(view.ghost, it) ? " is-ghost" : "");
-      var lines = n.label || [], s = "", i;
+      var lines = n.label || [], s = mini || opts.icons === false ? "" : eventIcon(it, G), i;
       if (it.leaf) {
         var cy = it.y + G.r + 2, click = opts.click ? ' data-f9p="' + esc(opts.click) + '" data-value="' + esc(evOf(n)) + '" role="button" tabindex="0"' : "";
         s += '<circle class="f9p-shape" cx="' + g(it.x) + '" cy="' + g(cy) + '" r="' + g(G.r) + '"/>' +
@@ -289,7 +351,10 @@
         render: function () {
           var fr = cfg.frames[f];
           if (cfg.nav === "kadry") ui.set("head", head(fr.name, "Kadr " + (f + 1) + " z " + n));
-          ui.set("stage", panels(cfg.trees, fr.panels));
+          const approved = ui.root.closest(".st-approved-b");
+          const id = ui.root.closest("[data-proto]")?.dataset.proto;
+          const intro = f < 2 ? window.f9Story(id, f) : "";
+          ui.set("stage", intro + panels(cfg.trees, fr.panels, {icons: !!approved}));
           ui.set("body", fr.body || "");
           ui.ends(f, n);
         }
@@ -297,12 +362,32 @@
     }
   };
 
+  function decorateStage(root, stage) {
+    const id = root.closest("[data-proto]")?.dataset.proto;
+    if (id === "P7") stage.querySelectorAll("rect.f9p-paper").forEach(box => {
+      const x = Number(box.getAttribute("x")), y = Number(box.getAttribute("y"));
+      box.nextElementSibling.setAttribute("x", x + 78);
+      box.nextElementSibling.nextElementSibling.setAttribute("x", x + 78);
+      box.insertAdjacentHTML("afterend", icon("fan", x + 16, y + 27, .61));
+    });
+    if (id === "P24") {
+      const table = stage.querySelector("svg");
+      if (!table) return;
+      table.querySelectorAll('text[x="10"]').forEach(label => label.setAttribute("x", 43));
+      ["I","D","S"].forEach((key,i) => table.insertAdjacentHTML("beforeend", icon(key, 19, 67 + i * 50, .78)));
+    }
+  }
+
   function init(root) {
     if (root.dataset.ready) return;
     var make = scenes[root.getAttribute("data-scene")];
     if (!make) return;
     root.dataset.ready = "1";
     var cfg = JSON.parse(root.getAttribute("data-config") || "{}");
+    if (root.dataset.scene === "eksplorator") {
+      const id = root.closest("[data-proto]").dataset.proto;
+      root.insertAdjacentHTML("afterbegin", window.f9Story(id));
+    }
     var ui = {
       root: root,
       slot: function (name) { return root.querySelector('[data-f9p-out="' + name + '"]'); },
@@ -310,6 +395,7 @@
         var el = ui.slot(name);
         if (!el || el.innerHTML === html) return false;
         el.innerHTML = html;
+        if (name === "stage") decorateStage(root, el);
         return true;
       },
       ends: function (f, n) {
@@ -344,9 +430,24 @@
     scene.render();
   }
 
+  const cardIcons = {
+    "Dwa minimalne przekroje drzewa Bananpolu": ["D","S"],
+    "Dwie reguły porządkowania": ["repeat","subset"],
+    "Trzy studia przypadków": ["nut","pill","tank"],
+    "Pięć reguł drzewa błędów": ["check","and","or","repeat","M"]
+  };
+  function decorateCards(svg) {
+    const keys = cardIcons[svg.getAttribute("aria-label")];
+    if (!keys) return;
+    svg.querySelectorAll("rect.f9p-paper").forEach((card,i) => {
+      svg.insertAdjacentHTML("beforeend", icon(keys[i], Number(card.getAttribute("x"))+40, Number(card.getAttribute("y"))+94, .88));
+    });
+    svg.dataset.cardsReady = "1";
+  }
   function scan() {
     if (typeof document === "undefined") return;
     document.querySelectorAll(".f9p-scene:not([data-ready])").forEach(init);
+    document.querySelectorAll(".st-approved-b > svg.f9p-svg:not([data-cards-ready])").forEach(decorateCards);
   }
   function register(more) {
     Object.keys(more).forEach(function (k) { scenes[k] = more[k]; });
@@ -358,7 +459,7 @@
     util: { g: g, esc: esc, fmt: fmt, num: num, range: range, fmtP: fmtP, svgWrap: svgWrap, head: head,
             press: press, sliderValue: sliderValue, isLeaf: isLeaf, evOf: evOf, walk: walk, leaves: leaves,
             events: events, evalTree: evalTree, probTree: probTree, cutSets: cutSets, probCuts: probCuts,
-            subsets: subsets, layout: layout, tree: tree, panel: panel, panels: panels }
+            subsets: subsets, icon: icon, layout: layout, tree: tree, panel: panel, panels: panels }
   };
 
   if (typeof document === "undefined") return;

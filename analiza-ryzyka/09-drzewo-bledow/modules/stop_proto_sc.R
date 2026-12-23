@@ -30,6 +30,42 @@ f9p1_txt <- function(x, y, label, size = 13, cls = "f9p-bad", weight = 700, anch
 f9p1_seg <- function(y, hole) if (hole)
   sprintf('<rect class="f9p1-wall is-hole" x="372" y="%g" width="26" height="124" rx="3"/>', y) else
   sprintf('<rect class="f9p1-wall" x="372" y="%g" width="26" height="124" rx="3"/>', y)
+# Piktogramy korzystają z tych samych stanów co strzałki i podpisy.
+f9p1_icons <- function(fire, hole_a, hole_b, burn) {
+  flame <- '<path fill="#df4824" d="M-19 0Q-31-13-20-35L-15-23Q-4-31-7-51Q9-43 11-26L18-36Q32-11 15 0Z"/>
+    <path fill="#ffb238" d="M-10 0Q-21-9-12-22L-7-14L2-34Q6-19 14-15Q18-6 8 0Z"/>
+    <path fill="#fff2b0" d="M-5 0Q-10-7 0-17L6-5L4 0Z"/>'
+  status <- function(failed) paste0(
+    '<g transform="translate(22 11)" stroke="var(--upwr-surface)" stroke-width="2.5">',
+    if (failed) '<circle r="11" fill="var(--upwr-accent)"/><path d="M-4-4L4 4M-4 4L4-4"/>'
+    else '<circle r="11" fill="var(--upwr-sage)"/><path fill="none" d="M-5 0L-1 4L5-4"/>',
+    '</g>')
+  paste0('<g aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">',
+    '<g transform="translate(115 95)">',
+    if (fire) flame else paste0('<g opacity=".28">', flame,
+      '</g><path stroke="var(--upwr-ink)" stroke-width="4" d="M-23-2L23-47"/>'),
+    '</g>
+    <g transform="translate(690 111)" stroke="var(--upwr-ink)" stroke-width="2.5">
+      <path fill="#eab478" d="M-37 0V-29L0-44L37-29V0Z"/>
+      <path fill="none" stroke-width="5" d="M-41-28L0-45L41-28"/>
+      <path fill="#365475" d="M-29 0V-21H-5V0ZM5 0V-21H29V0Z"/>
+      <path stroke="#adcfd6" d="M-25-15H-9M9-15H25M-25-9H-9M9-9H25"/>',
+      if (burn) paste0('<g transform="translate(3 -25) scale(.8)" stroke="none">', flame, '</g>'),
+    '</g>
+    <g transform="translate(443 60)" stroke="var(--upwr-ink)" stroke-width="2">
+      <path fill="#98bfce" d="M-27-10H27L22 6Q0 21-22 6Z"/>
+      <ellipse cy="-10" rx="27" ry="8" fill="#f3fbfd"/>
+      <ellipse cy="-9" rx="10" ry="3" fill="#609aa9"/>
+      <path d="M-17 0V5M-11 1V7M-5 2V8M1 2V8M7 2V8M13 1V6"/>',
+      status(hole_a), '</g>
+    <g transform="translate(443 268)" stroke="var(--upwr-ink)" stroke-width="2.5">
+      <path fill="#98bfce" d="M-29-4H29V9H-29Z"/>
+      <path fill="#f3fbfd" d="M-17-9L17 14V-9L-17 14Z"/>
+      <path d="M0-17V1"/>
+      <rect x="-16" y="-23" width="32" height="7" rx="3" fill="#ed8544"/>',
+      status(hole_b), '</g></g>')
+}
+
 f9p1_svg <- function(step) {
   fire <- step != 4
   hole_a <- step %in% c(2, 4, 5); hole_b <- step %in% c(3, 4, 5)
@@ -42,11 +78,12 @@ f9p1_svg <- function(step) {
     "Ogień i dowolna dziura w ochronie wystarczą, żeby hala spłonęła.")[step]
   f9p_svg(800, 330, aria,
     f9p1_txt(385, 18, "Ochrona", 13, "f9p-subtle", 600),
+    f9p1_icons(fire, hole_a, hole_b, burn),
     f9p1_seg(30, hole_a), f9p1_seg(168, hole_b),
-    f9p1_txt(412, 60, "Czujka dymu", 14, "f9p-ink", 700, "start"),
-    f9p1_txt(412, 78, if (hole_a) "niesprawna" else "sprawna", 12.5, if (hole_a) "f9p-bad" else "f9p-ok", 600, "start"),
-    f9p1_txt(412, 262, "Zawór instalacji", 14, "f9p-ink", 700, "start"),
-    f9p1_txt(412, 280, if (hole_b) "niesprawny" else "sprawny", 12.5, if (hole_b) "f9p-bad" else "f9p-ok", 600, "start"),
+    f9p1_txt(487, 60, "Czujka dymu", 14, "f9p-ink", 700, "start"),
+    f9p1_txt(487, 78, if (hole_a) "niesprawna" else "sprawna", 12.5, if (hole_a) "f9p-bad" else "f9p-ok", 600, "start"),
+    f9p1_txt(487, 262, "Zawór instalacji", 14, "f9p-ink", 700, "start"),
+    f9p1_txt(487, 280, if (hole_b) "niesprawny" else "sprawny", 12.5, if (hole_b) "f9p-bad" else "f9p-ok", 600, "start"),
     f9p1_card(30, 130, 170, if (fire) "Zapłon" else "Brak zapłonu", if (fire) "przy ładowarce wózków" else "spokojna noc", if (fire) "f9p1-top" else "f9p-paper", dim = !fire),
     f9p1_card(600, 130, 180, if (burn) "Hala spłonęła" else "Hala stoi", c("ogień zatrzymany", "protokół nr 1", "protokół nr 2", "nie było czego zatrzymywać", "protokoły nr 1 i nr 2")[step], if (burn) "f9p1-top" else "f9p1-safe"),
     if (step == 1) '<path class="f9p-line-on" d="M200,161 H360"/><path class="f9p-line-on" d="M364,147 V175"/>',
@@ -96,6 +133,21 @@ f9p2_parts <- list(
     text = "Co najmniej raz w roku normalnej eksploatacji")
 )
 # Stan k (0–4): k pierwszych składników z objaśnieniem, reszta ukryta; k = 5: przykład.
+f9p2_icon <- function(key) {
+  shape <- switch(key,
+    stan = '<path d="M16 3L30 28H2Z" fill="currentColor" fill-opacity=".12"/>
+      <path d="M16 12V19"/><circle cx="16" cy="23" r="1.5" fill="currentColor" stroke="none"/>',
+    granice = '<rect x="3" y="4" width="26" height="24" rx="4" stroke-dasharray="4 3"/>
+      <path d="M10 16H22"/><g fill="currentColor"><circle cx="10" cy="16" r="3"/><circle cx="22" cy="16" r="3"/></g>',
+    kryterium = '<path d="M3 24A14 14 0 1 1 29 24M5 13L8 15M16 6V10M27 13L24 15"/>
+      <path d="M16 21L23 10" stroke-width="3"/><circle cx="16" cy="21" r="2.5" fill="currentColor"/>',
+    horyzont = '<rect x="3" y="6" width="26" height="23" rx="4"/>
+      <path d="M3 13H29M10 3V9M22 3V9M9 21H23M19 17L23 21L19 25"/>')
+  HTML(paste0('<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"
+    fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">',
+    shape, '</svg>'))
+}
+
 f9p2_stage <- function(k) {
   example <- k > length(f9p2_parts)
   as.character(tags$div(class = "f9p2",
@@ -103,7 +155,7 @@ f9p2_stage <- function(k) {
     tags$div(class = "f9p2-slots", lapply(seq_along(f9p2_parts), function(i) {
       part <- f9p2_parts[[i]]
       tags$div(class = paste0("f9p2-slot is-", part$key, if (i > k) " is-empty"),
-        tags$span(class = "f9p2-label", part$label),
+        tags$span(class = "f9p2-label", f9p2_icon(part$key), part$label),
         if (example) tags$span(class = "f9p2-text", part$text)
         else if (i <= k) tags$span(class = "f9p2-what", part$what)
         else tags$span(class = "f9p2-text", "?"))
@@ -135,7 +187,8 @@ f9p2_css <- tags$style(HTML("
   @container lc-fig (max-width: 600px) { .f9p2-slots { grid-template-columns: minmax(0, 1fr); } }
   .f9p2-slot { border: 1.5px solid var(--f9p2-c); border-top-width: 5px; border-radius: 5px; padding: .5em .7em; background: var(--upwr-surface); min-height: 5.2em; }
   .f9p2-slot.is-empty { border-style: dashed; border-color: var(--upwr-rule); border-top-width: 1.5px; background: transparent; }
-  .f9p2-label { display: block; font-family: var(--upwr-mono); font-size: .8em; text-transform: uppercase; letter-spacing: .05em; color: var(--f9p2-c); }
+  .f9p2-label svg { flex: none; }
+  .f9p2-label { display: flex; align-items: center; gap: .55em; font-family: var(--upwr-mono); font-size: .8em; text-transform: uppercase; letter-spacing: .05em; color: var(--f9p2-c); }
   .f9p2-slot.is-empty .f9p2-label, .f9p2-slot.is-empty .f9p2-text { color: var(--upwr-ink-subtle); }
   .f9p2-text { display: block; font-size: 1.08em; font-weight: 600; margin-top: .25em; }
   .f9p2-what { display: block; font-size: .95em; margin-top: .3em; line-height: 1.4; }

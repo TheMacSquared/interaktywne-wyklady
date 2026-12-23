@@ -107,8 +107,8 @@ pg_defense_question <- "„Czy to zasługa wyspy, czy tego, jakie pingwiny na ni
 pg_defense_factors <- c("wyspa, na której żyje", "gatunek", "płeć", "budowa ciała",
                         "pożywienie", "wiek", "moment sezonu lęgowego")
 
-pg_fig_defense <- function(label) figure_panel(label = label, width_mode = "text",
-  lc_step_widget("pg_defense",
+pg_fig_defense <- function(label, variant = "") figure_panel(label = label, width_mode = "text",
+  lc_step_widget(paste0("pg_defense", variant),
     steps = c("Pytanie z obrony", "Co właściwie wpływa"),
     body = tags$div(class = "pg-ans",
       tags$div(class = "pg-scene",
@@ -132,9 +132,9 @@ pg_fig_defense <- function(label) figure_panel(label = label, width_mode = "text
 
 # --- P3, Ryc. 2.1: jedno pytanie, dwie odpowiedzi (kadry) ----------------------
 
-pg_fig_answers <- function(label) figure_panel(label = label, width_mode = "text",
+pg_fig_answers <- function(label, variant = "") figure_panel(label = label, width_mode = "text",
   title = "Jedno pytanie, dwie odpowiedzi",
-  lc_step_widget("pg_answers",
+  lc_step_widget(paste0("pg_answers", variant),
     steps = c("Pytanie", "Grupa A", "Grupa B", "Co je różni"),
     body = tags$div(class = "pg-ans",
       .pg_bubble("Prowadzący", pg_defense_question, "is-teacher"),
@@ -289,14 +289,18 @@ pg_routes_stories <- list(
   )
 }
 
-pg_fig_routes <- function(label) figure_panel(label = label, width_mode = "text",
+pg_fig_routes <- function(label, variant = "") figure_panel(label = label, width_mode = "text",
   title = "Dwie drogi do tematu",
   lc_toolbar(
-    lc_segmented("pg_routes", "Droga", choices = c(
+    lc_segmented(paste0("pg_routes", variant), "Droga", choices = c(
       "Najpierw pomysł" = "pomysl",
       "Najpierw dane"   = "dane"), selected = "pomysl")
   ),
-  lc_variants("pg_routes", lapply(pg_routes_stories, .pg_story)),
+  lc_variants(paste0("pg_routes", variant), lapply(names(pg_routes_stories), function(route) {
+    story <- pg_routes_stories[[route]]
+    if (nzchar(variant)) story$art <- pg_route_art(route, variant)
+    .pg_story(story)
+  }) |> setNames(names(pg_routes_stories))),
   lc_caption("Obie drogi są poprawne, jeśli kończą się przy zjawisku, które zespół rozumie.")
 )
 
@@ -306,7 +310,7 @@ pg_fig_routes <- function(label) figure_panel(label = label, width_mode = "text"
   tags$div(class = "pg-src", style = paste0("--pg-c:", .pg_color(col), ";"),
     tags$span(class = "pg-src-h", head),
     tags$span(class = "pg-src-f", form),
-    tags$div(class = "pg-meter", `aria-label` = paste("praca przed analizą:", work),
+    tags$div(class = "pg-meter", style = sprintf("--work:%d%%;", level), `aria-label` = paste("praca przed analizą:", work),
       tags$i(style = sprintf("width:%d%%;", level))),
     tags$span(class = "pg-src-w", work),
     tags$span(class = "pg-src-x", warn))

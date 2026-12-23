@@ -25,6 +25,28 @@ Student potrafi opisać dane, odczytać niepewność wyniku, wybrać podstawową
 
 Numeracja porządkuje materiały, nie narzuca dwunastu osobnych spotkań. Wykłady 08 i 09 służą startowi projektu grupowego (karta projektu, ocena zbioru), a 10 i 11 wracają przy analizie. Przy ograniczonej liczbie godzin fragmenty „Dobrych danych” i „Projektu badawczego” można wplatać we wcześniejsze przykłady. Rozbudowane aplikacje są także materiałem do pracy własnej.
 
+### Wzorce wizualne z wykładu 08
+
+Stosujemy [wspólne zasady ilustracji i prototypów](../shared/DESIGN_CONTRACT.md#ilustracje-i-prototypy-punktów-stop).
+W wykładzie „Projekt grupowy I” wybór zależy od roli ryciny.
+
+- **Sceny z tłem (2.3, 5.1, 5.4).** Wariant A pokazuje pingwiny na lodzie,
+  psy w parku oraz dwa stanowiska do pisania testu. Przy porównaniu
+  stanowisk zachowujemy tę samą kompozycję i zmieniamy położenie telefonu.
+- **Karta projektu (1.3, 2.10, 3.3, 4.4).** Wariant B zachowuje osiem pól
+  w stałej kolejności. Najpierw można przeglądać opis pól. Po wyborze danych
+  otwierają się pola 2–4, po zapisaniu hipotez 1, 5 i 6, a przy planowaniu
+  analizy 7 i 8. „Bieżący etap” przywraca ten widok po rozwinięciu całej karty.
+- **Ryciny techniczne.** Mały symbol przy tytule wskazuje rodzaj zadania.
+  W tabeli gatunków i wysp (4.3) wszystkie paski mają tę samą skalę,
+  a liczebności pozostają widoczne.
+
+Wybór wersji dla każdej ryciny zapisuje `pg_design` w [visuals.R](08-projekt-grupowy-1/modules/visuals.R).
+Brak wpisu zachowuje oryginał oraz prototypy A i B do przeglądu.
+[prototypes.R](08-projekt-grupowy-1/modules/prototypes.R) zawiera pozostałe
+ilustracje i wykresy SVG, a [folds.js](08-projekt-grupowy-1/modules/folds.js)
+obsługuje przyciski kart.
+
 ## Jak używać na zajęciach
 
 Najpierw postaw zrozumiałe pytanie, potem poproś o przewidywanie, zmień parametr lub pokaż dane i wróć do odpowiedzi. W CASchools punktem zaczepienia jest pytanie: „Czy dopłaty do obiadów pogarszają oceny?”. Ujemny związek pozwala odkryć, że pomoc częściej trafia do uczniów w trudniejszej sytuacji. Celem jest intuicja dotycząca korelacji i kontekstu.

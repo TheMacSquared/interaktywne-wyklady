@@ -46,6 +46,9 @@ historia tego nie potrzebuje.
 
 ## Zasady wspólne
 
+Przy projektowaniu ilustracji i przejść od sceny do diagramu stosuj
+[zasady wizualne punktów stop](shared/DESIGN_CONTRACT.md#ilustracje-i-prototypy-punktów-stop).
+
 1. **Intuicyjna i realna.** Sytuacja ma być prawdziwa albo prawdopodobna
    i od razu zrozumiała bez wyjaśnień. Intuicja może pochodzić z życia studenta
    lub inżyniera, ze świata wykładu (wydział i egzamin, ankieta studentów,

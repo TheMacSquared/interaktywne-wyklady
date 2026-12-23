@@ -13,6 +13,9 @@ ta sama historia może być sceną na otwarcie i przypadkiem na końcu.
 Słownik służy do planowania („tu potrzebuję piaskownicy, tam galerii”), a nie
 do narzucania stałej struktury. Kolejność i proporcje zależą od tematu.
 
+Dobór ilustracji, zwijanie list i prezentację wariantów opisuje
+[wspólny kontrakt designu](shared/DESIGN_CONTRACT.md#ilustracje-i-prototypy-punktów-stop).
+
 ## Rodzaje
 
 **Scena.** Sytuacja, wymyślona albo prawdziwa, w której ktoś albo coś działa,

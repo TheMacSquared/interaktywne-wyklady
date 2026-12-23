@@ -26,9 +26,9 @@
   )
 }
 
-pgw_fig_question <- function(label) figure_panel(label = label, width_mode = "text",
+pgw_fig_question <- function(label, variant = "") figure_panel(label = label, width_mode = "text",
   title = "Pierwsze pytanie zespołu",
-  .sv_wrap_w("Zespół patrzy na trzy pingwiny różnej wielkości i pyta, czy Gentoo są najcięższe",
+  if (nzchar(variant)) pg_bird_art(variant) else .sv_wrap_w("Zespół patrzy na trzy pingwiny różnej wielkości i pyta, czy Gentoo są najcięższe",
     .sv_group(c(60, 88, 116)),
     '<rect class="pg-sv-bub" x="38" y="22" width="200" height="30" rx="15"/>',
     .sv_text(138, 42, "Czy Gentoo są najcięższe?"),
@@ -150,8 +150,9 @@ pgw_islands <- data.frame(
   adelie = c(44, 56, 52), chinstrap = c(0, 68, 0), gentoo = c(124, 0, 0)
 )
 
-pgw_fig_islands <- function(label) figure_panel(label = label,
+pgw_fig_islands <- function(label, variant = "") figure_panel(label = label,
   title = "Liczba pingwinów każdego gatunku na trzech wyspach",
+  if (nzchar(variant)) pg_island_ink(pgw_islands),
   lc_table(pgw_islands,
     cols = list(lc_col("wyspa", "Wyspa", "row"), lc_col("adelie", "Adelie"),
                 lc_col("chinstrap", "Chinstrap"), lc_col("gentoo", "Gentoo")),

@@ -93,17 +93,17 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Model językowy w szuk
     i jakie pytania już macie, czego szukacie, w jakiej postaci ma przyjść odpowiedź i czego model ma nie
     robić. Porównajcie dwa polecenia."),
 
-  figure_panel(
-    label = "Ryc. 6.1",
-    title = "To samo pytanie z kontekstem i bez",
-    lc_toolbar(
-      lc_segmented("ch6_prompt", "Polecenie", choices = c(
-        "Ogólne"        = "ogolne",
-        "Z kontekstem"  = "kontekst"
-      ), selected = "ogolne")
-    ),
-    lc_variants("ch6_prompt", ch6_variants)
-  ),
+  pg_compare("6.1", function(label, variant) figure_panel(
+      label = label,
+      title = "To samo pytanie z kontekstem i bez",
+      lc_toolbar(
+        lc_segmented(paste0("ch6_prompt", variant), "Polecenie", choices = c(
+          "Ogólne"        = "ogolne",
+          "Z kontekstem"  = "kontekst"
+        ), selected = "ogolne")
+      ),
+      lc_variants(paste0("ch6_prompt", variant), ch6_variants)
+    )),
 
   lc_h2("ch6-sec-03", "Rozmowa w czterech krokach"),
 

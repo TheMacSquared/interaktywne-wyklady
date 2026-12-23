@@ -8,6 +8,24 @@ punkcie: reguły wspólnych komponentów `lc_*` obowiązują w brzmieniu z
 (komponenty `risk_*`, nagłówki rozdziałów). Nowy kod ma trzymać się tych reguł
 bez warstw kompatybilności.
 
+## Ilustracje w wykładzie 09
+
+W wykładzie 09 „Analiza drzewa błędów” wybrano wariant B dla wszystkich
+34 paneli. Dla pozostałych wykładów stosuj [wspólne zasady doboru formy](../../shared/DESIGN_CONTRACT.md#ilustracje-i-prototypy-punktów-stop).
+
+- **Wspólna rozdzielnica (P13).** W pierwszym kadrze przewody prowadzą
+  od jednej rozdzielnicy Z do wentylatorów A i B w dojrzewalni. W drzewie
+  obie kopie Z mają tę samą ikonę. Po redukcji pozostaje jedna.
+- **Wspólna przyczyna (P14).** W dwóch pierwszych kadrach widać ten sam
+  magazyn. Gdy zanika zasilanie C, przewody gasną i przy obu urządzeniach
+  pojawiają się krzyżyki. Od trzeciego kadru wystarcza diagram.
+- **Pominięty zawór (P17).** Pierwszy kadr pokazuje niepełne drzewo.
+  Dopiero w drugim ekspert wskazuje zamknięty zawór, a przekreślona kropla
+  w dymku wyjaśnia skutek. Czerwone pokrętło wraca jako ikona liścia V.
+
+Kod scen znajduje się w [illustrations.js](../09-drzewo-bledow/modules/illustrations.js),
+a ikony węzłów i reguły wyświetlania kadrów w [sceny.js](../09-drzewo-bledow/modules/sceny.js).
+
 ## Zakres
 
 Kontrakt dotyczy wszystkich aplikacji w `analiza-ryzyka/` opartych o

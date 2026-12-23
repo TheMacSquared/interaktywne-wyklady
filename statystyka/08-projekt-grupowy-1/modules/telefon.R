@@ -45,7 +45,7 @@ tel_merged <- local({
 )
 .tel_key <- list(lc_col("kod_osoby", "kod_osoby", "row"))
 
-tel_fig_merge <- function(label, id = "tel_merge") figure_panel(label = label,
+tel_fig_merge <- function(label, id = paste0("tel_merge", variant), variant = "") figure_panel(label = label,
   title = "Od dwóch tabel do jednego zbioru",
   lc_toolbar(
     lc_segmented(id, "Tabela", choices = c(
@@ -86,13 +86,14 @@ tel_levels <- list(
     minus = "Z dwóch wierszy nie da się nic sprawdzić. Znika informacja o tym, jak bardzo różnią się osoby.")
 )
 
-tel_fig_levels <- function(label, id = "tel_level") figure_panel(label = label,
+tel_fig_levels <- function(label, id = paste0("tel_level", variant), variant = "") figure_panel(label = label,
   title = "Trzy możliwe jednostki obserwacji",
   lc_toolbar(
     lc_segmented(id, "Wiersz to", choices = c(
       "Seria" = "seria", "Osoba" = "osoba", "Grupa" = "grupa"), selected = "seria")
   ),
   lc_variants(id, lapply(tel_levels, function(x) tagList(
+    if (nzchar(variant)) pg_units(as.integer(x$n), variant),
     lc_readouts(
       lc_readout("wiersz to", x$rows),
       lc_readout("obserwacje (n)", x$n, color = upwr_accent)
@@ -109,7 +110,8 @@ tel_dots <- local({
   data.frame(id = rep(1:12, each = 3), wynik = rep(person, each = 3) + rnorm(36, 0, 3))
 })
 
-.tel_svg <- function(means) {
+.tel_svg <- function(means, variant = "") {
+  if (nzchar(variant)) return(pg_series_art(means, variant))
   d <- tel_dots
   m <- stats::aggregate(wynik ~ id, d, mean)
   pts <- if (means) data.frame(x = m$id, y = m$wynik, cls = "is-grp") else
@@ -120,13 +122,13 @@ tel_dots <- local({
       "Trzy wyniki każdej z dwunastu osób; wyniki tej samej osoby leżą blisko siebie")
 }
 
-tel_fig_series <- function(label, id = "tel_series_steps") figure_panel(label = label, width_mode = "text",
+tel_fig_series <- function(label, id = paste0("tel_series_steps", variant), variant = "") figure_panel(label = label, width_mode = "text",
   title = "Trzy serie testu u tej samej osoby",
   lc_step_widget(id,
     steps = c("Wszystkie serie", "Średnia osoby"),
     body = tags$div(class = "pg-cstack",
-      tags$div(class = "pg-s1", .tel_svg(FALSE)),
-      tags$div(class = "pg-s2", .tel_svg(TRUE))),
+      tags$div(class = "pg-s1", .tel_svg(FALSE, variant)),
+      tags$div(class = "pg-s2", .tel_svg(TRUE, variant))),
     texts = list(
       "Dwanaście osób, po trzy serie. Wyniki tej samej osoby leżą blisko siebie: gdy znamy jeden, dwa pozostałe niewiele dodają.",
       "Po uśrednieniu każda osoba to jeden punkt. Zbiór jest mniejszy, ale wiersze są od siebie niezależne."
@@ -158,9 +160,9 @@ tel_karta <- function() pg_karta(c(
   )
 }
 
-tel_fig_question <- function(label) figure_panel(label = label, width_mode = "text",
+tel_fig_question <- function(label, variant = "") figure_panel(label = label, width_mode = "text",
   title = "Pierwsze pytanie zespołu",
-  .sv_wrap_w("Zespół patrzy na studenta z telefonem na biurku i studenta z telefonem w plecaku i pyta, czy telefon przeszkadza w skupieniu",
+  if (nzchar(variant)) pg_tel_art(variant) else .sv_wrap_w("Zespół patrzy na studenta z telefonem na biurku i studenta z telefonem w plecaku i pyta, czy telefon przeszkadza w skupieniu",
     .sv_group(c(60, 88, 116)),
     '<rect class="pg-sv-bub" x="22" y="22" width="226" height="30" rx="15"/>',
     .sv_text(135, 42, "Czy telefon obok przeszkadza?"),
@@ -175,17 +177,17 @@ tel_problem <- function() tagList(
     pojedyncza seria testu, a każdy pisał trzy serie. Do analizy potrzebna
     jest jedna tabela, więc najpierw trzeba zdecydować, co będzie jej
     wierszem."),
-  tel_fig_levels("Ryc. 5.5"),
+  pg_compare("5.5", tel_fig_levels),
   lc_p("Trzy serie tej samej osoby są do siebie podobne. Kto dobrze wypadł
     w pierwszej, zwykle dobrze wypada w pozostałych."),
-  tel_fig_series("Ryc. 5.6")
+  pg_compare("5.6", tel_fig_series)
 )
 
 tel_decision <- function() tagList(
   lc_p("Pytania zespołu dotyczą osób, więc wierszem zostaje osoba. Trzy serie
     zastępuje ich średnia. Dopiero wtedy zespół łączy obie tabele po kodzie
     osoby."),
-  tel_fig_merge("Ryc. 5.7"),
+  pg_compare("5.7", tel_fig_merge),
   tags$ol(
     tags$li(b_("Wspólny klucz."), " Kod osoby jest w obu tabelach i w obu znaczy to samo."),
     tags$li(b_("Łączenie."), " Do ankiety dołączamy średni wynik testu. Osoba bez wyniku zostaje w zbiorze z brakiem danych, zamiast zniknąć bez śladu."),

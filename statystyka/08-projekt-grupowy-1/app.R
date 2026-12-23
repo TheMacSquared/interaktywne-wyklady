@@ -46,6 +46,8 @@ source(file.path(app_dir, "modules", "panels.R"), local = TRUE)
 source(file.path(app_dir, "modules", "pingwiny.R"), local = TRUE)
 source(file.path(app_dir, "modules", "schronisko.R"), local = TRUE)
 source(file.path(app_dir, "modules", "telefon.R"), local = TRUE)
+source(file.path(app_dir, "modules", "visuals.R"), local = TRUE)
+source(file.path(app_dir, "modules", "prototypes.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch1_etapy.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch2_zrodla.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch3_hipotezy.R"), local = TRUE)
@@ -63,6 +65,9 @@ ui <- lecture_page(
   chapters      = .chapters,
   header_extras = tagList(
     pg_styles,
+    tags$script(HTML(paste(readLines(file.path(app_dir, "modules", "folds.js")), collapse = "\n"))),
+    tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "visuals.css")), collapse = "\n"))),
+    tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "prototypes.css")), collapse = "\n"))),
     # Style paneli narracyjnych (modules/panels.R).
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "panels.css"), warn = FALSE),
                           collapse = "\n")))

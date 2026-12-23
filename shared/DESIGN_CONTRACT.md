@@ -6,6 +6,42 @@ Ten dokument opisuje docelowy system dla interaktywnych wykładów. Nie jest ins
 
 Kontrakt dotyczy wszystkich aplikacji w `statystyka/` i `analiza-ryzyka/` opartych o `lecture_page()`. Listy aplikacji znajdują się w [README statystyki](../statystyka/README.md) i [README analizy ryzyka](../analiza-ryzyka/README.md). Reguły własne analizy ryzyka (komponenty `risk_*`, nagłówki rozdziałów) uzupełnia `analiza-ryzyka/R/DESIGN_CONTRACT.md`.
 
+## Ilustracje i prototypy punktów stop
+
+Przy zmianie wyglądu istniejącego widgetu zachowaj treść, liczby, kontrolki,
+liczbę i kolejność kadrów oraz moment ujawnienia informacji. Sprawdź, co
+prowadzący ma pokazać w każdym kroku. Jeśli obraz zdradza rozwiązanie
+wcześniej niż opowieść, przenieś go do kadru z odkryciem.
+
+| Sytuacja | Forma |
+|---|---|
+| Historia lub wprowadzenie do przypadku | Autorska ilustracja SVG z tłem pokazującym miejsce akcji. Wzorcami są pingwiny ze statystyki 08 oraz Apollo i pożar magazynu z analizy ryzyka 09. |
+| Diagram lub element techniczny | Małe ikony SVG przy odpowiednich elementach. Zostaw czytelne etykiety, symbole, połączenia i liczby. W ciasnych miniaturach można pominąć ikony. |
+| Przejście od historii do modelu | Pokaż scenę w kadrze, w którym jest potrzebna. Potem zostaw diagram z rozpoznawalnymi ikonami tych samych obiektów. |
+| Zmiana stanu | Zachowaj kompozycję i położenie urządzeń. Zmień widoczne skutki zdarzenia. Oprócz koloru użyj kształtu lub znaku, np. krzyżyka przy niesprawnej czujce. |
+| Długa lista lub karta etapowa | Rozwiń pozycje istotne w bieżącym kroku. Pozostałe można zwinąć, zachowując nazwy, status i możliwość ręcznego rozwinięcia. Zmiana rozwinięcia nie przesuwa narracji. |
+
+Ilustracje i ikony rysuj jako edytowalne elementy SVG, bez generowanych
+obrazów rastrowych osadzonych w pliku. Zachowuj wygląd powracających
+obiektów między kadrami i punktami stop. Tło ma pomagać rozpoznać sytuację.
+Sprawdź kierunek spojrzenia, ułożenie rąk, chwyt przedmiotów i to, czy
+gest wskazuje właściwy obiekt. Dymek z wypowiedzią lub symbolem powinien
+jednoznacznie wskazywać mówiącego.
+
+### Porównywanie wariantów
+
+Przy przeglądzie wariantów zostaw oryginał na miejscu. Pod nim umieść
+porównywalne wersje w żółtej obwódce z etykietami „Prototyp A”,
+„Prototyp B” itd. Każda wersja ma własny stan kontrolek. Po zatwierdzeniu
+pokaż wybraną wersję w miejscu oryginału, bez obwódki, etykiety prototypu
+i dodatkowych kopii. Jeśli wybór jest niejasny, zachowaj warianty do
+wspólnego przeglądu i zapytaj o konkretny punkt.
+
+W przeglądarce przejdź przez kadry w obu kierunkach. Sprawdź czytelność
+na rzutniku i w wąskim oknie, działanie kontrolek oraz to, czy ikony nie
+przesłaniają treści. Przykłady przejścia od sceny do diagramu opisuje
+[kontrakt analizy ryzyka](../analiza-ryzyka/R/DESIGN_CONTRACT.md#ilustracje-w-wykładzie-09).
+
 ## Shell Aplikacji
 
 Każdy wykład używa `lecture_page()` z `shared/lecture_layout.R`. Rozdziały są listami tworzonymi przez `lecture_chapter()` albo jawne listy z polami `id`, `num`, `title`, `content`.

@@ -112,9 +112,9 @@ sch_fig_outcome <- function(label) figure_panel(label = label,
   )
 }
 
-sch_fig_question <- function(label) figure_panel(label = label, width_mode = "text",
+sch_fig_question <- function(label, variant = "") figure_panel(label = label, width_mode = "text",
   title = "Pierwsze pytanie zespołu",
-  .sv_wrap_w("Zespół patrzy na trzy psy różnej wielkości i pyta, dlaczego jedne czekają na dom dłużej",
+  if (nzchar(variant)) pg_sch_art(variant) else .sv_wrap_w("Zespół patrzy na trzy psy różnej wielkości i pyta, dlaczego jedne czekają na dom dłużej",
     .sv_group(c(60, 88, 116)),
     '<rect class="pg-sv-bub" x="22" y="22" width="236" height="30" rx="15"/>',
     .sv_text(140, 42, "Dlaczego jedne czekają dłużej?"),
@@ -128,7 +128,7 @@ sch_problem <- function() tagList(
   lc_p("Zespół pyta, od czego zależy, jak długo pies czeka na adopcję.
     Kolumna dni_w_schronisku wygląda na gotową zmienną zależną, ale jej
     znaczenie zależy od kolumny wynik."),
-  sch_fig_outcome("Ryc. 5.2")
+  pg_compare("5.2", sch_fig_outcome)
 )
 
 sch_decision <- function() tagList(

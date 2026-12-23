@@ -19,7 +19,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     wyniki i odpowiada na pytania prowadzącego. Oto jedno z takich pytań,
     z obrony projektu o pingwinach z Antarktydy."),
 
-  pg_fig_defense("Ryc. 1.1"),
+  pg_compare("1.1", pg_fig_defense),
 
   lc_p("Na to pytanie nie odpowiada ani test, ani wykres. Odpowiada wiedza
     o zjawisku, którą grupa zdobywa, zanim zacznie liczyć: przy wyborze
@@ -42,11 +42,11 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     analizę, przygotowuje prezentację, a na ostatnich zajęciach broni
     wyników przed prowadzącym i resztą roku."),
 
-  figure_panel(
-    label = "Ryc. 1.2",
-    title = "Etapy projektu grupowego",
-    pg_stage_map()
-  ),
+  pg_compare("1.2", function(label, variant) figure_panel(
+      label = label,
+      title = "Etapy projektu grupowego",
+      pg_stage_map()
+    )),
 
   lc_p("Ten wykład dotyczy wyłącznie trzech pierwszych etapów. Analiza
     i prezentacja korzystają z narzędzi, które już znacie: opisu danych
@@ -64,22 +64,22 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     grupę przed dopasowywaniem pytań do wyników: hipotezy zapisane przed
     analizą są później punktem odniesienia na obronie."),
 
-  figure_panel(
-    label = "Ryc. 1.3",
-    title = "Pola karty projektu",
-    tags$div(class = "pg-karta-hover",
-    pg_karta(c(
-      temat        = "Krótko: jakie zjawisko badamy i czego chcemy się dowiedzieć.",
-      zrodlo       = "Kto zebrał dane, gdzie są dostępne (adres), na jakiej licencji, z jakiego okresu.",
-      jednostka    = "Co jest jednym wierszem tabeli i ile jest wierszy.",
-      zmienne      = "Zmienne potrzebne do hipotez, z typem (wykład 01) i jednostką pomiaru.",
-      pytania      = "Pytania podporządkowane celowi; ich liczba zależy od tematu i od tego, co zespół zauważy w danych.",
-      hipotezy     = "Do każdego pytania badawczego hipotezy, które planujecie sprawdzić, by móc odpowiedzieć na to pytanie; wystarczy zwykłe zdanie, które wskazuje konkretne zmienne.",
-      plan         = "Dla każdej hipotezy: które zmienne zestawiamy, co z czym porównujemy i jakim wykresem to pokażemy.",
-      ograniczenia = "Czego dane nie mierzą, jakie są braki i alternatywne wyjaśnienia."
-    ))),
-    pg_download("karta-projektu.docx", "Pobierz kartę projektu (Word)")
-  ),
+  pg_compare("1.3", function(label, variant) figure_panel(
+      label = label,
+      title = "Pola karty projektu",
+      tags$div(class = "pg-karta-hover",
+      (if (variant == "B") pg_fold_card else pg_karta)(c(
+        temat        = "Krótko: jakie zjawisko badamy i czego chcemy się dowiedzieć.",
+        zrodlo       = "Kto zebrał dane, gdzie są dostępne (adres), na jakiej licencji, z jakiego okresu.",
+        jednostka    = "Co jest jednym wierszem tabeli i ile jest wierszy.",
+        zmienne      = "Zmienne potrzebne do hipotez, z typem (wykład 01) i jednostką pomiaru.",
+        pytania      = "Pytania podporządkowane celowi; ich liczba zależy od tematu i od tego, co zespół zauważy w danych.",
+        hipotezy     = "Do każdego pytania badawczego hipotezy, które planujecie sprawdzić, by móc odpowiedzieć na to pytanie; wystarczy zwykłe zdanie, które wskazuje konkretne zmienne.",
+        plan         = "Dla każdej hipotezy: które zmienne zestawiamy, co z czym porównujemy i jakim wykresem to pokażemy.",
+        ograniczenia = "Czego dane nie mierzą, jakie są braki i alternatywne wyjaśnienia."
+      ))),
+      pg_download("karta-projektu.docx", "Pobierz kartę projektu (Word)")
+    )),
 
   lc_p("W kolejnych rozdziałach zespół od pingwinów wypełnia tę
     kartę pole po polu. W rozdziale 2 wybiera temat i zbiór danych,

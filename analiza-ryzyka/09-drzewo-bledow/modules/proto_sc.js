@@ -18,8 +18,9 @@
       var bad = broken[i], p = w.parts[i];
       return '<g class="f9p4-part' + (bad ? " is-bad" : "") + '" data-f9p="toggle" data-value="' + wi + "-" + i + '" role="button" tabindex="0" aria-pressed="' + bad + '">' +
         '<rect x="' + x + '" y="' + y + '" width="132" height="58" rx="6"/>' +
-        '<text x="' + (x + 66) + '" y="' + (y + 25) + '" font-size="15" font-weight="700" text-anchor="middle">' + esc(p.name) + "</text>" +
-        '<text class="f9p4-state" x="' + (x + 66) + '" y="' + (y + 45) + '" font-size="13" text-anchor="middle">' + esc(bad ? p.bad : p.ok) + "</text></g>";
+        U.icon(w.type === "chain" && i === 0 ? "D" : "S", x + 17, y + 29, .62) +
+        '<text x="' + (x + 78) + '" y="' + (y + 25) + '" font-size="15" font-weight="700" text-anchor="middle">' + esc(p.name) + "</text>" +
+        '<text class="f9p4-state" x="' + (x + 78) + '" y="' + (y + 45) + '" font-size="13" text-anchor="middle">' + esc(bad ? p.bad : p.ok) + "</text></g>";
     }
     function wire(d, live) { return '<path class="f9p4-wire' + (live ? " is-live" : "") + '" d="' + d + '"/>'; }
     var s = "";

@@ -96,7 +96,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
     kolejnych poziomach. Rycina pokazuje tę drogę dla jednego z jego pytań,
     o wyspę."),
 
-  pg_fig_ladder("Ryc. 3.1", pgw_ladder),
+  pg_compare("3.1", function(label) pg_fig_ladder(label, pgw_ladder)),
 
   lc_more("Funkcja każdego poziomu w karcie",
     lc_table(
@@ -155,11 +155,12 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
   lc_p("Zespół od pingwinów zapisuje pięć hipotez. Każda bierze się
     z czegoś, co zespół wie albo podejrzewa, i przy każdej od razu
     stoi inne wyjaśnienie tego samego wyniku."),
-  pgw_fig_hyp("Ryc. 3.2"),
+  pg_compare("3.2", pgw_fig_hyp),
   lc_p("Trzy hipotezy mają kierunek, a dwie nie. O gatunkach zespół sądzi,
     że się różnią, ale o Adelie i Chinstrap nic nie wie. O wyspach wie
     jeszcze mniej, więc zapisuje tylko, że spodziewa się różnicy."),
-  figure_panel(label = "Ryc. 3.3", title = "Karta zespołu po zapisaniu hipotez", pgw_karta(3)),
+  pg_compare("3.3", function(label, variant) figure_panel(label = label, title = "Karta zespołu po zapisaniu hipotez",
+      if (variant == "B") pg_fold_card(pgw_karta_values, 3) else pgw_karta(3))),
 
   lc_h2("ch3-sec-03", "Poprawianie roboczych hipotez"),
 
@@ -168,19 +169,19 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
     z opisem problemu i wersją poprawioną. Warto najpierw samodzielnie
     wskazać, co jest nie tak, a dopiero potem przeczytać komentarz."),
 
-  figure_panel(
-    label = "Ryc. 3.4",
-    title = "Od roboczej hipotezy do hipotezy badawczej",
-    lc_toolbar(
-      lc_segmented("ch3_example", "Przykład", choices = c(
-        "Sport i zdrowie" = "sport",
-        "PKB i szczęście" = "pkb",
-        "Mecze"           = "mecze",
-        "Nauka i oceny"   = "nauka"
-      ), selected = "sport")
-    ),
-    lc_variants("ch3_example", lapply(ch3_examples, ch3_example_view))
-  ),
+  pg_compare("3.4", function(label, variant) figure_panel(
+      label = label,
+      title = "Od roboczej hipotezy do hipotezy badawczej",
+      lc_toolbar(
+        lc_segmented(paste0("ch3_example", variant), "Przykład", choices = c(
+          "Sport i zdrowie" = "sport",
+          "PKB i szczęście" = "pkb",
+          "Mecze"           = "mecze",
+          "Nauka i oceny"   = "nauka"
+        ), selected = "sport")
+      ),
+      lc_variants(paste0("ch3_example", variant), lapply(ch3_examples, ch3_example_view))
+    )),
 
   lc_p("W każdym przykładzie poprawiona wersja jest dłuższa i węższa od
     roboczej. To oczekiwany efekt: hipoteza ma wskazywać, co dokładnie

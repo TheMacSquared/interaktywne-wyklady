@@ -1,0 +1,112 @@
+/* Rozdział 3. Zawężanie pytania oraz kolejne decyzje. */
+.pg-print .pg-rung { grid-template-columns:1fr; gap:6px; margin-bottom:36px }
+.pg-print .pg-rung:last-child { margin-bottom:0 }
+.pg-print-A .pg-rung {
+  margin-inline:var(--pg-indent); text-align:center; border:0; border-radius:12px;
+  background:color-mix(in srgb,var(--pg-c) 11%,var(--paper)); padding:12px;
+}
+.pg-print-A .pg-rung-step { inset:auto 0 -26px; font-size:14px }
+.pg-print-A .pg-rung-step::before { content:"↓ "; color:var(--pg-c) }
+.pg-print-B .pg-ladder { counter-reset:rung }
+.pg-print-B .pg-rung { margin-left:26px; padding:10px 12px 10px 44px; border:0; counter-increment:rung }
+.pg-print-B .pg-rung::before {
+  content:counter(rung); position:absolute; left:-23px; top:10px; background:var(--pg-c);
+  width:46px; height:46px; display:grid; place-items:center; border-radius:50%;
+  color:white; font:600 22px var(--upwr-mono); z-index:1;
+}
+.pg-print-B .pg-rung:not(:last-child)::after {
+  content:""; position:absolute; left:0; top:36px; height:calc(100% + 24px); border-left:2px dashed var(--pg-c);
+}
+.pg-print-B .pg-rung-step { left:44px }
+.pg-print-B .pg-rung-t { font:1.15em/1.35 Georgia,serif }
+.pg-print-A.pg-v3-2 .lc-tbl tbody td:last-child { background:color-mix(in srgb,var(--upwr-single-alt) 10%,var(--paper)) }
+.pg-print-B.pg-v3-2 .lc-tbl tbody th::before { display:none }
+.pg-print-B.pg-v3-2 .lc-tbl tbody th { color:var(--upwr-accent); font:600 1.06em/1.35 Georgia,serif }
+.pg-print .pgw-field.is-done { border-left:4px solid var(--upwr-cat-szalwia) }
+.pg-print .pgw-field.is-new dt { font-weight:700 }
+.pg-print-A.pg-v3-4 [data-lc-variant]:not([hidden]) {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start;
+}
+.pg-print.pg-v3-4 .lc-note { margin:0; padding:16px; background:var(--paper); border:0; border-radius:10px }
+.pg-print.pg-v3-4 .lc-note:nth-child(2) { --note:var(--upwr-cat-terakota) }
+.pg-print.pg-v3-4 .lc-note:nth-child(3) { --note:var(--upwr-cat-szalwia) }
+.pg-print-A.pg-v3-4 .lc-note { border-top:4px solid var(--note,var(--sea)) }
+.pg-print-B.pg-v3-4 .lc-note { margin:12px 0; border-radius:0; border-left:4px solid var(--note,var(--sea)) }
+.pg-print-B.pg-v3-4 .lc-note:nth-child(odd) { background:var(--tint); font:1.1em/1.45 Georgia,serif }
+
+/* Rozdział 4. Drzewo decyzji i plan w wierszach. */
+.pg-print .pg-hq { border:0; background:var(--tint); text-align:center }
+.pg-print-A .pg-hlist { grid-template-columns:1fr; margin-left:18px; border-left:2px solid var(--edge); padding-left:22px }
+.pg-print-A .pg-h { position:relative; border:none; display:grid; grid-template-columns:1fr 1.25fr; gap:4px 16px; align-items:center }
+.pg-print-A .pg-h::before { content:""; position:absolute; left:-24px; width:24px; top:50%; border-top:3px solid var(--pg-c) }
+.pg-print-A .pg-h-plan { grid-column:2; grid-row:1/3; border-top:0; border-left:3px solid var(--pg-c); padding:4px 0 4px 12px; margin:0 }
+.pg-print-B .pg-h { border:none; background:color-mix(in srgb,var(--pg-c) 8%,var(--paper)); padding:18px }
+.pg-print-B .pg-h:last-child { grid-column:1/-1 }
+.pg-print-B .pg-h-a { font-size:16px; border-bottom:3px solid var(--pg-c); padding-bottom:6px }
+.pg-print-B .pg-h-plan { font-size:1em }
+.pg-print.pg-v4-2 td:last-child::before {
+  display:block; content:""; height:44px; width:84px; background:var(--sea);
+  mask:var(--glyph) center/contain no-repeat; margin-bottom:6px;
+}
+.pg-v4-2 tr:nth-child(1) { --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 44'%3E%3Cpath stroke='black' stroke-width='2' fill='none' d='M13 1v9m0 22v10M3 10h20v22H3zM3 18h20M41 6v10m0 19v8M31 16h20v19H31zM31 28h20M69 1v4m0 19v13M59 5h20v19H59zM59 14h20'/%3E%3C/svg%3E") }
+.pg-v4-2 tr:nth-child(2) { --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 44'%3E%3Cpath stroke='black' stroke-width='6' stroke-linecap='round' d='M5 38h0M13 28h0M22 35h0M28 20h0M38 25h0M44 12h0M53 19h0M62 7h0M75 5h0M70 17h0'/%3E%3C/svg%3E") }
+.pg-v4-2 tr:nth-child(3) { --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 44'%3E%3Cpath d='M3 1h20v42H3zM31 1h20v42H31zM59 1h20v42H59z' opacity='.25'/%3E%3Cpath d='M3 10h20v33H3zM31 32h20v11H31zM59 20h20v23H59z'/%3E%3C/svg%3E") }
+.pg-print-B.pg-v4-2 td:last-child::before { background:var(--upwr-accent) }
+.pg-print.pg-v4-3 .lc-tbl { width:100%; table-layout:fixed }
+.pg-print.pg-v4-3 .lc-tbl :is(td,th) { text-align:center; padding:18px 4px; font-size:clamp(13px,2.7cqw,20px) }
+.pg-print.pg-v4-3 .lc-tbl td:nth-child(2) { --bird:var(--sea) }
+.pg-print.pg-v4-3 .lc-tbl td:nth-child(3) { --bird:var(--upwr-cat-szalwia) }
+.pg-print.pg-v4-3 .lc-tbl td:nth-child(4) { --bird:var(--upwr-cat-terakota) }
+.pg-print-A.pg-v4-3 .lc-tbl tbody td { background:color-mix(in srgb,var(--bird) var(--tone),var(--paper)); border:3px solid var(--paper) }
+.pg-print-B.pg-v4-3 .lc-tbl tbody td { background:var(--paper) }
+.pg-print-B.pg-v4-3 .lc-tbl tbody td::after { content:""; display:block; height:8px; margin-top:8px; border-radius:4px; background:linear-gradient(to right,var(--bird) var(--count),var(--edge) var(--count)) }
+.pg-print-B.pg-v4-3 .lc-tbl tbody th::before { display:none }
+
+/* Rozdział 5. Rysunki, tabele i pomiary. */
+.pg-art-labels { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; text-align:center;
+  font-size:clamp(16px,3.2cqw,24px); color:var(--upwr-ink); margin:10px 0 4px; font-weight:650 }
+.pg-print-B .pg-art-labels span { justify-self:center; padding:5px 12px; background:var(--tint); border-radius:8px }
+.pg-print:is(.pg-v5-2,.pg-v5-3,.pg-v5-7) tbody th::before { display:none }
+.pg-print.pg-v5-2 .lc-tbl { width:100% }
+.pg-print.pg-v5-2 tr { --end:var(--upwr-cat-szalwia) }
+.pg-print.pg-v5-2 tr:nth-child(2) { --end:var(--upwr-cat-terakota) }
+.pg-print.pg-v5-2 tr:nth-child(3) { --end:var(--sea) }
+.pg-print.pg-v5-2 .lc-tbl td:nth-child(3) { text-align:center; font-size:1.2em; font-weight:bold }
+.pg-print-A.pg-v5-2 .lc-tbl td:nth-child(2) { border-left:4px solid var(--end); background:color-mix(in srgb,var(--end) 10%,var(--paper)) }
+.pg-print-B.pg-v5-2 .lc-tbl td:last-child { border-bottom:3px solid var(--end) }
+.pg-print-B.pg-v5-2 .lc-tbl td:nth-child(3) { background:color-mix(in srgb,var(--end) 18%,var(--paper)) }
+.pg-print.pg-v5-3 .lc-tbl tr > :is(:nth-child(19),:nth-child(20)) { background:var(--upwr-single-alt-tint) }
+.pg-print-A.pg-v5-3 .lc-tbl tbody td:nth-child(2) { font-weight:700; color:var(--upwr-accent) }
+.pg-print-B.pg-v5-3 .lc-tbl thead th { border-top:4px solid var(--sea) }
+.pg-print-B.pg-v5-3 .lc-tbl thead th:nth-child(n+5):nth-child(-n+16) { border-color:var(--upwr-cat-szalwia) }
+.pg-print-B.pg-v5-3 .lc-tbl thead th:nth-child(n+17) { border-color:var(--upwr-single-alt) }
+.pg-units,.pg-series { display:block; width:100%; margin:0 auto 12px }
+.pg-series text { font-size:15px; fill:var(--upwr-ink) }
+.pg-series path { stroke:var(--edge); stroke-width:1.2; fill:none }
+.pg-series .pg-stem { stroke:var(--sea); opacity:.38; stroke-width:2 }
+.pg-print.pg-v5-5 .lc-reads { justify-content:center; width:100%; margin:10px auto 16px }
+.pg-print.pg-v5-5 .lc-read-value { font-size:1.35em }
+.pg-print.pg-v5-5 .lc-note { border-left:5px solid var(--upwr-cat-szalwia) }
+.pg-print.pg-v5-5 .lc-note:last-child { border-left-color:var(--upwr-cat-terakota) }
+.pg-print-B.pg-v5-5 [data-lc-variant]:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.pg-print-B.pg-v5-5 :is(.lc-reads,svg) { grid-column:1/-1 }
+.pg-print.pg-v5-7 [data-lc-variant="serie"] tbody tr:nth-child(3n+1) > * { border-top:3px solid var(--sea) }
+.pg-print.pg-v5-7 [data-lc-variant="polaczone"] tr > :nth-last-child(-n+2) { background:var(--upwr-single-alt-tint) }
+.pg-print-B.pg-v5-7 .lc-tbl tbody th { color:var(--upwr-accent); background:var(--paper); box-shadow:inset -3px 0 var(--upwr-accent) }
+.pg-print-B.pg-v5-7 [data-lc-variant="serie"] .lc-tbl tbody tr:nth-child(n+4):nth-child(-n+6) td { background:var(--tint) }
+
+/* Rozdział 6. Rozmowa lub strona z notatnika. */
+.pg-print.pg-v6-1 .pg-prompt-b { padding:18px; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--upwr-ink); border:0; font:1em/1.55 var(--upwr-sans) }
+.pg-print.pg-v6-1 code { font:inherit; white-space:inherit; color:inherit }
+.pg-print-A.pg-v6-1 .pg-prompt { margin-left:8% }
+.pg-print-A.pg-v6-1 .pg-prompt-l { text-align:right }
+.pg-print-A.pg-v6-1 .pg-prompt-b { background:var(--tint); border-radius:20px 0 20px 20px }
+.pg-print-A.pg-v6-1 .lc-note { margin-right:8%; border:1px solid var(--edge); border-radius:0 20px 20px 20px; padding:18px }
+.pg-print-B.pg-v6-1 .pg-prompt-b { background:repeating-linear-gradient(transparent 0 calc(1.7em - 1px),var(--edge) calc(1.7em - 1px) 1.7em) 0 0/100% 1.7em local var(--paper); font:1.08em/1.7 Georgia,serif; padding:1.7em 18px; border-left:3px double var(--upwr-accent) }
+.pg-print-B.pg-v6-1 .lc-note { border:none; background:var(--upwr-single-alt-tint); padding:18px }
+@container (max-width:600px) {
+  .pg-print-A.pg-v3-4 [data-lc-variant]:not([hidden]),.pg-print-B.pg-v5-5 [data-lc-variant]:not([hidden]),.pg-print .pg-hlist,.pg-print-A .pg-h { grid-template-columns:1fr }
+  .pg-print-A .pg-h-plan { grid-column:auto; grid-row:auto }
+  .pg-print-A .pg-rung { margin-inline:calc(var(--pg-indent) / 2) }
+  .pg-print.pg-v4-3 .lc-tbl :is(td,th) { overflow-wrap:anywhere; white-space:normal; padding:12px 1px }
+}
