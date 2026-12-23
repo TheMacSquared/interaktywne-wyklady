@@ -42,7 +42,7 @@ ch2_sources <- data.frame(
   stringsAsFactors = FALSE
 )
 
-# Trzy zbiory kandydujące do oceny w Ryc. 2.7 (cztery pytania z Ryc. 2.6).
+# Trzy zbiory kandydujące do oceny według czterech pytań.
 ch2_candidates <- list(
   wiki = list(
     label = "Tabela z Wikipedii",
@@ -115,7 +115,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     tylko dlatego, że się nadawał, odpowiada na takie pytania ogólnikami.
     Wróćmy do pytania z obrony z rozdziału 1."),
 
-  pg_fig_answers,
+  pg_fig_answers(ryc(2)),
 
   lc_p("Zespół zainteresowany tematem ma przewagę na każdym etapie. Łatwiej
     stawia pytania, bo zna zjawisko i wie, o co warto zapytać. Szybciej
@@ -126,7 +126,16 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
 
   lc_p("Przy szukaniu tematu pomagają pytania do samych siebie."),
 
-  pg_fig_topic,
+  pg_fig_topic(ryc(2)),
+
+  if (in_a) tagList(
+    lc_p("W zespole, który obserwujemy, jedna osoba od lat podgląda ptaki.
+      W opisie trzech gatunków pingwinów znajduje zdanie, że Gentoo jest
+      z nich największy. Od tego zdania zaczyna się projekt."),
+    pgw_fig_question(ryc(2)),
+    lc_p("Zespół szybko zauważa, że gatunek to tylko jedna z możliwości.
+      Pyta więc szerzej: od czego zależy, ile waży pingwin?")
+  ),
 
   lc_note("Zasada", rule = TRUE,
     "Wybieramy temat, o którym zespół potrafi rozmawiać i chce się czegoś
@@ -140,7 +149,10 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     zna, siada nad nim i zaczyna dostrzegać kolejne pytania. Obie drogi są
     poprawne, jeśli prowadzą do zjawiska, które zespół rozumie."),
 
-  pg_fig_routes,
+  pg_fig_routes(ryc(2)),
+
+  if (in_a) lc_p("Zespół od pingwinów idzie pierwszą drogą: ma pytanie i szuka
+    do niego danych."),
 
   lc_p("Pierwszy pomysł to zwykle obszar badawczy, na przykład „ceny mieszkań”
     albo „muzyka w serwisach strumieniowych”. To dobry punkt wyjścia do
@@ -155,13 +167,13 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     różna. Rycina zestawia trzy rodzaje źródeł według tego, ile pracy
     dzieli je od analizy."),
 
-  pg_fig_sources,
+  pg_fig_sources(ryc(2)),
 
   lc_p("Tabela poniżej wymienia konkretne źródła. Nie jest wyczerpująca;
     jest punktem wyjścia."),
 
   figure_panel(
-    label = "Ryc. 2.5",
+    label = ryc(2),
     title = "Wybrane źródła danych",
     lc_table(
       ch2_sources,
@@ -193,13 +205,21 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     punktem wyjścia, o ile pytanie projektu różni się od pytania jego
     autorów."),
 
+  if (in_a) lc_p("Tak trafia na swój zbiór zespół od pingwinów. Pomiary zebrali
+    badacze ze stacji Palmer na Antarktydzie, a dane opracowano i udostępniono
+    razem z opisem zmiennych."),
+
   lc_h2("ch2-sec-03", "Kryteria wyboru zbioru"),
 
   lc_p("Przed wpisaniem zbioru do karty projektu warto odpowiedzieć na
     cztery pytania. Odpowiedź „nie wiem” na którekolwiek z nich oznacza, że
     trzeba wrócić do dokumentacji albo poszukać innego źródła."),
 
-  pg_fig_criteria,
+  pg_fig_criteria(ryc(2)),
+
+  if (in_a) lc_p("Odpowiedzi zespołu są dobre, ale nie idealne. W zbiorze nie ma
+    wieku ptaków, więc tego czynnika nie sprawdzi. Zapisze to
+    w ograniczeniach."),
 
   lc_p("Za każdym pytaniem stoi kilka bardziej szczegółowych. Problemy
     samej tabeli, takie jak braki, błędy, mała zmienność czy zależne
@@ -222,8 +242,12 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     przejazd. Od ", gloss("jednostka obserwacji", "jednostki obserwacji"),
     " zależy, co oznacza średnia i czy wiersze są od siebie niezależne."),
 
+  if (in_a) lc_p("Zbiór o pingwinach przechodzi tę próbę bez większych kłopotów.
+    Częściej bywa inaczej. Rycina pokazuje te same cztery pytania zadane
+    trzem słabszym kandydatom."),
+
   figure_panel(
-    label = "Ryc. 2.7",
+    label = ryc(2),
     title = "Ocena trzech zbiorów kandydujących według czterech pytań",
     lc_toolbar(
       lc_segmented("ch2_candidate", "Zbiór", choices = c(
@@ -243,14 +267,26 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
      społeczne. Takiego zbioru nie wybieramy do projektu."
   ),
 
+  if (in_a) tagList(
+    lc_h2("ch2-sec-04", "Role zmiennych w projekcie"),
+    lc_p("Gdy zbiór jest wybrany, zespół przegląda wszystkie zmienne i ustala,
+      do czego każda może posłużyć."),
+    pgw_fig_dict(ryc(2)),
+    lc_p("Z siedemnastu zmiennych do hipotez trafi sześć. To zwykła proporcja:
+      część kolumn porządkuje zbiór, część opisuje próbę, a dwie mają we
+      wszystkich wierszach tę samą wartość. Zmienna, która się nie zmienia,
+      nie może niczego wyjaśnić."),
+    lc_p("Po tym kroku zespół wypełnia w karcie trzy pola."),
+    figure_panel(label = ryc(2), title = "Karta zespołu po wyborze zbioru", pgw_karta(2)),
+    pgw_note_own_data()
+  ),
+
   lc_recap(
     "Temat wybieramy według zainteresowań zespołu; to zrozumienie tematu decyduje o jakości pytań i obrony.",
     "Statystyka publiczna to głównie zestawienia; zbudowanie z nich bazy bywa pracochłonne.",
     "Zbiór musi mieć udokumentowane pochodzenie i jasną jednostkę obserwacji.",
     "Zbiór bez informacji o sposobie zebrania danych może być syntetyczny; takiego nie wybieramy."
   ),
-
-  pgw_ch2,
 
   lc_chapter_next("03", "Obszar badawczy, cel badania, pytanie i hipoteza badawcza",
     "Mamy temat i dane. Teraz zamieniamy temat na pytania i hipotezy.",

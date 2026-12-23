@@ -37,7 +37,7 @@
 .pg-bar { height: 18px; background: color-mix(in srgb, var(--upwr-rule) 50%, transparent); border-radius: 3px; overflow: hidden; }
 .pg-bar i { display: block; height: 100%; background: var(--upwr-cat-niebo); }
 .pg-bar-row.is-hi .pg-bar i { background: var(--upwr-cat-bursztyn); }
-.pg-bar-v { font: 600 15px var(--upwr-mono); color: var(--upwr-ink); text-align: right; }
+.pg-bar-v { font: 600 15px var(--upwr-mono); color: var(--upwr-ink); text-align: right;  white-space: nowrap; }
 .pg-bubble { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 16px;
   border-radius: 14px; background: var(--upwr-surface); border: 2px solid var(--pg-b, var(--upwr-ink-soft)); }
 .pg-bubble-w { font: 600 12px/1 var(--upwr-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--pg-b, var(--upwr-ink-soft)); }
@@ -240,3 +240,10 @@
 .pgw-field.is-new { border-left-color: var(--upwr-accent); background: var(--upwr-surface); padding: 12px 14px; }
 .pgw-field.is-new dt, .pgw-field.is-new dd { color: var(--upwr-ink); }
 @media (max-width: 600px) { .pgw-field { grid-template-columns: 1fr; } }
+
+/* Projekty: psy, biurko, telefon i plecak */
+.sch-tail { fill: none; stroke: var(--upwr-cat-grafit); stroke-width: 4; stroke-linecap: round; }
+.sch-ear { fill: var(--upwr-ink-soft); }
+.tel-desk { fill: none; stroke: var(--upwr-cat-grafit); stroke-width: 3; stroke-linecap: round; }
+.tel-phone { fill: var(--upwr-accent); }
+.tel-bag { fill: none; stroke: var(--upwr-cat-szalwia); stroke-width: 3; }

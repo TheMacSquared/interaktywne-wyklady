@@ -1,6 +1,9 @@
 # ============================================================================
-# Rozdział 7: Polecenie dla modelu językowego i weryfikacja źródeł
+# Ostatni rozdział: Polecenie dla modelu językowego i weryfikacja źródeł
 # ============================================================================
+
+# Numer rozdziału zależy od układu wykładu.
+ch7_num <- if (in_a) "6" else "8"
 
 ch7_prompt_general <- "Znajdź mi ciekawą bazę danych na projekt ze statystyki."
 
@@ -49,10 +52,10 @@ ch7_variants <- list(
   )
 )
 
-ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model językowy w szukaniu danych", content = tagList(
+ch7_ui <- lecture_chapter(id = paste0("ch", ch7_num), num = ch7_num, title = "Model językowy w szukaniu danych", content = tagList(
   lc_chapter_hero(
-    kicker = "Rozdział 07 · Sztuczna inteligencja",
-    num    = "07",
+    kicker = sprintf("Rozdział 0%s · Sztuczna inteligencja", ch7_num),
+    num    = paste0("0", ch7_num),
     title  = "Polecenie dla modelu językowego i weryfikacja źródeł",
     lead   = "Model językowy wspiera szukanie danych do tematu, który zespół
               już wybrał, podsuwa pomysły i pomaga zrozumieć dokumentację
@@ -64,7 +67,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model językowy w szuk
               samodzielnie."
   ),
 
-  lc_h2("ch7-sec-01", "Do czego model się nadaje"),
+  lc_h2(paste0("ch", ch7_num, "-sec-01"), "Do czego model się nadaje"),
 
   lc_p("Model językowy (na przykład Claude, ChatGPT czy Gemini) to program,
     który na podstawie bardzo dużej ilości tekstów generuje prawdopodobną
@@ -85,7 +88,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model językowy w szuk
     i za zrozumienie tego odpowiadają studenci. Na obronie pytania mogą dotyczyć
     między innymi tego, dlaczego wybraliście daną metodę i co oznacza wynik."),
 
-  lc_h2("ch7-sec-02", "Kontekst w poleceniu"),
+  lc_h2(paste0("ch", ch7_num, "-sec-02"), "Kontekst w poleceniu"),
 
   lc_p("Model nie zna waszego projektu. Wszystko, czego nie ma w poleceniu,
     uzupełnia najbardziej typowym założeniem. Polecenie z kontekstem mówi,
@@ -94,7 +97,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model językowy w szuk
     robić. Porównajcie dwa polecenia."),
 
   figure_panel(
-    label = "Ryc. 7.1",
+    label = ryc(ch7_num),
     title = "To samo pytanie z kontekstem i bez",
     lc_toolbar(
       lc_segmented("ch7_prompt", "Polecenie", choices = c(
@@ -105,7 +108,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model językowy w szuk
     lc_variants("ch7_prompt", ch7_variants)
   ),
 
-  lc_h2("ch7-sec-03", "Rozmowa w czterech krokach"),
+  lc_h2(paste0("ch", ch7_num, "-sec-03"), "Rozmowa w czterech krokach"),
 
   lc_p("Rozmowę z modelem warto prowadzić etapami, w tej samej kolejności co
     karta projektu. Punktem wyjścia jest temat i pytania, które grupa
@@ -145,7 +148,7 @@ sprawdzić. Nie przepisuj karty od nowa, tylko wypunktuj problemy.
     odpowiedź da się porównać z oryginałem. W kroku 4 prośba, by model nie
     przepisywał karty, zostawia decyzje grupie."),
 
-  lc_h2("ch7-sec-04", "Weryfikacja odpowiedzi"),
+  lc_h2(paste0("ch", ch7_num, "-sec-04"), "Weryfikacja odpowiedzi"),
 
   lc_p("Każde źródło wskazane przez model przechodzi przez tę samą kontrolę,
     zanim trafi do karty projektu."),
