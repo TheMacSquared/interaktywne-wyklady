@@ -106,7 +106,9 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
     label = "Lista kontrolna przed oddaniem karty"
   ),
 
+  pgw_ch4,
+
   lc_chapter_next("05", "Słownik zmiennych i definicja zmiennej zależnej",
-    "Pierwszy przykład: projekt o adopcjach psów w schronisku.",
+    "Kolejny przykład: projekt o adopcjach psów w schronisku.",
     "ch5")
 ))

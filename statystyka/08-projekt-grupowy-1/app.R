@@ -43,6 +43,7 @@ source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
 
 source(file.path(app_dir, "modules", "helpers.R"),            local = TRUE)
 source(file.path(app_dir, "modules", "panels.R"),             local = TRUE)
+source(file.path(app_dir, "modules", "pingwiny.R"),           local = TRUE)
 source(file.path(app_dir, "modules", "ch1_etapy.R"),          local = TRUE)
 source(file.path(app_dir, "modules", "ch2_zrodla.R"),         local = TRUE)
 source(file.path(app_dir, "modules", "ch3_hipotezy.R"),       local = TRUE)

@@ -250,6 +250,8 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     "Zbiór bez informacji o sposobie zebrania danych może być syntetyczny; takiego nie wybieramy."
   ),
 
+  pgw_ch2,
+
   lc_chapter_next("03", "Obszar badawczy, cel badania, pytanie i hipoteza badawcza",
     "Mamy temat i dane. Teraz zamieniamy temat na pytania i hipotezy.",
     "ch3")

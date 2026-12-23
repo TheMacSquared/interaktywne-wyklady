@@ -219,6 +219,6 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Słownik zmiennych i d
   ),
 
   lc_chapter_next("06", "Łączenie tabel, klucz i jednostka obserwacji",
-    "Drugi przykład: projekt, w którym zbiór powstaje z dwóch tabel.",
+    "Ostatni przykład: projekt, w którym zbiór powstaje z dwóch tabel.",
     "ch6")
 ))

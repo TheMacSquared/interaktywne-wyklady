@@ -80,7 +80,8 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
 
   lc_p("Kolejne rozdziały omawiają pola karty po kolei. Rozdział 2 dotyczy
     wyboru tematu i źródła danych, rozdział 3 pytań i hipotez, rozdział 4 planu analizy
-    i ograniczeń. Rozdziały 5 i 6 pokazują dwie wypełnione karty dla
+    i ograniczeń. Każdy z nich kończy się krokiem zespołu, który przygotowuje
+    projekt o pingwinach. Rozdziały 5 i 6 pokazują dwie wypełnione karty dla
     wymyślonych projektów, a rozdział 7 opisuje, jak korzystać z modelu
     językowego przy szukaniu danych."),
 
@@ -88,6 +89,8 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     "Najpierw karta, potem analiza. Zmiana hipotezy po obejrzeniu danych
      jest dopuszczalna, ale trzeba ją zapisać i uzasadnić."
   ),
+
+  pgw_ch1,
 
   lc_chapter_next("02", "Temat projektu i kryteria wyboru zbioru danych",
     "Jak wybrać temat, który zespół rozumie, i po czym poznać, że zbiór nadaje się do projektu.",

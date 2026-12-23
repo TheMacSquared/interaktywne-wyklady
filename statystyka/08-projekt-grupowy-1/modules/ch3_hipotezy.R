@@ -194,6 +194,8 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Obszar, cel, pytanie i
      są zmienne (wykład 05)."
   ),
 
+  pgw_ch3,
+
   lc_chapter_next("04", "Wstępny plan analizy",
     "Każda hipoteza dostaje zmienne, porównanie i wykres.",
     "ch4")
