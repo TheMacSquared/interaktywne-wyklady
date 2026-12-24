@@ -9,6 +9,10 @@
       see    = "Wykres √x, styczna w punkcie 4 i różnica między nimi.",
       action = "odsuwa x od punktu 4 i odczytuje błąd.",
       point  = "Blisko punktu styczna wystarcza, a dalej błąd szybko rośnie."),
+    "Fizycy używają stycznej do sinusa niemal bez zastanowienia.",
+    lc_draft_widget("Przypadek", "Wahadło", weight = "B",
+      see    = "Wahadło i przybliżenie sin x ≈ x, z różnicą dla małego i dużego wychylenia.",
+      point  = "Prosty wzór na okres wahadła działa tylko dla małych kątów."),
     "Prosta nie umie się wygiąć. Dajmy przybliżeniu jeszcze jeden wyraz.",
     lc_draft_widget("Piaskownica", "Dołóż wygięcie",
       see    = "Ta sama funkcja, styczna i parabola o tej samej drugiej pochodnej.",
@@ -33,7 +37,11 @@
     lc_draft_widget("Galeria", "Cztery rozwinięcia",
       see    = "Funkcje \\(e^x\\), \\(\\sin x\\), \\(\\cos x\\) i \\(\\ln(1+x)\\) z ich wielomianami.",
       action = "dopasowuje wielomian do funkcji po znakach i potęgach.",
-      point  = "Parzystość i znaki pochodnych widać od razu we wzorze.")
+      point  = "Parzystość i znaki pochodnych widać od razu we wzorze."),
+    "Czy dokładanie wyrazów zawsze pomaga?",
+    lc_draft_widget("Piaskownica", "Więcej znaczy gorzej", weight = "A", moment = "przypadek brzegowy",
+      see    = "Funkcja ln(1 + x) i kolejne wielomiany w punkcie x = 2.",
+      point  = "Za daleko od środka każdy kolejny wyraz pogarsza przybliżenie. Dlaczego, wyjaśnia wykład 08.")
   )),
 
   list(title = "Reszta i dokładność", flow = list(
@@ -51,6 +59,14 @@
     lc_draft_widget("Przykłady", "Tolerancja i liczba wyrazów",
       see    = "Trzy sytuacje: funkcja, przedział i dopuszczalny błąd.",
       action = "szacuje pochodną i wybiera najmniejszy wystarczający stopień.",
-      point  = "Z tolerancji da się wyznaczyć stopień wielomianu jeszcze przed obliczeniami.")
+      point  = "Z tolerancji da się wyznaczyć stopień wielomianu jeszcze przed obliczeniami."),
+    "Rozwinięcia przydają się także do liczenia granic.",
+    lc_draft_widget("Przykłady", "Co zostaje w granicy", weight = "B",
+      see    = "Granica (sin x − x) / x³ policzona przez podstawienie rozwinięcia.",
+      point  = "Rozwinięcie pokazuje, co zostaje, gdy główne wyrazy się zniosą."),
+    "Każde przybliżenie to trzy decyzje.",
+    lc_draft_widget("Pojęcie", "Środek, stopień, przedział", weight = "B", moment = "domknięcie",
+      see    = "Trzy decyzje przy każdym przybliżeniu: środek, stopień i przedział.",
+      point  = "Dokładność zależy od wszystkich trzech naraz.")
   ))
-))
+), sketches = .szkice)

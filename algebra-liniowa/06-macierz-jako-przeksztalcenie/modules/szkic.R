@@ -26,6 +26,10 @@
             lc_sf_slider("m1_x2", "x₂", -3, 3, 2, 0.5))),
         after = al_live_formula())),
     lc_draft_formal("Iloczyn macierzy i wektora \\(A\\vec{x}\\), liczony wiersz po wierszu."),
+    "Macierz nie musi być kwadratowa. Rysując bryłę na kartce, zamieniasz trzy liczby na dwie.",
+    lc_draft_widget("Pojęcie", "Trzy wejścia, dwa wyjścia", weight = "A",
+      see    = "Macierz 2×3 jako przyrząd z trzema wejściami i dwoma wyjściami, a obok bryła i jej płaski rysunek.",
+      point  = "Rozmiar macierzy mówi, ile liczb wchodzi i ile wychodzi."),
     "Jeden punkt umiemy policzyć. Zdjęcie ma ich miliony. Czy trzeba liczyć każdy osobno?"
   )),
 
@@ -58,7 +62,11 @@
       action = "zmienia filtr i patrzy, czy obie drogi kończą się w tym samym punkcie.",
       point  = "Przy filtrze liniowym kolejność nie ma znaczenia, przy przesunięciu drogi się rozchodzą."),
     lc_draft_formal("Operator liniowy: \\(T(\\vec{x}+\\vec{y}) = T\\vec{x}+T\\vec{y}\\) oraz
-      \\(T(c\\vec{x}) = c\\,T\\vec{x}\\). Każdy taki operator na płaszczyźnie ma swoją macierz.")
+      \\(T(c\\vec{x}) = c\\,T\\vec{x}\\). Każdy taki operator na płaszczyźnie ma swoją macierz."),
+    "Programy graficzne przesuwają jednak obrazy macierzami. Jak to robią?",
+    lc_draft_widget("Pojęcie", "Sztuczka z jedynką", weight = "B", moment = "przypadek brzegowy",
+      see    = "Przesunięcie zdjęcia zapisane macierzą 3×3 dzięki dopisanej jedynce.",
+      point  = "Grafika komputerowa omija zakaz przesuwania, dokładając jeden wymiar.")
   )),
 
   list(title = "Składanie przekształceń", flow = list(
@@ -104,6 +112,10 @@
       see    = "Strzałka obrócona o kąt α, a potem o kąt β. Obok mnożenie odpowiednich liczb zespolonych.",
       action = "ustawia oba kąty.",
       point  = "Kąty się dodają, tak samo jak przy mnożeniu liczb zespolonych z wykładu 04."),
-    "Obrót zachowuje pole figury. Inne macierze je zmieniają. O ile, mówi wyznacznik w wykładzie 07."
+    "Obrót zachowuje pole figury. Inne macierze je zmieniają. O ile, mówi wyznacznik w wykładzie 07.",
+    "Zestawmy poznane przekształcenia i to, co każde z nich zachowuje.",
+    lc_draft_widget("Galeria", "Mapa przekształceń", weight = "A", moment = "domknięcie",
+      see    = "Mapa: rozciąganie, odbicie, ścinanie, obrót i rzut z informacją, czy zachowują długości, kąty i pola.",
+      point  = "Przekształcenia rozpoznaje się po tym, co zostawiają bez zmian.")
   ))
-))
+), sketches = .szkice)

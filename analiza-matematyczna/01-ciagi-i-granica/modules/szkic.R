@@ -9,6 +9,10 @@
       see    = "Słupki pokazujące ilość leku tuż po każdej kolejnej dawce.",
       action = "dodaje kolejne dni, zmienia dawkę i część, która zostaje.",
       point  = "Ilość leku rośnie coraz wolniej i zbliża się do stałego poziomu."),
+    "Ten sam ciąg można zapisać na dwa sposoby.",
+    lc_draft_widget("Pojęcie", "Krok po kroku albo od razu", weight = "B",
+      see    = "Ten sam ciąg dawek zapisany krok po kroku i jednym wzorem.",
+      point  = "Rekurencja mówi, jak iść dalej, a wzór ogólny pozwala od razu skoczyć do setnego dnia."),
     "Każdy dzień wynika z poprzedniego. Taki zapis dzień po dniu to ciąg, a ciągi zachowują się na kilka sposobów.",
     lc_draft_widget("Galeria", "Charaktery ciągów",
       see    = "Ciąg rosnący, malejący, skaczący między dwiema wartościami i rosnący bez końca.",
@@ -24,6 +28,10 @@
       action = "zwęża pas i szuka nowego numeru.",
       point  = "Dla każdego pasa, nawet bardzo wąskiego, znajdzie się taki numer."),
     lc_draft_formal("\\(\\lim a_n = g\\) oznacza: \\(\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n > N:\\ |a_n - g| < \\varepsilon\\)."),
+    "Definicję granicy można rozegrać jak grę.",
+    lc_draft_widget("Scena", "Gra w ε i N", weight = "A",
+      see    = "Gra dla dwóch osób: jedna podaje szerokość pasa, druga odpowiada numerem.",
+      point  = "Kolejność w definicji to kolejność ruchów: najpierw ε, potem N."),
     "Każde słowo tej definicji jest potrzebne. Widać to na ciągach, które prawie ją spełniają.",
     lc_draft_widget("Galeria", "Prawie, ale nie",
       see    = "Ciąg skaczący między −1 i 1, ciąg uciekający do nieskończoności i ciąg, który co dziesiąty wyraz wyskakuje z pasa.",
@@ -37,6 +45,10 @@
       see    = "Trzy ilorazy typu ∞/∞: jeden dąży do zera, drugi do 2, trzeci do nieskończoności.",
       action = "typuje wynik, a potem przesuwa n.",
       point  = "Symbol nieoznaczony to pytanie, a nie odpowiedź."),
+    "Jeden symbol jest szczególnie zdradliwy, bo wygląda na oczywisty.",
+    lc_draft_widget("Galeria", "Jeden do nieskończoności", weight = "A", moment = "przypadek brzegowy",
+      see    = "Trzy ciągi typu 1 do potęgi ∞, które dążą do 1, do e i do nieskończoności.",
+      point  = "„Jeden do nieskończoności” nie musi dawać jedynki."),
     "O wyniku decyduje tempo. Ustalmy więc, kto rośnie szybciej.",
     lc_draft_widget("Piaskownica", "Wyścig ciągów",
       see    = "Ciągi \\(\\ln n\\), \\(n\\), \\(n^2\\), \\(2^n\\) i \\(n!\\) na wspólnym wykresie, także w skali logarytmicznej.",
@@ -61,7 +73,11 @@
       see    = "Poziom baterii co minutę i linia 100%.",
       action = "zmienia szybkość ładowania i przesuwa czas.",
       point  = "Kto stale rośnie i nie może przekroczyć pewnego poziomu, musi się do czegoś zbliżać, choć niekoniecznie do tego poziomu."),
-    lc_draft_formal("Twierdzenie o trzech ciągach. Ciąg monotoniczny i ograniczony jest zbieżny.")
+    lc_draft_formal("Twierdzenie o trzech ciągach. Ciąg monotoniczny i ograniczony jest zbieżny."),
+    "Gdy wiemy, że granica istnieje, czasem można ją po prostu wyliczyć.",
+    lc_draft_widget("Przypadek", "Przepis na √2", weight = "A",
+      see    = "Pierwiastek z 2 liczony przez powtarzanie jednego przepisu, a obok ciąg podwajany w każdym kroku.",
+      point  = "Granicę można wyliczyć z równania dopiero wtedy, gdy wiadomo, że istnieje.")
   )),
 
   list(title = "Liczba e", flow = list(
@@ -74,6 +90,10 @@
     lc_draft_widget("Piaskownica", "Ten sam przepis, inna stopa",
       see    = "Ciąg \\(\\left(1 + \\frac{x}{n}\\right)^n\\) i jego granica dla wybranego x.",
       action = "zmienia stopę x, także na ujemną.",
-      point  = "Granicą jest \\(e^x\\), więc jedna liczba e obsługuje każdą stopę.")
+      point  = "Granicą jest \\(e^x\\), więc jedna liczba e obsługuje każdą stopę."),
+    "Od czego zacząć, gdy trzeba policzyć granicę ciągu?",
+    lc_draft_widget("Pojęcie", "Jak szukać granicy", weight = "B", moment = "domknięcie",
+      see    = "Kolejne pytania przy liczeniu granicy: najsilniejszy wyraz, kleszcze, monotoniczność z ograniczeniem, wzorzec liczby e.",
+      point  = "Budowa ciągu podpowiada metodę.")
   ))
-))
+), sketches = .szkice)

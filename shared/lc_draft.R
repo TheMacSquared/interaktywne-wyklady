@@ -10,13 +10,13 @@
 #   list(title = …, flow = list("narracja", lc_draft_widget(…), lc_draft_formal(…), …))
 # Zwraca listę rozdziałów dla lecture_page(); gotowy rozdział podmienia się
 # w tej liście: .chapters[[3]] <- ch3_ui.
-lc_draft_chapters <- function(lecture_title, drafts) {
+lc_draft_chapters <- function(lecture_title, drafts, sketches = list()) {
   n <- length(drafts)
   num <- sprintf("%02d", seq_len(n))
   lapply(seq_len(n), function(i) {
     d <- drafts[[i]]
     id <- lc_draft_id(i)
-    body <- if (!is.null(d$flow)) lc_draft_flow(i, d$flow) else tagList(
+    body <- if (!is.null(d$flow)) lc_draft_flow(i, d$flow, sketches) else tagList(
       lc_h2(paste0(id, "-intuicja"), "Intuicja"),
       lc_p(d$start),
       figure_panel(sprintf("Ryc. %d.1", i), title = "Planowany obraz", lc_empty(d$image)),
@@ -40,17 +40,22 @@ lc_draft_id <- function(i) sprintf("ch-%02d", i)
 # Widget w planie rozdziału.
 #   kind   rodzaj punktu stop (PUNKTY-STOP.md)
 #   see    co widać; action: co student zmienia; point: puenta w jednym zdaniu
-#   figure gotowa rycina (lc_sf_figure()); zastępuje opis see i action
-lc_draft_widget <- function(kind, title, see = NULL, action = NULL, point, figure = NULL) {
-  structure(list(kind = kind, title = title, see = see, action = action,
-                 point = point, figure = figure), class = "lc_draft_widget")
+#   figure gotowa rycina (lc_sf_figure()); zastępuje szkic, see i action
+#   weight "A" (bez tego punktu opowieść ma lukę) albo "B" (można pominąć)
+#   moment moment opowieści: wprowadzenie, przypadek brzegowy, domknięcie
+#   similar inne miejsce planu z podobną puentą
+lc_draft_widget <- function(kind, title, see = NULL, action = NULL, point, figure = NULL,
+                            weight = NULL, moment = NULL, similar = NULL) {
+  structure(list(kind = kind, title = title, see = see, action = action, point = point, figure = figure,
+                 weight = weight, moment = moment, similar = similar), class = "lc_draft_widget")
 }
 
 # Formalizm, do którego doprowadziły widgety powyżej.
 lc_draft_formal <- function(...) lc_note("Formalizm", ...)
 
 # Napis → akapit, widget → panel z numerem „Ryc. i.k”, reszta bez zmian.
-lc_draft_flow <- function(i, flow) {
+# Szkic poglądowy (sk(), lc_sketch.R) wybiera tytuł widgetu.
+lc_draft_flow <- function(i, flow, sketches = list()) {
   k <- 0
   row <- function(label, text) if (!is.null(text)) lc_status(tags$strong(paste0(label, ":")), " ", text)
   tagList(lapply(flow, function(x) {
@@ -59,7 +64,11 @@ lc_draft_flow <- function(i, flow) {
     k <<- k + 1
     figure_panel(sprintf("Ryc. %d.%d", i, k), title = paste0(x$kind, ": ", x$title),
       x$figure,
-      if (is.null(x$figure)) tagList(lc_empty(tags$span(x$see)), row("Student", x$action)),
-      row("Puenta", x$point))
+      if (is.null(x$figure)) tagList(
+        sketches[[x$title]] %||% lc_empty("Szkic do narysowania"),
+        row("Widać", x$see), row("Student", x$action)),
+      row("Puenta", x$point),
+      row("Nowy punkt stop", if (!is.null(x$weight)) paste(c(paste("waga", x$weight), x$moment), collapse = " · ")),
+      row("Podobna puenta", x$similar))
   }))
 }

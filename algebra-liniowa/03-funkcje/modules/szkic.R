@@ -14,7 +14,11 @@
       see    = "Wykresy \\(x^a\\) dla wykładników 3, 2, 1/2, 1/3, −1 i −2.",
       action = "typuje kształt i dziedzinę, a potem odsłania wykres.",
       point  = "Wykładnik decyduje o kształcie wykresu i o tym, dla jakich x funkcja ma sens."),
-    lc_draft_formal("Własności potęg, dziedzina \\(x^a\\) zależna od \\(a\\), pierwiastek jako funkcja odwrotna do potęgi.")
+    lc_draft_formal("Własności potęg, dziedzina \\(x^a\\) zależna od \\(a\\), pierwiastek jako funkcja odwrotna do potęgi."),
+    "Z pola kwadratu odczytasz bok. Z x² nie zawsze odczytasz x.",
+    lc_draft_widget("Piaskownica", "Kiedy da się wrócić", weight = "A", moment = "przypadek brzegowy",
+      see    = "Wykres x² i pozioma linia, a obok ten sam wykres ograniczony do połowy.",
+      point  = "Odwrócić można tylko funkcję, która nie przyjmuje dwa razy tej samej wartości.")
   )),
 
   list(title = "Funkcja wykładnicza", flow = list(
@@ -23,6 +27,10 @@
       see    = "Pensje z obu ofert rok po roku.",
       action = "ustala kwotę i procent, a potem przesuwa lata.",
       point  = "Stały procent na początku przegrywa, ale w końcu wyprzedza stałą kwotę."),
+    "Stały procent może też oznaczać ubywanie.",
+    lc_draft_widget("Scena", "Stygnąca herbata", weight = "B",
+      see    = "Stygnąca herbata: co minutę znika stały procent różnicy do temperatury pokoju.",
+      point  = "Stały procent w dół też nigdy nie dochodzi do końca."),
     "A gdyby zamiast stałej kwoty rywalem była szybko rosnąca potęga?",
     lc_draft_widget("Piaskownica", "Wyścig z potęgą",
       see    = "Funkcja wykładnicza i potęgowa w oknie, które można oddalać.",
@@ -37,6 +45,10 @@
       see    = "Kapitał rok po roku i linia oznaczająca podwojenie.",
       action = "zmienia oprocentowanie i odczytuje liczbę lat.",
       point  = "Pytanie „po ilu latach” to pytanie o wykładnik."),
+    "Zanim narysujemy wykres, spójrzmy na jedną znajomą równość.",
+    lc_draft_widget("Pojęcie", "Trzy pytania o 2³ = 8", weight = "A",
+      see    = "Równość 2³ = 8 z zasłoniętą kolejno każdą z trzech liczb.",
+      point  = "Potęga, pierwiastek i logarytm to trzy pytania o tę samą równość."),
     "Na to samo pytanie odpowiada wykres funkcji wykładniczej czytany w drugą stronę.",
     lc_draft_widget("Pojęcie", "Ten sam wykres, zamienione osie",
       see    = "Wykres \\(a^x\\), prosta y = x i odbity wykres logarytmu.",
@@ -61,7 +73,11 @@
       see    = "Obracające się koło z zaznaczonym punktem, a obok wykres jego wysokości.",
       action = "obraca koło w obie strony.",
       point  = "Sinus to wysokość punktu na okręgu, a wykres to zapis jego ruchu."),
-    lc_draft_formal("Radian, długość łuku \\(s = r\\theta\\), sinus i cosinus jako współrzędne punktu na okręgu jednostkowym.")
+    lc_draft_formal("Radian, długość łuku \\(s = r\\theta\\), sinus i cosinus jako współrzędne punktu na okręgu jednostkowym."),
+    "Zostaje trzecia funkcja: tangens. Ustawmy w środku koła latarkę.",
+    lc_draft_widget("Pojęcie", "Latarka i ściana", weight = "A", moment = "przypadek brzegowy",
+      see    = "Promień latarki pada ze środka okręgu na pionową ścianę, a plama światła wędruje w górę.",
+      point  = "Tangens to wysokość plamy, a przy 90° plama ucieka do nieskończoności.")
   )),
 
   list(title = "Własności funkcji trygonometrycznych", flow = list(
@@ -75,6 +91,10 @@
       see    = "Punkt dla kąta θ oraz punkty dla −θ, π − θ, π + θ i θ + 2π.",
       action = "przełącza kąty i porównuje współrzędne.",
       point  = "Wzory redukcyjne to symetrie okręgu."),
-    lc_draft_formal("Okres, parzystość cosinusa, nieparzystość sinusa i \\(\\sin^2 x + \\cos^2 x = 1\\).")
+    lc_draft_formal("Okres, parzystość cosinusa, nieparzystość sinusa i \\(\\sin^2 x + \\cos^2 x = 1\\)."),
+    "Cztery rodziny funkcji opisują cztery rodzaje zmian.",
+    lc_draft_widget("Galeria", "Mapa funkcji", weight = "B", moment = "domknięcie",
+      see    = "Cztery rodziny funkcji i po jednym zjawisku: skala, wzrost, pytanie o czas, drganie.",
+      point  = "Rodzaj zmiany podpowiada rodzaj funkcji.")
   ))
-))
+), sketches = .szkice)

@@ -8,13 +8,23 @@
     lc_draft_widget("Scena", "Odbicia piłki",
       see    = "Piłka, ślad jej drogi i licznik przebytych metrów.",
       action = "puszcza piłkę, dodaje odbicia i zmienia sprężystość.",
-      point  = "Nieskończenie wiele odcinków może dać skończoną drogę."),
+      point  = "Nieskończenie wiele odcinków może dać skończoną drogę.",
+      similar = "Ryc. „Kwadrat dzielony na połowy” w tym rozdziale"),
     "Tę samą zasadę widać na kartce, bez żadnego ruchu.",
     lc_draft_widget("Pojęcie", "Kwadrat dzielony na połowy",
       see    = "Kwadrat o polu 1, w którym kolejno zamalowuje się połowę, ćwiartkę i ósmą część.",
       action = "zamalowuje kolejne części i patrzy na resztę.",
-      point  = "Suma się nie kończy, ale nigdy nie wychodzi poza kwadrat, a reszta maleje do zera."),
-    lc_draft_formal("Suma częściowa \\(S_n\\), suma szeregu \\(S = \\lim S_n\\), szereg geometryczny \\(\\sum_{n=0}^{\\infty} aq^n = \\frac{a}{1-q}\\) dla \\(|q| < 1\\).")
+      point  = "Suma się nie kończy, ale nigdy nie wychodzi poza kwadrat, a reszta maleje do zera.",
+      similar = "Ryc. „Odbicia piłki” w tym rozdziale"),
+    lc_draft_formal("Suma częściowa \\(S_n\\), suma szeregu \\(S = \\lim S_n\\), szereg geometryczny \\(\\sum_{n=0}^{\\infty} aq^n = \\frac{a}{1-q}\\) dla \\(|q| < 1\\)."),
+    "Ten sam rachunek rozstrzyga stary spór o 0.999…",
+    lc_draft_widget("Przykłady", "Dziewiątki bez końca", weight = "A",
+      see    = "Liczba 0.999… jako suma 0.9 + 0.09 + 0.009 + …",
+      point  = "To nie jest liczba prawie równa 1, tylko inny zapis jedynki."),
+    "A jeśli sumy częściowe nie chcą się ustalić?",
+    lc_draft_widget("Galeria", "Plus jeden, minus jeden", weight = "A", moment = "przypadek brzegowy",
+      see    = "Szereg 1 − 1 + 1 − 1 + … z trzema sposobami nawiasowania i z sumami częściowymi.",
+      point  = "Bez granicy sum częściowych nie ma czego nawiasować.")
   )),
 
   list(title = "Wyrazy maleją, a suma rośnie", flow = list(
@@ -28,7 +38,11 @@
       see    = "Wyrazy szeregu harmonicznego pogrupowane po 1, 2, 4 i 8.",
       action = "łączy wyrazy w paczki i porównuje każdą z 1/2.",
       point  = "Każda paczka dokłada co najmniej 1/2, więc suma przekroczy każdą liczbę."),
-    lc_draft_formal("Szereg harmoniczny \\(\\sum\\frac{1}{n}\\) jest rozbieżny. Warunek \\(a_n \\to 0\\) jest konieczny, ale nie wystarcza.")
+    lc_draft_formal("Szereg harmoniczny \\(\\sum\\frac{1}{n}\\) jest rozbieżny. Warunek \\(a_n \\to 0\\) jest konieczny, ale nie wystarcza."),
+    "Odwrotności liczb dają sumę nieskończoną, a odwrotności kwadratów skończoną. Gdzie jest granica?",
+    lc_draft_widget("Piaskownica", "Suwak wykładnika", weight = "A", moment = "przypadek brzegowy",
+      see    = "Szereg o wyrazach 1/nᵖ i suwak wykładnika p wokół jedynki.",
+      point  = "Próg leży dokładnie w p = 1, ale na oko go nie widać. Dowód przychodzi w wykładzie 11.")
   )),
 
   list(title = "Kryteria zbieżności", flow = list(
@@ -60,6 +74,10 @@
     lc_draft_widget("Piaskownica", "Ustaw sumę, jaką chcesz",
       see    = "Wyrazy dodatnie i ujemne tego samego szeregu w dwóch stosach oraz bieżąca suma.",
       action = "wybiera cel, a potem dokłada wyrazy z tego stosu, który do niego zbliża.",
-      point  = "Te same liczby w innej kolejności mogą dać dowolną sumę, jeśli szereg jest zbieżny tylko warunkowo.")
+      point  = "Te same liczby w innej kolejności mogą dać dowolną sumę, jeśli szereg jest zbieżny tylko warunkowo."),
+    "Uporządkujmy szeregi według tego, co wytrzymują.",
+    lc_draft_widget("Pojęcie", "Mapa zbieżności", weight = "B", moment = "domknięcie",
+      see    = "Mapa: szeregi zbieżne bezwzględnie, zbieżne warunkowo i rozbieżne, z przykładem w każdym polu.",
+      point  = "Zbieżność bezwzględna jest mocniejsza, bo znosi przestawianie wyrazów.")
   ))
-))
+), sketches = .szkice)

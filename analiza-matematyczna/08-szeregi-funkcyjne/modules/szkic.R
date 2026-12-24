@@ -14,7 +14,11 @@
       see    = "Wykres granicy otoczony pasem i kolejne funkcje ciągu.",
       action = "zwęża pas i zwiększa n, dla \\(x^n\\) oraz dla \\(\\frac{x^n}{n}\\).",
       point  = "Przy zbieżności jednostajnej cały wykres wchodzi w pas, a nie tylko pojedyncze punkty."),
-    lc_draft_formal("Zbieżność punktowa i jednostajna, czyli \\(\\sup|f_n - f| \\to 0\\). Jednostajna granica funkcji ciągłych jest ciągła.")
+    lc_draft_formal("Zbieżność punktowa i jednostajna, czyli \\(\\sup|f_n - f| \\to 0\\). Jednostajna granica funkcji ciągłych jest ciągła."),
+    "Wróćmy do gry w ε i N. Tym razem gramy na całym odcinku naraz.",
+    lc_draft_widget("Pojęcie", "Gra w dwóch wersjach", weight = "A",
+      see    = "Gra z wykładu 01 w dwóch wersjach: numer wybierany dla każdego punktu osobno albo jeden dla wszystkich.",
+      point  = "Różnica między zbieżnością punktową a jednostajną to kolejność ruchów.")
   )),
 
   list(title = "Szeregi funkcyjne", flow = list(
@@ -23,6 +27,10 @@
       see    = "Suma kilku fal sinusoidalnych, każda z własnym suwakiem.",
       action = "dodaje kolejne fale i zmienia ich głośność.",
       point  = "Suma gładkich funkcji może zbliżać się do kształtu, który ma skoki."),
+    "Przyjrzyjmy się z bliska miejscu, w którym sygnał skacze.",
+    lc_draft_widget("Piaskownica", "Uparty ząbek", weight = "A", moment = "przypadek brzegowy",
+      see    = "Suma fal przy skoku sygnału prostokątnego i ząbek, który nie maleje.",
+      point  = "Dokładanie fal zwęża ząbek, ale nie obniża go do zera."),
     "Kiedy można mieć pewność, że suma nieskończenie wielu funkcji zachowa się dobrze?",
     lc_draft_widget("Pojęcie", "Wspólny ogranicznik",
       see    = "Wykresy kolejnych składników i poziome linie, których żaden z nich nie przekracza, a obok suma tych poziomów.",
@@ -61,11 +69,19 @@
       see    = "Płaszczyzna zespolona z punktami i oraz −i i kołem zbieżności.",
       action = "powiększa koło, aż dotknie przeszkody.",
       point  = "Szereg wokół zera sięga do najbliższego punktu, w którym mianownik się zeruje, także zespolonego."),
+    "Bywa też odwrotnie: szereg działa wszędzie, ale daje nie tę funkcję.",
+    lc_draft_widget("Galeria", "Szereg z samych zer", weight = "A", moment = "przypadek brzegowy",
+      see    = "Funkcja e^(−1/x²), uzupełniona zerem w x = 0, i jej szereg Taylora złożony z samych zer.",
+      point  = "Szereg może być zbieżny wszędzie, a mimo to nie dawać funkcji, z której powstał."),
     "Gotowy szereg można różniczkować i całkować, a wtedy powstają następne.",
     lc_draft_widget("Przykłady", "Nowy szereg ze starego",
       see    = "Szereg geometryczny i trzy funkcje, które z niego wynikają: \\(\\ln(1+x)\\), \\(\\mathrm{arctg}\\,x\\) i \\(\\frac{1}{(1-x)^2}\\).",
       action = "wybiera podstawienie, różniczkowanie albo całkowanie.",
       point  = "Wewnątrz przedziału zbieżności szereg potęgowy traktuje się jak długi wielomian."),
-    lc_draft_formal("Szereg Taylora jest zbieżny do \\(f\\) wtedy, gdy reszta \\(R_n(x) \\to 0\\). Różniczkowanie i całkowanie wyraz po wyrazie nie zmienia promienia.")
+    lc_draft_formal("Szereg Taylora jest zbieżny do \\(f\\) wtedy, gdy reszta \\(R_n(x) \\to 0\\). Różniczkowanie i całkowanie wyraz po wyrazie nie zmienia promienia."),
+    "Spójrzmy na całą drogę od ciągów do szeregu Taylora.",
+    lc_draft_widget("Pojęcie", "Od ciągu do szeregu Taylora", weight = "B", moment = "domknięcie",
+      see    = "Droga pojęć: ciąg, szereg, ciąg funkcyjny, szereg potęgowy, szereg Taylora.",
+      point  = "Na każdym kroku pytanie jest to samo: czy ogon jest mały.")
   ))
-))
+), sketches = .szkice)

@@ -17,11 +17,19 @@
       point  = "Gdy h maleje do zera, sieczna układa się w styczną."),
     lc_draft_formal("Iloraz różnicowy, pochodna \\(f'(a) = \\lim_{h \\to 0} \\frac{f(a+h)-f(a)}{h}\\)
       i styczna \\(y = f(a) + f'(a)(x-a)\\)."),
+    "Prędkość w chwili bywa myląca, gdy wynosi zero.",
+    lc_draft_widget("Scena", "Piłka w najwyższym punkcie", weight = "A", moment = "przypadek brzegowy",
+      see    = "Piłka rzucona pionowo w górę, zatrzymana w najwyższym punkcie, z wykresem wysokości.",
+      point  = "Prędkość zero w jednej chwili nie znaczy, że piłka przestała się poruszać."),
     "W każdym punkcie nachylenie może być inne. Zapiszmy je wszystkie na jednym wykresie.",
     lc_draft_widget("Piaskownica", "Nachylenie rysuje nowy wykres",
       see    = "U góry funkcja ze styczną, na dole ślad nachylenia tej stycznej.",
       action = "prowadzi punkt po górnym wykresie, a dolny rysuje się sam.",
-      point  = "Pochodna sama jest funkcją.")
+      point  = "Pochodna sama jest funkcją."),
+    "Zanim zaczniemy liczyć, sprawdźmy, w czym mierzy się nachylenie.",
+    lc_draft_widget("Galeria", "Jednostka mówi wszystko", weight = "B",
+      see    = "Trzy wykresy z jednostkami: km i godziny, złotówki i sztuki, stopnie i minuty.",
+      point  = "Jednostka pochodnej od razu mówi, co ona znaczy.")
   )),
 
   list(title = "Reguły różniczkowania", flow = list(
@@ -30,6 +38,10 @@
       see    = "Wykresy \\(x^2\\), \\(x^3\\), \\(\\sin x\\), \\(e^x\\) i \\(\\ln x\\), a obok wymieszane wykresy ich pochodnych.",
       action = "łączy w pary, patrząc tylko na nachylenie.",
       point  = "Kształt pochodnej widać na wykresie, zanim padnie wzór."),
+    "Wśród funkcji wykładniczych jedna jest wyjątkowa.",
+    lc_draft_widget("Piaskownica", "Funkcja, która jest swoją pochodną", weight = "A",
+      see    = "Wykres aˣ i wykres jego pochodnej, z podstawą do ustawienia.",
+      point  = "Dla podstawy e funkcja i jej pochodna to ten sam wykres."),
     "Pochodna sumy to suma pochodnych. Z iloczynem jest inaczej. Pomyśl o prostokącie, którego oba boki rosną.",
     lc_draft_widget("Pojęcie", "Rosnący prostokąt",
       see    = "Prostokąt o bokach u i v, a przy nim dwa paski i mały narożnik, które przybyły.",
@@ -76,13 +88,18 @@
     lc_draft_widget("Piaskownica", "Wykres pod lupą",
       see    = "Okno wokół wybranego punktu: gładka krzywa i ostrze obok siebie.",
       action = "powiększa oba wykresy.",
-      point  = "Gładka krzywa z bliska wygląda jak prosta. Ostrze zostaje ostrzem."),
+      point  = "Gładka krzywa z bliska wygląda jak prosta. Ostrze zostaje ostrzem.",
+      similar = "analiza 04, „Iloraz krzywych, iloraz stycznych”"),
     lc_draft_formal("Pochodne jednostronne. Pochodna istnieje, gdy obie istnieją i są równe.
       Funkcja różniczkowalna w punkcie jest w nim ciągła, ale nie odwrotnie."),
     "Ostrze to tylko jeden z powodów, dla których pochodnej może nie być.",
     lc_draft_widget("Galeria", "Cztery powody",
       see    = "Ostrze \\(|x|\\), pionowa styczna \\(\\sqrt[3]{x}\\), skok oraz zagęszczające się drgania \\(x \\sin\\frac{1}{x}\\) w zerze.",
       action = "przełącza przykłady i patrzy, co robi sieczna, gdy h maleje.",
-      point  = "Sieczna nie dąży do jednego skończonego nachylenia, za każdym razem z innego powodu.")
+      point  = "Sieczna nie dąży do jednego skończonego nachylenia, za każdym razem z innego powodu."),
+    "Na koniec jedna liczba i trzy sposoby jej czytania.",
+    lc_draft_widget("Galeria", "Trzy twarze pochodnej", weight = "B", moment = "domknięcie",
+      see    = "Jedna sytuacja opisana trzy razy: jako prędkość, nachylenie i mnożnik małej zmiany.",
+      point  = "To jedna liczba czytana na trzy sposoby.")
   ))
-))
+), sketches = .szkice)

@@ -47,12 +47,14 @@ source(file.path(shared_root, "shared.R"),          local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"),  local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 source(file.path(shared_root, "lc_draft.R"),        local = TRUE)
+source(file.path(shared_root, "lc_sketch.R"),       local = TRUE)
 
 # ============================================================================
 # MODUŁY
 # ============================================================================
 
-source(file.path(app_dir, "modules", "szkic.R"), local = TRUE)
+source(file.path(app_dir, "modules", "szkice.R"), local = TRUE)
+source(file.path(app_dir, "modules", "szkic.R"),  local = TRUE)
 
 ui <- lecture_page(
   lecture_id    = "pochodna",

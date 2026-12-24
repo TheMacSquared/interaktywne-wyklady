@@ -9,6 +9,10 @@
       see    = "Wykres \\(\\frac{\\sin x}{x}\\) z pustym punktem w zerze i tabela wartości.",
       action = "zbliża x do zera z obu stron.",
       point  = "Granica mówi, do czego funkcja się zbliża, a nie ile wynosi w samym punkcie."),
+    "Widać, że wartości zbliżają się do 1. Powód kryje się w okręgu.",
+    lc_draft_widget("Pojęcie", "Skąd jedynka", weight = "A",
+      see    = "Wycinek okręgu jednostkowego między dwoma trójkątami i trzy pola.",
+      point  = "Pole wycinka jest zamknięte w kleszczach, dlatego sin x / x dąży do 1."),
     "Tak jak przy ciągach, „zbliża się” trzeba umieć sprawdzić.",
     lc_draft_widget("Pojęcie", "Dwa pasy",
       see    = "Poziomy pas wokół granicy i pionowy wokół punktu, a w ich przecięciu fragment wykresu.",
@@ -33,6 +37,10 @@
       see    = "Wykresy z asymptotą pionową jednostronną i obustronną, poziomą oraz ukośną.",
       action = "dopasowuje opis granicy do wykresu.",
       point  = "Każda asymptota to rysunek pewnej granicy."),
+    "Uporządkujmy przypadki.",
+    lc_draft_widget("Pojęcie", "Cztery rodzaje granic", weight = "B",
+      see    = "Cztery karty: x dąży do liczby albo do nieskończoności, a wartości do liczby albo do nieskończoności.",
+      point  = "Cztery rodzaje granic różnią się tylko tym, co oznacza „blisko”."),
     "Ukośną asymptotę łatwo przeoczyć z bliska.",
     lc_draft_widget("Piaskownica", "Oddal wykres",
       see    = "Wykres \\(\\frac{x^2+1}{x}\\) w oknie, które można oddalać.",
@@ -72,11 +80,19 @@
       action = "wybiera połowę, w której znak się zmienia.",
       point  = "Każdy krok zmniejsza niepewność o połowę, więc kilkanaście kroków daje dokładne przybliżenie."),
     lc_draft_formal("Własność Darboux: funkcja ciągła na \\([a, b]\\) przyjmuje wszystkie wartości pośrednie."),
+    "Metoda jest prosta, ale ma założenie, o którym łatwo zapomnieć.",
+    lc_draft_widget("Galeria", "Połowienie, które zawodzi", weight = "A", moment = "przypadek brzegowy",
+      see    = "Połowienie przedziału uruchomione dla 1/x oraz dla x².",
+      point  = "Zmiana znaku bez ciągłości nie gwarantuje zera, a zero może istnieć bez zmiany znaku."),
     "Ciągłość gwarantuje jeszcze jedno: wartość największą i najmniejszą. Trzeba jednak uważać na założenia.",
     lc_draft_widget("Galeria", "Gdzie znika maksimum",
       see    = "Trzy wykresy: na przedziale otwartym, ze skokiem i na przedziale nieskończonym.",
       action = "szuka najwyższego punktu.",
       point  = "Bez ciągłości albo bez domkniętego przedziału największej wartości może nie być."),
-    lc_draft_formal("Twierdzenie Weierstrassa: funkcja ciągła na przedziale domkniętym \\([a, b]\\) osiąga wartość największą i najmniejszą.")
+    lc_draft_formal("Twierdzenie Weierstrassa: funkcja ciągła na przedziale domkniętym \\([a, b]\\) osiąga wartość największą i najmniejszą."),
+    "Zbierzmy, co dostajemy w zamian za ciągłość.",
+    lc_draft_widget("Pojęcie", "Co gwarantuje ciągłość", weight = "B", moment = "domknięcie",
+      see    = "Zestawienie: założenie, gwarancja i przykład, gdy założenia brakuje.",
+      point  = "Ciągłość na przedziale domkniętym daje zero, wartości pośrednie i maksimum.")
   ))
-))
+), sketches = .szkice)

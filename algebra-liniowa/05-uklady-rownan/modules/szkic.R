@@ -24,6 +24,10 @@
       action = "wykonuje kolejne operacje na wierszach.",
       point  = "Proste się zmieniają, ale ich punkt przecięcia zostaje w miejscu."),
     lc_draft_formal("Macierz układu, macierz rozszerzona i operacje elementarne na wierszach."),
+    "Które operacje na wierszach są bezpieczne?",
+    lc_draft_widget("Galeria", "Dozwolone i zakazane ruchy", weight = "A", moment = "przypadek brzegowy",
+      see    = "Trzy dozwolone ruchy na wierszach i jeden zakazany: pomnożenie wiersza przez zero.",
+      point  = "Dozwolony jest tylko ruch, który da się cofnąć."),
     "Rysunek działa dla dwóch niewiadomych, a operacje na wierszach dla dowolnej ich liczby.",
     lc_draft_widget("Przykłady", "Trzy zakończenia",
       see    = "Trzy układy 3×3 doprowadzone do postaci schodkowej.",
@@ -42,7 +46,11 @@
       see    = "Dwie strzałki, cel i łamana z ich wielokrotności.",
       action = "zmienia oba współczynniki, a potem ustawia strzałki równolegle.",
       point  = "Dwie strzałki o różnych kierunkach sięgają całej płaszczyzny, a równoległe tylko jednej prostej."),
-    lc_draft_formal("Kombinacja liniowa \\(\\alpha\\vec{u} + \\beta\\vec{v}\\) i liniowa niezależność.")
+    lc_draft_formal("Kombinacja liniowa \\(\\alpha\\vec{u} + \\beta\\vec{v}\\) i liniowa niezależność."),
+    "Czy trzecia strzałka na płaszczyźnie może wnieść coś nowego?",
+    lc_draft_widget("Piaskownica", "Trzecia strzałka", weight = "B", moment = "przypadek brzegowy",
+      see    = "Trzy strzałki na płaszczyźnie i próba ustawienia ich tak, by żadna nie wynikała z pozostałych.",
+      point  = "Na płaszczyźnie trzecia strzałka zawsze jest zbędna.")
   )),
 
   list(title = "Rząd macierzy", flow = list(
@@ -75,7 +83,11 @@
     lc_draft_widget("Galeria", "Trzy przypadki w języku rzędu",
       see    = "Proste przecinające się, równoległe i pokrywające się, a przy każdej parze dwa rzędy.",
       action = "dopasowuje rzędy do rysunku.",
-      point  = "Dwie liczby zastępują oglądanie rysunku, także tam, gdzie narysować się nie da.")
+      point  = "Dwie liczby zastępują oglądanie rysunku, także tam, gdzie narysować się nie da."),
+    "Prawdziwe pomiary mają błędy. Co się stanie, gdy równań jest więcej niż niewiadomych?",
+    lc_draft_widget("Scena", "Trzy pomiary", weight = "A", moment = "przypadek brzegowy",
+      see    = "Trzy pomiary tego samego położenia: trzy proste, które prawie się przecinają.",
+      point  = "Nadmiar niedokładnych danych zwykle daje układ sprzeczny. Zamiast rozwiązania szuka się wtedy najlepszego przybliżenia (wykład 09).")
   )),
 
   list(title = "Fundamentalny układ rozwiązań", flow = list(
@@ -93,6 +105,10 @@
     lc_draft_widget("Przykłady", "Od schodków do bazy",
       see    = "Postać schodkowa układu z zaznaczonymi zmiennymi swobodnymi.",
       action = "podstawia za jedną zmienną swobodną jedynkę, a za pozostałe zera.",
-      point  = "Każda zmienna swobodna daje jeden wektor bazy.")
+      point  = "Każda zmienna swobodna daje jeden wektor bazy."),
+    "Cały wykład mieści się w jednej drodze.",
+    lc_draft_widget("Pojęcie", "Od układu do odpowiedzi", weight = "B", moment = "domknięcie",
+      see    = "Droga jednego układu: macierz, schodki, dwa rzędy, parametry, zapis rozwiązania.",
+      point  = "Jedna procedura odpowiada na wszystkie pytania z tego wykładu.")
   ))
-))
+), sketches = .szkice)

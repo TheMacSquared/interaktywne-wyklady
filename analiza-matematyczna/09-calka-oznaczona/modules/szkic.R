@@ -9,12 +9,24 @@
       see    = "Zapisy prędkości jako słupki i szacowana droga.",
       action = "zapisuje prędkość co 10 minut, co 5 minut i co minutę.",
       point  = "Droga to suma prędkości razy czas, a częstsze zapisy dają lepszy wynik."),
+    "Ten sam prostokąt może oznaczać drogę, energię albo wodę.",
+    lc_draft_widget("Galeria", "Co znaczy prostokąt", weight = "A",
+      see    = "Jeden prostokąt w trzech sytuacjach: km/h razy h, kW razy h, litry na minutę razy minuty.",
+      point  = "Jednostka pola mówi, co właściwie zostało zsumowane."),
     "Każdy słupek to prostokąt, więc droga jest polem pod wykresem prędkości.",
     lc_draft_widget("Piaskownica", "Coraz węższe prostokąty",
       see    = "Wykres funkcji z prostokątami dolnymi i górnymi oraz ich sumy.",
       action = "zwiększa liczbę prostokątów.",
       point  = "Suma dolna i górna schodzą się do jednej liczby."),
-    lc_draft_formal("Suma Riemanna \\(\\sum f(\\xi_i)\\Delta x_i\\) i całka oznaczona \\(\\int_a^b f(x)\\,dx\\) jako jej granica. Liniowość i addytywność względem przedziału.")
+    lc_draft_formal("Suma Riemanna \\(\\sum f(\\xi_i)\\Delta x_i\\) i całka oznaczona \\(\\int_a^b f(x)\\,dx\\) jako jej granica. Liniowość i addytywność względem przedziału."),
+    "Pole można też oszacować zupełnie inaczej: rzucając punkty na ślepo.",
+    lc_draft_widget("Symulacja", "Losowe punkty", weight = "B",
+      see    = "Losowe punkty w prostokącie i odsetek tych, które trafiły pod wykres.",
+      point  = "Pole można oszacować bez całkowania, a dokładność rośnie z liczbą punktów, choć powoli."),
+    "Czy suma dolna i górna zawsze się zejdą?",
+    lc_draft_widget("Piaskownica", "Sumy, które się nie spotkają", weight = "B", moment = "przypadek brzegowy",
+      see    = "Funkcja równa 1 dla liczb wymiernych i 0 dla pozostałych, z sumą dolną i górną.",
+      point  = "Bywa, że obie sumy nigdy się nie spotkają i całki Riemanna nie ma.")
   )),
 
   list(title = "Pole ze znakiem i średnia", flow = list(
@@ -52,6 +64,10 @@
     lc_draft_widget("Przykłady", "Dwie wartości zamiast tysiąca prostokątów",
       see    = "Trzy całki, każda policzona sumą prostokątów i wzorem.",
       action = "podaje funkcję pierwotną i odejmuje wartości na końcach.",
-      point  = "Całe pole zależy od wartości funkcji pierwotnej tylko w dwóch punktach.")
+      point  = "Całe pole zależy od wartości funkcji pierwotnej tylko w dwóch punktach."),
+    "Pochodna i całka zawsze występują w parach.",
+    lc_draft_widget("Galeria", "Licznik i prędkościomierz", weight = "A", moment = "domknięcie",
+      see    = "Pary: droga i prędkość, zużycie i moc, ilość wody i przepływ. Strzałka w jedną stronę to pochodna, w drugą całka.",
+      point  = "Pochodna i całka to ta sama zależność czytana w dwie strony.")
   ))
-))
+), sketches = .szkice)

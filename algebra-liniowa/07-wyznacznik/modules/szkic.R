@@ -31,7 +31,8 @@
     lc_draft_widget("Piaskownica", "Pochylone pudełko",
       see    = "Równoległościan rozpięty na trzech wektorach i jego objętość.",
       action = "przesuwa trzeci wektor, aż wpadnie w płaszczyznę dwóch pierwszych.",
-      point  = "Wyznacznik zeruje się wtedy, gdy trzeci wektor nie wychodzi poza płaszczyznę pozostałych."),
+      point  = "Wyznacznik zeruje się wtedy, gdy trzeci wektor nie wychodzi poza płaszczyznę pozostałych.",
+      similar = "algebra 08, „Podstawa razy wysokość”"),
     "Do obliczenia objętości wystarczy sześć iloczynów.",
     lc_draft_widget("Pojęcie", "Sześć przekątnych",
       point  = "Trzy iloczyny z plusem i trzy z minusem dają wyznacznik 3×3.",
@@ -57,7 +58,11 @@
       see    = "Równoległobok po zamianie wierszy, po pomnożeniu wiersza przez liczbę i po dodaniu wielokrotności drugiego wiersza.",
       action = "typuje, jak zmieni się wyznacznik, i sprawdza na rysunku.",
       point  = "Zamiana zmienia znak, mnożenie skaluje, a dodanie wielokrotności nie zmienia niczego."),
-    lc_draft_formal("Wpływ operacji elementarnych na \\(\\det A\\). Wyznacznik macierzy trójkątnej to iloczyn wyrazów na przekątnej, więc duże wyznaczniki liczy się eliminacją.")
+    lc_draft_formal("Wpływ operacji elementarnych na \\(\\det A\\). Wyznacznik macierzy trójkątnej to iloczyn wyrazów na przekątnej, więc duże wyznaczniki liczy się eliminacją."),
+    "Oba sposoby dają ten sam wynik. Sprawdźmy, ile kosztują.",
+    lc_draft_widget("Pojęcie", "Wyścig rachunków", weight = "B",
+      see    = "Dwa liczniki działań dla macierzy od 3×3 do 20×20: pełne rozwinięcie i eliminacja.",
+      point  = "Wzór dobry na kartce jest bezużyteczny dla dużych macierzy, a eliminacja nie.")
   )),
 
   list(title = "Twierdzenie Cauchy’ego", flow = list(
@@ -67,6 +72,10 @@
       action = "zmienia obie macierze i kolejność.",
       point  = "Skale pól się mnożą, a kolejność nie wpływa na końcowe pole."),
     lc_draft_formal("\\(\\det(AB) = \\det A \\cdot \\det B\\)."),
+    "Znaki wyznaczników też się mnożą.",
+    lc_draft_widget("Galeria", "Dwa lustra", weight = "B",
+      see    = "Litera F po jednym odbiciu w lustrze i po dwóch.",
+      point  = "Dwa odbicia znoszą zmianę orientacji, tak jak minus razy minus."),
     "Z tego jednego wzoru wynika kilka następnych.",
     lc_draft_widget("Przykłady", "Wnioski z jednego wzoru",
       see    = "Cztery wyrażenia: \\(\\det(A^2)\\), \\(\\det(A^{-1})\\), \\(\\det(2A)\\) i \\(\\det(A+B)\\), każde obok rysunku pola.",
@@ -88,6 +97,10 @@
       action = "wybiera punkt na wyniku i szuka, skąd przyszedł.",
       point  = "Po rzucie wiele punktów trafia w to samo miejsce, więc nie wiadomo, dokąd wrócić."),
     lc_draft_formal("\\(A^{-1}\\) istnieje wtedy i tylko wtedy, gdy \\(\\det A \\neq 0\\), a wtedy \\(AA^{-1} = A^{-1}A = I\\)."),
+    "To, czy przekształcenie da się cofnąć, można poznać na wiele sposobów.",
+    lc_draft_widget("Pojęcie", "Sześć zdań o jednej macierzy", weight = "A", moment = "domknięcie",
+      see    = "Sześć zdań o macierzy: niezerowy wyznacznik, odwracalność, pełny rząd, niezależne kolumny, jedno rozwiązanie dla każdego b, brak zgniatania. Zmiana macierzy gasi je lub zapala razem.",
+      point  = "To sześć opisów jednej własności."),
     "Cofanie przydaje się też w równaniach, w których niewiadomą jest cała macierz.",
     lc_draft_widget("Przykłady", "Z której strony mnożyć",
       see    = "Trzy równania: \\(AX = B\\), \\(XA = B\\) i \\(AXB = C\\).",
@@ -106,6 +119,10 @@
     lc_draft_widget("Piaskownica", "Mały mianownik",
       see    = "Dwie prawie równoległe proste i ich punkt przecięcia.",
       action = "minimalnie przesuwa jedną z prostych.",
-      point  = "Gdy proste są prawie równoległe, drobna zmiana danych przesuwa rozwiązanie bardzo daleko.")
+      point  = "Gdy proste są prawie równoległe, drobna zmiana danych przesuwa rozwiązanie bardzo daleko."),
+    "A gdy w mianowniku naprawdę stoi zero?",
+    lc_draft_widget("Galeria", "Gdy wyznacznik jest zerem", weight = "A", moment = "przypadek brzegowy",
+      see    = "Dwa układy z zerowym wyznacznikiem: sprzeczny i o nieskończenie wielu rozwiązaniach.",
+      point  = "Przy zerze wzory Cramera milczą, a rozstrzyga rząd.")
   ))
-))
+), sketches = .szkice)

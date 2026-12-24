@@ -15,6 +15,10 @@
       action = "przesuwa krzywą i wskazuje punkt, przez który ma przejść.",
       point  = "Jeden znany punkt wybiera z rodziny jedną krzywą."),
     lc_draft_formal("\\(\\int f(x)\\,dx = F(x) + C\\) na przedziale. Całki funkcji podstawowych."),
+    "Uwaga na dziedzinę z przerwą.",
+    lc_draft_widget("Galeria", "Dwie stałe", weight = "B", moment = "przypadek brzegowy",
+      see    = "Funkcja 1/x i jej funkcje pierwotne, przesuwane osobno po obu stronach zera.",
+      point  = "Na każdym kawałku dziedziny stała może być inna."),
     lc_draft_widget("Przykłady", "Zgadnij i sprawdź",
       see    = "Trzy proste całki i miejsce na odpowiedź, która od razu jest różniczkowana.",
       action = "proponuje funkcję i poprawia stały mnożnik.",
@@ -32,7 +36,11 @@
     lc_draft_widget("Przykłady", "Co wybrać za u?",
       see    = "Całki z \\(xe^x\\), \\(x\\ln x\\) i \\(\\ln x\\), każda z dwoma możliwymi wyborami.",
       action = "wybiera u i patrzy, czy nowa całka jest prostsza.",
-      point  = "Dobre u po zróżniczkowaniu staje się prostsze.")
+      point  = "Dobre u po zróżniczkowaniu staje się prostsze."),
+    "Bywa, że po dwóch krokach stoimy tam, gdzie zaczęliśmy.",
+    lc_draft_widget("Przykłady", "Całka, która wraca", weight = "A", moment = "przypadek brzegowy",
+      see    = "Całka z eˣ sin x, która po dwóch krokach wraca do początku.",
+      point  = "Powrót nie jest porażką: szukaną całkę można wyliczyć z równania.")
   )),
 
   list(title = "Całkowanie przez podstawienie", flow = list(
@@ -42,6 +50,10 @@
       action = "zmienia podstawienie i śledzi jeden słupek na obu wykresach.",
       point  = "Szerokość i wysokość słupka się zmieniają, a jego pole zostaje takie samo."),
     lc_draft_formal("\\(\\int f(g(x))\\,g'(x)\\,dx = \\int f(u)\\,du\\), a w całce oznaczonej granice zmieniają się na \\(g(a)\\) i \\(g(b)\\)."),
+    "Najczęstszy błąd przy podstawieniu zdradza się na wykresie.",
+    lc_draft_widget("Przypadek", "Zapomniane granice", weight = "A",
+      see    = "Rachunek z podstawieniem, w którym zostały stare granice, i wykres, który zdradza błąd.",
+      point  = "Razem ze zmienną zmieniają się granice."),
     "W praktyce trzeba zauważyć funkcję wewnętrzną i jej pochodną.",
     lc_draft_widget("Przykłady", "Znajdź funkcję w środku",
       see    = "Trzy całki z ukrytą funkcją złożoną.",
@@ -65,6 +77,14 @@
       see    = "Cztery ułamki: \\(\\frac{1}{x-a}\\), \\(\\frac{1}{(x-a)^2}\\), \\(\\frac{1}{x^2+1}\\) i \\(\\frac{x}{x^2+1}\\) z funkcjami pierwotnymi.",
       action = "dopasowuje ułamek do logarytmu, funkcji wymiernej albo arcusa tangensa.",
       point  = "Po mianowniku i liczniku widać, jakiego rodzaju funkcja będzie wynikiem."),
-    lc_draft_formal("Ułamki proste pierwszego i drugiego rodzaju oraz ich całki.")
+    lc_draft_formal("Ułamki proste pierwszego i drugiego rodzaju oraz ich całki."),
+    "Czy każdą całkę da się policzyć taką czy inną metodą?",
+    lc_draft_widget("Galeria", "Całki bez wzoru", weight = "A", moment = "przypadek brzegowy",
+      see    = "Kilka prostych wzorów, w tym e^(−x²) i sin x / x, bez elementarnej funkcji pierwotnej.",
+      point  = "Nie każdą całkę da się zapisać znanymi funkcjami, choć pole istnieje."),
+    "Metod jest kilka. Wybór podpowiada wygląd wzoru.",
+    lc_draft_widget("Pojęcie", "Od czego zacząć?", weight = "A", moment = "domknięcie",
+      see    = "Mapa pytań: tablica, funkcja w środku, iloczyn, ułamek.",
+      point  = "Metodę wybiera się po budowie wzoru, a nie po kolei.")
   ))
-))
+), sketches = .szkice)

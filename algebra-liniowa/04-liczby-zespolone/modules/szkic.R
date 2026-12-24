@@ -4,6 +4,10 @@
 .chapters <- lc_draft_chapters("Liczby zespolone", list(
 
   list(title = "Skąd się wzięło i", flow = list(
+    "Liczby już kilka razy okazywały się niewystarczające. Za każdym razem przybywało nowych.",
+    lc_draft_widget("Pojęcie", "Równania bez rozwiązań", weight = "A", moment = "wprowadzenie",
+      see    = "Równania x + 3 = 1, 2x = 1, x² = 2, x² = −1 i coraz większe zbiory liczb.",
+      point  = "Każdy nowy rodzaj liczb powstał, bo jakieś równanie nie miało rozwiązania."),
     "Szesnasty wiek. Równanie x³ = 15x + 4 ma rozwiązanie x = 4, co łatwo sprawdzić. Mimo to znany wzór każe po drodze policzyć √(−121).",
     lc_draft_widget("Scena", "Bombelli nie rezygnuje",
       see    = "Kolejne kroki wzoru Cardana: pojawia się √(−121), rachunek trwa dalej, a na końcu kłopotliwe części się znoszą.",
@@ -28,7 +32,11 @@
       see    = "Punkt z zaznaczonymi współrzędnymi a i b oraz z odległością i kątem.",
       action = "przeciąga punkt i przełącza opis.",
       point  = "Moduł i argument opisują ten sam punkt co część rzeczywista i urojona."),
-    lc_draft_formal("Moduł \\(|z| = \\sqrt{a^2+b^2}\\) i argument, wyznaczony z dokładnością do \\(2\\pi\\) dla \\(z \\neq 0\\).")
+    lc_draft_formal("Moduł \\(|z| = \\sqrt{a^2+b^2}\\) i argument, wyznaczony z dokładnością do \\(2\\pi\\) dla \\(z \\neq 0\\)."),
+    "Zmiana znaku części urojonej też ma swój obraz.",
+    lc_draft_widget("Pojęcie", "Lustro", weight = "B",
+      see    = "Liczba i jej lustrzane odbicie w osi rzeczywistej, ich suma i iloczyn.",
+      point  = "Sprzężenie to odbicie, a suma i iloczyn takiej pary są rzeczywiste.")
   )),
 
   list(title = "Mnożenie jako obrót", flow = list(
@@ -36,12 +44,14 @@
     lc_draft_widget("Piaskownica", "Pół drogi do −1",
       see    = "Punkt na płaszczyźnie i jego kolejne położenia po mnożeniu przez i.",
       action = "mnoży przez i raz, dwa, trzy i cztery razy.",
-      point  = "Mnożenie przez i to obrót o 90°, więc dwa takie obroty dają −1."),
+      point  = "Mnożenie przez i to obrót o 90°, więc dwa takie obroty dają −1.",
+      similar = "Ryc. „Iloczyn obraca i skaluje” w tym rozdziale"),
     "Skoro i obraca o 90°, sprawdźmy, co robi dowolna liczba.",
     lc_draft_widget("Piaskownica", "Iloczyn obraca i skaluje",
       see    = "Dwie liczby, ich moduły i kąty oraz iloczyn.",
       action = "przeciąga obie liczby i porównuje kąty.",
-      point  = "Przy mnożeniu moduły się mnożą, a kąty dodają."),
+      point  = "Przy mnożeniu moduły się mnożą, a kąty dodają.",
+      similar = "Ryc. „Pół drogi do −1” w tym rozdziale"),
     lc_draft_formal("Postać trygonometryczna \\(z = r(\\cos\\varphi + i\\sin\\varphi)\\) i wykładnicza \\(z = re^{i\\varphi}\\).")
   )),
 
@@ -51,6 +61,10 @@
       see    = "Punkt z i jego kolejne potęgi połączone linią.",
       action = "przesuwa z do środka okręgu jednostkowego, na okrąg i poza niego.",
       point  = "Moduł decyduje, czy potęgi zbiegają do zera, krążą po okręgu, czy uciekają."),
+    "Skąd weźmie się kilka pierwiastków, skoro liczba jest jedna?",
+    lc_draft_widget("Pojęcie", "Jeden punkt, wiele kątów", weight = "A",
+      see    = "Jeden punkt opisany kątami φ, φ + 360°, φ + 720° i te kąty podzielone przez 3.",
+      point  = "Ten sam punkt ma wiele kątów, a po podzieleniu dają one różne pierwiastki."),
     "Odwróćmy pytanie: które liczby po n takich ruchach trafiają w 1?",
     lc_draft_widget("Galeria", "Wierzchołki wielokąta",
       see    = "Rozwiązania równania \\(z^n = 1\\) dla n od 2 do 8.",
@@ -88,6 +102,10 @@
       see    = "Krzywa i zaznaczony obszar po jednej z jej stron.",
       action = "zmienia znak nierówności i składa dwa warunki.",
       point  = "Krzywa jest granicą obszaru, a jeden punkt próbny mówi, po której stronie leżą rozwiązania."),
-    lc_draft_formal("\\(|z-a| = r\\), \\(|z-a| + |z-b| = 2c\\), \\(\\big||z-a| - |z-b|\\big| = 2c\\) i odpowiadające im równania we współrzędnych.")
+    lc_draft_formal("\\(|z-a| = r\\), \\(|z-a| + |z-b| = 2c\\), \\(\\big||z-a| - |z-b|\\big| = 2c\\) i odpowiadające im równania we współrzędnych."),
+    "Zbierzmy wszystkie działania w jednym miejscu, tym razem jako ruchy.",
+    lc_draft_widget("Galeria", "Działanie to ruch", weight = "B", moment = "domknięcie",
+      see    = "Karty: dodawanie i przesunięcie, mnożenie i obrót ze skalowaniem, sprzężenie i odbicie, moduł różnicy i odległość.",
+      point  = "Każde działanie na liczbach zespolonych to ruch na płaszczyźnie.")
   ))
-))
+), sketches = .szkice)

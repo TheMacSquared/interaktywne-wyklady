@@ -9,12 +9,20 @@
       see    = "Podział klientów miesiąc po miesiącu jako strzałka na płaszczyźnie.",
       action = "zmienia początkowy podział i przesuwa miesiące.",
       point  = "Niezależnie od startu strzałka zbliża się do tego samego kierunku, którego macierz już nie zmienia."),
+    "Proporcje to opis całego rynku. Każdy klient z osobna decyduje jednak przypadkowo.",
+    lc_draft_widget("Symulacja", "Tysiąc klientów", weight = "A",
+      see    = "Tysiąc klientów, z których każdy co miesiąc losowo zostaje albo zmienia operatora.",
+      point  = "Pojedynczy klient jest nieprzewidywalny, a podział rynku ustala się tam, gdzie wskazuje macierz."),
     "Takich kierunków można szukać dla każdej macierzy.",
     lc_draft_widget("Piaskownica", "Znajdź strzałkę, która nie skręca",
       see    = "Wektor x i jego obraz Ax.",
       action = "obraca x, aż obie strzałki znajdą się na jednej prostej.",
       point  = "Na niektórych kierunkach macierz działa jak zwykłe mnożenie przez liczbę."),
-    lc_draft_formal("Wektor własny i wartość własna: \\(A\\vec{x} = \\lambda\\vec{x}\\), \\(\\vec{x} \\neq \\vec{0}\\).")
+    lc_draft_formal("Wektor własny i wartość własna: \\(A\\vec{x} = \\lambda\\vec{x}\\), \\(\\vec{x} \\neq \\vec{0}\\)."),
+    "Sam kierunek to połowa informacji. Druga połowa to liczba.",
+    lc_draft_widget("Galeria", "Co mówi λ", weight = "A",
+      see    = "Kierunek własny dla λ większej od 1, między 0 a 1, równej 0 i ujemnej.",
+      point  = "Liczba λ mówi, czy strzałka rośnie, maleje, znika, czy się odwraca.")
   )),
 
   list(title = "Wielomian charakterystyczny", flow = list(
@@ -28,7 +36,11 @@
     lc_draft_widget("Galeria", "Trzy macierze, trzy wykresy",
       see    = "Rozciąganie, ścinanie i obrót, a obok ich wielomiany charakterystyczne.",
       action = "dopasowuje wykres do przekształcenia.",
-      point  = "Obrót o kąt inny niż 0° i 180° nie ma rzeczywistych wartości własnych, bo skręca każdą strzałkę.")
+      point  = "Obrót o kąt inny niż 0° i 180° nie ma rzeczywistych wartości własnych, bo skręca każdą strzałkę."),
+    "Podwójny pierwiastek nie mówi jeszcze, ile jest kierunków własnych.",
+    lc_draft_widget("Galeria", "Podwójna λ, dwa obrazy", weight = "A", moment = "przypadek brzegowy",
+      see    = "Dwie macierze z podwójną wartością własną 2: czyste skalowanie i skalowanie ze ścinaniem.",
+      point  = "Ta sama krotność może dać całą płaszczyznę kierunków własnych albo tylko jeden.")
   )),
 
   list(title = "Podprzestrzenie niezmiennicze i diagonalizacja", flow = list(
@@ -48,6 +60,10 @@
       see    = "Wektor po kolejnych zastosowaniach macierzy i jego składowe wzdłuż osi własnych.",
       action = "zmienia wektor początkowy i liczbę powtórzeń.",
       point  = "Po wielu krokach zwykle przeważa kierunek o największej co do modułu wartości własnej."),
+    "Zbierzmy drogę od macierzy do jej prostszej postaci.",
+    lc_draft_widget("Pojęcie", "Cztery kroki diagonalizacji", weight = "B", moment = "domknięcie",
+      see    = "Kroki diagonalizacji na jednej macierzy: wielomian, wartości, wektory, macierze P i D.",
+      point  = "Diagonalizacja to zmiana osi, proste działanie i powrót."),
     "Nie zawsze się to udaje. Ścinanie ma tylko jeden kierunek własny, więc osi nie wystarcza i diagonalizacja nie istnieje."
   )),
 
@@ -61,14 +77,19 @@
     lc_draft_widget("Piaskownica", "Najbliższy punkt",
       see    = "Punkt, prosta i odcinek do wybranego miejsca na prostej.",
       action = "przesuwa miejsce na prostej, szukając najkrótszego odcinka.",
-      point  = "Rzut ortogonalny daje najlepsze przybliżenie. Na tym opiera się regresja liniowa."),
+      point  = "Rzut ortogonalny daje najlepsze przybliżenie. Na tym opiera się regresja liniowa.",
+      similar = "algebra 08, „Najkrótsza droga”"),
     lc_draft_formal("Rzut ortogonalny: \\(P^2 = P = P^T\\)."),
     "Rzut to jeden z kilku rodzajów macierzy, które rozpoznaje się po wyglądzie i po działaniu.",
     lc_draft_widget("Galeria", "Rodzaje macierzy",
       see    = "Macierz diagonalna, symetryczna, ortogonalna i macierz rzutu, każda z siatką i osiami własnymi.",
       action = "dopasowuje zapis macierzy do jej działania.",
       point  = "Z budowy macierzy można przewidzieć, co zrobi z siatką."),
-    lc_draft_formal("Macierz symetryczna rzeczywista ma prostopadłe osie własne, a ortogonalna (\\(Q^TQ = I\\)) zachowuje długości.")
+    lc_draft_formal("Macierz symetryczna rzeczywista ma prostopadłe osie własne, a ortogonalna (\\(Q^TQ = I\\)) zachowuje długości."),
+    "Osie własne widać też tam, gdzie nikt o macierzach nie mówi.",
+    lc_draft_widget("Piaskownica", "Obrócona elipsa", weight = "B",
+      see    = "Obrócona elipsa zadana macierzą symetryczną i jej osie własne.",
+      point  = "Osie własne macierzy symetrycznej to osie symetrii elipsy.")
   )),
 
   list(title = "Twierdzenie Cayleya–Hamiltona", flow = list(
@@ -89,4 +110,4 @@
       action = "rozkłada wpisy na składniki i składa je z powrotem.",
       point  = "Macierz z wielomianami i wielomian z macierzami to ten sam obiekt.")
   ))
-))
+), sketches = .szkice)

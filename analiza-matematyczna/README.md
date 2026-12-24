@@ -2,7 +2,7 @@
 
 Kurs łączy intuicję i narrację z formalizmem: każdy rozdział zaczyna się od sytuacji albo pytania,
 pokazuje je na obrazie i dopiero potem nazywa definicją lub twierdzeniem. Wszystkie
-wykłady są rozplanowane w `modules/szkic.R` (`flow` w `shared/lc_draft.R`), widgety są do zbudowania. Kurs nie jest jeszcze publikowany: nie ma go
+wykłady są rozplanowane w `modules/szkic.R` (`flow` w `shared/lc_draft.R`), a szkice widgetów narysowane w `modules/szkice.R` (`sk()` w `shared/lc_sketch.R`). Widgety są do zbudowania. Kurs nie jest jeszcze publikowany: nie ma go
 w `scripts/publish_pages.sh` ani w spisie `scripts/build_index.R`.
 
 ## Wykłady
