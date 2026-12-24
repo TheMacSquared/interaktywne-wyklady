@@ -42,6 +42,7 @@ source(file.path(shared_root, "palette.R"),        local = TRUE)
 source(file.path(shared_root, "theme_upwr.R"),     local = TRUE)
 source(file.path(shared_root, "shared.R"),         local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
+source(file.path(shared_root, "lc_story.R"), local = TRUE)
 
 lc_apply_ggplot_defaults()
 
@@ -50,6 +51,8 @@ lc_apply_ggplot_defaults()
 # ============================================================================
 
 source(file.path(app_dir, "modules", "helpers.R"),            local = TRUE)
+source(file.path(app_dir, "modules", "historia.R"), local = TRUE)
+source(file.path(app_dir, "modules", "ch0_wprowadzenie.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch1_obserwacje.R"),     local = TRUE)
 source(file.path(app_dir, "modules", "ch2_populacja.R"),      local = TRUE)
 source(file.path(app_dir, "modules", "ch3_parametr.R"),       local = TRUE)
@@ -57,7 +60,7 @@ source(file.path(app_dir, "modules", "ch4_przypadek.R"),          local = TRUE)
 source(file.path(app_dir, "modules", "ch5_opis_wnioskowanie.R"), local = TRUE)
 source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
-.chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui)
+.chapters <- list(ch0_ui, ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui)
 
 source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
 

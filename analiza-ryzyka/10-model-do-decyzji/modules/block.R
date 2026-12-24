@@ -1,7 +1,7 @@
 # Blok 10: Od modelu do decyzji -----------------------------------------
 
 # Mapa wykładu: pytania zarządu i rozdziały, które na nie odpowiadają.
-integracja_map_table <- risk_map_table(
+integracja_map_table <- lc_map_table(
   questions = c(
     "Co dokładnie analizujemy, w jakim czasie i na jakich danych?",
     "Co wiemy o czujniku, o partii części i o wentylatorach?",

@@ -16,11 +16,9 @@ ch1_ui <- list(
                 z tych pytań dotyczy innej pary typów i wymaga innego narzędzia."
     ),
 
-    lc_p("W wykładzie 01 każdą zmienną opisywaliśmy osobno: liczyliśmy
-      częstości, średnie i odchylenia, rysowaliśmy histogramy i wykresy
-      słupkowe. Większość ciekawych pytań dotyczy jednak dwóch zmiennych
-      mierzonych na tych samych obiektach. Pytamy wtedy, czy znajomość
-      jednej z nich mówi nam coś o drugiej."),
+    lc_p("Większość ciekawych pytań dotyczy dwóch zmiennych mierzonych na tych
+      samych obiektach. Pytamy wtedy, czy znajomość jednej z nich mówi nam
+      coś o drugiej."),
 
     lc_p("Jeśli mówi, zmienne są ze sobą związane. ",
       gloss("związek zmiennych", "Związek"), " widać zawsze w ten sam sposób:

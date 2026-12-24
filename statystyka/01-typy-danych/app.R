@@ -62,6 +62,7 @@ source(file.path(shared_root, "palette.R"),          local = TRUE)
 source(file.path(shared_root, "theme_upwr.R"),       local = TRUE)
 source(file.path(shared_root, "shared.R"),           local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"),   local = TRUE)
+source(file.path(shared_root, "lc_story.R"), local = TRUE)
 source(file.path(project_root, "R", "ankieta.R"),          local = TRUE)
 
 # Globalne defaulty ggplot2 — motyw + kolory geom-ów (upwr_single = burgund)
@@ -71,6 +72,8 @@ source(file.path(app_dir, "modules", "helpers.R"),        local = TRUE)
 source(file.path(app_dir, "modules", "scene_helpers.R"),  local = TRUE)
 source(file.path(app_dir, "modules", "survey_data.R"),    local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
+source(file.path(app_dir, "modules", "historia.R"), local = TRUE)
+source(file.path(app_dir, "modules", "ch0_wprowadzenie.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch1_typy.R"),       local = TRUE)
 source(file.path(app_dir, "modules", "ch2_jakosciowe.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch3_polozenie.R"),  local = TRUE)
@@ -283,7 +286,7 @@ app_extras <- tagList(
 # UI
 # ============================================================================
 
-.chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui,
+.chapters <- list(ch0_ui, ch1_ui, ch2_ui, ch3_ui, ch4_ui,
                   ch5_ui)
 
 source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)

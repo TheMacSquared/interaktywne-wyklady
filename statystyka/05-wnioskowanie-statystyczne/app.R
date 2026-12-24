@@ -48,6 +48,7 @@ source(file.path(shared_root, "palette.R"),          local = TRUE)
 source(file.path(shared_root, "theme_upwr.R"),       local = TRUE)
 source(file.path(shared_root, "shared.R"),           local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"),   local = TRUE)
+source(file.path(shared_root, "lc_story.R"), local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"),  local = TRUE)
 
 # Globalne defaulty ggplot2 — motyw upwr + IBM Plex Sans + kolory geom-ów
@@ -61,6 +62,8 @@ source(file.path(app_dir, "modules", "proto05.R"),              local = TRUE)  #
 source(file.path(app_dir, "modules", "ch1_panels.R"),           local = TRUE)  # Ryc. 1.1, 1.3
 source(file.path(app_dir, "modules", "ch2_panels.R"),           local = TRUE)  # Ryc. 2.1–2.6
 source(file.path(app_dir, "modules", "ch3_panels.R"),           local = TRUE)  # Ryc. 3.8
+source(file.path(app_dir, "modules", "historia.R"), local = TRUE)
+source(file.path(app_dir, "modules", "ch0_wprowadzenie.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch1_logika.R"),           local = TRUE)
 source(file.path(app_dir, "modules", "ch2_hipotezy.R"),         local = TRUE)
 source(file.path(app_dir, "modules", "ch2_jedna_ilosciowa.R"),  local = TRUE)
@@ -139,7 +142,7 @@ header_extras <- tagList(
 # UI
 # ============================================================================
 
-.chapters <- list(ch1_ui, ch2h_ui, ch1d_ui, ch2_ui, ch3_ui, ch4_ui,
+.chapters <- list(ch0_ui, ch1_ui, ch2h_ui, ch1d_ui, ch2_ui, ch3_ui, ch4_ui,
                   ch5_ui, ch6_ui, ch7_ui, ch10_ui, ch_drzewo_ui)
 
 source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)

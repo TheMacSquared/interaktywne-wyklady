@@ -49,7 +49,7 @@ proby_sciaga_widget <- tagList(
 )
 
 # Mapa wykładu: pytania inspektora na rampie i rozdziały, które na nie odpowiadają.
-proby_map_table <- risk_map_table(
+proby_map_table <- lc_map_table(
   questions = c(
     "Co jest pojedynczą próbą: zawór, kiść czy skrzynia?",
     "Kiedy kontrole można traktować jak powtórzenia tej samej próby?",

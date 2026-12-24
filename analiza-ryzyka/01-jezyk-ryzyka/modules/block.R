@@ -202,7 +202,7 @@ jezyk_matrix_widget <- figure_panel(
 )
 
 # Mapa wykładu: pytania dyrektora i rozdziały, które na nie odpowiadają.
-jezyk_map_table <- risk_map_table(
+jezyk_map_table <- lc_map_table(
   questions = c(
     "Co w jednej historii jest zagrożeniem, a co zdarzeniem i skutkiem?",
     "Jak często coś takiego się zdarza?",

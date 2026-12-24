@@ -11,6 +11,16 @@ ch0_ui <- lecture_chapter(id = "ch0", num = "0", title = "Pytanie badawcze a dan
               je sensownie analizować."
   ),
 
+  lc_p("Zaczniemy od błędu, który trafił do setek prac naukowych, chociaż nikt
+    się nie pomylił w obliczeniach."),
+
+  h_genes,
+
+  lc_p("Dane mogą być błędne, nawet gdy wyglądają porządnie i nic nie zgłasza
+    błędu. Jeśli usterkę zauważymy przed analizą, często da się ją naprawić.
+    Jeśli po analizie, trzeba liczyć od nowa, a jeśli wcale, zostanie we
+    wnioskach."),
+
   lc_h2("ch0-sec-01", "Problemy dyskwalifikujące i naprawialne"),
 
   lc_p("W dotychczasowych wykładach dane były gotowe: ankieta studentów, okręgi
@@ -32,17 +42,45 @@ ch0_ui <- lecture_chapter(id = "ch0", num = "0", title = "Pytanie badawcze a dan
 
   lc_h2("ch0-sec-02", "Plan wykładu"),
 
-  lc_p("Rozdział 1 to katalog siedmiu typowych problemów w danych. Każdy
-    pokazujemy na małym przykładzie: jak wygląda w tabeli, jak na wykresie,
-    czym grozi w analizie i co można z nim zrobić. Katalog kończy lista
-    kontrolna, która zbiera wszystkie kryteria w jednym miejscu."),
+  lc_p("Rozdział 1 to katalog siedmiu typowych problemów z listą kontrolną na
+    końcu. Rozdziały 2–9 to osiem zbiorów danych do samodzielnej oceny. Każdy
+    ma ten sam układ: opis zbioru, podgląd danych, eksploracja i werdykt.
+    Najwięcej daje ocena zbioru według listy kontrolnej przed przeczytaniem
+    werdyktu."),
 
-  lc_p("Rozdziały 2–9 to osiem zbiorów danych do samodzielnej oceny.
-    Każdy ma ten sam układ: opis zbioru, podgląd danych, eksploracja
-    i werdykt. Część zbiorów jest wzorcowa, część ma usterki do naprawienia,
-    a część nie nadaje się do klasycznej analizy statystycznej. Najwięcej
-    daje samodzielna ocena zbioru według listy kontrolnej przed
-    przeczytaniem werdyktu."),
+  lc_map_table(
+    questions = c(
+      "Co może pójść nie tak w tabeli z danymi?",
+      "Które usterki przekreślają zbiór, a które da się naprawić?",
+      "Czy kilka osób w grupie wystarczy?",
+      "Ile braków to już za dużo?",
+      "Czy dwa tysiące wierszy to dwa tysiące obserwacji?",
+      "Co, jeśli prawie wszyscy odpowiedzieli tak samo?",
+      "Co zrobić z odpowiedziami wpisanymi na dowolny sposób?",
+      "Czy nietypowa wartość to błąd?",
+      "Jak wygląda ankieta, którą można analizować od razu?"),
+    chapters = c(
+      "Problemy jakości danych",
+      "Kryteria krytyczne i kryteria naprawialne",
+      "Liczba obserwacji, precyzja oszacowania i moc testu",
+      "Odsetek braków danych i kompletne obserwacje",
+      "Jednostka obserwacji i agregacja",
+      "Zmienność zmiennej i niezbalansowane grupy",
+      "Przekodowanie i standaryzacja odpowiedzi",
+      "Błąd w danych a wartość odstająca",
+      "Spójne kodowanie odpowiedzi"),
+    tools = c(
+      "katalog problemów, lista kontrolna",
+      "szkoły w Kalifornii",
+      "ankieta na grupie",
+      "pingwiny z Antarktydy",
+      "filmy Tarantino",
+      "oceny hotelu boutique",
+      "formularz rejestracyjny",
+      "badania laboratoryjne",
+      "ankieta studencka"),
+    caption = "Dziewięć pytań do zbioru danych", tool_label = "Na czym to zobaczymy"
+  ),
 
   lc_chapter_next(
     num = "01",
