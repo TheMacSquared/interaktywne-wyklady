@@ -200,10 +200,10 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
             "Układ szeregowy zawodzi, gdy zawiedzie którykolwiek element: to bramka OR niepowodzeń. Układ równoległy zawodzi, gdy zawiodą wszystkie gałęzie: to bramka AND niepowodzeń. Drzewo błędów jest więc funkcją struktury z poprzedniego wykładu, zapisaną dla awarii zamiast sukcesu.",
             "Przejście między językami to prawo de Morgana: dopełnienie sumy jest iloczynem dopełnień. „Nie (A lub B)” znaczy „nie A i nie B”. Jeśli w drzewie błędów zamienimy każde zdarzenie na jego dopełnienie, a każdą bramkę OR na AND i odwrotnie, otrzymamy drzewo sukcesu, czyli schemat blokowy. Dla niezależnych zdarzeń wejściowych o prawdopodobieństwach p₁, …, pₙ dostajemy dwa wzory, które znasz już w wersji dla niezawodności."
           ),
-          risk_formula("P(A_1\\cap\\cdots\\cap A_n)=\\prod_{i=1}^{n}p_i", num = "9.1",
-            legend = c("A_i" = "i-te zdarzenie wejściowe bramki AND", "p_i" = "jego prawdopodobieństwo; wejścia niezależne")),
-          risk_formula("P(A_1\\cup\\cdots\\cup A_n)=1-\\prod_{i=1}^{n}(1-p_i)", num = "9.2",
-            legend = c("1-p_i" = "prawdopodobieństwo, że i-te wejście nie zachodzi", "\\prod(1-p_i)" = "prawdopodobieństwo, że nie zachodzi żadne wejście")),
+          risk_formula("P(⟦1|A_1⟧\\cap\\cdots\\cap ⟦1|A_n⟧)=\\prod_{i=1}^{n}⟦2|p_i⟧", num = "9.1",
+            notes = list(list(sym = "A_i", text = "i-te zdarzenie wejściowe bramki AND"), list(sym = "p_i", text = "jego prawdopodobieństwo; wejścia niezależne"))),
+          risk_formula("P(A_1\\cup\\cdots\\cup A_n)=1-⟦2|\\prod_{i=1}^{n}⟧(⟦1|1-p_i⟧)", num = "9.2",
+            notes = list("prawdopodobieństwo, że i-te wejście nie zachodzi", "iloczyn po wszystkich wejściach: prawdopodobieństwo, że nie zachodzi żadne z nich")),
           "Wzór (9.2) liczy OR przez dopełnienie: bramka OR nie zachodzi tylko wtedy, gdy nie zachodzi żadne wejście. Gdy p_i = 1 - R_i jest prawdopodobieństwem awarii elementu, iloczyn Π(1 - p_i) = Π R_i to niezawodność układu szeregowego. Stąd dualność:",
           risk_formula("\\begin{aligned}P(\\text{OR awarii}) &= 1-R_{\\text{szereg}},\\\\[0.6em] P(\\text{AND awarii}) &= 1-R_{\\text{równoległy}}\\end{aligned}", num = "9.3",
             legend = c("R_{\\text{szereg}}" = "niezawodność układu szeregowego", "R_{\\text{równoległy}}" = "niezawodność układu równoległego")),
@@ -254,8 +254,8 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
             "Rachunek od liści do korzenia jest prosty mechanicznie: każdą bramkę zastępujemy jedną liczbą, zaczynając od najniższego poziomu. Bramka AND niezależnych wejść daje iloczyn (9.1), bramka OR dopełnienie iloczynu dopełnień (9.2). Wynik bramki staje się wejściem bramki poziom wyżej i tak aż do szczytu.",
             "Drugi krok ma subtelność. Parametry d = P(D | I) i s = P(S | I) są warunkowe względem I, więc nie mnożymy „niezależnych” prawdopodobieństw, tylko stosujemy regułę iloczynu z wykładu 02: P(I ∩ B) = P(I) · P(B | I), gdzie B = D ∪ S. Ta reguła jest zawsze prawdziwa. Założenie niezależności pojawia się w jednym miejscu: wewnątrz bramki OR, gdy D i S łączymy wzorem (9.2) przy ustalonym I."
           ),
-          risk_formula("P(\\mathrm{TOP})=P(I)\\,[1-(1-P(D\\mid I))(1-P(S\\mid I))]", num = "9.4",
-            legend = c("P(I)" = "prawdopodobieństwo zapłonu w roku", "P(D\\mid I)=d" = "prawdopodobieństwo braku detekcji przy zapłonie", "P(S\\mid I)=s" = "prawdopodobieństwo niepowodzenia modułu tłumienia przy zapłonie")),
+          risk_formula("P(\\mathrm{TOP})=⟦1|P(I)⟧\\,[1-(1-⟦2|P(D\\mid I)⟧)(1-⟦3|P(S\\mid I)⟧)]", num = "9.4",
+            notes = list("prawdopodobieństwo zapłonu w roku", list(sym = "P(D\\mid I)=d", text = "prawdopodobieństwo braku detekcji przy zapłonie"), list(sym = "P(S\\mid I)=s", text = "prawdopodobieństwo niepowodzenia modułu tłumienia przy zapłonie"))),
           risk_derivation("wzór (9.4)", c(
             "Zdarzenie szczytowe to TOP = I ∩ (D ∪ S). Reguła iloczynu daje P(TOP) = P(I) · P(D ∪ S | I).",
             "Wewnątrz bramki OR przechodzimy do dopełnienia: D ∪ S nie zachodzi dokładnie wtedy, gdy nie zachodzi ani D, ani S. Przy warunkowej niezależności D i S względem I prawdopodobieństwo tego dopełnienia to iloczyn."
@@ -342,8 +342,8 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
             c("Idempotentność", "A ∩ A = A oraz A ∪ A = A", "zdarzenie powtórzone liczymy raz"),
             c("Pochłanianie", "A ∪ (A ∩ B) = A", "mniejszy zbiór wystarcza, większy jest zbędny"))),
           "Dla drzewa Bananpolu rozwinięcie jest jednokrokowe: TOP = I ∩ (D ∪ S) = (I ∩ D) ∪ (I ∩ S). Każdy iloczyn w tej sumie to jeden minimalny przekrój. Ogólnie zdarzenie szczytowe jest sumą swoich minimalnych przekrojów, a każdy przekrój iloczynem swoich zdarzeń bazowych.",
-          risk_formula("\\mathrm{TOP}=K_1\\cup K_2\\cup\\cdots\\cup K_m,\\qquad P(K_j)=\\prod_{i\\in K_j}p_i", num = "9.5",
-            legend = c("K_j" = "j-ty minimalny przekrój", "m" = "liczba minimalnych przekrojów", "p_i" = "prawdopodobieństwo zdarzenia bazowego i; zdarzenia niezależne")),
+          risk_formula("\\mathrm{TOP}=⟦1|K_1⟧\\cup ⟦1|K_2⟧\\cup\\cdots\\cup ⟦1|K⟧_{⟦2|m⟧},\\qquad P(⟦1|K_j⟧)=\\prod_{i\\in ⟦1|K_j⟧}⟦3|p_i⟧", num = "9.5",
+            notes = list(list(sym = "K_j", text = "j-ty minimalny przekrój"), "liczba minimalnych przekrojów", "prawdopodobieństwo zdarzenia bazowego i; zdarzenia niezależne")),
           risk_check("f9_chk_mcs",
             "Drzewo ma minimalne przekroje {A}, {B, C} i {B, D}. Który z tych zbiorów jest przekrojem, ale nie minimalnym?",
             c("{A, B}" = "ab", "{B, C}" = "bc", "{C, D}" = "cd"),
@@ -357,8 +357,8 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
         id = "sets", title = "Prawdopodobieństwo zdarzenia szczytowego z przekrojów",
         body = list(
           "Zdarzenie szczytowe jest sumą przekrojów (9.5), więc P(TOP) to prawdopodobieństwo sumy zdarzeń. Wzoru (9.2) nie wolno tu użyć: przekroje dzielą zdarzenia bazowe (w drzewie Bananpolu oba zawierają zapłon), więc nie są niezależne. Działa za to zasada włączeń i wyłączeń znana z rachunku na zbiorach: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Dodajemy pola obu zbiorów, a część wspólną, policzoną dwa razy, odejmujemy. Przy większej liczbie zbiorów poprawki się przeplatają: odejmujemy części wspólne par, dodajemy trójek, odejmujemy czwórek i tak dalej.",
-          risk_formula("\\begin{aligned}P(\\mathrm{TOP}) = {} & \\sum_{j}P(K_j)-\\sum_{j<k}P(K_j\\cap K_k)\\\\ & +\\sum_{j<k<l}P(K_j\\cap K_k\\cap K_l)-\\cdots+(-1)^{m+1}P(K_1\\cap\\cdots\\cap K_m)\\end{aligned}", num = "9.6",
-            legend = c("K_j\\cap K_k" = "jednoczesne zajście obu przekrojów: zachodzą wszystkie zdarzenia bazowe z Kⱼ i z Kₖ", "m" = "liczba minimalnych przekrojów")),
+          risk_formula("\\begin{aligned}P(\\mathrm{TOP}) = {} & \\sum_{j}P(K_j)-\\sum_{j<k}P(⟦1|K_j\\cap K_k⟧)\\\\ & +\\sum_{j<k<l}P(K_j\\cap K_k\\cap K_l)-\\cdots+(-1)^{⟦2|m⟧+1}P(K_1\\cap\\cdots\\cap K_{⟦2|m⟧})\\end{aligned}", num = "9.6",
+            notes = list("jednoczesne zajście obu przekrojów: zachodzą wszystkie zdarzenia bazowe z Kⱼ i z Kₖ", "liczba minimalnych przekrojów")),
           risk_example("9.4", "P(TOP) z minimalnych przekrojów",
             problem = "Oblicz P(TOP) drzewa Bananpolu z listy minimalnych przekrojów, z zasady włączeń i wyłączeń.",
             steps = c(
@@ -480,8 +480,8 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
         body = list(
           # Scena P14: wspólna przyczyna krok po kroku w drzewie Bananpolu.
           f9p_get("f9p_14_ui"),
-          risk_formula("P(\\mathrm{TOP})=P(I)\\,\\bigl[q+(1-q)\\bigl(1-(1-d_0)(1-s_0)\\bigr)\\bigr]", num = "9.8",
-            legend = c("q=P(C\\mid I)" = "prawdopodobieństwo wspólnego niepowodzenia obu funkcji przy zapłonie", "d_0, s_0" = "lokalne niepowodzenia detekcji i tłumienia bez przyczyny C")),
+          risk_formula("P(\\mathrm{TOP})=P(I)\\,\\bigl[⟦1|q⟧+(1-⟦1|q⟧)\\bigl(1-(1-⟦2|d_0⟧)(1-⟦2|s_0⟧)\\bigr)\\bigr]", num = "9.8",
+            notes = list(list(sym = "q=P(C\\mid I)", text = "prawdopodobieństwo wspólnego niepowodzenia obu funkcji przy zapłonie"), list(sym = "d_0, s_0", text = "lokalne niepowodzenia detekcji i tłumienia bez przyczyny C"))),
           "Wzór (9.8) czyta się jak drzewo: albo zachodzi wspólna przyczyna (q), albo nie zachodzi (1 - q) i wtedy działa zwykła bramka OR lokalnych niepowodzeń. Zapis przez przekroje daje to samo: TOP = (I ∩ C) ∪ (I ∩ D₀) ∪ (I ∩ S₀). Nowy przekrój {I, C} ma dwa elementy, tak samo jak pozostałe; nie musi być krótszy ani dominujący.",
           risk_example("9.7", "Ile kosztuje wspólne zasilanie?",
             problem = list(
