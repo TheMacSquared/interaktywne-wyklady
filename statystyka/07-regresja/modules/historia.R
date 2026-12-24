@@ -74,14 +74,14 @@ h_galton <- lc_story("Wzrost rodziców i dzieci (Galton, 1886)", list(
     svg = rs_scene("s7-d", "Galton przy tablicy z wykresem. Na osi poziomej wzrost rodziców, na pionowej wzrost dzieci, przez chmurę punktów biegnie prosta.",
       rs_box(0, 0, 800, 318, "#834937"), rs_box(12, 12, 776, 267, "#1c4850"),
       rs_box(0, 277, 800, 10, "#da9966"), rs_box(695, 271, 43, 6, st_paper, 3),
-      rs_l("M360 35V220H735", st_paper, 3), rs_text(548, 254, "wzrost rodziców", 17, st_paper),
+      data_layer = list(rs_l("M360 35V220H735", st_paper, 3), rs_text(548, 254, "wzrost rodziców", 17, st_paper),
       rs_text(345, 91, "wzrost dzieci", 16, st_paper, 600, "end"),
       local({
         set.seed(1886)
         x <- pmin(pmax(rnorm(110, 548, 62), 376), 724)
         rs_dots(x, pmin(pmax(131 - (x - 548) * (2 / 3) * .55 + rnorm(110, 0, 21), 52), 210), 4, "#a9dbda", .83)
       }),
-      rs_l("M376 194L724 66.5", st_gold, 4),
+      rs_l("M376 194L724 66.5", st_gold, 4)),
       rs_at(98, 158, sx = 1.49, .h7_galton("speaking"), st_point("#344356")),
       rs_l("M295 127L488 153", "#e7b572", 4), tag = "Francis Galton, 1886"))
 ))

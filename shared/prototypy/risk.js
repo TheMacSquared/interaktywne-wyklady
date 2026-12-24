@@ -140,8 +140,8 @@ function styleApollo(model,variant){
         svg.setAttribute('aria-label', 'Stanowisko LC-34 na przylądku Cape Kennedy. Saturn IB stoi na wyrzutni obok wieży obsługowej. Po prawej zbliżenie kapsuły Apollo 1.');
       }
       const capsulePosition = a ? '400 65' : '567 85';
-      svg.insertAdjacentHTML('afterbegin', (a ? '' : apolloLaunchPad) +
-        '<g transform="translate('+capsulePosition+')">'+capsule+'</g>');
+      svg.insertAdjacentHTML('afterbegin', '<g data-art-slot="pad"><g>'+ (a ? '' : apolloLaunchPad) +
+        '<g transform="translate('+capsulePosition+')">'+capsule+'</g></g></g>');
       frame.svg=svg.outerHTML;
       return;
     }
@@ -206,6 +206,7 @@ function warehouseStory(panel, variant) {
   scene.setAttribute('aria-label','Płonie magazyn innej firmy. Kierownik woła „Pożar! Wszyscy na zewnątrz!”. Protokół nr 1, godz. 03:40. Hala spłonęła.');
   scene.innerHTML = `<defs><clipPath id="warehouse-frame"><rect width="800" height="318" rx="16"/></clipPath></defs>
     <g clip-path="url(#warehouse-frame)">
+      <g data-art-slot="warehouse"><g>
       <path fill="#203653" d="M0 0H800V318H0Z"/>
       <circle cx="61" cy="49" r="24" fill="#fff0bd"/>
       <path fill="#42647b" d="M0 112L104 81L301 131L477 98L800 122V285H0Z"/>
@@ -229,6 +230,6 @@ function warehouseStory(panel, variant) {
       <path d="M353 19H566Q585 19 585 38V78Q585 96 565 96H464L451 137L439 96H353Q334 96 334 78V38Q334 19 353 19Z" fill="#fffdf3" stroke="#142842" stroke-width="3"/>
       <text x="460" y="51" text-anchor="middle" style="fill:#9d3424;font:800 24px var(--upwr-sans)">Pożar!</text>
       <text x="460" y="77" text-anchor="middle" style="fill:#142842;font:700 18px var(--upwr-sans)">Wszyscy na zewnątrz!</text>
-      ${report}
+      </g></g>${report}
     </g>`;
 }

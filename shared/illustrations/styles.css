@@ -1,0 +1,15 @@
+[data-lc-art] [data-landscape][data-drawn] ~ [data-original-front],
+[data-lc-art] [data-art-slot][data-drawn] > :first-child {display:none}
+
+/* Styl dotyczy wymiennej ilustracji. Wykresy i schematy dziedziczą motyw wykładu. */
+html:is([data-lc-art="B"],[data-lc-art="F"]) .lc-alt text {font-family:Georgia,serif}
+html:is([data-lc-art="E"],[data-lc-art="G"]) .lc-alt text {font-family:var(--upwr-mono)}
+html[data-lc-art] .lc-alt text[textLength] {font-family:var(--upwr-sans)}
+html[data-lc-art] .lc-surface {fill:var(--illustration-fill)}
+html:is([data-lc-art="E"],[data-lc-art="G"]) path.lc-surface[style*="--illustration-path"] {d:var(--illustration-path)}
+html:is([data-lc-art="E"],[data-lc-art="G"]) .lc-alt {
+  shape-rendering:crispEdges; stroke-linejoin:miter; stroke-linecap:square
+}
+html:is([data-lc-art="E"],[data-lc-art="G"]) .lc-alt rect {rx:0}
+html[data-lc-art="F"] .st-art {filter:drop-shadow(1px 3px 1px #36231566)}
+html[data-lc-art="B"] .st-art {transform:rotate(-6deg)}

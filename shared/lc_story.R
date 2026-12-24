@@ -82,11 +82,19 @@ rs_svg <- function(aria, body) HTML(paste0(
   '<svg class="lc-story-svg" viewBox="0 0 800 318" role="img" aria-label="', aria, '">', body, "</svg>"))
 
 # Scena w ramce z zaokrąglonymi rogami; id musi być różne w każdym kadrze strony.
-rs_scene <- function(id, aria, ..., tag = NULL, tag_fill = rs_col$night) rs_svg(aria, paste0(
+rs_asset <- function(name, ...) paste0('<g data-art-slot="', name, '"><g>', paste0(...), '</g></g>')
+
+rs_scene <- function(id, aria, ..., tag = NULL, tag_fill = rs_col$night,
+                     data_layer = NULL, foreground = NULL) rs_svg(aria, paste0(
   '<defs><clipPath id="', id, '"><rect width="800" height="318" rx="18"/></clipPath></defs>',
-  '<g clip-path="url(#', id, ')">', paste(unlist(list(...)), collapse = ""),
-  if (!is.null(tag)) rs_tag(tag, tag_fill), "</g>"))
-rs_diagram <- function(aria, ...) rs_svg(aria, paste(unlist(list(...)), collapse = ""))
+  '<g data-landscape="', id, '" clip-path="url(#', id, ')">', paste(unlist(list(...)), collapse = ""),
+  if (!is.null(tag)) rs_tag(tag, tag_fill), "</g>",
+  if (!is.null(data_layer)) paste0('<g data-figure-data="" clip-path="url(#', id, ')">',
+    paste(unlist(data_layer), collapse = ""), '</g>'),
+  if (!is.null(foreground)) paste0('<g data-original-front="" clip-path="url(#', id, ')">',
+    paste(unlist(foreground), collapse = ""), '</g>')))
+rs_diagram <- function(aria, ...) rs_svg(aria, paste0('<g data-figure-data="">',
+  paste(unlist(list(...)), collapse = ""), '</g>'))
 
 rs_text <- function(x, y, label, size = 15, fill = "var(--upwr-ink)", weight = 600, anchor = "middle") paste(sprintf(
   '<text x="%g" y="%g" style="font-size:%gpx;font-weight:%g;fill:%s" text-anchor="%s">%s</text>',
@@ -190,6 +198,8 @@ rs_expression <- function(mood) {
 # Punkt (0, 0) na wysokości kołnierza. Dłoń i rękaw rysuje konkretna scena.
 rs_profile <- function(coat, shadow, hair = "#142842", skin = "#f7b77f",
                        glasses = FALSE, mood = "calm") paste0(
+  sprintf('<g data-art-slot="profile" data-mood="%s" data-coat="%s" data-person="%d"><g>',
+          mood[1], coat, if (glasses) 1L else if (hair == "#142842") 2L else 0L),
   rs_p("M-70 123L-62 48Q-60 12-24 2L17 4Q45 13 47 49L53 123Z", coat),
   rs_p("M-70 123L-62 48Q-60 16-33 9L-43 52Q-27 79-32 123ZM15 6L23 45L44 83L52 123H30L-2 48Z", shadow),
   rs_p("M-16-24H15V2L-1 18L-16 2Z", "#ce7853"),
@@ -200,7 +210,7 @@ rs_profile <- function(coat, shadow, hair = "#142842", skin = "#f7b77f",
   rs_expression(mood),
   if (glasses) paste0(rs_l("M-4-30L22-28M39-29H42", "#142842", 2.5),
     '<circle cx="30" cy="-27" r="10" stroke="#142842" stroke-width="2.6" fill="none"/>'),
-  rs_p("M-18 0L-1 18L16 2L25 12L13 34L-1 20L-12 35L-30 9Z", "#fffdf3"))
+  rs_p("M-18 0L-1 18L16 2L25 12L13 34L-1 20L-12 35L-30 9Z", "#fffdf3"), "</g></g>")
 
 rs_night <- paste0(rs_box(0,0,800,318,"#142842"),
   rs_p("M0 114Q210 30 462 83T800 32V318H0Z", "#203d5d"),
@@ -225,6 +235,8 @@ rs_person <- function(top = "#537595", shade = "#365475", bottom = "#203653", ha
   mood <- match.arg(mood)
   sleeve <- function(d) rs_l(d, top, 11, `stroke-linecap` = "round", `stroke-linejoin` = "round")
   paste0(
+    sprintf('<g data-art-slot="body" data-person="%d" data-mood="%s" data-coat="%s"><g>',
+            if (long || skirt) 0L else if (arms == "hold") 1L else 2L, mood, top),
     if (long) rs_p("M-15-150Q-20-124-15-112H15Q20-124 15-150Z", hair),
     if (skirt) paste0(rs_p("M-10-30H-3V-4H-10ZM3-30H10V-4H3Z", skin), rs_p("M-18-76H18L27-24H-27Z", bottom))
     else rs_p("M-17-76H17L16-4H4L0-62L-4-4H-16Z", bottom),
@@ -241,7 +253,7 @@ rs_person <- function(top = "#537595", shade = "#365475", bottom = "#203653", ha
     rs_p("M-13-142Q-16-160 0-160Q16-160 13-142L10-149Q0-147-9-151Z", hair),
     rs_dots(c(-4.5, 4.5), -142, 1.4, "#142842"),
     rs_l(switch(mood, calm = "M-3-135H3", pleased = "M-4-136Q0-132 4-136", worried = "M-3-134Q0-137 3-134"), "#773942", 1.6),
-    extra)
+    "</g></g>", extra)
 }
 
 # Sylwetka do zliczania; (0, 0) między stopami, wysokość 30.
