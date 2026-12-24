@@ -213,6 +213,13 @@ lecture_page <- function(lecture_id      = NULL,
   proj_root   <- .LC_PROJ_ROOT
   shared_root <- .LC_SHARED_ROOT
 
+  art_enabled <- basename(proj_root) %in% c("statystyka", "analiza-ryzyka")
+  if (art_enabled) {
+    art_root <- file.path(shared_root, "illustrations")
+    art_files <- file.path(art_root, c("posters.js", "arcade.js", "isometric.js", "jrpg.js", "assets.js", "frames.js", "textures.js", "styles.js"))
+    art_code <- vapply(art_files, function(path) paste(readLines(path, encoding = "UTF-8", warn = FALSE), collapse = "\n"), "")
+  }
+
   # Buduj sidebar: lista rozdziałów (przyciski jako Shiny action-button)
   nav_chapters <- lapply(seq_along(chapters), function(i) {
     ch <- chapters[[i]]
@@ -383,6 +390,10 @@ lecture_page <- function(lecture_id      = NULL,
   } catch (e) {}
 })();
       ")),
+      if (art_enabled) tagList(
+        includeCSS(file.path(art_root, "styles.css")),
+        tags$script(HTML(paste(c("(function(){", art_code, "})();"), collapse = "\n")))
+      ),
       includeScript(file.path(shared_root, "shared_toc.js")),
       includeScript(file.path(shared_root, "winter.js")),
       includeScript(file.path(shared_root, "halloween.js")),

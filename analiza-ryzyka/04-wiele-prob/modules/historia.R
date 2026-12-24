@@ -1,5 +1,5 @@
 # Historia na otwarcie wykładu 04: zakłady kawalera de Méré (rozdział 00).
-# Narzędzia: R/risk_story.R.
+# Narzędzia: shared/lc_story.R.
 #
 # Źródło faktów: list Pascala do Fermata z 29 lipca 1654 roku (szanse zakładu
 # o szóstkę w czterech rzutach jak 671 do 625, zakład w 24 rzutach niekorzystny).
@@ -51,7 +51,7 @@ stopifnot(round(1296 * h4_p_one) == 671)
   rs_box(-8,-81,16,43,"#fff0bd"),rs_p("M0-80Q-21-91 4-122Q2-104 11-95Q12-82 0-80Z","#ffae43"),
   rs_p("M0-80Q-7-84 0-102Q11-85 0-80Z","#fffdf3"))
 
-h4_story <- risk_story("Zakłady kawalera de Méré (1654)", list(
+h4_story <- lc_story("Zakłady kawalera de Méré (1654)", list(
   list(name = "Zakład o jedną szóstkę",
     text = "We Francji XVII wieku popularny był zakład: w czterech rzutach kostką wypadnie co najmniej jedna szóstka. Kawaler de Méré, dworzanin i gracz, wiedział, że ten zakład się opłaca. W długiej serii gier wygrywał nieco częściej, niż przegrywał.",
     svg = rs_scene("h4-a", "Paryski salon przy świecach. Dwaj gracze w strojach z epoki siedzą przy stole, na suknie leżą cztery kostki, na jednej wypadła szóstka.",
@@ -72,11 +72,11 @@ h4_story <- risk_story("Zakłady kawalera de Méré (1654)", list(
     svg = rs_scene("h4-b", "Stół do gry widziany z góry. Dwadzieścia cztery pary kostek leżą w trzech rzędach, w jednej parze są dwie szóstki.",
       rs_box(0,0,800,318,"#633232"),rs_box(11,10,778,298,"#1b514d",16),
       rs_box(18,18,764,282,"#27705f",10),
-      rs_series(0:23,function(i) rs_at(85+90*(i%%8),57+66*(i%/%8),
+      data_layer = list(rs_series(0:23,function(i) rs_at(85+90*(i%%8),57+66*(i%/%8),
         rs_box(-40,-25,80,54,if(i==18) "#ffbd60" else "#185950",10),
         rs_at(-18,0,.h4_die(.h4_rolls[2*i+1],i%%7-4,.78)),
         rs_at(18,0,.h4_die(.h4_rolls[2*i+2],5-i%%9,.78)))),
-      rs_card(262,230,282,"Co najmniej raz dwie szóstki","w 24 rzutach parą kostek","plain"),
+      rs_card(262,230,282,"Co najmniej raz dwie szóstki","w 24 rzutach parą kostek","plain")),
       tag="Dwie kostki, 36 wyników")),
   list(name = "List do Fermata",
     text = "Rachunek nie chciał się zgodzić z proporcją i de Méré opowiedział o tym Blaise’owi Pascalowi. 29 lipca 1654 roku Pascal opisał sprawę w liście do Pierre’a de Fermata. Ich korespondencję uważa się za początek rachunku prawdopodobieństwa.",

@@ -41,6 +41,7 @@ source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
 # MODUŁY
 # ============================================================================
 
+source(file.path(shared_root, "lc_story.R"), local = TRUE)
 source(file.path(app_dir, "modules", "helpers.R"), local = TRUE)
 source(file.path(app_dir, "modules", "panels.R"), local = TRUE)
 source(file.path(app_dir, "modules", "pingwiny.R"), local = TRUE)

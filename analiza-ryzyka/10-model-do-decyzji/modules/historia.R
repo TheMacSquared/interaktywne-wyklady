@@ -1,5 +1,5 @@
 # Historia na otwarcie wykładu 10: decyzja o starcie Challengera (rozdział 00).
-# Narzędzia: R/risk_story.R.
+# Narzędzia: shared/lc_story.R.
 #
 # Źródła faktów: Report of the Presidential Commission on the Space Shuttle
 # Challenger Accident (1986), rozdz. V i VI (zalecenie 53°F, zmiana stanowiska,
@@ -56,7 +56,7 @@ stopifnot(length(h10_temp_f) == 23L, all(h10_damage[h10_temp_f < 65]), sum(h10_d
   rs_p("M4 28L-9-7L-18-28Q-18-38-11-34L1-16L-3-34Q-1-42 5-35L20-10L27 19Z","#f7b77f"),
   rs_l("M44 21Q76 40 56 85T96 116","#101e31",4))
 
-h10_story <- risk_story("Decyzja o starcie promu Challenger (1986)", list(
+h10_story <- lc_story("Decyzja o starcie promu Challenger (1986)", list(
   list(name = "Mroźna noc",
     text = "27 stycznia 1986 roku prom Challenger czekał na start zaplanowany na następny ranek. Prognoza zapowiadała mróz, a na wieży tworzyły się sople. Gumowe pierścienie uszczelniające rakiety boczne nigdy nie były używane w takim zimnie.",
     svg = rs_scene("h10-a", "Prom na wyrzutni w mroźną noc, na wieży wiszą sople. W zbliżeniu złącze rakiety bocznej z dwoma pierścieniami uszczelniającymi.",

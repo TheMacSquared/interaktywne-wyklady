@@ -49,6 +49,7 @@ source(file.path(shared_root, "palette.R"),        local = TRUE)
 source(file.path(shared_root, "theme_upwr.R"),     local = TRUE)
 source(file.path(shared_root, "shared.R"),         local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
+source(file.path(shared_root, "lc_story.R"), local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 source(file.path(shared_root, "lc_sf_ggplot.R"),    local = TRUE)
 
@@ -58,6 +59,7 @@ source(file.path(app_dir, "modules", "helpers.R"),            local = TRUE)
 # Diagramy schemat / katalog / mapa / braki
 source(file.path(app_dir, "modules", "diagramy.R"),           local = TRUE)
 source(file.path(app_dir, "modules", "figures.R"),            local = TRUE)
+source(file.path(app_dir, "modules", "historia.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch0_wprowadzenie.R"),   local = TRUE)
 source(file.path(app_dir, "modules", "ch1_katalog.R"),        local = TRUE)
 source(file.path(app_dir, "modules", "ch2_szkoly.R"),         local = TRUE)
@@ -88,6 +90,7 @@ ui <- lecture_page(
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer        = jakosc_drawer,
   header_extras = tagList(
+    includeScript(file.path(project_root, "R", "story_art.js")),
     prototype_assets("09", shared_root),
     # Ryciny liczone w przeglądarce: silnik lcSF na ECharts i ryciny wykładu.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),

@@ -6,7 +6,7 @@ function statsPanorama(number, key, chapter) {
     ({'01/1.4':'survey','03/4.10':'bus','04/1.4':'pizza','05/1.1':'phone','10/1.2':'course'})[number+'/'+key];
   if (!topic) return '';
   const row = (n, dx, draw) => Array.from({length:n},(_,i)=>'<g transform="translate('+i*dx+' 0)">'+draw(i)+'</g>').join('');
-  const frame=(alt,svg)=>'<svg class="st-panorama" viewBox="0 0 840 144" role="img" aria-label="'+alt+'" fill="none" stroke="#20394e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+svg+'</svg>';
+  const frame=(alt,svg)=>'<svg class="st-panorama" overflow="hidden" viewBox="0 0 840 144" role="img" aria-label="'+alt+'" fill="none" stroke="#20394e" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">'+(['ice','bus'].includes(topic)?'<g data-art-slot="'+topic+'"><g>'+svg+'</g></g>':'<g data-landscape="vista-'+(number==='10'?'marks':topic)+'">'+svg+'</g>')+'</svg>';
   const outside='<path fill="#c6e4ea" stroke="none" d="M0 0H840V144H0Z"/><circle stroke="none" fill="#ffd584" cx="674" cy="39" r="31"/><path stroke="none" fill="#94b7bc" d="M0 76Q123 12 291 78T623 69Q752 34 840 58V144H0Z"/>';
   const water='<path fill="#38758a" stroke="none" d="M0 98Q157 86 353 99T840 89V144H0Z"/><path stroke="#bce2e2" d="M28 115h74m12 13h63m493-21h118m-54 21h83M333 127h153"/>';
   const desk='<path fill="#eac79a" stroke="none" d="M0 0H840V144H0Z"/><path stroke="#cca476" d="M0 35H840M0 102H840M203 35V102M607 102V144M731 0V35"/>';
@@ -30,129 +30,154 @@ function statsPanorama(number, key, chapter) {
     '<path fill="#fff6da" d="M180 98V60H263V43H586V58H666V98Z"/>'+
     row(4,77,()=>'<path fill="#e2a04b" d="M266 43L260 9H296L302 43Z"/><path fill="#20394e" d="M260 9H296L298 19H262Z"/>')+
     row(25,18,()=>'<path stroke-width="6" d="M201 70h5"/>')+
-    '<path fill="#253b52" d="M98 76Q414 96 746 72L675 122H158Z"/><path d="M161 72V17L291 60M650 67V16L569 54"/>'+water);
+    '<path fill="#253b52" d="M98 76Q414 96 746 72L675 122H158Z"/><path stroke="#ffbf52" d="M125 85Q418 102 717 80"/><path d="M161 72V17L291 60M650 67V16L569 54"/>'+water);
   if (topic==='film') return frame('Taśma filmowa na stole montażowym i klaps.',desk+
     '<path fill="#2b485c" d="M0 35H840V128H0Z"/>'+row(35,25,()=>'<path stroke="#fdf1d9" stroke-width="6" d="M6 44h9M6 119h9"/>')+
-    row(9,100,i=>'<path fill="'+['#89bfc6','#f3d9a1','#7193a5'][i%3]+'" d="M4 54H94V109H4Z"/>')+
+    row(9,100,i=>'<path fill="'+['#89bfc6','#f3d9a1','#7193a5'][i%3]+'" d="M4 54H94V109H4Z"/><circle cx="65" cy="68" r="9" fill="#ffce88" stroke="none"/><path fill="#416578" stroke="none" d="M4 105L38 71L61 94L77 82L94 106Z"/>')+
     '<g transform="translate(326 49) rotate(-5)"><path fill="#23374b" d="M0 0H184V96H0Z"/><path fill="#faf6e9" d="M0 0L180-25L183-6L3 19Z"/><path stroke="#f8efdc" d="M12 43H172M12 64H172M83 43V86"/>'+
     row(5,34,i=>'<path stroke-width="12" d="M'+(15)+' '+(4-4.7*i)+'l11 8"/>')+'</g>');
-  if (topic==='lab') return frame('Statyw z probówkami i mikroskop w laboratorium.',outside+
+  if (topic==='lab') return frame('Statyw z probówkami i mikroskop w laboratorium.','<path fill="#26586a" stroke="none" d="M0 0H840V144H0Z"/><path fill="#9cd0d3" stroke="none" d="M470 0H760V111H470Z"/><path stroke="#e1f4ef" stroke-width="6" d="M615 0V111M470 46H760"/>'+
     '<path fill="#f7fcf6" d="M0 120H840V144H0Z"/>'+row(6,45,i=>'<g transform="translate(144 27)"><rect width="22" height="89" rx="11" fill="#fff"/><path stroke="#ad4354" stroke-width="14" d="M11 45V77"/><rect x="-3" width="28" height="17" rx="3" fill="'+(i%2?'#e4b948':'#936896')+'"/></g>')+
     '<path fill="#54879b" d="M115 60H418V73H115ZM115 110H418V124H115Z"/><g transform="translate(509 3) scale(2.3)">'+engravings.lens+'</g>');
-  if (topic==='school'||topic==='hotel'||topic==='pizza'||topic==='bus') {
-    const city=outside+row(8,111,i=>'<path fill="#819ea9" stroke="none" d="M0 118V'+[60,32,55][i%3]+'H93V118Z"/>')+
-      '<path fill="#648a92" stroke="none" d="M0 111H840V144H0Z"/>';
-    if (topic==='bus') return frame('Autobus miejski dojeżdża do przystanku.',city+
-      '<path fill="#f1b753" d="M220 119V48Q220 29 240 29H563Q590 29 600 57L612 99V119Z"/>'+
-      row(6,45,()=>'<path fill="#e4f7f6" d="M235 43H270V80H235Z"/>')+
-      '<path fill="#35516a" d="M510 42H555V119H510ZM570 44H589L604 85H570Z"/><path d="M532 44V118" stroke="#c6e4ea"/><path fill="#fff4d8" d="M103 32H168V79H103Z"/><path d="M135 79V130"/>'+
-      row(2,197,()=>'<circle cx="277" cy="118" r="15" fill="#21344c"/><circle cx="277" cy="118" r="7" fill="#dbece6"/>'));
-    if (topic==='pizza') return frame('Dwie pizzerie przy tej samej ulicy.',city+row(2,348,i=>'<g transform="translate(91 0)"><path fill="#fff1d2" d="M0 122V40H301V122Z"/><path fill="#67899c" d="M18 72H182V110H18ZM221 70H279V122H221Z"/><path stroke="'+(i?'#28695d':'#ac4837')+'" stroke-width="35" stroke-dasharray="26 15" d="M-4 42H305"/><circle cx="149" cy="36" r="30" fill="#ffcc5e"/><path stroke="#af4436" stroke-width="11" d="M139 23h1m17 9h1m-21 13h1m18 7h1"/></g>'));
-    const school=topic==='school';
-    return frame(school?'Budynek szkoły w kalifornijskim okręgu.':'Hotel i wejście do recepcji.',city+
-      '<path fill="#eabc85" d="M149 124V35H691V124Z"/>'+row(12,44,()=>'<path fill="#e8f7ed" d="M166 47H191V69H166ZM166 82H191V104H166Z"/>')+
-      '<path fill="#f7e6bf" d="M351 124V32L420 5L489 32V124Z"/><path fill="#294461" d="M389 124V74H451V124Z"/><path stroke="#fff4de" d="M420 77V123"/>'+
-      (school?'<circle cx="420" cy="42" r="19" fill="#fff"/><path d="M420 30V42L430 49"/>':'<text x="420" y="52" text-anchor="middle" fill="#20394e" font-size="24" font-weight="700" stroke="none">HOTEL</text>')+
-      row(2,646,()=>'<path stroke-width="7" d="M97 70V131"/><ellipse cx="97" cy="70" rx="34" ry="47" fill="#518771"/>'));
+  if (['school','hotel','pizza','bus'].includes(topic)) {
+    const city=outside+'<g stroke="none">'+row(10,86,i=>`
+      <g transform="translate(0 ${[68,47,59,28][i%4]})">
+        <path fill="${['#79a3ae','#91b4b8','#648f9c'][i%3]}" d="M0 0H82V115H0Z"/>
+        <path stroke="#b6d2d0" stroke-width="9" stroke-dasharray="8 12" d="M9 17H78M9 37H78M9 57H78"/>
+      </g>`)+
+      '<path fill="#44776d" d="M0 107Q30 46 95 85Q150 48 219 112H570Q627 52 684 86Q746 37 840 92V133H0Z"/>'+
+      '<path fill="#d9b685" d="M0 112H840V144H0Z"/><path fill="#476577" d="M0 132H840V144H0Z"/></g>';
+    if (topic==='bus') return frame('Autobus miejski dojeżdża do przystanku.',city+`
+      <g stroke="none">
+        <ellipse cx="357" cy="134" rx="213" ry="6" fill="#263e53"/>
+        <path fill="#294965" d="M578 28H618V65H578ZM596 65H601V132H596Z"/>
+        <rect x="582" y="32" width="32" height="29" rx="2" fill="#fffdf3"/>
+        <rect x="586" y="41" width="24" height="11" rx="2" fill="#274666"/>
+        <path stroke="#bcdae1" stroke-width="4" stroke-dasharray="3 2" d="M588 45H608"/>
+        <circle cx="591" cy="53" r="2" fill="#274666"/><circle cx="606" cy="53" r="2" fill="#274666"/>
+        <path fill="#98cbd2" opacity=".8" d="M641 47H801V119H641Z"/>
+        <path stroke="#214557" stroke-width="5" d="M642 132V46H799V132M720 46V119M665 131V105H777V131"/>
+        <path stroke="#ad4938" stroke-width="8" d="M630 43H812M658 104H784"/>
+        ${lcStory.at(147,8,1,lcStory.bus())}
+      </g>`);
+    if (topic==='pizza') return frame('Dwie pizzerie przy tej samej ulicy.',city+row(2,348,i=>`
+      <g transform="translate(91 0)" stroke="none">
+        <path fill="#ffe5b5" d="M0 124V22H301V124Z"/>
+        <path fill="#214557" d="M14 68H287V118H14Z"/>
+        <path fill="#83b5bc" d="M19 72H116V111H19ZM185 72H282V111H185Z"/>
+        <path fill="#d7ece6" d="M19 72H72L32 111H19ZM185 72H238L198 111H185Z"/>
+        <path fill="#bf7549" d="M126 70H175V124H126Z"/>
+        <path fill="#fdf9dd" d="M0 35H301L315 67H-14Z"/>
+        <path stroke="${i?'#286b61':'#ad4536'}" stroke-linecap="butt" stroke-width="32" stroke-dasharray="22 22" d="M-14 51H315"/>
+        <circle cx="150" cy="33" r="30" fill="#a65034"/><circle cx="150" cy="33" r="25" fill="#ffce65"/>
+        ${row(3,12,j=>'<circle cx="138" cy="'+[37,22,42][j]+'" r="6" fill="#b44735"/>')}
+      </g>`));
+    if(topic==='hotel') return frame('Hotel i wejście do recepcji.',`
+      <path fill="#203653" stroke="none" d="M0 0H840V144H0Z"/>
+      <circle cx="731" cy="34" r="23" fill="#fff0b6"/>
+      <path fill="#355977" stroke="none" d="M0 57H89V34H147V107H667V74H755V48H840V144H0Z"/>
+      <g stroke="none">
+        <path fill="#b55b40" d="M175 130V0H665V130Z"/>
+        ${row(10,48,i=>'<path fill="'+(i%3?'#ffc974':'#293e52')+'" d="M190 11H217V33H190ZM190 47H217V69H190ZM190 84H217V114H190Z"/>')}
+        <path fill="#f6ce8e" d="M321 128V0H519V128Z"/>
+        <path fill="#18354b" d="M341 11H499V51H341ZM361 70H479V136H361Z"/>
+        <text x="420" y="39" text-anchor="middle" fill="#ffdb8d" font-size="24" font-weight="700" letter-spacing="5">HOTEL</text>
+        <path fill="#8f3735" d="M320 58H520L545 78H295Z"/>
+        <path stroke="#eba35b" stroke-width="6" d="M300 78H540M322 78V130M518 78V130M420 80V127"/>
+        <path fill="#647584" d="M0 126H840V144H0Z"/><path fill="#c4513c" d="M364 126H476L510 144H330Z"/>
+      </g>`);
+    return frame('Budynek szkoły w kalifornijskim okręgu.',outside+`
+      <g stroke="none">
+        <path fill="#61967f" d="M0 104Q145 43 257 104T648 92T840 84V144H0Z"/>
+        <path fill="#d38964" d="M149 124V35H691V124Z"/>
+        <path fill="#914637" d="M135 40L161 22H679L705 40Z"/>
+        ${row(12,44,()=>'<path fill="#324f66" d="M166 50H191V73H166ZM166 87H191V110H166Z"/><path stroke="#ffe0a6" d="M166 59H191M166 96H191"/>')}
+        <path fill="#f7e6bf" d="M351 124V38L420 5L489 38V124Z"/>
+        <path fill="#294461" d="M389 124V74H451V124Z"/><path stroke="#fff4de" d="M420 77V123"/>
+        <path fill="#eed4a7" d="M381 124H461L511 144H331Z"/>
+        <circle cx="420" cy="42" r="19" fill="#fff"/><path stroke="#142842" stroke-width="3" d="M420 30V42L430 49"/>
+        ${row(2,646,()=>'<path stroke="#6b4d40" stroke-width="8" d="M97 70V131"/><ellipse cx="97" cy="70" rx="34" ry="47" fill="#28665e"/><ellipse cx="84" cy="62" rx="23" ry="33" fill="#49927b"/>')}
+      </g>`);
   }
   if (topic==='phone') return frame('Test na biurku, obok telefon i plecak.',desk+
     '<g transform="translate(250 7) rotate(7)"><path fill="#fffaf1" d="M0 0H159V164H0Z"/>'+row(4,32,()=>'<path stroke="#7899a6" stroke-width="4" d="M14 30h18M14 57h18M14 84h18"/>')+'</g><g transform="translate(443 10) scale(2.2)">'+motifs.phone+'</g><rect x="603" y="18" width="136" height="148" rx="34" fill="#357780"/><rect x="616" y="77" width="110" height="76" rx="14" fill="#255665"/><path d="M627 92H714" stroke="#eac789"/>');
   if (topic==='friends') return frame('Osiem osób z grona znajomych studenta.',outside+
-    row(8,92,i=>'<g transform="translate(98 '+(65+i%3*8)+')"><path fill="'+['#455471','#ecad54','#477e7c'][i%3]+'" d="M-44 80Q-44 25 0 25T44 80V98H-44Z"/><circle r="27" fill="'+['#f5c087','#bf855d','#edac79'][i%3]+'"/><path fill="#263951" d="M-26 0Q-34-38 0-33Q30-31 27 0L16-15Q0-8-20-13Z"/><path d="M-10 0v2M10 0v2M-5 12q5 4 10 0"/></g>'));
-  return frame(topic==='course'?'Formularz kursu na ekranie komputera.':'Arkusze ankiety i ołówek na biurku.',desk+
-    (topic==='course'?'<rect x="232" y="9" width="376" height="126" rx="10" fill="#314e65"/><path fill="#f7f5e6" d="M244 20H596V122H244Z"/><path fill="#95b5bd" d="M216 131H624L656 144H184Z"/>':
-    '<path fill="#efeee0" d="M210 37L504-8L530 144H229Z"/><path fill="#fffdf2" d="M276 6H584V144H276Z"/>')+
-    row(3,77,()=>'<path fill="#92bec0" d="M316 41H332V57H316ZM316 80H332V96H316Z"/><path d="M340 49H378M340 88H378"/>')+
-    '<g transform="translate(638 26) rotate(32)"><path fill="#ffb64d" d="M0 0H16V95L8 114L0 95Z"/><path d="M0 93H16M0 14H16"/></g>');
+    '<path fill="#417572" stroke="none" d="M0 84Q70 46 175 78T414 73T695 70T840 76V144H0Z"/>'+
+    '<path fill="#bd744e" stroke="none" d="M252 90V35H367L420 4L475 35H588V90Z"/>'+
+    row(10,32,()=>'<path fill="#263e53" stroke="#ffedc8" d="M267 45H283V80H267Z"/>')+
+    row(8,101,i=>lcStory.profile(65, [94,108,88,102,93,106,88,105][i],i%2?-.88:.88,{
+      coat:['#344e75','#b74e39','#3c7976','#dd9139'][i%4],shade:['#243756','#773136','#25505b','#a55b34'][i%4],
+      hair:['#452832','#743a2a','#152942'][i%3],bun:[1,4,7].includes(i),glasses:i===2||i===5,
+      skin:i%3===0?'#d99263':'#f7b77f',mood:['speaking','smile','listening','speaking','pleased','smile','calm','listening'][i]})));
+  const computer = topic==='course';
+  const columns=number==='10';
+  const sheet=columns?
+    '<path fill="#387a78" d="M280 23H560V42H280Z"/>'+row(4,70,()=>'<path stroke="#97b1bc" stroke-width="5" stroke-dasharray="38 18" d="M288 54H344M288 71H344M288 88H344"/>'):
+    row(3,76,()=>'<path fill="#91c6c8" d="M313 40H329V56H313ZM313 77H329V93H313Z"/><path stroke="#345475" stroke-width="4" d="M340 48H373M340 85H368"/>')+
+    '<path stroke="#aa3b36" stroke-width="4" d="M312 45L320 53L337 32M465 82L472 89L488 68"/>';
+  return frame(columns?'Podgląd tabeli z wynikami ocen kursów.':computer?'Formularz kursu na ekranie komputera.':'Arkusze ankiety i ołówek na biurku.',
+    desk+'<g stroke="none">'+
+    (computer?'<rect x="232" y="7" width="376" height="119" rx="10" fill="#19384e"/><path fill="#f7f5e6" d="M244 17H596V114H244Z"/><path fill="#8aaeba" d="M232 126H608L645 141H195Z"/>':
+      '<path fill="#efeee0" d="M210 37L504-8L530 144H229Z"/><path fill="#fffdf2" d="M276 6H584V144H276Z"/><path fill="#386e78" d="M313 16H462V23H313Z"/>')+
+    sheet+'<circle cx="131" cy="77" r="53" fill="#b9784b"/><circle cx="120" cy="68" r="49" fill="#fff9e6"/><path stroke="#fff9e6" stroke-width="11" d="M161 57Q200 67 161 82"/><circle cx="120" cy="68" r="38" fill="#603737"/>'+
+    '<g transform="translate(709 11) rotate(32)"><path fill="#ffbc46" d="M0 0H16V95L8 114L0 95Z"/><path fill="#142842" d="M5 107H11L8 114Z"/><path fill="#bd4938" d="M0 0H16V15H0Z"/></g></g>');
 }
 
-// Londyn. Rysunki są oddzielone od symulowanej mapy trafień.
-const flyingBomb = `<path fill="#81928b" d="M7 25L3 10H9L19 24L48 25Q56 25 61 30Q56 34 46 34H18L3 30Z"/>
-  <path fill="#d2c49f" d="M13 24V17H28V25M3 13H34V20H3Z"/>
-  <path fill="#667d7e" d="M24 29H37L30 46H17Z"/>`;
+// Ten sam profil V-1 co we wprowadzeniu. Miniatura przy tytule i scena
+// korzystają z jednej sylwetki. Mapa pozostaje osobną, aktywną ryciną.
+const flyingBomb = `<g transform="translate(34 33) scale(.205)" stroke="none">
+  <path fill="#81978c" d="M-12-9L23-69H56L30-8ZM-118-2L-101-28H-85L-96-1Z"/>
+  <path fill="#405655" d="M-116 0L-121-38H-99L-81 0ZM-44-13L-40-32H-18L-12-13Z"/>
+  <path fill="#d4dfd6" d="M-121-4L-24-14Q31-18 83-15Q115-13 134-4L138 0L134 5Q112 17 70 17H6L-121 5Z"/>
+  <path fill="#435952" d="M-121-4L-24-14Q31-18 83-15Q119-13 136-3L130 3L92 1L70 5L39 0L-13 4L-121 1Z"/>
+  <path fill="#748778" d="M-119 0H-96L-114 23H-131ZM-19-3L30-2L-15 64H-51Z"/>
+  <path fill="#344852" d="M-150-47H-86L-58-53H-12V-26H-58L-86-32H-150Z"/>
+  <path fill="#a2b3aa" d="M-150-47H-86L-58-53H-12V-41H-60L-86-39H-150Z"/>
+  <ellipse cx="-12" cy="-39" rx="5" ry="13" fill="#102335" stroke="#bfd0c5" stroke-width="2"/>
+</g>`;
 engravings.v1 = flyingBomb;
 
 function londonScenes() {
-  const repeat = (n,dx,shape)=>Array.from({length:n},(_,i)=>
-    `<g transform="translate(${i*dx} 0)">${shape}</g>`).join('');
-  const frame = (step,alt,art)=>`<svg class="st-london st-london-${step}" viewBox="0 0 330 340"
-    role="img" aria-label="${alt}" fill="none" stroke="#233847" stroke-width="2.6"
-    stroke-linejoin="round" stroke-linecap="round">${art}</svg>`;
-  const skyline = `
-    <path fill="#aec5c4" stroke="none" d="M0 0H330V196H0Z"/>
-    <circle cx="246" cy="61" r="36" stroke="none" fill="#ffdfa1"/>
-    <path fill="#e1dcca" stroke="none" d="M0 56Q24 29 60 49Q88 40 104 56ZM172 80Q201 55 219 71Q238 65 255 80Z"/>
-    <path fill="#7b8888" opacity=".8" stroke="none" d="M256 140Q238 117 258 104Q246 82 275 77Q270 53 302 52Q304 31 330 34V84Q316 97 296 95Q302 112 277 116L271 140Z"/>
-    <path fill="#708993" stroke="none" d="M0 121L40 102L68 120H120L144 105L163 120V92H170V120H192V111H210V120L240 104L276 123V99H285V120L315 106L330 118V156H0Z"/>
-    <g transform="translate(95 0)" stroke-width="2">
-      <path d="M0 76V51M-4 55H4"/>
-      <path fill="#e9d8b8" d="M-5 75V62H5V75M-24 140V100H24V140Z"/>
-      <path fill="#476371" d="M-27 102Q-24 79 -7 73H7Q24 79 27 102Z"/>
-      <path d="M-9 101Q-8 80 0 73Q8 80 9 101M-29 104H29M-26 123H26"/>
-      ${repeat(6,8,'<path d="M-20 109V119"/>')}
+  const frame=(step,alt,art)=>`<svg class="st-london st-london-${step}" overflow="hidden" viewBox="0 0 330 340" role="img" aria-label="${alt}" fill="none">${art}</svg>`;
+  const skyline=`<path fill="#142842" d="M0 0H330V226H0Z"/>
+    <path fill="#345978" d="M0 75Q78 38 187 74T330 59V218H0Z"/>
+    <circle cx="280" cy="50" r="22" fill="#fff1bc"/>
+    <path fill="#fff1bc" opacity=".23" d="M8 177L151 0H214ZM299 180L66 0H147Z"/>
+    <path fill="#142842" d="M0 150V114L31 99L55 120V100H66Q67 78 84 74V64H91V74Q108 78 109 100H122V131L162 102L189 132H272V96H289V119H330V178H0Z"/>
+    <path stroke="#142842" stroke-width="2" d="M87 68V53M82 58H92"/>
+    <path stroke="#597890" stroke-width="4" stroke-dasharray="4 4" d="M66 107H110"/>
+    <path fill="#3c7285" d="M0 154H330V228H0Z"/>
+    <path stroke="#94bfcd" stroke-width="3" d="M15 169H81M217 181H277M61 194H99M279 202H329M13 186H33"/>
+    <path fill="#223952" d="M0 212L52 183L108 212L158 195L191 206L265 186L330 210V340H0Z"/>`;
+  return frame(1,'Londyn, lato 1944. Nad Tamizą przelatuje V-1. Mieszkaniec wskazuje mapę i mówi „Oni celują w naszą dzielnicę!”',skyline+`
+    <g transform="translate(41 -14) rotate(6) scale(2.55)">
+      <path fill="#ffb05b" d="M4 23L-12 24L4 27Z"/>${flyingBomb}
     </g>
-    <path fill="#425d69" d="M0 145H330V170H0Z"/>
-    <path fill="#89a8aa" stroke="none" d="M0 154H330V205H0Z"/>
-    <path stroke="#f8dca8" d="M103 163H145M127 171H160M194 161H217M16 161H70"/>
-    <g transform="translate(0 18)" stroke-width="1.7">
-      ${repeat(8,44,'<path fill="#af7051" d="M0 164H44V202H0Z"/><path fill="#334d5b" d="M0 164L11 149H35L44 164Z"/><path fill="#88604e" d="M28 153V139H35V156Z"/><path stroke="#ffdb91" stroke-width="5" d="M9 172V178M21 172V178M33 172V178"/>')}
+    <text x="12" y="21" font-size="12" fill="#fff9e6" font-weight="700">LONDYN · LATO 1944</text>
+    ${lcStory.profile(54,270,.98,{bun:true,hair:'#894234',coat:'#c4573a',shade:'#802f37',mood:'worried'})}
+    ${lcStory.profile(173,249,1.04,{coat:'#527693',mood:'speaking'})}
+    <path fill="#f7b77f" d="M260 264L279 244L311 230Q321 232 314 238L292 251Q304 256 289 268L270 277Z"/>
+    <path fill="#fff9e6" d="M247 262L267 250L282 272L262 289Z"/>
+    <path fill="#3d6182" d="M121 293Q141 260 164 290L180 309L252 255L275 283L204 350H146Z"/>
+    <path fill="#fff9e8" d="M140 107H311Q320 107 320 116V157Q320 164 310 164H241L221 182L224 164H140Q132 164 132 155V116Q132 107 140 107Z"/>
+    <text x="226" y="130" text-anchor="middle" fill="#142842" font-size="16" font-weight="700">Oni celują w naszą<tspan x="226" dy="21">dzielnicę!</tspan></text>`)+
+  frame(2,'Analityk przy biurku dzieli mapę Londynu na kwadraty za pomocą linijki.',`
+    <path fill="#295363" d="M0 0H330V340H0Z"/>
+    <g transform="translate(151 0) scale(.54 .74)">${skyline}</g>
+    <path stroke="#c48b57" stroke-width="9" d="M146 0V168H330M241 0V168M150 80H330"/>
+    <path fill="#9c573a" d="M0 213H330V340H0Z"/>
+    <g transform="rotate(13 87 148)">${lcStory.profile(87,148,1.42,{coat:'#386d72',hair:'#48323a',glasses:true,mood:'reading'})}</g>
+    <g transform="matrix(1 .05 -.68 .85 185 214)">
+      <path fill="#fff3cd" d="M-10-10H180V126H-10Z"/>
+      <path stroke="#75aabb" stroke-width="11" d="M0 50Q28 9 69 44T151 52"/>
+      ${Array.from({length:10},(_,i)=>`<path stroke="#aa9577" d="M${i*16} 0V96M0 ${i*10}H144"/>`).join('')}
+      <path fill="#ffbb52" d="M-8 71H159V87H-8Z"/><path stroke="#804428" stroke-width="6" stroke-dasharray="2 6" d="M0 74H155"/>
     </g>
-    <g transform="translate(178 9) rotate(9) scale(1.43)" stroke-width="1.7">
-      <path stroke="#f5e9d0" d="M-44 14H4M-35 18H0"/>${flyingBomb}
-    </g>
-    <text x="15" y="24" fill="#233847" stroke="none" font-size="13" font-weight="700" letter-spacing="1.3">LONDYN · LATO 1944</text>`;
-  const face = `<path fill="#ecb27f" d="M-20 39V19Q-34 7 -26 -18Q-21 -31 2 -27Q23 -24 22 -6L31 7L23 9Q24 29 7 26V43Z"/>
-    <path fill="#453e39" d="M-20 19Q-45 -8 -24 -28Q-4 -46 20 -29Q33 -23 20 -16L-3 -18L-8 1Q-22 -13 -18 6Z"/>
-    <circle cx="14" cy="-2" r="2.6" fill="#233847" stroke="none"/><path d="M8 -10L17 -8M14 17L22 15"/>`;
-  return frame(1,'Londyn, lato 1944. Nad Tamizą przelatuje V-1. Mieszkaniec wskazuje mapę i mówi „Oni celują w naszą dzielnicę!”', skyline + `
-    <path fill="#435969" d="M0 212H330V340H0Z"/>
-    <g transform="translate(53 249) scale(.93)">
-      ${face}
-      <path fill="#b76346" d="M-63 106L-55 63Q-54 42 -20 32L9 36Q39 42 46 107Z"/>
-      <path fill="#eabf72" d="M-26 26L14 34L22 57L-32 40Z"/>
-      <path fill="#98503e" d="M-28 -7Q-44 -41 -4 -43Q28 -46 25 -22L-7 -26Z"/>
-      <path d="M-21 62Q-4 55 8 103"/>
-    </g>
-    <g transform="translate(148 232)">${face}
-      <path fill="#496d6d" d="M-54 110L-50 67Q-49 42 -19 32L11 38L34 50L83 38L91 61L42 85L48 110Z"/>
-      <path fill="#fff1d2" d="M-17 31L10 38L24 87Z"/>
-      <path d="M-23 32L-27 51L-10 55L-17 63L24 87M-30 70L-19 109"/>
-      <path fill="#ecb27f" d="M123 25L139 16L169 7Q178 7 174 13L153 22Q165 24 154 36L141 38L130 45Z"/>
-      <path fill="#496d6d" d="M-19 70Q-5 56 18 67L67 72L122 21L137 44L85 101Q80 108 62 108L-2 101"/>
-      <path fill="#34495a" d="M-33 -12Q-40 -35 -10 -40Q12 -44 24 -28L36 -19H-7Z"/>
-    </g>
-    <path fill="#fff9e8" d="M112 105H306Q319 105 319 119V158Q319 171 306 171H213L183 197L190 171H112Q99 171 99 158V119Q99 105 112 105Z"/>
-    <text x="209" y="132" text-anchor="middle" fill="#233847" stroke="none" font-size="17" font-weight="700">Oni celują w naszą<tspan x="209" dy="22">dzielnicę!</tspan></text>`) +
-  frame(2,'Analityk przy biurku dzieli mapę Londynu na kwadraty za pomocą linijki.', `
-    <path fill="#d8c8a9" stroke="none" d="M0 0H330V340H0Z"/>
-    <g transform="translate(153 7) scale(.51 .73)">${skyline.slice(0,skyline.indexOf('<g transform="translate(178'))}</g>
-    <path stroke="#55483d" stroke-width="7" d="M152 4H325V168H152ZM238 5V167M153 85H325M142 170H330"/>
-    <path fill="#8f674c" d="M0 34H108V156H0Z"/>
-    ${repeat(5,20,'<path fill="#547779" d="M4 50H19V108H4Z"/><path stroke="#f6db95" d="M7 59H16M7 96H16"/>')}
-    <path d="M0 110H108"/>
-    <path fill="#aa7752" d="M0 210H330V340H0Z"/>
-    <g transform="translate(114 116) rotate(25) scale(1.38)">${face}
-      <circle cx="16" cy="0" r="9"/><path d="M7 -2L-10 -4"/>
-    </g>
-    <path fill="#45646a" d="M0 321V194Q7 148 76 139L114 174L149 231L59 286Z"/>
-    <path fill="#ffefd0" d="M75 132L118 170L109 198L61 148Z"/>
-    <path fill="#fff0cb" d="M53 322L161 221L329 235V326Z"/>
-    <g transform="matrix(1 .05 -.83 .8 171 232)" stroke-width="1">
-      <path stroke="#84adb4" stroke-width="8" d="M0 50Q28 9 69 44T151 52"/>
-      ${repeat(10,16,'<path d="M0 0V96"/>')}
-      <path d="M0 0H144M0 16H144M0 32H144M0 48H144M0 64H144M0 80H144M0 96H144"/>
-    </g>
-    <g transform="translate(101 268) rotate(4)">
-      <path fill="#e8b05d" d="M0 0H177V16H0Z"/>
-      ${repeat(21,8,'<path d="M8 1V6" stroke-width="1.6"/>')}
-    </g>
-    <path fill="#ecb27f" d="M132 274L156 260Q166 259 187 270L201 282Q201 290 189 286L172 281L150 295Z"/>
-    <path fill="#557b7b" d="M16 192Q46 162 65 205L89 246L141 266L152 296L78 293Q54 291 45 271L19 230"/>
-    <path fill="#ecb27f" d="M135 203L170 211L199 200L220 213L224 234L210 243L200 224L178 241L145 236Z"/>
-    <path fill="#f3bf60" d="M191 171L197 169L224 253L224 263L218 254Z"/>
-    <path fill="#ecb27f" d="M188 224Q211 208 217 217L223 231Q220 239 212 228L202 236"/>
-    <path fill="#45646a" d="M110 174L154 202L160 237L135 246L119 224"/>
-  `);
+    <path stroke="#f8b545" stroke-width="8" d="M216 181L232 253"/>
+    <path fill="#142842" d="M228 253L234 264L236 252Z"/>
+    <path fill="#f7b77f" d="M179 236L199 214Q208 206 222 208Q236 207 227 217L215 219L228 224Q234 236 210 244L193 251Z"/>
+    <path fill="#fff9e6" d="M160 246L181 224L206 250L189 269Z"/>
+    <path fill="#4a8181" d="M10 217Q28 177 63 210L92 258L174 231L196 265L98 313Q23 345 10 217Z"/>`);
 }
 
 // Dwa kadry korzystają z jednego sterowania i istniejących opisów kroków.
@@ -196,30 +221,18 @@ function courtScenes(panel) {
       <path fill="#c59365" d="M-8 47H60V55H-8Z"/></g>`).join('')}
     <path fill="#54777e" d="M199 181V72Q199 52 217 52H267Q285 52 285 72V181Z"/>`;
   function portrait(judge) {
-    const hair=judge?'#879293':'#5d3830', skin=judge?'#edb282':'#cc885d';
-    return `<g transform="${judge?'translate(121 64)':'translate(218 64) scale(-1 1)'}">
-      ${judge?'':'<path fill="#50332f" d="M-17 -17Q-50 -19 -44 19L-54 57Q-31 70 -12 43Z"/>'}
-      <path fill="${judge?'#30394b':'#327b7b'}" d="M-63 116L-55 65Q-52 46 -20 38H13Q45 44 51 77L60 116Z"/>
-      <path fill="${skin}" d="M-16 17V42L5 61L16 43V16Z"/>
-      <path fill="#fff5df" d="M-20 35L5 56L17 36L26 45L9 99L-30 45Z"/>
-      ${judge?`<path fill="#815080" d="M-22 48L4 57L23 47L30 110H-23Z"/>
-        <path stroke="#ebbe63" stroke-width="5" d="M-35 45Q-25 79 4 88Q29 80 35 51"/>
-        <circle cx="4" cy="89" r="9" fill="#ebbe63"/>`:
-        '<path d="M-26 44L-2 65L5 56L15 65L24 45M5 56V109"/>'}
-      <g class="court-head">
-        <path fill="${skin}" d="M-22 -15Q-11 -37 20 -24L27 -11L28 0L37 11L28 13Q28 33 14 33L-7 29L-22 14Z"/>
-        <path fill="${hair}" d="${judge?'M-19 20Q-41 0 -29 -22Q-24 -35 2 -35Q23 -34 26 -20L-2 -18L-9 4L-17 -2Z':'M-20 23Q-42 2 -31 -20Q-26 -37 -1 -37Q26 -37 31 -12Q6 -12 -3 -20L-10 5L-18 2Z'}"/>
-        <path fill="${skin}" d="M-10 5Q-21 -7 -19 6Q-18 14 -11 14"/>
-        <circle cx="16" cy="2" r="2.8" fill="#20394e" stroke="none"/>
-        <path d="M9 -7L20 -6M15 22L26 21"/>
-        ${judge?'<circle cx="17" cy="3" r="10"/><path d="M7 1L-10 -3M27 1H30"/>':'<circle cx="-14" cy="16" r="4" fill="#f7cf71"/>'}
-      </g>
-    </g>`;
+    const options=judge ?
+      {coat:'#30394b',hair:'#a7a6a0',glasses:true,mood:['calm','reading','speaking','listening']} :
+      {coat:'#327b7b',shade:'#235263',skin:'#cc885d',hair:'#5d3830',bun:true,mood:['listening','reading','speaking','calm']};
+    return lcStory.profile(judge?115:223,104,judge?1.06:-1.06,options)+
+      (judge?`<path fill="#815080" stroke="none" d="M100 133L114 126L131 134L135 167H93Z"/>
+        <path stroke="#ebbe63" stroke-width="5" d="M82 115Q116 183 149 115"/>
+        <circle cx="115" cy="150" r="9" stroke="none" fill="#ebbe63"/>`:'');
   }
   const bench = `
     <path fill="#a56542" d="M-2 166H332V230H-2Z"/>
     <path fill="#e1a962" d="M-2 183H332V193H-2Z"/>
-    <path fill="#30394b" d="M72 124Q57 131 60 167Q61 179 78 179H128V155H91L94 141"/>
+    <path stroke="none" fill="#30394b" d="M72 124Q57 131 60 167Q61 179 78 179H128V155H91L94 141"/>
     <path fill="#edb282" d="M127 157L151 151Q166 152 165 166L152 175H127Z"/>
     <g class="court-files">
       <path fill="#e8b764" d="M165 175L148 118L193 114L204 121L267 111L252 175Z"/>
@@ -234,7 +247,7 @@ function courtScenes(panel) {
     <path fill="#935b41" d="M-2 200H332V230H-2Z"/>
     <path fill="#e1e9de" d="M105 187L120 170H218L235 187Z"/>
     <path stroke="#709097" stroke-dasharray="6 4" d="M125 177H211M120 182H221"/>
-    <path fill="#327b7b" d="M265 125Q285 144 274 171Q270 180 253 180H210V157H243L242 139"/>
+    <path stroke="none" fill="#327b7b" d="M265 125Q285 144 274 171Q270 180 253 180H210V157H243L242 139"/>
     <path fill="#cc885d" d="M210 159L187 161L173 174Q169 184 184 181L192 177H210Z"/>
     <path fill="#385367" d="M23 97H143L154 170H35Z"/>
     <path fill="#7fa3a9" d="M77 170H101L110 186H60Z"/>
@@ -258,7 +271,7 @@ function courtScenes(panel) {
       const copy=cell.cloneNode(true); copy.classList.remove('p5t-c'); speech.append(copy);
     });
     frame.append(speech);
-    frame.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 330 230" aria-hidden="true" fill="none" stroke="#20394e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    frame.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 330 230" aria-hidden="true" fill="none" stroke="#20394e" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
       ${i?lab:courtroom}${portrait(!i)}${i?desk:bench}</svg>`);
     root.append(frame);
   });

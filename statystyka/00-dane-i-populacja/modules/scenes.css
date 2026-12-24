@@ -18,9 +18,9 @@
 .lc-sc-param-t { font: 700 14px var(--upwr-mono); fill: var(--upwr-ink); }
 
 /* herbata */
-.lc-sc-cup { fill: var(--upwr-surface); stroke: var(--upwr-ink-soft); stroke-width: 1.8; }
-.lc-sc-cup-handle { stroke: var(--upwr-ink-soft); stroke-width: 1.8; }
-.lc-sc-saucer { fill: var(--upwr-surface-sunken); stroke: var(--upwr-ink-subtle); stroke-width: 1.2; }
+.lc-sc-cup { fill: #fffdf3; stroke: #876341; stroke-width: 1.1; }
+.lc-sc-cup-handle { stroke: #876341; stroke-width: 2; }
+.lc-sc-saucer { fill: #fffdf3; stroke: #b38755; stroke-width: 1.2; }
 .lc-sc-tea { fill: #b07a45; }
 .lc-sc-steam { stroke: var(--upwr-ink-subtle); stroke-width: 1.6; stroke-linecap: round; opacity: .6; }
 .lc-sc-mark { font: 700 20px var(--upwr-sans); }

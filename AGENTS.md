@@ -162,6 +162,18 @@ Pattern `strong("Label: treść")` rozbij na `strong("Label:"), " treść"`.
 
 ## Styl wizualizacji
 
+### Wzornik ilustracji
+
+Przy tworzeniu każdej nowej wizualizacji zawsze korzystaj ze [wzornika ilustracji](dist/wzornik.html). Jeśli pliku brakuje lub zmieniły się źródła ilustracji, zbuduj go z katalogu głównego repozytorium poleceniem `Rscript makiety/wzornik/build.R`.
+
+1. Przed rozpoczęciem pracy obejrzyj we wzorniku podobne elementy i gotowe sceny. Dla postaci dobierz skalę sylwetki, proporcje popiersia i mimikę odpowiednią do sytuacji.
+2. Korzystaj z funkcji R i JavaScript wskazanych na kartach wzornika. Gdy brakuje elementu, narysuj go w tej samej palecie i stylistyce. Wzorcami kompozycji są Apollo 1 i pożar magazynu z analizy ryzyka 09 oraz pingwiny na lodzie ze statystyki.
+3. Porównaj gotową wizualizację w wykładzie ze wzornikiem. Sprawdź proporcje postaci względem otoczenia, czytelność i kolejność odsłaniania informacji.
+
+[Dokumentacja wzornika](shared/README.md#wzornik-ilustracji) opisuje jego budowanie i dodawanie przykładów.
+
+### Wykresy
+
 ```r
 lc_apply_ggplot_defaults()
 

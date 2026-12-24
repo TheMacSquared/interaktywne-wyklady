@@ -11,8 +11,10 @@ Jeden system layoutu, stylów i bibliotek dla kursów `statystyka/` i
 | `theme_upwr.R` | motyw ggplot2 |
 | `shared.R` | kroje wykresów, generatory danych |
 | `lecture_layout.R` | `lecture_page()` i komponenty `lc_*` |
+| `lc_story.R`, `lc_story.js` | wprowadzenie do wykładu: historia w kadrach `lc_story()`, plan wykładu `lc_map_table()` i elementy rysunków `rs_*` |
 | `lc_draft.R` | szkice rozdziałów `lc_draft_chapters()`: sytuacja, formalizm i planowany obraz, zanim powstanie treść |
 | `lc_sketch.R` | szkice poglądowe widgetów `sk()`: statyczny SVG w planie wykładu, zanim powstanie rycina |
+| `lc_proto.js`, `lc_proto.css` | prototypy widgetów: rysunek SVG jako funkcja stanu, przeciąganie, klikanie, wpisywanie, kroki, obrót w przestrzeni; zastępują szkic `sk()` o tym samym tytule, z widoczną etykietą „Prototyp” (`lc_proto_assets()` w `lc_draft.R`) |
 | `lc_stat_figures.R`, `lc_stat_figures.js` | ryciny liczone w przeglądarce (`window.lcSF`) |
 | `lc_charts.js` | wspólna obsługa wykresów ECharts (`window.lcCharts`) |
 | `lc_dist.js` | rozkłady i losowanie (`window.lcDist`) |
@@ -220,3 +222,20 @@ pudełku `is-wrapped` (opisy bez strzałek, jak przy zawiniętym rzędzie opisó
 
 Włączone w analizie ryzyka (`risk_formula()`), w statystyce domyślnie
 wyłączone. Testy: `statystyka/tests/testthat/test-formula-chunks.R`.
+
+## Wzornik ilustracji
+
+[Otwórz lokalny wzornik](../dist/wzornik.html) lub zbuduj go z katalogu głównego repozytorium poleceniem `Rscript makiety/wzornik/build.R`. Wymaga pakietu `jsonlite`. Plik HTML działa offline. Po zmianie rysunków uruchom polecenie ponownie.
+
+Wybierz kategorię lub wyszukaj element po nazwie. Karta pokazuje źródło, przykład użycia i rysunek do pobrania jako SVG. Przy pracy nad wykładem korzystaj z funkcji źródłowej, żeby zachować wspólny wygląd. Zasady kompozycji opisuje [kontrakt wizualny](DESIGN_CONTRACT.md#ilustracje-i-prototypy-punktów-stop).
+
+Przykłady R dodawaj w [build.R](../makiety/wzornik/build.R), a przykłady JavaScript w [catalogue.js](../makiety/wzornik/catalogue.js). Szablon strony jest w [index.html](../makiety/wzornik/index.html). Wzornik korzysta z istniejących ilustracji obu kursów i nie wymaga przebudowy wykładów.
+
+### Style grafiki w wykładach
+
+Dostępne warianty to A (oryginał), B (Retro Scientific), E (Pixel Art), F (Izometryczne RPG) i G (JRPG 16-bit). Wybór działa w obu kursach w tej samej przeglądarce. Parametr adresu `?grafika=F` pozwala otworzyć podgląd bez zmiany zapisanego wyboru.
+
+- Nową ilustrację zacznij od wzornika. Dla wymiennej części kadru użyj `rs_asset("nazwa", ...)` lub `<g data-art-slot="nazwa"><g>…</g></g>` w SVG. Zachowaj punkt zaczepienia. Umieść treść zadania, kontrolki i odczyty poza tą grupą.
+- Dodaj warianty do `alternate()` w [assets.js](illustrations/assets.js). Biblioteki rysunkowe w tym katalogu zasilają także [galerię stylów](../makiety/style/README.md). [textures.js](illustrations/textures.js) odpowiada za faktury i kontury rekwizytów w tle.
+- Wybór stylu ilustracji nie wpływa na wykresy ani schematy danych. Użyj `rs_diagram()` dla całego schematu lub argumentu `data_layer` w `rs_scene()` dla stałej warstwy danych. Własne SVG z danymi oznacz przez `data-figure-data`. Zmianę stylu sprawdź po wykonaniu kroku i losowania, również w ciemnym trybie. Test bibliotek uruchom poleceniem `node --test scripts/illustrations.test.js`.
+- Pełny kadr oznacz przez `data-landscape` na grupie ilustracji. W [frames.js](illustrations/frames.js) zaprojektuj dla niego cztery kompozycje. Z oryginału pobierz treść etykiet. Warstwę danych pozostaw wspólną dla wszystkich stylów. Rozmieszczenie postaci, scenografię i perspektywę dobieraj do konkretnej historii i stylu. Po zbudowaniu obu kursów uruchom `python3 makiety/style/frames.py` i porównaj kadry w `dist/kadry.html`.

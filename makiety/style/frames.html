@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kadry wykładów · Pracownia ilustracji</title>
+<style>
+:root{--upwr-ink:#142842;--upwr-ink-soft:#385678;--upwr-accent:#991338;--upwr-accent-tint:#faebef;color:#142842;background:#f4f6f7;font:16px system-ui}
+body{max-width:1640px;margin:auto;padding:2vw 3vw}header,nav,h2{display:flex;align-items:center;gap:12px;justify-content:space-between}
+h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;margin:0}a{color:#991338;font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+nav{flex-wrap:wrap;margin:20px auto 12px;border-top:1px solid #becdd6;padding-top:18px}
+select,button{font:inherit;font-weight:650;color:inherit;background:white;border:1px solid #b2c5d0;border-radius:6px;padding:8px;min-height:44px}
+button{cursor:pointer;width:46px;font-size:20px}button:hover{background:#142842;color:white}
+select{min-width:150px;flex:1;width:100%;text-overflow:ellipsis}input{accent-color:#991338}#caption{margin:0 0 16px;line-height:1.45;max-width:95ch}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{border:1px solid #d6e0e5;border-radius:9px;overflow:hidden;background:white}article svg{display:block;width:100%;height:auto}h2{font-size:17px;margin:10px 14px}h2 a{font-size:14px}#original{max-width:820px;margin:0 auto 18px}
+@media(max-width:850px){main{grid-template-columns:1fr}nav{gap:6px}label{width:100%}header a{font-size:14px}}
+</style>
+<body><header><h1>Kadry wykładów</h1><a href="style.html">Wzornik stylów ↗</a></header>
+<nav aria-label="Wybór kadru"><button aria-label="Poprzedni kadr">←</button><select aria-label="Kadr"></select><button aria-label="Następny kadr">→</button><output></output><label><input type="checkbox"> Pokaż oryginał</label></nav>
+<p aria-live="polite" id="caption"></p><svg id="bank" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<div id="original" hidden></div><main></main>

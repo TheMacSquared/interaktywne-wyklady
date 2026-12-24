@@ -2,32 +2,6 @@
 # CHAPTER 0: MAPA WYKŁADU — wstęp dla czytelnika
 # ============================================================================
 
-.regression_topics <- data.frame(
-  order = 1:11,
-  topic = c(
-    "Po co model regresji?",
-    "Regresja liniowa w praktyce",
-    "Jak czytać output",
-    "Reszty, R² i RMSE",
-    "Założenia i granice predykcji",
-    "Regresja wieloraka",
-    "Predyktory jakościowe",
-    "Pominięta zmienna i paradoks Simpsona",
-    "Interakcje",
-    "Porównywanie modeli",
-    "Regresja logistyczna"
-  ),
-  chapter = c(
-    "01", "01", "01", "02", "02", "03",
-    "03B", "03B", "03B", "04", "05"
-  ),
-  level = c(
-    "rdzeń", "rdzeń", "rdzeń", "rdzeń", "pogłębienie", "rdzeń",
-    "pogłębienie", "pogłębienie", "pogłębienie", "rdzeń", "rdzeń"
-  ),
-  stringsAsFactors = FALSE
-)
-
 ch0_map_ui <- list(
   id = "ch-map",
   num = "00",
@@ -44,46 +18,58 @@ ch0_map_ui <- list(
       )
     ),
 
-    lc_h2("mapa-zaczep", "Skąd przychodzimy"),
+    lc_p("Zaczniemy od badania, od którego regresja wzięła swoją nazwę. Dotyczyło
+      ono pytania, które zadaje sobie wielu rodziców: jak wysokie będzie dziecko?"),
 
-    lc_p("W wykładzie 02 ", gloss("korelacja"), " opisywała siłę i kierunek
-      liniowego związku dwóch zmiennych jedną liczbą r. Ta liczba nie mówi
-      jednak, o ile średnio wzrośnie wynik ucznia, gdy dochód okręgu wzrośnie
-      o tysiąc dolarów, ani jakiego wyniku spodziewać się w okręgu, którego nie
-      było w danych. Na oba pytania odpowiada ", gloss("regresja liniowa"), ":
-      prosta dopasowana do danych ma nachylenie w jednostkach zmiennych
-      i nadaje się do przewidywania."),
+    h_galton,
 
-    lc_p("Z wykładu 06 przychodzą założenia. Normalność, równe wariancje
-      i ", gloss("niezależność obserwacji"), " wracają tu w nowej roli: w regresji sprawdza się
-      je na resztach, czyli odległościach punktów od dopasowanej prostej.
-      Rozdział 02 pokazuje, jak czytać reszty i co oznacza, gdy założenia nie są
-      spełnione."),
+    lc_p("Podobne pytanie zadamy o szkoły w Kalifornii. Znamy średni dochód
+      mieszkańców okręgu i wyniki testów uczniów. O ile wyższego wyniku
+      spodziewamy się tam, gdzie dochód jest wyższy o tysiąc dolarów? Jeśli
+      punkty na wykresie układają się wzdłuż prostej, wystarczy jedna liczba:
+      jej nachylenie. Jeśli wynik zależy też od innych cech okręgu, ta liczba
+      miesza kilka wpływów naraz i trzeba je rozdzielić."),
 
-    lc_h2("mapa-czytanie", "Jak czytać ten wykład"),
+    lc_h2("mapa-tematy", "Plan wykładu"),
 
-    lc_p("Rozdziały oznaczone w tabeli jako rdzeń tworzą jedną historię: od prostej
-      z jednym predyktorem, przez ocenę dopasowania i model z wieloma
-      predyktorami, po porównywanie modeli i ",
-      gloss("regresja logistyczna", "regresję logistyczną"), " dla wyników
-      binarnych. Pogłębienia rozwijają wybrane wątki: granice przewidywania,
-      ", gloss("zmienna jakościowa", "zmienne jakościowe"), " jako predyktory,
-      pominięte zmienne i interakcje. Przy pierwszym czytaniu można je pominąć
-      bez utraty głównego wątku, a wrócić do nich przy własnym projekcie
-      z wykładu 10."),
+    lc_p("Rozdziały idą od prostej z jedną zmienną do modeli z wieloma. Rozdział
+      oznaczony jako pogłębienie można przy pierwszym czytaniu pominąć bez
+      utraty głównego wątku i wrócić do niego przy własnym projekcie."),
 
-    lc_h2("mapa-tematy", "Mapa tematów"),
-
-    lc_table(.regression_topics[, c("order", "topic", "chapter", "level")],
-      cols = list(
-        lc_col("order", "Nr", "row"),
-        lc_col("topic", "Temat", "text"),
-        lc_col("chapter", "Rozdział", "text"),
-        lc_col("level", "Poziom", "text")
-      ),
-      narrow = "cards",
-      prose = TRUE
+    lc_map_table(
+      questions = c(
+        "O ile zmienia się jedna cecha, gdy zmienia się druga?",
+        "Jak bardzo myli się model?",
+        "Co, jeśli wynik zależy od kilku cech naraz?",
+        "Co, jeśli w różnych grupach zależność wygląda inaczej? (pogłębienie)",
+        "Który z kilku modeli wybrać?",
+        "Co, jeśli wynik to tylko „tak” albo „nie”?"),
+      chapters = c(
+        "Regresja liniowa prosta",
+        "Reszty, R² i RMSE",
+        "Regresja wieloraka i współliniowość",
+        "Zmienna wskaźnikowa i interakcja",
+        "Porównanie modeli i przeuczenie",
+        "Regresja logistyczna i iloraz szans"),
+      tools = c(
+        "nachylenie prostej, przewidywanie",
+        "reszty, R², typowa pomyłka modelu",
+        "współczynniki przy stałych pozostałych zmiennych",
+        "predyktor jakościowy, interakcja",
+        "zbiór uczący i testowy",
+        "krzywa logistyczna, iloraz szans"),
+      caption = "Sześć pytań o przewidywanie"
     ),
+
+    lc_h2("mapa-zaczep", "Co już umiemy"),
+
+    lc_p("Ze „Związków dwóch zmiennych” wraca ", gloss("korelacja"), ", która jedną
+      liczbą opisuje siłę i kierunek liniowego związku. Nie mówi jednak, o ile
+      średnio wzrośnie wynik ucznia, gdy dochód okręgu wzrośnie o tysiąc
+      dolarów. Na to odpowiada ", gloss("regresja liniowa"), ". Z „Założeń
+      testów” wracają normalność, równe wariancje i ", gloss("niezależność obserwacji"), ".
+      W regresji sprawdza się je na resztach, czyli odległościach punktów od
+      dopasowanej prostej."),
 
     lc_h2("mapa-przypadki", "Dwa zbiory danych"),
 

@@ -75,19 +75,15 @@
     // --- scena: zegar, droga, przystanek, student, autobus ------------------
     function drawBus(g, x, line) {
       var q = svg("g", { transform: "translate(" + x + ",0)" }, g);
-      svg("rect", { x: -124, y: 118, width: 124, height: 50, rx: 9, class: "lc-sc-bus " + lineCls(line) }, q);
-      [-114, -88, -62, -36].forEach(function (wx) {
-        svg("rect", { x: wx, y: 126, width: 20, height: 16, rx: 2, class: "lc-sc-bus-win" }, q);
-      });
-      svg("rect", { x: -12, y: 126, width: 10, height: 26, rx: 2, class: "lc-sc-bus-win" }, q);
-      svg("text", { x: -62, y: 162, "text-anchor": "middle", class: "lc-sc-bus-t" }, q, "linia " + lineName(line));
-      svg("circle", { cx: -98, cy: 170, r: 9, class: "lc-sc-wheel" }, q);
-      svg("circle", { cx: -26, cy: 170, r: 9, class: "lc-sc-wheel" }, q);
+      var stripe = lineCls(line) === "is-a" ? "var(--upwr-cat-niebo)" : "var(--upwr-cat-bursztyn)";
+      lcStory.paint(q, lcStory.at(-200, 117, .5, lcStory.bus(stripe)));
+      svg("rect", { x: -35, y: 125, width: 28, height: 11, rx: 2, fill: "#142842" }, q);
+      svg("text", { x: -21, y: 134, "text-anchor": "middle", class: "lc-sc-bus-t" }, q, lineName(line));
     }
 
     function drawStage(g, step, anim) {
       var line = st.line, w = anim ? anim.w : st.last;
-      lcStory.street(g);
+      lcStory.street(g, w && (!anim || anim.u >= 1) && w.x > LIM);
       // zegar
       svg("rect", { x: 24, y: 16, width: 176, height: 74, rx: 8, class: "lc-sc-clock" }, g);
       svg("text", { x: 112, y: 36, "text-anchor": "middle", class: "lc-sc-sub" }, g,
@@ -98,14 +94,14 @@
       svg("rect", { x: 0, y: 180, width: W, height: 26, class: "lc-sc-road" }, g);
       svg("line", { x1: 0, x2: W, y1: 193, y2: 193, class: "lc-sc-road-mark" }, g);
       // przystanek
-      svg("line", { x1: 470, x2: 470, y1: 74, y2: 180, class: "lc-sc-pole" }, g);
-      svg("rect", { x: 452, y: 60, width: 36, height: 30, rx: 4, class: "lc-sc-stop " + lineCls(line) }, g);
-      svg("text", { x: 470, y: 82, "text-anchor": "middle", class: "lc-sc-stop-t" }, g, lineName(line));
+      svg("line", { x1: 470, x2: 470, y1: 128, y2: 177, class: "lc-sc-pole" }, g);
+      svg("rect", { x: 460, y: 116, width: 20, height: 18, rx: 2, class: "lc-sc-stop " + lineCls(line) }, g);
+      svg("text", { x: 470, y: 130, "text-anchor": "middle", class: "lc-sc-stop-t" }, g, lineName(line));
       // dymek tylko przy spóźnieniu ponad zapas
       if (w && (!anim || anim.u >= 1) && w.x > LIM) {
-        svg("rect", { x: 488, y: 18, width: 146, height: 34, rx: 9, class: "lc-sc-bubble" }, g);
-        svg("path", { d: "M 528 52 L 536 64 L 544 52 Z", class: "lc-sc-bubble" }, g);
-        svg("text", { x: 561, y: 40, "text-anchor": "middle", class: "lc-sc-bubble-t is-late" }, g, "Nie zdążę!");
+        svg("rect", { x: 467, y: 65, width: 146, height: 34, rx: 9, class: "lc-sc-bubble" }, g);
+        svg("path", { d: "M 515 99 L 520 117 L 533 99 Z", class: "lc-sc-bubble" }, g);
+        svg("text", { x: 540, y: 87, "text-anchor": "middle", class: "lc-sc-bubble-t is-late" }, g, "Nie zdążę!");
       }
       // autobus
       if (w) {

@@ -47,6 +47,7 @@ source(file.path(shared_root, "palette.R"),        local = TRUE)
 source(file.path(shared_root, "theme_upwr.R"),     local = TRUE)
 source(file.path(shared_root, "shared.R"),         local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
+source(file.path(shared_root, "lc_story.R"), local = TRUE)
 
 # Globalne defaulty ggplot2 — motyw upwr + IBM Plex Sans + kolory geom-ów
 lc_apply_ggplot_defaults()
@@ -62,6 +63,8 @@ source(file.path(app_dir, "modules", "ci_explorers.R"), local = TRUE)
 source(file.path(app_dir, "modules", "visual_scenes.R"), local = TRUE)
 source(file.path(app_dir, "modules", "cases_common.R"), local = TRUE)
 source(file.path(app_dir, "modules", "panels.R"), local = TRUE)  # panele do zatrzymania (rozdz. 01, 02, 05)
+source(file.path(app_dir, "modules", "historia.R"), local = TRUE)
+source(file.path(app_dir, "modules", "ch0_wprowadzenie.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch1_estymacja.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch2_idea.R"),      local = TRUE)
 source(file.path(app_dir, "modules", "ch3_srednia.R"),   local = TRUE)
@@ -73,7 +76,7 @@ source(file.path(app_dir, "modules", "pojecia.R"),       local = TRUE)
 # UI
 # ============================================================================
 
-.chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui)
+.chapters <- list(ch0_ui, ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui)
 
 source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
 
@@ -87,6 +90,7 @@ ui <- lecture_page(
   drawer        = przedzialy_drawer,
   # Sceny SVG z grupką spod sali (scenes.js): rozdz. 1–3
   header_extras = tagList(
+    includeScript(file.path(project_root, "R", "story_art.js")),
     prototype_assets("04", shared_root),
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
     includeScript(file.path(app_dir, "modules", "scenes.js")),

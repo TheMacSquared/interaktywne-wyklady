@@ -48,7 +48,7 @@ source(file.path(shared_root, "shared.R"),         local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
 source(file.path(project_root, "R", "bananpol.R"),       local = TRUE)
 source(file.path(project_root, "R", "risk_block.R"),     local = TRUE)
-source(file.path(project_root, "R", "risk_story.R"), local = TRUE)
+source(file.path(shared_root, "lc_story.R"), local = TRUE)
 
 lc_apply_ggplot_defaults()
 

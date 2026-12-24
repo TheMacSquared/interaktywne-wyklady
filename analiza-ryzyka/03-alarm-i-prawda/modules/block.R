@@ -322,7 +322,7 @@ alarm_sciaga_widget <- tagList(
 )
 
 # Mapa wykładu: pytania kierownika o czujnik i rozdziały, które na nie odpowiadają.
-alarm_map_table <- risk_map_table(
+alarm_map_table <- lc_map_table(
   questions = c(
     "Czy czujnik jest zepsuty, skoro wykrywa 95% awarii, a wyjazdy bywają puste?",
     "Co dokładnie mówią liczby z karty katalogowej?",

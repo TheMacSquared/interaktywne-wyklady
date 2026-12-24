@@ -56,7 +56,7 @@ dozd_sciaga_widget <- tagList(
 )
 
 # Mapa wykładu: pytania o audyt palet i rozdziały, które na nie odpowiadają.
-dozd_map_table <- risk_map_table(
+dozd_map_table <- lc_map_table(
   questions = c(
     "Co jest losowe: liczba wad czy liczba kontroli?",
     "Ile kontroli do pierwszej wady?",

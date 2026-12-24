@@ -104,12 +104,11 @@ TOC wykrywa tylko sekcje tworzone przez `lc_h2()` albo zgodne z atrybutem `data-
 ## Wprowadzenie do wykładu
 
 Każdy wykład otwierają kolejno: historia, pytanie z Bananpolu, mapa wykładu
-i „Co już umiemy”. W 01–05 i 08–10 jest to osobny rozdział 00 „Wprowadzenie”
-(`first_num = 0L` w bloku, więc numery dalszych rozdziałów się nie zmieniają);
-w 06 i 07 tę rolę pełni rozdział 01.
+i „Co już umiemy”. We wszystkich wykładach jest to osobny rozdział 00
+„Wprowadzenie” (`first_num = 0L` w bloku); pierwszy rozdział z treścią ma numer 01.
 
-- **Historia:** prawdziwe zdarzenie w czterech kadrach, `risk_story()`
-  z `R/risk_story.R`; rysunki i źródła faktów w `modules/historia.R`. Wyjątki:
+- **Historia:** prawdziwe zdarzenie w czterech kadrach, `lc_story()`
+  z `shared/lc_story.R`; rysunki i źródła faktów w `modules/historia.R`. Wyjątki:
   02 (gra Monty Halla), 03 (scena Serpuchów), 08 (P28) i 09 (P27) mają własne
   panele. Kadr ma jedną myśl, a pojęcia wykładu nie padają przed historią.
 - **Poziom rysunków:** wzorem jest pożar Apollo 1 (P27) i pożar magazynu (P1)
@@ -119,7 +118,7 @@ w 06 i 07 tę rolę pełni rozdział 01.
   Kadr z danymi to czysty schemat (`rs_diagram()`) z ikonami i liczbami.
   Przedmiot wygląda tak samo we wszystkich kadrach.
 - **Pytanie z Bananpolu:** jeden akapit z rozwidleniem „jeśli…, to…”.
-- **Mapa wykładu:** `risk_map_table()`: pytanie, rozdział, narzędzie. Nazwy
+- **Mapa wykładu:** `lc_map_table()`: pytanie, rozdział, narzędzie. Nazwy
   rozdziałów są takie same jak `title`; po zmianie tytułu popraw mapę.
 - **Co już umiemy:** co wraca z wcześniejszych wykładów i co jest nowe.
 

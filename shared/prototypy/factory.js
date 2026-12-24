@@ -3,13 +3,13 @@ function riskFactory() {
   const repeat = (n, dx, draw) => Array.from({length:n}, (_,i) =>
     '<g transform="translate('+i*dx+' 0)">'+draw(i)+'</g>').join('');
   const framed = (label, body) => '<svg role="img" aria-label="'+label+'" viewBox="0 0 900 180" style="display:block;width:100%;margin:0 auto 1em" stroke="#243d50" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none">'+body+'</svg>';
-  const room = '<path fill="#dcebe6" stroke="none" d="M0 0H900V180H0Z"/>'+
+  const room = '<g data-art-slot="factory"><g><path fill="#dcebe6" stroke="none" d="M0 0H900V180H0Z"/>'+
     repeat(10,95,()=>'<path stroke="#b7cfc9" d="M40 0V180"/>')+
     '<path fill="#93b9bd" stroke="none" d="M0 116H900V180H0Z"/>'+
-    repeat(3,315,()=>'<path fill="#fffdf1" stroke="#aec9c7" d="M47 0H219L212 10H54Z"/>');
+    repeat(3,315,()=>'<path fill="#fffdf1" stroke="#aec9c7" d="M47 0H219L212 10H54Z"/>')+'</g></g>';
   // Portret z profilu. Kierunek spojrzenia wyznacza oś sceny.
   function worker(x,y,scale,coat,cap,skin="#edb178") {
-    return '<g transform="translate('+x+' '+y+') scale('+scale+' '+Math.abs(scale)+')">'+
+    return '<g data-art-slot="worker" data-coat="'+coat+'" data-person="'+(cap==='#ffbd51'?2:1)+'" transform="translate('+x+' '+y+') scale('+scale+' '+Math.abs(scale)+')"><g>'+
       '<path fill="'+coat+'" d="M-50 150L-43 92Q-40 70-12 64H6Q35 72 43 150Z"/>'+
       '<path fill="'+skin+'" d="M-13 67L-13 43Q-32 31-20 11L16 9Q24 13 24 28L31 38L25 40Q26 57 16 57L7 56V71L1 81Z"/>'+
       '<path fill="#293d4d" d="M-12 51Q-36 37-29 12Q-21-9 10 1Q29 3 26 19Q10 19-1 14L-5 35Q-18 25-12 42Z"/>'+
@@ -17,7 +17,7 @@ function riskFactory() {
       '<path d="M-12-5Q3 1 4 17M12 26L19 25M18 48L24 47"/><circle fill="#243d50" cx="16" cy="31" r="1.5"/>'+
       '<path fill="#fff8dd" d="M-16 60L1 80L-10 88L-25 69ZM1 80L9 64L18 73L11 87Z"/>'+
       '<path d="M2 81L10 146M-33 92Q-19 85-11 104L-3 137"/>'+
-      '<path fill="#fffdf4" d="M13 93H30V106H13Z"/><path d="M18 99H25"/></g>';
+      '<path fill="#fffdf4" d="M13 93H30V106H13Z"/><path d="M18 99H25"/></g></g>';
   }
     const fan = (x, letter) => `<g transform="translate(${x} 84)">
       <rect x="-63" y="-58" width="132" height="123" rx="8" fill="#70949e" stroke="none"/>

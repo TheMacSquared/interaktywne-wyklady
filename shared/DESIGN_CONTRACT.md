@@ -158,6 +158,29 @@ Reguła obowiązuje w obu kursach, w statystyce i w analizie ryzyka.
 - Listy zadań i quizy do list są stronami kursu poza wykładami. Powstają w folderze przedmiotu (`przedmioty/<kurs>/listy/`), a do repozytorium trafiają gotowe pliki w niezmienionej postaci: `<kurs>/cwiczenia/listy-zadan.html` i `<kurs>/cwiczenia/quizy.html` (`scripts/sync_cwiczenia.sh`). Wersja dla prowadzącego zostaje poza repozytorium.
 - Prowadzą do nich zakładki „Listy zadań” i „Quizy do list” przypięte z prawej strony górnego paska (moduły z `kind = "practice"` w `<kurs>/R/course.R`) oraz blok „Ćwiczenia” w spisie wykładów (`scripts/build_index.R`). Wykład nie dodaje własnych odsyłaczy do list ani quizów.
 
+## Wprowadzenie do wykładu
+
+Rozdział 00 „Wprowadzenie” (`modules/ch0_wprowadzenie.R`) otwiera wykłady
+z teorią w obu kursach. Kolejność: historia, pytanie, „Plan wykładu”
+i „Co już umiemy”. W statystyce mają go wykłady 00–07 i 09; w 07 i 09 rozdział 00
+zachowuje swój tytuł. Wykłady projektowe i Case studies otwierają własne sytuacje.
+
+- **Historia:** prawdziwe zdarzenie w czterech kadrach, `lc_story()`
+  z `lc_story.R`; rysunki i źródła faktów w `modules/historia.R`. Kadr ma jedną
+  myśl, a pojęcia wykładu nie padają przed historią.
+- **Rysunki:** kadr zdarzenia to pełna scena (`rs_scene()`): płaskie plamy bez
+  konturów, kilka planów, podpis miejsca, najwyżej jedna karta z faktem. Kadr
+  z danymi to czysty schemat (`rs_diagram()`). Przedmiot wygląda tak samo we
+  wszystkich kadrach. Liczby zmyślone mają podpis „liczby przykładowe”.
+- **Pytanie:** jeden akapit z rozwidleniem „jeśli…, to…”.
+- **Plan wykładu:** `lc_map_table()`: pytanie, rozdział, narzędzie. Nazwy
+  rozdziałów są takie same jak `title`; po zmianie tytułu popraw plan.
+- **Co już umiemy:** co wraca z wcześniejszych wykładów i co jest nowe. Odsyłaj
+  tytułem wykładu, nie numerem.
+
+Historii nie powtarza się w dalszych rozdziałach; można się do niej odwołać.
+Reguły własne analizy ryzyka uzupełnia `analiza-ryzyka/R/DESIGN_CONTRACT.md`.
+
 ## Komponenty Treści
 
 Kanoniczne komponenty:

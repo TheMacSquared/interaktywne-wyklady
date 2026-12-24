@@ -1,4 +1,4 @@
-# Historia na otwarcie wykładu 01: Titanic (rozdział 00). Narzędzia: R/risk_story.R.
+# Historia na otwarcie wykładu 01: Titanic (rozdział 00). Narzędzia: shared/lc_story.R.
 #
 # Źródła faktów: British Wreck Commissioner's Inquiry, „Findings of the Court”
 # (1912); Law Library of Congress, „Failure to Update the Law: A Titanic Mistake”.
@@ -10,7 +10,7 @@
   rs_p("M-17-45L-19-58H3L5-45Z", "#101f32"),
   rs_l("M-19-58H3", "#58718a", 1.6))
 
-.h1_ship <- paste0(
+.h1_ship <- rs_asset("liner",
   rs_l("M-131-28L-140-113L120-119L130-30M-177-34L-139-106L-80-48M72-49L120-113L178-42M-139-106Q-20-87 121-112", "#9eb8c7", .9),
   rs_l("M-131-28L-140-116M130-30L120-121", "#d9a475", 2.5),
   rs_p("M119-95h10l-2 6h-8Z", "#fffdf3"),
@@ -58,7 +58,7 @@
   rs_l("M-149-4Q3 14 150-7", "#365475", 3),
   rs_dots(seq(-110,110,44), 4, 3.5, "#214d5f"))
 
-h1_story <- risk_story("Katastrofa Titanica (1912)", list(
+h1_story <- lc_story("Katastrofa Titanica (1912)", list(
   list(name = "Ostrzeżenia o lodzie",
     text = "14 kwietnia 1912 roku Titanic płynął nocą przez północny Atlantyk. Radio przekazywało ostrzeżenia o lodzie na trasie, ale statek nie zwolnił: płynął około 22 węzłów. Lód był groźny, lecz sam w sobie nikomu jeszcze nie zaszkodził.",
     svg = rs_scene("h1-a", "Oświetlony parowiec płynie gwiaździstą nocą. Radiotelegraf odebrał ostrzeżenie o lodzie. Przed dziobem, daleko na horyzoncie, stoi góra lodowa.",

@@ -46,11 +46,13 @@ source(file.path(shared_root, "palette.R"),        local = TRUE)
 source(file.path(shared_root, "theme_upwr.R"),     local = TRUE)
 source(file.path(shared_root, "shared.R"),         local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
+source(file.path(shared_root, "lc_story.R"), local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 lc_apply_ggplot_defaults()
 
 source(file.path(app_dir, "modules", "helpers.R"),         local = TRUE)
 source(file.path(app_dir, "modules", "figures.R"),         local = TRUE)
+source(file.path(app_dir, "modules", "historia.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch0_mapa.R"),        local = TRUE)
 source(file.path(app_dir, "modules", "ch1_liniowa.R"),     local = TRUE)
 source(file.path(app_dir, "modules", "ch2_jakosc.R"),      local = TRUE)
@@ -80,6 +82,7 @@ ui <- lecture_page(
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer        = regr_drawer,
   header_extras = tagList(
+    includeScript(file.path(project_root, "R", "story_art.js")),
     prototype_assets("07", shared_root),
     # Ryciny liczone w przeglądarce: silnik lcSF na ECharts, rozkłady, testy i ryciny wykładu.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),

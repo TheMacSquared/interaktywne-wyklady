@@ -27,9 +27,9 @@ prog_map_table <- lc_table(
   narrow = "cards", prose = TRUE
 )
 
-prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
+prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", chapters = list(
   list(
-    id = "raport", title = "Ryzyko przekroczenia progu",
+    id = "wprowadzenie", title = "Wprowadzenie",
     lead = "Każda poprawka raportu zależy od tego, czy przekroczenia biorą się ze średniej, czy z rozrzutu.",
     intro = "Zapas nad średnią albo nad dotychczasowym rekordem wygląda bezpiecznie. Zaczniemy od miejsca, w którym takie rozumowanie zawiodło.",
     body = list(
@@ -53,8 +53,8 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
   ),
   list(
     id = "glosowanie", title = "Zmienność a próg",
-    # Poprawka raportu z rozdziału 1 (przyjęta 17.11.2026)
-    widget = z6p_21_fix(2),
+    # Poprawka raportu z wprowadzenia (przyjęta 17.11.2026)
+    widget = z6p_21_fix(1),
     lead = "Średnia w normie, a próg przekroczony. Bez informacji o zmienności średnia nie odpowiada na pytanie o przekroczenie.",
     intro = c(
       "Pierwsza poprawka: wiersz 2, poziom ryzyka. Raport ocenia łożysko po samej średniej — 82°C przy progu 85°C, trzy stopnie zapasu, więc „w normie”.",
@@ -77,7 +77,7 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
             )),
           c(
             "Odpowiedź „tak” zakłada, że wszystkie pomiary leżą blisko średniej. Odpowiedź „50%” myli średnią z progiem: połowa wyników leży powyżej średniej, a nie powyżej dowolnego progu. Poprawna odpowiedź jest mniej efektowna, ale uczciwa: z samych dwóch liczb, 82 i 85, nie da się wyznaczyć ryzyka. Brakuje trzeciej — miary rozrzutu, czyli odchylenia standardowego σ.",
-            "Ile zmienia ta trzecia liczba? Poniższy przykład wyprzedza rachunek, który wyprowadzimy w rozdziale 4; na razie wystarczy zauważyć skalę różnic."
+            "Ile zmienia ta trzecia liczba? Poniższy przykład wyprzedza rachunek, który wyprowadzimy w rozdziale 3; na razie wystarczy zauważyć skalę różnic."
           ),
           # Scena P1 (przyjęta 17.11.2026): po głosowaniu, przed przykładem 6.1
           z6p_get("z6p_1_ui"),
@@ -230,8 +230,8 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
   ),
   list(
     id = "standaryzacja", title = "Standaryzacja i prawdopodobieństwo przekroczenia",
-    # Poprawka raportu z rozdziału 1 (przyjęta 17.11.2026)
-    widget = z6p_21_fix(4),
+    # Poprawka raportu z wprowadzenia (przyjęta 17.11.2026)
+    widget = z6p_21_fix(3),
     lead = "Trzy stopnie zapasu nie chronią łożyska. Prawdopodobieństwo przekroczenia to pole pod krzywą ponad progiem; standaryzacja pozwala je policzyć dla każdego rozkładu normalnego.",
     intro = c(
       "Ten rozdział poprawia dwa wiersze raportu: częstość alarmu („16% pomiarów, więc 16% zmian”) i źródło ryzyka („pojedyncze, przypadkowe gorące odczyty”).",
@@ -352,8 +352,8 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
   ),
   list(
     id = "dzialania", title = "Hierarchia interwencji",
-    # Poprawka raportu z rozdziału 1 (przyjęta 17.11.2026)
-    widget = z6p_21_fix(5),
+    # Poprawka raportu z wprowadzenia (przyjęta 17.11.2026)
+    widget = z6p_21_fix(4),
     lead = "Schłodzić, uspokoić albo przesunąć próg. Chłodzenie przesuwa średnią, stabilizacja zwęża rozkład, zmiana progu przesuwa granicę.",
     intro = c(
       "Wiersz 6 raportu proponuje podnieść próg do 87°C, bo wtedy przekroczeń będzie mniej. Ten rozdział porównuje to z chłodzeniem i stabilizacją i pokazuje, czym te działania naprawdę się różnią.",
@@ -439,13 +439,13 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
   ),
   list(
     id = "obciazenie", title = "Model obciążenie–wytrzymałość",
-    # Poprawka raportu z rozdziału 1 (przyjęta 17.11.2026)
+    # Poprawka raportu z wprowadzenia (przyjęta 17.11.2026)
     widget = z6p_21_lina,
     lead = "Nie tylko ciężar się zmienia. Awaria zachodzi wtedy, gdy obciążenie L przekracza wytrzymałość S.",
     intro = c(
-      "Raport z rozdziału 1 dotyczy łożyska, ale ten sam dział napisał drugi, o linie dźwigu w magazynie. Stoi niżej i, jak tamten, brzmi pewnie: „ryzyko 50%, zerwie się albo się nie zerwie”. Na końcu rozdziału poprawimy go na tym samym szablonie."
+      "Raport z wprowadzenia dotyczy łożyska, ale ten sam dział napisał drugi, o linie dźwigu w magazynie. Stoi niżej i, jak tamten, brzmi pewnie: „ryzyko 50%, zerwie się albo się nie zerwie”. Na końcu rozdziału poprawimy go na tym samym szablonie."
     ),
-    # Raport o linie w wersji złej (jak P21 w rozdziale 1); poprawka w polu widget
+    # Raport o linie w wersji złej (jak P21 w rozdziale 00); poprawka w polu widget
     body = list(z6p_get("z6p_21_lina_ui"),
       "W konstrukcjach i instalacjach granica bezpieczeństwa rzadko jest stałą: wytrzymałość liny zmienia się z partią i zużyciem, a obciążenie z ładunkiem i pogodą. Pytanie o awarię staje się pytaniem o wyścig dwóch zmiennych losowych.",
       "Najpierw obejrzyj ten wyścig na przykładzie liny dźwigu: każde podniesienie to jedna para ładunek–lina, a przekątna dzieli pary na bezpieczne i awarie."),
@@ -536,8 +536,8 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
   ),
   list(
     id = "nienormalny", title = "Ciężki ogon i wykres kwantylowy",
-    # Poprawka raportu z rozdziału 1 (przyjęta 17.11.2026)
-    widget = z6p_21_fix(7),
+    # Poprawka raportu z wprowadzenia (przyjęta 17.11.2026)
+    widget = z6p_21_fix(6),
     lead = "Ta sama średnia, zupełnie inny ogon. Skośność i ciężki ogon mogą silnie zmienić ryzyko progowe mimo podobnej średniej i odchylenia.",
     intro = c(
       "Wiersz 5 raportu brzmi po prostu: „Model standardowy”. Ten rozdział sprawdza, co kryje się za tym słowem.",
@@ -552,7 +552,7 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
           z6p_get("z6p_19b_ui"),
           c(
             "W obu komorach łożysko ma średnio 82°C i odchylenie 3°C, a mimo to w komorze 2 próg 91°C pada kilka razy częściej: około 12 na 1000 pomiarów wobec 1.3 w komorze 1. Różnicę robi kształt. Świeżo nasmarowane łożysko w komorze 2 ma około 77°C i chłodniejsze nie będzie, więc rozkład ma twardą dolną granicę. Każdy dzień bez smarowania dokłada ciepła, a spóźnione smarowanie dokłada go jeszcze więcej, więc prawy ogon jest długi. Rozkład, którego jeden ogon jest wyraźnie dłuższy od drugiego, nazywamy skośnym; tu długi ogon leży po prawej, więc to skośność prawostronna.",
-            "Wszystkie rachunki z rozdziałów 3–6 korzystały z funkcji Φ, czyli zakładały, że kształt rozkładu jest dokładnie normalny. Średnia i odchylenie standardowe nie wyznaczają jednak kształtu. Dwa rozkłady o μ = 82°C i σ = 3°C mogą mieć zupełnie różne ogony, a ryzyko progowe mieszka właśnie w ogonie.",
+            "Wszystkie rachunki z rozdziałów 2–5 korzystały z funkcji Φ, czyli zakładały, że kształt rozkładu jest dokładnie normalny. Średnia i odchylenie standardowe nie wyznaczają jednak kształtu. Dwa rozkłady o μ = 82°C i σ = 3°C mogą mieć zupełnie różne ogony, a ryzyko progowe mieszka właśnie w ogonie.",
             "Galeria poniżej porównuje trzy modele temperatury, wszystkie ze średnią 82°C i odchyleniem 3°C. Symetryczny to N(82, 3), jak w komorze 1. Skośny to przesunięty rozkład gamma, jak w komorze 2: dolna granica tuż po smarowaniu, około 76.8°C, i dłuższy prawy ogon. Trzeci model opisuje inny mechanizm: rzadkie, gwałtowne odchylenia w obie strony, np. przy chwilowych zakłóceniach pomiaru. To przeskalowany rozkład t-Studenta z trzema stopniami swobody: większość pomiarów skupia się ciaśniej wokół 82°C, ale rzadkie skoki są znacznie dalsze niż w modelu normalnym."
           ),
           risk_example("6.10", "Trzy modele, trzy ryzyka",
@@ -621,7 +621,7 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
     id = "komunikat", title = "Komunikat o ryzyku",
     lead = "Komunikat o ryzyku łączy poziom ryzyka i częstość alarmu, źródło ryzyka i postępowanie z ryzykiem — dopiero wtedy kierownik wie, co zrobić.",
     intro = c(
-      "Wszystkie poprawki z rozdziałów 2–7 składamy teraz w jeden raport. Dochodzą dwa wiersze, których wcześniej brakowało: zakres z kryterium decyzji i monitorowanie po wdrożeniu.",
+      "Wszystkie poprawki z rozdziałów 1–6 składamy teraz w jeden raport. Dochodzą dwa wiersze, których wcześniej brakowało: zakres z kryterium decyzji i monitorowanie po wdrożeniu.",
       "Kompletny komunikat o ryzyku mieści się w trzech zdaniach: jaka część wyników przekracza próg i w jakim okresie odniesienia (na pomiar, na zmianę), co jest źródłem ryzyka w ogonie, które postępowanie z ryzykiem — chłodzenie, stabilizacja czy rewizja progu — rekomendujesz i dlaczego. Liczba bez źródła ryzyka nie wskazuje działania; działanie bez liczby nie ma uzasadnienia."
     ),
     sections = list(
@@ -638,7 +638,7 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
             answer = "„Około 16% pomiarów, a w praktyce większość zmian, przekracza próg 85°C. Przyczyną jest średnia zbyt blisko progu przy rozrzucie 3°C. Rekomendujemy poprawę chłodzenia i wyrównanie obciążenia, co może obniżyć częstość przekroczeń do kilku na tysiąc; progu nie podnosimy bez badania materiałowego.”"
           )
           ,
-          # Domknięcie P16A (przyjęte 17.11.2026): raport z rozdziału 1 poprawiony
+          # Domknięcie P16A (przyjęte 17.11.2026): raport z wprowadzenia poprawiony
           z6p_get("z6p_16a_ui"),
           # Widgety P20A–P20C (przyjęte 17.11.2026): samodzielna praca z komunikatem
           z6p_get("z6p_20a_ui"),

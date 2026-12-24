@@ -39,13 +39,9 @@ ch1_ui <- lecture_chapter(
                 z testu, a to najlepiej widać na wykresie."
     ),
 
-    lc_p("Każdy test z wykładu 05 kończył się krótką listą założeń: test t, ANOVA
-      i korelacja Pearsona zakładały rozkład zbliżony do normalnego, test t
-      Studenta i klasyczna ANOVA — także równe wariancje w grupach, a test χ² —
-      niezbyt małe liczebności oczekiwane. Wtedy przyjmowaliśmy je na wiarę.
-      Ten wykład pokazuje, jak je sprawdzić i co zrobić, gdy nie są spełnione.
-      Zaczynamy od normalności, bo to założenie pojawia się najczęściej i jest
-      najczęściej źle rozumiane."),
+    lc_p("Zaczynamy od normalności, bo to założenie pojawia się najczęściej
+      i jest najczęściej źle rozumiane. Rozkład zbliżony do normalnego
+      zakładały test t, ANOVA i korelacja Pearsona."),
 
     lc_h2("ch1-metody", "Które metody wymagają normalności?"),
 

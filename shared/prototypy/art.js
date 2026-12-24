@@ -34,9 +34,9 @@ function illustration(number, key, title, chapter, variant) {
     topics.find(([test])=>test.test(subject))?.[1] || stats[number] || 'lens';
   const a = variant === 'A';
   return '<svg class="st-art" aria-hidden="true" viewBox="0 0 96 64">'+
-    (a ? '<path fill="var(--sea)" opacity=".15" d="M2 44Q4 17 30 13T84 17Q99 26 86 48T26 58Z"/><circle cx="74" cy="18" r="12" fill="var(--sun)"/>' :
+    '<g data-art-slot="badge"><g>'+(a ? '<path fill="var(--sea)" opacity=".15" d="M2 44Q4 17 30 13T84 17Q99 26 86 48T26 58Z"/><circle cx="74" cy="18" r="12" fill="var(--sun)"/>' :
     '<circle cx="48" cy="32" r="31" fill="var(--paper)" stroke="var(--ink)"/><circle cx="48" cy="32" r="27" stroke="var(--ink)" stroke-dasharray="1 3" fill="none"/>')+
-    '<g fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" transform="'+
+    '</g></g><g fill="none" stroke="var(--ink)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" transform="'+
     (a?'translate(16 4)':'translate(26 12) scale(.71)')+'">'+(a ? motifs[name] : engravings[name] || motifs[name])+'</g></svg>';
 }
 

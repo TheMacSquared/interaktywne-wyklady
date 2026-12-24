@@ -80,15 +80,22 @@ pg_station <- function(x, desk, above) {
       <circle cx="66" cy="71" r="25" fill="#fff8e4"/><circle cx="66" cy="71" r="19" fill="#744638"/>
       <g transform="translate(286 242) scale(.86)">',bag,'</g>',
       if(desk) paste0('<g transform="translate(285 113) rotate(9)">',phone,'</g>'))
-    else paste0('<path d="M78 187Q76 105 165 101Q230 99 250 187" fill="#405d7b"/>
-      <rect x="151" y="75" width="31" height="47" rx="12" fill="#c9845c"/>
-      <ellipse cx="166" cy="67" rx="41" ry="45" fill="#ebaf80"/>
-      <path d="M126 79Q95 9 168 12Q217 14 207 64L191 42Q167 61 136 54L129 79" fill="#24374a"/>
-      <path d="M143 73q5 5 10 0M176 73q5 5 10 0M159 93q6 3 12 0" fill="none" stroke="#4d342d" stroke-width="3"/>
+    else paste0(
+      rs_box(16, 0, 348, 132, "#85b8c2"),
+      rs_dots(296, 40, 27, "#ffda8d"),
+      rs_p("M16 91Q78 48 135 86T267 83T364 72V132H16Z", "#548781"),
+      rs_l("M66 0V132M210 0V132M16 55H364", "#fff5db", 6),
+      rs_box(10, 126, 360, 9, "#824832"),
+      '<svg width="380" height="168" overflow="hidden">',
+      rs_at(115, 109, rs_profile("#405d7b", "#253d56", mood = "reading"), sx = 1.18),
+      '</svg>
       <path d="M47 196V295M333 196V295" stroke="#334d63" stroke-width="12"/>
       <path d="M49 154H331L365 204H15Z" fill="#e4b782"/><path d="M15 210H365" stroke="#ad744a" stroke-width="12"/>
       <g transform="translate(169 178) scale(.95 .29)">',paper,'</g>
-      <path d="M102 143L139 168M223 143L197 168" stroke="#ebaf80" stroke-linecap="round" stroke-width="22"/>
+      <path fill="#f7b77f" d="M143 165Q156 148 173 156L185 169L169 178L144 177Z"/>
+      <path fill="#527697" d="M55 150Q63 115 87 130L111 157L144 152L151 177L91 184Q66 182 55 150Z"/>
+      <path stroke="#b54832" stroke-width="6" d="M156 136L180 178"/>
+      <path fill="#f7b77f" d="M153 160Q164 145 171 157L177 164L166 168Z"/>
       <g transform="translate(284 251) scale(.72)">',bag,'</g>',
       if(desk) paste0('<g transform="translate(284 178) scale(1 .52) rotate(15)">',phone,'</g>')),
     '</g>')

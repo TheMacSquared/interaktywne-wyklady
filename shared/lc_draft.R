@@ -54,7 +54,8 @@ lc_draft_widget <- function(kind, title, see = NULL, action = NULL, point, figur
 lc_draft_formal <- function(...) lc_note("Formalizm", ...)
 
 # Napis → akapit, widget → panel z numerem „Ryc. i.k”, reszta bez zmian.
-# Szkic poglądowy (sk(), lc_sketch.R) wybiera tytuł widgetu.
+# Szkic poglądowy (sk(), lc_sketch.R) wybiera tytuł widgetu; w przeglądarce
+# zastępuje go prototyp o tym samym tytule (lc_proto.js, modules/prototypy.js).
 lc_draft_flow <- function(i, flow, sketches = list()) {
   k <- 0
   row <- function(label, text) if (!is.null(text)) lc_status(tags$strong(paste0(label, ":")), " ", text)
@@ -62,13 +63,25 @@ lc_draft_flow <- function(i, flow, sketches = list()) {
     if (is.character(x)) return(lc_p(x))
     if (!inherits(x, "lc_draft_widget")) return(x)
     k <<- k + 1
-    figure_panel(sprintf("Ryc. %d.%d", i, k), title = paste0(x$kind, ": ", x$title),
+    proto <- is.null(x$figure)
+    figure_panel(sprintf("Ryc. %d.%d", i, k),
+      title = tagList(paste0(x$kind, ": ", x$title), if (proto) tags$span(class = "lc-proto-tag", "Prototyp")),
       x$figure,
-      if (is.null(x$figure)) tagList(
-        sketches[[x$title]] %||% lc_empty("Szkic do narysowania"),
+      if (proto) tagList(
+        tags$div(class = "lc-proto", `data-lc-proto` = x$title,
+                 sketches[[x$title]] %||% lc_empty("Szkic do narysowania")),
         row("Widać", x$see), row("Student", x$action)),
       row("Puenta", x$point),
       row("Nowy punkt stop", if (!is.null(x$weight)) paste(c(paste("waga", x$weight), x$moment), collapse = " · ")),
       row("Podobna puenta", x$similar))
   }))
+}
+
+# Skrypty i style prototypów wykładu, do header_extras w lecture_page().
+lc_proto_assets <- function(shared_root, app_dir) {
+  tagList(
+    includeCSS(file.path(shared_root, "lc_proto.css")),
+    includeScript(file.path(shared_root, "lc_proto.js")),
+    includeScript(file.path(app_dir, "modules", "prototypy.js"))
+  )
 }

@@ -1,11 +1,11 @@
 # Historia na otwarcie wykładu 08: lot British Airways 9 (rozdział 00).
-# Narzędzia: R/risk_story.R. Kadry osadza stop_proto_hi.R jako punkt P28.
+# Narzędzia: shared/lc_story.R. Kadry osadza stop_proto_hi.R jako punkt P28.
 #
 # Źródła faktów: „British Airways Flight 009” (Wikipedia); J. Albright,
 # „Case Study: British Airways 9” (code7700.com). Źródła podają ponowny rozruch
 # na wysokości 12 000–13 500 stóp (około 4 km). Noc była bezksiężycowa (nów 21 czerwca).
 
-.h8_fan <- function(on) paste0(
+.h8_fan <- function(on) rs_asset(if (on) "fan" else "stopped",
   rs_dots(0,0,23,"#adcbd8"),rs_dots(0,0,20,"#0e2035"),
   rs_series(0:11,function(i) rs_at(0,0,rotate=i*30,
     rs_p("M-2-2Q-8-12-5-18L1-19Q-3-8 2-3Z",if(on) "#60acb8" else "#435671"))),

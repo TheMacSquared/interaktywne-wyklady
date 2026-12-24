@@ -16,14 +16,11 @@ ch1_ui <- list(
                 prawdopodobieństwa, a częstości z danych są jego przybliżeniem."
     ),
 
-    lc_p("W poprzednim wykładzie opisywaliśmy dane z ankiety: liczyliśmy
-      częstości względne kategorii, rysowaliśmy histogramy, obliczaliśmy ",
-      gloss("średnia", "średnią"), " i ",
-      gloss("odchylenie standardowe"), ". Wszystkie te liczby dotyczą jednej
-      konkretnej ", gloss("próba", "próby"), ". Inna grupa studentów dałaby trochę inne wyniki.
-      W tym rozdziale przechodzimy od opisu danych do modelu, który je
-      wytwarza. Zaczniemy od rzutów kostką, bo tam model znamy z góry
-      i możemy sprawdzić, jak dane się do niego zbliżają."),
+    lc_p("Wyniki ankiety dotyczą jednej konkretnej ", gloss("próba", "próby"), ". Inna grupa studentów dałaby
+      trochę inne częstości, inną ", gloss("średnia", "średnią"), " i inne ",
+      gloss("odchylenie standardowe"), ". W tym rozdziale przechodzimy od opisu
+      danych do modelu, który je wytwarza. Zaczniemy od rzutów kostką, bo tam
+      model znamy z góry i możemy sprawdzić, jak dane się do niego zbliżają."),
 
     # ========================================================================
     # WIDGET 1: Stabilizacja częstości (rzut kostką)

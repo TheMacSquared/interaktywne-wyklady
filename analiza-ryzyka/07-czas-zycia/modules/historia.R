@@ -1,5 +1,5 @@
-# Historia na otwarcie wykładu 07: samoloty Comet (rozdział 01).
-# Narzędzia: R/risk_story.R.
+# Historia na otwarcie wykładu 07: samoloty Comet (rozdział 00).
+# Narzędzia: shared/lc_story.R.
 #
 # Źródła faktów: FAA Lessons Learned, „De Havilland DH-106 Comet 1” (1290, 900,
 # ok. 3060 i 16 000 cykli, wpływ próby nadciśnieniowej); A. Evans (Aerossurance),
@@ -36,7 +36,7 @@ h7_cycles <- c(16000, 3060, 1290, 900)
   rs_dots(seq(-58,5,21),-30,6,"#365475"),
   rs_l("M-14-96V-133M-49-103H16M-78-8V-22H97V-10","#142842",3))
 
-h7_story <- risk_story("Czas życia kadłubów samolotu Comet (1952–1954)", list(
+h7_story <- lc_story("Czas życia kadłubów samolotu Comet (1952–1954)", list(
   list(name = "Pierwszy odrzutowiec pasażerski",
     text = "W 1952 roku brytyjski Comet zaczął latać jako pierwszy odrzutowy samolot pasażerski. Leciał wysoko, więc przed każdym lotem kabinę napompowywano, a po locie ciśnienie spadało. Dla kadłuba jeden lot to jeden cykl rozciągania i odprężania.",
     svg = rs_scene("h7-a", "Comet leci wysoko nad chmurami i wybrzeżem. W zbliżeniu przekrój kadłuba, który rozpiera ciśnienie w kabinie.",
