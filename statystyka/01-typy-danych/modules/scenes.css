@@ -25,8 +25,8 @@
 .lc-sc-stop { stroke: var(--upwr-ink-soft); stroke-width: 1.2; }
 .lc-sc-stop.is-a, .lc-sc-token.is-a { fill: var(--upwr-cat-niebo); }
 .lc-sc-stop.is-b, .lc-sc-token.is-b { fill: var(--upwr-cat-bursztyn); }
-.lc-sc-stop-t { font: 700 18px var(--upwr-mono); fill: var(--upwr-surface); }
-.lc-sc-bus-t { font: 700 9px var(--upwr-mono); fill: #fff9e6; }
+.lc-sc-stop-t { font: 700 13px var(--upwr-mono); fill: var(--upwr-surface); }
+.lc-sc-bus-t { font: 700 10px var(--upwr-mono); fill: #ffce63; }
 
 /* histogramy spóźnień */
 .lc-sc-row-t { font: 700 20px var(--upwr-mono); }

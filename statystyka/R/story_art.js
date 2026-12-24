@@ -91,8 +91,8 @@ window.lcStory = (() => {
     town(g);
     paint(g,box(495,77,126,93,'rgba(232,249,245,.74)')+path('M484 77L496 65H622L632 77Z',ink)+
       line('M495 77V170M621 77V170M566 147V168M611 147V168M557 77V135',ink,4)+box(561,136,54,11,'#b7794b')+
-      path('M498 83H551L498 133Z',paper));
-    actor(g,530,177,1.04,'student',true,0,late?'worried':'calm');
+      path('M498 83H551L498 133Z',paper), 'translate(520 175) scale(.48) translate(-530 -170)');
+    actor(g,520,177,.46,'student',true,0,late?'worried':'calm');
   }
   function patrol(g) {
     const q=document.createElementNS(g.namespaceURI,'g');
@@ -150,26 +150,29 @@ window.lcStory = (() => {
   }
   // Wspólny autobus do animacji i panoramy. Koła dotykają jezdni na y=126.
   function bus(stripe='#b43d32'){
+    const axles=[44,163,282];
+    // Dalszy rząd widać tylko poniżej podwozia, w stronę czoła autobusu.
+    const farWheel=x=>at(x+25,102,.96,dot(0,0,21,'#101f32')+dot(0,0,13,'#445c70'));
     const wheel=x=>at(x,105,1,dot(0,0,21,'#101f32')+dot(0,0,13,'#76909c')+
       dot(1,1,10,'#c7dadb')+dot(0,0,5,'#40586a')+line('M-8 0h.1M8 0h.1M0-8v.1M0 8v.1',ink,2.6));
     const door=x=>at(x,23,1,box(0,0,40,85,ink,3)+[3,21].map(u=>
       box(u,4,16,75,'#416478',2)+box(u,4,16,37,'#89b9c6',2)+
       path('M'+u+' 29l16-22v12l-16 22Z','#bfdee1')+box(u,69,16,3,'#ecad49')).join(''));
-    const riders=[25,66,103,170,213,252].map((x,i)=>profile(x,55,.21,
+    const riders=[25,65,143,182,261,300].map((x,i)=>profile(x,55,.21,
       {coat:['#ad4f40','#305570','#43817a'][i%3],bun:i%3===0,glasses:i%2===0,hair:i%2?ink:'#644338'})).join('');
-    return box(8,108,376,9,'#24394d',4)+box(353,97,26,26,ink,8)+
+    return axles.map(farWheel).join('')+box(8,108,376,6,'#24394d',3)+
       path('M64 12L77 2H157L172 12H210L218 6H286L293 12Z','#587382')+
       line('M85 7H146','#b3cccf',3)+
       path('M0 104V26Q0 12 14 12H375Q390 12 393 32L400 77V100Q400 112 388 112H9Z','#ffc34e')+
       path('M0 21H328V69H0Z',ink)+box(6,27,309,36,'#81b4c1',2)+
       riders+box(0,63,321,7,ink)+box(0,70,321,36,'#ffc34e')+
       path('M7 27H55L25 63H7ZM74 63L104 27H120L90 63ZM160 63L190 27H224L194 63ZM204 63L234 27H241L211 63Z','rgba(236,251,249,.4)')+
-      [45,86,195,235].map(x=>box(x,24,4,42,ink)).join('')+
+      [44,162,280].map(x=>box(x,24,4,42,ink)).join('')+
       box(0,74,330,25,stripe)+box(0,102,330,7,'#db8733')+
       box(0,85,6,16,'#a7302e',2)+box(0,89,6,4,paper)+
-      line('M13 81H34M13 86H34M13 91H34',ink,2)+
-      [66,249].map(x=>path('M'+(x-25)+' 110v-5a25 25 0 0 1 50 0v5Z','#314558')+wheel(x)).join('')+
-      door(121)+door(279)+
+      line('M9 81H18M9 86H18M9 91H18',ink,2)+
+      axles.map(x=>path('M'+(x-25)+' 110v-5a25 25 0 0 1 50 0v5Z','#314558')+wheel(x)).join('')+
+      door(83)+door(202)+
       path('M324 20H378Q388 20 390 34L398 75Q399 81 390 81H324Z',ink)+
       path('M330 38H386L392 73H330Z','#719dae')+
       profile(347,62,.24,{coat:'#294d70',mood:'focused'})+

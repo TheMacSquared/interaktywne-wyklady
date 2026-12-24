@@ -77,8 +77,8 @@
       var q = svg("g", { transform: "translate(" + x + ",0)" }, g);
       var stripe = lineCls(line) === "is-a" ? "var(--upwr-cat-niebo)" : "var(--upwr-cat-bursztyn)";
       lcStory.paint(q, lcStory.at(-200, 117, .5, lcStory.bus(stripe)));
-      svg("rect", { x: -118, y: 153, width: 40, height: 13, rx: 2, fill: "#142842" }, q);
-      svg("text", { x: -98, y: 163, "text-anchor": "middle", class: "lc-sc-bus-t" }, q, "linia " + lineName(line));
+      svg("rect", { x: -35, y: 125, width: 28, height: 11, rx: 2, fill: "#142842" }, q);
+      svg("text", { x: -21, y: 134, "text-anchor": "middle", class: "lc-sc-bus-t" }, q, lineName(line));
     }
 
     function drawStage(g, step, anim) {
@@ -94,14 +94,14 @@
       svg("rect", { x: 0, y: 180, width: W, height: 26, class: "lc-sc-road" }, g);
       svg("line", { x1: 0, x2: W, y1: 193, y2: 193, class: "lc-sc-road-mark" }, g);
       // przystanek
-      svg("line", { x1: 470, x2: 470, y1: 74, y2: 180, class: "lc-sc-pole" }, g);
-      svg("rect", { x: 452, y: 60, width: 36, height: 30, rx: 4, class: "lc-sc-stop " + lineCls(line) }, g);
-      svg("text", { x: 470, y: 82, "text-anchor": "middle", class: "lc-sc-stop-t" }, g, lineName(line));
+      svg("line", { x1: 470, x2: 470, y1: 128, y2: 177, class: "lc-sc-pole" }, g);
+      svg("rect", { x: 460, y: 116, width: 20, height: 18, rx: 2, class: "lc-sc-stop " + lineCls(line) }, g);
+      svg("text", { x: 470, y: 130, "text-anchor": "middle", class: "lc-sc-stop-t" }, g, lineName(line));
       // dymek tylko przy spóźnieniu ponad zapas
       if (w && (!anim || anim.u >= 1) && w.x > LIM) {
-        svg("rect", { x: 488, y: 18, width: 146, height: 34, rx: 9, class: "lc-sc-bubble" }, g);
-        svg("path", { d: "M 528 52 L 536 64 L 544 52 Z", class: "lc-sc-bubble" }, g);
-        svg("text", { x: 561, y: 40, "text-anchor": "middle", class: "lc-sc-bubble-t is-late" }, g, "Nie zdążę!");
+        svg("rect", { x: 467, y: 65, width: 146, height: 34, rx: 9, class: "lc-sc-bubble" }, g);
+        svg("path", { d: "M 515 99 L 520 117 L 533 99 Z", class: "lc-sc-bubble" }, g);
+        svg("text", { x: 540, y: 87, "text-anchor": "middle", class: "lc-sc-bubble-t is-late" }, g, "Nie zdążę!");
       }
       // autobus
       if (w) {
