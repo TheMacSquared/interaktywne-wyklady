@@ -10,7 +10,7 @@
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var VW = 720, VH = 340;
-  var BASES = [128, 180, 232, 284, 336];
+  var BASES = [117, 166, 215, 264, 313];
   var CARDS = {
     proc: "Procedura: zameldować atak",
     nowy: "System działa od niedawna",
@@ -31,48 +31,57 @@
   function draw(root) {
     var s = svg("svg", { viewBox: "0 0 " + VW + " " + VH, class: "lc-sp-svg", "aria-hidden": "true" });
 
-    // Ekran systemu Oko
-    svg("rect", { x: 16, y: 16, width: 440, height: 290, rx: 10, class: "lc-sp-screen" }, s);
-    svg("text", { x: 34, y: 42, class: "lc-sp-mono" }, s, "OKO");
-    var status = svg("text", { x: 438, y: 42, "text-anchor": "end", class: "lc-sp-status" }, s, "");
-    svg("line", { x1: 30, y1: 52, x2: 442, y2: 52, class: "lc-sp-scanline" }, s);
-
-    // Horyzont: krzywizna Ziemi z bazami w USA
-    var clip = svg("clipPath", { id: "lc-sp-clip" }, svg("defs", {}, s));
-    svg("rect", { x: 16, y: 16, width: 440, height: 290, rx: 10 }, clip);
-    var view = svg("g", { "clip-path": "url(#lc-sp-clip)" }, s);
-    svg("circle", { cx: 232, cy: 640, r: 400, class: "lc-sp-earth" }, view);
-    svg("text", { x: 232, y: 290, "text-anchor": "middle", class: "lc-sp-mono" }, view, "USA");
-
-    // Satelita
-    var sat = svg("g", { transform: "translate(92 86)" }, view);
-    svg("rect", { x: -26, y: -5, width: 16, height: 10, class: "lc-sp-panel" }, sat);
-    svg("rect", { x: 10, y: -5, width: 16, height: 10, class: "lc-sp-panel" }, sat);
-    svg("rect", { x: -8, y: -8, width: 16, height: 16, rx: 2, class: "lc-sp-sat" }, sat);
-
-    // Słońce, chmury i odbite promienie (tylko w ostatnim kadrze)
-    var reveal = svg("g", { class: "lc-sp-reveal" }, view);
-    svg("circle", { cx: 404, cy: 92, r: 18, class: "lc-sp-sun" }, reveal);
-
-    var missiles = [];
-    BASES.forEach(function (x, i) {
-      var top = 168 - (i % 2) * 34;
-      var g = svg("g", { class: "lc-sp-missile" }, view);
-      svg("line", { x1: x, y1: 240, x2: x, y2: top + 14, class: "lc-sp-trail" }, g);
-      svg("path", { d: "M" + x + " " + top + " l-7 17 h14 z", class: "lc-sp-tip" }, g);
-      missiles.push(g);
-      svg("ellipse", { cx: x, cy: top + 6, rx: 25, ry: 11, class: "lc-sp-cloud" }, reveal);
-      svg("line", { x1: 404, y1: 92, x2: x, y2: top + 6, class: "lc-sp-ray" }, reveal);
-      svg("line", { x1: x, y1: top + 6, x2: 92, y2: 86, class: "lc-sp-ray" }, reveal);
+    // Kadr z bunkra. Pięć wskazań i odbicia korzystają z tych samych współrzędnych.
+    s.innerHTML = `<rect width="720" height="340" rx="17" fill="#192e46"/>
+      <path d="M0 40L720 2V282H0Z" fill="#32546b"/>
+      <path d="M0 268L460 233L720 252V319H0Z" fill="#214457"/>
+      <rect x="14" y="12" width="428" height="247" rx="16" fill="#0c1e30"/>
+      <rect x="25" y="23" width="406" height="223" rx="10" fill="#17383f"/>
+      <path d="M36 58H420M36 100H420M36 142H420M36 184H420M91 58V213M157 58V213M223 58V213M289 58V213M355 58V213" stroke="#326069" fill="none"/>
+      <path d="M25 218Q213 143 431 220V237Q431 246 422 246H34Q25 246 25 237Z" fill="#316362"/>
+      <path d="M25 218Q213 143 431 220" stroke="#91dac0" stroke-width="3" fill="none"/>
+      <path d="M72 209L123 192L163 199L197 187L225 210L249 196L297 213L257 219L211 215L176 237L106 230Z" fill="#548974"/>
+      <text x="40" y="47" class="lc-sp-mono">OKO</text>
+      <text x="220" y="234" text-anchor="middle" fill="#c6f4ce" font-size="15">USA</text>
+      <g transform="translate(85 86) rotate(-17)">
+        <path d="M-45-10H45V10H-45Z" fill="#6693bb"/>
+        <path d="M-33-10V10M-22-10V10M22-10V10M33-10V10M-45 0H45" stroke="#214457"/>
+        <rect x="-12" y="-13" width="24" height="27" rx="4" fill="#fffdf3"/>
+        <path d="M-14 14Q0 35 14 14Z" fill="#ffa646"/>
+      </g>
+      <path fill="#142842" d="M0 309L58 259H384L415 340H18Q0 340 0 318Z"/>
+      <path fill="#648599" d="M58 262H340L367 304H13Z"/>
+      <path fill="#142842" d="M62 268H279L288 296H29Z"/>
+      <circle cx="308" cy="282" r="11" fill="#faab44"/>
+      <circle cx="337" cy="282" r="8" fill="#183d4e"/>
+      <g transform="translate(392 221) scale(-1 1)">
+        ${root.dataset.officer}
+        <path fill="#182c3f" d="M-25 2L0 21L21 3L12 47L0 25L-19 42Z"/>
+        <path fill="#4a655e" d="M-35-43L-53-81Q-11-112 52-84L39-53Z"/>
+        <path fill="#142842" d="M-36-57H42L68-43H-36Z"/>
+        <path fill="#ffbf4a" d="M20-83L24-76H32L26-70L29-63L20-68L13-63L15-70L9-76H17Z"/>
+        <path d="M-41 19L-55 38L-30 47L-16 29Z" fill="#b84b38"/>
+        <path d="M-50 67Q-33 40-9 68L54 99V119H-26Q-67 113-50 67Z" fill="#698672"/>
+        <path d="M54 99L79 96L99 112H54Z" fill="#f7b77f"/>
+      </g>
+      <path d="M456 0H699Q720 0 720 19V321Q720 340 699 340H456Z" fill="#d6edf0"/>
+      <text x="590" y="39" text-anchor="middle" font-size="17" font-weight="700" fill="#142842">Serpuchów, 1983</text>
+      <text x="590" y="66" text-anchor="middle" font-size="15" fill="#365475">dyżurny oficer</text>
+      <path d="M484 82H693" stroke="#8eb4c2" stroke-width="2"/>`;
+    var status = svg("text", {x:414,y:47,"text-anchor":"end"},s);
+    var count = svg("text", {x:165,y:288,"text-anchor":"middle",fill:"#fff0bd","font-size":16,"font-weight":700},s);
+    var missiles = [], reveal = svg("g",{class:"lc-sp-reveal"},s);
+    svg("circle",{cx:385,cy:84,r:19,fill:"#ffce88"},reveal);
+    BASES.forEach(function (x,i) {
+      const y = 131 - i%2*34, base = 182 + (x-215)**2 / 1050;
+      const signal = svg("g",{class:"lc-sp-missile"},s);
+      svg("path",{d:`M${x} ${base}V${y+12}`,stroke:"#ff895d","stroke-width":3,"stroke-dasharray":"6 4"},signal);
+      svg("path",{d:`M${x} ${y-8}l-9 24 9-5 9 5Z`,fill:"#ff613c"},signal);
+      svg("circle",{cx:x,cy:base,r:5,fill:"#ffad63"},signal);
+      missiles.push(signal);
+      svg("path",{d:`M385 84L${x} ${y}L85 86`,fill:"none",stroke:"#ffce88","stroke-width":2,"stroke-dasharray":"4 4"},reveal);
+      svg("path",{d:`M${x-24} ${y+7}q4-13 13-9 10-19 22-3 10-1 13 12Z`,fill:"#f3fbfd"},reveal);
     });
-
-    var count = svg("text", { x: 236, y: 330, "text-anchor": "middle", class: "lc-sp-count" }, s, "");
-
-    // Dyżurny i jego karty
-    var duty = svg("g", { transform: "translate(585 54)" }, s);
-    svg("g", {fill:"none", stroke:"#243d50", "stroke-width":3, "stroke-linejoin":"round"}, duty)
-      .innerHTML = riskFactory().worker(0,-29,-0.39,"#5b7467","#50655a");
-    svg("text", { x: 0, y: 48, "text-anchor": "middle", class: "lc-sp-who" }, duty, "dyżurny oficer");
 
     var cards = {};
     Object.keys(CARDS).forEach(function (k) {
@@ -101,6 +110,9 @@
 
     function show(f) {
       var F = frames[f];
+      ui.screen.querySelectorAll("[data-expression]").forEach(function (face) {
+        face.setAttribute("display", face.dataset.expression === F.mood ? "inline" : "none");
+      });
       ui.missiles.forEach(function (m, i) {
         m.classList.toggle("is-on", i < (F.missiles || 0));
         m.classList.toggle("is-ghost", !!F.reveal);

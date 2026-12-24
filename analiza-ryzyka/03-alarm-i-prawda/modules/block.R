@@ -173,15 +173,15 @@ alarm_dziennik_widget <- figure_panel(
 # Scena „Serpuchów, 1983”: ekran systemu Oko i karty z tym, co wie dyżurny.
 # Rysunek i kadry działają w przeglądarce (modules/serpuchow.js).
 alarm_serpuchow_frames <- list(
-  list(name = "Alarm", missiles = 1L, status = "START", tone = "alarm", cards = list(),
+  list(name = "Alarm", mood = "alert", missiles = 1L, status = "START", tone = "alarm", cards = list(),
     text = "26 września 1983, tuż po północy, bunkier dowodzenia pod Moskwą. Satelitarny system ostrzegania Oko zgłasza start rakiety z bazy w USA."),
-  list(name = "Pięć rakiet", missiles = 5L, status = "START", tone = "alarm", cards = list("proc"),
+  list(name = "Pięć rakiet", mood = "worried", missiles = 5L, status = "START", tone = "alarm", cards = list("proc"),
     text = "Po chwili system zgłasza kolejne starty, razem pięć, i ocenia wiarygodność jako wysoką. Procedura każe zameldować atak. Co robicie?"),
-  list(name = "Co wie dyżurny", missiles = 5L, status = "START", tone = "alarm", cards = list("proc", "nowy", "setki"),
+  list(name = "Co wie dyżurny", mood = "doubtful", missiles = 5L, status = "START", tone = "alarm", cards = list("proc", "nowy", "setki"),
     text = "Dyżurny oficer Stanisław Pietrow wie, że system działa od niedawna. Wie też, że prawdziwy atak to setki rakiet naraz, nie pięć."),
-  list(name = "Radary milczą", missiles = 5L, status = "START", tone = "alarm", cards = list("proc", "nowy", "setki", "radar"),
+  list(name = "Radary milczą", mood = "focused", missiles = 5L, status = "START", tone = "alarm", cards = list("proc", "nowy", "setki", "radar"),
     text = "Radary naziemne patrzą inną metodą niż satelita. Mijają minuty, a żaden z nich nie potwierdza startu."),
-  list(name = "Decyzja", missiles = 5L, status = "FAŁSZYWY ALARM", tone = "calm", reveal = TRUE,
+  list(name = "Decyzja", mood = "speaking", missiles = 5L, status = "FAŁSZYWY ALARM", tone = "calm", reveal = TRUE,
     cards = list("proc", "nowy", "setki", "radar", "decyzja"), dim = list("proc"),
     text = "Pietrow melduje awarię systemu. Rakiety nie nadlatują. Później okazuje się, że satelita wziął odbicie słońca od wysokich chmur za starty.")
 )
@@ -190,6 +190,8 @@ alarm_serpuchow_widget <- figure_panel(
   title = "Kierunek warunku: fałszywy alarm w Serpuchowie (1983)",
   full_width = TRUE,
   tags$div(class = "lc-sp",
+    `data-officer` = rs_profile("#587968", "#304e48", "#53352d",
+      mood = vapply(alarm_serpuchow_frames, function(frame) frame$mood, "")),
     `data-config` = jsonlite::toJSON(list(frames = alarm_serpuchow_frames), auto_unbox = TRUE),
     tags$div(class = "lc-sp-head",
       tags$span(class = "lc-sp-name", `data-sp-out` = "name", "Alarm"),
