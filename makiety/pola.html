@@ -1,0 +1,116 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pola wyboru · Statystyka 07 · Ryc. 3.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f0e6;color:#302b26;font:16px/1.4 system-ui}main{max-width:1080px;margin:auto;padding:20px 14px}
+header,nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justify-content:space-between;position:sticky;top:0;background:#f5f0e6;padding:6px 0;z-index:2}
+strong{font: bold 13px monospace;letter-spacing:1px;background:#ffda69;padding:5px 10px}
+button{font:600 15px system-ui;color:inherit;padding:9px 13px;min-height:44px;background:#eee7db;border:1px solid #d5ccbd;border-radius:4px;box-shadow:0 2px #918577;cursor:pointer}
+button[aria-pressed=true]{color:#71192a;background:#fff8f8;border-color:#c9a4aa;box-shadow:inset 0 -3px #71192a}
+p{margin:18px 0;color:#594f45}iframe{display:block;width:100%;height:1600px;border:2px solid #d6ab33;background:white}
+</style>
+<main><header><strong>PROTOTYP · 07 / 3.1</strong><nav aria-label="Styl wyboru"></nav></header>
+<p aria-live="polite"></p><iframe title="Rycina 3.1 z działającym modelem"></iframe></main>
+<template><style>
+body *:has(.lc-sf[data-fig=s07_multi]) > :not(:has(.lc-sf[data-fig=s07_multi])):not(.lc-figure-panel>*){display:none!important}
+body>:not(:has(.lc-sf[data-fig=s07_multi])){display:none!important}
+body,body *:has(.lc-sf[data-fig=s07_multi]):not(.lc-figure-panel){display:block!important;position:static!important;padding:0!important;margin:0!important;width:100%!important;max-width:none!important;height:auto!important;overflow:visible!important}
+body .lc-figure-panel:has(#ch3_predictors){margin:0!important;padding:34px 3% 18px!important;border:none!important;width:100%!important}
+body .lc-figure-panel:has(#ch3_predictors) .lc-figure-panel-badge{top:0!important;transform:none!important}
+body:not([data-look=O]) .lc-toolbar:has(#ch3_predictors){display:grid;grid-template-columns: minmax(155px,1fr) minmax(0,3fr);align-items:start;gap:18px}
+body:not([data-look=O]) .lc-toolbar:has(#ch3_predictors)>div{width:100%!important;max-width:none!important}
+body:not([data-look=O]) #ch3_predictors .shiny-options-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:7px 12px;margin-top:6px}
+body:not([data-look=O]) #ch3_predictors label.checkbox-inline{display:flex;position:relative;align-items:center;gap:10px;min-height:44px;margin:0;padding:4px 6px;cursor:pointer;font:inherit;line-height:1.2;color:#413932}
+body:not([data-look=O]) #ch3_predictors input{appearance:none;position:static;flex:none;width:20px;height:20px;border:1.5px solid #948875;border-radius:4px;margin:0;background:white;cursor:pointer}
+body:not([data-look=O]) #ch3_predictors input:checked{background:#71192a;border-color:#71192a}
+body:not([data-look=O]) #ch3_predictors input:checked:after{content:'';display:block;width:7px;height:12px;border:solid white;border-width:0 2.5px 2.5px 0;transform:translate(5px,1px) rotate(45deg)}
+body:not([data-look=O]) #ch3_predictors label:has(input:focus-visible){outline:2px solid #42779c;outline-offset:2px}
+body:not([data-look=O]) #ch3_predictors label.checkbox-inline:hover{background:#f6f2eb}
+body:not([data-look=O]) #ch3_predictors label:has(:checked) span{color:#71192a;font-weight:600}
+body[data-look=B] #ch3_predictors label input[type=checkbox]{background:#efe8dc;box-shadow:0 2px #958774;border:1px solid #cec3b1;width:24px;height:24px}
+body[data-look=B] #ch3_predictors label input[type=checkbox]:checked{background:#f7edef;box-shadow:inset 0 -2px #71192a;border-color:#be929b}
+body[data-look=B] #ch3_predictors label input[type=checkbox]:checked:after{border-color:#71192a;transform:translate(7px,2px) rotate(45deg)}
+body[data-look=C] #ch3_predictors label.checkbox-inline{border-bottom:1px solid #d9cfbf;justify-content:space-between}
+body[data-look=C] #ch3_predictors label.checkbox-inline:has(:checked){box-shadow:0 2px #71192a;border-color:#71192a}
+body[data-look=C] #ch3_predictors label input{order:1;border-radius:2px}
+body[data-look=D] #ch3_predictors .shiny-options-group{display:flex;flex-wrap:wrap;gap:9px}
+body[data-look=D] #ch3_predictors label.checkbox-inline{border-radius:5px;border:1px solid #d5ccbd;padding:7px 12px;box-shadow:0 2px #a59885;background:#f6f2eb}
+body[data-look=D] #ch3_predictors label.checkbox-inline:has(:checked){background:#f7edef;border-color:#bd919a;box-shadow:inset 0 -2px #71192a}
+@media(max-width:760px){body:not([data-look=O]) .lc-toolbar:has(#ch3_predictors){grid-template-columns:1fr}}
+/* Porównanie układów przy stałym stylu małego klawisza */
+body[data-layout] .lc-toolbar:has(#ch3_predictors) {
+ grid-template-columns:minmax(0,1fr); gap:8px 16px;align-items:center;margin-bottom:12px
+}
+body[data-layout] #ch3_predictors {grid-column:1/-1}
+body[data-layout] #ch3_predictors .shiny-options-group {gap:0 12px}
+body[data-layout] .lc-toolbar:has(#ch3_predictors) .lc-reads {
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px;margin:0
+}
+body[data-layout] .lc-toolbar:has(#ch3_predictors) .lc-read {min-width:0}
+body[data-layout=B] #ch3_predictors .shiny-options-group{display:flex;flex-wrap:wrap;gap:0 14px}
+@media(min-width:792px){
+ body:is([data-layout=A],[data-layout=B]) .lc-figure-panel:has(#ch3_predictors) {position:relative}
+ body:is([data-layout=A],[data-layout=B]) .lc-figure-panel-title {padding-right:340px;min-height:44px}
+ body:is([data-layout=A],[data-layout=B]) .lc-toolbar>div:has(#ch3_outcome){
+ position:absolute;right:3%;top:34px;width:auto!important;display:flex;align-items:center;gap:10px}
+ body:is([data-layout=A],[data-layout=B]) #ch3_outcome-label{margin:0}
+ body[data-layout=A] #ch3_predictors .shiny-options-group{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-layout=D] .lc-toolbar:has(#ch3_predictors){grid-template-columns:minmax(0,1fr) 260px;gap:8px 14px}
+ body[data-layout=D] #ch3_predictors{grid-area:1/1/3/2;align-self:start}
+ body[data-layout=D] #ch3_predictors .shiny-options-group{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-layout=D] .lc-toolbar>div:has(#ch3_outcome){grid-area:1/2}
+ body[data-layout=D] .lc-toolbar:has(#ch3_predictors) .lc-reads{grid-area:2/2;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-layout=C] [data-fig=s07_multi]{display:grid;grid-template-columns:255px minmax(0,1fr);column-gap:22px;align-items:start}
+ body[data-layout=C] [data-fig=s07_multi]>*{grid-column:2}
+ body[data-layout=C] [data-fig=s07_multi]>.lc-toolbar{grid-column:1;grid-row:1/6;grid-template-columns:minmax(0,1fr);align-content:start}
+ body[data-layout=C] #ch3_predictors .shiny-options-group{grid-template-columns:1fr}
+ body[data-layout=C] .lc-toolbar:has(#ch3_predictors) .lc-reads{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-layout=C] [data-fig=s07_multi]>.lc-sf-chart~*{grid-column:1/-1}
+}
+@media(width < 792px){
+ body[data-layout] #ch3_predictors .shiny-options-group{display:flex;flex-wrap:wrap;gap:0 12px}
+ body[data-layout] .lc-toolbar>div:has(#ch3_outcome){grid-column:1/-1}
+ body[data-layout] .lc-toolbar:has(#ch3_predictors) .lc-reads{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style></template>
+<script>
+const frame=document.querySelector('iframe'),nav=document.querySelector('nav')
+const layouts=location.hash==='#uklady'
+const styles=layouts?{
+ A:['Trzy kolumny','Dwa rzędy predyktorów. Zmienna zależna trafia do nagłówka, a miary pozostają nad wykresem.'],
+ B:['Układ płynny','Każda etykieta zajmuje tyle miejsca, ile potrzebuje. Liczba opcji w rzędzie zależy od szerokości ekranu.'],
+ C:['Panel boczny','Na szerokim ekranie wykres zaczyna się na wysokości kontrolek. Przy kilku grupach wykresy będą węższe.'],
+ D:['Obok wyników','Po lewej wybierasz predyktory, po prawej widzisz zmienną zależną i miary dopasowania. Wykres zachowuje pełną szerokość.'],
+ O:['Poprzedni','Mały klawisz w poprzednim układzie. Porównaj wysokość panelu nad wykresem.']
+}:{
+ A:['Znacznik','Lekki układ do długich list. Bordowe wypełnienie ułatwia policzenie zaznaczeń, ale puste pola są dość subtelne.'],
+ B:['Mały klawisz','Klawisz podpowiada, że można kliknąć. Cała etykieta działa. Przy wielu wyborach jasne zaznaczenie wymaga uważniejszego spojrzenia.'],
+ C:['Wiersz','Znaczniki po prawej tworzą równe kolumny. Łatwo porównać zaznaczenia, ale linie konkurują z tabelą wyników.'],
+ D:['Pełny klawisz','Widać cały obszar dotykowy. Przy długich nazwach klawisze zajmują więcej miejsca i trudniej śledzić kolejność.'],
+ O:['Oryginał','Obecne pola wyboru w rycinie 3.1. Zmiana stylu zachowuje model.']}
+function choose(key){
+ const body=frame.contentDocument.body
+ body.dataset.look=layouts?'B':key
+ if(layouts && key!=='O')body.dataset.layout=key
+ else delete body.dataset.layout
+ frame.contentWindow.dispatchEvent(new Event('resize'))
+ for(const b of nav.children)b.setAttribute('aria-pressed',b.value===key)
+ document.querySelector('p').textContent=styles[key][1]
+}
+frame.onload=()=>{
+ const doc=frame.contentDocument
+ for(const sheet of doc.querySelectorAll("style")){
+   if(sheet.textContent.includes("/* BEGIN small checkbox keys */"))
+     sheet.textContent=sheet.textContent.replace(/\/\* BEGIN small checkbox keys \*\/[\s\S]*?\/\* END small checkbox keys \*\//,"")
+ }
+ doc.head.append(document.querySelector('template').content.cloneNode(true))
+ for(const [key,[name]] of Object.entries(styles)){
+ const b=document.createElement('button');b.value=key;b.textContent=(key==='O'?'':key+' · ')+name;b.onclick=()=>choose(key);nav.append(b)}
+ if(layouts)nav.setAttribute('aria-label','Układ kontrolek')
+ choose(layouts?'D':'B')
+ window.scrollTo(0,0)
+ const panel=doc.querySelector('#ch3_predictors').closest('.lc-figure-panel')
+ new ResizeObserver(()=>frame.style.height=Math.ceil(panel.getBoundingClientRect().height+5)+'px').observe(panel)
+}
+window.addEventListener('hashchange',()=>location.reload())
+frame.src='statystyka/07-regresja.html#ch-wieloraka'
+</script></html>

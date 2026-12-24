@@ -30,7 +30,23 @@ nie zmienia wyglądu kroków, przycisków, tabel ani nawigacji wzoru.
   krawędź. Wybrana opcja ma lekko zabarwione tło i krawędź od wewnątrz.
   Przy naciśnięciu klawisz osiada o 2 px. Pole kliknięcia ma co najmniej
   44 px wysokości. Niedostępny klawisz blednie.
-  Reset i powiększenie pozostają ikonami z opisem dla czytników ekranu.
+  Reset ma formę ikony z opisem dla czytników ekranu.
+- **Pola wielokrotnego wyboru** w obu kursach mają formę małego klawisza.
+  Natywne pole wyboru ma 24 × 24 px, promień 4 px i dolną krawędź 2 px.
+  Po zaznaczeniu pojawia się bordowy haczyk, jasne tło i wklęsła krawędź.
+  Cała etykieta jest klikalna i ma co najmniej 44 px wysokości. Zachowujemy
+  widoczny fokus, obsługę spacją i przygaszenie opcji niedostępnych.
+  Zaznaczenie oznacza wybór. Zieleń rezerwujemy dla oceny poprawności.
+  Odpowiedzi zdaniowe zachowują karty, scenariusze pionową listę.
+- **Grupy predyktorów** tworzymy przez `checkboxGroupInput(..., inline = TRUE)`.
+  Na wąskim ekranie stosujemy płynny układ B. Etykiety przechodzą w całości
+  do kolejnego wiersza, a dłuższe mogą się zawijać. Przy zmiennej liczbie
+  wykresów od 712 px szerokości ryciny stosujemy układ D jak w statystyce
+  07, ryc. 3.1. Po lewej są dwie kolumny predyktorów, po prawej wybór Y,
+  jeśli występuje, i miary dopasowania. Wykresy korzystają z pełnej szerokości.
+  Panel boczny C sprawdza się, gdy sąsiedni widok zachowuje czytelność
+  przy każdej kombinacji wyborów. Dla tabeli współczynników stosujemy
+  opisany niżej edytor modelu.
 - **Wzory** mają własne strzałki i poziome kreski. Kreska ma 2 px, bieżąca
   ma 4 px i kolor akcentu. Dotyk, klawiatura i zmiana objaśnienia działają
   niezależnie od kroków opowieści. Wydruk pokazuje kartę zbiorczą.

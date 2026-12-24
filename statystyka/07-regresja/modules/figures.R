@@ -539,11 +539,13 @@ ch3_multi_fig <- function() {
     met <- compute_model_metrics(model)
     tab <- data.frame(term = unname(ifelse(co$term %in% names(labels_pl), labels_pl[co$term], co$term)),
       estimate = co$estimate, se = co$std.error, t = co$statistic,
-      p = paste0(lc_pval(co$p.value), ifelse(co$p.value < 0.05, " *", "")))
+      # Kolumna tekstowa lcSF sama koduje HTML. Nie przekazujemy znaczników lc-pad.
+      p = paste0(ifelse(co$p.value < 0.001, "< 0.001", sprintf("%.3f", co$p.value)),
+                 ifelse(co$p.value < 0.05, " *", "")))
     # Wiersze tabeli jako liczby (tabelę jak lc_table_split() składa przeglądarka).
     variants[[key]] <- list(coef = as.list(setNames(round(co$estimate, 10), co$term)),
       rows = lapply(seq_len(nrow(tab)), function(i) list(tab$term[i], signif(tab$estimate[i], 9), signif(tab$se[i], 9),
-                                                          signif(tab$t[i], 9), gsub("&lt;", "<", tab$p[i], fixed = TRUE))))
+                                                          signif(tab$t[i], 9), tab$p[i])))
     html[[key]] <- list(
       stats = s07_html(
         lc_readout("R²", round(met$r_squared, 3), color = unname(upwr_cat["niebo"])),

@@ -16,3 +16,4 @@ sliders = sliders.replace('<link rel="stylesheet" href="regresja.css">', '<style
 sliders = sliders.replace('<script src="regresja.js"></script>', '<script>' + (here / 'regresja.js').read_text() + '</script>')
 (out.parent / 'suwaki.html').write_text(sliders)
 (out.parent / 'beta.html').write_bytes((here / 'beta.html').read_bytes())
+(out.parent / 'pola.html').write_bytes((here / 'pola.html').read_bytes())
