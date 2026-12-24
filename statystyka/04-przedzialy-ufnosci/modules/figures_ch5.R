@@ -46,6 +46,5 @@ fig_D1_ui <- fig_panel("D1", "Ryc. 5.5", NULL, width_mode = "wide",
     body = lc_step_widget("fig_D1_step",
       title = "Anatomia przedziału",
       steps = c("Estymata", "Błąd standardowy", "Przedział", "Co go zwęża", "Odczyt"),
-      toolbar = lc_toolbar(lc_chart_zoom_button()),
       body = lc_sf_chart(0, ratio = "2.6/1", max_height = "400px")))
 )

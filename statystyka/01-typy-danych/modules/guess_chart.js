@@ -210,7 +210,6 @@
       if (b.dataset.gAct === "reveal") reveal();
     });
 
-    Charts.zoomControl(root);
     paint();
     newRound();
     Charts.onTheme(root, function () { paint(); draw(); });

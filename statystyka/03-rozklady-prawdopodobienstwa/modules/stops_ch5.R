@@ -40,8 +40,7 @@ s3p_5a_ui <- s3p_panel("Ryc. 5.8", "Rozkład normalny w sześciu kierunkach",
         lc_readout("Model", tags$span(`data-role` = "model", "")),
         lc_readout("Próg", tags$span(`data-role` = "t", "")),
         lc_readout("P", tags$span(`data-role` = "p", ""), color = "var(--upwr-accent)")
-      ),
-      lc_chart_zoom_button()
+      )
     ),
     tags$div(class = "lc-area-canvas", tags$div(class = "lc-ec", role = "img", `data-role` = "pdf", `aria-label` = "Gęstość rozkładu normalnego z zacienionym ogonem za progiem")),
     lc_caption(tags$span(`data-role` = "story", s3p_5a_cases[[1]]$story), " ",

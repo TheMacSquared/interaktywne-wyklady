@@ -613,7 +613,6 @@
         selectBin(index === selectedBin ? -1 : index);
       });
     }
-    C.zoomControl(root);
     C.onTheme(root, draw);
     draw();
   }

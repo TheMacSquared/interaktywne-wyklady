@@ -189,7 +189,6 @@
       setPair(Number(b.getAttribute("data-d-pair")));
     });
 
-    Charts.zoomControl(root);
     paint();
     setPair(0);
     setView("raw");

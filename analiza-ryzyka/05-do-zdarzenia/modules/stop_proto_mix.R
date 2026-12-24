@@ -16,12 +16,9 @@ d5p_mix_ds <- c("0.10/0.10" = "0", "0.08/0.12" = "0.02", "0.05/0.15" = "0.05", "
 d5p_mix_css <- tags$style(HTML("
   .lc-mix .lc-area-canvas { position: relative; aspect-ratio: 2.2 / 1; touch-action: none; }
   .lc-mix .lc-area-canvas > .lc-ec { position: absolute; inset: 0; }
-  .lc-mix .lc-area-canvas > .lc-chart-zoom { position: absolute; top: 0; left: 0; z-index: 1; }
-  .lc-mix[data-lc-chart-large='true'] .lc-area-canvas { aspect-ratio: 1.65 / 1; }
   .lc-mix .lc-chart-handle { cursor: ew-resize; }
   @media (max-width: 640px) {
     .lc-mix .lc-area-canvas { aspect-ratio: 1.05 / 1; }
-    .lc-mix[data-lc-chart-large='true'] .lc-area-canvas { aspect-ratio: 1 / 1; }
   }
 "))
 
@@ -40,7 +37,6 @@ d5p_mix_ui <- d5p_panel("Piaskownica", "Limit 61 kontroli przy dwóch dostawcach
       )
     ),
     tags$div(class = "lc-area-canvas",
-      lc_chart_zoom_button(),
       tags$div(class = "lc-ec", role = "img", `data-role` = "pmf",
         `aria-label` = "Rozkład liczby kontroli do trzeciej wady przy dwóch dostawcach na tle stałego p, z kreską planu i kreską prawdziwego kwantyla 95%")),
     tags$div(class = "lc-chips", style = "margin: .5em 0 .2em",

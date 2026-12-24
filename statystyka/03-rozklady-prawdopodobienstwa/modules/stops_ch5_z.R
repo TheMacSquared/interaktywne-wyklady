@@ -38,8 +38,7 @@ s3p_5cc_ui <- s3p_panel("Ryc. 5.5", "Kto bardziej wyjątkowy?",
                    color = "var(--upwr-accent)", swatch = TRUE),
         lc_readout(tags$span(`data-role` = "lb", "Mężczyzna"), tags$span(`data-role` = "zb", "190.0 cm"),
                    color = "var(--upwr-cat-indygo)", swatch = TRUE)
-      ),
-      lc_chart_zoom_button()
+      )
     ),
     tags$div(class = "lc-duel-top",
       tags$div(class = "lc-duel-small", tags$div(class = "lc-ec", role = "img", `data-role` = "a", `aria-label` = "Pierwsza obserwacja w oryginalnej skali")),

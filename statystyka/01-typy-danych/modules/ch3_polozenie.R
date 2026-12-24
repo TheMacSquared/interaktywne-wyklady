@@ -189,8 +189,7 @@ ch3_ui <- list(
             c("Wzrost (cm)" = "wzrost", "Waga (kg)" = "waga",
               "Czas dojazdu (min)" = "czas_dojazdu", "Średnia ocen" = "srednia_ocen"),
             aria_label = "Zmienna"))),
-          lc_step_from(3, lc_sf_slider("ch3_hist_bin_width", "Szerokość binu", 1, 15, 5, 1)),
-          lc_chart_zoom_button()
+          lc_step_from(3, lc_sf_slider("ch3_hist_bin_width", "Szerokość binu", 1, 15, 5, 1))
         ),
         body = tagList(lc_sf_chart(0, ratio = "2.5/1", max_height = "420px"),
                        lc_sf_chart(1, ratio = "3.6/1", max_height = "240px"),
@@ -318,8 +317,7 @@ ch3_ui <- list(
             lc_readout(ch3_line_label("Mediana", "niebo", "is-dashed"), tags$span(`data-role` = "median", "–"),
                        color = "var(--upwr-cat-niebo)"),
             lc_readout("Różnica", tags$span(`data-role` = "diff", "–"), color = "var(--upwr-cat-szalwia)")
-          ),
-          lc_chart_zoom_button()
+          )
         ),
         tags$div(class = "lc-salary-hist",
           tags$div(class = "lc-ec", role = "img", `data-role` = "hist",
@@ -424,8 +422,7 @@ ch3_ui <- list(
           lc_readouts(
             lc_readout("Dodane wartości", tags$span(`data-role` = "count", "0"),
                        color = "var(--upwr-secondary)")
-          ),
-          lc_chart_zoom_button()
+          )
         ),
         tags$div(class = "lc-salary-hist",
           tags$div(class = "lc-ec", role = "img", `data-role` = "hist",
@@ -549,8 +546,7 @@ ch3_ui <- list(
             lc_readout("Percentyl", tags$span(`data-role` = "q", "–"), color = "var(--upwr-accent)"),
             lc_readout("Obserwacje ≤", tags$span(`data-role` = "share", "–"),
                        color = "var(--upwr-cat-niebo)")
-          ),
-          lc_chart_zoom_button()
+          )
         ),
         tags$div(class = "lc-pctl-hist",
           tags$div(class = "lc-ec", role = "img", `data-role` = "hist",
@@ -589,8 +585,7 @@ ch3_ui <- list(
         lc_toolbar(
           tags$button(type = "button", class = "lc-action is-solid", `data-g-act` = "new", "Nowa runda"),
           tags$button(type = "button", class = "lc-action is-outline", `data-g-act` = "reveal",
-                      disabled = NA, "Pokaż odpowiedź"),
-          lc_chart_zoom_button()
+                      disabled = NA, "Pokaż odpowiedź")
         ),
         tags$div(`data-role` = "banner", class = "lc-caption", `data-tone` = "info",
                  tags$div("Wskaż średnią: kliknij na wykresie lub użyj Tab i strzałek.")),

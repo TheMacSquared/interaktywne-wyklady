@@ -352,8 +352,7 @@ ch6_ui <- list(
               selected = "wzrost"
             )),
             lc_sf_slider("ch6_ind_n", "n (na grupę)", 15, 100, 40, 5),
-            lc_sf_action("new", "ch6_run_ind_t", "Losuj próbę", icon = "shuffle", variant = "solid"),
-            lc_chart_zoom_button()
+            lc_sf_action("new", "ch6_run_ind_t", "Losuj próbę", icon = "shuffle", variant = "solid")
           ),
           body = tagList(lc_sf_chart(0, "2.5/1", "380px"), lc_sf_empty("Kliknij „Losuj próbę”")),
           extra = tags$div(`data-role` = "table")

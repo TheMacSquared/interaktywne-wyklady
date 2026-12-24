@@ -115,8 +115,7 @@ s3p_e1_ui <- s3p_panel("Ryc. 6.5", "Mapa zbieżności",
         lc_readout("Skośność średniej", tags$span(`data-role` = "skew", "–")),
         lc_readout("Rozbieżność z dzwonem", tags$span(`data-role` = "tv", "–"),
                    color = "var(--upwr-accent)")
-      ),
-      lc_chart_zoom_button()
+      )
     ),
     tags$p(class = "lc-ecmap-story", `data-role` = "story"),
     tags$div(class = "lc-ecmap-canvas",
@@ -150,8 +149,7 @@ s3p_e2_ui <- s3p_panel("Ryc. 5.7", "Zaznacz przedział",
         lc_readout("W danych", tags$span(`data-role` = "data", "–")),
         lc_readout("Model normalny", tags$span(`data-role` = "model", "–"), color = "var(--upwr-accent)"),
         lc_readout("Dane / model", tags$span(`data-role` = "ratio", "–"))
-      ),
-      lc_chart_zoom_button()
+      )
     ),
     tags$div(class = "lc-brushx-canvas",
       tags$div(class = "lc-ec", `data-role` = "hist", role = "img",
@@ -162,10 +160,8 @@ s3p_e2_ui <- s3p_panel("Ryc. 5.7", "Zaznacz przedział",
 
 s3p_ec_css <- tags$style(HTML("
   .lc-ecmap-canvas { position: relative; aspect-ratio: 1.25 / 1; }
-  .lc-ecmap[data-lc-chart-large='true'] .lc-ecmap-canvas { aspect-ratio: 1 / 1; }
   .lc-ecmap-story { margin: .2em 0 .4em; color: var(--upwr-ink-soft); }
   .lc-brushx-canvas { position: relative; aspect-ratio: 1.9 / 1; touch-action: none; }
-  .lc-brushx[data-lc-chart-large='true'] .lc-brushx-canvas { aspect-ratio: 1.4 / 1; }
   @media (max-width: 640px) {
     .lc-ecmap-canvas { aspect-ratio: 0.8 / 1; }
     .lc-brushx-canvas { aspect-ratio: 1.1 / 1; }
@@ -202,7 +198,7 @@ s3p_4ax_read <- function() {
 
 s3p_4aa_ui <- s3p_panel("Ryc. 4.2", "Ile osób ma dokładnie 170 cm?",
   tags$div(class = "lc-zoom170", `data-config` = jsonlite::toJSON(s3p_4ax_config, auto_unbox = TRUE),
-    lc_toolbar(s3p_4ax_seg(), s3p_4ax_read(), lc_chart_zoom_button()),
+    lc_toolbar(s3p_4ax_seg(), s3p_4ax_read()),
     tags$div(class = "lc-zoom170-canvas",
       tags$div(class = "lc-ec", `data-role` = "zoom", role = "img",
                `aria-label` = "Gęstość wzrostu N(170, 8) w coraz większym przybliżeniu wokół 170 cm i pas osób z wynikiem 170")),
@@ -212,7 +208,6 @@ s3p_4aa_ui <- s3p_panel("Ryc. 4.2", "Ile osób ma dokładnie 170 cm?",
 
 s3p_4ax_css <- tags$style(HTML("
   .lc-zoom170-canvas { position: relative; aspect-ratio: 1.8 / 1; }
-  .lc-zoom170[data-lc-chart-large='true'] .lc-zoom170-canvas { aspect-ratio: 1.4 / 1; }
   @media (max-width: 640px) {
     .lc-zoom170-canvas { aspect-ratio: 1 / 1; }
   }

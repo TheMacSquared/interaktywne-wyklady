@@ -23,7 +23,6 @@ fig_ch1_styles <- tags$style(HTML("
   .fig-facets { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4em 1.2em; }
   @media (min-width: 560px) { .fig-facets-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .fig-facet-h { margin: .5em 0 .1em; font-size: .9em; font-weight: 400; color: var(--upwr-ink); }
-  .lc-sf[data-lc-chart-large='true'] .fig-facets-2 { grid-template-columns: minmax(0, 1fr); }
   /* Tarcze: kwadratowe wykresy (okręgi jak coord_equal), więc ograniczamy szerokość, nie wysokość. */
   .fig-facets.is-square { max-width: 36em; margin-inline: auto; }
   .fig-facets.is-square .lc-sf-chart { max-height: none !important; }

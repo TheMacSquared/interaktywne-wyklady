@@ -355,8 +355,7 @@ ch3_ui <- list(
               selected = "water_quality"
             )),
             lc_sf_slider("ch3_n", "Wielkość próby (n)", 20, 200, 50, 10),
-            lc_sf_action("new", "ch3_new_sample", "Losuj próbę", icon = "shuffle", variant = "solid"),
-            lc_chart_zoom_button()
+            lc_sf_action("new", "ch3_new_sample", "Losuj próbę", icon = "shuffle", variant = "solid")
           ),
           body = lc_sf_chart(0, "2.5/1", "380px")
         )
@@ -415,8 +414,7 @@ ch3_ui <- list(
         lc_step_widget("ch3b_test",
           steps = c("Dane", "Rozkład pod H₀", "p-wartość i decyzja"),
           toolbar = lc_toolbar(
-            lc_caption("Dane: te same co w teście dwustronnym powyżej."),
-            lc_chart_zoom_button()
+            lc_caption("Dane: te same co w teście dwustronnym powyżej.")
           ),
           body = lc_sf_chart(0, "2.5/1", "380px")
         )

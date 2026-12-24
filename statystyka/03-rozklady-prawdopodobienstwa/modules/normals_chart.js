@@ -134,7 +134,6 @@
       G = START.map(function (g) { return { mu: g.mu, sd: g.sd }; }); draw();
     });
 
-    Charts.zoomControl(root);
     paint();
     draw();
     Charts.onTheme(root, paint);

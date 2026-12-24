@@ -143,7 +143,6 @@
     ["pointerup", "pointercancel"].forEach(function (type) {
       Charts.listen(cdfEl, type, function () { dragging = false; });
     });
-    Charts.zoomControl(root);
 
     paint();
     setX(x0);

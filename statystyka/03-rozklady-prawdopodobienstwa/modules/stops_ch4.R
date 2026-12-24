@@ -34,8 +34,7 @@ s3p_4b_ui <- s3p_panel("Ryc. 4.5", "Kwantyl: odwrotne pytanie",
       lc_readouts(
         lc_readout("x", tags$span(`data-role` = "x", "178.0")),
         lc_readout("P(X ≤ x)", tags$span(`data-role` = "p", "?"), color = "var(--upwr-accent)")
-      ),
-      lc_chart_zoom_button()
+      )
     ),
     tags$div(class = "lc-area-canvas",
       tags$div(class = "lc-ec", role = "img", `data-role` = "pdf", `aria-label` = "Gęstość wzrostu N(170, 8) z polem na lewo od x"))

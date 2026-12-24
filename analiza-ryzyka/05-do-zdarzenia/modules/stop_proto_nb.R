@@ -14,12 +14,9 @@ d5p7_p_values <- c("0.33", "0.10", "0.03")
 d5p7_css <- tags$style(HTML("
   .lc-nb .lc-area-canvas { position: relative; aspect-ratio: 2.2 / 1; touch-action: none; }
   .lc-nb .lc-area-canvas > .lc-ec { position: absolute; inset: 0; }
-  .lc-nb[data-lc-chart-large='true'] .lc-area-canvas { aspect-ratio: 1.65 / 1; }
   .lc-nb .lc-chart-handle { cursor: ew-resize; }
-  .lc-nb .lc-area-canvas > .lc-chart-zoom { position: absolute; top: 0; left: 0; z-index: 1; }
   @media (max-width: 640px) {
     .lc-nb .lc-area-canvas { aspect-ratio: 1.05 / 1; }
-    .lc-nb[data-lc-chart-large='true'] .lc-area-canvas { aspect-ratio: 1 / 1; }
   }
 "))
 
@@ -41,7 +38,6 @@ d5p7d_ui <- d5p_panel("Piaskownica", "Rozkład ujemny dwumianowy a geometryczny"
       )
     ),
     tags$div(class = "lc-area-canvas",
-      lc_chart_zoom_button(),
       tags$div(class = "lc-ec", role = "img", `data-role` = "pmf",
         `aria-label` = "Rozkład łącznej liczby kontroli do r-tej wady na tle rozkładu geometrycznego; parametry w odczytach nad wykresem"))
   ),

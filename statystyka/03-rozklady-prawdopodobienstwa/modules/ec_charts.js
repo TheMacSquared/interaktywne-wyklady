@@ -190,7 +190,6 @@
       setBase(Number(b.getAttribute("data-m-dist")));
     });
 
-    Charts.zoomControl(root);
     paint();
     setBase(0);
     Charts.onTheme(root, paint);
@@ -355,7 +354,6 @@
       brushTo(); update();
     });
 
-    Charts.zoomControl(root);
     paint();
     update();
     Charts.onTheme(root, paint);
@@ -468,7 +466,6 @@
       });
       label(st);
     });
-    Charts.zoomControl(root);
     paint();
     ui.show(0);
     Charts.onTheme(root, paint);

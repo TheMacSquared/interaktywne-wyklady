@@ -270,7 +270,6 @@
       }
       draw();
     });
-    C.zoomControl(root);
     C.onTheme(root, draw);
     draw();
   });

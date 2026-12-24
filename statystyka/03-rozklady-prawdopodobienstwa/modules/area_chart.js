@@ -180,7 +180,6 @@
     ["pointerup", "pointercancel"].forEach(function (type) {
       Charts.listen(el, type, function () { if (drag) announce(); drag = null; });
     });
-    Charts.zoomControl(root);
 
     paint();
     draw();

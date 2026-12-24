@@ -34,8 +34,7 @@ fig_4a_ui <- fig_panel("4a", "Ryc. 4.2", "Zero braków",
         lc_readout("p̂", tags$span(`data-role` = "phat", "0.0%"), color = "var(--upwr-ink)"),
         lc_readout("Wald", tags$span(`data-role` = "wald", "od 0.0% do 0.0%"), color = "var(--upwr-accent)"),
         lc_readout("Wilson", tags$span(`data-role` = "wilson", "od 0.0% do 7.1%"), color = unname(upwr_cat["szalwia"]))
-      ),
-      lc_chart_zoom_button()
+      )
     ),
     tags$div(class = "fig-zero-canvas",
       tags$div(class = "lc-ec", role = "img", `data-role` = "ci",

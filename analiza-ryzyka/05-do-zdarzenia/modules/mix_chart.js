@@ -97,8 +97,8 @@
       chart.setOption({
         grid: { top: 10 + root.lcD5Nb.legendRows(["dwaj dostawcy", "stałe p = 0.10"], w, fs) * Math.round(fs * 1.5) },
         xAxis: x,
-        // left: miejsce na przycisk lupy w lewym górnym rogu, gdy legenda się zawija.
-        legend: { left: w < 480 ? 30 : "auto", textStyle: { color: P.soft, fontFamily: P.mono, fontSize: fs }, itemWidth: 28, itemHeight: 10,
+        // left: na wąskim wykresie zawinięta legenda zaczyna się od lewej krawędzi.
+        legend: { left: w < 480 ? 0 : "auto", textStyle: { color: P.soft, fontFamily: P.mono, fontSize: fs }, itemWidth: 28, itemHeight: 10,
                   itemStyle: { opacity: 0 } },  // sama linia w ikonie, bez kropki
         series: [
           { id: "mix", lineStyle: { color: P.accent, width: 2 }, itemStyle: { color: P.accent },
@@ -158,7 +158,6 @@
       if (e.target.closest("[data-mix-reset]")) { S.d = START.d; S.n = START.n; S.showQ = false; S.showSplit = false; draw(); }
     });
 
-    Charts.zoomControl(box);
     paint();
     draw();
     Charts.onTheme(box, function () { paint(); draw(); });

@@ -64,18 +64,8 @@ lc_sf_figure <- function(fig, control = NULL, ratio = "2/1", max_height = "340px
   } else if (!is.null(control)) {
     control <- lc_sf_ctl(control)
   }
-  # bare: rycina krokowa — kontrolki i lupa są w pasku lc_step_widget.
-  bar <- if (bare) NULL else if (is.null(control) && is.null(toolbar)) {
-    # Bez kontrolek: sama lupa w rogu, bez pustego paska.
-    tags$div(class = "lc-sf-zoom", lc_chart_zoom_button())
-  } else {
-    lc_toolbar(control, toolbar, if (!model_layout) lc_chart_zoom_button())
-  }
-  if (model_layout) {
-    # Lupa pozostaje przy wykresie także po złożeniu kolumn.
-    stopifnot(length(body) == 2L, inherits(body[[2]], "shiny.tag"))
-    body[[2]] <- htmltools::tagAppendChild(body[[2]], tags$div(class = "lc-sf-zoom", lc_chart_zoom_button()))
-  }
+  # bare: rycina krokowa — kontrolki są w pasku lc_step_widget. Bez kontrolek nie ma paska.
+  bar <- if (!bare && !(is.null(control) && is.null(toolbar))) lc_toolbar(control, toolbar)
   # chartless: rycina bez wykresu (same odczyty albo rysunek z R w body, liczby w lc_sf_value()).
   tags$div(class = if (model_layout) "lc-sf lc-sf-model" else "lc-sf", `data-fig` = fig, `data-lc-nochart` = if (isTRUE(chartless)) NA,
     `data-config` = if (!is.null(config)) as.character(jsonlite::toJSON(config, auto_unbox = TRUE, digits = NA)),
@@ -257,13 +247,10 @@ lc_sf_styles <- function() tags$style(HTML("
   .lc-sf { position: relative; }
   /* Rycina chowa elementy atrybutem hidden; style przycisków (display) by go przebiły. */
   .lc-sf [hidden] { display: none !important; }
-  .lc-sf-zoom { position: absolute; right: .3em; top: .3em; z-index: 3; }
   .lc-sf-empty { text-align: center; color: var(--upwr-reference); font-size: 1.2em; padding: 3em 0; }
   .lc-sf-chart { position: relative; width: 100%; min-height: 14em; }
   .lc-sf-chart.is-strip { min-height: 7em; }
-  .lc-sf[data-lc-chart-large='true'] .lc-sf-chart.is-strip { min-height: 9em; }
   .lc-sf-chart > .lc-ec { position: absolute; inset: 0; }
-  .lc-sf[data-lc-chart-large='true'] .lc-sf-chart { max-height: none !important; min-height: 24em; }
   .lc-sf-legend { display: flex; flex-wrap: wrap; gap: .4em 1.4em; margin: .4em 0 0;
     font-size: .9em; color: var(--upwr-ink-soft); }
   .lc-sf-legend-item { display: inline-flex; align-items: center; }

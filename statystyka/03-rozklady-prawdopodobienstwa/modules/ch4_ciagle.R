@@ -122,8 +122,7 @@ ch4_ui <- list(
             choices = c("Normalny" = "normal", "Wykładniczy" = "exp",
                         "Jednostajny" = "unif"),
             selected = "normal", aria_label = "Rozkład źródłowy"))),
-          lc_sf_slider("ch4_step_n", "Wielkość próby", 50, 10000, 500, 50),
-          lc_chart_zoom_button()
+          lc_sf_slider("ch4_step_n", "Wielkość próby", 50, 10000, 500, 50)
         ),
         body = lc_sf_chart(0, ratio = "2.5/1", max_height = "400px")
       ))
@@ -192,8 +191,7 @@ ch4_ui <- list(
             lc_readout("b", tags$span(`data-role` = "b", "175.0")),
             lc_readout("P(a < X < b)", tags$span(`data-role` = "P", "0.468"),
                        color = "var(--upwr-accent)")
-          ),
-          lc_chart_zoom_button()
+          )
         ),
         tags$div(class = "lc-area-canvas",
           tags$div(class = "lc-ec", `data-role` = "pdf",
@@ -237,8 +235,7 @@ ch4_ui <- list(
             lc_readout("x", tags$span(`data-role` = "x", "1.00")),
             lc_readout("F(x)", tags$span(`data-role` = "F", "0.8413"),
                        color = "var(--upwr-accent)")
-          ),
-          lc_chart_zoom_button()
+          )
         ),
         tags$div(class = "lc-cdf-grid",
           tags$div(class = "lc-cdf-canvas",
