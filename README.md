@@ -24,6 +24,8 @@ Opis rdzenia i silnika rycin: [shared/README.md](shared/README.md). Reguły desi
 Z katalogu głównego repozytorium:
 
 ```sh
+scripts/build_iw.sh                                       # wszystkie wykłady i spis
+scripts/build_iw.sh --stat 1-5 --ar 2,7-9                 # wybrane wykłady i spis (opcje: --help)
 Rscript scripts/build_static.R statystyka/01-typy-danych   # jeden wykład → dist/statystyka/01-typy-danych.html
 Rscript scripts/build_index.R                              # spis: dist/index.html i dist/<kurs>/index.html
 ```
