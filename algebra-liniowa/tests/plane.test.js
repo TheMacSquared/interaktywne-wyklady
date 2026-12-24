@@ -28,6 +28,14 @@ test("zakres osi mieści każdą figurę z zakresu suwaków", () => {
   assert.equal(A.domain([[18, 18]]), 24);
 });
 
+test("wpisana liczba: przecinek, minus, zapis niepełny i zakres", () => {
+  assert.equal(A.parse("0,5", -9, 9), 0.5);
+  assert.equal(A.parse("−2.5", -9, 9), -2.5);
+  assert.equal(A.parse("-3", -9, 9), -3);
+  for (const bad of ["", "-", "abc", "1,2,3", "10", "1e5"]) assert.equal(A.parse(bad, -9, 9), null);
+  assert.equal(A.domain([[324, 324]]), 400);
+});
+
 test("odcinki siatki przycięte do okna", () => {
   assert.deepEqual(A.clip([-10, 1], [10, 1], 6, 4), { from: [-6, 1], to: [6, 1] });
   assert.equal(A.clip([-10, 5], [10, 5], 6, 4), null);

@@ -26,3 +26,15 @@
 @media (max-width: 640px) {
   .lc-sf[data-fig^="al_"]:not([data-fig="al_sarrus"]) .lc-sf-chart { aspect-ratio: 1 / 1 !important; }
 }
+
+/* Macierz do wpisania (al_matrix_input() w R/plane.R). */
+.al-input { display: inline-flex; align-items: center; gap: .4em; margin-right: 1.6em; }
+.al-input-name { font-style: italic; font-weight: 600; white-space: nowrap; }
+.al-input .al-mat { gap: .35em; padding: .35em .6em; }
+.al-field {
+  width: 3.6em; min-height: 44px; padding: 0 .3em; text-align: center;
+  font-family: var(--upwr-mono); font-size: max(16px, 1em); color: var(--upwr-ink);
+  background: var(--upwr-surface); border: 1px solid var(--upwr-rule); border-radius: 4px;
+}
+.al-field:focus { outline: 2px solid var(--upwr-accent); outline-offset: 1px; }
+.al-field[aria-invalid="true"] { border: 2px dashed var(--upwr-accent); }

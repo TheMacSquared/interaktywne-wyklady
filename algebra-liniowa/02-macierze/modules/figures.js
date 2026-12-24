@@ -5,7 +5,7 @@
   var A = window.alPlane, C = window.lcCharts;
   function fig(prepare, view) {
     return {
-      init: function (s, root) { s.root = root; s.els = root.querySelectorAll(".lc-ec"); },
+      init: function (s, root) { s.root = root; s.els = root.querySelectorAll(".lc-ec"); A.fields(root); },
       prepare: prepare,
       draw: view && function (v, P, k, s) {
         P.wrzos = C.token("--upwr-cat-wrzos", "#7a5a9a");
@@ -16,7 +16,7 @@
   var i = function (s) { return "<i>" + s + "</i>"; }, INV = i("A") + "<sup>−1</sup>";
 
   var wektor = fig(function (s, v, vals, root) {
-    s.A = A.read(vals, "m1", 2);
+    s.A = A.readFields(root, "m1", 2);
     s.x = [Number(vals.m1_x1), Number(vals.m1_x2)];
     s.Ax = A.apply(s.A, s.x);
     var col = function (p) { return A.macierz([[p[0]], [p[1]]]); };
@@ -36,7 +36,7 @@
   });
 
   var skladanie = fig(function (s, v, vals, root) {
-    var M = A.read(vals, "m3a", 2), N = A.read(vals, "m3b", 2);
+    var M = A.readFields(root, "m3a", 2), N = A.readFields(root, "m3b", 2);
     s.both = [A.mul(M, N), A.mul(N, M)];
     s.domain = A.domain(A.square(s.both[0]).concat(A.square(s.both[1])));
     A.formula(root, "wzor", [i("A") + "·" + i("B") + " = " + A.macierz(s.both[0]), i("B") + "·" + i("A") + " = " + A.macierz(s.both[1])]);
@@ -70,7 +70,7 @@
   pole.noteKey = function (vals, s) { return s.det === 0 ? "zero" : s.det < 0 ? "minus" : "plus"; };
 
   var odwrotna = fig(function (s, v, vals, root) {
-    s.A = A.read(vals, "m6", 2);
+    s.A = A.readFields(root, "m6", 2);
     s.det = A.det2(s.A);
     var parts = ["det " + i("A") + " = " + A.num(s.det, 3)];
     if (s.det !== 0) {
@@ -94,8 +94,9 @@
     return out;
   }
   var sarrus = {
+    init: function (s, root) { A.fields(root); },
     prepare: function (s, v, vals, root) {
-      s.M = A.read(vals, "m7", 3);
+      s.M = A.readFields(root, "m7", 3);
       var t = sarrusTerms(s.M), sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
       var list = function (a) { return a.map(function (x) { return x < 0 ? "(" + A.num(x, 0) + ")" : A.num(x, 0); }).join(" + "); };
       A.formula(root, "wzor", ['<span class="al-wrap">det ' + i("A") + " = " + list(t.plus) + " − [" + list(t.minus) + "]</span>", "det " + i("A") + " = " + A.num(sum(t.plus) - sum(t.minus), 0)]);

@@ -32,7 +32,7 @@ ch6_ui <- lecture_chapter("ch-odwrotna", "06", "Macierz odwrotna 2×2", tagList(
     Nie da się wtedy jednoznacznie cofnąć przekształcenia."),
   figure_panel("Ryc. 6.1", title = "Kiedy przekształcenie da się cofnąć",
     lc_sf_figure("al_odwrotna", ratio = .plane_ratio, max_height = .plane_height,
-      toolbar = al_matrix_sliders("m6", rbind(c(2, 1), c(1, 2)), -3, 3, 0.5, title = "Macierz A"),
+      toolbar = al_matrix_input("m6", rbind(c(2, 1), c(1, 2))),
       notes = list(zero = lc_status(tags$strong("Brak macierzy odwrotnej."), " Wyznacznik wynosi 0.")),
       after = al_live_formula())),
   lc_note("Co warto zauważyć", "Iloczyn \\(A\\cdot A^{-1}\\) daje macierz jednostkową \\(I\\).
@@ -47,10 +47,10 @@ ch7_ui <- lecture_chapter("ch-sarrus", "07", "Wyznacznik 3×3: reguła Sarrusa",
   lc_p("Dla macierzy 3×3 wyznacznik to suma trzech iloczynów wzdłuż przekątnych (z plusem)
     minus suma trzech iloczynów wzdłuż przekątnych przeciwnych (z minusem). Reguła Sarrusa
     pokazuje to schematycznie: dopisz dwie pierwsze kolumny z prawej strony i mnóż po przekątnych."),
-  lc_p("Zmieniaj wpisy macierzy. Poniżej widzisz sześć iloczynów i wynik."),
+  lc_p("Wpisz własne liczby do macierzy. Poniżej widzisz sześć iloczynów i wynik."),
   figure_panel("Ryc. 7.1", title = "Sześć przekątnych",
     lc_sf_figure("al_sarrus", ratio = "2/1", max_height = "300px", legend = TRUE,
-      toolbar = al_matrix_sliders("m7", rbind(c(2, 1, -1), c(-3, -1, 2), c(-2, 1, 2)), -3, 3, 1, title = "Macierz A"),
+      toolbar = al_matrix_input("m7", rbind(c(2, 1, -1), c(-3, -1, 2), c(-2, 1, 2))),
       after = al_live_formula())),
   lc_note("Uwaga", "Reguła Sarrusa działa tylko dla macierzy 3×3. Dla większych macierzy stosuje się
     rozwinięcie Laplace'a albo eliminację Gaussa."),

@@ -19,7 +19,8 @@ node --test algebra-liniowa/tests/*.test.js
 
 ## Co jest własne dla kursu
 
-- `R/plane.R`: suwaki wpisów ułożone jak w macierzy i miejsce na wzór liczony na żywo;
+- `R/plane.R`: macierz do wpisania (`al_matrix_input()`: wiele wpisów, dokładne wartości), suwaki
+  wpisów (`al_matrix_sliders()`: gdy liczy się płynna zmiana jednej macierzy) i miejsce na wzór liczony na żywo;
 - `R/plane.js`: obliczenia na macierzach 2×2 oraz opis rysunku płaszczyzny (jednakowa skala osi,
   siatka przekształcona macierzą) dla silnika `lcSF`; macierz składana w HTML;
 - `R/course_styles.css`: nawiasy macierzy i układ suwaków.

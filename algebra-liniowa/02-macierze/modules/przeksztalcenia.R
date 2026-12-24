@@ -13,12 +13,12 @@ ch1_ui <- lecture_chapter("ch-wektor", "01", "Macierz działa na wektor", tagLis
   lc_p("Macierz \\(A\\) bierze wektor \\(\\vec{x}\\) i zwraca nowy wektor \\(A\\vec{x}\\).
     Każdy wiersz daje jedną współrzędną wyniku: pierwszy wiersz to pierwsza
     współrzędna, drugi to druga."),
-  lc_p("Zmieniaj wpisy macierzy \\(A\\) i współrzędne \\(\\vec{x}\\). Niebieska strzałka
+  lc_p("Wpisz macierz \\(A\\) i zmieniaj suwakami współrzędne \\(\\vec{x}\\). Niebieska strzałka
     to \\(\\vec{x}\\), bordowa to \\(A\\vec{x}\\)."),
   figure_panel("Ryc. 1.1", title = "Wektor i jego obraz",
     lc_sf_figure("al_wektor", ratio = .plane_ratio, max_height = .plane_height,
       toolbar = tagList(
-        al_matrix_sliders("m1", rbind(c(2, 1), c(0, 1)), -3, 3, 0.5, title = "Macierz A"),
+        al_matrix_input("m1", rbind(c(2, 1), c(0, 1))),
         tags$div(class = "al-entries", role = "group", `aria-label` = "Wektor x", style = "--al-cols:1",
           tags$div(class = "al-entries-title", "Wektor x"),
           lc_sf_slider("m1_x1", "x₁", -3, 3, 1, 0.5),
@@ -58,8 +58,8 @@ ch3_ui <- lecture_chapter("ch-skladanie", "03", "Składanie przekształceń", ta
     lc_sf_figure("al_skladanie", charts = 2, pair = TRUE, ratio = "1/1", max_height = .plane_height,
       headings = list("Najpierw B, potem A: A·B", "Najpierw A, potem B: B·A"),
       toolbar = tagList(
-        al_matrix_sliders("m3a", rbind(c(1, 1), c(0, 1)), title = "Macierz A"),
-        al_matrix_sliders("m3b", rbind(c(0, -1), c(1, 0)), symbol = "b", title = "Macierz B")),
+        al_matrix_input("m3a", rbind(c(1, 1), c(0, 1))),
+        al_matrix_input("m3b", rbind(c(0, -1), c(1, 0)), name = "B")),
       after = al_live_formula())),
   lc_note("Co warto zauważyć", "Jeśli \\(A\\cdot B = B\\cdot A\\), obie figury się pokrywają.
     Dla większości par macierzy tak nie jest."),

@@ -4,7 +4,7 @@
   "use strict";
   var C = window.lcCharts, SF = window.lcSF;
   // Zakresy osi (od -D do D) i odstępy podziałek.
-  var DOMAINS = [[4, 1], [6, 1], [12, 2], [24, 4]];
+  var DOMAINS = [[4, 1], [6, 1], [12, 2], [24, 4], [60, 10], [120, 20], [400, 100]];
   var PATCH = 10;    // przekształcana siatka: linie całkowite od -10 do 10
 
   function mul(A, B) {
@@ -16,6 +16,50 @@
   // Bez resztek zmiennoprzecinkowych: 0.1 * 3 - 0.3 ma dać zero.
   function det2(A) { return Math.round((A[0][0] * A[1][1] - A[0][1] * A[1][0]) * 1e9) / 1e9 + 0; }  // + 0: bez −0
   function square(A) { return [[0, 0], [1, 0], [1, 1], [0, 1]].map(function (p) { return apply(A, p); }); }
+
+  // Liczba wpisana przez studenta: przecinek albo kropka, minus z klawiatury albo „−”.
+  // null, gdy zapis jest niepełny ("", "-") albo spoza zakresu.
+  function parse(text, min, max) {
+    var t = String(text).trim().replace(",", ".").replace("−", "-");
+    if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
+    var x = Number(t);
+    return x < min || x > max ? null : x;
+  }
+  // Pola al_matrix_input(): data-value trzyma ostatnią poprawną liczbę, więc rysunek
+  // nie znika w trakcie wpisywania; po wyjściu z pola niepoprawny zapis wraca do niej.
+  function fields(root) {
+    root.querySelectorAll(".al-field").forEach(function (f) {
+      var min = Number(f.dataset.min), max = Number(f.dataset.max), step = Number(f.dataset.step);
+      function show(x) { f.value = String(x).replace("-", "−").replace(".", ","); }
+      function take() {
+        var x = parse(f.value, min, max);
+        if (x !== null) f.dataset.value = x;
+        f.setAttribute("aria-invalid", x === null);
+      }
+      take();
+      show(Number(f.dataset.value));
+      f.addEventListener("input", take);   // przed przerysowaniem: silnik słucha na kontenerze pól
+      f.addEventListener("focus", function () { f.select(); });
+      f.addEventListener("blur", function () { show(Number(f.dataset.value)); take(); });
+      f.addEventListener("keydown", function (e) {
+        e.stopPropagation();               // strzałki nie przełączają rozdziału
+        if (e.key === "Enter") { f.blur(); return; }
+        if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+        e.preventDefault();
+        var x = Number(f.dataset.value) + (e.key === "ArrowUp" ? step : -step);
+        show(Math.round(Math.max(min, Math.min(max, x)) * 1e6) / 1e6);
+        f.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    });
+  }
+  function readFields(root, prefix, n) {
+    var M = [];
+    for (var i = 1; i <= n; i++) {
+      M.push([]);
+      for (var j = 1; j <= n; j++) M[i - 1].push(Number(root.querySelector("#" + prefix + "_" + i + j).dataset.value));
+    }
+    return M;
+  }
 
   // Macierz z suwaków al_matrix_sliders(prefix, …).
   function read(vals, prefix, n) {
@@ -101,6 +145,6 @@
     }).join("");
   }
 
-  window.alPlane = { mul: mul, apply: apply, det2: det2, square: square, read: read, domain: domain, clip: clip,
+  window.alPlane = { mul: mul, apply: apply, det2: det2, square: square, read: read, parse: parse, fields: fields, readFields: readFields, domain: domain, clip: clip,
                      plane: plane, num: num, macierz: macierz, formula: formula };
 })();
