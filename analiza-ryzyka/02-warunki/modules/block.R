@@ -226,6 +226,7 @@ warunki_monty_widget <- figure_panel(
   title = "Zostać przy bramce czy zmienić wybór?",
   full_width = TRUE,
   tags$div(class = "w2-monty",
+    `data-presenter` = rs_profile("#365475", "#142842", "#57343a", mood = c("smile", "listening", "pleased", "worried")),
     tags$div(`data-mt` = "controls"),
     tags$div(`data-mt` = "doors"),
     tags$div(`data-mt` = "feedback"),
