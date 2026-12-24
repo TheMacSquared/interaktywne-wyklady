@@ -64,6 +64,7 @@ ui <- lecture_page(
   module_label  = "Algebra liniowa",
   chapters      = .chapters,
   header_extras = tagList(
+    lc_proto_assets(shared_root, app_dir),
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),
     includeScript(file.path(shared_root, "lc_stat_figures.js")),

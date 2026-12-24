@@ -61,5 +61,6 @@ ui <- lecture_page(
   lecture_num   = "01",
   lecture_title = "Logika i zbiory",
   module_label  = "Algebra liniowa",
-  chapters      = .chapters
+  chapters      = .chapters,
+  header_extras = lc_proto_assets(shared_root, app_dir)
 )

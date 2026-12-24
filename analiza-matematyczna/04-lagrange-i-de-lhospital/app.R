@@ -61,5 +61,6 @@ ui <- lecture_page(
   lecture_num   = "04",
   lecture_title = "Twierdzenie Lagrange’a i reguła de L’Hospitala",
   module_label  = "Analiza matematyczna",
-  chapters      = .chapters
+  chapters      = .chapters,
+  header_extras = lc_proto_assets(shared_root, app_dir)
 )
