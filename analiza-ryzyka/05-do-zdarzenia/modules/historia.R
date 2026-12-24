@@ -1,5 +1,5 @@
 # Historia na otwarcie wykładu 05: numer 53 we włoskim lotto (rozdział 00).
-# Narzędzia: R/risk_story.R.
+# Narzędzia: shared/lc_story.R.
 #
 # Źródła faktów: 9Colonne i Quotidiano Nazionale (182 losowania bez numeru 53 na
 # kole weneckim, powrót 9 lutego 2005); The Irish Times, luty 2005 (ostatnio
@@ -32,7 +32,7 @@ h5_p <- 5 / 90   # szansa numeru w jednym losowaniu: 5 kul z 90
   rs_l("M0-36H282M0-92H282","#fff0d6",5),
   rs_series(0:5,function(i) rs_at(25+45*i,-75,rs_p("M-6 7V-4L0-11L6-4V7Z","#755052"))))
 
-h5_story <- risk_story("Numer 53 w loterii weneckiej (2003–2005)", list(
+h5_story <- lc_story("Numer 53 w loterii weneckiej (2003–2005)", list(
   list(name = "Pięć kul z dziewięćdziesięciu",
     text = "We włoskim lotto na każdym kole losuje się 5 kul z 90. Na kole weneckim numer 53 padł w maju 2003 roku. Potem przyszło kolejne losowanie bez niego, i następne. Nikogo to jeszcze nie dziwiło.",
     svg = rs_scene("h5-a", "Wenecja od strony laguny: dzwonnica, pałac dożów, gondola. W zbliżeniu bęben z ponumerowanymi kulami.",

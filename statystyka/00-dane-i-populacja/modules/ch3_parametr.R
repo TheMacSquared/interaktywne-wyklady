@@ -169,12 +169,11 @@ ch3_ui <- list(
       )
     ),
 
-    lc_p("W 1936 roku tygodnik Literary Digest zebrał ponad dwa miliony
-      odpowiedzi i błędnie wskazał zwycięzcę wyborów prezydenckich w USA.
-      Ankietę wysłano czytelnikom, właścicielom telefonów i samochodów,
-      a odpowiedziała część z nich. Dwa miliony odpowiedzi dały bardzo małą
-      zmienność próbkową, ale wokół złej wartości. Taki systematyczny błąd
-      w jedną stronę nazywamy ", gloss("obciążenie", "obciążeniem"), "."),
+    lc_p("Tak pomylił się „Literary Digest” z historii, która otwiera wykład.
+      Ponad dwa miliony odpowiedzi dały bardzo małą zmienność próbkową, ale
+      wokół złej wartości, bo zwolennicy jednego kandydata odsyłali karty
+      częściej niż zwolennicy drugiego. Taki systematyczny błąd w jedną stronę
+      nazywamy ", gloss("obciążenie", "obciążeniem"), "."),
 
     lc_note("Zasada", rule = TRUE,
       "Losowanie zabezpiecza przed obciążeniem, a duże n zmniejsza

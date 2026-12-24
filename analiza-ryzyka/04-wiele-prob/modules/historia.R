@@ -1,5 +1,5 @@
 # Historia na otwarcie wykładu 04: zakłady kawalera de Méré (rozdział 00).
-# Narzędzia: R/risk_story.R.
+# Narzędzia: shared/lc_story.R.
 #
 # Źródło faktów: list Pascala do Fermata z 29 lipca 1654 roku (szanse zakładu
 # o szóstkę w czterech rzutach jak 671 do 625, zakład w 24 rzutach niekorzystny).
@@ -51,7 +51,7 @@ stopifnot(round(1296 * h4_p_one) == 671)
   rs_box(-8,-81,16,43,"#fff0bd"),rs_p("M0-80Q-21-91 4-122Q2-104 11-95Q12-82 0-80Z","#ffae43"),
   rs_p("M0-80Q-7-84 0-102Q11-85 0-80Z","#fffdf3"))
 
-h4_story <- risk_story("Zakłady kawalera de Méré (1654)", list(
+h4_story <- lc_story("Zakłady kawalera de Méré (1654)", list(
   list(name = "Zakład o jedną szóstkę",
     text = "We Francji XVII wieku popularny był zakład: w czterech rzutach kostką wypadnie co najmniej jedna szóstka. Kawaler de Méré, dworzanin i gracz, wiedział, że ten zakład się opłaca. W długiej serii gier wygrywał nieco częściej, niż przegrywał.",
     svg = rs_scene("h4-a", "Paryski salon przy świecach. Dwaj gracze w strojach z epoki siedzą przy stole, na suknie leżą cztery kostki, na jednej wypadła szóstka.",

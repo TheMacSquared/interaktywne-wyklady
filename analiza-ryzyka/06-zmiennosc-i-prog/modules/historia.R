@@ -1,5 +1,5 @@
 # Historia na otwarcie wykładu 06: powódź w Holandii w 1953 roku (rozdział 00).
-# Narzędzia: R/risk_story.R.
+# Narzędzia: shared/lc_story.R.
 #
 # Źródła faktów: D. van Dantzig, „Economic Decision Problems for Flood Prevention”
 # i wykład na kongresie matematyków w 1954 roku (CWI); „Pieter Jacobus
@@ -54,7 +54,7 @@
     rs_p("M-5-16V-65Q27-52 37-16ZM-10-16H-43L-10-62Z","#fffdf3")),
   rs_at(0,0,rs_sea(207),sx=.47,sy=1),.h6_bank(h),rs_grass(546,318,1.3),rs_grass(762,322,1.9),rs_grass(709,326))
 
-h6_story <- risk_story("Powódź w Holandii w 1953 roku i wysokość wałów", list(
+h6_story <- lc_story("Powódź w Holandii w 1953 roku i wysokość wałów", list(
   list(name = "Wał z zapasem",
     text = "Duża część Holandii leży poniżej poziomu morza i chronią ją wały. Budowano je według najwyższej wody, jaką dotąd zapisano. W Hoek van Holland było to 3.28 m powyżej poziomu odniesienia.",
     svg = rs_scene("h6-a", "Przekrój przez wał. Po lewej morze z łatą wodowskazową, po prawej niżej położony teren z wiatrakiem, domami i polami tulipanów. Wał sięga ponad kreskę rekordu.",

@@ -1,22 +1,23 @@
 # ==========================================================================
-# WPROWADZENIE DO WYKŁADU: HISTORIA I MAPA
-# Każdy wykład otwierają: historia w kadrach (risk_story), pytanie z Bananpolu,
-# mapa wykładu (risk_map_table) i „Co już umiemy”. Rysunki danego wykładu są
-# w <wykład>/modules/historia.R. Wzór i zasady: R/DESIGN_CONTRACT.md.
+# WPROWADZENIE DO WYKŁADU: HISTORIA I MAPA (wspólne dla obu kursów)
+# lc_story() — historia w kadrach, lc_map_table() — mapa wykładu, rs_*() —
+# rysunek kadru. Rysunki danego wykładu są w <wykład>/modules/historia.R.
+# Zasady: shared/DESIGN_CONTRACT.md, „Wprowadzenie do wykładu”.
+# Ładować po lecture_layout.R (figure_panel, lc_action, lc_table).
 # ==========================================================================
 
-risk_story_css <- "
-  .risk-story-svg { display: block; width: 100%; max-width: 800px; height: auto; margin: .2em auto .4em; }
-  .risk-story-svg text { font-family: var(--upwr-sans); }
-  .risk-story-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; margin-bottom: .3em; }
-  .risk-story-name { font-weight: 700; font-size: 1.05em; }
-  .risk-story-step { font-family: var(--upwr-mono); font-size: .9em; color: var(--upwr-ink-subtle); white-space: nowrap; }
-  .risk-story-frame > p { min-height: 4.6em; margin: .4em 0; }
-  .risk-story-nav { display: flex; gap: .6em 1.2em; flex-wrap: wrap; }
-  @media print { .risk-story-frame[hidden] { display: block !important; } .risk-story-nav { display: none; } }
+lc_story_css <- "
+  .lc-story-svg { display: block; width: 100%; max-width: 800px; height: auto; margin: .2em auto .4em; }
+  .lc-story-svg text { font-family: var(--upwr-sans); }
+  .lc-story-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; margin-bottom: .3em; }
+  .lc-story-name { font-weight: 700; font-size: 1.05em; }
+  .lc-story-step { font-family: var(--upwr-mono); font-size: .9em; color: var(--upwr-ink-subtle); white-space: nowrap; }
+  .lc-story-frame > p { min-height: 4.6em; margin: .4em 0; }
+  .lc-story-nav { display: flex; gap: .6em 1.2em; flex-wrap: wrap; }
+  @media print { .lc-story-frame[hidden] { display: block !important; } .lc-story-nav { display: none; } }
 "
 
-risk_story_button <- function(step, label, icon, variant, disabled = FALSE) {
+lc_story_button <- function(step, label, icon, variant, disabled = FALSE) {
   b <- lc_action(paste0("story", step), label, icon = icon, variant = variant)
   b$attribs$id <- NULL
   b$attribs$class <- sub("action-button ", "", b$attribs$class, fixed = TRUE)
@@ -25,38 +26,38 @@ risk_story_button <- function(step, label, icon, variant, disabled = FALSE) {
   b
 }
 
-# frames: lista list(name, text, svg); svg z risk_story_svg().
-risk_story <- function(title, frames) {
+# frames: lista list(name, text, svg); svg z rs_scene() albo rs_diagram().
+lc_story <- function(title, frames) {
   n <- length(frames)
   figure_panel(label = "Przypadek", title = title, width_mode = "wide",
-    tags$style(HTML(risk_story_css)),
-    tags$div(class = "risk-story",
+    tags$style(HTML(lc_story_css)),
+    tags$div(class = "lc-story",
       tags$div(`aria-live` = "polite", lapply(seq_len(n), function(i) tags$div(
-        class = "risk-story-frame", hidden = if (i > 1) NA,
-        tags$div(class = "risk-story-head",
-          tags$span(class = "risk-story-name", frames[[i]]$name),
-          tags$span(class = "risk-story-step", sprintf("Kadr %d z %d", i, n))),
+        class = "lc-story-frame", hidden = if (i > 1) NA,
+        tags$div(class = "lc-story-head",
+          tags$span(class = "lc-story-name", frames[[i]]$name),
+          tags$span(class = "lc-story-step", sprintf("Kadr %d z %d", i, n))),
         frames[[i]]$svg,
         tags$p(frames[[i]]$text)))),
-      tags$div(class = "risk-story-nav",
-        risk_story_button("-1", "Wstecz", "prev", "outline", disabled = TRUE),
-        risk_story_button("1", "Dalej", "next", "solid")),
+      tags$div(class = "lc-story-nav",
+        lc_story_button("-1", "Wstecz", "prev", "outline", disabled = TRUE),
+        lc_story_button("1", "Dalej", "next", "solid")),
       htmltools::htmlDependency(
-        name = "risk-story", version = "1.0.0",
-        src = c(file = file.path(.LC_PROJ_ROOT, "R", "assets")),
-        script = "risk_story.js"
+        name = "lc-story", version = "1.0.0",
+        src = c(file = .LC_SHARED_ROOT),
+        script = "lc_story.js"
       )))
 }
 
 # Mapa wykładu: pytanie → rozdział → narzędzie. Nazwy rozdziałów jak w `title`.
-risk_map_table <- function(questions, chapters, tools, caption) {
+lc_map_table <- function(questions, chapters, tools, caption, tool_label = "Narzędzie") {
   lc_table(
     data.frame(question = paste0(seq_along(questions), ". ", questions),
       chapter = chapters, tool = tools),
     cols = list(
       lc_col("question", "Pytanie", "row"),
       lc_col("chapter", "Rozdział", "text"),
-      lc_col("tool", "Narzędzie", "text")
+      lc_col("tool", tool_label, "text")
     ),
     caption = caption, narrow = "cards", prose = TRUE
   )
@@ -78,7 +79,7 @@ rs_col <- list(night = "#142842", navy = "#365475", steel = "#537595", ice = "#a
   rust = "#d7633c", brick = "#ad4935")
 
 rs_svg <- function(aria, body) HTML(paste0(
-  '<svg class="risk-story-svg" viewBox="0 0 800 318" role="img" aria-label="', aria, '">', body, "</svg>"))
+  '<svg class="lc-story-svg" viewBox="0 0 800 318" role="img" aria-label="', aria, '">', body, "</svg>"))
 
 # Scena w ramce z zaokrąglonymi rogami; id musi być różne w każdym kadrze strony.
 rs_scene <- function(id, aria, ..., tag = NULL, tag_fill = rs_col$night) rs_svg(aria, paste0(
@@ -114,8 +115,9 @@ rs_tag <- function(text, fill = rs_col$night) {
 rs_card <- function(x, y, w, title, sub = NULL, type = "bad", h = if (is.null(sub)) 44 else 64) {
   col <- switch(type, bad = c("var(--upwr-accent-tint)", "var(--upwr-accent)"), ok = c("#d7eadd", "#24704a"), c("#fbfdfe", "#365475"))
   paste0(sprintf('<rect x="%g" y="%g" width="%g" height="%g" rx="6" style="fill:%s;stroke:%s;stroke-width:2"/>', x, y, w, h, col[1], col[2]),
-    rs_text(x + w / 2, y + 27, title, 16, weight = 700),
-    if (!is.null(sub)) rs_text(x + w / 2, y + 48, sub, 13, "var(--upwr-ink-subtle)", 400))
+    # Karty o stałym jasnym tle mają stały ciemny tekst, czytelny też w trybie ciemnym.
+    rs_text(x + w / 2, y + 27, title, 16, if (type == "bad") "var(--upwr-ink)" else "#1f2a36", 700),
+    if (!is.null(sub)) rs_text(x + w / 2, y + 48, sub, 13, if (type == "bad") "var(--upwr-ink-soft)" else "#44505c", 400))
 }
 # Zbliżenie w kole z przerywaną linią od miejsca na scenie (from: ścieżka).
 rs_lens <- function(id, x, y, r, from, ..., bg = rs_col$white, line = rs_col$navy) paste0(
@@ -213,3 +215,36 @@ rs_sea <- function(y, night = FALSE) rs_at(0,y,
   rs_p("M0 48Q143 26 316 52T800 35V318H0Z",if (night) "#163249" else "#347789"),
   rs_p("M0 96Q210 53 390 88T800 68V318H0Z",if (night) "#0e243b" else "#214d5f"),
   rs_ripples(0,4,796,84,if (night) "#527995" else "#bce2e6",44))
+
+# Cała postać od przodu; (0, 0) między stopami, wysokość około 158.
+# arms: "down", "hold" (ręce z przodu, np. z notesem), "up" (prawa ręka w górze).
+# skirt: spódnica zamiast spodni; extra: dodatki rysowane na wierzchu.
+rs_person <- function(top = "#537595", shade = "#365475", bottom = "#203653", hair = "#472733",
+                      skin = "#f7b77f", arms = "down", skirt = FALSE, long = FALSE,
+                      mood = c("calm", "pleased", "worried"), extra = "") {
+  mood <- match.arg(mood)
+  sleeve <- function(d) rs_l(d, top, 11, `stroke-linecap` = "round", `stroke-linejoin` = "round")
+  paste0(
+    if (long) rs_p("M-15-150Q-20-124-15-112H15Q20-124 15-150Z", hair),
+    if (skirt) paste0(rs_p("M-10-30H-3V-4H-10ZM3-30H10V-4H3Z", skin), rs_p("M-18-76H18L27-24H-27Z", bottom))
+    else rs_p("M-17-76H17L16-4H4L0-62L-4-4H-16Z", bottom),
+    rs_p("M-18 0V-4L-10-8H-2V0ZM18 0V-4L10-8H2V0Z", "#142842"),
+    switch(arms,
+      down = paste0(sleeve("M-21-113Q-28-94-25-74M21-113Q28-94 25-74"), rs_dots(c(-25, 25), -66, 5.5, skin)),
+      hold = paste0(sleeve("M-21-113Q-31-92-23-84L-8-86M21-113Q31-92 23-84L8-86")),
+      up = paste0(sleeve("M-21-113Q-28-94-25-74M21-113L33-128L31-146"), rs_dots(c(-25, 31), c(-66, -153), 5.5, skin))),
+    rs_p("M-24-112Q-22-124-9-126H9Q22-124 24-112L19-70H-19Z", top),
+    rs_p("M4-126H9Q22-124 24-112L19-70H7Z", shade),
+    if (arms == "hold") rs_dots(c(-6, 6), -86, 5.5, skin),
+    rs_p("M-6-134H6V-125L0-118L-6-125Z", "#ce7853"),
+    rs_oval(0, -143, 12, 14, skin),
+    rs_p("M-13-142Q-16-160 0-160Q16-160 13-142L10-149Q0-147-9-151Z", hair),
+    rs_dots(c(-4.5, 4.5), -142, 1.4, "#142842"),
+    rs_l(switch(mood, calm = "M-3-135H3", pleased = "M-4-136Q0-132 4-136", worried = "M-3-134Q0-137 3-134"), "#773942", 1.6),
+    extra)
+}
+
+# Sylwetka do zliczania; (0, 0) między stopami, wysokość 30.
+rs_icon <- function(x, y, fill, s = 1) rs_series(seq_along(x), function(i) rs_at(x[i], y[(i - 1) %% length(y) + 1],
+  rs_p("M-6-20Q-6-23-3-23H3Q6-23 6-20V-10H3.4V0H-3.4V-10H-6Z", fill[(i - 1) %% length(fill) + 1]),
+  rs_dots(0, -27.4, 3.6, fill[(i - 1) %% length(fill) + 1]), sx = s))

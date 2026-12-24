@@ -19,12 +19,11 @@ ch1_ui <- list(
                 następna grupa dałaby trochę inną."
     ),
 
-    lc_p("Wykład 03 zakończyliśmy ", gloss("centralne twierdzenie graniczne", "centralnym twierdzeniem granicznym"), ". Pokazało ono,
+    lc_p("Z ", gloss("centralne twierdzenie graniczne", "centralnego twierdzenia granicznego"), " wiemy,
       że średnia z próby jest ", gloss("zmienna losowa", "zmienną losową"), ": każda nowa próba daje inną średnią,
       a średnie z wielu prób układają się w ", gloss("rozkład próbkowy"), "
-      o środku μ i odchyleniu standardowym σ/√n. Tam patrzyliśmy na to od strony
-      populacji: znaliśmy μ i σ i pytaliśmy, jakie średnie z prób mogą wyjść.
-      W praktyce sytuacja jest odwrotna. Mamy jedną próbę, a μ nie znamy.
+      o środku μ i odchyleniu standardowym σ/√n. W praktyce mamy jednak tylko
+      jedną próbę, a μ nie znamy.
       W tym rozdziale nazwiemy to zadanie i zobaczymy, czego wymagamy od liczby,
       którą szacujemy nieznany parametr."),
 

@@ -462,7 +462,7 @@ warunki_sciaga_widget <- tagList(
 )
 
 # Mapa wykładu: pytania kierownika zmiany i rozdziały, które na nie odpowiadają.
-warunki_map_table <- risk_map_table(
+warunki_map_table <- lc_map_table(
   questions = c(
     "Co zmienia informacja, którą właśnie dostaliśmy?",
     "Jak często zdarza się incydent, gdy łożysko się grzeje?",

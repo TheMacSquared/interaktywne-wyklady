@@ -25,14 +25,11 @@ ch1_ui <- list(
                 różnica jest większa, niż przypadek zwykle wytwarza."
     ),
 
-    lc_p("Wykład 04 skończył się na pytaniach innego rodzaju niż „gdzie leży
-      parametr?”. Pytaliśmy, czy średni czas dojazdu przekracza 26 minut albo
-      czy poparcie przekracza 50%, i rozstrzygaliśmy to, sprawdzając, czy
-      ", gloss("przedział ufności"), " obejmuje wartość progową. Testowanie hipotez zajmuje się
-      właśnie takimi pytaniami: czy parametr ma konkretną wartość, czy dwie grupy
-      się różnią, czy dwie zmienne są ze sobą powiązane. Odpowiedzią nie jest
-      zakres wartości, tylko decyzja. Zaczniemy od przykładu, w którym taka
-      decyzja jest potrzebna."),
+    lc_p("Testowanie hipotez zajmuje się pytaniami, na które odpowiada się
+      „tak” albo „nie”: czy parametr ma konkretną wartość, czy dwie grupy się
+      różnią, czy dwie zmienne są ze sobą powiązane. ", gloss("przedział ufności", "Przedział ufności"), " podawał
+      zakres wartości, a tutaj odpowiedzią jest decyzja. Zaczniemy od
+      przykładu, w którym taka decyzja jest potrzebna."),
 
     # ========================================================================
     # SEKCJA 0: Case study otwierający

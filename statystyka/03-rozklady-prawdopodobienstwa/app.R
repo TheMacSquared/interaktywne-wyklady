@@ -46,6 +46,7 @@ source(file.path(shared_root, "palette.R"),        local = TRUE)
 source(file.path(shared_root, "theme_upwr.R"),     local = TRUE)
 source(file.path(shared_root, "shared.R"),         local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
+source(file.path(shared_root, "lc_story.R"), local = TRUE)
 
 # Globalne defaulty ggplot2 — motyw upwr + IBM Plex Sans + kolory geom-ów
 lc_apply_ggplot_defaults()
@@ -58,6 +59,8 @@ source(file.path(app_dir, "modules", "dist_figures.R"),  local = TRUE)
 for (.f in c("common", paste0("ch", 1:6), "ch2_var", "ch5_z", "ch5_calc", "ec")) {
   source(file.path(app_dir, "modules", paste0("stops_", .f, ".R")), local = TRUE)
 }
+source(file.path(app_dir, "modules", "historia.R"), local = TRUE)
+source(file.path(app_dir, "modules", "ch0_wprowadzenie.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch1_most.R"),      local = TRUE)
 source(file.path(app_dir, "modules", "ch2_ev_var.R"),    local = TRUE)
 source(file.path(app_dir, "modules", "ch3_dyskretne.R"), local = TRUE)
@@ -70,7 +73,7 @@ source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 # UI
 # ============================================================================
 
-.chapters <- list(ch1_ui, ch2_ev_var_ui, ch3_ui, ch4_ui,
+.chapters <- list(ch0_ui, ch1_ui, ch2_ev_var_ui, ch3_ui, ch4_ui,
                   ch5_ui, ch6_ui)
 
 source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)

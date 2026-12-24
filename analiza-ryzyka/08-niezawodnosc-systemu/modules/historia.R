@@ -1,5 +1,5 @@
 # Historia na otwarcie wykładu 08: lot British Airways 9 (rozdział 00).
-# Narzędzia: R/risk_story.R. Kadry osadza stop_proto_hi.R jako punkt P28.
+# Narzędzia: shared/lc_story.R. Kadry osadza stop_proto_hi.R jako punkt P28.
 #
 # Źródła faktów: „British Airways Flight 009” (Wikipedia); J. Albright,
 # „Case Study: British Airways 9” (code7700.com). Źródła podają ponowny rozruch
