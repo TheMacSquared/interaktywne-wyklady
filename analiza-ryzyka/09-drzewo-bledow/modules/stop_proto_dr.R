@@ -142,16 +142,16 @@ f9p_formula_svg <- function(rows, aria, w = 640, lh = 34) {
 f9p_fx_css <- tags$style(HTML("
   .f9p-fx { font-family: 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif !important; font-size: 21px; font-style: italic; }
   .f9p-fx-n { font-size: 14px; fill: var(--upwr-ink-subtle) !important; }
-  /* Drzewo, na prawo od niego szkic przekrojów, pod nimi wzór na całą szerokość. */
+  /* Drzewo, na prawo od niego szkic przekrojów (kadry 1 i 2), pod nimi wzór na całą szerokość. */
   [data-proto=P20] .f9p-cell:nth-child(1) { flex: 1 1 60%; }
-  [data-proto=P20] .f9p-cell:nth-child(2) { flex: 0 1 11em; align-self: center; }
-  [data-proto=P20] .f9p-cell:nth-child(3) { flex: 1 1 100%; }
+  [data-proto=P20] .f9p-cell:nth-child(2):not(:last-child) { flex: 0 1 11em; align-self: center; }
+  [data-proto=P20] .f9p-cell:last-child { flex: 1 1 100%; }
   [data-proto=P20] .f9p-cell > .f9p-note { font-family: var(--upwr-sans); line-height: 1.35; }
-  @container lc-fig (max-width: 600px) { [data-proto=P20] .f9p-cell:nth-child(n) { flex: 1 1 100%; } }
+  @container lc-fig (max-width: 600px) { [data-proto=P20] .f9p-cell:nth-child(n):nth-child(n) { flex: 1 1 100%; } }
 "))
 
 # Szkic przypominający część wspólną: dwa przecinające się koła K₁ i K₂ (kolory
-# jak w diagramie Venna z wykładu 01). Przy większych drzewach to jedna z par.
+# jak w diagramie Venna z wykładu 01).
 f9p20_venn <- local({
   r <- 58; cy <- 64; x1 <- 70; x2 <- 130; mid <- (x1 + x2) / 2
   dy <- sqrt(r^2 - ((x2 - x1) / 2)^2)
@@ -165,6 +165,29 @@ f9p20_venn <- local({
     sprintf('<path d="M%g %g A%g %g 0 0 1 %g %g A%g %g 0 0 1 %g %g Z" style="fill:color-mix(in srgb, var(--upwr-accent) 30%%, var(--upwr-surface));stroke:var(--upwr-accent);stroke-width:2"/>',
       mid, cy - dy, r, r, mid, cy + dy, r, r, mid, cy - dy),
     label(42, "K₁", 16), label(158, "K₂", 16), label(mid, "K₁ ∩ K₂", 12))
+})
+
+# Cztery przekroje drzewa z dwoma źródłami zapłonu, dokładnie: kolumny siatki 3 × 3
+# to bariery (D, obie, S), wiersze to źródła (I₁, oba, I₂), przekrój zajmuje 2 × 2 pola.
+# Kwadraty, nie koła: cztery koła dałyby osobne obszary trójek, a trzy przekroje naraz
+# wymagają wszystkich czterech liści, więc zachodzi wtedy także czwarty.
+f9p20_venn4 <- local({
+  u <- 64; o <- 4
+  square <- function(col, row, token) sprintf(
+    '<rect x="%g" y="%g" width="%g" height="%g" rx="9" style="fill:var(--upwr-cat-%s);fill-opacity:.35;stroke:var(--upwr-ink-soft);stroke-width:1.6"/>',
+    o + col * u, o + row * u, 2 * u, 2 * u, token)
+  label <- function(col, row, text, size, dy = 5) sprintf(
+    '<text x="%g" y="%g" font-size="%g" font-weight="700" text-anchor="middle">%s</text>',
+    o + (col + .5) * u, o + (row + .5) * u + dy, size, text)
+  svg <- f9p_svg(200, 200, "Cztery zachodzące na siebie kwadraty K₁, K₂, K₃, K₄. Sąsiednie mają część wspólną, a w środku zachodzą wszystkie cztery przekroje.",
+    square(0, 0, "niebo"), square(1, 0, "bursztyn"), square(0, 1, "szalwia"), square(1, 1, "wrzos"),
+    sprintf('<rect x="%g" y="%g" width="%g" height="%g" style="fill:color-mix(in srgb, var(--upwr-accent) 30%%, var(--upwr-surface));stroke:var(--upwr-accent);stroke-width:2"/>',
+      o + u, o + u, u, u),
+    label(0, 0, "K₁", 16), label(2, 0, "K₂", 16), label(0, 2, "K₃", 16), label(2, 2, "K₄", 16),
+    label(1, 0, "K₁ ∩ K₂", 12), label(0, 1, "K₁ ∩ K₃", 12), label(2, 1, "K₂ ∩ K₄", 12), label(1, 2, "K₃ ∩ K₄", 12),
+    label(1, 1, "wszystkie", 11.5, -2), label(1, 1, "cztery", 11.5, 12))
+  # Więcej napisów niż przy dwóch kołach, więc rysunek może urosnąć.
+  HTML(sub("max-width:200px", "max-width:260px", svg, fixed = TRUE))
 })
 
 f9p20_fx1 <- f9p_formula_svg(list(
@@ -197,11 +220,10 @@ f9p_20_ui <- tagList(f9p_fx_css, f9p_tree_ui("P20", "przypadek", "Liczba składn
     read = "K₁ = {I, D}; K₂ = {I, S}; 3 składniki"),
   f9p_frame("Dwa źródła zapłonu", "Drugie źródło zapłonu podwaja liczbę przekrojów, bo każde źródło łączy się z każdą barierą. Wzór potrzebuje części wspólnej każdej pary, każdej trójki i całej czwórki.",
     f9p_view(tree = "mid", p = c(I1 = "0.005", I2 = "0.003", D = "0.05", S = "0.08")),
-    f9p_view(svg = f9p20_venn, note = "Jedna z 6 par przekrojów."), f9p_view(svg = f9p20_fx2),
+    f9p_view(svg = f9p20_venn4, grow = 1, note = "Środek: wszystkie cztery przekroje naraz. To także część wspólna każdej trójki oraz par K₁, K₄ i K₂, K₃."), f9p_view(svg = f9p20_fx2),
     read = "K₁ = {I₁, D}; K₂ = {I₁, S}; K₃ = {I₂, D}; K₄ = {I₂, S}; 15 składników"),
   f9p_frame("Trzy źródła, trzy bariery", "Trzecie źródło (prace spawalnicze) i trzecie ogniwo ochrony (sygnał z czujki do instalacji) dają 3 · 3 = 9 przekrojów. Z każdego wiersza wzoru widać tylko początek.",
-    f9p_view(tree = "big", p = c(I1 = "0.005", I2 = "0.003", I3 = "0.002", D = "0.05", T = "0.02", S = "0.08")),
-    f9p_view(svg = f9p20_venn, note = "Jedna z 36 par przekrojów."), f9p_view(svg = f9p20_fx3),
+    f9p_view(tree = "big", p = c(I1 = "0.005", I2 = "0.003", I3 = "0.002", D = "0.05", T = "0.02", S = "0.08")), f9p_view(svg = f9p20_fx3),
     read = "9 przekrojów; 511 składników")
 )))
 
