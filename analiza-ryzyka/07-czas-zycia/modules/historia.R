@@ -1,4 +1,4 @@
-# Historia na otwarcie wykładu 07: samoloty Comet (rozdział 01).
+# Historia na otwarcie wykładu 07: samoloty Comet (rozdział 00).
 # Narzędzia: R/risk_story.R.
 #
 # Źródła faktów: FAA Lessons Learned, „De Havilland DH-106 Comet 1” (1290, 900,

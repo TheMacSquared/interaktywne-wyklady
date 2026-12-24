@@ -1,6 +1,6 @@
 # PROTOTYPY PUNKTÓW STOP (2026-12-02) — grupa rl: cztery sprawy na biurku -------
 #
-# Zamiast listy czterech spraw w rozdziale „Pytania o wentylator” (block.R): panel
+# Zamiast listy czterech spraw w rozdziale „Wprowadzenie” (block.R): panel
 # z czterema teczkami. Każda ma mały rysunek, opis sytuacji, pytanie, które z niej
 # wynika, i odnośnik do rozdziału z odpowiedzią. Mapa siedmiu pytań stoi niżej
 # i rozwija te cztery sprawy; panel jej nie powtarza.
@@ -77,22 +77,22 @@ c7pl_cases <- list(
   list(key = "a", icon = "oferty", from = "Dział zakupów", name = "Dwie oferty, jedna średnia",
     text = "Dwie oferty wentylatorów. Obie karty katalogowe podają ten sam średni czas do awarii: 1500 godzin.",
     qs = list(
-      list(n = 1, q = "Którą ofertę kupić, skoro średnie są równe?", go = c("ch-mttf", "02", "Funkcja niezawodności i MTTF")),
-      list(n = 5, q = "Co, jeśli wentylator się zużywa?", go = c("ch-weibull", "06", "Rozkład Weibulla")))),
+      list(n = 1, q = "Którą ofertę kupić, skoro średnie są równe?", go = c("ch-mttf", "01", "Funkcja niezawodności i MTTF")),
+      list(n = 5, q = "Co, jeśli wentylator się zużywa?", go = c("ch-weibull", "05", "Rozkład Weibulla")))),
   list(key = "b", icon = "protokol", from = "Laboratorium", name = "Protokół z przerwanego badania",
     text = "Badanie ośmiu wentylatorów przerwano po 1200 godzinach, a połowa egzemplarzy wciąż działała.",
     qs = list(
-      list(n = 2, q = "Co mówi badanie, w którym połowa wentylatorów jeszcze działa?", go = c("ch-cenzorowanie", "03", "Obserwacja cenzorowana")))),
+      list(n = 2, q = "Co mówi badanie, w którym połowa wentylatorów jeszcze działa?", go = c("ch-cenzorowanie", "02", "Obserwacja cenzorowana")))),
   list(key = "c", icon = "magazyn", from = "Magazyn", name = "Zapas do następnej dostawy",
     text = "Magazynier pyta, ile wentylatorów trzymać w zapasie do następnej dostawy.",
     qs = list(
-      list(n = 4, q = "Co, jeśli wentylator się nie starzeje? Ile sztuk trzymać w zapasie?", go = c("ch-wykladniczy", "05", "Rozkład wykładniczy i gamma")))),
+      list(n = 4, q = "Co, jeśli wentylator się nie starzeje? Ile sztuk trzymać w zapasie?", go = c("ch-wykladniczy", "04", "Rozkład wykładniczy i gamma")))),
   list(key = "d", icon = "przeglad", from = "Utrzymanie ruchu", name = "Plan przeglądów",
     text = "Do zatwierdzenia czeka plan: po ilu godzinach oglądać wentylator i czy wymieniać egzemplarz, który jeszcze działa.",
     qs = list(
-      list(n = 3, q = "Jak ryzykowna jest najbliższa godzina dla wentylatora, który już pracuje?", go = c("ch-jezyk", "04", "Dystrybuanta, gęstość i hazard")),
-      list(n = 6, q = "Dlaczego psuje się na początku i na końcu życia?", go = c("ch-wanna", "07", "Krzywa wannowa")),
-      list(n = 7, q = "Kiedy zaplanować przegląd i czy wymieniać sprawny egzemplarz?", go = c("ch-przeglad", "08", "Czas życia Bq i wymiana profilaktyczna"))))
+      list(n = 3, q = "Jak ryzykowna jest najbliższa godzina dla wentylatora, który już pracuje?", go = c("ch-jezyk", "03", "Dystrybuanta, gęstość i hazard")),
+      list(n = 6, q = "Dlaczego psuje się na początku i na końcu życia?", go = c("ch-wanna", "06", "Krzywa wannowa")),
+      list(n = 7, q = "Kiedy zaplanować przegląd i czy wymieniać sprawny egzemplarz?", go = c("ch-przeglad", "07", "Czas życia Bq i wymiana profilaktyczna"))))
 )
 
 c7pl_go <- function(go) tags$div(class = "c7pl-go",
