@@ -25,7 +25,7 @@ script_dir <- local({
 })
 repo_root <- normalizePath(file.path(script_dir, ".."), mustWork = TRUE)
 
-all_courses <- c("statystyka", "analiza-ryzyka")
+all_courses <- c("statystyka", "analiza-ryzyka", "algebra-liniowa")
 courses <- intersect(args, all_courses)
 if (!length(courses)) courses <- all_courses
 only <- setdiff(args, all_courses)

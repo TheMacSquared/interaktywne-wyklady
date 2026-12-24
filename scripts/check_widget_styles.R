@@ -2,7 +2,7 @@
 # Sprawdza też CSS osadzony w R i kontrolki składane przez JS po zmianie stanu.
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1])
 root <- dirname(dirname(normalizePath(script)))
-courses <- file.path(root, c("statystyka", "analiza-ryzyka"))
+courses <- file.path(root, c("statystyka", "analiza-ryzyka", "algebra-liniowa"))
 lectures <- unlist(lapply(courses, list.dirs, recursive = FALSE))
 lectures <- lectures[file.exists(file.path(lectures, "app.R"))]
 files <- list.files(c(file.path(root, "shared"), file.path(courses, "R"), lectures),
