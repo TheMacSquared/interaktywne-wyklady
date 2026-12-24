@@ -222,3 +222,11 @@ pudełku `is-wrapped` (opisy bez strzałek, jak przy zawiniętym rzędzie opisó
 
 Włączone w analizie ryzyka (`risk_formula()`), w statystyce domyślnie
 wyłączone. Testy: `statystyka/tests/testthat/test-formula-chunks.R`.
+
+## Wzornik ilustracji
+
+[Otwórz lokalny wzornik](../dist/wzornik.html) lub zbuduj go z katalogu głównego repozytorium poleceniem `Rscript makiety/wzornik/build.R`. Wymaga pakietu `jsonlite`. Plik HTML działa offline. Po zmianie rysunków uruchom polecenie ponownie.
+
+Wybierz kategorię lub wyszukaj element po nazwie. Karta pokazuje źródło, przykład użycia i rysunek do pobrania jako SVG. Przy pracy nad wykładem korzystaj z funkcji źródłowej, żeby zachować wspólny wygląd. Zasady kompozycji opisuje [kontrakt wizualny](DESIGN_CONTRACT.md#ilustracje-i-prototypy-punktów-stop).
+
+Przykłady R dodawaj w [build.R](../makiety/wzornik/build.R), a przykłady JavaScript w [catalogue.js](../makiety/wzornik/catalogue.js). Szablon strony jest w [index.html](../makiety/wzornik/index.html). Wzornik korzysta z istniejących ilustracji obu kursów i nie wymaga przebudowy wykładów.
