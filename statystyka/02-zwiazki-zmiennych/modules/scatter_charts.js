@@ -10,7 +10,7 @@
 //                             data-config {x, y, g, groups, colors, xlim, ylim}
 // Wykres: <div class="lc-ec" data-role="plot">. Odczyty w [data-role]. Start po
 // pojawieniu się kontenera w DOM (rozdziały renderują się przez renderUI),
-// przemalowanie przy zmianie motywu, S/M/L i lupy.
+// przemalowanie przy zmianie motywu i S/M/L.
 (function () {
   var Charts = window.lcCharts;
   var alpha = Charts.alpha;
@@ -158,7 +158,6 @@
       Charts.tween(root, sigma, target, function (v) { sigma = v; draw(); }, function () { sigma = target; draw(); });
     });
 
-    Charts.zoomControl(root);
     paint(); draw(); Charts.onTheme(root, paint);
   }
 
@@ -230,7 +229,6 @@
       Charts.tween(root, slope, target, function (v) { slope = v; draw(); }, function () { slope = target; draw(); });
     });
 
-    Charts.zoomControl(root);
     paint(); draw(); Charts.onTheme(root, paint);
   }
 
@@ -371,7 +369,6 @@
       else if (e.target.closest("[data-o-add]")) add();
     });
 
-    Charts.zoomControl(root);
     paint(); fresh(); Charts.onTheme(root, paint);
   }
 
@@ -447,7 +444,6 @@
       draw();
     });
 
-    Charts.zoomControl(root);
     paint(); Charts.onTheme(root, paint);
   }
 

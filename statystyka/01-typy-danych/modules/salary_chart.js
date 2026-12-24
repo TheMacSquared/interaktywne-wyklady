@@ -289,7 +289,6 @@
       refresh();
     });
 
-    Charts.zoomControl(root);
     generate();
     paint();
     refresh();

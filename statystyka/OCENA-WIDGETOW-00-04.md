@@ -4,6 +4,9 @@ Ocena z 2026-10-31, uzupełniona po wdrożeniu trzech kolejek klawiatury,
 czytelności i małej lupy. To lista kandydatów do kolejnych zmian, a nie decyzja o migracji
 wszystkich wykresów do Chart.js.
 
+Zmiana (2026-12-24): lupa przy wykresach nie sprawdziła się i została usunięta
+z obu kursów. Zalecenia o lupie poniżej są nieaktualne i zostają jako historia.
+
 Przegląd obejmuje panele rzeczywiście podłączone do `.chapters` wykładów
 00–04, ich kontrolki i skrypty obsługujące interakcję. Uwzględnia również
 podłączone prototypy rozdziału 6 wykładu 03; nie obejmuje usuniętych wariantów.
@@ -16,7 +19,7 @@ Zmiana kryterium (2026-11-05): ocena powstała, gdy Chart.js uzasadniała tylko
 potrzeba płynnej interakcji. Obecnie port wykresu R jest zyskiem także
 wtedy, gdy wiernie odtwarza obecny obraz — działa w wersji offline bez
 serwera R i zwiększa responsywność (zasada w `R/DESIGN_CONTRACT.md`, sekcja
-„Interaktywne wykresy Chart.js”). Zalecenia o lupie, klawiaturze
+„Interaktywne wykresy Chart.js”). Zalecenia o klawiaturze
 i czytelności poniżej pozostają aktualne; zdania wykluczające port
 wykresów R zostały poprawione.
 

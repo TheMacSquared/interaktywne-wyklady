@@ -201,19 +201,42 @@ jezyk_matrix_widget <- figure_panel(
   )
 )
 
+# Mapa wykładu: pytania dyrektora i rozdziały, które na nie odpowiadają.
+jezyk_map_table <- risk_map_table(
+  questions = c(
+    "Co w jednej historii jest zagrożeniem, a co zdarzeniem i skutkiem?",
+    "Jak często coś takiego się zdarza?",
+    "Jak policzyć szansę, gdy wszystkie wyniki są równie możliwe?",
+    "Jak zapisać „A lub B”, „A i B” oraz „nie A”?",
+    "Którym problemem zająć się najpierw?"),
+  chapters = c(
+    "Łańcuch ryzyka",
+    "Częstość empiryczna",
+    "Przestrzeń zdarzeń i klasyczna definicja prawdopodobieństwa",
+    "Działania na zdarzeniach i aksjomaty Kołmogorowa",
+    "Macierz ryzyka"),
+  tools = c(
+    "zagrożenie, ekspozycja, zdarzenie, skutek, zabezpieczenie",
+    "częstość, mianownik, długa seria obserwacji",
+    "przestrzeń zdarzeń Ω, iloraz liczby wyników",
+    "suma, iloczyn i dopełnienie zdarzeń, aksjomaty",
+    "prawdopodobieństwo i dotkliwość skutku, horyzont czasu"),
+  caption = "Pięć pytań o ryzyko w Bananpolu"
+)
+
 jezyk_block <- list(
-  id = "jezyk", title = "Język ryzyka",
+  id = "jezyk", first_num = 0L, title = "Język ryzyka",
   chapters = list(
     list(
-      id = "sytuacja", title = "Łańcuch ryzyka",
-      lead = "Skórka to jeszcze nie wypadek. W korytarzu Bananpolu znaleziono skórkę od banana. Brzmi jak
-        dowcip, ale pozwala precyzyjnie oddzielić zagrożenie, ekspozycję,
-        zdarzenie, skutek i zabezpieczenie.",
-      sections = list(
-        list(
-          id = "bananpol", title = "Witamy w Bananpolu",
-          body = list(
-            "Bananpol jest fikcyjnym importerem bananów. Firma ma rampę rozładunkową,
+      id = "wprowadzenie", title = "Wprowadzenie",
+      lead = "Jedno słowo „ryzyko” obejmuje źródło szkody, kontakt z nim, zdarzenie, skutek i ochronę. Analiza zaczyna się od rozdzielenia tych elementów.",
+      intro = "Zaczniemy od katastrofy, którą zna prawie każdy, i sprawdzimy, co dokładnie można w niej nazwać ryzykiem.",
+      body = list(
+        # Historia: Titanic (modules/historia.R).
+          h1_story,
+        "Na pytanie „jakie było ryzyko?” nie ma tu jednej odpowiedzi. Góra lodowa była źródłem możliwej szkody, ale dopóki żaden statek nie płynął w pobliżu, niczemu nie zagrażała. Trasa i prędkość doprowadziły do spotkania z lodem. Zderzenie było zdarzeniem, a śmierć około 1500 osób jego skutkiem. Szalupy miały ten skutek ograniczyć, lecz miejsc było za mało. Każdy z tych elementów opisują inne dane i na każdy wpływa się inaczej: wyborem trasy, prędkością albo liczbą szalup.",
+        lc_h3("Witamy w Bananpolu"),
+        "Bananpol jest fikcyjnym importerem bananów. Firma ma rampę rozładunkową,
                dojrzewalnię z chłodnią, magazyn wysokiego składowania, linię sortowania
                i pakowania, wózki widłowe oraz instalację chłodniczą z alarmami.
                Właśnie zaczynasz tu pracę jako inspektor bezpieczeństwa.",
@@ -226,10 +249,23 @@ jezyk_block <- list(
               "Wszystkie liczby w kursie są wymyślone na potrzeby dydaktyki i nie
                opisują żadnej prawdziwej firmy. Prawdziwe są tylko metody."
             ),
-            lc_note("Pytanie na start",
-              "Czy obecność skórki oznacza, że doszło do wypadku? Najpierw odpowiedz
-               intuicyjnie, dopiero potem uporządkuj historię."
-            ),
+        "Dyrektor pyta na początek: który problem rozwiązać najpierw? Jeśli wszystkie zdarzenia w firmie miałyby podobne skutki, wystarczyłoby porównać, jak często się zdarzają. Jeśli skutki się różnią, sama częstość nie wystarczy i trzeba patrzeć na dwie wielkości naraz. Zanim jednak cokolwiek porównamy, trzeba ustalić, co liczymy i spośród jakich przypadków.",
+        lc_h3("Mapa wykładu"),
+        "Pytanie dyrektora rozkłada się na pięć pytań. Każdy rozdział odpowiada na jedno z nich; ostatni rozdział zbiera wszystko w ściągę.",
+        jezyk_map_table,
+        lc_h3("Co już umiemy"),
+        "To pierwszy wykład serii, więc nie zakłada znajomości rachunku prawdopodobieństwa. Wystarczą ułamki i procenty oraz działania na zbiorach: suma, część wspólna i dopełnienie. Do zbiorów wrócimy w rozdziale 4, gdzie posłużą do zapisywania zdarzeń."
+      )
+    ),
+    list(
+      id = "sytuacja", title = "Łańcuch ryzyka",
+      lead = "Skórka to jeszcze nie wypadek. W korytarzu Bananpolu znaleziono skórkę od banana. Brzmi jak
+        dowcip, ale pozwala precyzyjnie oddzielić zagrożenie, ekspozycję,
+        zdarzenie, skutek i zabezpieczenie.",
+      sections = list(
+        list(
+          id = "notatka", title = "Notatka z porannego obchodu",
+          body = list(
             "Pierwszy dzień pracy zaczyna się od notatki z porannego obchodu:
                „skórka od banana na korytarzu przy dojrzewalni, ryzyko wypadku”.
                Notatka brzmi rozsądnie, ale nie da się z nią nic policzyć. Nie wiadomo,
@@ -237,6 +273,10 @@ jezyk_block <- list(
                leżała ani czym mogłoby się skończyć ewentualne potknięcie. Słowo
                „ryzyko” skleja tu kilka różnych rzeczy, a każda z nich wymaga innych
                danych i innego działania.",
+            lc_note("Pytanie na start",
+              "Czy obecność skórki oznacza, że doszło do wypadku? Najpierw odpowiedz
+               intuicyjnie, dopiero potem uporządkuj historię."
+            ),
             "Dlatego zanim pojawi się pierwszy wzór, rozkładamy historię na części.
                Rachunek prawdopodobieństwa dotyczy zdarzeń, czyli precyzyjnie
                opisanych wyników obserwacji. Jeżeli zdarzenie jest opisane mgliście,

@@ -41,8 +41,7 @@ s3p_11c_ui <- s3p_panel("Ryc. 1.2", "Lejek",
         lc_readout("Rozrzut przy n = 10", tags$span(`data-lejek` = "sd10", "–")),
         lc_readout("n = 100", tags$span(`data-lejek` = "sd100", "–")),
         lc_readout("n = 1000", tags$span(`data-lejek` = "sd1000", "–"), color = upwr_accent)
-      ),
-      lc_chart_zoom_button()
+      )
     ),
     tags$div(class = "lc-lejek-canvas",
       tags$div(class = "lc-ec", role = "img", `data-role` = "lejek",

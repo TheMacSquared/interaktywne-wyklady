@@ -10,8 +10,9 @@ prog_map_table <- lc_table(
             "Drugi raport: lina dźwigu",
             "Wiersz 5: założenia i niepewność",
             "Wiersze 1 i 7: zakres i kryteria, monitorowanie"),
-    chapter = c("Zmienność a próg", "Rozkład normalny", "Prawdopodobieństwo przekroczenia",
-                "Hierarchia interwencji", "Obciążenie–wytrzymałość", "Wykres kwantylowy", "Komunikat o ryzyku"),
+    chapter = c("Zmienność a próg", "Gęstość i rozkład normalny",
+                "Standaryzacja i prawdopodobieństwo przekroczenia", "Hierarchia interwencji",
+                "Model obciążenie–wytrzymałość", "Ciężki ogon i wykres kwantylowy", "Komunikat o ryzyku"),
     tool = c("odchylenie standardowe σ", "gęstość, pole pod krzywą, N(μ, σ)",
              "standaryzacja z, przekroczenie w zmianie", "przesunąć μ, zwęzić σ albo zmienić próg",
              "P(L > S), margines D = S − L", "wykres kwantylowy, ogon rozkładu",
@@ -30,15 +31,16 @@ prog_block <- list(id = "prog", title = "Przekroczenie progu", chapters = list(
   list(
     id = "raport", title = "Ryzyko przekroczenia progu",
     lead = "Każda poprawka raportu zależy od tego, czy przekroczenia biorą się ze średniej, czy z rozrzutu.",
-    intro = c(
-      "Na biurko kierownika dojrzewalni trafia raport z oceny ryzyka dla łożyska wentylatora 2. Stoi niżej, w siedmiu wierszach, i wygląda uspokajająco: średnia temperatura 82°C, próg ostrzegawczy 85°C, trzy stopnie zapasu, „w normie”. Każdy jego wiersz jest jednak błędny albo pusty. Przez cały wykład będziemy go poprawiać, wiersz po wierszu; poprawkę zobaczysz na końcu rozdziału, który ją uzasadnia."
-    ),
-    callout = list(
-      label = "Dane Bananpolu",
-      text = "Temperatura łożyska wentylatora: średnia 82°C, odchylenie standardowe 3°C, wewnętrzny próg ostrzegawczy 85°C. Jednostka obserwacji: pojedynczy pomiar w ustalonym trybie pracy; temperatura w °C. Udział pomiarów ponad progiem nie jest prawdopodobieństwem co najmniej jednego przekroczenia w całej zmianie. Próg jest demonstracyjny, a liczby fikcyjne.",
-      color = "uwaga"
-    ),
+    intro = "Zapas nad średnią albo nad dotychczasowym rekordem wygląda bezpiecznie. Zaczniemy od miejsca, w którym takie rozumowanie zawiodło.",
     body = list(
+      # Historia: powódź w Holandii w 1953 roku (modules/historia.R).
+      h6_story,
+      "W Bananpolu ten sam problem dotyczy jednego łożyska. Na biurko kierownika dojrzewalni trafia raport z oceny ryzyka dla łożyska wentylatora 2. Stoi niżej, w siedmiu wierszach, i wygląda uspokajająco: średnia temperatura 82°C, próg ostrzegawczy 85°C, trzy stopnie zapasu, „w normie”. Każdy jego wiersz jest jednak błędny albo pusty. Przez cały wykład będziemy go poprawiać, wiersz po wierszu; poprawkę zobaczysz na końcu rozdziału, który ją uzasadnia.",
+      risk_callout(list(
+        label = "Dane Bananpolu",
+        text = "Temperatura łożyska wentylatora: średnia 82°C, odchylenie standardowe 3°C, wewnętrzny próg ostrzegawczy 85°C. Jednostka obserwacji: pojedynczy pomiar w ustalonym trybie pracy; temperatura w °C. Udział pomiarów ponad progiem nie jest prawdopodobieństwem co najmniej jednego przekroczenia w całej zmianie. Próg jest demonstracyjny, a liczby fikcyjne.",
+        color = "uwaga"
+      )),
       # Raport P21 (przyjęty 17.11.2026): zła wersja szablonu raportu, oś całego wykładu
       z6p_get("z6p_21_ui"),
       "Raport odpowiada „w normie”, bo patrzy tylko na średnią. Żadnego z jego wierszy nie da się jednak poprawić bez odpowiedzi na pytanie, które prowadzi przez cały wykład: jak często przekraczamy granicę — i czy przekroczenia to wyjątki, czy zwykła praca łożyska? Jeśli temperatura trzyma się blisko średniej, próg leży daleko w ogonie i przekroczenia są rzadkie. Jeśli wyniki rozrzucają się szeroko, przy tej samej średniej spora część pomiarów wypada ponad progiem, a o tym, co zrobić, decyduje źródło: zbyt wysoka średnia czy zbyt duży rozrzut.",

@@ -58,7 +58,7 @@
       ]
     }, { onResize: function () { layout(); syncHandle(); } });
 
-    // Margines i nazwa osi zależą od szerokości i kroju (lupa, S/M/L, telefon).
+    // Margines i nazwa osi zależą od szerokości i kroju (S/M/L, telefon).
     function layout() {
       if (!C) return;
       var size = Charts.axisFontSize(root), width = chart.getWidth ? chart.getWidth() : 640;
@@ -151,7 +151,6 @@
       setCase(Number(b.getAttribute("data-c-case")));
     });
 
-    Charts.zoomControl(root);
     paint();
     setCase(0);
     Charts.onTheme(root, paint);

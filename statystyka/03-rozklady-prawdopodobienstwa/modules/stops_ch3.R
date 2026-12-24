@@ -36,8 +36,7 @@ s3p_3a_ui <- s3p_panel("Ryc. 3.6", "Czy V-1 celowały?",
     body = lc_step_widget("s3p_3a",
       steps = c("Mapa trafień", "Siatka", "Zliczenia", "Losowo?"),
       toolbar = lc_toolbar(
-        lc_sf_action("shuffle", "s3p_3a_shuffle", "Rozrzuć 537 trafień losowo", icon = "shuffle"),
-        lc_chart_zoom_button()),
+        lc_sf_action("shuffle", "s3p_3a_shuffle", "Rozrzuć 537 trafień losowo", icon = "shuffle")),
       body = tagList(
         lc_sf_chart(0, ratio = "1.6/1", max_height = "470px"),
         tags$div(class = "lc-sf-legend", hidden = NA),
@@ -72,7 +71,6 @@ s3p_3b_ui <- s3p_panel("Ryc. 3.9", "Konie Bortkiewicza",
                   label = sprintf("średnia %s, wariancja %s", lc_fmt(s3p_bk_mean, 2), lc_fmt(s3p_bk_var, 2))),
     body = lc_step_widget("s3p_3b",
       steps = c("Dane", "Średnia i wariancja", "Model Pois(λ)"),
-      toolbar = lc_toolbar(lc_chart_zoom_button()),
       body = lc_sf_chart(0, ratio = "2.2/1", max_height = "420px")
     ))
 )

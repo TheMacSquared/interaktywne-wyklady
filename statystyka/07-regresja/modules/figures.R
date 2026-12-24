@@ -621,7 +621,6 @@ ch3_control_fig <- function() {
     body = lc_step_widget("ch3_control",
       title = "Efekt pozorny i kontrola zmiennych",
       steps = c("Czytanie ~ dochód", "Czytanie ~ lunch", "Model z kontrolą"),
-      toolbar = lc_toolbar(lc_chart_zoom_button()),
       body = lc_sf_chart(0, "2/1", "440px"),
       extra = tags$div(`data-role` = "info")))
 }
@@ -731,8 +730,7 @@ ch3b_simpson_fig <- function() {
       steps = c("Jedna linia dla wszystkich", "Pokaż gatunki", "Kontroluj gatunek"),
       toolbar = lc_toolbar(lc_readouts(
         lc_readout("Nachylenie bez gatunku", sprintf("%.2f", coef(simple)[["bill_length_mm"]])),
-        lc_readout("Nachylenie po kontroli gatunku", sprintf("%.2f", coef(ctrl)[["bill_length_mm"]]), color = upwr_accent)),
-        lc_chart_zoom_button()),
+        lc_readout("Nachylenie po kontroli gatunku", sprintf("%.2f", coef(ctrl)[["bill_length_mm"]]), color = upwr_accent))),
       # Legenda gatunków nad wykresem, pod paskiem kroków.
       body = tagList(tags$div(class = "lc-sf-legend", hidden = NA), lc_sf_chart(0, "2/1", "440px"))))
 }

@@ -206,7 +206,6 @@
       setEk(+b.dataset.kSet);
     });
 
-    Charts.zoomControl(root);
     paint();
     draw();
     Charts.onTheme(root, function () { paint(); draw(); });

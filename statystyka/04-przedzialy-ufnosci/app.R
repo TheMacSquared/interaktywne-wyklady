@@ -120,7 +120,6 @@ ui <- lecture_page(
       /* Wykresy ECharts wypełniają kontener z aspect-ratio. */
       .lc-ec { position: absolute; inset: 0; }
       .fig-zero-canvas { position: relative; aspect-ratio: 2.4 / 1; touch-action: none; margin-top: .6em; }
-      .fig-zero[data-lc-chart-large='true'] .fig-zero-canvas { aspect-ratio: 1.65 / 1; }
       .fig-zero .fig-zero-range { width: 100%; cursor: pointer; }
       @media (max-width: 640px) { .fig-zero-canvas { aspect-ratio: 1.4 / 1; } }
     "))

@@ -226,6 +226,7 @@ warunki_monty_widget <- figure_panel(
   title = "Zostać przy bramce czy zmienić wybór?",
   full_width = TRUE,
   tags$div(class = "w2-monty",
+    `data-presenter` = rs_profile("#365475", "#142842", "#57343a", mood = c("smile", "listening", "pleased", "worried")),
     tags$div(`data-mt` = "controls"),
     tags$div(`data-mt` = "doors"),
     tags$div(`data-mt` = "feedback"),
@@ -460,19 +461,56 @@ warunki_sciaga_widget <- tagList(
   )
 )
 
+# Mapa wykładu: pytania kierownika zmiany i rozdziały, które na nie odpowiadają.
+warunki_map_table <- risk_map_table(
+  questions = c(
+    "Co zmienia informacja, którą właśnie dostaliśmy?",
+    "Jak często zdarza się incydent, gdy łożysko się grzeje?",
+    "Jaka jest szansa, że kolejne zdarzenia zajdą jedno po drugim?",
+    "Jakie jest ryzyko dla całej hali, skoro zmiany różnią się warunkami?",
+    "Kiedy informacja niczego nie zmienia?",
+    "Jak porównać ryzyko w dwóch grupach zmian?"),
+  chapters = c(
+    "Warunek",
+    "Prawdopodobieństwo warunkowe",
+    "Reguła iloczynu i reguła łańcuchowa",
+    "Układ zupełny zdarzeń i prawdopodobieństwo całkowite",
+    "Niezależność zdarzeń",
+    "Różnica i iloraz ryzyk"),
+  tools = c(
+    "liczenie w zawężonej grupie przypadków",
+    "P(A | B), naturalne częstości",
+    "mnożenie wzdłuż gałęzi drzewa",
+    "suma po wszystkich gałęziach drzewa",
+    "porównanie P(A | B) z P(A)",
+    "różnica ryzyk, iloraz ryzyk"),
+  caption = "Sześć pytań o ryzyko incydentu na zmianie"
+)
+
 warunki_block <- list(
-  id = "warunki", title = "Warunki zmieniają ocenę",
+  id = "warunki", first_num = 0L, title = "Warunki zmieniają ocenę",
   chapters = list(
     list(
-      id = "pytanie", title = "Warunek", lead = "Idź na całość. Zaczynamy w studiu teleturnieju, gdzie klasyczne liczenie szans zawodzi.",
+      id = "wprowadzenie", title = "Wprowadzenie",
+      lead = "Nowa informacja może zmienić prawdopodobieństwo, choć nie zmienia tego, co już się wydarzyło.",
       intro = c(
         "Zaczynamy w studiu „Idź na całość”. Przed Tobą trzy bramki: za jedną nagroda, za dwiema Zonk. Wybierasz jedną. Prowadzący — który wie, gdzie stoi nagroda — otwiera jedną z pozostałych bramek i pokazuje Zonka. I pada pytanie, od którego zaczęły się dekady sporów: zostajesz przy swojej bramce czy zmieniasz?",
         "Klasyczna definicja z wykładu 01 podpowiada odpowiedź od ręki: zamknięte zostały dwie bramki, obie równie możliwe, więc szansa wynosi 1/2 i zmiana niczego nie daje. Zanim przeczytasz cokolwiek dalej, zagraj kilka rund i uruchom symulację tysiąca gier. Zapisz w głowie odpowiedź na jedno pytanie: czy ruch prowadzącego czegoś Cię nauczył, czy niczego nie zmienił?"
       ),
       body = list(
         risk_try("wybierz bramkę, zdecyduj, czy zostajesz, czy zmieniasz, i sprawdź wynik. Po pierwszej grze dograj „+1000” i zapisz odsetek wygranych przy pozostaniu i przy zmianie."),
-        warunki_monty_widget
-      ),
+        warunki_monty_widget,
+        "W dojrzewalni Bananpolu informacje przychodzą przez cały czas: grzeje się łożysko, zaczęło się lato, trwa nocna zmiana. Kierownik chce znać ryzyko incydentu na dzisiejszej zmianie. Jeśli informacja zmienia szansę incydentu, trzeba ją uwzględnić w rachunku. Jeśli niczego nie zmienia, można ją pominąć. Teleturniej pokazuje, że samo wrażenie nie rozstrzyga, z którym przypadkiem mamy do czynienia.",
+        lc_h3("Mapa wykładu"),
+        "Pytanie kierownika rozkłada się na sześć pytań. Każdy rozdział odpowiada na jedno z nich i dokłada jedno narzędzie; ostatni rozdział zbiera wszystko w ściągę.",
+        warunki_map_table,
+        lc_h3("Co już umiemy"),
+        "Z wykładu 01 wracają zdarzenia i działania na nich oraz częstość liczona względem właściwego mianownika. Wraca też klasyczna definicja prawdopodobieństwa, która wymaga, żeby wszystkie wyniki były równie możliwe. Teleturniej sprawdza, czy ten warunek jest nadal spełniony, gdy ktoś coś nam pokazał. Dochodzi jedno nowe pojęcie: prawdopodobieństwo warunkowe."
+      )
+    ),
+    list(
+      id = "pytanie", title = "Warunek", lead = "Informacja zawęża zbiór przypadków, wśród których liczymy. To dlatego ruch prowadzącego zmienia szanse.",
+      intro = "Wynik symulacji kłóci się z pierwszą intuicją. Najpierw wyjaśnimy, co zmienił ruch prowadzącego, a potem przeniesiemy to samo rozumowanie ze studia do dojrzewalni Bananpolu.",
       sections = list(
         list(
           id = "lekcja", title = "Co właściwie zrobił prowadzący?",

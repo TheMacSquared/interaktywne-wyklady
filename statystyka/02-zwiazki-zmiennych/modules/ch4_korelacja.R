@@ -121,8 +121,7 @@ ch4_ui <- list(
           lc_readouts(
             lc_readout("r", tags$span(`data-role` = "r", "0.69"), color = "var(--upwr-accent)"),
             lc_readout("r²", tags$span(`data-role` = "r2", "48%"))
-          ),
-          lc_chart_zoom_button()
+          )
         ),
         tags$div(class = "lc-scat-canvas",
           tags$div(class = "lc-ec", role = "img", `data-role` = "plot",
@@ -159,8 +158,7 @@ ch4_ui <- list(
             lc_readout("Nachylenie", tags$span(`data-role` = "b", "0.80")),
             lc_readout("SD reszt", tags$span(`data-role` = "sd", "0.26")),
             lc_readout("r", tags$span(`data-role` = "r", "0.95"), color = "var(--upwr-accent)")
-          ),
-          lc_chart_zoom_button()
+          )
         ),
         tags$div(class = "lc-scat-canvas",
           tags$div(class = "lc-ec", role = "img", `data-role` = "plot",

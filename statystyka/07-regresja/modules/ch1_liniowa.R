@@ -169,8 +169,7 @@ ch1_ui <- list(
         steps = c("Dane", "Średnie X i Y", "Odchylenia standardowe", "Korelacja r",
                   "Nachylenie b₁", "Wyraz wolny b₀"),
         toolbar = lc_toolbar(
-          lc_sf_action("new", "ch1_corr_new", "Nowa próba", icon = "shuffle", variant = "outline"),
-          lc_chart_zoom_button()
+          lc_sf_action("new", "ch1_corr_new", "Nowa próba", icon = "shuffle", variant = "outline")
         ),
         body = lc_sf_chart(0, "2/1", "460px"),
         extra = tags$div(`data-role` = "info")
@@ -348,8 +347,7 @@ ch1_ui <- list(
         steps = c("Dane", "Średnia Y", "Linia regresji", "Reszty",
                   "Wynik modelu", "Inna prosta?"),
         toolbar = lc_toolbar(
-          lc_sf_action("new", "ch1_ols_new", "Nowa próba", icon = "shuffle", variant = "outline"),
-          lc_chart_zoom_button()
+          lc_sf_action("new", "ch1_ols_new", "Nowa próba", icon = "shuffle", variant = "outline")
         ),
         body = lc_sf_chart(0, "2/1", "460px")
       ))

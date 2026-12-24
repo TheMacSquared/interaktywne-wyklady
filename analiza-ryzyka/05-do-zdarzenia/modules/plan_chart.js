@@ -147,7 +147,6 @@
       if (e.target.closest("[data-plan-reset]")) { S.n = START; S.all = false; draw(); }
     });
 
-    Charts.zoomControl(box);
     paint();
     draw();
     Charts.onTheme(box, function () { paint(); draw(); });

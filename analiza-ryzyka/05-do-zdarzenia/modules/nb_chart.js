@@ -102,8 +102,8 @@
       chart.setOption({
         grid: { top: 16 + legendRows(["r = 1 (geometryczny)", "r = 10", "średnia r/p"], w, fs) * Math.round(fs * 1.5) },
         xAxis: x, yAxis: y,
-        // left: miejsce na przycisk lupy w lewym górnym rogu, gdy legenda się zawija.
-        legend: { left: w < 480 ? 30 : "auto", textStyle: { color: P.soft, fontFamily: P.mono, fontSize: fs }, itemWidth: 28, itemHeight: 10,
+        // left: na wąskim wykresie zawinięta legenda zaczyna się od lewej krawędzi.
+        legend: { left: w < 480 ? 0 : "auto", textStyle: { color: P.soft, fontFamily: P.mono, fontSize: fs }, itemWidth: 28, itemHeight: 10,
                   itemStyle: { opacity: 0 } },  // sama linia w ikonie, bez kropki
         series: [
           { id: "geo", lineStyle: { color: P.subtle, width: 1.6, type: [5, 4] }, itemStyle: { color: P.subtle } },
@@ -170,7 +170,6 @@
       if (e.target.closest("[data-nb-reset]")) { S.r = START.r; S.p = START.p; draw(); }
     });
 
-    Charts.zoomControl(box);
     draw();
     paint();
     Charts.onTheme(box, function () { paint(); draw(); });

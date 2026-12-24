@@ -360,8 +360,7 @@ ch4_ui <- list(
               selected = "sleep_grade"
             )),
             lc_sf_slider("ch4_n", "Wielkość próby (n)", 15, 100, 40, 5),
-            lc_sf_action("new", "ch4_new_sample", "Losuj próbę", icon = "shuffle", variant = "solid"),
-            lc_chart_zoom_button()
+            lc_sf_action("new", "ch4_new_sample", "Losuj próbę", icon = "shuffle", variant = "solid")
           ),
           body = lc_sf_chart(0, "2.5/1", "380px")
         )
@@ -406,8 +405,7 @@ ch4_ui <- list(
           steps = c("Dane", "Korelacja z próby", "Statystyka testowa",
                     "p-wartość i decyzja"),
           toolbar = lc_toolbar(
-            lc_caption("Dane: te same co w teście dwustronnym powyżej."),
-            lc_chart_zoom_button()
+            lc_caption("Dane: te same co w teście dwustronnym powyżej.")
           ),
           body = lc_sf_chart(0, "2.5/1", "380px")
         )

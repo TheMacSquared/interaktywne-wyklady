@@ -176,7 +176,6 @@
       p = +b.dataset.pSet; draw();
     });
 
-    Charts.zoomControl(root);
     paint();
     draw();
     Charts.onTheme(root, function () { paint(); draw(); });

@@ -106,7 +106,6 @@
     });
     current = { root: root, pie: pie, bar: bar, el: { pie: ePie, bar: eBar },
       cfg: JSON.parse(root.getAttribute("data-config")), revealed: false };
-    Charts.zoomControl(root);
     Charts.onTheme(root, function () { paint(root); });
     Charts.onDispose(root, function () { current = null; });
     paint(root);

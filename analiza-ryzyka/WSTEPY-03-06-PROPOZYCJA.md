@@ -1,5 +1,8 @@
 # Rozdziały wprowadzające do wykładów 03–06 — propozycja
 
+> Wdrożone 24 grudnia 2026 w innej postaci: rozdział 00 z historią, pytaniem, mapą
+> i „Co już umiemy”. Obowiązujący wzór: `R/DESIGN_CONTRACT.md`, „Wprowadzenie do wykładu”.
+
 Wzór: rozdział 1 wykładu 07 „Pytania o wentylator” (`07-czas-zycia/modules/block.R`, `zycie_map_table`).
 
 Szkielet, który powtarzamy w każdym wykładzie:

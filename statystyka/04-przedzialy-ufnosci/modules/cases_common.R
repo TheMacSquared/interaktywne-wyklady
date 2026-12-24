@@ -147,7 +147,7 @@ s4_case_widget <- function(id, cfg, config, notes) {
   lc_sf_figure("s4-case", bare = TRUE, config = config,
     body = lc_step_widget(id,
       steps = sub("^[0-9]+\\.\\s*", "", cfg$steps),
-      toolbar = lc_toolbar(lc_step_from(n_core, chips), lc_chart_zoom_button()),
+      toolbar = lc_toolbar(lc_step_from(n_core, chips)),
       body = s4_case_body(cfg$type),
       extra = tags$div(class = "s4-case-notes", notes)
     ))

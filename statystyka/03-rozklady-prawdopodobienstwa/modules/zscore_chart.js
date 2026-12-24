@@ -131,7 +131,6 @@
     Charts.listen(elX, "pointermove", function (e) { if (drag) move(e); });
     ["pointerup", "pointercancel"].forEach(function (t) { Charts.listen(elX, t, function () { drag = false; }); });
 
-    Charts.zoomControl(root);
     paint();
     draw();
     Charts.onTheme(root, paint);

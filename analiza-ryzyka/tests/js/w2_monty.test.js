@@ -45,14 +45,20 @@ test("symulacja sumuje gry i daje około 1/3 i 2/3", () => {
 
 test("kroki gry: przyciski, karty bramek i komunikaty", () => {
   const rnd = mulberry32(3), g = M.newGame(rnd);
-  assert.match(M.controlsHtml(g), /Krok 1 z 3.*data-mt-act="door1".*data-mt-act="door3"/s);
-  assert.match(M.doorsHtml(g), /--lc-stat-cols:3/);
+  assert.match(M.controlsHtml(g), /Krok 1 z 3/);
+  assert.deepEqual(M.doorsHtml(g).match(/data-mt-act="door[123]"/g),
+    ['data-mt-act="door1"', 'data-mt-act="door2"', 'data-mt-act="door3"']);
+  assert.doesNotMatch(M.doorsHtml(g), /Nagroda|Zonk/);
   assert.equal(M.feedbackHtml(g), "");
   M.choose(g, 1, rnd);
-  assert.match(M.controlsHtml(g), new RegExp("Zonka za bramką " + g.opened + "\\.</p>"));
+  assert.match(M.controlsHtml(g), new RegExp("Zonka za bramką " + g.opened + "\\."));
   assert.match(M.feedbackHtml(g), /Nowa informacja:/);
+  assert.match(M.doorsHtml(g), new RegExp(g.opened + " · Zonk"));
+  assert.doesNotMatch(M.doorsHtml(g), /Nagroda|data-mt-act="door/);
   M.stay(g);
   assert.match(M.controlsHtml(g), /data-mt-act="new"/);
   assert.match(M.feedbackHtml(g), g.fin === g.prize ? /lc-status-ok.*Nagroda!/ : /lc-status-warning.*Zonk\./);
-  assert.match(M.doorsHtml(g), /Twój ostateczny wybór/);
+  assert.match(M.doorsHtml(g), new RegExp("Twój wybór " + g.fin + ", samochód za bramką " + g.prize));
+  assert.equal(M.doorsHtml(g).match(/· Zonk/g).length, 2);
+  assert.equal(M.doorsHtml(g).match(/· Nagroda/g).length, 1);
 });

@@ -187,10 +187,10 @@ Obecnie lokalne; uogólnienie wymaga osobnej decyzji.
     sprawdzić, czy osadzony film (jvoxEYmQHNM) to ten o smokach i królikach.
 
 - [ ] Przejrzeć widgety aktywnych wykładów i wskazać, które skorzystają na
-  sterowaniu klawiaturą (Tab, strzałki, większy krok z Shiftem, Home/End),
-  skalowaniu napisów wraz z S/M/L oraz lokalnym powiększeniu wykresu małą,
-  ujednoliconą lupą z boku. Wzorzec: statystyka 03, Ryc. 4.3
-  (`modules/area_chart.js`, `lc_chart_zoom_button()`, `shared/lc_charts.js`).
+  sterowaniu klawiaturą (Tab, strzałki, większy krok z Shiftem, Home/End)
+  i skalowaniu napisów wraz z S/M/L. Wzorzec: statystyka 03, Ryc. 4.3
+  (`modules/area_chart.js`, `shared/lc_charts.js`). Lupa przy wykresie została
+  usunięta 2026-12-24 (nie sprawdziła się); powiększa tylko tryb focus.
   Dobierać mechanizmy do celu dydaktycznego; zachować minimalizm. Pola liczbowe
   dodawać tylko tam, gdzie dokładna wartość jest istotna, nie automatycznie
   w demonstracjach pojęć (zaakceptowane 2026-10-31).

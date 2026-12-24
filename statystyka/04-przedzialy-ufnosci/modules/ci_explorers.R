@@ -33,7 +33,7 @@ ex_panel <- function(id, label, title, controls, config, caption, ..., ratio = "
   tags$div(class = "ci-explorer", id = paste0("ex_", id), `data-kind` = id,
     `data-config` = jsonlite::toJSON(config, auto_unbox = TRUE, digits = 10, dataframe = "rows"),
     figure_panel(label = label, title = title, width_mode = "wide",
-      lc_toolbar(controls, lc_chart_zoom_button()),
+      lc_toolbar(controls),
       ...,
       tags$div(class = "ci-explorer-chart", style = paste0("aspect-ratio:", ratio),
         tags$div(class = "lc-ec", role = "img", `aria-label` = title)),

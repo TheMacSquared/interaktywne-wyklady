@@ -276,8 +276,7 @@ ch2_ui <- list(
         )),
         lc_toolbar(
           lc_segmented("ch2_scenario", "Scenariusz",
-            choices = c("Duże różnice" = "1", "Podobne" = "2", "Złe kolory" = "3")),
-          lc_chart_zoom_button()
+            choices = c("Duże różnice" = "1", "Podobne" = "2", "Złe kolory" = "3"))
         ),
         lc_plots(pair = TRUE,
           tags$div(

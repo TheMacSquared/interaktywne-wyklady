@@ -173,15 +173,15 @@ alarm_dziennik_widget <- figure_panel(
 # Scena „Serpuchów, 1983”: ekran systemu Oko i karty z tym, co wie dyżurny.
 # Rysunek i kadry działają w przeglądarce (modules/serpuchow.js).
 alarm_serpuchow_frames <- list(
-  list(name = "Alarm", missiles = 1L, status = "START", tone = "alarm", cards = list(),
+  list(name = "Alarm", mood = "alert", missiles = 1L, status = "START", tone = "alarm", cards = list(),
     text = "26 września 1983, tuż po północy, bunkier dowodzenia pod Moskwą. Satelitarny system ostrzegania Oko zgłasza start rakiety z bazy w USA."),
-  list(name = "Pięć rakiet", missiles = 5L, status = "START", tone = "alarm", cards = list("proc"),
+  list(name = "Pięć rakiet", mood = "worried", missiles = 5L, status = "START", tone = "alarm", cards = list("proc"),
     text = "Po chwili system zgłasza kolejne starty, razem pięć, i ocenia wiarygodność jako wysoką. Procedura każe zameldować atak. Co robicie?"),
-  list(name = "Co wie dyżurny", missiles = 5L, status = "START", tone = "alarm", cards = list("proc", "nowy", "setki"),
+  list(name = "Co wie dyżurny", mood = "doubtful", missiles = 5L, status = "START", tone = "alarm", cards = list("proc", "nowy", "setki"),
     text = "Dyżurny oficer Stanisław Pietrow wie, że system działa od niedawna. Wie też, że prawdziwy atak to setki rakiet naraz, nie pięć."),
-  list(name = "Radary milczą", missiles = 5L, status = "START", tone = "alarm", cards = list("proc", "nowy", "setki", "radar"),
+  list(name = "Radary milczą", mood = "focused", missiles = 5L, status = "START", tone = "alarm", cards = list("proc", "nowy", "setki", "radar"),
     text = "Radary naziemne patrzą inną metodą niż satelita. Mijają minuty, a żaden z nich nie potwierdza startu."),
-  list(name = "Decyzja", missiles = 5L, status = "FAŁSZYWY ALARM", tone = "calm", reveal = TRUE,
+  list(name = "Decyzja", mood = "speaking", missiles = 5L, status = "FAŁSZYWY ALARM", tone = "calm", reveal = TRUE,
     cards = list("proc", "nowy", "setki", "radar", "decyzja"), dim = list("proc"),
     text = "Pietrow melduje awarię systemu. Rakiety nie nadlatują. Później okazuje się, że satelita wziął odbicie słońca od wysokich chmur za starty.")
 )
@@ -190,6 +190,8 @@ alarm_serpuchow_widget <- figure_panel(
   title = "Kierunek warunku: fałszywy alarm w Serpuchowie (1983)",
   full_width = TRUE,
   tags$div(class = "lc-sp",
+    `data-officer` = rs_profile("#587968", "#304e48", "#53352d",
+      mood = vapply(alarm_serpuchow_frames, function(frame) frame$mood, "")),
     `data-config` = jsonlite::toJSON(list(frames = alarm_serpuchow_frames), auto_unbox = TRUE),
     tags$div(class = "lc-sp-head",
       tags$span(class = "lc-sp-name", `data-sp-out` = "name", "Alarm"),
@@ -319,28 +321,58 @@ alarm_sciaga_widget <- tagList(
   )
 )
 
+# Mapa wykładu: pytania kierownika o czujnik i rozdziały, które na nie odpowiadają.
+alarm_map_table <- risk_map_table(
+  questions = c(
+    "Czy czujnik jest zepsuty, skoro wykrywa 95% awarii, a wyjazdy bywają puste?",
+    "Co dokładnie mówią liczby z karty katalogowej?",
+    "Jaka jest szansa awarii, gdy dzwoni telefon?",
+    "Czy ten sam czujnik sprawdzi się w innej hali? Czy drugi czujnik pomoże?",
+    "Kiedy wysyłać ekipę?"),
+  chapters = c(
+    "Kierunek warunku",
+    "Czułość i swoistość",
+    "Wartości predykcyjne i wzór Bayesa",
+    "Częstość bazowa i iloraz wiarygodności",
+    "Próg reakcji"),
+  tools = c(
+    "P(alarm | awaria) a P(awaria | alarm)",
+    "tablica 2×2, czułość, odsetek fałszywych alarmów",
+    "naturalne częstości, wzór Bayesa",
+    "częstość bazowa, szanse, drugi niezależny sygnał",
+    "koszty obu pomyłek, próg reakcji"),
+  caption = "Pięć pytań o jeden czujnik"
+)
+
 alarm_block <- list(
-  id = "alarm", title = "Alarm i prawda",
+  id = "alarm", first_num = 0L, title = "Alarm i prawda",
   chapters = list(
+    list(
+      id = "wprowadzenie", title = "Wprowadzenie",
+      lead = "Alarm mówi, co wskazał czujnik, a nie co się stało. Ile jest wart, zależy także od tego, jak rzadkie jest zdarzenie, przed którym ostrzega.",
+      intro = "Każdy system ostrzegawczy kończy się na człowieku, który dostaje sygnał i musi zdecydować, czy mu wierzyć. Zaczniemy od nocy, w której od takiej decyzji zależało bardzo wiele.",
+      body = list(
+        alarm_serpuchow_widget,
+        c(
+        "Pietrow nie miał wzoru ani tablicy. Kierował się trzema pytaniami, które w tym wykładzie dostaną nazwy: jak często taki atak w ogóle się zdarza, jak bardzo można ufać nowemu systemowi i co mówi drugie, niezależne źródło.",
+        "Zanim pójdziesz dalej, odpowiedz sobie: dlaczego nie uwierzył? Do tej nocy wrócimy na końcu wykładu i policzymy to, co Pietrow wyczuł."),
+        "Dyżurny w chłodni Bananpolu ma ten sam kłopot przy mniejszej stawce. Czujnik przegrzania znów dzwoni w nocy, a ekipa kilka razy wracała, nie znajdując awarii. Kierownik chce wiedzieć, czy czujnik jest zepsuty i czy na alarm trzeba reagować. Wszystko sprowadza się do pytania: czy alarm oznacza awarię? Jeśli awarie są częste, alarmowi można zwykle ufać. Jeśli są rzadkie, nawet przy dobrym czujniku większość alarmów może być fałszywa.",
+        lc_h3("Mapa wykładu"),
+        "Sprawa czujnika rozkłada się na pięć pytań. Każdy rozdział odpowiada na jedno z nich i dokłada jedno narzędzie; w ostatnim rozdziale wrócimy do Serpuchowa.",
+        alarm_map_table,
+        lc_h3("Co już umiemy"),
+        "Z wykładu 02 wracają prawdopodobieństwo warunkowe, drzewo i prawdopodobieństwo całkowite. Wraca też spostrzeżenie, że P(incydent | przegrzanie) i P(przegrzanie | incydent) to dwie różne liczby. Dochodzi jedna nowa umiejętność: odwrócenie warunku, czyli wnioskowanie z sygnału, który widać, o stanie, którego nie widać."
+      )
+    ),
     list(
       id = "intuicja", title = "Kierunek warunku",
       lead = "Dobry czujnik nie znaczy pewny alarm. Odwrócenie warunku potrafi całkowicie zmienić odpowiedź.",
-      intro = "Każdy system ostrzegawczy kończy się na człowieku, który dostaje sygnał i musi zdecydować, czy mu wierzyć. Zaczniemy od najsłynniejszego takiego człowieka, a potem wrócimy do chłodni Bananpolu.",
+      intro = "Czy czujnik jest zepsuty, skoro wykrywa 95% awarii, a wyjazdy bywają puste? Odpowiedź wymaga odróżnienia dwóch pytań, które brzmią podobnie: jak często czujnik alarmuje, gdy jest awaria, i jak często jest awaria, gdy czujnik alarmuje.",
       sections = list(
-        list(
-          id = "serpuchow", title = "Noc w Serpuchowie",
-          body = list(
-            alarm_serpuchow_widget,
-            c(
-              "Pietrow nie miał wzoru ani tablicy. Kierował się trzema pytaniami, które w tym wykładzie dostaną nazwy: jak często taki atak w ogóle się zdarza, jak bardzo można ufać nowemu systemowi i co mówi drugie, niezależne źródło.",
-              "Zanim pójdziesz dalej, odpowiedz sobie: dlaczego nie uwierzył? Do tej nocy wrócimy na końcu wykładu i policzymy to, co Pietrow wyczuł."
-            )
-          )
-        ),
         list(
           id = "pytanie", title = "Alarm na zmianie",
           text = c(
-        "Ta sama sytuacja, mniejsza stawka. Trzecia w nocy, telefon z chłodni Bananpolu: czujnik przegrzania znowu alarmuje. Wysyłać ekipę? Odpowiedź zależy od liczby, o którą mało kto pyta w środku nocy — od tego, jak często awaria zdarza się w ogóle.",
+        "Trzecia w nocy, telefon z chłodni Bananpolu: czujnik przegrzania znowu alarmuje. Wysyłać ekipę? Odpowiedź zależy od liczby, o którą mało kto pyta w środku nocy — od tego, jak często awaria zdarza się w ogóle.",
         "W poprzednim wykładzie liczyliśmy w przód: znając okoliczność zmiany, pytaliśmy o ryzyko skutku. Dyżurny jest w odwrotnej sytuacji — stanu urządzenia nie widzi, widzi tylko sygnał, i z niego musi wnioskować o tym, czego nie widać. To najtrudniejszy manewr tego kursu: odwrócenie kierunku warunku. Producent czujnika podaje P(alarm | awaria); dyżurny przy telefonie potrzebuje P(awaria | alarm). To nie są te same liczby — a różnica między nimi bywa dziesięciokrotna."
           ),
           callout = list(

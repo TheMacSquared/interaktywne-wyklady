@@ -202,8 +202,7 @@ ch5_ui <- list(
         steps = c("Dane", "Standaryzacja", "Trzecie potęgi", "Bilans"),
         toolbar = lc_toolbar(
           lc_sf_ctl(lc_segmented("ch5_sk_var", "Zmienna",
-            choices = c("Czas dojazdu" = "czas_dojazdu", "Wzrost" = "wzrost"))),
-          lc_chart_zoom_button()
+            choices = c("Czas dojazdu" = "czas_dojazdu", "Wzrost" = "wzrost")))
         ),
         body = lc_sf_chart(0, ratio = "2.2/1", max_height = "400px")
       ))
@@ -317,8 +316,7 @@ ch5_ui <- list(
             lc_readout(tagList(tags$i(class = "lc-sf-line-sw is-dashed", `aria-hidden` = "true",
                                        style = "--lc-sw:var(--upwr-reference);"), "Rozkład normalny"), "0.0",
                        color = "var(--upwr-reference)")
-          ),
-          lc_chart_zoom_button()
+          )
         ),
         tags$div(class = "lc-kurt-main",
           tags$div(class = "lc-ec", role = "img", `data-role` = "main",

@@ -194,7 +194,6 @@
     var w = { root: root, el: el, chart: null, timer: null, pending: null, series: [] };
     current = w;
     w.chart = create(el, root);
-    Charts.zoomControl(root);
     Charts.onDispose(root, function () {
       if (w.timer) clearTimeout(w.timer);
       w.timer = null; w.pending = null;

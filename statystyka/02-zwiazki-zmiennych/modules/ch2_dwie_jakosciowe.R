@@ -124,7 +124,6 @@ ch2_ui <- list(
             ))
           ),
           tags$div(style = "position:relative",
-            tags$div(class = "lc-sf-zoom", lc_chart_zoom_button()),
             lc_sf_chart(0, ratio = "2.2/1", max_height = "440px")
           )
         )

@@ -427,8 +427,7 @@ ch5_ui <- list(
               selected = "packaging"
             )),
             lc_sf_slider("ch5_n", "Wielkość próby (n)", 50, 300, 120, 10),
-            lc_sf_action("new", "ch5_new_sample", "Losuj próbę", icon = "shuffle", variant = "solid"),
-            lc_chart_zoom_button()
+            lc_sf_action("new", "ch5_new_sample", "Losuj próbę", icon = "shuffle", variant = "solid")
           ),
           # Tabela kroku nad wykresem; kolory kategorii w nagłówkach zastępują legendę.
           above = tags$div(`data-role` = "table"),

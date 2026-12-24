@@ -163,11 +163,10 @@ test("pole pod krzywą niszczy obsługę przeciągania i poprawnie wraca", () =>
   assert.equal(env.errors.length, 0);
 });
 
-test("granice obsługują klawiaturę, a lupa powiększa napisy bez zmiany przedziału", () => {
+test("granice obsługują klawiaturę, a przemalowanie nie zmienia przedziału", () => {
   const env = environment();
   env.load("03-rozklady-prawdopodobienstwa/modules/area_chart.js");
-  const zoom = new Element("button", { "data-lc-chart-zoom": "true", "aria-pressed": "false" });
-  const el = root("lc-area", [zoom, ecbox("pdf")], { "data-a": 165, "data-b": 175, "data-mu": 170, "data-sd": 8 });
+  const el = root("lc-area", [ecbox("pdf")], { "data-a": 165, "data-b": 175, "data-mu": 170, "data-sd": 8 });
   env.mount(el);
   const a = el.querySelector("button[data-boundary=\"a\"]"), b = el.querySelector("button[data-boundary=\"b\"]");
   const key = (handle, value, shiftKey = false) => handle.emit("keydown", { key: value, shiftKey, preventDefault() {} });
@@ -176,13 +175,8 @@ test("granice obsługują klawiaturę, a lupa powiększa napisy bez zmiany przed
   key(a, "End"); assert.equal(a.getAttribute("aria-valuenow"), "175");
   key(b, "ArrowLeft"); assert.equal(b.getAttribute("aria-valuenow"), "175", "granice nie zamieniają się rolami");
   key(a, "Home"); assert.equal(a.getAttribute("aria-valuenow"), "138");
-  const ch = [...env.live][0], fontBefore = ch.xAxis.axisLabel.fontSize;
-  zoom.emit("click"); env.theme(el);
-  assert.equal(zoom.getAttribute("aria-pressed"), "true");
-  assert.ok(ch.xAxis.axisLabel.fontSize > fontBefore);
+  env.theme();
   assert.equal(a.getAttribute("aria-valuenow"), "138");
-  zoom.emit("click"); env.theme(el);
-  assert.equal(ch.xAxis.axisLabel.fontSize, fontBefore);
   assert.equal(el.querySelectorAll("input").length, 0);
   env.unmount(el);
   assert.equal(el.querySelectorAll("button[data-boundary]").length, 0);
@@ -260,8 +254,7 @@ test("odpowiedzi średnia/mediana są niezależne i odsłaniane tylko przyciskie
   env.load("01-typy-danych/modules/guess_chart.js");
   const reveal = new Element("button", { "data-g-act": "reveal" });
   const fresh = new Element("button", { "data-g-act": "new" });
-  const zoom = new Element("button", { "data-lc-chart-zoom": "true" });
-  const el = root("lc-guess", [ecbox("hist"), reveal, fresh, zoom]);
+  const el = root("lc-guess", [ecbox("hist"), reveal, fresh]);
   env.mount(el);
   const mean = el.querySelector("[data-guess=\"mean\"]"), median = el.querySelector("[data-guess=\"median\"]");
   assert.equal(el.lcState.guess.mean, null); assert.equal(el.lcState.guess.median, null);
@@ -271,7 +264,7 @@ test("odpowiedzi średnia/mediana są niezależne i odsłaniane tylko przyciskie
   assert.equal(el.lcState.revealed, false); assert.equal(reveal.disabled, false);
   assert.equal([...env.live][0].series.get("tMean").data.length, 0);
   const before = JSON.stringify(el.lcState);
-  zoom.emit("click"); env.theme(el); assert.equal(JSON.stringify(el.lcState), before);
+  env.theme(); assert.equal(JSON.stringify(el.lcState), before);
   el.emit("click", { target: reveal });
   assert.equal(el.lcState.revealed, true); assert.equal(mean.hidden, true); assert.equal(median.hidden, true);
   assert.ok([...env.live][0].series.get("tMean").data.length > 0);
@@ -447,60 +440,49 @@ test("galeria: krok zależy od przypadku, prawdopodobieństwo dwóch ogonów jes
  const lines=env.window.lcCharts.axisTitle(item.axis,180,21);assert.ok(lines.length>1);assert.equal(lines.join(" "),item.axis);assert.equal(env.errors.length,0);
 });
 
-// Lupy paneli, w których interakcję zapewniają istniejące przyciski lub pola.
-function zoomWithoutChangingData(env, el) {
+// Przemalowanie (motyw, S/M/L) paneli sterowanych istniejącymi przyciskami lub polami.
+function repaintKeepsData(env) {
   const charts = [...env.live];
   const before = JSON.stringify(charts.map(ch => ch.data));
-  const font = ch => ch.options?.scales ? ch.options.scales.x.ticks.font.size : ch.axisFont;
-  const sized = charts.find(ch => font(ch));
-  const size = sized && font(sized);
-  el.querySelector("[data-lc-chart-zoom]").emit("click");
-  env.theme(el);
+  env.theme();
   assert.equal(JSON.stringify(charts.map(ch => ch.data)), before);
-  assert.deepEqual([...env.live], charts, "lupa nie wymienia instancji wykresów");
-  if (size) {
-    const after = font(sized);
-    assert.ok(el.dataset.lcChartLarge === "true" ? after > size : after < size);
-  }
+  assert.deepEqual([...env.live], charts, "przemalowanie nie wymienia instancji wykresów");
   assert.equal(env.errors.length, 0);
 }
-const zoomButton = () => new Element("button", { "data-lc-chart-zoom": "true" });
 
-test("koło/słupki: lupa zachowuje ukrycie, odsłonięcie i paletę scenariusza", () => {
+test("koło/słupki: przemalowanie zachowuje ukrycie, odsłonięcie i paletę scenariusza", () => {
   const env = environment();
   env.load("01-typy-danych/modules/scenario_chart.js");
-  const s = scenarioRoot([zoomButton()]);
+  const s = scenarioRoot([]);
   env.mount(s.el);
-  zoomWithoutChangingData(env, s.el);
+  repaintKeepsData(env);
   const bar = [...env.live][1];
-  assert.equal(bar.series.get("bar").data.length, 0, "lupa nie odsłania słupków");
+  assert.equal(bar.series.get("bar").data.length, 0, "przemalowanie nie odsłania słupków");
   s.reveal();
-  const font = bar.axisFont;
-  zoomWithoutChangingData(env, s.el);
-  assert.ok(bar.axisFont < font, "wyłączenie lupy przywraca mniejszą czcionkę");
+  repaintKeepsData(env);
   assert.equal(bar.series.get("bar").data.map(d => d.itemStyle.color).join(), scenarioConfig.scenarios[0].colors.join());
 });
 
-test("odporność miar: lupa zachowuje pensje i średnią uciętą", () => {
+test("odporność miar: przemalowanie zachowuje pensje i średnią uciętą", () => {
   const env=environment();
   env.load("01-typy-danych/modules/chart_utils.js"); env.load("01-typy-danych/modules/salary_chart.js");
   const add=new Element("button",{"data-s-act":"out5"});
-  const el=root("lc-salary",[zoomButton(),ecbox("hist"),ecbox("strip"),add],{"data-config":JSON.stringify({n:40,shape:3,scale:1000,shift:2000,trim:.1,hi:60000,bin:1500})});
+  const el=root("lc-salary",[ecbox("hist"),ecbox("strip"),add],{"data-config":JSON.stringify({n:40,shape:3,scale:1000,shift:2000,trim:.1,hi:60000,bin:1500})});
   env.mount(el); el.emit("click",{target:add});
   const before=JSON.stringify(el.lcState);
-  zoomWithoutChangingData(env,el);
+  repaintKeepsData(env);
   assert.equal(JSON.stringify(el.lcState),before);
   assert.equal(el.lcState.values.length,45);
   assert.equal(el.querySelectorAll(".lc-chart-handle").length,0);
 });
 
-test("Simpson: lupa zachowuje widok osobnych branż", () => {
+test("Simpson: przemalowanie zachowuje widok osobnych branż", () => {
   const env=environment();env.load("02-zwiazki-zmiennych/modules/scatter_charts.js");
   const split=new Element("button",{"data-s-view":"split"});
-  const el=root("lc-scat lc-simpson",[zoomButton(),ecbox("plot"),split],{"data-config":JSON.stringify({x:[1,2,3,4,5,6],y:[3,2,1,6,5,4],g:[0,0,0,1,1,1],groups:["A","B"],colors:["--upwr-accent","--upwr-reference"],xlim:[0,10],ylim:[0,10]})});
+  const el=root("lc-scat lc-simpson",[ecbox("plot"),split],{"data-config":JSON.stringify({x:[1,2,3,4,5,6],y:[3,2,1,6,5,4],g:[0,0,0,1,1,1],groups:["A","B"],colors:["--upwr-accent","--upwr-reference"],xlim:[0,10],ylim:[0,10]})});
   env.mount(el);el.emit("click",{target:split});
   const ch=[...env.live][0];assert.ok(ch.series.get("g0").data.length);
-  zoomWithoutChangingData(env,el);
+  repaintKeepsData(env);
   assert.ok(ch.series.get("g0").data.length);assert.equal(ch.series.get("all").lineStyle.type.join(),"6,4");
 });
 
@@ -544,12 +526,12 @@ test("lejek: losowanie serii, rozrzut między seriami i odczyty", () => {
   assert.equal(env.errors.length, 0);
 });
 
-test("lejek: lupa nie kończy animacji, nie zmienia serii i zachowuje skalę log", () => {
+test("lejek: przemalowanie nie kończy animacji, nie zmienia serii i zachowuje skalę log", () => {
   const env=environment();env.load("03-rozklady-prawdopodobienstwa/modules/lejek_chart.js");
-  const el=root("lc-lejek",[zoomButton(),ecbox("lejek")]);env.mount(el);
+  const el=root("lc-lejek",[ecbox("lejek")]);env.mount(el);
   env.window.lcS03Lejek.set([[.1,.2,.15]]);
   assert.equal(env.timers.size,1);
-  zoomWithoutChangingData(env,el);
+  repaintKeepsData(env);
   assert.equal(env.timers.size,1);
   const ch=[...env.live][0];assert.equal(ch.xAxis.type,"log");
   assert.equal(ch.series.get("last").data.length,1);
@@ -557,13 +539,13 @@ test("lejek: lupa nie kończy animacji, nie zmienia serii i zachowuje skalę log
   assert.equal(ch.series.get("last").data.length,0);assert.equal(ch.series.get("old").data.length,0);
 });
 
-test("kalkulator z: pola i wynik zostają po powiększeniu, niepoprawne σ nie psuje danych", () => {
+test("kalkulator z: pola i wynik zostają po przemalowaniu, niepoprawne σ nie psuje danych", () => {
   const env=environment();env.load("03-rozklady-prawdopodobienstwa/modules/zscore_chart.js");
   const fields=["mu","sd","x"].map((role,i)=>new Element("input",{"data-role":role,value:[65,10,80][i]}));
   const z=new Element("span",{"data-role":"zval"});
-  const el=root("lc-zcalc",[zoomButton(),ecbox("x"),ecbox("z"),...fields,z]);env.mount(el);
+  const el=root("lc-zcalc",[ecbox("x"),ecbox("z"),...fields,z]);env.mount(el);
   fields[2].value="90";fields[2].emit("input");assert.equal(z.textContent,"2.50");
-  zoomWithoutChangingData(env,el);assert.equal(z.textContent,"2.50");assert.equal(fields[2].value,"90");
+  repaintKeepsData(env);assert.equal(z.textContent,"2.50");assert.equal(fields[2].value,"90");
   const before=JSON.stringify([...env.live].map(ch=>ch.data));
   fields[1].value="0";fields[1].emit("input");
   assert.equal(JSON.stringify([...env.live].map(ch=>ch.data)),before);

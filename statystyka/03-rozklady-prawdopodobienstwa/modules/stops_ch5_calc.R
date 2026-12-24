@@ -14,8 +14,7 @@ s3p_54_js <- function(title, mode, canvases) {
     tags$div(class = "lc-zcalc", `data-mode` = mode,
       lc_toolbar(
         s3p_54_field("μ", "mu", 65), s3p_54_field("σ", "sd", 10), s3p_54_field("x", "x", 80),
-        lc_readouts(lc_readout("z", tags$span(`data-role` = "zval", "1.50"), color = "var(--upwr-accent)")),
-        lc_chart_zoom_button()
+        lc_readouts(lc_readout("z", tags$span(`data-role` = "zval", "1.50"), color = "var(--upwr-accent)"))
       ),
       canvases,
       tags$div(class = "s3p-54-calc", tags$span(`data-role` = "calc", "z = (80 − 65) / 10 = 1.50"))

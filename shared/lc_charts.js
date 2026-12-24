@@ -203,20 +203,7 @@
 
   function axisFontSize(root) {
     var size = parseFloat(getComputedStyle(root).fontSize) || 16;
-    return Math.max(12, size * 0.875) * (root.dataset.lcChartLarge === "true" ? 1.5 : 1);
-  }
-
-  function zoomControl(root) {
-    var button = root.querySelector("[data-lc-chart-zoom]");
-    if (!button) return;
-    listen(button, "click", function () {
-      var large = root.dataset.lcChartLarge !== "true";
-      root.setAttribute("data-lc-chart-large", String(large));
-      button.setAttribute("aria-pressed", String(large));
-      var label = large ? "Przywróć zwykły rozmiar wykresu" : "Powiększ wykres i napisy";
-      button.setAttribute("aria-label", label);
-      button.setAttribute("title", label);
-    });
+    return Math.max(12, size * 0.875);
   }
 
   var nextHandleId = 0;
@@ -342,16 +329,12 @@
   }
 
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
-  new MutationObserver(function (records) {
+  new MutationObserver(function () {
     widgets.forEach(function (widget, root) {
-      var changed = records.some(function (record) {
-        return record.target === document.documentElement || record.target === root;
-      });
-      if (changed && root.isConnected) widget.themes.forEach(function (fn) { fn(); });
+      if (root.isConnected) widget.themes.forEach(function (fn) { fn(); });
     });
   }).observe(document.documentElement, {
-    attributes: true, subtree: true,
-    attributeFilter: ["data-lc-theme", "data-lc-font-size", "data-lc-chart-large"]
+    attributes: true, attributeFilter: ["data-lc-theme", "data-lc-font-size"]
   });
   document.addEventListener("DOMContentLoaded", scan);
   window.addEventListener("load", scan);
@@ -363,7 +346,7 @@
     tween: tween, cancelTween: cancelTween,
     token: token, alpha: alpha, palette: palette, normalCdf: normalCdf,
     linearFit: fit, normalQuantile: normalQuantile,
-    axisFontSize: axisFontSize, zoomControl: zoomControl,
+    axisFontSize: axisFontSize,
     handleLayer: handleLayer, keyValue: keyValue,
     axisTitle: axisTitle,
     fmt: fmt, fmtSigned: fmtSigned, round: round

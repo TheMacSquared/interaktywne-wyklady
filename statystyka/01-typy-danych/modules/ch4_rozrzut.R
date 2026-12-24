@@ -225,8 +225,7 @@ ch4_ui <- list(
         title = "Obliczanie odchylenia standardowego",
         steps = c("Dane", "Odchylenia od średniej", "Wariancja i SD"),
         toolbar = lc_toolbar(
-          lc_sf_action("new", "ch4_sd_new", "Losuj nowy zestaw", variant = "outline"),
-          lc_chart_zoom_button()
+          lc_sf_action("new", "ch4_sd_new", "Losuj nowy zestaw", variant = "outline")
         ),
         body = lc_sf_chart(0, ratio = "2/1", max_height = "420px"),
         extra = tags$div(`data-role` = "table")
@@ -330,8 +329,7 @@ ch4_ui <- list(
         steps = c("Surowe dane", "Mediana", "Kwartyle i pudełko",
                   "Granice 1.5 IQR", "Wąsy i odstające", "Gotowy wykres"),
         toolbar = lc_toolbar(
-          lc_sf_action("new", "ch4_bp_new", "Losuj nowe dane", variant = "outline"),
-          lc_chart_zoom_button()
+          lc_sf_action("new", "ch4_bp_new", "Losuj nowe dane", variant = "outline")
         ),
         body = tagList(lc_sf_chart(0, ratio = "2/1", max_height = "420px"),
                        lc_sf_chart(1, ratio = "2.4/1", max_height = "340px"))

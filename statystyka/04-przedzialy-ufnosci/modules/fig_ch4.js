@@ -163,7 +163,6 @@
       });
     });
 
-    Charts.zoomControl(root);
     paint();
     draw();
     Charts.onTheme(root, paint);

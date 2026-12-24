@@ -231,8 +231,7 @@ ch5_ui <- list(
             lc_readout("Mężczyźni", tags$span(`data-role` = "n2", "N(178.0, 7.0)"), color = "var(--upwr-cat-terakota)", swatch = TRUE),
             lc_readout("K > μ mężczyzn", tags$span(`data-role` = "a", "2.3%")),
             lc_readout("M < μ kobiet", tags$span(`data-role` = "b", "4.3%"))
-          ),
-          lc_chart_zoom_button()
+          )
         ),
         tags$div(class = "lc-area-canvas",
           tags$div(class = "lc-ec", role = "img", `data-role` = "pdf", `aria-label` = "Gęstości wzrostu kobiet i mężczyzn; parametry w odczytach nad wykresem"))

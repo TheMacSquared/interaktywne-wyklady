@@ -14,13 +14,10 @@ d5p_plan_alphas <- c("50%" = "0.5", "90%" = "0.9", "95%" = "0.95", "99%" = "0.99
 d5p_plan_css <- tags$style(HTML("
   .lc-plan .lc-area-canvas { position: relative; aspect-ratio: 2.2 / 1; touch-action: none; }
   .lc-plan .lc-area-canvas > .lc-ec { position: absolute; inset: 0; }
-  .lc-plan .lc-area-canvas > .lc-chart-zoom { position: absolute; top: 0; left: 0; z-index: 1; }
-  .lc-plan[data-lc-chart-large='true'] .lc-area-canvas { aspect-ratio: 1.65 / 1; }
   .lc-plan .lc-chart-handle { cursor: ew-resize; }
   .lc-plan.is-all .lc-read-value { font-size: .72em; }
   @media (max-width: 640px) {
     .lc-plan .lc-area-canvas { aspect-ratio: 1.05 / 1; }
-    .lc-plan[data-lc-chart-large='true'] .lc-area-canvas { aspect-ratio: 1 / 1; }
   }
 "))
 
@@ -41,7 +38,6 @@ d5p_plan_ui <- d5p_panel("Pojęcie", "Limit, średnia i rezerwa",
       )
     ),
     tags$div(class = "lc-area-canvas",
-      lc_chart_zoom_button(),
       tags$div(class = "lc-ec", role = "img", `data-role` = "pmf",
         `aria-label` = "Rozkład liczby kontroli do trzeciej wady z kreską średniej, kreską limitu i klamrą rezerwy; wartości w odczytach nad wykresem"))
   ),

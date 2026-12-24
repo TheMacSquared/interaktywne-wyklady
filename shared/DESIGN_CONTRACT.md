@@ -45,8 +45,8 @@ nie zmienia wyglądu kroków, przycisków, tabel ani nawigacji wzoru.
   Wykres zajmuje pełną szerokość poniżej. Akcent odczytu jest pionowy.
 - W układzie F decyduje dostępna szerokość ryciny. Dla krótkiej serii
   modeli od 42 em tabela stoi po lewej, a wykres po prawej. Numery modeli
-  na osi odpowiadają numerom w tabeli. Przy powiększeniu wykresu lub braku
-  miejsca widoki ustawiamy jeden pod drugim.
+  na osi odpowiadają numerom w tabeli. Gdy brakuje
+  miejsca, widoki ustawiamy jeden pod drugim.
 - W edytorze modelu stosujemy `lc_sf_figure(..., model_layout = TRUE)`.
   Od 42 em lewa kolumna mieści wybór zmiennych i odczyty, prawa tabelę
   współczynników w `data-role="coefs"`. Wykres pod nimi zajmuje oba pola.
@@ -294,7 +294,7 @@ zamrożone.
   zamiast `<canvas>`; rozmiar nadaje kontener w CSS (`position: absolute;
   inset: 0` w kontenerze z `aspect-ratio`).
 - `chart(element, option, {renderer, onResize})` tworzy wykres należący do
-  widgetu. Renderer domyślnie `"svg"` (ostry przy lupie i na rzutniku);
+  widgetu. Renderer domyślnie `"svg"` (ostry w trybie focus i na rzutniku);
   `"canvas"` tylko dla wykresów z tysiącami punktów. Obserwator rozmiaru
   wywołuje `resize()` i `onResize(chart)`, np. do ustawienia uchwytów.
 - `ecAxis(palette, fontSize, extra)` zwraca styl osi z tokenów motywu; widget scala go przez `setOption()` w funkcji
@@ -383,11 +383,9 @@ jest dostępne jako `window.lcCharts`:
 - `linearFit(x, y)` zwraca współczynniki prostej (`a`, `b`), korelację (`r`)
   i SD reszt (`sd`). `normalQuantile(p, mu, sd, lo, hi)` odwraca dystrybuantę
   w zadanym zakresie rysunku; wynik jest ograniczony do `[lo, hi]`.
-- `lc_chart_zoom_button()` tworzy małą lupę w pasku widgetu, a
-  `lcCharts.zoomControl(root)` obsługuje jej stan. `axisFontSize(root)` dobiera
-  rozmiar napisów do tekstu i powiększenia; przekazujemy go do
-  `ecAxis(null, fontSize)`. Wspólny obserwator odświeża style
-  po zmianie motywu, S/M/L i lokalnego powiększenia.
+- `axisFontSize(root)` dobiera rozmiar napisów do tekstu; przekazujemy go do
+  `ecAxis(null, fontSize)`. Wspólny obserwator odświeża style po zmianie
+  motywu i S/M/L.
 - `handleLayer(root)` tworzy warstwę uchwytów oraz komunikat dla czytnika
   ekranu. `layer.add(canvas, {label, hint, onKey, onPointerDown, role, orientation})`
   ustawia `orientation` na `horizontal` domyślnie, a `vertical` dla pionowego
@@ -412,7 +410,7 @@ i nie ujawniają wyniku przed odsłonięciem. Punkt odstający ma kontrolkę 2D:
 lewo/prawo zmienia X, góra/dół Y; tylko dopisane punkty trafiają do kolejności
 Tab. Dystrybuanta zachowuje wybór klawiaturowy do świadomego kliknięcia
 wykresu. W kwantylu uchwyt jest ukryty w trybie „znam p”, a zmiana x ponownie
-chowa odpowiedź. Lupa i S/M/L nie zmieniają danych ani stanu odsłonięcia.
+chowa odpowiedź. Motyw i S/M/L nie zmieniają danych ani stanu odsłonięcia.
 
 Druga kolejka obejmuje 01 / Ryc. 3.4 i 5.5, 02 / Ryc. 4.3 i 4.4 oraz
 03 / Ryc. 5.3, 5.5 i 5.7. Pensja prezesa ma uchwyt dopiero po dodaniu.
@@ -421,13 +419,13 @@ animację presetów. Każda krzywa normalna ma uchwyt 2D: ←/→ zmieniają μ,
 ↑ zmniejsza σ (podnosi szczyt), ↓ zwiększa σ. W porównaniu wyjątkowości
 uchwyty działają tylko w widoku oryginalnych skal; ukryty widok nie trafia
 do kolejności Tab. Kroki obserwacji i progu galerii pochodzą z konfiguracji,
-z zachowaniem jednostek i pytania o jeden lub oba ogony. Lupa zachowuje
-widok i parametry. `axisTitle(text, width, fontSize)` zawija długie tytuły osi
+z zachowaniem jednostek i pytania o jeden lub oba ogony. Zmiana wyglądu
+zachowuje widok i parametry. `axisTitle(text, width, fontSize)` zawija długie tytuły osi
 w `beforeLayout`, zamiast zmniejszać napisy. Marginesy osi muszą pomieścić
 cały uchwyt również przy Home/End i dużej czcionce.
 
 Trzecia kolejka (01 / Ryc. 2.3 i 3.6, 02 / Ryc. 5.4, 03 / Ryc. 1.2 i 5.4)
-korzysta z istniejących kontrolek, bez nowych uchwytów. Lupa i S/M/L nie
+korzysta z istniejących kontrolek, bez nowych uchwytów. Motyw i S/M/L nie
 wymieniają instancji, nie losują danych ani nie odsłaniają odpowiedzi.
 Lejek zachowuje skalę logarytmiczną i trwającą animację, Simpson wybrany
 widok, a kalkulator z-score wartości pól i wynik. Pola kalkulatora mają

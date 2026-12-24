@@ -1552,26 +1552,7 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
   letter-spacing: .04em;
 }
 
-/* Chart.js: dyskretne powiększenie i uchwyty dostępne z klawiatury. */
-.lc-chart-zoom {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  margin-inline-start: auto;
-  width: 2em;
-  height: 2em;
-  padding: .4em;
-  border: 0;
-  border-radius: .25em;
-  background: transparent;
-  color: var(--upwr-ink-subtle);
-  font: inherit;
-  cursor: pointer;
-}
-.lc-chart-zoom svg { width: 1.1em; height: 1.1em; }
-.lc-chart-zoom:hover, .lc-chart-zoom[aria-pressed="true"] { color: var(--upwr-accent); }
-.lc-chart-zoom[aria-pressed="true"] .lc-chart-zoom-plus { display: none; }
+/* Uchwyty wykresów dostępne z klawiatury. */
 .lc-chart-handle {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -1616,18 +1597,6 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
   position: absolute;
   inset: 0;
 }
-.lc-cdf[data-lc-chart-large="true"] .lc-cdf-grid { grid-template-columns: minmax(0, 1fr); }
-.lc-quant[data-lc-chart-large="true"] .lc-area-canvas { aspect-ratio: 1.65 / 1; }
-.lc-pctl[data-lc-chart-large="true"] .lc-pctl-hist { aspect-ratio: 1.9 / 1; max-height: none; }
-.lc-pctl[data-lc-chart-large="true"] .lc-pctl-box { aspect-ratio: 4.2 / 1; min-height: 8em; max-height: none; }
-.lc-guess[data-lc-chart-large="true"] .lc-guess-canvas { aspect-ratio: 1.5 / 1; max-height: none; }
-.lc-outlier[data-lc-chart-large="true"] .lc-scat-canvas { aspect-ratio: 1.3 / 1; }
-@media (max-width: 640px) {
-  .lc-quant[data-lc-chart-large="true"] .lc-area-canvas,
-  .lc-pctl[data-lc-chart-large="true"] .lc-pctl-hist,
-  .lc-guess[data-lc-chart-large="true"] .lc-guess-canvas,
-  .lc-outlier[data-lc-chart-large="true"] .lc-scat-canvas { aspect-ratio: 1 / 1; }
-}
 /* Druga kolejka: istniejące punkty sterują także klawiaturą. */
 .lc-chart-handle[aria-orientation="vertical"] { cursor: ns-resize; }
 .lc-normals .lc-chart-handle { cursor: move; }
@@ -1635,28 +1604,7 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-kurt-main > canvas, .lc-kurt-tail > canvas,
 .lc-strength .lc-scat-canvas > canvas, .lc-slope .lc-scat-canvas > canvas,
 .lc-duel-small > canvas, .lc-duel-z > canvas { position: absolute; inset: 0; }
-.lc-salary[data-lc-chart-large="true"] .lc-salary-hist { aspect-ratio: 1.9 / 1; max-height: none; }
-.lc-salary[data-lc-chart-large="true"] .lc-salary-strip { aspect-ratio: 4.2 / 1; min-height: 8em; max-height: none; }
-.lc-kurt[data-lc-chart-large="true"] .lc-kurt-main { aspect-ratio: 1.5 / 1; max-height: none; }
-.lc-kurt[data-lc-chart-large="true"] .lc-kurt-tail { aspect-ratio: 2.2 / 1; max-height: none; }
-.lc-strength[data-lc-chart-large="true"] .lc-scat-canvas,
-.lc-slope[data-lc-chart-large="true"] .lc-scat-canvas { aspect-ratio: 1.3 / 1; }
-.lc-normals[data-lc-chart-large="true"] .lc-area-canvas,
-.lc-cases[data-lc-chart-large="true"] .lc-area-canvas { aspect-ratio: 1.65 / 1; }
-.lc-duel[data-lc-chart-large="true"] .lc-duel-top { grid-template-columns: minmax(0, 1fr); }
-.lc-duel[data-lc-chart-large="true"] .lc-duel-small,
-.lc-duel[data-lc-chart-large="true"] .lc-duel-z { aspect-ratio: 1.65 / 1; }
 .lc-duel-top[hidden], .lc-duel-z[hidden], .lc-chart-handle[hidden] { display: none; }
-@media (max-width: 640px) {
-  .lc-salary[data-lc-chart-large="true"] .lc-salary-hist,
-  .lc-kurt[data-lc-chart-large="true"] .lc-kurt-main,
-  .lc-strength[data-lc-chart-large="true"] .lc-scat-canvas,
-  .lc-slope[data-lc-chart-large="true"] .lc-scat-canvas,
-  .lc-normals[data-lc-chart-large="true"] .lc-area-canvas,
-  .lc-cases[data-lc-chart-large="true"] .lc-area-canvas,
-  .lc-duel[data-lc-chart-large="true"] .lc-duel-small,
-  .lc-duel[data-lc-chart-large="true"] .lc-duel-z { aspect-ratio: 1 / 1; }
-}
 
 /* Czytelność paneli sterowanych istniejącymi przyciskami i polami. */
 .lc-scenario-canvas { position: relative; width: 100%; height: 20em; }
@@ -1665,22 +1613,14 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-simpson .lc-scat-canvas > canvas, .lc-zcalc .s3p-54-canvas > canvas {
   position: absolute; inset: 0;
 }
-.lc-scenario[data-lc-chart-large="true"] .lc-plots { grid-template-columns: minmax(0, 1fr); }
-.lc-scenario[data-lc-chart-large="true"] .lc-scenario-canvas { height: 26em; }
-.lc-simpson[data-lc-chart-large="true"] .lc-scat-canvas { aspect-ratio: 1.3 / 1; }
 .lc-lejek-canvas { position: relative; aspect-ratio: 2.2 / 1; }
-.lc-lejek[data-lc-chart-large="true"] .lc-lejek-canvas { aspect-ratio: 1.5 / 1; }
-.lc-zcalc[data-lc-chart-large="true"] .s3p-54-canvas { aspect-ratio: 1.8 / 1; }
 .lc-zcalc .s3p-54-calc { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .lc-lejek-canvas { aspect-ratio: 1.3 / 1; }
-  .lc-simpson[data-lc-chart-large="true"] .lc-scat-canvas,
-  .lc-lejek[data-lc-chart-large="true"] .lc-lejek-canvas { aspect-ratio: 1 / 1; }
   .lc-zcalc .s3p-54-canvas { aspect-ratio: 1.8 / 1; }
-  .lc-zcalc[data-lc-chart-large="true"] .s3p-54-canvas { aspect-ratio: 1.3 / 1; }
 }
 
-.lc-chart-handle:focus-visible, .lc-chart-zoom:focus-visible {
+.lc-chart-handle:focus-visible {
   outline: .15em solid var(--upwr-accent);
   outline-offset: .1em;
 }
@@ -2929,13 +2869,13 @@ html[data-lc-theme="dark"] .lc-fs :is([class*="lc-fs-p"], .lc-fs-card, .lc-fs-ca
   .lc-linked-table .lc-tbl-v-narrow{display:none}
 }
 @container lc-fig (min-width:42em){
-  .lc-linked:has(.lc-tbl-v-wide):not(:has([data-lc-chart-large="true"])){grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+  .lc-linked:has(.lc-tbl-v-wide){grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
 }
 @container lc-fig (min-width:670px){
-  .lc-linked:has(.lc-tbl.is-data):not(:has([data-lc-chart-large="true"])){grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+  .lc-linked:has(.lc-tbl.is-data){grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
 }
 @container lc-fig (min-width:900px){
-  .lc-linked[data-lc-values]:not(:has([data-lc-chart-large="true"])){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .lc-linked[data-lc-values]{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 }
 @container lc-fig (min-width:800px){
   .lc-linked-tree{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
