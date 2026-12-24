@@ -63,49 +63,95 @@ risk_map_table <- function(questions, chapters, tools, caption) {
 }
 
 # --------------------------------------------------------------------------
-# RYSUNEK KADRU: pole 800 × 300, wspólny kontur i kolory
+# RYSUNEK KADRU: pole 800 × 318, jak scena Apollo 1 (shared/prototypy/risk.js)
+#
+# rs_scene()   — krajobraz w kilku planach: płaskie plamy bez konturu, strona
+#                oświetlona i zacieniona, pierwszy plan, podpis miejsca.
+# rs_diagram() — kadr z danymi: przezroczyste tło, karty i kolory motywu.
+# Długie rysunki zapisujemy jako surowy SVG w napisach r"(...)".
 # --------------------------------------------------------------------------
 
-rs_ink <- "#1d3042"
-rs_cream <- "#fdf9ec"
-rs_red <- "#b53530"
-rs_green <- "#24745f"
-rs_gold <- "#ffcf73"
+# Paleta scen.
+rs_col <- list(night = "#142842", navy = "#365475", steel = "#537595", ice = "#adcbd8",
+  sea = "#609aa9", teal = "#347789", deep = "#214d5f", green = "#94b8a6", sand = "#f8e6bf",
+  earth = "#cfa77e", sky = "#d6edf0", white = "#f7fcfc", cream = "#fffdf3", sun = "#ffce88",
+  rust = "#d7633c", brick = "#ad4935")
 
-risk_story_svg <- function(aria, ...) {
-  HTML(paste0(
-    '<svg class="risk-story-svg" viewBox="0 0 800 300" role="img" aria-label="', aria,
-    '" stroke="', rs_ink, '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none">',
-    paste(unlist(list(...)), collapse = ""), "</svg>"))
-}
+rs_svg <- function(aria, body) HTML(paste0(
+  '<svg class="risk-story-svg" viewBox="0 0 800 318" role="img" aria-label="', aria, '">', body, "</svg>"))
 
-rs_path <- function(d, fill = "none", ...) {
+# Scena w ramce z zaokrąglonymi rogami; id musi być różne w każdym kadrze strony.
+rs_scene <- function(id, aria, ..., tag = NULL, tag_fill = rs_col$night) rs_svg(aria, paste0(
+  '<defs><clipPath id="', id, '"><rect width="800" height="318" rx="18"/></clipPath></defs>',
+  '<g clip-path="url(#', id, ')">', paste(unlist(list(...)), collapse = ""),
+  if (!is.null(tag)) rs_tag(tag, tag_fill), "</g>"))
+rs_diagram <- function(aria, ...) rs_svg(aria, paste(unlist(list(...)), collapse = ""))
+
+rs_text <- function(x, y, label, size = 15, fill = "var(--upwr-ink)", weight = 600, anchor = "middle") paste(sprintf(
+  '<text x="%g" y="%g" style="font-size:%gpx;font-weight:%g;fill:%s" text-anchor="%s">%s</text>',
+  x, y, size, weight, fill, anchor, label), collapse = "")
+rs_at <- function(x, y, ..., sx = 1, sy = abs(sx), rotate = 0) sprintf(
+  '<g transform="translate(%g %g) rotate(%g) scale(%g %g)">%s</g>', x, y, rotate, sx, sy, paste(unlist(list(...)), collapse = ""))
+rs_p <- function(d, fill, ...) {
   extra <- c(...)
   sprintf('<path d="%s" fill="%s"%s/>', d, fill,
     if (length(extra)) paste0(" ", paste0(names(extra), '="', extra, '"', collapse = " ")) else "")
 }
-# Płaska plama bez konturu.
-rs_flat <- function(d, fill, opacity = 1) rs_path(d, fill, stroke = "none", opacity = opacity)
-rs_rect <- function(x, y, w, h, fill = "none", rx = 0, stroke = rs_ink, sw = 2.2) paste(sprintf(
-  '<rect x="%g" y="%g" width="%g" height="%g" rx="%g" fill="%s" stroke="%s" stroke-width="%g"/>',
-  x, y, w, h, rx, fill, stroke, sw), collapse = "")
-rs_circle <- function(x, y, r, fill = "none", stroke = rs_ink, sw = 2.2) paste(sprintf(
-  '<circle cx="%g" cy="%g" r="%g" fill="%s" stroke="%s" stroke-width="%g"/>', x, y, r, fill, stroke, sw), collapse = "")
-rs_line <- function(x1, y1, x2, y2, stroke = rs_ink, sw = 2.2, dash = NULL) paste(sprintf(
-  '<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="%g"%s/>', x1, y1, x2, y2, stroke, sw,
-  if (is.null(dash)) "" else sprintf(' stroke-dasharray="%s"', dash)), collapse = "")
-rs_text <- function(x, y, label, size = 15, fill = rs_ink, weight = 600, anchor = "middle") paste(sprintf(
-  '<text x="%g" y="%g" font-size="%g" font-weight="%g" text-anchor="%s" fill="%s" stroke="none">%s</text>',
-  x, y, size, weight, anchor, fill, label), collapse = "")
-rs_group <- function(x, y, ..., scale = 1, rotate = 0) sprintf(
-  '<g transform="translate(%g %g) rotate(%g) scale(%g)">%s</g>', x, y, rotate, scale, paste(unlist(list(...)), collapse = ""))
+rs_l <- function(d, stroke, width = 2, ...) rs_p(d, "none", stroke = stroke, `stroke-width` = width, ...)
+rs_dots <- function(x, y, r, fill, opacity = 1) paste(sprintf(
+  '<circle cx="%g" cy="%g" r="%g" fill="%s" opacity="%g"/>', x, y, r, fill, opacity), collapse = "")
+rs_box <- function(x, y, w, h, fill, rx = 0, opacity = 1) paste(sprintf(
+  '<rect x="%g" y="%g" width="%g" height="%g" rx="%g" fill="%s" opacity="%g"/>', x, y, w, h, rx, fill, opacity), collapse = "")
+rs_oval <- function(x, y, rx, ry, fill, opacity = 1) paste(sprintf(
+  '<ellipse cx="%g" cy="%g" rx="%g" ry="%g" fill="%s" opacity="%g"/>', x, y, rx, ry, fill, opacity), collapse = "")
 
-# Tło na całe pole.
-rs_bg <- function(fill) rs_rect(0, 0, 800, 300, fill, rx = 6, stroke = "none")
-# Podpis kadru: jedna krótka tabliczka na dole.
-rs_label <- function(text, w = 9.2 * nchar(text) + 34, y = 263) paste0(
-  rs_rect(400 - w / 2, y, w, 28, rs_cream, rx = 6, sw = 1.6), rs_text(400, y + 19, text, 15, weight = 700))
-rs_stars <- function(n = 26, h = 130) {
-  i <- seq_len(n)
-  rs_circle((i * .7548777) %% 1 * 780 + 10, (i * .5698403) %% 1 * h + 8, 1 + (i %% 3) * .35, "#fff7df", "none", 0)
+# Podpis miejsca i czasu w lewym dolnym rogu.
+rs_tag <- function(text, fill = rs_col$night) {
+  w <- 8.3 * nchar(text) + 34
+  paste0(rs_p(sprintf("M0 285H%gL%g 318H0Z", w, w + 17), fill), rs_text(17, 307, text, 15, rs_col$cream, 600, "start"))
 }
+# Karta: najważniejszy fakt kadru. type: "bad" (zdarzenie), "ok", "plain".
+rs_card <- function(x, y, w, title, sub = NULL, type = "bad", h = if (is.null(sub)) 44 else 64) {
+  col <- switch(type, bad = c("var(--upwr-accent-tint)", "var(--upwr-accent)"), ok = c("#d7eadd", "#24704a"), c("#fbfdfe", "#365475"))
+  paste0(sprintf('<rect x="%g" y="%g" width="%g" height="%g" rx="6" style="fill:%s;stroke:%s;stroke-width:2"/>', x, y, w, h, col[1], col[2]),
+    rs_text(x + w / 2, y + 27, title, 16, weight = 700),
+    if (!is.null(sub)) rs_text(x + w / 2, y + 48, sub, 13, "var(--upwr-ink-subtle)", 400))
+}
+# Zbliżenie w kole z przerywaną linią od miejsca na scenie (from: ścieżka).
+rs_lens <- function(id, x, y, r, from, ..., bg = rs_col$white, line = rs_col$navy) paste0(
+  if (!is.null(from)) rs_l(from, line, 1.8, `stroke-dasharray` = "5 5"),
+  sprintf('<clipPath id="%s"><circle cx="%g" cy="%g" r="%g"/></clipPath><circle cx="%g" cy="%g" r="%g" fill="%s"/>', id, x, y, r, x, y, r, bg),
+  sprintf('<g clip-path="url(#%s)">', id), rs_at(x, y, ...), "</g>",
+  sprintf('<circle cx="%g" cy="%g" r="%g" fill="none" stroke="%s" stroke-width="2.4"/>', x, y, r, line))
+# Znak stanu: sprawny / niesprawny.
+rs_badge <- function(x, y, ok, r = 10) paste0(rs_dots(x, y, r + 2, "#fff"), rs_dots(x, y, r, if (ok) "#24704a" else "#931a34"),
+  rs_at(x, y, rs_l(if (ok) "M-5 0L-1.5 4L5-4" else "M-4-4L4 4M-4 4L4-4", "#fff", 2.4, `stroke-linecap` = "round"), sx = r / 10))
+
+rs_stars <- function(n = 40, h = 150) {
+  i <- seq_len(n)
+  rs_dots((i * .7548777) %% 1 * 780 + 10, (i * .5698403) %% 1 * h + 6, .8 + (i %% 3) * .4, "#e9f1ee", .85)
+}
+# Obłok o płaskiej podstawie; (0, 0) w środku podstawy, szerokość około 150.
+rs_cloud <- function(x, y, s = 1, fill = "#f3fbfd", opacity = 1) rs_at(x, y, sx = s,
+  rs_p("M-78 0Q-56-19-32-12Q-8-46 24-15Q52-22 76 0Z", fill, opacity = opacity))
+# Kępa traw na pierwszym planie (z kadru Apollo 1).
+rs_grass <- function(x, y, s = 1, fill = rs_col$deep) rs_at(x, y, sx = s,
+  rs_p("M0 0Q-6-19-24-27L-7-21L-15-39L-2-26L2-49L6-26L19-38L13-20L29-26L11-9L7 0Z", fill))
+
+# Popiersie z profilu, spogląda w prawo (sx < 0: w lewo); (0, 0) w środku głowy,
+# ramiona kończą się na y = 74.
+rs_man <- function(x, y, s = 1, coat = "#347789", dark = "#214d5f", skin = "#e8b58c", shade = "#cf9669", hair = "#3b2a2a",
+                   extra = "", flip = FALSE) rs_at(x, y, sx = if (flip) -s else s, sy = s, paste0(
+  rs_p("M-34 74Q-36 34-15 25L4 23Q27 31 28 74Z", coat), rs_p("M4 23Q27 31 28 74H9Q13 45 4 23Z", dark),
+  rs_p("M-9 8H5V25Q-1 31-10 26Z", shade),
+  rs_p("M-12-3Q-12-16 1-16Q12-15 12-5L16 3L12 5Q13 14 4 14Q-12 13-12-3Z", skin),
+  rs_p("M-13 6Q-19-20 2-20Q14-19 13-9Q4-7-1-11Q0-2-6 0Q-6 6-13 6Z", hair), extra))
+
+# Stojąca postać z profilu, spogląda w prawo; (0, 0) między stopami, wzrost około 118.
+rs_stand <- function(x, y, s = 1, coat = "#347789", dark = "#214d5f", legs = "#142842", skin = "#e8b58c", hair = "#3b2a2a",
+                     arm = "M2-78Q12-66 14-46", extra = "", flip = FALSE) rs_at(x, y, sx = if (flip) -s else s, sy = s, paste0(
+  rs_p("M-13-46L-12-3H-3L0-34L4-3H13L12-46Z", legs), rs_p("M-13-4H-1V0H-13ZM4-4H17V0H4Z", "#0f1e30"),
+  rs_p("M-15-38Q-19-88-4-90H4Q17-88 15-38Z", coat), rs_p("M4-90Q17-88 15-38H6Q9-66 4-90Z", dark),
+  rs_l(arm, dark, 8, `stroke-linecap` = "round"), rs_p("M-4-96H4V-88H-4Z", "#cf9669"),
+  rs_p("M-9-105Q-9-116 1-116Q10-115 10-107L13-103L10-101Q10-94 3-94Q-9-95-9-105Z", skin),
+  rs_p("M-10-99Q-15-120 2-120Q12-119 11-111Q3-110-1-112Q0-105-5-104Q-5-99-10-99Z", hair), extra))

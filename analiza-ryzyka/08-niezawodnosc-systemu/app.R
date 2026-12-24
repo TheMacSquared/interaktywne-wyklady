@@ -50,6 +50,7 @@ source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 # pliki grup; block.R wpina obiekty przez s8p_get().
 #   hi — historia na otwarcie (rozdział 00).
 source(file.path(app_dir, "modules", "stop_proto_common.R"), local = TRUE)
+source(file.path(app_dir, "modules", "historia.R"), local = TRUE)
 .s8p_groups <- c("ra", "rb", "rc", "rd", "re", "rf", "rg", "rh", "hi")
 for (.f in .s8p_groups) {
   source(file.path(app_dir, "modules", paste0("stop_proto_", .f, ".R")), local = TRUE)

@@ -112,6 +112,12 @@ w 06 i 07 tę rolę pełni rozdział 01.
   z `R/risk_story.R`; rysunki i źródła faktów w `modules/historia.R`. Wyjątki:
   02 (gra Monty Halla), 03 (scena Serpuchów), 08 (P28) i 09 (P27) mają własne
   panele. Kadr ma jedną myśl, a pojęcia wykładu nie padają przed historią.
+- **Poziom rysunków:** wzorem jest pożar Apollo 1 (P27) i pożar magazynu (P1)
+  z wykładu 09. Kadry zdarzeń to pełne sceny (`rs_scene()`): płaskie plamy bez
+  konturów, kilka planów, strona oświetlona i zacieniona, podpis miejsca, jedna
+  karta z faktem, a gdy trzeba pokazać szczegół, zbliżenie w kole (`rs_lens()`).
+  Kadr z danymi to czysty schemat (`rs_diagram()`) z ikonami i liczbami.
+  Przedmiot wygląda tak samo we wszystkich kadrach.
 - **Pytanie z Bananpolu:** jeden akapit z rozwidleniem „jeśli…, to…”.
 - **Mapa wykładu:** `risk_map_table()`: pytanie, rozdział, narzędzie. Nazwy
   rozdziałów są takie same jak `title`; po zmianie tytułu popraw mapę.
