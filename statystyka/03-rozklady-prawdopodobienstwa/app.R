@@ -88,6 +88,7 @@ ui <- lecture_page(
   drawer = rozklady_drawer,
   # Wykresy JS w ECharts (lc_charts.js); sceny w scenes.js / scenes.css
   header_extras = tagList(
+    includeScript(file.path(project_root, "R", "story_art.js")),
     prototype_assets("03", shared_root),
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),
@@ -115,7 +116,6 @@ ui <- lecture_page(
     s3p_ec_css,
     s3p_4ax_css,
     s3p_54_css,
-    includeScript(file.path(project_root, "R", "story_art.js")),
     includeScript(file.path(app_dir, "modules", "experiment.js")),
     # Sceny „od intuicji do formalizmu” (scenes.js, scenes.css)
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),

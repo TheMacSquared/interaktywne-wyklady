@@ -25,18 +25,13 @@
 /* postaci i dymki */
 .lc-sc-bubble { fill: var(--upwr-surface); stroke: var(--upwr-ink-subtle); stroke-width: 1.2; }
 .lc-sc-bubble-t { font: 13px var(--upwr-sans); fill: var(--upwr-ink-soft); }
-.lc-sc-ans { font: 700 15px var(--upwr-mono); fill: var(--upwr-ink); }
+.lc-sc-ans { font: 700 15px var(--upwr-mono); fill: #142842; }
 .lc-sc-ans.is-small { font: 600 11px var(--upwr-mono); }
 
 /* grupka: dojazdy */
 .lc-sc-popfill { fill: var(--upwr-cat-niebo); opacity: .25; stroke: var(--upwr-cat-niebo); stroke-width: 1; }
 
 /* kiosk i zdrapka */
-.lc-sc-awning { fill: var(--upwr-accent); opacity: .8; }
-.lc-sc-awning.is-alt { fill: var(--upwr-surface); opacity: 1; stroke: var(--upwr-rule); }
-.lc-sc-kiosk { fill: var(--upwr-surface-sunken); stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
-.lc-sc-kiosk-t { font: 700 12px var(--upwr-mono); fill: var(--upwr-ink-soft); letter-spacing: .12em; }
-.lc-sc-kiosk-win { fill: var(--upwr-surface); stroke: var(--upwr-ink-subtle); }
 .lc-sc-ticket { fill: var(--upwr-surface); stroke: var(--upwr-single-alt); stroke-width: 2.5; }
 .lc-sc-ticket-h { font: 700 13px var(--upwr-mono); fill: var(--upwr-ink); letter-spacing: .06em; }
 .lc-sc-field { fill: var(--upwr-surface-sunken); }
@@ -54,7 +49,7 @@
 /* winda (rozdz. 6, suma rozkładów normalnych) */
 .lc-sc-plate { fill: var(--upwr-surface-sunken); stroke: var(--upwr-ink-subtle); stroke-width: 1.2; }
 .lc-sc-plate-t { font: 700 12px var(--upwr-mono); fill: var(--upwr-ink-soft); letter-spacing: .08em; }
-.lc-sc-cabin { fill: var(--upwr-surface); stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
+.lc-sc-cabin { fill: #d7eced; stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
 .lc-sc-cabin-floor { stroke: var(--upwr-ink); stroke-width: 3; }
 .lc-sc-limit { stroke: var(--upwr-ink-soft); stroke-width: 2.5; }
 

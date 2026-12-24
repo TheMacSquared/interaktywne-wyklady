@@ -75,19 +75,15 @@
     // --- scena: zegar, droga, przystanek, student, autobus ------------------
     function drawBus(g, x, line) {
       var q = svg("g", { transform: "translate(" + x + ",0)" }, g);
-      svg("rect", { x: -124, y: 118, width: 124, height: 50, rx: 9, class: "lc-sc-bus " + lineCls(line) }, q);
-      [-114, -88, -62, -36].forEach(function (wx) {
-        svg("rect", { x: wx, y: 126, width: 20, height: 16, rx: 2, class: "lc-sc-bus-win" }, q);
-      });
-      svg("rect", { x: -12, y: 126, width: 10, height: 26, rx: 2, class: "lc-sc-bus-win" }, q);
-      svg("text", { x: -62, y: 162, "text-anchor": "middle", class: "lc-sc-bus-t" }, q, "linia " + lineName(line));
-      svg("circle", { cx: -98, cy: 170, r: 9, class: "lc-sc-wheel" }, q);
-      svg("circle", { cx: -26, cy: 170, r: 9, class: "lc-sc-wheel" }, q);
+      var stripe = lineCls(line) === "is-a" ? "var(--upwr-cat-niebo)" : "var(--upwr-cat-bursztyn)";
+      lcStory.paint(q, lcStory.at(-200, 117, .5, lcStory.bus(stripe)));
+      svg("rect", { x: -118, y: 153, width: 40, height: 13, rx: 2, fill: "#142842" }, q);
+      svg("text", { x: -98, y: 163, "text-anchor": "middle", class: "lc-sc-bus-t" }, q, "linia " + lineName(line));
     }
 
     function drawStage(g, step, anim) {
       var line = st.line, w = anim ? anim.w : st.last;
-      lcStory.street(g);
+      lcStory.street(g, w && (!anim || anim.u >= 1) && w.x > LIM);
       // zegar
       svg("rect", { x: 24, y: 16, width: 176, height: 74, rx: 8, class: "lc-sc-clock" }, g);
       svg("text", { x: 112, y: 36, "text-anchor": "middle", class: "lc-sc-sub" }, g,

@@ -76,11 +76,11 @@
   function corridor(parent) {
     if(hall) { parent.appendChild(hall); return; }
     var g=hall=e("g",{"stroke-linejoin":"round"},parent);
-    rect(g,0,0,840,280,"#e8e2cd");
-    rect(g,0,144,840,86,"#85b1ad");
+    rect(g,0,0,840,280,"#f2d3a5");
+    rect(g,0,144,840,86,"#50838a");
     rect(g,0,139,840,6,"#477677");
     rect(g,0,223,840,9,outline);
-    rect(g,0,232,840,48,"#c0c5b8");
+    rect(g,0,232,840,48,"#d4ad80");
     for(var i=-4;i<=4;i++)line(g,420+i*90,232,420+i*125,280,"#8daba8",2);
     line(g,0,252,840,252,"#8daba8",2);
     path(g,"M0 0H840V17H0Z","#b5c9be");
@@ -116,6 +116,7 @@
     [498,624,750].forEach(function(x){rect(g,x,38,7,121,"#fff7dd");});
     rect(g,440,64,368,5,"#fff7dd");
     rect(g,429,165,391,7,"#526d71");
+    path(g,"M446 173H812L692 277H259Z","#fff5c3").setAttribute("opacity",".24");
     ellipse(g,389,57,24,24,outline);
     ellipse(g,389,57,20,20,"#fff9e6");
     path(g,"M389 41V57L400 63",null,outline,3);
@@ -131,7 +132,7 @@
       "stroke-linejoin":"round","stroke-linecap":"round"},parent);
     var coat=observer?"#307977":["#b94e39","#47739a","#d99939","#397970","#94607a","#527f8d","#b65f43"][index%7];
     var skin=observer?"#e8a975":skins[index%5],hair=["#3c3437","#703e2c","#233949","#954f2c"][index%4];
-    function shape(d,c){path(g,d,c,outline,2.4);}
+    function shape(d,c){path(g,d,c);}
     ellipse(g,0,2,27,4,"#78958e").setAttribute("opacity",".55");
     shape("M-17 -69L-15 -8H-4L1 -52L7 -7H18L17 -69Z",index%3?"#39546a":"#47505b");
     shape("M-16 -9H-4L4 -4V0H-17ZM7 -9H18L26 -4V0H7Z","#fff1d2");
@@ -142,16 +143,10 @@
     path(g,"M-18 -81L-10 -106L-6 -76L17 -71V-67H-18Z","#193748").setAttribute("opacity",".22");
     if(index%2===0)shape("M-13 -118L-4 -105L3 -110L10 -104L13 -116L9 -120L3 -111L-8 -121Z","#fff0d6");
     else path(g,"M-16 -117Q1 -98 13 -117M1 -110V-96M7 -110V-99",null,"#fff0d6",2);
-    shape("M-13 -144Q-11 -157 6 -154L15 -148L16 -140L21 -133L16 -132Q16 -119 7 -121L-5 -124L-12 -134Z",skin);
-    shape(["M-10 -126Q-23 -145 -12 -153Q-6 -162 9 -158Q21 -159 18 -149L2 -145L-2 -135L-9 -139Z",
-      "M-12 -127Q-26 -151 -6 -158Q13 -164 17 -146L3 -150L-5 -135L-10 -137Z",
-      "M-12 -128Q-22 -131 -18 -142Q-24 -153 -12 -154Q-10 -163 1 -158Q10 -163 15 -155Q24 -149 15 -145L0 -145L-3 -136L-10 -138Z"][index%3],hair);
-    ellipse(g,10,-139,1.9,2,outline);
-    path(g,"M8 -127Q11 -125 15 -128",null,outline,1.5);
-    if(observer||index%4===1){
-      e("circle",{cx:11,cy:-139,r:6,fill:"none",stroke:outline,"stroke-width":2},g);
-      line(g,-5,-142,5,-140,outline,2);
-    }
+    lcStory.paint(g,lcStory.at(0,-120,.505,lcStory.head({
+      hair:hair,skin:skin,glasses:observer||index%4===1,
+      mood:observer?"focused":waiting?["smile","listening","reading"][index%3]:"calm"
+    })));
     if(observer){
       // Przedramię i dłoń podtrzymują ruchomy suwak wzrostomierza.
       var y=(head-base)/s;

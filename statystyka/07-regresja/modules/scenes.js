@@ -183,27 +183,16 @@
     var strip = document.createElement("div");
     strip.className = "rtm-strip";
     api.stage.ownerSVGElement.before(strip);
+    var skinTones=["#eab080","#c9875e","#f1c79e","#995e43","#e3a377"];
     function portrait(i) {
-      var skin=["#eab080","#c9875e","#f1c79e","#995e43","#e3a377"][i%5];
+      var skin=skinTones[i%5];
       var hair=["#47302e","#9a482c","#273949","#684233","#ca843f"][i%5];
       var coat=["#327879","#bd5743","#456691","#b97935","#726489","#4c8270","#bb7d80","#426574","#bc933e","#794455"][i%10];
-      var styles=[
-        "M-14 -1Q-19 -19 0 -19Q15 -20 14 -3L8 -10L-6 -6L-10 1Z",
-        "M-14 3Q-21 -15 -3 -20Q16 -22 15 6L10 -5L-1 -13L-10 -5Z",
-        "M-13 2Q-22 -8 -15 -12Q-15 -20 -6 -18Q0 -24 6 -19Q15 -21 15 -13Q22 -7 13 3L9 -7Q0 -4 -9 -7Z",
-        "M-14 4Q-19 -13 -9 -17Q2 -23 14 -15L16 -9L-8 -7Z",
-        "M-14 10Q-23 -20 1 -20Q20 -18 15 10L10 -6L-9 -11L-11 5Z"
-      ];
-      return `<g stroke="#223b4c" stroke-width="1.8" stroke-linejoin="round" fill="none">
-        ${i%3===1?'<path fill="'+hair+'" d="M-9 -15Q-22 -10 -19 16L-22 26H21Q15 16 17 1Q15 -20 -9 -15Z"/>':''}
-        <path fill="${coat}" d="M-24 34Q-24 18 -8 16H8Q24 18 24 34Z"/>
-        <path fill="${skin}" d="M-6 10V18L0 24L6 18V10Z"/>
-        <path fill="${skin}" d="M-13 -6Q-12 -17 0 -16Q13 -16 13 -5V5Q10 16 0 16Q-11 15 -13 5Z"/>
-        <path fill="${hair}" d="${styles[i%5]}"/>
-        <path d="M-6 0v2M6 0v2M-4 9Q0 12 4 9" stroke-linecap="round"/>
-        ${i%2?'<path d="M-12 -3H-2V5H-11ZM2 -3H12L11 5H2ZM-2 0H2"/>':''}
-        ${i%3===0?'<path fill="#fff5db" d="M-8 15L0 23L8 15L12 19L6 27L0 23L-6 27L-12 19Z"/>':'<path d="M-12 18Q0 34 12 18"/>'}
-      </g>`;
+      var direction=i%4===2||i%4===3?-1:1;
+      return '<g stroke="none">'+lcStory.profile(0,1,.29*direction,{
+        skin:skin,hair:hair,coat:coat,bun:i%3===1,glasses:i%2===1,
+        mood:["smile","focused","worried","calm","listening"][i%5]
+      })+'</g>';
     }
     function classroom() {
       function desks(y,offset,count,scale) {
@@ -213,12 +202,12 @@
             <path fill="#bb784c" d="M-38 30H38V55H-38Z"/>
             <path fill="#f3be7b" d="M-38 26H38V34H-38Z"/>
             <path fill="#fff8df" d="M-12 25H13L19 33H-16Z"/>
-            <path fill="#edb383" d="M-20 24L-7 22Q0 24 -5 29H-20Z"/>
+            <path fill="${skinTones[(i+(count===6?3:0))%5]}" d="M-20 24L-7 22Q0 24 -5 29H-20Z"/>
             <path d="M-11 16L-4 30"/>
           </g>`;
         }).join("");
       }
-      return `<svg viewBox="0 0 640 148" role="img" aria-label="Studenci piszą kolokwium w auli. Prowadzący trzyma arkusze." stroke="#223b4c" stroke-width="2" stroke-linejoin="round">
+      return `<svg viewBox="0 0 640 148" role="img" aria-label="Studenci piszą kolokwium w auli. Prowadzący trzyma arkusze." stroke="#223b4c" stroke-width="1" stroke-linejoin="round">
         <path fill="#e7d8b8" stroke="none" d="M0 0H640V148H0Z"/>
         <path fill="#83a6a4" stroke="none" d="M0 73H640V148H0Z"/>
         <path fill="#a4d3df" d="M10 0H118V96H10Z"/>
@@ -229,11 +218,7 @@
         <text x="320" y="40" fill="#fff8e6" stroke="none" font-size="18" font-weight="700" letter-spacing="3" text-anchor="middle">KOLOKWIUM</text>
         <circle cx="533" cy="30" r="21" fill="#fff4df"/>
         <path fill="none" d="M533 15V30L544 36"/>
-        <path fill="#406079" d="M548 148L552 85Q554 65 579 60H598Q620 66 624 94L630 148Z"/>
-        <path fill="#fff5dc" d="M568 66L587 103L606 66Z"/>
-        <path fill="#e7a97e" d="M579 61V52Q567 53 568 43L562 41L569 31V21H601V62L588 77Z"/>
-        <path fill="#6c5546" d="M567 26Q563 9 587 9Q614 10 602 50L594 39L587 41L584 26Z"/>
-        <circle cx="575" cy="33" r="6" fill="none"/><path d="M581 33H593M569 46H577"/>
+        ${lcStory.profile(595,61,-.72,{coat:'#406079',hair:'#674039',glasses:true,mood:'focused'})}
         <path fill="#fff8e5" d="M527 89L569 80L583 133L540 141ZM533 87L575 79L588 130L545 138Z"/>
         <path d="M547 98L569 93M549 104L567 100"/>
         <path fill="#e7a97e" d="M588 106L568 110Q558 118 569 123L590 122Z"/>
@@ -472,7 +457,7 @@
         y2: PY(clamp(b0 + b1 * xb, YMIN, YMAX)), class: cls }, g);
     }
 
-    var study = svg("g",{transform:"translate(422 12)",stroke:"#1e3549","stroke-width":2,
+    var study = svg("g",{transform:"translate(422 12)",stroke:"#1e3549","stroke-width":1.25,
       "stroke-linecap":"round","stroke-linejoin":"round",fill:"none","aria-hidden":"true"},api.stage);
     study.innerHTML=`
       <path fill="#dba875" stroke="none" d="M0 0H212V175H0Z"/>
@@ -487,13 +472,7 @@
       <circle cx="181" cy="26" r="20" fill="#fff3cd"/>
       <path d="M181 11V26L170 21M166 26H168M194 26H196M181 40V42"/>
       <path fill="#805040" d="M185 174V99Q185 86 209 86V174Z"/>
-      <path fill="#337a79" d="M104 146L116 101Q121 87 144 87Q166 87 177 112L190 147Z"/>
-      <path fill="#efb07d" d="M124 92L127 80Q112 82 110 75L109 67L101 65L109 54L110 40L150 40L149 69L141 79L146 92L132 105Z"/>
-      <path fill="#513631" d="M105 46Q96 29 114 28Q119 16 132 22Q143 16 151 29Q168 31 159 50Q164 62 146 74L148 55L139 60L132 45Q121 51 115 43Z"/>
-      <circle cx="119" cy="57" r="8"/><circle cx="118" cy="58" r="1.8" fill="#1e3549"/>
-      <path d="M127 55L141 51M112 72L119 71M112 56H107"/>
-      <path fill="#469392" d="M112 95L121 85L132 99L151 84L163 91L139 110L129 105Z"/>
-      <path stroke="#ffedc1" d="M129 106V124M138 109V130"/>
+      <svg width="212" height="138" overflow="hidden">${lcStory.profile(136,88,-.85,{hair:'#513631',glasses:true,mood:'reading',coat:'#337a79',shade:'#235565'})}</svg>
       <path fill="#b5754b" d="M0 138H212V175H0Z"/>
       <path fill="#ffdc82" opacity=".34" stroke="none" d="M23 70L47 63L125 145H0Z"/>
       <path stroke-width="5" d="M12 136L9 87L29 59M4 138H26"/>

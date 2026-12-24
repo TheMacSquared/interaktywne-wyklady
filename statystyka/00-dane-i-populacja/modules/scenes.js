@@ -230,10 +230,10 @@
           }
         }
       } else {
-        lcStory.actor(g, 250, 199, 1.48, "friend");
-        lcStory.actor(g, 328, 200, 1.65, "student", true);
+        lcStory.actor(g, 247, 200, 1.65, "friend");
+        lcStory.actor(g, 335, 200, 1.78, "student", true);
         svg("rect", { x: 381, y: 63, width: 222, height: 45, fill: "#fff9ec", rx: 8 }, g);
-        svg("text", { x: 492, y: 91, "text-anchor": "middle", class: "lc-sc-sub" }, g, "tu wyjdzie grupka");
+        svg("text", { x: 492, y: 91, "text-anchor": "middle", class: "lc-sc-sub", style: "fill:#142842" }, g, "tu wyjdzie grupka");
       }
     }
 
@@ -319,6 +319,7 @@
       svg("path", { d: "M -14 4 L 14 4 C 14 24 8 26 0 26 C -8 26 -14 24 -14 4 Z", class: "lc-sc-cup" }, q);
       svg("path", { d: "M 14 9 C 24 9 24 20 13 20", class: "lc-sc-cup-handle", fill: "none" }, q);
       svg("ellipse", { cx: 0, cy: 4, rx: 14, ry: 3, class: "lc-sc-tea" }, q);
+      svg("path", { d: "M-12 11Q0 15 13 11", fill: "none", stroke: "#bf884f", "stroke-width": 2 }, q);
       if (lift > 0) {
         [-6, 2, 9].forEach(function (dx, i) {
           svg("path", { d: "M " + dx + " -4 C " + (dx - 4) + " -10 " + (dx + 4) + " -14 " + dx + " -20", class: "lc-sc-steam", fill: "none" }, q);
@@ -595,7 +596,7 @@
       });
       if (mode === "spot") {
         // ankieter z podkładką przy wejściu do biblioteki
-        lcStory.actor(g, 196, 203, .45, "student");
+        lcStory.actor(g, 196, 208, .61, "survey");
       }
     }
 
@@ -910,7 +911,7 @@
       svg("path", { d: "M 532 380 L 548 388 L 532 394 Z", class: "lc-sc-bubble" }, g);
       svg("text", { x: 330, y: 382, class: "lc-sc-bubble-t" }, g, say[0]);
       svg("text", { x: 330, y: 399, class: "lc-sc-bubble-t" }, g, say[1]);
-      if (step !== 1) lcStory.actor(g, 578, 411, .62, "phone", true);
+      if (step !== 1) lcStory.actor(g, 578, 411, .62, "phone", true, 0, step === 4 ? "worried" : "speaking");
     }
 
     function render(prog, fly) {

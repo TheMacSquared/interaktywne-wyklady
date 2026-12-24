@@ -271,12 +271,14 @@
       var g = api.stage, t = st.t;
       g.textContent = "";
       lcStory.town(svg("g", {transform: "scale(.38 .68)"}, g));
-      // kiosk
-      for (var k = 0; k < 6; k++) svg("rect", { x: 12 + k * 22, y: 14, width: 22, height: 18, class: "lc-sc-awning" + (k % 2 ? " is-alt" : "") }, g);
-      svg("rect", { x: 16, y: 32, width: 124, height: 86, class: "lc-sc-kiosk" }, g);
-      svg("text", { x: 78, y: 52, "text-anchor": "middle", class: "lc-sc-kiosk-t" }, g, "KIOSK");
-      svg("rect", { x: 32, y: 62, width: 92, height: 40, class: "lc-sc-kiosk-win" }, g);
-      lcStory.actor(g, 190, 121, 1.06, "student", true);
+      lcStory.paint(g, `<path fill="#205161" d="M14 24H143V120H14Z"/>
+        <path fill="#fff5d5" d="M6 35L19 10H136L150 35Z"/>
+        <path fill="#ba4831" d="M6 35L19 10H36L28 35ZM52 35L57 10H77V35ZM102 35L99 10H117L126 35Z"/>
+        <text x="78" y="52" text-anchor="middle" fill="#ffda91" font-size="13" font-weight="700">KIOSK</text>
+        <path fill="#132f40" d="M25 57H132V99H25Z"/>
+        ${[0,1,2,3].map(i=>'<g transform="translate('+(31+24*i)+' 69)"><path fill="#fff3cd" d="M0 0H20V30H0Z"/><path fill="'+(i%2?'#de7545':'#598da7')+'" d="M2 3H18V9H2ZM2 12H12V25H2Z"/></g>').join('')}
+        <path fill="#dc995f" d="M9 99H147V106H9Z"/>`);
+      lcStory.actor(g, 190, 121, 1.06, "student", true, 0, o && u === undefined ? (o.prize > PRICE ? "smile" : "reading") : "listening");
       // los
       var x0 = 252, y0 = 14;
       svg("rect", { x: x0, y: y0, width: 246, height: 104, rx: 8, class: "lc-sc-ticket" }, g);
@@ -710,7 +712,7 @@
       svg("rect", { x: W / 2 - 112, y: 4, width: 224, height: 26, rx: 4, class: "lc-sc-plate" }, g);
       svg("text", { x: W / 2, y: 22, "text-anchor": "middle", class: "lc-sc-plate-t" }, g,
         "UDŹWIG " + LIM + " kg · " + N + " OSÓB");
-      lcStory.paint(g, '<path fill="#bacbd0" d="M5 0H195V33H445V0H635V126H5Z"/><path fill="#415969" d="M21 36H619V123H21Z"/><path fill="#fff6d8" d="M39 14H172V22H39ZM466 14H599V22H466Z"/>');
+      lcStory.paint(g, '<path fill="#83a9b5" d="M5 0H195V33H445V0H635V126H5Z"/><path fill="#27475a" d="M21 36H619V123H21Z"/><path fill="#fff6d8" d="M39 14H172V22H39ZM466 14H599V22H466Z"/>');
       svg("rect", { x: CL, y: CT, width: CR - CL, height: CB - CT, rx: 3, class: "lc-sc-cabin" }, g);
       svg("line", { x1: CL, x2: CR, y1: CB, y2: CB, class: "lc-sc-cabin-floor" }, g);
       var dx = (CR - CL - 20) / N, s = 0;

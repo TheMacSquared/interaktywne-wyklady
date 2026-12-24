@@ -82,6 +82,7 @@ ui <- lecture_page(
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer        = regr_drawer,
   header_extras = tagList(
+    includeScript(file.path(project_root, "R", "story_art.js")),
     prototype_assets("07", shared_root),
     # Ryciny liczone w przeglądarce: silnik lcSF na ECharts, rozkłady, testy i ryciny wykładu.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),

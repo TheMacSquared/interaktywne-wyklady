@@ -80,6 +80,7 @@ ui <- lecture_page(
   drawer        = zal_drawer,
   # Scena SVG (dwie zmiany w hali montażowej): rozdz. 2
   header_extras = tagList(
+    includeScript(file.path(project_root, "R", "story_art.js")),
     prototype_assets("06", shared_root),
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
     includeScript(file.path(app_dir, "modules", "scenes.js")),

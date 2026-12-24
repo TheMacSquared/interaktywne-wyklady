@@ -247,15 +247,12 @@
     var factory;
     function assemblyHall(g) {
       if (factory) { g.appendChild(factory); return; }
-      factory = svg("g", {transform:"translate(0 -164)",fill:"none",stroke:"#20394e","stroke-width":2,
+      factory = svg("g", {transform:"translate(0 -164)",fill:"none",stroke:"#20394e","stroke-width":1,
         "stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"},g);
       function worker(x,y,shirt,angle) {
         return `<g transform="translate(${x} ${y}) rotate(${angle} 0 42)">
           <path fill="${shirt}" d="M-23 51L-20 19Q-20 9 -7 9H8L19 17L24 51Z"/>
-          <path fill="#edb17c" d="M-8 9V-9H11L15 0H11Q12 10 5 8L3 15Z"/>
-          <path fill="#293d4d" d="M-8 4L-13 -9H0L-3 -1L-7 -3Z"/>
-          <path fill="#ffbe47" d="M-14 -8Q-12 -24 0 -23Q12 -23 13 -10L18 -7H-14Z"/>
-          <path d="M7 -4v1M-1 -22L3 -11"/>
+          ${lcStory.at(0,9,.34,lcStory.head({skin:'#edb17c',hat:'hard',mood:'reading'}))}
           <path fill="#edb17c" d="M20 42L30 40L38 44L36 49H22Z"/>
           <path fill="${shirt}" d="M-10 21L-5 41Q-5 48 3 49L24 50L25 40L5 37L1 20"/>
         </g>`;
@@ -285,16 +282,11 @@
         <path stroke="#fffae2" stroke-width="6" d="M54 33H172M468 33H586"/>
         <path fill="none" stroke="#8c5944" stroke-width="6" d="M0 50H213V92M640 50H427V92"/>
         ${lineArt(false)}${lineArt(true)}
-        <g transform="translate(320 0)" stroke-width="2.7">
+        <g transform="translate(320 0)" stroke-width="1">
           <path fill="#284c62" d="M-87 164L-74 104Q-70 85 -23 76H17Q61 80 70 106L85 164Z"/>
           <path fill="#eba844" d="M-55 86L-28 77L0 117L26 78L52 88L64 164H-64Z"/>
           <path fill="none" stroke="#fff1bc" stroke-width="8" d="M-42 85L-32 157M41 86L32 157M-58 146H59"/>
-          <path fill="#efb17f" d="M-19 79V55L-23 35H20L22 49L28 59L22 61Q21 76 9 75V84L-3 100Z"/>
-          <path fill="#303c47" d="M-20 66Q-34 60 -27 36H-7L-12 53L-20 49Z"/>
-          <path fill="none" d="M7 48L15 47M12 67L20 66M0 118V164"/>
-          <circle cx="12" cy="53" r="2" fill="#20394e"/>
-          <path fill="#ffbc36" d="M-32 38Q-30 9 -3 9Q22 9 27 36L35 42H-33Z"/>
-          <path stroke="#a56027" d="M-31 36H26M-8 10L-6 28M2 10L4 28"/>
+          ${lcStory.at(-4,80,.79,lcStory.head({skin:'#efb17f',hat:'hard',mood:'focused'}))}
           <path fill="#915538" d="M-49 100L-3 91L11 156L-36 164Z"/>
           <path fill="#fff5dc" d="M-43 104L-7 97L5 151L-32 158Z"/>
           <path fill="#8aa7aa" d="M-35 95L-17 91L-15 101L-33 105Z"/>
@@ -460,7 +452,7 @@
     var landscape;
     function farm(g) {
       if (landscape) { g.appendChild(landscape); return; }
-      landscape=svg("g",{transform:"translate(0 -164)",fill:"none",stroke:"#243b46","stroke-width":2.4,"stroke-linejoin":"round","stroke-linecap":"round","aria-hidden":"true"},g);
+      landscape=svg("g",{transform:"translate(0 -164)",fill:"none",stroke:"#243b46","stroke-width":1.1,"stroke-linejoin":"round","stroke-linecap":"round","aria-hidden":"true"},g);
       landscape.innerHTML=`
         <g stroke="none">
           <path fill="#bbdce2" d="M0 0H640V164H0Z"/>
@@ -490,10 +482,7 @@
           <path fill="#254e47" d="M-21 124H-4V151H-31Q-33 144 -20 141ZM5 124H23V141L34 147V151H7Z"/>
           <path fill="#e7a537" d="M-29 92L-23 51L-10 43L13 43L24 54L28 95Z"/>
           <path fill="#326655" d="M-20 48L-13 44L-8 64H11L15 44L22 49L17 69L22 99H-23L-14 68Z"/>
-          <path fill="#edaf7d" d="M-10 44V21H12L18 32L14 33Q14 42 5 41V46L0 54Z"/>
-          <path fill="#563728" d="M-11 38L-15 19H1L-4 31L-8 28Z"/>
-          <path fill="#ffcf78" d="M-26 22L-14 17L-10 6H9L16 17L25 22Z"/>
-          <path d="M-13 17H16M8 28V29M8 36H13"/>
+          ${lcStory.at(-2,44,.45,lcStory.head({skin:'#edaf7d',hat:'straw',hair:'#613b2b',mood:'reading'}))}
           <path fill="#ffcf6a" d="M40 43H48V152H40Z"/>
           ${Array.from({length:14},(_,j)=>`<path stroke-width="1.5" d="M40 ${49+j*7}h${j%3?3:6}"/>`).join('')}
           <path fill="#e7a537" d="M22 51L31 72L40 67L43 78Q29 92 23 84L15 69"/>
@@ -674,10 +663,10 @@
     var previousStep = 0;
     function corridor(g) {
       function area(d, fill) { svg("path", {d:d, fill:fill}, g); }
-      area("M0 0H640V240H0Z","#eee5cf");
-      area("M0 146H640V215H0Z","#90b7af");
+      area("M0 0H640V240H0Z","#f2d3a5");
+      area("M0 146H640V215H0Z","#50838a");
       area("M0 141H640V146H0ZM0 211H640V218H0Z","#426468");
-      area("M0 218H640V240H0Z","#c0c8b9");
+      area("M0 218H640V240H0Z","#d4ad80");
       area("M0 0H640V11H0Z","#b7ccc2");
       for (var i=0;i<3;i++) {
         svg("rect",{x:62+202*i,y:4,width:106,height:10,rx:3,fill:"#fffce1",stroke:"#829e99"},g);
@@ -709,7 +698,7 @@
       var skin=["#efb784","#cd865d","#985f45","#f4c299"][id%4];
       var row=svg("g",{transform:"translate("+x+" "+BASE+")","stroke-linejoin":"round","stroke-linecap":"round"},g);
       function shape(parent,d,color,width) {
-        return svg("path",{d:d,fill:color||"none",stroke:ink,"stroke-width":width||1.35},parent);
+        return svg("path",{d:d,fill:color||"none",stroke:color && !width?"none":ink,"stroke-width":width||1.35},parent);
       }
       svg("ellipse",{cx:0,cy:0,rx:11,ry:2,fill:"#889e97"},row);
       var hip=-height*.47;
@@ -727,11 +716,9 @@
         shape(arm,"M7 5Q11 6 11 15L12 37H7L6 15",jacket);
       });
       var face=svg("g",{transform:"translate(0 "+(-height)+")"},row);
-      if(id%4===1)shape(face,"M-6 5Q-11 8 -9 24L-4 22L-2 6Z",hair);
-      shape(face,"M-7 9Q-7 2 0 2T7 9V14Q6 21 0 21T-7 14Z",skin);
-      shape(face,["M-7 13Q-11 0 0 0Q9 0 8 10L4 6L-4 9Z","M-7 14Q-11 1 0 0Q10 0 8 17L4 9L0 5L-5 10Z","M-7 13Q-12 8 -7 5Q-8 0 -3 1Q0 -1 3 1Q9 0 8 6Q11 11 6 12L4 7L-5 8Z","M-7 12Q-10 0 0 0Q7 0 8 6L-4 7Z"][id%4],hair);
-      shape(face,"M-3 12v.7M3 12v.7M-2 17Q0 18 2 17",null,1.3);
-      if(id%5===1)shape(face,"M-6 11H-1V15H-6ZM1 11H6V15H1ZM-1 12H1",null,.9);
+      lcStory.paint(face,lcStory.at(0,21,x>320?-.265:.265,lcStory.head({
+        skin:skin,hair:hair,glasses:id%5===1,bun:id%4===1,mood:["smile","calm","listening"][id%3]
+      })));
       if(ideal!==undefined){
         var y=-hpx(ideal);
         var ghost=svg("g",{transform:"translate(7 "+y+") scale(1 "+(-y/130)+")"},row);
@@ -860,7 +847,7 @@
     function orchard(parent) {
       var g=svg("svg",{x:333,y:-75,width:300,height:465,viewBox:"0 0 300 465","aria-hidden":"true"},parent);
       function shape(d,fill,stroke,w){
-        svg("path",{d:d,fill:fill||"none",stroke:stroke||"none","stroke-width":w||2.6,"stroke-linejoin":"round","stroke-linecap":"round"},g);
+        svg("path",{d:d,fill:fill||"none",stroke:fill && !w?"none":stroke||"none","stroke-width":w||2.6,"stroke-linejoin":"round","stroke-linecap":"round"},g);
       }
       var ink="#243e46",skin="#e4a36a";
       shape("M0 0H300V465H0Z","#b6dadd");
@@ -899,13 +886,9 @@
       fruit(g,122,187,11,0);
       shape("M120 200Q126 198 127 193Q133 193 130 200L124 206","#cb8655",ink,2);
       shape("M151 242L163 236L193 249L205 311L138 315L143 269Q142 251 151 242Z","#e1a13d",ink);
-      shape("M157 242L162 222L181 221L181 246L170 259Z",skin,ink);
-      shape("M185 216L177 191L151 196L150 207L143 217L150 218Q148 238 165 232L180 228Z",skin,ink);
-      shape("M169 202L173 216L179 212L181 229Q197 210 184 192Z","#60392d",ink);
-      shape("M134 201L149 191L153 174Q168 165 186 177L190 195L207 203Z","#f9ce70",ink);
-      shape("M151 186L188 190L190 196L149 193Z","#9a4734",ink);
-      svg("circle",{cx:157,cy:211,r:2.5,fill:ink},g);
-      shape("M152 224L160 223",null,ink);
+      lcStory.paint(g,lcStory.at(168,239,-.76,lcStory.head({
+        skin:skin,hair:"#60392d",hat:"straw",mood:"listening"
+      })));
       shape("M186 249Q204 247 205 268L200 296L160 298L159 284L184 278L180 263","#e5a645",ink);
       shape("M160 285L147 280Q135 282 141 293L160 297Z",skin,ink);
       fruit(g,145,276,10,0);

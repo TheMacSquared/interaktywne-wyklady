@@ -139,15 +139,17 @@ html[data-st] .lc-focus-btn {display:none}
 .court-frame:last-child .court-speech::after {left:60%}
 .court-line {grid-area:1/1;visibility:hidden;font-size:clamp(15px,1em,19px);line-height:1.24}
 .court-line small,.court-line .p5t-not {display:block;margin-top:.25em;color:#435362;font-size:.88em}
-.court-files {display:none}
+.court-files,.court-mood {display:none}
+#p5_court[data-lc-step="1"] .mood-1,
+#p5_court[data-lc-step="2"] .mood-2,
+#p5_court[data-lc-step="3"] .mood-3,
+#p5_court[data-lc-step="4"] .mood-4 {display:inline}
 #p5_court[data-lc-step="1"] .court-line:nth-child(1),
 #p5_court[data-lc-step="2"] .court-line:nth-child(2),
 #p5_court[data-lc-step="3"] .court-line:nth-child(3),
 #p5_court[data-lc-step="4"] .court-line:nth-child(4) {visibility:visible}
 #p5_court[data-lc-step="2"] .court-files {display:inline}
-#p5_court[data-lc-step="2"] .court-head {transform:rotate(12deg)}
 #p5_court[data-lc-step="3"] .court-line b {color:#93213a}
-#p5_court[data-lc-step="3"] .court-head {transform:rotate(-5deg)}
 @media(max-width:520px){
   .court-pair {grid-template-columns:1fr}
   .court-frame {max-width:320px;margin:auto;width:100%}
