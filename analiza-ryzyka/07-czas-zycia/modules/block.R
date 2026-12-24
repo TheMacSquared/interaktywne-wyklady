@@ -101,8 +101,9 @@ zycie_map_table <- lc_table(
                  "Co, jeśli się zużywa?",
                  "Dlaczego psuje się na początku i na końcu życia?",
                  "Kiedy zaplanować przegląd i czy wymieniać sprawny egzemplarz?")),
-    chapter = c("MTTF", "Obserwacja cenzorowana", "Niezawodność i hazard", "Rozkład wykładniczy i gamma",
-                "Rozkład Weibulla", "Krzywa wannowa", "Czas życia Bq"),
+    chapter = c("Funkcja niezawodności i MTTF", "Obserwacja cenzorowana", "Dystrybuanta, gęstość i hazard",
+                "Rozkład wykładniczy i gamma", "Rozkład Weibulla", "Krzywa wannowa",
+                "Czas życia Bq i wymiana profilaktyczna"),
     tool = c("niezawodność R(t)", "łączny czas pracy", "hazard h(t)", "brak pamięci, czas do trzeciej awarii (gamma)",
              "kształt β i skala η", "suma trzech mechanizmów", "termin przeglądu, wymiana")
   ),
@@ -119,10 +120,12 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
   list(
     id = "pytania", title = "Ryzyko awarii a wiek elementu",
     lead = "Każda decyzja o wentylatorze zależy od tego, jak ryzyko awarii zmienia się z jego wiekiem.",
-    intro = c(
-      "W dojrzewalni Bananpolu wentylator pracuje bez przerwy, a jego awaria przerywa kontrolę temperatury w komorze. Kierownik utrzymania ruchu ma dziś na biurku cztery teczki ze sprawami, a każda dotyczy tego samego urządzenia. Z tych czterech spraw wynika siedem pytań, na które odpowiadają kolejne rozdziały."
-    ),
+    intro = "Dwa egzemplarze tego samego urządzenia rzadko psują się w tej samej chwili. Zaczniemy od samolotów, w których ta różnica decydowała o życiu ludzi.",
     body = list(
+      # Historia: samoloty Comet (modules/historia.R).
+      h7_story,
+      "Kadłuby były tej samej konstrukcji, a najdłuższy czas życia był prawie osiemnaście razy większy od najkrótszego. Jeden wynik testu nie opisuje więc wszystkich egzemplarzy; potrzebny jest rozkład czasu życia. W tym wykładzie zbudujemy go dla urządzenia znacznie prostszego niż samolot.",
+      "W dojrzewalni Bananpolu wentylator pracuje bez przerwy, a jego awaria przerywa kontrolę temperatury w komorze. Kierownik utrzymania ruchu ma dziś na biurku cztery teczki ze sprawami, a każda dotyczy tego samego urządzenia. Z tych czterech spraw wynika siedem pytań, na które odpowiadają kolejne rozdziały.",
       # P29A: cztery sprawy na biurku (zastąpiła listę czterech spraw)
       c7p_get("c7p_29a_ui"),
       "Żadnej z tych spraw nie rozstrzygnie jedna liczba z karty katalogowej. Moment awarii jest losowy w każdym wentylatorze: nikt nie wie, kiedy zepsuje się konkretny egzemplarz. Urządzenia różnią się czym innym — tym, jak ryzyko awarii zmienia się z wiekiem. To pytanie prowadzi przez cały wykład: czy ryzyko awarii jest takie samo przez całe życie wentylatora, czy rośnie w miarę zużycia, czy może maleje, gdy wczesne wady już się ujawniły? Jeśli jest stałe, wiek egzemplarza nie ma znaczenia i wymiana sprawnego niczego nie daje. Jeśli rośnie, każda kolejna godzina jest groźniejsza od poprzedniej, a termin przeglądu staje się najważniejszą decyzją.",

@@ -48,13 +48,51 @@ proby_sciaga_widget <- tagList(
   )
 )
 
-proby_block <- list(id = "proby", title = "Wiele prób", chapters = list(
+# Mapa wykładu: pytania inspektora na rampie i rozdziały, które na nie odpowiadają.
+proby_map_table <- risk_map_table(
+  questions = c(
+    "Co jest pojedynczą próbą: zawór, kiść czy skrzynia?",
+    "Kiedy kontrole można traktować jak powtórzenia tej samej próby?",
+    "Jaka jest szansa na dokładnie dwa niesprawne zawory, a jaka na więcej?",
+    "Ilu niesprawnych zaworów się spodziewać i ile zamówić na zapas?",
+    "Kiedy przyjąć dostawę, a kiedy ją odesłać?"),
+  chapters = c(
+    "Próba Bernoulliego",
+    "Schemat Bernoulliego",
+    "Zmienna losowa i rozkład dwumianowy",
+    "Wartość oczekiwana i ryzyko skumulowane",
+    "Plan odbioru"),
+  tools = c(
+    "jednostka ekspozycji, wynik 0/1",
+    "stałe p, niezależność prób",
+    "zmienna losowa, rozkład B(n, p)",
+    "E(X) = np, „co najmniej jeden” przez zdarzenie przeciwne",
+    "plan (n, c), dwa rodzaje pomyłek"),
+  caption = "Pięć pytań o jedną dostawę"
+)
+
+proby_block <- list(id = "proby", first_num = 0L, title = "Wiele prób", chapters = list(
+  list(
+    id = "wprowadzenie", title = "Wprowadzenie",
+    lead = "Szansa w jednej próbie i liczba prób łączą się inaczej, niż podpowiada proporcja.",
+    intro = "Wykłady 02 i 03 dotyczyły pojedynczej zmiany albo pojedynczego alarmu. Teraz tę samą próbę powtarzamy wiele razy. Zaczniemy od dwóch zakładów, które miały być równie dobre.",
+    body = list(
+      # Historia: zakłady kawalera de Méré (modules/historia.R).
+      h4_story,
+      "Inspektor na rampie Bananpolu ma podobne zadanie. Nowy dostawca przysłał partię stu zaworów do instalacji chłodniczej, a niesprawny bywa mniej więcej jeden na pięćdziesiąt. Ile niesprawnych sztuk może być w tej partii? Jeśli każdy zawór ma tę samą szansę usterki i jeden nie wpływa na drugi, wystarczą dwie liczby: szansa w jednej próbie i liczba prób. Jeśli usterki przychodzą seriami albo jakość zmienia się między partiami, ten sam rachunek da złą odpowiedź.",
+      lc_h3("Mapa wykładu"),
+      "Sprawa dostawy rozkłada się na pięć pytań. Każdy rozdział odpowiada na jedno z nich i dokłada jedno narzędzie; ostatni rozdział zbiera wszystko w ściągę.",
+      proby_map_table,
+      lc_h3("Co już umiemy"),
+      "Z wykładu 01 wracają zdarzenie i przestrzeń zdarzeń, a z wykładu 02 niezależność i reguła iloczynu, które teraz zastosujemy do całej serii prób. Dochodzi jedno nowe pojęcie: zmienna losowa, czyli liczba przypisana wynikowi doświadczenia. Zdarzeń nie da się dodawać ani uśredniać, a liczby można."
+    )
+  ),
   list(
     id = "jednostka", title = "Próba Bernoulliego",
     lead = "Jedna kontrola, dwa możliwe wyniki. Najpierw ustalamy jednostkę ekspozycji i wynik 0/1.",
     intro = c(
-      "Nowy dostawca przysłał do Bananpolu partię stu zaworów do instalacji chłodniczej. Zanim policzysz cokolwiek, musisz zdecydować, co jest pojedynczą próbą i jaki wynik uznajesz za zdarzenie — od tej decyzji zależy każda dalsza liczba w analizie.",
-      "Dotychczas pytaliśmy o pojedynczą zmianę albo pojedynczy alarm. Dziś zmieniamy skalę: interesuje nas cała seria porównywalnych prób i liczba zdarzeń, które się w niej pojawią. Ale seria jest dobra tylko wtedy, gdy jej elementy naprawdę są porównywalne — dlatego zaczynamy od definicji próby, nie od wzoru."
+      "Zanim policzysz cokolwiek o dostawie, musisz zdecydować, co jest pojedynczą próbą i jaki wynik uznajesz za zdarzenie — od tej decyzji zależy każda dalsza liczba w analizie.",
+      "Interesuje nas cała seria porównywalnych prób i liczba zdarzeń, które się w niej pojawią. Ale seria jest dobra tylko wtedy, gdy jej elementy naprawdę są porównywalne — dlatego zaczynamy od definicji próby, nie od wzoru."
     ),
     callout = list(
       label = "Dane Bananpolu",
