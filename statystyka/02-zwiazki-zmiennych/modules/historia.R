@@ -5,60 +5,70 @@
 # w podręczniku Data 8, rozdz. 2.2: Southwark & Vauxhall 40 046 domów, 1263 zgony;
 # Lambeth 26 107 domów, 98 zgonów.
 
+source(file.path(project_root, "R", "story_illustrations.R"), local = TRUE)
+
 h2_rate <- round(10000 * c(1263, 98) / c(40046, 26107))
 stopifnot(h2_rate[1] == 315)
 h2_rate[2] <- 37   # Snow podaje 37 (dokładnie 37.5)
 
-.h2_house <- function(x, y, wall, shade, s = 1) rs_at(x, y, sx = s,
-  rs_box(0, -128, 92, 128, wall), rs_box(74, -128, 18, 128, shade), rs_box(-3, -136, 98, 10, "#4b3a3a"), rs_box(12, -158, 14, 24, "#6b4436"), rs_box(10, -161, 18, 5, "#4b3a3a"),
-  rs_box(rep(c(12, 46), 2), rep(c(-114, -72), each = 2), 20, 28, "#fff8e4"), rs_box(rep(c(14, 48), 2), rep(c(-112, -70), each = 2), 16, 24, "#ffdf9a"),
-  rs_l("M22-112V-88M14-100H30M56-112V-88M48-100H64M22-70V-46M14-58H30M56-70V-46M48-58H64", "#fff8e4", 2),
-  rs_box(32, -36, 20, 36, "#2f4b58"), rs_dots(48, -17, 1.8, "#ffce88"))
-.h2_drop <- function(x, y, fill, s = 1) rs_at(x, y, rs_p("M0-14Q-13 4 0 10Q13 4 0-14Z", fill), sx = s)
+.h2_street <- function(x, y, s = 1) rs_at(x, y, sx = s,
+  rs_series(0:5, function(i) rs_at(135 * i, 0,
+    rs_box(0, -122, 135, 122, c("#c47753", "#da9968", "#a65b47")[1 + i %% 3]),
+    rs_box(104, -170, 18, 46, "#90483a"), rs_box(101, -172, 24, 7, "#693438"),
+    rs_p("M0-120L20-151H126L135-120Z", "#304658"), rs_box(0, -121, 135, 7, st_paper),
+    rs_box(c(13, 54, 95, 13, 95), c(-102, -102, -102, -49, -49), 26, 38, st_paper),
+    rs_box(c(16, 57, 98, 16, 98), c(-99, -99, -99, -46, -46), 20, 31, "#26475b"),
+    rs_box(c(16, 57, 98, 16, 98), c(-87, -87, -87, -34, -34), 20, 3, st_paper),
+    rs_box(49, -56, 36, 56, "#254853"), rs_dots(76, -24, 3, st_gold))))
 
 h_snow <- lc_story("Cholera i dwa wodociągi (Londyn, 1854)", list(
   list(name = "Jedna ulica, dwie rury",
     text = "W południowym Londynie wodę dostarczały dwie konkurujące firmy. Ich rury biegły często tą samą ulicą, więc jeden sąsiad pił wodę od jednej, a drugi od drugiej. Obie miały klientów bogatych i biednych. W mieście szerzyła się cholera.",
     svg = rs_scene("s2-a", "Rząd londyńskich domów i przekrój przez ulicę. Pod brukiem biegną dwie rury, niebieska i brązowa, a do każdego domu prowadzi odgałęzienie od jednej z nich.",
-      rs_box(0, 0, 800, 318, "#b9c7c9"), rs_p("M0 0H800V60Q500 100 0 74Z", "#d3dcd8"), rs_cloud(150, 52, 1.2, "#e8ece6"), rs_cloud(640, 66, 1.3, "#e8ece6"),
-      rs_series(0:7, function(i) .h2_house(10 + i * 99, 176, c("#a8623f", "#c08a5f", "#94524a", "#b87a55")[i %% 4 + 1], c("#7f4631", "#966744", "#6f3b38", "#8f5b3e")[i %% 4 + 1])),
-      rs_box(0, 176, 800, 16, "#d9ccb4"), rs_box(0, 192, 800, 14, "#8f8478"), rs_box(0, 206, 800, 112, "#5a4238"),
-      rs_dots((0:39 * 97) %% 800, 212 + (0:39 * 31) %% 100, 2.4, "#785a4a"),
-      rs_box(0, 228, 800, 15, "#4b91b0"), rs_box(0, 230, 800, 4, "#8cc3d8"), rs_box(0, 264, 800, 15, "#8a7434"), rs_box(0, 266, 800, 4, "#b89f55"),
-      rs_series(0:7, function(i) if (i %in% c(0, 3, 4, 6)) rs_l(sprintf("M%g 230V178", 52 + i * 99), "#4b91b0", 7) else rs_l(sprintf("M%g 266V178", 52 + i * 99), "#8a7434", 7)),
-      rs_text(786, 257, "Lambeth", 14, "#fffdf3", anchor = "end"), rs_text(786, 295, "Southwark & Vauxhall", 14, "#fffdf3", anchor = "end"),
-      tag = "Południowy Londyn, 1854")),
+      rs_coast, .h2_street(0, 183), rs_box(0, 183, 800, 135, "#342f38"),
+      rs_box(0, 183, 800, 17, "#6a7074"), rs_box(0:27 * 30, 185, 28, 8, "#969694", 2),
+      rs_series(1:2, function(i) rs_at(0, c(227, 268)[i],
+        rs_box(0, -10, 800, 20, c("#517e97", "#a65334")[i]),
+        rs_box(0, -8, 800, 7, c("#9bdced", "#ffac69")[i]),
+        rs_box(seq(120, 795, 135), -14, 10, 28, "#b3a995", 2))),
+      rs_series(0:5, function(i) {
+        j <- 1 + i %% 2
+        rs_at(67 + 135 * i, 174, rs_box(-10, 0, 20, c(58, 99)[j], "#342f38"),
+          rs_box(-7, 0, 14, c(57, 98)[j], c("#659fc1", "#ba6135")[j]),
+          rs_box(-5, 0, 5, c(50, 91)[j], c("#9bdced", "#ffac69")[j]))
+      }), tag = "Południowy Londyn, 1854")),
   list(name = "Skąd bierze się woda",
     text = "Różnica była niewidoczna z ulicy. Lambeth czerpała wodę z Tamizy powyżej miejsca, w którym spływały do niej ścieki. Southwark & Vauxhall czerpała ją poniżej.",
     svg = rs_scene("s2-b", "Tamiza płynąca przez miasto. Po lewej, przed ujściem ścieków, ujęcie wody firmy Lambeth. Po prawej, za ujściem ścieków, ujęcie firmy Southwark & Vauxhall w zabrudzonej wodzie.",
-      rs_box(0, 0, 800, 318, "#e8d9b8"), rs_p("M0 118Q200 82 420 108T800 92V200H0Z", "#94b8a6"),
-      rs_series(0:9, function(i) rs_at(372 + i * 44, 130, rs_box(0, -(26 + i * 37 %% 34), 34, 60 + i * 37 %% 34, c("#8f6d62", "#a8846c", "#75606a")[i %% 3 + 1]), rs_box(8, -(16 + i * 37 %% 34), 7, 10, "#ffe5ac"), rs_box(21, -(16 + i * 37 %% 34), 7, 10, "#ffe5ac"))),
-      rs_p("M0 164Q230 140 420 158T800 150V318H0Z", "#609aa9"), rs_p("M0 214Q220 190 430 206T800 196V318H0Z", "#4d8798"),
-      rs_p("M396 158Q470 178 560 176T800 170V318H470Q520 250 430 206Z", "#8a7a45", opacity = .85), rs_p("M440 200Q560 224 800 210V318H520Q540 250 440 200Z", "#6f6236", opacity = .75),
-      rs_ripples(20, 180, 350, 100, "#cfe9ec", 26), rs_ripples(520, 200, 260, 90, "#b7a86a", 20),
-      rs_series(0:1, function(i) rs_at(404 + i * 52, 152, rs_box(-18, -12, 36, 26, "#5d5a56"), rs_oval(0, 4, 11, 9, "#2c2a28"), rs_p("M-9 6Q-12 30 4 48H20Q8 28 9 6Z", "#6f6236"))),
-      rs_series(0:1, function(i) rs_at(c(150, 666)[i + 1], 172, rs_box(-34, -74, 68, 78, c("#fffdf3", "#d8b18a")[i + 1]), rs_box(16, -74, 18, 78, c("#c4d4d6", "#a87c5a")[i + 1]), rs_p("M-42-74L0-104L42-74Z", "#365475"), rs_box(-22, -56, 14, 20, "#365475"), rs_box(0, -56, 14, 20, "#365475"),
-        rs_l("M-10 0V52H-34", c("#4b91b0", "#8a7434")[i + 1], 11), .h2_drop(2, -14, c("#4b91b0", "#8a7434")[i + 1], 1.1))),
-      rs_l("M236 262H330M318 252L332 262L318 272", "#fffdf3", 4), rs_text(282, 288, "nurt rzeki", 14, "#fffdf3"),
-      rs_card(56, 10, 190, "Lambeth", "powyżej ścieków", "ok"), rs_card(552, 10, 228, "Southwark & Vauxhall", "poniżej ścieków"),
-      tag = "Tamiza")),
+      rs_coast, .h2_street(0, 144, .59), .h2_street(476, 144, .59),
+      rs_box(0, 136, 800, 182, "#438798"), rs_box(0, 126, 800, 22, "#75483d"),
+      rs_p("M365 148Q390 217 545 228T800 316V148Z", "#827667"),
+      rs_p("M382 156Q396 184 538 200T800 248V153Z", "#ad855e"),
+      rs_p("M349 158V135A44 44 0 0 1 437 135V158Z", "#c48059"),
+      rs_p("M361 158V136A32 32 0 0 1 425 136V158Z", "#342c32"),
+      rs_p("M361 146H425L452 175Q403 185 368 168Z", "#be8956"),
+      rs_ripples(0, 175, 790, 128, "#e1ece0", 48),
+      rs_series(1:2, function(i) rs_at(c(146, 647)[i], 0,
+        rs_l("M-48 103V169H0V212", st_ink, 20), rs_l("M-48 103V169H0V212", "#b2c5bc", 10),
+        rs_box(-20, 207, 40, 15, st_ink, 3), rs_oval(0, 222, 29, 4, "#e2e4c4"))),
+      rs_card(39, 20, 216, "Lambeth", type = "plain"), rs_card(516, 20, 260, "Southwark &amp; Vauxhall", type = "plain"),
+      rs_card(314, 18, 158, "Ścieki", type = "plain"), rs_l("M393 62V97", st_ink, 3),
+      rs_l("M274 271H522L507 258M522 271L507 284", st_paper, 4), rs_text(397, 257, "kierunek przepływu", 16, st_paper), tag = "Tamiza")),
   list(name = "Liczenie zgonów",
     text = "Lekarz John Snow ustalał, skąd miały wodę domy, w których ktoś zmarł na cholerę. Naliczył 1263 zgony wśród klientów Southwark & Vauxhall i 98 wśród klientów Lambeth. Te liczby jeszcze niczego nie dowodziły, bo pierwsza firma miała więcej klientów.",
     svg = rs_scene("s2-c", "Doktor Snow w cylindrze stoi przed drzwiami domu i zapisuje w notesie odpowiedź mieszkanki. Obok dwie liczby: 1263 i 98.",
-      rs_box(0, 0, 800, 318, "#94524a"), rs_series(0:12, function(j) rs_l(paste0("M0 ", j * 24, "H800", paste0("M", (0:16) * 50 + (j %% 2) * 25, " ", j * 24, "v24", collapse = "")), "#7f423d", 2)),
-      rs_box(0, 268, 800, 50, "#b7a88f"), rs_box(470, 34, 178, 240, "#fff0d2"), rs_box(486, 50, 146, 224, "#1f2f3a"), rs_p("M486 50H500V274H486Z", "#3c5866"), rs_box(456, 268, 208, 16, "#d9ccb4"),
-      rs_p("M470 34Q559-28 648 34Z", "#d9b48a"), rs_box(676, 60, 96, 130, "#fff0d2"), rs_box(684, 68, 80, 114, "#ffdf9a"), rs_l("M724 68V182M684 124H764", "#fff0d2", 5),
-      rs_at(582, 162, rs_profile("#347789", "#214d5f", hair = "#844932", mood = "worried"), rs_p("M-32-54Q-34-92 6-90Q38-88 38-62Q4-72-14-44L-24-28Z", "#fffdf3"), rs_p("M-32 40L4 34L36 44L30 123H-34Z", "#fffdf3"), sx = -1.02),
-      rs_at(362, 158, rs_profile("#203653", "#101e31", hair = "#3a2a26", mood = "listening"), rs_p("M-28-32Q-26-8-6-8L-8-30L-16-44Z", "#3a2a26"), rs_p("M-40-62H52L56-54H-44Z", "#101e31"), rs_p("M-26-62L-30-122H40L36-62Z", "#142842"), rs_p("M-27-72H37L36-62H-26Z", "#8d3942"), sx = 1.06),
-      rs_p("M344 238L414 214L420 236L356 270Z", "#203653"), rs_p("M414 206L462 194L472 246L424 258Z", "#fff8e4"), rs_l("M424 218L456 210M426 228L460 220M430 238L452 233", "#7d98a4", 2), rs_dots(420, 228, 9, "#f7b77f"),
-      rs_card(26, 40, 218, "1263 zgony", "Southwark & Vauxhall"), rs_card(26, 122, 218, "98 zgonów", "Lambeth", "ok"),
-      tag = "John Snow, od domu do domu")),
+      rs_box(0, 0, 800, 318, "#b86446"), rs_box(0, (0:15) * 22, 800, 3, "#e49964"),
+      rs_box(298, 0, 247, 318, "#f5d399"), rs_box(317, 0, 207, 318, "#142d3c"),
+      rs_box(335, 0, 97, 318, "#285563"), rs_box(345, 19, 76, 80, "#386e73"),
+      rs_at(434, 159, sx = -1.38, st_bun("#693c35"), rs_profile("#557c80", "#214557", "#693c35", mood = "speaking")),
+      rs_at(121, 174, sx = 1.38, rs_profile("#344b62", "#182837", "#392c30", mood = "reading"),
+        rs_p("M-45-57L-32-66L-39-115L39-115L36-66L59-58Z", st_ink),
+        rs_box(-33, -77, 70, 12, "#455367"), st_notes("#30425b")),
+      rs_box(555, 49, 234, 213, st_paper, 5), rs_text(672, 81, "Liczba zgonów", 19, st_ink, 700),
+      rs_text(672, c(116, 196), c("Southwark &amp; Vauxhall", "Lambeth"), 16, st_ink),
+      rs_text(672, c(154, 234), c(1263, 98), 32, c(st_rust, st_teal), 700), tag = "John Snow, od domu do domu")),
   list(name = "Uczciwe porównanie",
     text = "Snow podzielił więc liczbę zgonów przez liczbę domów. Na każde 10 000 domów Southwark & Vauxhall przypadło 315 zgonów, a na 10 000 domów Lambeth 37. Wiedząc, kto dostarcza wodę, można było sporo powiedzieć o ryzyku śmierci.",
     svg = rs_diagram("Dwa paski: 315 zgonów na 10 000 domów w Southwark & Vauxhall i 37 w Lambeth.",
-      rs_text(230, 42, "Zgony na 10 000 domów", 18, weight = 700, anchor = "start"),
-      rs_series(1:2, function(i) rs_at(0, c(112, 212)[i], .h2_drop(34, 0, c("#8a7434", "#4b91b0")[i], 1.7),
-        rs_text(212, -2, c("Southwark & Vauxhall", "Lambeth")[i], 15, weight = 700, anchor = "end"), rs_text(212, 18, c("40 046 domów", "26 107 domów")[i], 13, "var(--upwr-ink-soft)", 400, "end"),
-        rs_box(230, -25, h2_rate[i] * 1.5, 50, c("#ad4935", "#347789")[i], 3), rs_text(244 + h2_rate[i] * 1.5, 8, h2_rate[i], 24, weight = 700, anchor = "start"))),
-      rs_l("M230 66V256", "#7d98a4", 2), rs_text(230, 292, "ta sama ulica, ta sama epidemia, inna woda", 15, "var(--upwr-ink-soft)", 400, "start")))
+      st_compare("Zgony na 10 000 domów", c("Southwark &amp; Vauxhall", "Lambeth"), h2_rate, colors = c(st_rust, st_teal))))
 ))

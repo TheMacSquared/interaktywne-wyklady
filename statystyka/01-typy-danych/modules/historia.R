@@ -5,81 +5,63 @@
 # Center, 1952 (DTIC AD010203): 4063 lotników, środkowe 30% w każdym wymiarze,
 # po kolejnych wymiarach zostaje 1055, 302, 143, …, 0 osób.
 
+source(file.path(project_root, "R", "story_illustrations.R"), local = TRUE)
+
 h1_left <- c(4063, 1055, 302, 143)
 
-.h1_airman <- function(..., arms = "down", mood = "calm") rs_person("#7d8f5a", "#5f7044", "#5f7044",
-  arms = arms, mood = mood, extra = paste0(
-    rs_p("M-19-74H19V-67H-19Z", "#3d4a33"),
-    rs_l("M0-118V-76", "#dfe3b8", 1.8), rs_box(-16, -108, 10, 8, "#dfe3b8", 1),
-    rs_p("M-15-150Q-14-166 1-167Q15-166 15-150L-15-152Z", "#43563a"), rs_p("M-15-152H18L20-147H-14Z", "#2c3a2b"), ...))
-
-.h1_plane <- paste0(
-  rs_p("M-86-3Q-60-17-20-15H52L74-38H86L78-8Q30 12-40 9Q-76 8-86-3Z", "#dfe9ec"),
-  rs_p("M-84 0Q-20 8 78-8Q30 12-40 9Q-76 8-84 0Z", "#93aebb"),
-  rs_p("M-42-15Q-32-29-8-28Q8-26 15-15Z", "#365475"), rs_p("M-14 0L38 30H56L30-1Z", "#7894a5"))
-
-# Kombinezon bez człowieka: na manekinie i na wieszaku.
-.h1_suit <- function(front = "#7d8f5a", shade = "#5f7044") paste0(
-  rs_p("M-34-150L-12-160H12L34-150L56-72L41-66L27-108L29-72L28 40H4L0-36L-4 40H-28L-29-72L-27-108L-41-66L-56-72Z", front),
-  rs_p("M0-150L12-160L34-150L56-72L41-66L27-108L29-72L28 40H4L0-36Z", shade),
-  rs_p("M-12-160L0-144L12-160L18-155L0-134L-18-155Z", "#3d4a33"),
-  rs_l("M0-140V-40", "#dfe3b8", 2.4), rs_box(-29, -78, 58, 9, "#3d4a33"),
-  rs_box(c(-23, 9), -122, 14, 15, "#94a56e", 2), rs_l("M-24-10H-9M9-10H24", "#dfe3b8", 2))
+.h1_suit <- function(x, y, measures = FALSE) rs_at(x, y,
+  rs_p("M-16 0L-60 14L-94 121L-67 130L-40 68L-49 225H-9L0 134L10 225H50L39 68L70 130L96 121L59 14L17 0Z", "#577367"),
+  rs_p("M-60 14L-40 68L-67 130L-94 121ZM0 134L10 225H50L25 180L19 121L41 95L39 68L70 130L52 28L17 0H0Z", "#354f50"),
+  rs_p("M-23 1L0 29L24 1L14-8H-16Z", "#263e43"),
+  rs_box(c(-34, 10), 38, 24, 26, "#82937a", 2), rs_box(-41, 88, 82, 10, "#253e43"),
+  rs_l("M0 26V123M-33 42H-9M10 42H34", "#bdc29c"),
+  if (measures) rs_l("M-43 32H43M-43 26V38M43 26V38M62 21L92 111M55 24L69 18M85 114L99 108M-108 0V225M-114 0H-102M-114 225H-102", st_gold, 3))
 
 h_pilot <- lc_story("Przeciętny pilot (1952)", list(
   list(name = "Pomiary lotników",
     text = "W 1950 roku lotnictwo Stanów Zjednoczonych zmierzyło ponad cztery tysiące lotników: wzrost, obwód klatki piersiowej, długość rękawa i wiele innych wymiarów. Takie dane służą do projektowania odzieży i wyposażenia.",
     svg = rs_scene("s1-a", "Gabinet pomiarowy. Lotnik stoi przy miarce na ścianie, technik notuje wynik, a za nim czeka kolejka następnych lotników. Za oknem samolot.",
-      rs_box(0, 0, 800, 318, "#cfe0dc"), rs_p("M0 0H800V34L0 78Z", "#e3eeea"), rs_box(0, 232, 800, 86, "#a7805f"), rs_box(0, 226, 800, 8, "#7d5a42"),
-      rs_box(452, 28, 306, 128, "#fffdf3", 4), rs_box(460, 36, 290, 112, "#a9d3e0"), rs_p("M460 118L540 104L640 116L750 98V148H460Z", "#8fae8f"),
-      rs_at(612, 88, .h1_plane, sx = 1.05), rs_box(602, 28, 7, 128, "#fffdf3"),
-      rs_box(64, 14, 46, 240, "#fff0bd", 3), rs_l(paste0("M64 ", seq(30, 246, 12), "H", c(92, 80, 80), collapse = ""), "#8a5a2f", 2),
-      rs_oval(160, 280, 62, 9, "#5d4030", .35), rs_at(158, 280, .h1_airman(), sx = 1.52),
-      rs_p("M64 23H190V31H64Z", "#ad4935"),
-      rs_oval(302, 288, 60, 9, "#5d4030", .35),
-      rs_at(300, 288, rs_person("#fffdf3", "#c4d4d6", "#365475", hair = "#844932", arms = "hold",
-        extra = paste0(rs_box(-15, -104, 30, 34, "#b97a45", 2), rs_box(-12, -100, 24, 28, "#fffdf3"),
-          rs_l("M-8-94H8M-8-88H8M-8-82H3", "#7d98a4", 1.8), rs_dots(c(-14, 14), -82, 4.6, "#f7b77f"))), sx = 1.4),
-      rs_series(0:5, function(i) rs_at(458 + i * 62, 276 - i * 3, .h1_airman(mood = c("calm", "pleased", "calm")[i %% 3 + 1]), sx = 1.08 - i * .045)),
+      rs_box(0, 0, 800, 318, "#93b7b9"), st_window(12, 326,
+        rs_box(0, 146, 326, 50, "#649199"),
+        rs_p("M16 122L57 125L131 109L83 67L104 65L179 100Q258 89 286 100L188 123L130 162L108 162L136 126L54 136L15 128Z", "#365475")),
+      rs_box(362, 0, 43, 318, st_paper), rs_box(362, 6 + 10 * (0:30), rep(c(36, 16, 16, 16, 16), 7)[1:31], 2, st_ink),
+      rs_series(1:3, function(i) rs_at(c(70, 193, 471)[i], c(210, 192, 139)[i], sx = c(1, 1.12, 1.47)[i],
+        rs_profile("#658271", "#334f4e", c("#623632", st_ink, "#824832")[i], mood = c("tired", "listening", "calm")[i]),
+        rs_box(13, 51, 22, 10, "#eed19d"), rs_l("M-54 42L-43 49L-33 41M-54 49L-43 56L-33 48", st_gold, 3))),
+      rs_box(357, 19, 170, 9, "#364650"),
+      rs_at(717, 155, sx = -1.43, rs_profile("#f5f2e5", "#9ebfc7", "#443032", glasses = TRUE, mood = "reading"), st_notes("#d2e3e3")),
       tag = "Badanie z 1950 roku")),
   list(name = "Projekt dla przeciętnego",
     text = "Kuszące rozwiązanie jest proste: policzyć średnią każdego wymiaru i zaprojektować strój dla człowieka o takich wymiarach. Skoro jest przeciętny, powinien pasować na większość.",
     svg = rs_scene("s1-b", "Pracownia krawiecka. Kombinezon na manekinie z zaznaczonymi wymiarami, obok stół z wykrojami i projektantka.",
-      rs_box(0, 0, 800, 318, "#e9d3b0"), rs_p("M0 0H800V56L0 120Z", "#f3e2c5"), rs_box(0, 246, 800, 72, "#8a5a42"),
-      rs_box(34, 40, 190, 112, "#c99b6d", 4), rs_box(42, 48, 174, 96, "#fff8e4"),
-      rs_at(88, 126, .h1_suit("#c9d3b0", "#aebb92"), sx = .38), rs_at(166, 126, .h1_suit("#c9d3b0", "#aebb92"), sx = .38),
-      rs_oval(400, 294, 74, 10, "#4b2f27", .4), rs_box(395, 252, 10, 38, "#4b2f27"), rs_p("M360 296L400 280L440 296Z", "#4b2f27"),
-      rs_at(400, 220, rs_dots(0, -170, 17, "#d9b48a"), rs_box(-7, -168, 14, 14, "#c0946a"), .h1_suit(), sx = 1.08),
-      rs_l("M326 26V263M318 26H334M318 263H334", "#ad4935", 2.6), rs_l("M362 96H438M362 89V103M438 89V103", "#ffce88", 3),
-      rs_l("M437 58L474 142", "#ad4935", 2.6, `stroke-dasharray` = "5 4"), rs_l("M369 143H431M369 137V149M431 137V149", "#ffce88", 3),
-      rs_at(610, 118, rs_profile("#ad4935", "#7c2f33", hair = "#472733", mood = "pleased"), sx = -1.06),
-      rs_p("M500 226H800V318H484Z", "#b97a45"), rs_p("M500 226H800V236H498Z", "#dba868"),
-      rs_p("M520 214L606 208L612 226H514Z", "#fff8e4"), rs_l("M530 218L596 213", "#7d98a4", 2),
-      rs_p("M572 178Q540 186 520 206L532 216Q556 202 590 206Z", "#ad4935"), rs_dots(522, 212, 9, "#f7b77f"),
-      rs_l("M516 208L494 194", "#142842", 4, `stroke-linecap` = "round"),
-      rs_card(24, 172, 278, "Średnia każdego wymiaru", "wzrost, klatka piersiowa, rękaw…", "plain"),
+      rs_box(0, 0, 800, 318, "#285661"), rs_p("M0 0H430L197 318H0Z", "#34717a"),
+      st_window(526, 240), rs_box(189, 24, 31, 294, "#b78658", 10), rs_dots(204, 27, 16, "#d5a96d"),
+      .h1_suit(204, 58, TRUE),
+      rs_at(666, 141, sx = -1.49, st_bun(), rs_profile(st_rust, "#702f37", "#472733", mood = "focused"), st_notes("#ce6044")),
+      st_desk(252), rs_p("M321 264L704 250L774 299L426 304Z", "#fff1c7"),
+      rs_l("M436 284Q492 251 555 288L685 276", st_rust, 2, `stroke-dasharray` = "7 4"),
+      rs_at(309, 240, rotate = 6, rs_box(0, 0, 214, 18, st_gold), rs_box(3 + 7 * (0:29), 0, 2, c(11, 6), "#704a34")),
       tag = "Projekt odzieży lotniczej")),
   list(name = "Kolejne wymiary",
     text = "Gilbert Daniels sprawdził, ilu lotników jest naprawdę blisko średniej. Przyjął hojne kryterium: środkowe 30% w danym wymiarze. Wzrost spełniało 1055 z 4063 osób. Gdy dodał klatkę piersiową, zostały 302, a po długości rękawa 143.",
     svg = rs_diagram("Cztery rzędy sylwetek, jedna oznacza około 50 osób. Liczba lotników przeciętnych maleje: 4063, 1055, 302, 143.",
-      rs_series(1:4, function(i) {
-        n <- round(h1_left[i] / 50); y <- c(84, 156, 216, 276)[i]
-        paste0(rs_text(196, y - c(28, 8, 8, 8)[i], c("wszyscy", "przeciętny wzrost", "i klatka piersiowa", "i długość rękawa")[i], 15, anchor = "end"),
-          rs_icon(222 + 11.6 * ((seq_len(n) - 1) %% 41), y - 38 * (if (i == 1) (seq_len(n) - 1) %/% 41 == 0 else 0), if (i == 1) "#8fa9b5" else "#347789", .84),
-          rs_text(716, y - c(24, 6, 6, 6)[i], c("4063", "1055", "302", "143")[i], 22, weight = 700, anchor = "start"))
-      }),
-      rs_l("M20 100H780", "#c9d6db", 1.5), rs_text(400, 308, "jedna sylwetka to około 50 osób", 13, "var(--upwr-ink-soft)", 400))),
+      rs_text(26, 29, "Ilu lotników spełnia wszystkie dotychczasowe kryteria?", 19, weight = 700, anchor = "start"),
+      rs_series(1:4, function(i) rs_at(0, 88 + (i - 1) * 55,
+        rs_text(26, 6, c("Wszyscy", "Wzrost", "+ klatka piersiowa", "+ rękaw")[i], 16, anchor = "start"),
+        rs_series(0:(round(h1_left[i] / 50) - 1), function(j) rs_at(208 + (j %% 41) * 12, 9 - (j %/% 41) * 23,
+          rs_dots(0, -13, 3.5, st_teal), rs_p("M-5-7Q0-11 5-7V0H3V5H-3V0H-5Z", st_teal))),
+        rs_text(773, 6, h1_left[i], 22, weight = 700, anchor = "end"))),
+      rs_text(400, 302, "Jedna sylwetka to około 50 lotników", 15))),
   list(name = "Nikt nie został",
     text = "Po dziesięciu wymiarach nie został ani jeden lotnik. Średnie policzono poprawnie, tylko że nie opisywały żadnego człowieka. Sama średnia nie mówi, jak bardzo ludzie się od siebie różnią.",
     svg = rs_scene("s1-d", "Szatnia lotnicza. Kombinezon uszyty na przeciętnego lotnika wisi na wieszaku, obok pusta ławka i szafki.",
-      rs_box(0, 0, 800, 318, "#365475"), rs_box(0, 250, 800, 68, "#203653"),
-      rs_series(0:7, function(i) rs_at(i * 102 - 6, 26, rs_box(0, 0, 96, 224, if (i %% 2) "#5b83a0" else "#537595", 3), rs_box(82, 0, 14, 224, "#416482"),
-        rs_l("M22 22H70M22 32H70M22 42H70", "#365475", 4), rs_box(70, 112, 6, 24, "#adcbd8", 2))),
-      rs_p("M300 0H500L590 318H210Z", "#ffe5ac", opacity = .2),
-      rs_box(250, 40, 300, 7, "#d9b48a"), rs_l("M400 44Q412 28 404 20Q394 16 392 26", "#fff0bd", 4), rs_l("M356 74L400 46L444 74", "#d9b48a", 7),
-      rs_at(400, 226, .h1_suit(), sx = .98), rs_oval(400, 284, 90, 9, "#101e31", .5),
-      rs_box(560, 244, 210, 12, "#c98b55", 2), rs_box(584, 256, 10, 36, "#8a5a42"), rs_box(734, 256, 10, 36, "#8a5a42"),
-      rs_at(664, 243, rs_p("M-34 0Q-36-30 0-32Q32-30 32-6L48 0Z", "#43563a"), rs_p("M-34-4H32V0H-34Z", "#2c3a2b")),
-      rs_card(564, 78, 204, "0 z 4063 osób", "przeciętnych w 10 wymiarach"),
-      tag = "Po dziesięciu wymiarach"))
+      rs_box(0, 0, 800, 318, "#172f43"),
+      rs_series(c(0, 1, 2, 6, 7), function(i) rs_at(101 * i, 0,
+        rs_box(2, 0, 96, 278, "#40647a"), rs_box(7, 7, 84, 265, "#547b8e"),
+        rs_box(24, 23 + 9 * (0:3), 49, 5, "#294559"), rs_box(14, 111, 12, 35, st_ink, 3), rs_dots(20, 119, 3, st_gold))),
+      rs_l("M306 15H605", "#a9bdc6", 6), rs_l("M440 24C438 4 466 8 455 24L450 33L373 72H527L450 33", "#ebba70", 5),
+      .h1_suit(450, 49), rs_p("M325 0H490L730 318H200Z", st_paper, opacity = .09),
+      rs_box(c(143, 672), 254, 21, 64, "#152436"), rs_p("M86 262L144 232H684L747 262Z", "#e7a65e"),
+      rs_box(86, 262, 661, 16, "#985335"), rs_l("M112 248H717", "#ae6942", 3),
+      rs_card(38, 85, 222, "0 z 4063 lotników", "po dziesięciu wymiarach", "plain"), tag = "Szatnia lotnicza"))
 ))

@@ -6,46 +6,74 @@
 # sekundach (4.45 raza), plan 226 km, rzeczywisty przelot około 57 km, granica
 # przetrwania około 80 km.
 
-.h6_orbiter <- function(x, y, s = 1, rotate = 0) rs_at(x, y,
-  rs_box(28, -8, 20, 6, "#adbcc4"), rs_p("M46-34H146V22H46Z", "#365475"), rs_p("M46-6H146V22H46Z", "#2c4866"), rs_l("M66-34V22M86-34V22M106-34V22M126-34V22M46-6H146", "#adcbd8", 1.8),
-  rs_p("M-34-32H22L34-22V28L22 34H-34Z", "#e0a94f"), rs_p("M22-32L34-22V28L22 34Z", "#a8713a"), rs_p("M-34 10H22V34H-34Z", "#c98f3a"), rs_l("M-20-32L-8 34M8-32L-2 34", "#f4cf86", 2),
-  rs_box(-8, -48, 6, 18, "#adbcc4"), rs_p("M-34-66Q-6-34 24-66Z", "#eef3f4"), rs_p("M4-52Q14-56 24-66H10Z", "#adbcc4"), rs_l("M-5-66V-82", "#adbcc4", 3), rs_dots(-5, -83, 4, "#ad4935"),
-  rs_p("M-34-12L-50-20V22L-34 14Z", "#7d929e"), sx = s, rotate = rotate)
-.h6_mars <- function(x, y, r) rs_at(x, y, rs_dots(0, 0, r * 1.035, "#e9a06f", .35), rs_dots(0, 0, r, "#d0693f"),
-  rs_p(sprintf("M%g %gA%g %g 0 0 1 %g %gA%g %g 0 0 0 %g %gZ", 0, -r, r, r, 0, r, r * 1.25, r * 1.25, 0, -r), "#ad4935"),
-  rs_oval(c(-.45, -.1, -.6) * r, c(-.3, .25, .3) * r, c(.2, .26, .12) * r, c(.06, .07, .04) * r, "#b9552f"))
+source(file.path(project_root, "R", "story_illustrations.R"), local = TRUE)
+
+.h6_probe <- function(x, y, s, angle) rs_at(x, y, sx = s, rotate = angle,
+  rs_l("M-90 0H4M0 0L64-45M20 24L44 79", "#b3c7c9", 6),
+  rs_series(0:2, function(i) rs_at(-239 + i * 62, -53,
+    rs_box(0, 0, 59, 106, "#accddd"), rs_box(3, 3, 53, 100, "#2c527d"),
+    rs_box(4 + 13 * (1:3), 3, 1, 100, "#80a5c4"), rs_box(3, 14 + (0:7) * 12, 53, 1, "#80a5c4"),
+    rs_p("M3 63L56 10V32L3 85Z", "#bce6ed", opacity = .16))),
+  rs_p("M-40-40L12-59L64-30V34L7 53L-40 29Z", "#bb6d30"),
+  rs_p("M-40-40L12-59L64-30L7-13Z", "#ffe4a0"), rs_p("M7-13L64-30V34L7 53Z", "#e7a23e"),
+  rs_p("M-30-21L-6-6V23L-30 12Z", st_ink), rs_l("M21-8V38M35-12V33M49-16V28", "#ffe290", 4),
+  rs_at(68, -52, rotate = 34, rs_p("M-55-1Q0 68 55-1Z", "#91b1bf"),
+    rs_oval(0, -2, 55, 13, "#edf3e6"), rs_l("M-38 0L0-44L38 0M0-44V5", "#658293", 3), rs_dots(0, -45, 6, st_gold)),
+  rs_box(31, 70, 26, 14, "#bfcac6"), rs_box(37, 84, 15, 9, st_ink))
+.h6_ground <- paste0(
+  rs_p("M0 290Q400 225 800 290V318H0Z", "#f59b61"),
+  rs_p("M0 309Q200 254 358 274T800 294V318H0Z", "#c25736"),
+  rs_oval(c(229, 603, 668), c(301, 292, 306), c(56, 32, 14), c(8, 6, 4), "#9c4031"))
 
 h_mco <- lc_story("Sonda Mars Climate Orbiter (1999)", list(
   list(name = "Dziewięć miesięcy lotu",
     text = "W grudniu 1998 roku NASA wysłała na Marsa sondę Mars Climate Orbiter. Po drodze silniki korygowały jej ustawienie, a zespół na Ziemi obliczał, jak każda korekta zmienia tor lotu.",
     svg = rs_scene("s6-a", "Sonda z panelem słonecznym leci przez kosmos w stronę Marsa. W oddali Ziemia.",
-      rs_night, rs_dots(76, 88, 34, "#4b91b0"), rs_p("M48 72Q66 58 84 70Q78 88 60 90ZM78 98Q96 90 104 104Q92 118 80 114Z", "#94b8a6"), rs_p("M76 54A34 34 0 0 1 76 122A44 44 0 0 0 76 54Z", "#214d5f", opacity = .7),
-      .h6_mars(730, 236, 150), rs_l("M116 96Q330 60 560 168", "#adcbd8", 2.4, `stroke-dasharray` = "7 8"), rs_p("M556 158L574 175L550 174Z", "#adcbd8"),
-      .h6_orbiter(326, 150, 1.25, 10), tag = "W drodze na Marsa")),
+      rs_night, rs_stars(125, 318),
+      rs_at(99, 69, rs_dots(0, 0, 33, "#a9e3eb"), rs_dots(0, 0, 30, "#418ab4"),
+        rs_p("M-23-19L-5-26L12-19L-5-7L5 0L-9 13L-13-3L-25-8Z", "#96bf8d"),
+        rs_p("M-21 21Q24 28 27-12Q42 18 2 30Q-13 30-21 21Z", "#1a506e")),
+      rs_at(807, 236, rs_dots(0, 0, 241, "#d77041", .21), rs_dots(0, 0, 231, "#ffb36b"), rs_dots(9, 8, 232, "#dd7844"),
+        rs_p("M-223 13L-197-21L-178-9L-131-45L-69-42L-11-106L23-57V120H-184Z", "#c45332"),
+        rs_p("M-125-181Q-37-144-61-65T-178 93H50V-224Z", "#993e31"),
+        rs_oval(c(-142, -98, -186), c(-94, -83, 13), c(27, 11, 14), c(17, 8, 23), "#b34c31")),
+      .h6_probe(410, 158, 1.23, -15), tag = "W drodze na Marsa")),
   list(name = "Dwie jednostki siły",
     text = "Jeden program zapisywał działanie silników w jednostkach amerykańskich, a drugi czytał te same liczby jako jednostki metryczne. Wartości były przez to 4.45 raza za małe. Program nie zgłosił błędu, bo liczby wyglądały zwyczajnie.",
     svg = rs_scene("s6-b", "Dwa komputery połączone kablem. Pierwszy zapisuje 100 funtosekund, drugi odczytuje 100 niutonosekund.",
-      rs_box(0, 0, 800, 318, "#cfe0dc"), rs_p("M0 0H800V60L0 170Z", "#dcebe7"), rs_box(0, 250, 800, 68, "#8a5a42"), rs_box(0, 244, 800, 9, "#b97a45"),
-      rs_series(1:2, function(i) rs_at(c(170, 630)[i], 0, rs_box(-128, 34, 256, 172, "#d9ccb4", 8), rs_box(98, 34, 30, 172, "#b7a88f", 8), rs_box(-112, 48, 206, 138, "#142842", 5), rs_box(-34, 206, 68, 22, "#b7a88f"), rs_box(-74, 228, 148, 16, "#d9ccb4", 3), rs_dots(112, 190, 4, "#94b8a6"),
-        rs_text(-9, 78, c("program zapisuje", "program czyta")[i], 15, "#adcbd8", 400), rs_text(-9, 128, "100", 44, "#fffdf3", 700), rs_text(-9, 162, c("funtosekund", "niutonosekund")[i], 19, c("#ffce88", "#9fd6c0")[i], 700))),
-      rs_l("M300 124H494M478 110L496 124L478 138", "#365475", 6), rs_box(362, 92, 70, 64, "#fffdf3", 4), rs_l("M374 108H420M374 120H420M374 132H404", "#7d98a4", 3),
-      rs_card(307, 176, 186, "4.45 raza", "taka jest różnica", "bad"), tag = "Ta sama liczba, inna jednostka")),
+      rs_night, st_desk(232), rs_l("M223 181H334V112H466V181H600", "#87b8bd", 7),
+      rs_p("M381 93L414 112L381 131Z", st_gold),
+      rs_series(1:2, function(i) rs_at(c(160, 640)[i], 0,
+        rs_box(-79, 174, 158, 71, "#8a9b9e", 9), rs_box(-101, 232, 202, 15, "#d3d4c4", 4),
+        rs_box(-131, 18, 262, 201, "#abbaba", 13), rs_box(-131, 18, 262, 191, "#e5e0cc", 13),
+        rs_box(-116, 32, 232, 150, "#123447", 16), rs_box(72, 191, 26, 7, "#447777", 3),
+        rs_text(0, 65, c("Program zapisuje", "Program czyta")[i], 17, "#d3ebed"),
+        rs_text(0, 119, "100", 48, st_paper, 700),
+        rs_text(0, 157, c("funtosekund", "niutonosekund")[i], 19, c(st_gold, "#92e6d4")[i]))),
+      rs_card(305, 155, 190, "4.45 raza", "taka jest różnica", "plain"), tag = "Ta sama liczba, inna jednostka")),
   list(name = "Niewyjaśnione rozbieżności",
     text = "Podczas lotu nawigatorzy widzieli, że obliczenia nie całkiem zgadzają się z pomiarami. Mówili o tym nieoficjalnie, ale nikt nie sprawdził, skąd się to bierze. Założono, że dane są w porządku.",
     svg = rs_scene("s6-c", "Pokój nawigatorów. Dwie osoby patrzą na ekran, na którym tor obliczony i tor zmierzony powoli się rozchodzą.",
-      rs_box(0, 0, 800, 318, "#203653"), rs_p("M0 0H800V40L0 140Z", "#2c4866"), rs_box(196, 20, 408, 188, "#101e31", 6), rs_box(206, 30, 388, 168, "#1f4a5c", 3),
-      rs_l(paste0(paste0("M", seq(244, 560, 40), " 30V198", collapse = ""), paste0("M206 ", c(64, 98, 132, 166), "H594", collapse = "")), "#2f6073", 1.4),
-      rs_l("M222 172Q380 150 574 66", "#ffce88", 4), rs_l("M222 172Q390 158 574 112", "#d6edf0", 4, `stroke-dasharray` = "9 7"), rs_text(452, 80, "tor obliczony", 14, "#ffce88"), rs_text(520, 160, "tor zmierzony", 14, "#d6edf0"),
-      rs_box(0, 262, 800, 56, "#5d4030"),
-      rs_at(130, 174, rs_profile("#94b8a6", "#6f9683", hair = "#2b2422", mood = "doubtful"), sx = 1.08), rs_at(672, 174, rs_profile("#ad4935", "#7c2f33", hair = "#844932", glasses = TRUE, mood = "worried"), rs_p("M-32-46Q-48-14-30 4L-14-6L-18-42Z", "#844932"), sx = -1.08),
-      rs_box(0, 268, 800, 50, "#8a5a42"), rs_box(0, 262, 800, 8, "#b97a45"), rs_p("M352 262L362 242H440L450 262Z", "#39424c"), rs_l("M368 250H434M364 256H438", "#7d929e", 2.4), tag = "Zespół nawigacji")),
+      rs_box(0, 0, 800, 318, "#294961"), rs_box(164, 10, 479, 219, "#93a5ae", 10),
+      rs_box(176, 21, 455, 193, "#10273e", 6),
+      rs_box(190, 62 + 34 * (0:3), 426, 1, "#264459"), rs_box(211 + 45 * (0:8), 36, 1, 163, "#264459"),
+      rs_l("M210 186Q366 164 591 47", st_gold, 4), rs_l("M210 186Q366 164 591 126", "#c1f3eb", 4, `stroke-dasharray` = "9 6"),
+      rs_text(387, 81, "tor obliczony", 18, st_gold), rs_text(484, 184, "tor zmierzony", 18, "#c1f3eb"),
+      rs_box(358, 229, 95, 31, "#78929c"), st_desk(254),
+      rs_at(87, 181, sx = 1.36, st_bun(), rs_profile("#578c99", "#254256", "#472733", mood = "worried"), st_point("#47748a")),
+      rs_at(727, 165, sx = -1.45, rs_profile("#557291", "#233954", "#a9a69a", glasses = TRUE, mood = "doubtful")),
+      tag = "Zespół nawigacji")),
   list(name = "Utrata sondy",
     text = "We wrześniu 1999 roku sonda miała minąć Marsa na wysokości 226 km. Przeleciała na około 57 km, a poniżej 80 km nie mogła przetrwać. Rachunki były poprawne, ale opierały się na założeniu, którego nikt nie sprawdził.",
     svg = rs_diagram("Wysokość przelotu nad Marsem: plan 226 km, granica przetrwania 80 km, rzeczywisty przelot 57 km.",
-      rs_p("M0 268Q400 236 800 268V318H0Z", "#d0693f"), rs_p("M0 290Q400 262 800 290V318H0Z", "#ad4935"), rs_text(400, 306, "Mars", 16, "#fffdf3", 700),
-      rs_series(1:3, function(i) { y <- 252 - c(226, 80, 57)[i] * .9
-        paste0(rs_l(sprintf("M230 %gH600", y), c("#347789", "#7d98a4", "#ad4935")[i], c(4, 2.5, 4)[i], `stroke-dasharray` = c("none", "7 6", "none")[i]),
-          rs_text(214, y + c(6, -4, 14)[i], c("planowany przelot", "granica przetrwania", "rzeczywisty przelot")[i], 16, anchor = "end"),
-          rs_text(616, y + c(7, -4, 16)[i], c("226 km", "80 km", "57 km")[i], 21, c("#347789", "var(--upwr-ink-soft)", "#ad4935")[i], 700, "start")) }),
-      .h6_orbiter(400, 52, .42), rs_l("M330 58V198M321 186L330 200L339 186", "#ad4935", 2.6)))
+      rs_box(0, 0, 800, 318, "#142842", 18), rs_stars(58, 249),
+      rs_box(0, 178, 800, 87, "#70373a", 0, .66),
+      rs_series(1:3, function(i) {
+        y <- 258 - c(226, 80, 57)[i]
+        color <- c("#a5e9e9", st_paper, "#ffb368")[i]
+        rs_at(0, y, rs_l("M246 0H582", color, 3, `stroke-dasharray` = if (i == 2) "7 6" else "none"),
+          rs_text(230, c(6, -6, 20)[i], c("Planowany przelot", "Granica przetrwania", "Rzeczywisty przelot")[i], 18, color, 600, "end"),
+          rs_text(598, c(8, -6, 23)[i], paste(c(226, 80, 57)[i], "km"), 24, color, 700, "start"))
+      }),
+      .h6_probe(418, 32, .29, 0), .h6_probe(418, 201, .29, 0), .h6_ground, rs_text(400, 303, "Mars", 18, st_paper)))
 ))
