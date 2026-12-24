@@ -1,19 +1,31 @@
 # Interaktywne wykłady z algebry liniowej
 
-Próba przeniesienia galerii z repozytorium `interaktywne-wyklady-math` (Observable Framework)
-na wspólny rdzeń wykładów. Kurs nie jest jeszcze publikowany: nie ma go w `scripts/publish_pages.sh`
-ani w spisie `scripts/build_index.R`.
+Kurs łączy intuicję i narrację z formalizmem: każdy rozdział zaczyna się od sytuacji albo pytania,
+pokazuje je na obrazie i dopiero potem nazywa definicją lub twierdzeniem. Treść galerii pochodzi
+z repozytorium `interaktywne-wyklady-math`. Kurs nie jest jeszcze publikowany: nie ma go
+w `scripts/publish_pages.sh` ani w spisie `scripts/build_index.R`.
 
 ## Wykłady
 
 | Nr | Tytuł |
 |----|-------|
-| 02 | [Macierz jako przekształcenie](02-macierze/) |
+| 01 | [Logika i zbiory](01-logika-i-zbiory/) |
+| 02 | [Dowodzenie i równania](02-dowodzenie-i-rownania/) |
+| 03 | [Funkcje](03-funkcje/) |
+| 04 | [Liczby zespolone](04-liczby-zespolone/) |
+| 05 | [Układy równań liniowych](05-uklady-rownan/) |
+| 06 | [Macierz jako przekształcenie](06-macierz-jako-przeksztalcenie/) |
+| 07 | [Wyznacznik i macierz odwrotna](07-wyznacznik/) |
+| 08 | [Geometria w przestrzeni](08-geometria-w-przestrzeni/) |
+| 09 | [Wartości własne](09-wartosci-wlasne/) |
+
+Gotowe rozdziały: 06 (1, 2, 4, 5) i 07 (1, 2, 5). Pozostałe to szkice w `modules/szkic.R`
+(`shared/lc_draft.R`).
 
 ## Uruchamianie
 
 ```bash
-Rscript scripts/build_static.R algebra-liniowa/02-macierze
+Rscript scripts/build_static.R algebra-liniowa/06-macierz-jako-przeksztalcenie
 node --test algebra-liniowa/tests/*.test.js
 ```
 
@@ -25,4 +37,4 @@ node --test algebra-liniowa/tests/*.test.js
   siatka przekształcona macierzą) dla silnika `lcSF`; macierz składana w HTML;
 - `R/course_styles.css`: nawiasy macierzy i układ suwaków.
 
-Rdzeń w `shared/` jest bez zmian. Kurs nie używa KaTeX-a, mathjs ani Observable.
+Kurs nie używa KaTeX-a, mathjs ani Observable.

@@ -11,6 +11,7 @@ Jeden system layoutu, stylów i bibliotek dla kursów `statystyka/` i
 | `theme_upwr.R` | motyw ggplot2 |
 | `shared.R` | kroje wykresów, generatory danych |
 | `lecture_layout.R` | `lecture_page()` i komponenty `lc_*` |
+| `lc_draft.R` | szkice rozdziałów `lc_draft_chapters()`: sytuacja, formalizm i planowany obraz, zanim powstanie treść |
 | `lc_stat_figures.R`, `lc_stat_figures.js` | ryciny liczone w przeglądarce (`window.lcSF`) |
 | `lc_charts.js` | wspólna obsługa wykresów ECharts (`window.lcCharts`) |
 | `lc_dist.js` | rozkłady i losowanie (`window.lcDist`) |

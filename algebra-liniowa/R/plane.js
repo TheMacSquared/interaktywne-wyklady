@@ -145,6 +145,19 @@
     }).join("");
   }
 
+  // Rycina płaszczyzny: prepare() liczy macierze i wzory, view() zwraca opcje plane().
+  function figure(prepare, view) {
+    return {
+      init: function (s, root) { s.root = root; s.els = root.querySelectorAll(".lc-ec"); fields(root); },
+      prepare: prepare,
+      draw: view && function (v, P, k, s) {
+        P.wrzos = C.token("--upwr-cat-wrzos", "#7a5a9a");
+        return plane(s.els[k], P, C.axisFontSize(s.root), view(s, P, k));
+      }
+    };
+  }
+  function it(s) { return "<i>" + s + "</i>"; }
+
   window.alPlane = { mul: mul, apply: apply, det2: det2, square: square, read: read, parse: parse, fields: fields, readFields: readFields, domain: domain, clip: clip,
-                     plane: plane, num: num, macierz: macierz, formula: formula };
+                     plane: plane, num: num, macierz: macierz, formula: formula, figure: figure, it: it };
 })();

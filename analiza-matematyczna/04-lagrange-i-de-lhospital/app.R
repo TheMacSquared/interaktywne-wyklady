@@ -1,5 +1,5 @@
-# Macierz jako przekształcenie
-# Co macierz 2×2 robi z płaszczyzną: obraz wektora, siatki i kwadratu, składanie, obrót, wyznacznik, odwrotna.
+# Twierdzenie Lagrange’a i reguła de L’Hospitala
+# Szkielet wykładu: rozdziały opisane w modules/szkic.R.
 
 library(shiny)
 library(ggplot2)
@@ -46,29 +46,18 @@ source(file.path(shared_root, "theme_upwr.R"),      local = TRUE)
 source(file.path(shared_root, "shared.R"),          local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"),  local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
-source(file.path(project_root, "R", "plane.R"),     local = TRUE)
+source(file.path(shared_root, "lc_draft.R"),        local = TRUE)
 
 # ============================================================================
 # MODUŁY
 # ============================================================================
 
-source(file.path(app_dir, "modules", "przeksztalcenia.R"), local = TRUE)  # rozdziały 01–04
-source(file.path(app_dir, "modules", "wyznacznik.R"),      local = TRUE)  # rozdziały 05–07
-
-.chapters <- list(ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch6_ui, ch7_ui)
+source(file.path(app_dir, "modules", "szkic.R"), local = TRUE)
 
 ui <- lecture_page(
-  lecture_id    = "macierze",
-  lecture_num   = "02",
-  lecture_title = "Macierz jako przekształcenie",
-  module_label  = "Algebra liniowa",
-  chapters      = .chapters,
-  header_extras = tagList(
-    tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
-    includeScript(file.path(shared_root, "lc_charts.js")),
-    includeScript(file.path(shared_root, "lc_stat_figures.js")),
-    includeScript(file.path(project_root, "R", "plane.js")),
-    includeScript(file.path(app_dir, "modules", "figures.js")),
-    lc_sf_styles()
-  )
+  lecture_id    = "lagrange-i-de-lhospital",
+  lecture_num   = "04",
+  lecture_title = "Twierdzenie Lagrange’a i reguła de L’Hospitala",
+  module_label  = "Analiza matematyczna",
+  chapters      = .chapters
 )

@@ -7,7 +7,7 @@ globalThis.window = globalThis;
 globalThis.lcCharts = {};
 globalThis.lcSF = { register() {}, fmt: (v, d) => String(Number(v.toFixed(d))) };
 require(path.resolve(__dirname, "../R/plane.js"));
-require(path.resolve(__dirname, "../02-macierze/modules/figures.js"));
+require(path.resolve(__dirname, "../07-wyznacznik/modules/figures.js"));
 const A = globalThis.alPlane;
 
 test("mnożenie macierzy nie jest przemienne", () => {

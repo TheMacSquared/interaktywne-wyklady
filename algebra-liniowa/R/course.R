@@ -7,16 +7,39 @@
   title     = "Algebra liniowa",
   logo_mark = "A",
 
-  # Moduły w górnym pasku. Kolejne działy (wektory, iloczyn skalarny, układy
-  # równań) dopisujemy razem z ich wykładami: zakładka bez strony byłaby martwa.
+  # Moduły w górnym pasku
   modules = list(
-    list(num = "02", slug = "macierze", title = "Macierz jako przekształcenie",
-         short = "Macierze", href = "#")
+    list(num = "01", slug = "logika-i-zbiory", title = "Logika i zbiory",
+         short = "Logika", href = "#"),
+    list(num = "02", slug = "dowodzenie-i-rownania", title = "Dowodzenie i równania",
+         short = "Dowody", href = "#"),
+    list(num = "03", slug = "funkcje", title = "Funkcje",
+         short = "Funkcje", href = "#"),
+    list(num = "04", slug = "liczby-zespolone", title = "Liczby zespolone",
+         short = "Zespolone", href = "#"),
+    list(num = "05", slug = "uklady-rownan", title = "Układy równań liniowych",
+         short = "Układy", href = "#"),
+    list(num = "06", slug = "macierz-jako-przeksztalcenie", title = "Macierz jako przekształcenie",
+         short = "Macierze", href = "#"),
+    list(num = "07", slug = "wyznacznik", title = "Wyznacznik i macierz odwrotna",
+         short = "Wyznacznik", href = "#"),
+    list(num = "08", slug = "geometria-w-przestrzeni", title = "Geometria w przestrzeni",
+         short = "Geometria", href = "#"),
+    list(num = "09", slug = "wartosci-wlasne", title = "Wartości własne",
+         short = "Wartości własne", href = "#")
   ),
 
   # Mapowanie lecture_id → slug modułu
   lecture_module = list(
-    "macierze" = "macierze"
+    "logika-i-zbiory" = "logika-i-zbiory",
+    "dowodzenie-i-rownania" = "dowodzenie-i-rownania",
+    "funkcje" = "funkcje",
+    "liczby-zespolone" = "liczby-zespolone",
+    "uklady-rownan" = "uklady-rownan",
+    "macierz-jako-przeksztalcenie" = "macierz-jako-przeksztalcenie",
+    "wyznacznik" = "wyznacznik",
+    "geometria-w-przestrzeni" = "geometria-w-przestrzeni",
+    "wartosci-wlasne" = "wartosci-wlasne"
   ),
 
   chapter_mode = "all",
