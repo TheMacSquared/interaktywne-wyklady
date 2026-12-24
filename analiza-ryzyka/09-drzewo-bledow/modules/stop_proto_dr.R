@@ -262,7 +262,7 @@ f9p_7_ui <- tagList(f9p7_css, f9p_tree_ui("P7", "pojęcie", "Schemat blokowy i d
 # P11A — PRZEKRÓJ JAKO ZAPALONA ŚCIEŻKA
 # ============================================================================
 
-f9p_11a_ui <- f9p_tree_ui("P11A", "galeria", "Minimalne przekroje drzewa Bananpolu", nav = "seg", seg_label = "Zbiór liści", list(
+f9p_11a_ui <- f9p_tree_ui("P11A", "galeria", "Przekroje drzewa Bananpolu", nav = "seg", seg_label = "Zbiór liści", list(
   f9p_frame("{I, D}", "Zapłon i milcząca czujka wystarczają, żeby zapalić szczyt. Zgaś którykolwiek z tych liści, a szczyt gaśnie: przekrój jest minimalny.",
     f9p_view(lit = c("I", "D"), p = f9p_p_bananpol), read = "P(K₁) = 0.005 · 0.05 = 0.00025"),
   f9p_frame("{I, S}", "Druga droga: zapłon i instalacja, która nie gasi. Też minimalna, i też przechodzi przez zapłon.",
