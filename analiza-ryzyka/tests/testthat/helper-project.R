@@ -8,16 +8,16 @@ if (!nzchar(risk_root)) {
 app_dir <- file.path(risk_root, "01-jezyk-ryzyka")
 
 expected_apps <- c(
-  "01-jezyk-ryzyka" = 6L,
-  "02-warunki" = 7L,
-  "03-alarm-i-prawda" = 6L,
-  "04-wiele-prob" = 6L,
-  "05-do-zdarzenia" = 6L,
+  "01-jezyk-ryzyka" = 7L,
+  "02-warunki" = 8L,
+  "03-alarm-i-prawda" = 7L,
+  "04-wiele-prob" = 7L,
+  "05-do-zdarzenia" = 7L,
   "06-zmiennosc-i-prog" = 9L,
   "07-czas-zycia" = 9L,
   "08-niezawodnosc-systemu" = 9L,
   "09-drzewo-bledow" = 10L,
-  "10-model-do-decyzji" = 5L
+  "10-model-do-decyzji" = 6L
 )
 
 load_lecture_helpers <- function() {

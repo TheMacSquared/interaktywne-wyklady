@@ -1,13 +1,50 @@
 # Blok 10: Od modelu do decyzji -----------------------------------------
 
-integracja_block <- list(id = "integracja", title = "Od modelu do decyzji", chapters = list(
+# Mapa wykładu: pytania zarządu i rozdziały, które na nie odpowiadają.
+integracja_map_table <- risk_map_table(
+  questions = c(
+    "Co dokładnie analizujemy, w jakim czasie i na jakich danych?",
+    "Co wiemy o czujniku, o partii części i o wentylatorach?",
+    "Jakie jest ryzyko utraty ochrony termicznej?",
+    "Które działanie wybrać i czy ten wybór przetrwa zmianę założeń?",
+    "Jak przekazać wniosek, żeby dało się go sprawdzić?"),
+  chapters = c(
+    "Teczka przypadku i kontrakt zdarzeń",
+    "Detekcja, kontrola partii i czas życia",
+    "Redukcja układu i drzewo błędów",
+    "Ryzyko po działaniu i odporność rekomendacji",
+    "Notatka decyzyjna"),
+  tools = c(
+    "definicje zdarzeń, jednostka, horyzont czasu",
+    "wzór Bayesa, rozkład dwumianowy, niezawodność R(t)",
+    "schemat blokowy, drzewo błędów",
+    "ryzyko przed działaniem i po nim, zmiana parametrów",
+    "rekomendacja, założenia, niepewność"),
+  caption = "Pięć pytań na drodze do decyzji"
+)
+
+integracja_block <- list(id = "integracja", first_num = 0L, title = "Od modelu do decyzji", chapters = list(
+  list(
+    id = "wprowadzenie", title = "Wprowadzenie",
+    lead = "Wynik modelu pomaga w decyzji dopiero wtedy, gdy widać, na jakich danych stoi i co jeszcze mogłoby go zmienić.",
+    intro = "To ostatni wykład serii. Zaczniemy od narady, na której dane były dostępne, ale pokazano tylko ich część.",
+    body = list(
+      # Historia: decyzja o starcie Challengera (modules/historia.R).
+      h10_story,
+      "Zarząd Bananpolu też musi podjąć decyzję na podstawie niepełnych danych, na szczęście o mniejszej stawce. Pyta, które zabezpieczenie chłodzenia dojrzewalni poprawić najpierw. Do wyboru są lepsze wykrywanie i lepszy układ chłodzenia. Jeśli rekomendacja pozostaje taka sama przy innych rozsądnych założeniach, można ją przedstawić razem z tymi założeniami. Jeśli zmienia się po niewielkiej poprawce jednej liczby, trzeba najpierw zebrać lepsze dane albo powiedzieć o tym wprost.",
+      lc_h3("Mapa wykładu"),
+      "Droga od danych do rekomendacji ma pięć pytań. Każdemu odpowiada jeden rozdział.",
+      integracja_map_table,
+      lc_h3("Co już umiemy"),
+      "Ten wykład nie wprowadza nowego rachunku. Wszystkie narzędzia są już w kursie: prawdopodobieństwo warunkowe z wykładu 02, Bayes z wykładu 03, rozkład dwumianowy i granica przy zerze zdarzeń z wykładu 04, funkcje czasu życia z wykładu 07, struktura systemu z wykładu 08 i drzewo błędów z wykładu 09. Nowe jest zadanie: złożyć je w jedną, spójną analizę, która kończy się decyzją. Czytaj ten wykład jak rozwiązane studium przypadku — każdy krok ma uzasadnienie, odwołanie do źródła, przeliczenie i interpretację."
+    )
+  ),
   list(
     id = "teczka", title = "Teczka przypadku i kontrakt zdarzeń",
     lead = "Zanim wybierzesz wzór, spisz, co wiesz. Najpierw opisujemy okres pracy i dostępne dane, potem nazywamy zdarzenia i dopiero wtedy wybieramy model.",
     intro = c(
       "Bananpol uruchamia partię w komorze. Na początku okresu pracy może wystąpić stan wymagający aktywnego chłodzenia przez cały zadany czas. Ochrona wymaga wykrycia tego stanu i ciągłej pracy układu chłodzenia. Analizujemy utratę wymaganej ochrony termicznej; nie utożsamiamy jej automatycznie z pożarem ani urazem.",
-      "Wszystkie liczby są fikcyjne. W tym uproszczonym scenariuszu nie ma napraw w trakcie okresu pracy, a każdy element zaczyna sprawny i nowy. Jeden wentylator wystarcza do wymaganej wydajności; oba pracują, a awaria jednego nie zmienia charakterystyki drugiego.",
-      "Ten wykład nie wprowadza nowego rachunku. Wszystkie narzędzia są już w kursie: prawdopodobieństwo warunkowe z wykładu 02, Bayes z wykładu 03, rozkład dwumianowy i granica przy zerze zdarzeń z wykładu 04, funkcje czasu życia z wykładu 07, struktura systemu z wykładu 08 i drzewo błędów z wykładu 09. Nowe jest zadanie: złożyć je w jedną, spójną analizę, która kończy się decyzją. Czytaj ten wykład jak rozwiązane studium przypadku — każdy krok ma uzasadnienie, odwołanie do źródła, przeliczenie i interpretację."
+      "Wszystkie liczby są fikcyjne. W tym uproszczonym scenariuszu nie ma napraw w trakcie okresu pracy, a każdy element zaczyna sprawny i nowy. Jeden wentylator wystarcza do wymaganej wydajności; oba pracują, a awaria jednego nie zmienia charakterystyki drugiego."
     ),
     callout = list(label = "Dane fikcyjne", text = "Bazowy okres pracy: 1000 h. P zapotrzebowania na początku okresu pracy: 0.005; czułość: 0.95; FPR: 0.05. Parametry czasu życia wentylatora pochodzą z wykładu 07. Zasilanie i sterownik mają wykładnicze czasy życia z R(1000 h)=0.98 i 0.95. Skuteczność działań: 50% — hipoteza do sprawdzenia w pilotażu.", color = "uwaga"),
     sections = list(

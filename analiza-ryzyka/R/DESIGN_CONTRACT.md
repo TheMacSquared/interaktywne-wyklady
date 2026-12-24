@@ -101,6 +101,25 @@ Ogólna reguła jest w `shared/DESIGN_CONTRACT.md` (sekcja „Wzór z objaśnien
 
 TOC wykrywa tylko sekcje tworzone przez `lc_h2()` albo zgodne z atrybutem `data-lc-section`. Spis sekcji rozdziału jest dostępny w sidebarze; nie powielamy go pod nagłówkiem rozdziału.
 
+## Wprowadzenie do wykładu
+
+Każdy wykład otwierają kolejno: historia, pytanie z Bananpolu, mapa wykładu
+i „Co już umiemy”. W 01–05 i 08–10 jest to osobny rozdział 00 „Wprowadzenie”
+(`first_num = 0L` w bloku, więc numery dalszych rozdziałów się nie zmieniają);
+w 06 i 07 tę rolę pełni rozdział 01.
+
+- **Historia:** prawdziwe zdarzenie w czterech kadrach, `risk_story()`
+  z `R/risk_story.R`; rysunki i źródła faktów w `modules/historia.R`. Wyjątki:
+  02 (gra Monty Halla), 03 (scena Serpuchów), 08 (P28) i 09 (P27) mają własne
+  panele. Kadr ma jedną myśl, a pojęcia wykładu nie padają przed historią.
+- **Pytanie z Bananpolu:** jeden akapit z rozwidleniem „jeśli…, to…”.
+- **Mapa wykładu:** `risk_map_table()`: pytanie, rozdział, narzędzie. Nazwy
+  rozdziałów są takie same jak `title`; po zmianie tytułu popraw mapę.
+- **Co już umiemy:** co wraca z wcześniejszych wykładów i co jest nowe.
+
+Po dodaniu rozdziału popraw `chapter_count` w `R/course_catalog.R`
+i `expected_apps` w `tests/testthat/helper-project.R`.
+
 ## Nagłówki Rozdziałów
 
 Rozdział ma jeden tytuł w stylu podręcznikowym. Ten sam tytuł stoi w sidebarze, na karcie „następny rozdział” i jako duży nagłówek obok numeru; tezę albo zaciekawienie niesie akapit wprowadzający pod nagłówkiem.

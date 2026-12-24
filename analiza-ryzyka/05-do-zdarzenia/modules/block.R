@@ -55,13 +55,51 @@ dozd_sciaga_widget <- tagList(
   )
 )
 
-dozd_block <- list(id = "dozd", title = "Ile prób do zdarzenia", chapters = list(
+# Mapa wykładu: pytania o audyt palet i rozdziały, które na nie odpowiadają.
+dozd_map_table <- risk_map_table(
+  questions = c(
+    "Co jest losowe: liczba wad czy liczba kontroli?",
+    "Ile kontroli do pierwszej wady?",
+    "Ile kontroli do trzeciej wady?",
+    "Ile kontroli zaplanować, żeby zdążyć?",
+    "Czy jeden plan wystarczy dla dostawców o różnej jakości?"),
+  chapters = c(
+    "Reguła zatrzymania",
+    "Rozkład geometryczny",
+    "Rozkład ujemny dwumianowy",
+    "Limit i zapas planistyczny",
+    "Rozrzut jakości dostawców"),
+  tools = c(
+    "stała liczba prób albo stała liczba wykryć",
+    "rozkład geometryczny, długi ogon, brak pamięci",
+    "suma czasów oczekiwania",
+    "kwantyl zamiast średniej",
+    "zmienne p między partiami"),
+  caption = "Pięć pytań o jeden audyt"
+)
+
+dozd_block <- list(id = "dozd", first_num = 0L, title = "Ile prób do zdarzenia", chapters = list(
+  list(
+    id = "wprowadzenie", title = "Wprowadzenie",
+    lead = "Długie czekanie nie przybliża zdarzenia. Trzeba je natomiast uwzględnić w planie.",
+    intro = "W poprzednim wykładzie liczba prób była ustalona, a losowa była liczba zdarzeń. Teraz odwracamy pytanie: ile prób minie, zanim zdarzenie zajdzie? Zaczniemy od czekania, które kosztowało miliardy.",
+    body = list(
+      # Historia: numer 53 w loterii weneckiej (modules/historia.R).
+      h5_story,
+      "Kierownik działu jakości w Bananpolu też czeka na zdarzenie. Do analizy przyczyn potrzebuje trzech palet z wadliwym zabezpieczeniem, a wadliwa jest mniej więcej co dziesiąta. Pyta, ile kontroli zaplanować. Jeśli kończymy po ustalonej liczbie palet, losowa jest liczba wad i wystarczy wykład 04. Jeśli kończymy po trzeciej wadzie, losowa staje się liczba kontroli. Czasem będzie ich znacznie więcej, niż wynosi średnia, a kontrole bez wady nie sprawiają, że wada jest „bliżej”.",
+      lc_h3("Mapa wykładu"),
+      "Sprawa audytu rozkłada się na pięć pytań. Każdy rozdział odpowiada na jedno z nich i dokłada jedno narzędzie; ostatni rozdział zbiera wszystko w ściągę.",
+      dozd_map_table,
+      lc_h3("Co już umiemy"),
+      "Z wykładu 04 wraca schemat Bernoulliego: próby o stałym p, niezależne od siebie. Wraca też „co najmniej jeden” liczone przez zdarzenie przeciwne. Pojedyncze kontrole są dokładnie takie same jak tam. Dochodzi czas oczekiwania mierzony liczbą prób; w wykładzie 07 zmierzymy go w godzinach."
+    )
+  ),
   list(
     id = "regula", title = "Reguła zatrzymania", lead = "Dwumianowy zatrzymuje się po n próbach; ujemny dwumianowy po r zdarzeniach.",
     intro = c(
       "Audytor kontroluje palety z dwóch powodów. Najczęściej chce wyłapać problem: sprawdza ustaloną liczbę palet i liczy, ile wad znalazł. To rozkład dwumianowy i plan odbioru z wykładu 04. Czasem jednak wie już, że problem jest, i musi zebrać materiał: trzy wadliwe palety do analizy przyczyn albo dwie potwierdzone do reklamacji. Wtedy kontroluje, dopóki ich nie zbierze, i losowa staje się liczba kontroli, a nie liczba wad.",
       "Ta druga reguła ma swoją cenę i swoje ryzyko. Ceną jest niepewny czas: u dostawcy z rzadkimi wadami zbieranie trwa długo, choć to dobra wiadomość o jego jakości. Ryzykiem jest szukanie na siłę: gdy limit się kończy, a brakuje jednego przypadku, kusi, żeby zaliczyć coś wątpliwego, na przykład w kontroli bananów pasikonika zamiast pająka. Wykład pokazuje, jak policzyć to pierwsze i jak plan audytu zabezpiecza przed drugim.",
-      "Pojedyncze próby są dokładnie te same, co w poprzednim wykładzie — schemat Bernoulliego ze stałym \\(p\\) i niezależnością. Zmienia się wyłącznie reguła zatrzymania eksperymentu. Rozpoznanie, co jest stałe, a co losowe, jest pierwszym i najważniejszym krokiem doboru rozkładu."
+      "Od wykładu 04 różni nas wyłącznie reguła zatrzymania eksperymentu. Rozpoznanie, co jest stałe, a co losowe, jest pierwszym i najważniejszym krokiem doboru rozkładu."
     ),
     callout = list(
       label = "Dane Bananpolu",

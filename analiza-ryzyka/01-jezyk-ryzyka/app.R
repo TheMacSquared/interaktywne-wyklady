@@ -48,6 +48,7 @@ source(file.path(shared_root, "shared.R"),         local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
 source(file.path(project_root, "R", "bananpol.R"),       local = TRUE)
 source(file.path(project_root, "R", "risk_block.R"),     local = TRUE)
+source(file.path(project_root, "R", "risk_story.R"), local = TRUE)
 
 lc_apply_ggplot_defaults()
 
@@ -58,6 +59,7 @@ lc_apply_ggplot_defaults()
 source(file.path(app_dir, "modules", "helpers.R"), local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 source(file.path(app_dir, "modules", "rysunki.R"), local = TRUE)
+source(file.path(app_dir, "modules", "historia.R"), local = TRUE)
 source(file.path(app_dir, "modules", "block.R"),   local = TRUE)
 source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 

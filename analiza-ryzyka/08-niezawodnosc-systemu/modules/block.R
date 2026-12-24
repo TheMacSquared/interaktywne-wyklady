@@ -64,7 +64,7 @@ system_block <- list(id = "system", first_num = 0L, title = "Niezawodność syst
     lead = "Zapasowy element chroni tylko przed awarią, która nie dotyczy wszystkich naraz. O niezawodności systemu decydują elementy, sposób ich połączenia i to, co mają wspólnego.",
     intro = "Ważne urządzenia dublujemy: dwa wentylatory, dwa zasilacze, cztery silniki. Zwykle to działa. Zaczniemy od nocy, w której zapas złożony z czterech silników zniknął w kilka minut.",
     body = list(
-      # Prototyp P28: lot British Airways 9 (stop_proto_hi.R).
+      # Historia (P28): lot British Airways 9 (stop_proto_hi.R).
       s8p_get("s8p_28_ui"),
       "Dojrzewalnia Bananpolu stoi przed podobnym pytaniem. Komorę chłodzą dwa wentylatory, a do tego potrzebne są czujnik temperatury i zasilanie. Kierownik zna niezawodność każdego elementu z osobna i chce wiedzieć, czy cała instalacja przepracuje bez przerwy najbliższe 1000 godzin. To pytanie prowadzi przez cały wykład: jak z niezawodności części otrzymać niezawodność całości? Jeśli elementy mogą się zastąpić, zapas zmniejsza ryzyko. Jeśli każdy jest niezbędny, kolejne elementy ryzyko zwiększają. A jeśli wszystkie zależą od jednej rozdzielnicy, zapas pomaga tylko do pewnej granicy.",
       lc_h3("Mapa wykładu"),
