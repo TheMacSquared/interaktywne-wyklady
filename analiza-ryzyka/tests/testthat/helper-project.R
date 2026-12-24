@@ -15,7 +15,7 @@ expected_apps <- c(
   "05-do-zdarzenia" = 6L,
   "06-zmiennosc-i-prog" = 9L,
   "07-czas-zycia" = 9L,
-  "08-niezawodnosc-systemu" = 8L,
+  "08-niezawodnosc-systemu" = 9L,
   "09-drzewo-bledow" = 10L,
   "10-model-do-decyzji" = 5L
 )

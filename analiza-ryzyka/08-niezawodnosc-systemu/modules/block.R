@@ -26,7 +26,54 @@ system_sciaga_widget <- figure_panel(
   )
 )
 
-system_block <- list(id = "system", title = "Niezawodność systemu", chapters = list(
+# Mapa wykładu: pytania o chłodzenie dojrzewalni i rozdziały, które na nie odpowiadają.
+system_map_table <- lc_table(
+  data.frame(
+    question = paste0(1:7, ". ", c(
+      "Kiedy uznajemy, że chłodzenie zadziałało?",
+      "Co dokładnie ma robić instalacja i przez ile godzin?",
+      "Ile daje drugi wentylator, a ile odbiera każdy kolejny niezbędny element?",
+      "Jak policzyć instalację, w której tylko część elementów ma zapas?",
+      "Jak zapisać logikę dowolnej instalacji jednym wzorem?",
+      "Co, jeśli jedna usterka zatrzymuje oba wentylatory naraz?",
+      "Dołożyć trzeci wentylator czy poprawić element, który już pracuje?")),
+    chapter = c("Logika sukcesu systemu", "Niezawodność systemu i schemat blokowy",
+      "Układ szeregowy i równoległy", "Układ mieszany i systemowa R(t)",
+      "Funkcja struktury i system koherentny", "Awaria ze wspólnej przyczyny",
+      "Redundancja i istotność Birnbauma"),
+    tool = c("trzy logiki sukcesu tych samych elementów",
+      "definicja sukcesu, wymagany czas pracy, schemat blokowy",
+      "iloczyn niezawodności, iloczyn prawdopodobieństw awarii",
+      "redukcja schematu krok po kroku, niezawodność w czasie",
+      "funkcja struktury φ(x), układ k z n",
+      "zdarzenie wspólne w rachunku, model beta-factor",
+      "malejąca korzyść z zapasu, istotność Birnbauma")
+  ),
+  cols = list(
+    lc_col("question", "Pytanie", "row"),
+    lc_col("chapter", "Rozdział", "text"),
+    lc_col("tool", "Narzędzie", "text")
+  ),
+  caption = "Siedem pytań o chłodzenie dojrzewalni",
+  narrow = "cards", prose = TRUE
+)
+
+system_block <- list(id = "system", first_num = 0L, title = "Niezawodność systemu", chapters = list(
+  list(
+    id = "wprowadzenie", title = "Wprowadzenie",
+    lead = "Zapasowy element chroni tylko przed awarią, która nie dotyczy wszystkich naraz. O niezawodności systemu decydują elementy, sposób ich połączenia i to, co mają wspólnego.",
+    intro = "Ważne urządzenia dublujemy: dwa wentylatory, dwa zasilacze, cztery silniki. Zwykle to działa. Zaczniemy od nocy, w której zapas złożony z czterech silników zniknął w kilka minut.",
+    body = list(
+      # Prototyp P28: lot British Airways 9 (stop_proto_hi.R).
+      s8p_get("s8p_28_ui"),
+      "Dojrzewalnia Bananpolu stoi przed podobnym pytaniem. Komorę chłodzą dwa wentylatory, a do tego potrzebne są czujnik temperatury i zasilanie. Kierownik zna niezawodność każdego elementu z osobna i chce wiedzieć, czy cała instalacja przepracuje bez przerwy najbliższe 1000 godzin. To pytanie prowadzi przez cały wykład: jak z niezawodności części otrzymać niezawodność całości? Jeśli elementy mogą się zastąpić, zapas zmniejsza ryzyko. Jeśli każdy jest niezbędny, kolejne elementy ryzyko zwiększają. A jeśli wszystkie zależą od jednej rozdzielnicy, zapas pomaga tylko do pewnej granicy.",
+      lc_h3("Mapa wykładu"),
+      "Pytanie kierownika rozkłada się na siedem pytań. Każdy rozdział odpowiada na jedno z nich i dokłada jedno narzędzie; ostatni rozdział zbiera wszystko w ściągę.",
+      system_map_table,
+      lc_h3("Co już umiemy"),
+      "Z wykładu 07 wraca niezawodność R(t), czyli prawdopodobieństwo, że element przepracuje bez awarii czas t. Z wykładu 02 wraca niezależność: pozwala mnożyć prawdopodobieństwa, ale trzeba ją najpierw uzasadnić. Z wykładu 04 wraca „co najmniej jeden” liczone przez zdarzenie przeciwne; tak samo policzymy układ, w którym wystarczy jeden działający wentylator."
+    )
+  ),
   list(
     id = "intuicja", title = "Logika sukcesu systemu",
     lead = "Te same części, trzy różne systemy. Niezawodność systemu zależy od logiki sukcesu, nie tylko od listy części.",
@@ -37,7 +84,7 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
       # Panel otwierający: pierwszy kadr sceny P1 jako obraz do wprowadzenia.
       s8p_get("s8p_1_open_ui"),
       c(
-        "W wykładzie o czasie życia niezawodność R(t) była własnością jednego urządzenia: prawdopodobieństwem, że przetrwa do chwili t. Dojrzewalnia bananów nie jest jednak jednym urządzeniem. Chłodzenie to czujnik temperatury, sterownik, wentylatory i zasilanie, a kierownika zmiany interesuje tylko jedno pytanie: czy przez najbliższe tysiąc godzin w komorze utrzyma się właściwa temperatura. Ten wykład skleja niezawodności elementów w jedną liczbę: niezawodność systemu.",
+        "W wykładzie o czasie życia niezawodność R(t) była własnością jednego urządzenia: prawdopodobieństwem, że przetrwa do chwili t. Dojrzewalnia bananów nie jest jednak jednym urządzeniem. Chłodzenie to czujnik temperatury, sterownik, wentylatory i zasilanie, a kierownika zmiany interesuje tylko jedno pytanie: czy przez najbliższe tysiąc godzin w komorze utrzyma się właściwa temperatura.",
         "Zanim przejdziemy do wzorów, zatrzymaj się przy najprostszej sytuacji: dwa elementy, każdy o niezawodności 0.9. Ile wynosi niezawodność systemu? Zaznacz odpowiedź, zanim zaczniesz liczyć."
       ),
       risk_vote_panel("s8_vote", "s8_vote_feedback", "Dwa elementy mają R=0.9. Czy R systemu wynosi 0.81, 0.9 czy 0.99?", c("0.81" = "series", "0.90" = "single", "0.99" = "parallel"),
@@ -80,8 +127,7 @@ system_block <- list(id = "system", title = "Niezawodność systemu", chapters =
         correct = "both",
         explanation = "0.96 = 1 - 0.2 · 0.2 wymaga dwóch rzeczy: jedna pompa wystarcza do funkcji i awarie nie mają wspólnej przyczyny (mnożenie prawdopodobieństw awarii). Do drugiego założenia wrócimy w rozdziale o awarii ze wspólnej przyczyny.",
         hints = c(new = "Wiek pompy jest już zawarty w R = 0.8. Jakie założenie o logice i zależności ukrywa liczba 0.96?", series = "Gdyby obie musiały działać, wynik wynosiłby 0.8 · 0.8 = 0.64.")
-      ),
-      "Wykład prowadzi przez kolejne kroki tego rachunku: definicję sukcesu i wymaganego czasu pracy, układy szeregowe i równoległe, układy mieszane i ich zapis funkcją struktury, niezawodność w czasie, wspólne przyczyny awarii oraz wybór redundancji i elementu do poprawy."
+      )
     )
   ),
   list(

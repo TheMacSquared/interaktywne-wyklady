@@ -151,3 +151,18 @@ i `modules/sceny.js`.
 - Odrzucone: usunąć obiekt i jego rycinę albo scenę z plików grupy oraz
   wiersz z testu `tests/testthat/test-s8-browser.R`.
 - Pliki `ra`–`rg` nazwać według rozdziałów albo technik, gdy lista się ustali.
+
+## Do decyzji: rozdział 00 „Wprowadzenie”, 24 grudnia 2026
+
+Na wzór wykładu 09 wykład otwiera rozdział 00 (`first_num = 0L` w `system_block`,
+numery dalszych rozdziałów bez zmian).
+
+| Rozdz. | Prototyp | Rodzaj | Plik | Decyzja do podjęcia |
+|---|---|---|---|---|
+| 0 | P28 „Awaria czterech silników w locie British Airways 9 (1982)” | przypadek (4 kadry) | hi | przyjąć / odrzucić; inna historia |
+
+Dalej w rozdziale: pytanie kierownika o 1000 godzin chłodzenia, mapa wykładu
+(siedem pytań → rozdziały 01–07 → narzędzia) i „Co już umiemy” (wykłady 02, 04, 07).
+Mapa zastąpiła akapit z zapowiedzią kolejnych kroków na końcu rozdziału 01.
+Źródła P28: „British Airways Flight 009” (Wikipedia); J. Albright, „Case Study:
+British Airways 9” (code7700.com).
