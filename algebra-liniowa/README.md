@@ -19,8 +19,9 @@ w `scripts/publish_pages.sh` ani w spisie `scripts/build_index.R`.
 | 08 | [Geometria w przestrzeni](08-geometria-w-przestrzeni/) |
 | 09 | [Wartości własne](09-wartosci-wlasne/) |
 
-Gotowe rozdziały: 06 (1, 2, 4, 5) i 07 (1, 2, 5). Pozostałe to szkice w `modules/szkic.R`
-(`shared/lc_draft.R`).
+Wykład 06 jest rozplanowany: krótka narracja, między nią widgety, na końcu formalizm
+(`flow` w `modules/szkic.R`, `shared/lc_draft.R`). W 07 działają rozdziały 1, 2 i 5.
+Pozostałe rozdziały to szkice.
 
 ## Uruchamianie
 

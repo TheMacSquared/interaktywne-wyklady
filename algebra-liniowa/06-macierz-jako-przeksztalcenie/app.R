@@ -1,5 +1,5 @@
 # Macierz jako przekształcenie
-# Rozdziały gotowe i szkice (modules/szkic.R).
+# Plan rozdziałów: narracja, widgety i formalizm (modules/szkic.R).
 
 library(shiny)
 library(ggplot2)
@@ -54,7 +54,6 @@ source(file.path(project_root, "R", "plane.R"),     local = TRUE)
 # ============================================================================
 
 source(file.path(app_dir, "modules", "szkic.R"), local = TRUE)
-source(file.path(app_dir, "modules", "rozdzialy.R"), local = TRUE)
 
 ui <- lecture_page(
   lecture_id    = "macierz-jako-przeksztalcenie",

@@ -1,5 +1,5 @@
 # Szkic rozdziałów: sytuacja na start, formalizm, do którego prowadzi, i planowany obraz.
-# Gotowy rozdział zastępuje wpis szkicu listą lecture_chapter() (wzorzec: algebra-liniowa/06).
+# Rozplanowany rozdział ma zamiast tych pól `flow` (wzorzec: algebra-liniowa/06).
 
 .chapters <- lc_draft_chapters("Ciągi i szeregi funkcyjne, szeregi potęgowe", list(
   list(title  = "Ciągi funkcyjne",

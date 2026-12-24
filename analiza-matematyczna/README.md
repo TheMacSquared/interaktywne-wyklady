@@ -1,8 +1,8 @@
 # Interaktywne wykłady z analizy matematycznej
 
 Kurs łączy intuicję i narrację z formalizmem: każdy rozdział zaczyna się od sytuacji albo pytania,
-pokazuje je na obrazie i dopiero potem nazywa definicją lub twierdzeniem. Na razie wszystkie rozdziały
-to szkice w `modules/szkic.R` (`shared/lc_draft.R`). Kurs nie jest jeszcze publikowany: nie ma go
+pokazuje je na obrazie i dopiero potem nazywa definicją lub twierdzeniem. Wykład 03 jest
+rozplanowany (narracja, widgety, formalizm), pozostałe to szkice w `modules/szkic.R` (`shared/lc_draft.R`). Kurs nie jest jeszcze publikowany: nie ma go
 w `scripts/publish_pages.sh` ani w spisie `scripts/build_index.R`.
 
 ## Wykłady
