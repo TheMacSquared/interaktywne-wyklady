@@ -7,14 +7,14 @@ Interaktywne wykłady do nauczania przedmiotów ilościowych: statystyki i anali
 ```text
 interaktywne-wyklady/
 ├── shared/         # wspólny rdzeń: layout, paleta, style, silnik rycin (JS)
-├── statystyka/     # podstawowy kurs statystyki (11 wykładów)
+├── statystyka/     # podstawowy kurs statystyki (12 wykładów)
 ├── analiza-ryzyka/ # wykłady z analizy ryzyka (10 wykładów)
 └── scripts/        # budowanie i kontrola stron statycznych
 ```
 
 | Folder | Wykłady | Dokumentacja |
 |--------|---------|--------------|
-| `statystyka/` | 00–10 | [statystyka/README.md](statystyka/README.md) |
+| `statystyka/` | 00–11 | [statystyka/README.md](statystyka/README.md) |
 | `analiza-ryzyka/` | 01–10 | [analiza-ryzyka/README.md](analiza-ryzyka/README.md) |
 
 Opis rdzenia i silnika rycin: [shared/README.md](shared/README.md). Reguły designu: [shared/DESIGN_CONTRACT.md](shared/DESIGN_CONTRACT.md).
@@ -48,7 +48,8 @@ Do składania wzorów przy budowaniu potrzebna jest przeglądarka oparta na Chro
 ## Kontrole
 
 ```sh
-Rscript scripts/check_static_ready.R              # czy kod wykładów nie zależy od serwera
+python3 scripts/check_docs.py                    # lokalne odnośniki Markdown i spisy wykładów
+Rscript scripts/check_static_ready.R --strict     # czy kod wykładów nie zależy od serwera
 Rscript scripts/check_static_page.R dist/statystyka/01-typy-danych.html   # strona w przeglądarce
 Rscript statystyka/tests/testthat.R
 Rscript analiza-ryzyka/tests/testthat.R

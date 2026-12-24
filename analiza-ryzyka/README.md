@@ -1,8 +1,23 @@
 # Interaktywne wykłady z analizy ryzyka
 
-Seria aplikacji R Shiny dla studentów inżynierii bezpieczeństwa. Przypadkiem
-przewodnim jest fikcyjny importer bananów Bananpol, a pierwsza aplikacja uczy
+Dziesięć interaktywnych wykładów w formie statycznych stron HTML dla studentów inżynierii bezpieczeństwa. Przypadkiem
+przewodnim jest fikcyjny importer bananów Bananpol, a pierwszy wykład uczy
 języka zdarzeń i podstaw prawdopodobieństwa.
+
+## Wykłady
+
+| Nr | Tytuł |
+|----|-------|
+| 01 | [Od zagrożenia do prawdopodobieństwa](01-jezyk-ryzyka/) |
+| 02 | [Warunki zmieniają ocenę](02-warunki/) |
+| 03 | [Alarm i prawda](03-alarm-i-prawda/) |
+| 04 | [Wiele prób](04-wiele-prob/) |
+| 05 | [Ile prób do zdarzenia](05-do-zdarzenia/) |
+| 06 | [Przekroczenie progu](06-zmiennosc-i-prog/) |
+| 07 | [Czas życia elementu](07-czas-zycia/) |
+| 08 | [Niezawodność systemu](08-niezawodnosc-systemu/) |
+| 09 | [Analiza drzewa błędów](09-drzewo-bledow/) |
+| 10 | [Od modelu do decyzji](10-model-do-decyzji/) |
 
 ## Status
 
@@ -20,7 +35,9 @@ języka zdarzeń i podstaw prawdopodobieństwa.
   („Część B” od rozdziału Weibulla) rozkłada się na dwa;
 - kolejny etap: manualna próba tempa zajęć i korekta obciążenia treścią.
 
-## Wymagania
+## Wymagania do budowania i testów
+
+Gotowe strony można otworzyć w przeglądarce bez serwera R.
 
 - R w wersji co najmniej 4.1;
 - pakiety: `shiny`, `ggplot2`, `dplyr`, `jsonlite`;
@@ -48,7 +65,7 @@ Rscript analiza-ryzyka/tests/testthat.R
 analiza-ryzyka/
 ├── R/                    # course.R, course_styles.css i model Bananpolu
 │                         # (layout i style wspólne: ../shared/)
-├── docs/                 # plany źródłowe, ocena i plan kanoniczny
+├── cwiczenia/            # materiały do ćwiczeń
 ├── scripts/              # kontrole projektu
 ├── tests/                # testy funkcji, rycin i stron
 ├── 01-jezyk-ryzyka/      # wykład 01 (block.R + helpers.R widżetów)
@@ -58,7 +75,7 @@ analiza-ryzyka/
 
 ## Konwencje
 
-Interfejs jest po polsku, kod używa angielskich nazw. Wszystkie aplikacje
+Interfejs jest po polsku, kod używa angielskich nazw. Wszystkie wykłady
 korzystają z `lecture_page()` oraz komponentów `lc_*`. Dane Bananpolu są
 fikcyjne, a ich jednostki i horyzonty czasu znajdują się w `R/bananpol.R`.
 

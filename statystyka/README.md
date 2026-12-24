@@ -83,10 +83,8 @@ Rscript statystyka/scripts/run_tests.R
 Rscript statystyka/scripts/run_tests.R --quick
 ```
 
-Pełna kontrola obejmuje zależności, design, testy i wczytanie jedenastu aplikacji. Tryb `--quick` pomija wczytywanie aplikacji.
+Pełna kontrola obejmuje zależności, design, testy i wczytanie wszystkich 12 wykładów. Tryb `--quick` pomija wczytywanie wykładów.
 
 ## Organizacja kodu
 
 Każdy katalog wykładu zawiera `app.R` i moduły rozdziałów. Wspólne komponenty (layout, paleta, style, biblioteki JS) są w `../shared/`, pliki własne kursu w `R/`, narzędzia w `scripts/`, testy w `tests/`. Reguły wyglądu określa [kontrakt designu](../shared/DESIGN_CONTRACT.md).
-
-Po podziale kursu dawne wykłady 09, 10 i 12 dostały numery 07, 08 i 09; po dodaniu wykładu o związkach dwóch zmiennych (02) są to 08, 09 i 10. Pozostałe cztery bloki przeniesiono do `statystyka-2/`; treść ćwiczeń kierunkowych wewnątrz podstawowych wykładów pozostaje częścią kursu podstawowego.

@@ -27,7 +27,7 @@ interaktywne-wyklady/
 
 Statystyka i analiza ryzyka korzystają z jednego wspólnego rdzenia w `shared/` (layout, paleta, motyw wykresów, style, biblioteki JS). Zmianę rdzenia robi się raz, dla obu kursów. Katalog `<kurs>/R/` zawiera tylko to, co własne dla kursu: `course.R` (nazwa, logo, mapa wykładów, tryb rozdziałów), ewentualny `course_styles.css` (elementy kursu i świadome odstępstwa od rdzenia) oraz pliki przedmiotowe. Opis w `shared/README.md`. Narzędzia pomocnicze statystyki są w `statystyka/scripts/`.
 
-Statystyka i analiza ryzyka działają jako strony statyczne (bez serwera R): wszystkie 21 wykładów budują się do `dist/<kurs>/<wykład>.html` (`Rscript scripts/build_static.R <kurs>/<wykład>`, spis: `Rscript scripts/build_index.R`). Plan i stan są w `TODO.md` („Przejście na strony statyczne”), narzędzia w `scripts/` (`check_static_ready.R`, `build_static.R`, `check_static_page.R`), opis w `shared/README.md`. Nowy kod widgetów nie dodaje wyjść ani wejść serwera (`render*`, `observe*`, `input$…`): to, co zależy od ruchu studenta, liczy JS (silnik ryciny `lcSF`, `shared/lc_stat_figures.js`), resztę R przy budowaniu (`lc_sf_spec()`, wykres ggplot na stałych danych: `lc_sf_ggplot()`, treść wybierana kontrolką: `lc_variants()`, odsłaniana przyciskiem: `lc_reveal()`). Kodu serwera (`server`, `chN_server`, `lecture_server()`, `zoom_plot_server()`) już nie ma: `app.R` opisuje tylko treść.
+Statystyka i analiza ryzyka działają jako strony statyczne (bez serwera R): wszystkie 22 wykłady (12 ze statystyki i 10 z analizy ryzyka) budują się do `dist/<kurs>/<wykład>.html` (`Rscript scripts/build_static.R <kurs>/<wykład>`, spis: `Rscript scripts/build_index.R`). Otwarte zadania są w `TODO.md` („Strony statyczne”), narzędzia w `scripts/` (`check_static_ready.R`, `build_static.R`, `check_static_page.R`), opis w `shared/README.md`. Nowy kod widgetów nie dodaje wyjść ani wejść serwera (`render*`, `observe*`, `input$…`): to, co zależy od ruchu studenta, liczy JS (silnik ryciny `lcSF`, `shared/lc_stat_figures.js`), resztę R przy budowaniu (`lc_sf_spec()`, wykres ggplot na stałych danych: `lc_sf_ggplot()`, treść wybierana kontrolką: `lc_variants()`, odsłaniana przyciskiem: `lc_reveal()`). Kodu serwera (`server`, `chN_server`, `lecture_server()`, `zoom_plot_server()`) już nie ma: `app.R` opisuje tylko treść.
 
 Ostatnią wersję z aplikacjami Shiny (z hubem, kursem „Statystyka 2” i archiwum ekonometrii) oznacza tag `shiny-final`.
 
@@ -236,7 +236,7 @@ kodem).
 
 | Typ | Wzorzec | Opis |
 |-----|---------|------|
-| Krok po kroku | `typy-danych` | przyciski kroków, wyjaśnienia |
-| Eksploracja | `rozklady-prawdopodobienstwa` | slidery parametrów, dynamiczny wykres |
-| Symulacja | `symulacje-statystyczne` | zbieranie danych, statystyki na żywo |
-| Case study | `case-studies` | kompletna analiza od danych do wniosku |
+| Krok po kroku | `statystyka/01-typy-danych` | przyciski kroków, wyjaśnienia |
+| Eksploracja | `statystyka/03-rozklady-prawdopodobienstwa` | suwaki parametrów, dynamiczny wykres |
+| Symulacja | `analiza-ryzyka/01-jezyk-ryzyka` | stabilizacja częstości zdarzenia |
+| Case study | `statystyka/11-case-studies` | kompletna analiza od danych do wniosku |

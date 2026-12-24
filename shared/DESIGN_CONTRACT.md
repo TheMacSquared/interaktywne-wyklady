@@ -277,9 +277,7 @@ decyduje wykonalność obliczeń:
 - losowe próby można wygenerować w R z ustalonym ziarnem i przekazać tak samo
   albo losować w JS (wtedy porównujemy momenty, nie sekwencje).
 
-Konfiguracja w `data-config` nie wymaga sesji serwera; kanał `onMessage()`
-wymaga. Statyczne obrazy (PNG) i sceny SVG sterowane w JS już działają bez
-serwera i nie są kandydatami do portu z tego powodu.
+Dane początkowe widgetu zapisz w `data-config`. Po zmianie ustawień przez studenta wynik aktualizuje JavaScript.
 
 Migracja na ECharts (decyzja 2026-11-05): statystyka przechodzi z Chart.js
 na ECharts 6.1.0 (`https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js`,
@@ -378,9 +376,6 @@ jest dostępne jako `window.lcCharts`:
   Biblioteka niszczy wykresy i anuluje animacje po usunięciu kontenera.
 - `tween(root, from, to, step, done)` animuje zmianę wartości; nowa animacja
   zastępuje poprzednią. `cancelTween(root)` przerywa ją np. po złapaniu uchwytu.
-- `onMessage(name, callback)` rejestruje kanał sesji Shiny. Ostatnie dane
-  przechowuje skrypt widgetu i odtwarza je w `onReady()`, niezależnie od tego,
-  czy wiadomość dotarła przed wstawieniem kontenera, czy po nim.
 - `token`, `alpha`, `palette`, `ecAxis`, `fmt`, `fmtSigned`, `round` i
   `normalCdf` zawierają wspólne kolory, style osi, formatowanie liczb oraz
   dotychczasowe przybliżenie dystrybuanty normalnej. Specyficzne opcje osi

@@ -226,7 +226,7 @@ i `zoom_plot_server()`, mimo że ich wykresy nie są widoczne w samym statycznym
 7. Nie dopisywać instrukcji obsługi do każdej narracji. Zwięzły istniejący
    podpis, focus i podpowiedź dostępności zwykle wystarczą.
 
-Powiększenie R i obrazów jest w [shared.R](R/shared.R) oraz
-[shared_toc.js](R/shared_toc.js). Wzorzec wdrożony w 03 / 4.3 jest w
+Powiększenie R i obrazów jest w [shared.R](../shared/shared.R) oraz
+[shared_toc.js](../shared/shared_toc.js). Wzorzec wdrożony w 03 / 4.3 jest w
 [area_chart.js](03-rozklady-prawdopodobienstwa/modules/area_chart.js);
-wspólne mechanizmy w [lc_charts.js](R/lc_charts.js).
+wspólne mechanizmy w [lc_charts.js](../shared/lc_charts.js).

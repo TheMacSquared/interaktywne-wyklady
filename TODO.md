@@ -23,60 +23,23 @@ Oznaczenie **Decyzja:** to pytanie do prowadzącego z wariantami do wyboru.
 
 Kolejność najbliższych prac (szczegóły w „Migracja widgetów do v2”):
 
-1. [ ] Przegląd wykład po wykładzie: widgety (układy kolumn, odczyty, podpisy,
-   tabele) i bloki tekstu (notki, pułapki, podsumowania, statusy).
-   Widgety: statystyka 00–01, 03–10 i analiza ryzyka gotowe (audyt 3 października
-   2026: 510 paneli, 0 przelewów, 0 błędów). Zostały statystyka 2 (niski
-   priorytet) i bloki tekstu — lista w „Migracja widgetów do v2”. Świadome
-   wyjątki w statystyce: quizy z długimi etykietami na radio (02, 04 Ryc. 3.4),
-   wykres z kliknięciem na `zoom_plot_ui` (06 ćwiczenie z prostą), drzewo
-   decyzyjne 04 z własnym przyciskiem pełnego ekranu, schemat
-   `type-error.jpg` w 04 rozdz. 3 poza panelem.
+1. [ ] Przejrzeć widgety i bloki tekstu w obu kursach. Sprawdzić układy
+   kolumn, odczyty, podpisy, tabele, notki, pułapki i podsumowania.
+   Wyniki wcześniejszych audytów są w archiwum na końcu pliku.
 
 ---
 
 ## Globalne
 
-### Przejście na strony statyczne (bez serwera R)
+### Strony statyczne
 
-Decyzje (14 listopada 2026): statystyka i analiza ryzyka przechodzą na strony
-statyczne, statystyka 2 zostaje na Shiny; treść nadal w R i `htmltools`,
-uruchamianych tylko przy budowaniu; jeden plik HTML na wykład; wzory składane
-przy budowaniu; całość na gałęzi `statyczny-js`, przełączenie na końcu. Zasada:
-R liczy przy budowaniu, JS liczy tylko to, co zmienia student.
+Oba kursy działają bez serwera R. Kontrola `Rscript scripts/check_static_ready.R --strict`
+obejmuje 22 wykłady (statystyka 00–11 i analiza ryzyka 01–10).
+Opis budowania i testów jest w [README](README.md).
 
-Stan: `Rscript scripts/check_static_ready.R` (licznik na wykład). 15 listopada
-2026: gotowe 21 z 21 wykładów (analiza ryzyka 01–10, statystyka 00–10, zbudowane i sprawdzone
-przez `scripts/build_static.R` i `scripts/check_static_page.R`; panele zgodne
-z wersją Shiny co do liczby wykresów, kontrolek i tekstu). Oba kursy działają bez
-serwera; zostały porządki fazy 8 (usunięcie kodu serwera, przełączenie). Wykresy analizy
-ryzyka rysuje silnik `lcSF` przez `risk_sf_panel()` (dane ze stałym ziarnem
-z R w `config`, funkcje kursu w `analiza-ryzyka/R/risk_figures.js`); wzorzec: 06. Quiz analizy ryzyka
-(wszystkie 10 wykładów) ocenia już przeglądarka; głosowanie „Najpierw zdecyduj”
-w 03–05 także (`risk_vote_panel(feedback = )`). Treść wybieraną kontrolką
-(dawniej `uiOutput()` + `renderUI()` po `input$…`) zastępuje `lc_variants()`,
-komentarz do wyboru `lc_choice_feedback()`, treść odsłanianą przyciskiem
-`lc_reveal()`, opis kroku z serwera `lc_step_widget(texts = )`, a quiz
-losujący pytania z puli `lc_tile_quiz()` (`shared/lc_quiz.js`). Warianty mogą
-też zależeć od kliknięcia (`lc_variants(pick = TRUE)`), przycisku tam i z powrotem
-(`lc_toggle_button()` + `lc_toggle_content()`) albo kroku (`lc_step_views()`);
-`conditionalPanel()` działa na stronie statycznej dla warunków z `input.…`.
-
-- [x] Faza 0: licznik zależności od serwera (`scripts/check_static_ready.R`).
-- [x] Faza 1: tryb statyczny `lecture_page()`, `scripts/build_static.R`,
-  `scripts/check_static_page.R`; pilot: analiza ryzyka 02.
-- [x] Faza 2 (15 listopada 2026): wykłady bez wykresów R — analiza ryzyka 01–05
-  i statystyka 00–04 — nie mają logiki serwera. Strona statyczna wstawia treść
-  rozdziałów po wczytaniu skryptów (jak renderUI w Shiny).
-- [ ] Faza 2, reszta: kontrolki bez Shiny (segment, lista, kroki `lc_step_nav`,
-  `lc_chips`, `lc_drop_match`, `conditionalPanel`), głosowanie w pozostałych
-  wykładach (06–10: dopisać `feedback` do `risk_vote_panel()`) i ćwiczenia
-  w przeglądarce — przy wykładach z wykresami R (fazy 4–7).
-- [ ] Opisy kroków scen w pozostałych wykładach statystyki: `scene_texts()`
-  (serwer) → `lc_step_widget(texts = )`, tak jak w 00–04
-  (`scripts/migracja/move_scene_texts.py`). Zostało 11 wywołań: 05 (4), 06 (4),
-  07 (2), 08 (1). Ćwiczenia w wariantach kierunków przenosi
-  `scripts/migracja/port_exercises.py` (`lc_static_fill()`).
+- [ ] Sprawdzić informację zwrotną w `risk_vote_panel()` w analizie ryzyka 06–10.
+- [ ] Sprawdzić pokrycie testami obliczeń JS dla diagnostyki regresji,
+  regresji wielomianowej i testów rangowych w statystyce 07 i 11.
 - [ ] Wzory liczone w przeglądarce są składane w HTML (`.lc-hmath`, `.lc-hfrac`),
   bo strona statyczna nie ładuje MathJax; dziś tylko statystyka 01, Ryc. 3.5.
   Krój i wielkość różnią się od wzorów składanych przy budowaniu: do oceny na ekranie.
@@ -84,23 +47,6 @@ też zależeć od kliknięcia (`lc_variants(pick = TRUE)`), przycisku tam i z po
   losowanie lcDist…”, asercja „SD średnich”) zawodzi mniej więcej raz na sześć
   uruchomień (zaobserwowane 14 listopada 2026, kod 03 bez zmian): ustawić ziarno
   albo poszerzyć tolerancję.
-- [ ] Faza 3: `shared/lc_stats.js` — testy liczone w przeglądarce, wzorcem są
-  wyniki R (`statystyka/tests/js/lc_stats.test.js`, wzorce generuje
-  `statystyka/tests/js/fixtures/make_lc_stats.R`). Jest: Shapiro–Wilk, Levene,
-  Bartlett, test t Studenta i Welcha, χ² i Fisher dla tabeli 2×2, rozkład F,
-  kwantyle, wykres Q-Q, regresja liniowa (`lm()`: współczynniki, błędy, p,
-  95% CI, R², AIC), ANOVA jednoczynnikowa, rozkład studentyzowanego rozstępu
-  (`ptukey`, `qtukey`) i porównania Gamesa-Howella. Testy wykładu 05 (t jednej
-  próby i par, dwumianowy, proporcji, korelacji, χ² i Fishera dla tabel r × c)
-  są w `05-…/modules/figures.js` z własnymi wzorcami R (`tests/js/stat05.test.js`).
-  Brakuje (dla 07–08): diagnostyka regresji, regresja wielomianowa, testy rangowe.
-- [x] Faza 4 (15 listopada 2026): analiza ryzyka 06–10 (26 wykresów R). Gotowe: 06 (6 wykresów), 07 (8 wykresów; ryciny główne mają przedrostek `c7m_`, bo prototypy zajęły nazwy `c7_gamma` i `c7_weibull` — `lcSF.register` zgłasza teraz powtórzoną nazwę w konsoli), 08 (5 wykresów; schemat
-  blokowy to trzy rysunki SVG z R przełączane listą — bez lupy, którą miał wykres),
-  09 (2 wykresy; drzewo to rysunek SVG z R z liczbami wpisywanymi przez JS, panele
-  z samymi odczytami to ryciny bez wykresu: `lc_sf_figure(chartless = TRUE)` /
-  atrybut `data-lc-nochart`),
-  10 (4 wykresy; wszystkie panele liczą na jednym kontrakcie misji w JS i czytają
-  ustawienia z kart w innych rozdziałach — zdarzenie `lc:sf-redraw` odświeża ryciny).
 - [ ] Test `analiza-ryzyka/tests/testthat/test-mission-analysis.R` „porównanie
   zmiennego p…” odwołuje się do widżetu wykładu 05 (`d5_variation`,
   `failure_data()`), którego nie było już przed migracją: usunąć albo przepisać.
@@ -110,119 +56,27 @@ też zależeć od kliknięcia (`lc_variants(pick = TRUE)`), przycisku tam i z po
   i `lcRisk.fmtP()` (analiza ryzyka 06–10) robią to jak R; własne formatowanie
   w skryptach wykładów 03–05 analizy ryzyka i w statystyce nie było pod tym
   kątem sprawdzane.
-- [x] Faza 5 (15 listopada 2026): statystyka 05–06 (29 wykresów R; Shapiro, Levene). Gotowe: 06
-  05 (23 wykresy): testy „krok po kroku” (t jednej próby, dwumianowy, korelacji,
-  χ², t dwóch grup) na wspólnym szkielecie w `05-…/modules/figures.js`
-  (rozkład statystyki testowej, werdykt, role kroków), ANOVA z porównaniami
-  Gamesa-Howella, rozdział o sile efektu jako warianty z R (`lc_sf_spec(key = )`),
-  rozwiązania ćwiczeń składane przy budowaniu. Jedna świadoma różnica wobec
-  wersji Shiny: w tabeli Ryc. 10.1 statystyka t ma dwa miejsca po kropce
-  (dawniej kolumna zaokrąglała ją do całości: 1.5 pokazywała jako „2”).
-  (6 wykresów; dane losowane na jednej rycinie testują panele obok — wspólny
-  magazyn w `modules/figures.js` i zdarzenie `lc:sf-redraw`; stan przed
-  losowaniem i warianty wyniku w elementach `[data-when]`).
-- [x] Faza 6: statystyka 07–08 (66 wykresów R). Gotowe: 07 (15 listopada 2026;
-  `modules/figures.R` + `modules/figures.js`, test `tests/js/stat07.test.js` ze
-  wzorcami z R w `fixtures/make_stat07.R`). Ryciny na stałych danych (CASchools,
-  pingwiny, Anscombe, scenariusze ze stałym ziarnem) opisuje R jako warianty
-  `lc_sf_spec()`; kroki z R obsługuje rycina `s07_steps`. Przeglądarka liczy
-  losowanie, MNK, wielomian ortogonalny jak `poly()` (rekurencja trójczłonowa),
-  regresję logistyczną IRLS jak `glm(binomial)` z przedziałami profilowymi jak
-  `confint()` (zgodność z R do ~1e-3, bo R interpoluje profil splajnem) oraz
-  ćwiczenie z klikaniem w wykres (ECharts `convertFromPixel`). Ryc. 3.1 (128
-  modeli): tabele i miary z R jako liczby, tabelę jak `lc_table_split()` i panele
-  składa JS. Nowe w rdzeniu: `lc_plots(triple = TRUE)` / `lc_sf_figure(triple = TRUE)`,
-  opis `xInterval` / `yInterval`, nazwa osi X zawijana także w wąskich wykresach.
-  Świadome odstępstwa: Ryc. 4.2 ma na osi X numery modeli z legendą zamiast
-  obróconych nazw; ryciny 3.1 (panele) i 4.2 mają własne, krótkie style siatki
-  w `figures.R`. Gotowe: 08 (15 listopada 2026; wszystkie zbiory stałe, więc 34
-  wykresy ggplot przeniósł konwerter `shared/lc_sf_ggplot.R`: `sf_ggplot()` czyta
-  `ggplot_build()` i składa opis ryciny `lc_spec`, `lc_sf_ggplot()` robi z wykresu
-  albo listy wariantów rycinę; test `tests/testthat/test-sf-ggplot.R`). Treści
-  wybierane kontrolką: `lc_variants()`, odsłaniane przyciskiem: `lc_reveal()`;
-  w przeglądarce tylko suwak liczby obserwacji (Ryc. 3.2: te same losowania co
-  `set.seed(42)` w R), lista kontrolna, quiz kafelkowy i ćwiczenie z 5 pytaniami.
-  Identyfikatory nagłówków sekcji dostały przedrostek rozdziału (`ch3-sec-02`).
-  Przy okazji: `lcSF.binsGgplot` (i kopia w 01) liczy przedziały jak ggplot2 4.x
-  (pierwszy przedział wyśrodkowany na minimum; dawniej reguła ggplot ≤ 3.4) —
-  histogramy w 01, 03, 05 i 08 zgadzają się teraz z wersją Shiny; nowa opcja
-  opisu `yBig`, odstęp nazwy osi Y liczony z długości podpisów. Do rozważenia:
-  strona 08 ma 8.8 MB, z czego ok. 3.4 MB to pełne tabele stronicowane w HTML
-  (Wage 3000 wierszy, Tarantino 1894, CASchools 420); dane jako JSON
-  i stronicowanie w JS zmniejszyłyby ją o około 3 MB.
-- [x] Faza 7 (15 listopada 2026): statystyka 09–10 (20 wykresów R; modele na stałych zbiorach
-  liczone przy budowaniu). Gotowe: 10 (5 wykresów; treści stałe przeniesione
-  z serwera do dokumentu narzędziem `scripts/migracja/inline_static_outputs.py`,
-  model własny liczy `lcStats.lm()` z kolumn danych w `config`, podgląd danych
-  to cała tabela w dokumencie sortowana i okienkowana w przeglądarce);
-  09 (15 wykresów; bez własnego JS — każdy wariant kontrolki liczy R, a rysuje
-  ogólna rycina „opis z R”: `lc_sf_spec()` i funkcje `sf_*()` w
-  `shared/lc_stat_figures.R`; model wieloraki to 32 warianty, po jednym na
-  podzbiór predyktorów; przycisk „Dopasuj” zniknął, bo model zmienia się od razu).
 - [ ] Drugi test losowy bez ziarna: `statystyka/tests/js/stops34.test.js` zawiódł raz
   na pięć uruchomień (15 listopada 2026), bez związku ze zmienianym kodem.
-- [x] Ramki wzorów (`.lc-formula-box`) na stronach statycznych były wyrównane do lewej
-  i mniejsze niż pod Shiny: reguła w `shared_styles.css` nie znała klasy `MathJax_SVG`
-  wzorów złożonych przy budowaniu (poprawione 15 listopada 2026; dotyczyło wszystkich
-  zbudowanych wykładów, więc strony trzeba zbudować ponownie).
 - [ ] `scripts/check_static_page.R` nie zauważa ryciny, która przy każdym
   rysowaniu rzuca wyjątek (silnik łapie go i ponawia, strona się zawiesza):
   wykrywa to `scripts/migracja/gdzie_wisi.R`. Dodać taki test do kontroli strony.
-- [x] Faza 8: usunąć `app.R` i kod serwera, statyczny spis wykładów zamiast
-  huba, wycofać `przedmioty/*/skrypt/build`, zaktualizować `AGENTS.md`,
-  kontrakt i testy. Zrobione (15 listopada 2026, wariant „zostaw `app.R`, usuń
-  serwer”): `app.R` opisuje treść (`ui`), bez `server` i `shinyApp()`; puste
-  funkcje `*_server` usunięte z modułów (`scripts/migracja/usun_serwer.R`);
-  z rdzenia zniknęły `lecture_server()`, `lc_step_server()`, `lc_update_step()`,
-  `zoom_plot_ui()`/`zoom_plot_server()`, `lc_plot()`, `lc_plot_fullscreen()`
-  i tryb Shiny w `lecture_page()` (zawsze strona statyczna); `lc_step_widget()`
-  przyjmuje tylko `body`. Drzewo decyzyjne w statystyce 05 (visNetwork) było
-  wypełniane przez serwer i na stronie statycznej było puste — widget jest teraz
-  wstawiony do dokumentu. Testy `testServer()` zastąpione sprawdzeniem dokumentu,
-  test nieistniejącego widgetu „zmienne p” (05 analizy ryzyka) usunięty;
-  AGENTS.md, kontrakty i opis rdzenia zaktualizowane. Zostało: kod huba
-  (`hub/`, linki `LC_HUB_URL` w `lecture_layout.R`, `.LC_HUB_TABS_JS`) — hub
-  obsługuje też statystykę 2; uruchamianie z huba wykładów statystyki i analizy
-  ryzyka już nie działa, bo ich `app.R` nie ma serwera). Dokończone tego samego
-  dnia: `lc_table()` bez stronicowania przez serwer (`page_input`), `lc_crosstab()`
-  bez klikalnych komórek (`input_id`), skrypty JS rdzenia bez gałęzi Shiny
-  (`lc_widgets.js`, `shared_toc.js`, `lc_charts.js` bez `onMessage()`,
-  `lc_dragdrop.js`, `lc_stat_figures.js`). Przy okazji naprawione: scena
-  autobusu w statystyce 01 słuchała `shiny:inputchanged` i bez serwera nie
-  reagowała na suwak zapasu; `check_static_ready.R` liczy teraz też zdarzenia
-  `shiny:…` i `Shiny.unbindAll` w skryptach wykładów. `przedmioty/*/skrypt/build`
-  (repo dydaktyka): dawny zrzut przez Shiny usunięty, `build_offline.R` składa
-  paczkę ze stron `build_static.R` (spis bez odnośnika do innych kursów, ZIP,
-  `zrodla.json` z commitem repo wykładów); README obu przedmiotów przepisane.
-  Potem (15 listopada 2026) z gałęzi usunięte wszystko, co było Shiny: kurs
-  `statystyka-2/`, hub (`hub/`, `scripts/hub`, `Wyklady.command`, `Wyklady.bat`,
-  linki `LC_HUB_URL` w `lecture_layout.R` — logo prowadzi teraz do spisu kursu
-  `index.html`), menu `analiza-ryzyka/scripts/wyklad`, audyt
-  `statystyka/scripts/audit_panels.R`, prototyp `statystyka/prototypy/chart-dostepnosc`
-  i aplikacje źródłowe `statystyka/materialy-zrodlowe/regresja-2025`. Ostatnią
-  wersję z Shiny oznacza tag `shiny-final` (`main` sprzed scalenia).
-- [x] Strona statyczna: spis wykładów (`Rscript scripts/build_index.R` → `dist/index.html`
-  i `dist/<kurs>/index.html`); wykłady jeszcze niezbudowane są na liście bez odnośnika.
-  Zakładki górnego paska prowadzą tylko do wykładów już zbudowanych w `dist/<kurs>/`.
 - [ ] Kroje na stronie statycznej są wbudowane w każdy plik (decyzja
   14 listopada 2026): dwanaście plików TTF z `shared/fonts/`, wagi 400–700 jak
   w Google Fonts, ok. 3 MB na wykład. Do rozważenia: format WOFF2 (mniejszy).
 
 ### Wspólny rdzeń `shared/`
 
-Stan (14 listopada 2026, gałąź `statyczny-js`): statystyka i analiza ryzyka
-ładują layout, paletę, style i biblioteki JS z `shared/`; w `<kurs>/R/` zostały
-`course.R`, pliki przedmiotowe i (analiza ryzyka) `course_styles.css`. Opis:
-`shared/README.md`. Statystyka 2 ma nadal własny snapshot.
+Oba kursy korzystają z [jednego rdzenia](shared/README.md).
 
 - [ ] **Decyzja:** odstępstwa analizy ryzyka w `analiza-ryzyka/R/course_styles.css`
   (sekcja „Odstępstwa od rdzenia”): wciśnięty segment w kolorze akcentu, dwa
   wykresy obok siebie od 640 px (rdzeń 760 px), szersze pola `lc_drop_match`
   (rdzeń: kolumny 120 px). Każde: zostawić, przyjąć zachowanie rdzenia albo
   przenieść do rdzenia dla obu kursów.
-- [ ] **Decyzja:** przełączniki `.LC_COURSE` (`chapter_mode`, `plot_scaling`)
-  zachowują dawne zachowanie każdego kursu. Znikają razem z serwerem Shiny;
-  do tego czasu można je ujednolicić albo zostawić.
+- [ ] **Decyzja:** czy ujednolicić rozmiar tekstu wykresów w obu kursach?
+  `plot_scaling` nadal wpływa na `theme_upwr()`. Pole `chapter_mode`
+  zachowano dla zgodności i nie wpływa na strony statyczne.
 - [ ] Uzgodnić `analiza-ryzyka/R/DESIGN_CONTRACT.md` z `shared/DESIGN_CONTRACT.md`:
   zostawić w kursie tylko reguły własne (`risk_*`, nagłówki rozdziałów).
 - [ ] Testy rdzenia (`test-widgets-v2.R`, `test-panel-layout.R`) są w dwóch
@@ -232,53 +86,9 @@ Stan (14 listopada 2026, gałąź `statyczny-js`): statystyka i analiza ryzyka
 
 ### Migracja widgetów do v2
 
-Stan:
-
-- Komponenty v2 (widgety, tabele, bloki tekstu) są we wspólnym `shared/`
-  (`lecture_layout.R`, `shared_styles.css`, `lc_widgets.js`); statystyka 2 ma
-  własną kopię w `statystyka-2/R/`. Zasady: `shared/DESIGN_CONTRACT.md`.
-- Audyt z 3 października 2026 (`statystyka/scripts/audit_panels.R`,
-  24 aplikacje, 1440 i 390 px, stan po wejściu do rozdziału, bez interakcji):
-  510 paneli, 405 bez starych elementów, 0 wylewa się na telefonie,
-  0 błędów Shiny.
-- Statystyka 00–09 i analiza ryzyka 01–10 są przeniesione (skrypty
-  `statystyka/scripts/migrate_v2_*.R` plus ręczne poprawki). Zostały
-  pojedyncze wyjątki wypisane niżej. Prawie całe pozostałe stare elementy
-  to statystyka 2.
-
-Panele ze starymi elementami (audyt 3 października 2026; paneli / gotowe /
-układ kolumn / pudełka statystyk / wykres o stałej wysokości / `lc_feedback`):
-
-| Wykład | Pan. | Got. | Kol. | Stat. | Wykr. | Feedb. |
-|---|---|---|---|---|---|---|
-| statystyka-2 01-symulacje-statystyczne | 23 | 7 | 16 | 0 | 16 | 0 |
-| statystyka-2 02-metody-bayesowskie | 13 | 3 | 10 | 0 | 10 | 10 |
-| statystyka-2 03-kierunkowe | 14 | 0 | 14 | 11 | 14 | 3 |
-| statystyka-2 04-szeregi-czasowe | 41 | 4 | 37 | 4 | 35 | 21 |
-
-W statystyce i analizie ryzyka nie ma już wykresu z kliknięciem na `zoom_plot_ui`
-(ćwiczenie z prostą w statystyce 07 liczy przeglądarka).
-
-Zostało:
-
-- [ ] Statystyka 2 (niski priorytet): przegląd wykład po wykładzie tym samym
-  wzorcem co statystyka — skrypty `migrate_v2_columns.R`,
-  `migrate_v2_readouts.R` (report → apply → apply2), potem tabele i ręczne
-  układy. W kodzie: `fluidRow` 112, `lc_stat_box` 76, `lc_feedback` 171,
-  wykresy `zoom_plot_ui` o stałej wysokości 99, stare tabele 16.
-- [ ] Radio w panelach: statystyka i analiza ryzyka zrobione (karty
-  `lc-choices`, lista rozwijana w 02 Ryc. 2.1). Została statystyka 2 (1).
-  Serie akcji („1× / 10× / 100×”) w statystyce i analizie ryzyka →
-  `lc_action_group()` (4 października 2026).
-- [ ] Wykresy bez tytułów (decyzja: żadnych tytułów). Statystyka i analiza
-  ryzyka 02 zrobione 4 października 2026 (liczby → `lc_readout()`, objaśnienia
-  → `lc_caption()`). Analiza ryzyka 01 Ćw. 2 przebudowane według prototypu B
-  (prototypy usunięte). Została statystyka 2: `01-symulacje-statystyczne/modules/helpers.R` (6),
-  `02-metody-bayesowskie/modules/helpers.R` (2),
-  `04-szeregi-czasowe/modules/` `ch11_ets.R`, `ch5_acf.R`, `ch8_ar.R`,
-  `ch9_ma_arma.R` (po 2).
-- [ ] Usunąć `lc_table_region()` i klasy `lc-table*`, gdy statystyka 2 nie
-  będzie już używać starych tabel.
+- [ ] Sprawdzić użycie `lc_table_region()` i klas `lc-table*` w obu kursach
+  przed ewentualnym usunięciem.
+- [ ] Sprawdzić odstępy przed interpunkcją w analizie ryzyka.
 - [ ] Legendy ggplot wychodzące poza wykres na telefonie (np. statystyka 01
   Ryc. 2.5) — audyt ich nie wykrywa, sprawdzać na zrzutach.
 - [ ] Analiza ryzyka 08 „Krok po kroku” (redukcja układu C + A/B): do pełnej
@@ -286,19 +96,9 @@ Zostało:
   na kropkach (`lc_step_nav()`); przy przebudowie rozważyć
   `lc_step_widget(body = …)` albo schemat redukcji jako wykres.
 
-Bloki tekstu: statystyka zrobiona 4 października 2026 (`inline_callout` →
-`lc_note`/`lc_warn`, wstępy „Przykład:” → `lc_note`, numeracja → `lc_h3(num =)`,
-martwy CSS po marginesie i starych calloutach usunięty we wszystkich kursach).
-Zostało w statystyce 2:
-
-- [ ] `inline_callout()` / `margin_*()` → `lc_note()` (11), pogrubiony wstęp
-  (1), spacje przed interpunkcją po `tags$strong()` / `tags$em()` (11),
-  emoji (4 linie). Analiza ryzyka: spacje przed interpunkcją (5).
-
 Zasady migracji:
 
-- Zmiany wspólnych komponentów wprowadzać równolegle we wszystkich
-  snapshotach kursów, zachowując różnice kursowe.
+- Zmiany wspólnych komponentów wprowadzać raz w `shared/`.
 - Reagować na szerokość kontenera, nie tylko viewportu.
 - Nie usuwać informacji ani nie zmniejszać tekstu, żeby zmieścić widget.
 - Przewijanie ograniczać do tabeli i traktować jako zabezpieczenie.
@@ -410,22 +210,6 @@ Decyzja: wszędzie kropka dziesiętna i zwykły minus `-`, jak w R i jamovi.
 Helpery v2 (`lc_fmt()`, `lc_num()`, `lc_pval()`, `shared/lc_widgets.js`) już
 to stosują.
 
-- [x] Przestawić stare formatery na kropkę: `format_p_value()` / `format_p()` /
-  `ui_p_value()` we wspólnym `shared/shared.R`, `risk_format_probability()` i
-  lokalne formatery analizy ryzyka.
-- [ ] Przejrzeć teksty wykładów we wszystkich kursach i zamienić przecinek
-  dziesiętny na kropkę (np. „p = 0,10” w analizie ryzyka 05 obok widgetu
-  pokazującego 0.1). Zmieniać osobnymi commitami per wykład. Zrobione:
-  statystyka 01, 03–10 i słownik statystyki (także minus przed liczbą).
-  Analiza ryzyka 01–10 zrobiona (z odczytami, 3 października 2026; zbiory
-  {1,2} zostają z przecinkiem, N(82, 3) ze spacją).
-  Zostało: statystyka 2.
-- [ ] Typograficzny minus `−` w liczbach → `-` i etykiety ggplot bez
-  `decimal.mark = ","`: statystyka i analiza ryzyka sprawdzone 4 października
-  2026 (liczby ujemne już ze zwykłym minusem; `−` jako znak działania
-  w wyrażeniach typu „Q3 − Q1” zostaje). Zostało: statystyka 2 (m.in.
-  `03-kierunkowe/modules/helpers.R` z `decimal.mark = ","`, „θ₁ = −0.9”,
-  „[−1, 1]”).
 
 ---
 
@@ -462,46 +246,6 @@ to stosują.
   wprowadzenie kluczowego terminu w rozdziale, nie każde wystąpienie. Nowe
   hasła dopisywać do `statystyka/R/glossary.R`. Wzorzec:
   `04-przedzialy-ufnosci/modules/ch1_estymacja.R`.
-
-### 01 — typy danych
-
-
-### 02 — rozkłady prawdopodobieństwa
-
-
-### 06 — regresja
-
-
-### 08 — case studies
-
-- [x] Rozbudowa poza CASchools: rozdz. 02 pingwiny (ANOVA Welcha,
-  Games-Howell, płeć), rozdz. 03 Titanic (χ², zakłócanie płcią, regresja
-  logistyczna); pytania `lc-choices` we wszystkich trzech (4 października
-  2026). Case czasowy pominięty: szeregi czasowe są dopiero w statystyce 2.
-
----
-
-## Statystyka 2
-
-Robocze rozdziały „na kiedyś” — nie są teraz prowadzone. Zmiany wspólnych
-komponentów trafiają tu automatycznie; treść odkładamy do wznowienia kursu.
-Rekomendacje (do przyjęcia przy wznowieniu, bez dalszych decyzji teraz):
-
-- Ryc. 3.2 (stabilność CI, `01-symulacje-statystyczne/modules/ch3_bootstrap_jednopr.R`)
-  zawsze używa próby z widgetu Ryc. 3.1 — zostawić: jedna próba w rozdziale
-  jest spójniejsza niż osobne losowanie.
-- Tytuły z wynikami (lista w sekcji migracji) i tytuły w `plot_bootstrap_step()` /
-  `plot_bootstrap_distribution()` (`01-symulacje-statystyczne/modules/helpers.R`,
-  używane przez `ch1_idea.R`) oraz Ryc. 8.1 i 8.3 w `04-szeregi-czasowe/modules/ch8_ar.R`
-  — przy migracji rozdziału przenieść liczby do opisu kroku albo odczytów,
-  tytuły usunąć.
-- Wykresy bootstrapu (rozdziały 1–2) na `plotOutput(height = "auto")` bez
-  powiększenia — zostawić, dopóki kurs jest odłożony; przy wznowieniu dodać do
-  `zoom_plot` obsługę wysokości liczonej w serwerze.
-- Migracja etapu 3 (układy kolumn: 81 z 91 paneli, ok. 170 wywołań
-  `lc_feedback()` → `lc_note()` / `lc_warn()` / `lc_status()` / `lc_caption()`,
-  rozwiązania → `lc_more()`) — dopiero przy wznowieniu kursu. Po niej można
-  usunąć `lc_feedback()` i klasy `.lc-feedback*` ze wspólnego `R/`.
 
 ---
 
@@ -569,3 +313,268 @@ kotwice sekcji to `blok-rozdział-sekcja` (`R/risk_block.R`, l. 420).
     samych zaokrąglonych parametrów co wykład.
   - Rozważony i odrzucony głębszy wariant (D z przeoczeń w `bananpol_alarmy`,
     S = 1 − R linii z `bananpol_system`): miesza jednostki zmiana/półrocze.
+
+## Archiwum
+
+Poniższe zapisy zachowują dawną numerację i stan prac z daty przeglądu.
+Otwarte wówczas punkty nie stanowią bieżącej listy zadań.
+Kurs „Statystyka 2” jest dostępny w wersji oznaczonej tagiem `shiny-final`.
+
+### Przejście na strony statyczne (bez serwera R)
+
+Decyzje (14 listopada 2026): statystyka i analiza ryzyka przechodzą na strony
+statyczne, statystyka 2 zostaje na Shiny; treść nadal w R i `htmltools`,
+uruchamianych tylko przy budowaniu; jeden plik HTML na wykład; wzory składane
+przy budowaniu; całość na gałęzi `statyczny-js`, przełączenie na końcu. Zasada:
+R liczy przy budowaniu, JS liczy tylko to, co zmienia student.
+
+Stan: `Rscript scripts/check_static_ready.R` (licznik na wykład). 15 listopada
+2026: gotowe 21 z 21 wykładów (analiza ryzyka 01–10, statystyka 00–10, zbudowane i sprawdzone
+przez `scripts/build_static.R` i `scripts/check_static_page.R`; panele zgodne
+z wersją Shiny co do liczby wykresów, kontrolek i tekstu). Oba kursy działają bez
+serwera; zostały porządki fazy 8 (usunięcie kodu serwera, przełączenie). Wykresy analizy
+ryzyka rysuje silnik `lcSF` przez `risk_sf_panel()` (dane ze stałym ziarnem
+z R w `config`, funkcje kursu w `analiza-ryzyka/R/risk_figures.js`); wzorzec: 06. Quiz analizy ryzyka
+(wszystkie 10 wykładów) ocenia już przeglądarka; głosowanie „Najpierw zdecyduj”
+w 03–05 także (`risk_vote_panel(feedback = )`). Treść wybieraną kontrolką
+(dawniej `uiOutput()` + `renderUI()` po `input$…`) zastępuje `lc_variants()`,
+komentarz do wyboru `lc_choice_feedback()`, treść odsłanianą przyciskiem
+`lc_reveal()`, opis kroku z serwera `lc_step_widget(texts = )`, a quiz
+losujący pytania z puli `lc_tile_quiz()` (`shared/lc_quiz.js`). Warianty mogą
+też zależeć od kliknięcia (`lc_variants(pick = TRUE)`), przycisku tam i z powrotem
+(`lc_toggle_button()` + `lc_toggle_content()`) albo kroku (`lc_step_views()`);
+`conditionalPanel()` działa na stronie statycznej dla warunków z `input.…`.
+
+- [x] Faza 0: licznik zależności od serwera (`scripts/check_static_ready.R`).
+- [x] Faza 1: tryb statyczny `lecture_page()`, `scripts/build_static.R`,
+  `scripts/check_static_page.R`; pilot: analiza ryzyka 02.
+- [x] Faza 2 (15 listopada 2026): wykłady bez wykresów R — analiza ryzyka 01–05
+  i statystyka 00–04 — nie mają logiki serwera. Strona statyczna wstawia treść
+  rozdziałów po wczytaniu skryptów (jak renderUI w Shiny).
+- Faza 2, reszta: kontrolki bez Shiny (segment, lista, kroki `lc_step_nav`,
+  `lc_chips`, `lc_drop_match`, `conditionalPanel`), głosowanie w pozostałych
+  wykładach (06–10: dopisać `feedback` do `risk_vote_panel()`) i ćwiczenia
+  w przeglądarce — przy wykładach z wykresami R (fazy 4–7).
+- Opisy kroków scen w pozostałych wykładach statystyki: `scene_texts()`
+  (serwer) → `lc_step_widget(texts = )`, tak jak w 00–04
+  (`scripts/migracja/move_scene_texts.py`). Zostało 11 wywołań: 05 (4), 06 (4),
+  07 (2), 08 (1). Ćwiczenia w wariantach kierunków przenosi
+  `scripts/migracja/port_exercises.py` (`lc_static_fill()`).
+- Faza 3: `shared/lc_stats.js` — testy liczone w przeglądarce, wzorcem są
+  wyniki R (`statystyka/tests/js/lc_stats.test.js`, wzorce generuje
+  `statystyka/tests/js/fixtures/make_lc_stats.R`). Jest: Shapiro–Wilk, Levene,
+  Bartlett, test t Studenta i Welcha, χ² i Fisher dla tabeli 2×2, rozkład F,
+  kwantyle, wykres Q-Q, regresja liniowa (`lm()`: współczynniki, błędy, p,
+  95% CI, R², AIC), ANOVA jednoczynnikowa, rozkład studentyzowanego rozstępu
+  (`ptukey`, `qtukey`) i porównania Gamesa-Howella. Testy wykładu 05 (t jednej
+  próby i par, dwumianowy, proporcji, korelacji, χ² i Fishera dla tabel r × c)
+  są w `05-…/modules/figures.js` z własnymi wzorcami R (`tests/js/stat05.test.js`).
+  Brakuje (dla 07–08): diagnostyka regresji, regresja wielomianowa, testy rangowe.
+- [x] Faza 4 (15 listopada 2026): analiza ryzyka 06–10 (26 wykresów R). Gotowe: 06 (6 wykresów), 07 (8 wykresów; ryciny główne mają przedrostek `c7m_`, bo prototypy zajęły nazwy `c7_gamma` i `c7_weibull` — `lcSF.register` zgłasza teraz powtórzoną nazwę w konsoli), 08 (5 wykresów; schemat
+  blokowy to trzy rysunki SVG z R przełączane listą — bez lupy, którą miał wykres),
+  09 (2 wykresy; drzewo to rysunek SVG z R z liczbami wpisywanymi przez JS, panele
+  z samymi odczytami to ryciny bez wykresu: `lc_sf_figure(chartless = TRUE)` /
+  atrybut `data-lc-nochart`),
+  10 (4 wykresy; wszystkie panele liczą na jednym kontrakcie misji w JS i czytają
+  ustawienia z kart w innych rozdziałach — zdarzenie `lc:sf-redraw` odświeża ryciny).
+- [x] Faza 5 (15 listopada 2026): statystyka 05–06 (29 wykresów R; Shapiro, Levene). Gotowe: 06
+  05 (23 wykresy): testy „krok po kroku” (t jednej próby, dwumianowy, korelacji,
+  χ², t dwóch grup) na wspólnym szkielecie w `05-…/modules/figures.js`
+  (rozkład statystyki testowej, werdykt, role kroków), ANOVA z porównaniami
+  Gamesa-Howella, rozdział o sile efektu jako warianty z R (`lc_sf_spec(key = )`),
+  rozwiązania ćwiczeń składane przy budowaniu. Jedna świadoma różnica wobec
+  wersji Shiny: w tabeli Ryc. 10.1 statystyka t ma dwa miejsca po kropce
+  (dawniej kolumna zaokrąglała ją do całości: 1.5 pokazywała jako „2”).
+  (6 wykresów; dane losowane na jednej rycinie testują panele obok — wspólny
+  magazyn w `modules/figures.js` i zdarzenie `lc:sf-redraw`; stan przed
+  losowaniem i warianty wyniku w elementach `[data-when]`).
+- [x] Faza 6: statystyka 07–08 (66 wykresów R). Gotowe: 07 (15 listopada 2026;
+  `modules/figures.R` + `modules/figures.js`, test `tests/js/stat07.test.js` ze
+  wzorcami z R w `fixtures/make_stat07.R`). Ryciny na stałych danych (CASchools,
+  pingwiny, Anscombe, scenariusze ze stałym ziarnem) opisuje R jako warianty
+  `lc_sf_spec()`; kroki z R obsługuje rycina `s07_steps`. Przeglądarka liczy
+  losowanie, MNK, wielomian ortogonalny jak `poly()` (rekurencja trójczłonowa),
+  regresję logistyczną IRLS jak `glm(binomial)` z przedziałami profilowymi jak
+  `confint()` (zgodność z R do ~1e-3, bo R interpoluje profil splajnem) oraz
+  ćwiczenie z klikaniem w wykres (ECharts `convertFromPixel`). Ryc. 3.1 (128
+  modeli): tabele i miary z R jako liczby, tabelę jak `lc_table_split()` i panele
+  składa JS. Nowe w rdzeniu: `lc_plots(triple = TRUE)` / `lc_sf_figure(triple = TRUE)`,
+  opis `xInterval` / `yInterval`, nazwa osi X zawijana także w wąskich wykresach.
+  Świadome odstępstwa: Ryc. 4.2 ma na osi X numery modeli z legendą zamiast
+  obróconych nazw; ryciny 3.1 (panele) i 4.2 mają własne, krótkie style siatki
+  w `figures.R`. Gotowe: 08 (15 listopada 2026; wszystkie zbiory stałe, więc 34
+  wykresy ggplot przeniósł konwerter `shared/lc_sf_ggplot.R`: `sf_ggplot()` czyta
+  `ggplot_build()` i składa opis ryciny `lc_spec`, `lc_sf_ggplot()` robi z wykresu
+  albo listy wariantów rycinę; test `tests/testthat/test-sf-ggplot.R`). Treści
+  wybierane kontrolką: `lc_variants()`, odsłaniane przyciskiem: `lc_reveal()`;
+  w przeglądarce tylko suwak liczby obserwacji (Ryc. 3.2: te same losowania co
+  `set.seed(42)` w R), lista kontrolna, quiz kafelkowy i ćwiczenie z 5 pytaniami.
+  Identyfikatory nagłówków sekcji dostały przedrostek rozdziału (`ch3-sec-02`).
+  Przy okazji: `lcSF.binsGgplot` (i kopia w 01) liczy przedziały jak ggplot2 4.x
+  (pierwszy przedział wyśrodkowany na minimum; dawniej reguła ggplot ≤ 3.4) —
+  histogramy w 01, 03, 05 i 08 zgadzają się teraz z wersją Shiny; nowa opcja
+  opisu `yBig`, odstęp nazwy osi Y liczony z długości podpisów. Do rozważenia:
+  strona 08 ma 8.8 MB, z czego ok. 3.4 MB to pełne tabele stronicowane w HTML
+  (Wage 3000 wierszy, Tarantino 1894, CASchools 420); dane jako JSON
+  i stronicowanie w JS zmniejszyłyby ją o około 3 MB.
+- [x] Faza 7 (15 listopada 2026): statystyka 09–10 (20 wykresów R; modele na stałych zbiorach
+  liczone przy budowaniu). Gotowe: 10 (5 wykresów; treści stałe przeniesione
+  z serwera do dokumentu narzędziem `scripts/migracja/inline_static_outputs.py`,
+  model własny liczy `lcStats.lm()` z kolumn danych w `config`, podgląd danych
+  to cała tabela w dokumencie sortowana i okienkowana w przeglądarce);
+  09 (15 wykresów; bez własnego JS — każdy wariant kontrolki liczy R, a rysuje
+  ogólna rycina „opis z R”: `lc_sf_spec()` i funkcje `sf_*()` w
+  `shared/lc_stat_figures.R`; model wieloraki to 32 warianty, po jednym na
+  podzbiór predyktorów; przycisk „Dopasuj” zniknął, bo model zmienia się od razu).
+- [x] Ramki wzorów (`.lc-formula-box`) na stronach statycznych były wyrównane do lewej
+  i mniejsze niż pod Shiny: reguła w `shared_styles.css` nie znała klasy `MathJax_SVG`
+  wzorów złożonych przy budowaniu (poprawione 15 listopada 2026; dotyczyło wszystkich
+  zbudowanych wykładów, więc strony trzeba zbudować ponownie).
+- [x] Faza 8: usunąć `app.R` i kod serwera, statyczny spis wykładów zamiast
+  huba, wycofać `przedmioty/*/skrypt/build`, zaktualizować `AGENTS.md`,
+  kontrakt i testy. Zrobione (15 listopada 2026, wariant „zostaw `app.R`, usuń
+  serwer”): `app.R` opisuje treść (`ui`), bez `server` i `shinyApp()`; puste
+  funkcje `*_server` usunięte z modułów (`scripts/migracja/usun_serwer.R`);
+  z rdzenia zniknęły `lecture_server()`, `lc_step_server()`, `lc_update_step()`,
+  `zoom_plot_ui()`/`zoom_plot_server()`, `lc_plot()`, `lc_plot_fullscreen()`
+  i tryb Shiny w `lecture_page()` (zawsze strona statyczna); `lc_step_widget()`
+  przyjmuje tylko `body`. Drzewo decyzyjne w statystyce 05 (visNetwork) było
+  wypełniane przez serwer i na stronie statycznej było puste — widget jest teraz
+  wstawiony do dokumentu. Testy `testServer()` zastąpione sprawdzeniem dokumentu,
+  test nieistniejącego widgetu „zmienne p” (05 analizy ryzyka) usunięty;
+  AGENTS.md, kontrakty i opis rdzenia zaktualizowane. Zostało: kod huba
+  (`hub/`, linki `LC_HUB_URL` w `lecture_layout.R`, `.LC_HUB_TABS_JS`) — hub
+  obsługuje też statystykę 2; uruchamianie z huba wykładów statystyki i analizy
+  ryzyka już nie działa, bo ich `app.R` nie ma serwera). Dokończone tego samego
+  dnia: `lc_table()` bez stronicowania przez serwer (`page_input`), `lc_crosstab()`
+  bez klikalnych komórek (`input_id`), skrypty JS rdzenia bez gałęzi Shiny
+  (`lc_widgets.js`, `shared_toc.js`, `lc_charts.js` bez `onMessage()`,
+  `lc_dragdrop.js`, `lc_stat_figures.js`). Przy okazji naprawione: scena
+  autobusu w statystyce 01 słuchała `shiny:inputchanged` i bez serwera nie
+  reagowała na suwak zapasu; `check_static_ready.R` liczy teraz też zdarzenia
+  `shiny:…` i `Shiny.unbindAll` w skryptach wykładów. `przedmioty/*/skrypt/build`
+  (repo dydaktyka): dawny zrzut przez Shiny usunięty, `build_offline.R` składa
+  paczkę ze stron `build_static.R` (spis bez odnośnika do innych kursów, ZIP,
+  `zrodla.json` z commitem repo wykładów); README obu przedmiotów przepisane.
+  Potem (15 listopada 2026) z gałęzi usunięte wszystko, co było Shiny: kurs
+  `statystyka-2/`, hub (`hub/`, `scripts/hub`, `Wyklady.command`, `Wyklady.bat`,
+  linki `LC_HUB_URL` w `lecture_layout.R` — logo prowadzi teraz do spisu kursu
+  `index.html`), menu `analiza-ryzyka/scripts/wyklad`, audyt
+  `statystyka/scripts/audit_panels.R`, prototyp `statystyka/prototypy/chart-dostepnosc`
+  i aplikacje źródłowe `statystyka/materialy-zrodlowe/regresja-2025`. Ostatnią
+  wersję z Shiny oznacza tag `shiny-final` (`main` sprzed scalenia).
+- [x] Strona statyczna: spis wykładów (`Rscript scripts/build_index.R` → `dist/index.html`
+  i `dist/<kurs>/index.html`); wykłady jeszcze niezbudowane są na liście bez odnośnika.
+  Zakładki górnego paska prowadzą tylko do wykładów już zbudowanych w `dist/<kurs>/`.
+
+### Audyty widgetów i zapisu liczb
+
+- Przegląd wykład po wykładzie: widgety (układy kolumn, odczyty, podpisy,
+   tabele) i bloki tekstu (notki, pułapki, podsumowania, statusy).
+   Widgety: statystyka 00–01, 03–10 i analiza ryzyka gotowe (audyt 3 października
+   2026: 510 paneli, 0 przelewów, 0 błędów). Zostały statystyka 2 (niski
+   priorytet) i bloki tekstu — lista w „Migracja widgetów do v2”. Świadome
+   wyjątki w statystyce: quizy z długimi etykietami na radio (02, 04 Ryc. 3.4),
+   wykres z kliknięciem na `zoom_plot_ui` (06 ćwiczenie z prostą), drzewo
+   decyzyjne 04 z własnym przyciskiem pełnego ekranu, schemat
+   `type-error.jpg` w 04 rozdz. 3 poza panelem.
+
+- Komponenty v2 (widgety, tabele, bloki tekstu) są we wspólnym `shared/`
+  (`lecture_layout.R`, `shared_styles.css`, `lc_widgets.js`); statystyka 2 ma
+  własną kopię w `statystyka-2/R/`. Zasady: `shared/DESIGN_CONTRACT.md`.
+- Audyt z 3 października 2026 (`statystyka/scripts/audit_panels.R`,
+  24 aplikacje, 1440 i 390 px, stan po wejściu do rozdziału, bez interakcji):
+  510 paneli, 405 bez starych elementów, 0 wylewa się na telefonie,
+  0 błędów Shiny.
+- Statystyka 00–09 i analiza ryzyka 01–10 są przeniesione (skrypty
+  `statystyka/scripts/migrate_v2_*.R` plus ręczne poprawki). Zostały
+  pojedyncze wyjątki wypisane niżej. Prawie całe pozostałe stare elementy
+  to statystyka 2.
+
+Panele ze starymi elementami (audyt 3 października 2026; paneli / gotowe /
+układ kolumn / pudełka statystyk / wykres o stałej wysokości / `lc_feedback`):
+
+| Wykład | Pan. | Got. | Kol. | Stat. | Wykr. | Feedb. |
+|---|---|---|---|---|---|---|
+| statystyka-2 01-symulacje-statystyczne | 23 | 7 | 16 | 0 | 16 | 0 |
+| statystyka-2 02-metody-bayesowskie | 13 | 3 | 10 | 0 | 10 | 10 |
+| statystyka-2 03-kierunkowe | 14 | 0 | 14 | 11 | 14 | 3 |
+| statystyka-2 04-szeregi-czasowe | 41 | 4 | 37 | 4 | 35 | 21 |
+
+W statystyce i analizie ryzyka nie ma już wykresu z kliknięciem na `zoom_plot_ui`
+(ćwiczenie z prostą w statystyce 07 liczy przeglądarka).
+
+- Statystyka 2 (niski priorytet): przegląd wykład po wykładzie tym samym
+  wzorcem co statystyka — skrypty `migrate_v2_columns.R`,
+  `migrate_v2_readouts.R` (report → apply → apply2), potem tabele i ręczne
+  układy. W kodzie: `fluidRow` 112, `lc_stat_box` 76, `lc_feedback` 171,
+  wykresy `zoom_plot_ui` o stałej wysokości 99, stare tabele 16.
+- Radio w panelach: statystyka i analiza ryzyka zrobione (karty
+  `lc-choices`, lista rozwijana w 02 Ryc. 2.1). Została statystyka 2 (1).
+  Serie akcji („1× / 10× / 100×”) w statystyce i analizie ryzyka →
+  `lc_action_group()` (4 października 2026).
+- Wykresy bez tytułów (decyzja: żadnych tytułów). Statystyka i analiza
+  ryzyka 02 zrobione 4 października 2026 (liczby → `lc_readout()`, objaśnienia
+  → `lc_caption()`). Analiza ryzyka 01 Ćw. 2 przebudowane według prototypu B
+  (prototypy usunięte). Została statystyka 2: `01-symulacje-statystyczne/modules/helpers.R` (6),
+  `02-metody-bayesowskie/modules/helpers.R` (2),
+  `04-szeregi-czasowe/modules/` `ch11_ets.R`, `ch5_acf.R`, `ch8_ar.R`,
+  `ch9_ma_arma.R` (po 2).
+- Usunąć `lc_table_region()` i klasy `lc-table*`, gdy statystyka 2 nie
+  będzie już używać starych tabel.
+
+Bloki tekstu: statystyka zrobiona 4 października 2026 (`inline_callout` →
+`lc_note`/`lc_warn`, wstępy „Przykład:” → `lc_note`, numeracja → `lc_h3(num =)`,
+martwy CSS po marginesie i starych calloutach usunięty we wszystkich kursach).
+Zostało w statystyce 2:
+
+- `inline_callout()` / `margin_*()` → `lc_note()` (11), pogrubiony wstęp
+  (1), spacje przed interpunkcją po `tags$strong()` / `tags$em()` (11),
+  emoji (4 linie). Analiza ryzyka: spacje przed interpunkcją (5).
+
+- [x] Przestawić stare formatery na kropkę: `format_p_value()` / `format_p()` /
+  `ui_p_value()` we wspólnym `shared/shared.R`, `risk_format_probability()` i
+  lokalne formatery analizy ryzyka.
+- Przejrzeć teksty wykładów we wszystkich kursach i zamienić przecinek
+  dziesiętny na kropkę (np. „p = 0,10” w analizie ryzyka 05 obok widgetu
+  pokazującego 0.1). Zmieniać osobnymi commitami per wykład. Zrobione:
+  statystyka 01, 03–10 i słownik statystyki (także minus przed liczbą).
+  Analiza ryzyka 01–10 zrobiona (z odczytami, 3 października 2026; zbiory
+  {1,2} zostają z przecinkiem, N(82, 3) ze spacją).
+  Zostało: statystyka 2.
+- Typograficzny minus `−` w liczbach → `-` i etykiety ggplot bez
+  `decimal.mark = ","`: statystyka i analiza ryzyka sprawdzone 4 października
+  2026 (liczby ujemne już ze zwykłym minusem; `−` jako znak działania
+  w wyrażeniach typu „Q3 − Q1” zostaje). Zostało: statystyka 2 (m.in.
+  `03-kierunkowe/modules/helpers.R` z `decimal.mark = ","`, „θ₁ = −0.9”,
+  „[−1, 1]”).
+
+### Case studies (dawniej 08)
+
+- [x] Rozbudowa poza CASchools: rozdz. 02 pingwiny (ANOVA Welcha,
+  Games-Howell, płeć), rozdz. 03 Titanic (χ², zakłócanie płcią, regresja
+  logistyczna); pytania `lc-choices` we wszystkich trzech (4 października
+  2026). Case czasowy pominięty: szeregi czasowe są dopiero w statystyce 2.
+
+
+### Statystyka 2
+
+Robocze rozdziały „na kiedyś” — nie są teraz prowadzone. Zmiany wspólnych
+komponentów trafiają tu automatycznie; treść odkładamy do wznowienia kursu.
+Rekomendacje (do przyjęcia przy wznowieniu, bez dalszych decyzji teraz):
+
+- Ryc. 3.2 (stabilność CI, `01-symulacje-statystyczne/modules/ch3_bootstrap_jednopr.R`)
+  zawsze używa próby z widgetu Ryc. 3.1 — zostawić: jedna próba w rozdziale
+  jest spójniejsza niż osobne losowanie.
+- Tytuły z wynikami (lista w sekcji migracji) i tytuły w `plot_bootstrap_step()` /
+  `plot_bootstrap_distribution()` (`01-symulacje-statystyczne/modules/helpers.R`,
+  używane przez `ch1_idea.R`) oraz Ryc. 8.1 i 8.3 w `04-szeregi-czasowe/modules/ch8_ar.R`
+  — przy migracji rozdziału przenieść liczby do opisu kroku albo odczytów,
+  tytuły usunąć.
+- Wykresy bootstrapu (rozdziały 1–2) na `plotOutput(height = "auto")` bez
+  powiększenia — zostawić, dopóki kurs jest odłożony; przy wznowieniu dodać do
+  `zoom_plot` obsługę wysokości liczonej w serwerze.
+- Migracja etapu 3 (układy kolumn: 81 z 91 paneli, ok. 170 wywołań
+  `lc_feedback()` → `lc_note()` / `lc_warn()` / `lc_status()` / `lc_caption()`,
+  rozwiązania → `lc_more()`) — dopiero przy wznowieniu kursu. Po niej można
+  usunąć `lc_feedback()` i klasy `.lc-feedback*` ze wspólnego `R/`.

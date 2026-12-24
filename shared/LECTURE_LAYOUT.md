@@ -4,9 +4,7 @@ Pliki współdzielone: `shared/lecture_layout.R`, `shared/palette.R`, `shared/th
 
 Konfiguracja kursu (nazwa, logo, moduły górnego paska, tryb rozdziałów): `<kurs>/R/course.R`.
 
-Wzorce do naśladowania: `typy-danych/`, `wnioskowanie-statystyczne/`, `rozklady-prawdopodobienstwa/`, `przedzialy-ufnosci/`, `zalozenia-testow/`, `regresja/`, `symulacje-statystyczne/`, `metody-bayesowskie/`, `dobre-dane/`, `case-studies/`.
-
-To jest specyfikacja docelowego systemu. Aplikacje wykładowe używają `lecture_page()` i komponentów `lc_*`.
+Przykłady użycia `lecture_page()` i komponentów `lc_*` znajdziesz w [wykładzie o typach danych](../statystyka/01-typy-danych/app.R) i [wykładzie o warunkach](../analiza-ryzyka/02-warunki/app.R). Pełne spisy są w README [statystyki](../statystyka/README.md) i [analizy ryzyka](../analiza-ryzyka/README.md).
 
 ---
 
@@ -282,18 +280,3 @@ Kolejność `items` jest kolejnością kart w puli — podawaj ją celowo pomies
 żeby pozycja nie podpowiadała odpowiedzi.
 
 ---
-
-## Status migracji
-
-| Wykład | Folder | Status |
-|--------|--------|--------|
-| Statystyka opisowa | `typy-danych/` | ✅ |
-| Rozkłady prawdopodobieństwa | `rozklady-prawdopodobienstwa/` | ✅ |
-| Wnioskowanie statystyczne | `wnioskowanie-statystyczne/` | ✅ |
-| Przedziały ufności | `przedzialy-ufnosci/` | ✅ |
-| Założenia testów | `zalozenia-testow/` | ✅ |
-| Regresja | `regresja/` | ✅ |
-| Metody bayesowskie | `metody-bayesowskie/` | ✅ |
-| Symulacje | `symulacje-statystyczne/` | ✅ |
-| Dobre dane | `dobre-dane/` | ✅ |
-| Case studies | `case-studies/` | ✅ |
