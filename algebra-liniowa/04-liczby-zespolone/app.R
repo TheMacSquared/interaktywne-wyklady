@@ -1,5 +1,5 @@
 # Liczby zespolone
-# Szkielet wykładu: rozdziały opisane w modules/szkic.R.
+# Plan rozdziałów: narracja, widgety i formalizm (modules/szkic.R).
 
 library(shiny)
 library(ggplot2)

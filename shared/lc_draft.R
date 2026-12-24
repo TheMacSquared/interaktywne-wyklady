@@ -59,7 +59,7 @@ lc_draft_flow <- function(i, flow) {
     k <<- k + 1
     figure_panel(sprintf("Ryc. %d.%d", i, k), title = paste0(x$kind, ": ", x$title),
       x$figure,
-      if (is.null(x$figure)) tagList(lc_empty(x$see), row("Student", x$action)),
+      if (is.null(x$figure)) tagList(lc_empty(tags$span(x$see)), row("Student", x$action)),
       row("Puenta", x$point))
   }))
 }

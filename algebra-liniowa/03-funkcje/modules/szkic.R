@@ -1,25 +1,80 @@
-# Szkic rozdziałów: sytuacja na start, formalizm, do którego prowadzi, i planowany obraz.
-# Rozplanowany rozdział ma zamiast tych pól `flow` (wzorzec: algebra-liniowa/06).
+# Plan rozdziałów: krótka narracja, między nią widgety, na końcu formalizm (shared/lc_draft.R).
+# Widgety bez `figure` są do zbudowania.
 
 .chapters <- lc_draft_chapters("Funkcje", list(
-  list(title  = "Funkcje potęgowe",
-       start  = "Dwa razy większy sześcian: ile więcej farby, ile więcej wody?",
-       formal = "własności potęg, dziedzina zależna od wykładnika, funkcja odwrotna",
-       image  = "Galeria: rodzina xᵃ"),
-  list(title  = "Funkcja wykładnicza",
-       start  = "Stały przyrost a stały procent: który wzrost wygra?",
-       formal = "własności aˣ, monotoniczność, porównanie z potęgą",
-       image  = "Piaskownica: dwa wzrosty obok siebie"),
-  list(title  = "Logarytm",
-       start  = "Po ilu latach kapitał się podwoi?",
-       formal = "logarytm jako funkcja odwrotna, własności, skala logarytmiczna",
-       image  = "Pojęcie: odbicie wykresu względem prostej y = x"),
-  list(title  = "Miara łukowa i okrąg",
-       start  = "Koło roweru: jaka droga odpowiada obrotowi o kąt?",
-       formal = "radian, sinus i cosinus na okręgu jednostkowym",
-       image  = "Scena: punkt na kole rysuje sinusoidę"),
-  list(title  = "Własności funkcji trygonometrycznych",
-       start  = "Dźwięk: głośność, wysokość, przesunięcie",
-       formal = "okres, parzystość, jedynka trygonometryczna, amplituda i faza",
-       image  = "Piaskownica: fala z trzema parametrami")
+
+  list(title = "Funkcje potęgowe", flow = list(
+    "Zbiornik w kształcie sześcianu ma być dwa razy większy w każdą stronę. Ile razy więcej farby i ile razy więcej wody potrzeba?",
+    lc_draft_widget("Scena", "Powiększ zbiornik",
+      see    = "Sześcian, licznik farby na ściany i licznik wody w środku.",
+      action = "zmienia długość boku.",
+      point  = "Farba rośnie z kwadratem boku, a woda z sześcianem."),
+    "Wykładnik nie musi być równy 2 ani 3. Co się dzieje, gdy jest ułamkiem albo liczbą ujemną?",
+    lc_draft_widget("Galeria", "Rodzina potęg",
+      see    = "Wykresy \\(x^a\\) dla wykładników 3, 2, 1/2, 1/3, −1 i −2.",
+      action = "typuje kształt i dziedzinę, a potem odsłania wykres.",
+      point  = "Wykładnik decyduje o kształcie wykresu i o tym, dla jakich x funkcja ma sens."),
+    lc_draft_formal("Własności potęg, dziedzina \\(x^a\\) zależna od \\(a\\), pierwiastek jako funkcja odwrotna do potęgi.")
+  )),
+
+  list(title = "Funkcja wykładnicza", flow = list(
+    "Dwie oferty pracy z tą samą pensją na start. W jednej co roku stała kwota podwyżki, w drugiej stały procent.",
+    lc_draft_widget("Scena", "Dwie oferty",
+      see    = "Pensje z obu ofert rok po roku.",
+      action = "ustala kwotę i procent, a potem przesuwa lata.",
+      point  = "Stały procent na początku przegrywa, ale w końcu wyprzedza stałą kwotę."),
+    "A gdyby zamiast stałej kwoty rywalem była szybko rosnąca potęga?",
+    lc_draft_widget("Piaskownica", "Wyścig z potęgą",
+      see    = "Funkcja wykładnicza i potęgowa w oknie, które można oddalać.",
+      action = "wybiera wykładnik i podstawę, a potem oddala okno.",
+      point  = "Funkcja wykładnicza o podstawie większej od 1 wyprzedzi w końcu każdą potęgę."),
+    lc_draft_formal("Funkcja \\(a^x\\) dla \\(a > 0\\), \\(a \\neq 1\\): dziedzina, zbiór wartości, monotoniczność i \\(a^{x+y} = a^x a^y\\).")
+  )),
+
+  list(title = "Logarytm", flow = list(
+    "Pieniądze na lokacie rosną o stały procent. Po ilu latach będzie ich dwa razy więcej?",
+    lc_draft_widget("Scena", "Lata do podwojenia",
+      see    = "Kapitał rok po roku i linia oznaczająca podwojenie.",
+      action = "zmienia oprocentowanie i odczytuje liczbę lat.",
+      point  = "Pytanie „po ilu latach” to pytanie o wykładnik."),
+    "Na to samo pytanie odpowiada wykres funkcji wykładniczej czytany w drugą stronę.",
+    lc_draft_widget("Pojęcie", "Ten sam wykres, zamienione osie",
+      see    = "Wykres \\(a^x\\), prosta y = x i odbity wykres logarytmu.",
+      action = "przesuwa punkt po jednym wykresie i śledzi jego odbicie.",
+      point  = "Logarytm odwraca funkcję wykładniczą."),
+    lc_draft_formal("\\(\\log_a x = y \\Leftrightarrow a^y = x\\), a stąd \\(\\log_a(xy) = \\log_a x + \\log_a y\\) dla dodatnich \\(x, y\\)."),
+    "Ta własność tłumaczy, po co na wykresach używa się skali logarytmicznej.",
+    lc_draft_widget("Piaskownica", "Od mrówki do góry",
+      see    = "Oś z rozmiarami od mrówki do ośmiotysięcznika, w skali zwykłej i logarytmicznej.",
+      action = "przełącza skalę i mierzy odległości na osi.",
+      point  = "W skali logarytmicznej równe odległości oznaczają równe ilorazy.")
+  )),
+
+  list(title = "Miara łukowa i okrąg", flow = list(
+    "Koło roweru obróciło się o pewien kąt. Jaką drogę przejechał rower? Stopnie w tym nie pomagają.",
+    lc_draft_widget("Pojęcie", "Nawiń promień na okrąg",
+      see    = "Okrąg i odcinek o długości promienia, który układa się wzdłuż łuku.",
+      action = "nawija kolejne promienie i liczy, ile mieści się w pełnym obrocie.",
+      point  = "Kąt w radianach mówi, ile promieni ma łuk."),
+    "Teraz obróćmy koło i zapisujmy, jak wysoko jest jeden punkt na jego obwodzie.",
+    lc_draft_widget("Scena", "Punkt na kole",
+      see    = "Obracające się koło z zaznaczonym punktem, a obok wykres jego wysokości.",
+      action = "obraca koło w obie strony.",
+      point  = "Sinus to wysokość punktu na okręgu, a wykres to zapis jego ruchu."),
+    lc_draft_formal("Radian, długość łuku \\(s = r\\theta\\), sinus i cosinus jako współrzędne punktu na okręgu jednostkowym.")
+  )),
+
+  list(title = "Własności funkcji trygonometrycznych", flow = list(
+    "Ten sam dźwięk może być głośniejszy, wyższy albo opóźniony. Na wykresie to trzy różne zmiany tej samej fali.",
+    lc_draft_widget("Piaskownica", "Trzy pokrętła fali",
+      see    = "Fala \\(A\\sin(\\omega t + \\varphi)\\) na tle fali wzorcowej.",
+      action = "zmienia głośność, wysokość dźwięku i przesunięcie.",
+      point  = "Amplituda, częstość i faza zmieniają wykres niezależnie od siebie."),
+    "Pozostałe wzory z trygonometrii nie wymagają wkuwania. Są zapisane w symetrii okręgu.",
+    lc_draft_widget("Galeria", "Symetrie okręgu",
+      see    = "Punkt dla kąta θ oraz punkty dla −θ, π − θ, π + θ i θ + 2π.",
+      action = "przełącza kąty i porównuje współrzędne.",
+      point  = "Wzory redukcyjne to symetrie okręgu."),
+    lc_draft_formal("Okres, parzystość cosinusa, nieparzystość sinusa i \\(\\sin^2 x + \\cos^2 x = 1\\).")
+  ))
 ))

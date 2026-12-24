@@ -19,9 +19,9 @@ w `scripts/publish_pages.sh` ani w spisie `scripts/build_index.R`.
 | 08 | [Geometria w przestrzeni](08-geometria-w-przestrzeni/) |
 | 09 | [Wartości własne](09-wartosci-wlasne/) |
 
-Wykład 06 jest rozplanowany: krótka narracja, między nią widgety, na końcu formalizm
-(`flow` w `modules/szkic.R`, `shared/lc_draft.R`). W 07 działają rozdziały 1, 2 i 5.
-Pozostałe rozdziały to szkice.
+Wszystkie wykłady są rozplanowane w `modules/szkic.R`: krótka narracja, między nią widgety,
+na końcu formalizm (`flow` w `shared/lc_draft.R`). Działa 7 widgetów w wykładach 06 i 07,
+pozostałe są opisane: rodzaj, co widać, co robi student i puenta.
 
 ## Uruchamianie
 
