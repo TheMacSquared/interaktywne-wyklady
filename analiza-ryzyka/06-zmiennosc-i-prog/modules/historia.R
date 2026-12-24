@@ -1,4 +1,4 @@
-# Historia na otwarcie wykładu 06: powódź w Holandii w 1953 roku (rozdział 01).
+# Historia na otwarcie wykładu 06: powódź w Holandii w 1953 roku (rozdział 00).
 # Narzędzia: R/risk_story.R.
 #
 # Źródła faktów: D. van Dantzig, „Economic Decision Problems for Flood Prevention”

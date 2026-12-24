@@ -40,4 +40,4 @@ z6p16a_css <- tags$style(HTML("
 "))
 
 # z6p_16a_ui: szablon raportu w stop_proto_rl.R (wersja poprawiona z przełącznikiem na wersję
-# z rozdziału 1); tu zostają style z6p16a-*.
+# z wprowadzenia); tu zostają style z6p16a-*.

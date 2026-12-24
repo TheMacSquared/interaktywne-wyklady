@@ -116,9 +116,9 @@ zycie_map_table <- lc_table(
   narrow = "cards", prose = TRUE
 )
 
-zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = list(
+zycie_block <- list(id = "zycie", first_num = 0L, title = "Czas życia elementu", chapters = list(
   list(
-    id = "pytania", title = "Ryzyko awarii a wiek elementu",
+    id = "wprowadzenie", title = "Wprowadzenie",
     lead = "Każda decyzja o wentylatorze zależy od tego, jak ryzyko awarii zmienia się z jego wiekiem.",
     intro = "Dwa egzemplarze tego samego urządzenia rzadko psują się w tej samej chwili. Zaczniemy od samolotów, w których ta różnica decydowała o życiu ludzi.",
     body = list(

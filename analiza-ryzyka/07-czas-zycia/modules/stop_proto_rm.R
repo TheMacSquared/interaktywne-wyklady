@@ -1,7 +1,7 @@
 # PROTOTYPY PUNKTÓW STOP (2026-12-02) — grupa rm: trzy rachunki w skrócie --------
 #
 #   c7p_30_ui — „Trzy rachunki w skrócie” (P30), 4 kadry policzone w R. Stoi na
-#               początku trzech podrozdziałów o średnim czasie życia (rozdział 3) i idzie
+#               początku trzech podrozdziałów o średnim czasie życia (rozdział 2) i idzie
 #               razem z narracją: rejestr awarii → dolna granica → 1/λ̂ → trzy liczby
 #               na jednej osi z prawdziwą średnią. Każdy kadr: osiem linii życia uciętych
 #               na 1200 h, w których widać, co idzie do licznika (godziny) i do mianownika

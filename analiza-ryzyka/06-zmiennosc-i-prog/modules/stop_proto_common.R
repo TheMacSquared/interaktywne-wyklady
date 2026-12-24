@@ -15,7 +15,7 @@
 # próg 85°C, linijka σ pod osią, dziennik pomiarów w kratkach (kratka ponad progiem
 # w kolorze akcentu).
 
-# Stan bazowy łożyska (dane Bananpolu z karty rozdziału 1).
+# Stan bazowy łożyska (dane Bananpolu z karty w rozdziale 00).
 z6p_mu <- 82
 z6p_sd <- 3
 z6p_c <- 85
