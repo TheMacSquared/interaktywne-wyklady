@@ -8,8 +8,9 @@
 #   scripts/build_iw.sh --stat 0,3,7-9 --ar 2    # wybrane z obu kursów
 #   scripts/build_iw.sh --ar 9 --check           # zbuduj i sprawdź w przeglądarce
 #
-# Kursy: --stat (statystyka), --ar (analiza-ryzyka). Każdy kurs, także przyszły,
-# można też podać nazwą katalogu, np. --analiza-ryzyka 1-3.
+# Kursy: --stat (statystyka), --ar (analiza-ryzyka), --algebra (algebra-liniowa),
+# --analiza (analiza-matematyczna). Każdy kurs, także przyszły, można też podać
+# nazwą katalogu, np. --analiza-ryzyka 1-3.
 # Zakres: numery wykładów po przecinku i przedziały (1-5); bez zakresu cały kurs.
 #
 # Opcje:
@@ -26,9 +27,11 @@ usage() { sed -n '2,/^set -/p' "$0" | sed '$d; s/^# \{0,1\}//'; }
 # Skróty nazw kursów; nowy kurs działa od razu pod nazwą katalogu.
 course_dir() {
   case "$1" in
-    stat) echo statystyka ;;
-    ar)   echo analiza-ryzyka ;;
-    *)    echo "$1" ;;
+    stat)    echo statystyka ;;
+    ar)      echo analiza-ryzyka ;;
+    algebra) echo algebra-liniowa ;;
+    analiza) echo analiza-matematyczna ;;
+    *)       echo "$1" ;;
   esac
 }
 
