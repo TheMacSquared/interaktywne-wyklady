@@ -568,7 +568,7 @@ alarm_block <- list(
             )),
             "W tablicy 2×2 wartości predykcyjne to ilorazy w kolumnach: PPV = TP/(TP + FP), NPV = TN/(TN + FN). Czułość i swoistość czytamy wierszami, wartości predykcyjne — kolumnami. W dzienniku dyżurnego kolumna alarmów to 118 telefonów, z których prawdziwych było 19.",
             risk_formula("\\begin{aligned}\\text{PPV} &= P(A\\mid \\text{🚨})=\\frac{TP}{TP+FP},\\\\[0.6em] \\text{NPV} &= P(A^{c}\\mid \\text{🔕})=\\frac{TN}{TN+FN}\\end{aligned}",
-              legend = c("TP + FP" = "wszystkie alarmy (kolumna 🚨)", "TN + FN" = "wszystkie zmiany bez alarmu (kolumna 🔕)")),
+              legend = c("TP+FP" = "wszystkie alarmy (kolumna 🚨)", "TN+FN" = "wszystkie zmiany bez alarmu (kolumna 🔕)")),
             alarm_ppv_widget,
             risk_try("w tablicy 2×2 z poprzedniego rozdziału odczytaj kolumnę alarmów przy ustawieniach domyślnych. Potem zmniejsz FPR do 0.01 i porównaj liczbę prawdziwych i fałszywych alarmów. Drzewo dróg w następnej sekcji korzysta z tych samych parametrów."),
             c(
@@ -655,7 +655,7 @@ alarm_block <- list(
             "Serwisant nie liczył niczego nowego: każdy słupek po obserwacji to udział podzespołu w rejestrze razy częstość objawu przy jego awarii, a mianownik 35 to wszystkie awarie z tym objawem. Obserwacja przesuwa ocenę w stronę przyczyny, przy której jest ona częstsza — nawet jeśli ta przyczyna jest rzadka. Ogólnie zapisuje to wzór (3.6).",
             "Zapiszmy to ogólnie. Ukryte stany A₁, …, Aₖ tworzą układ zupełny (definicja 2.2 z wykładu 02) — tu sterownik, sprężarka i wentylator — a O oznacza obserwację: alarm, incydent, objaw. Mianownik to wzór na prawdopodobieństwo całkowite (2.4) zastosowany do O.",
             risk_formula("P(A_j\\mid O)=\\frac{P(O\\mid A_j)\\,P(A_j)}{\\sum_{i=1}^{k} P(O\\mid A_i)\\,P(A_i)}", num = "3.6",
-              legend = c("A_j" = "stan, o który pytamy", "P(A_j)" = "udział stanu przed obserwacją", "P(O\\mid A_j)" = "prawdopodobieństwo obserwacji w tym stanie", "\\sum_i" = "prawdopodobieństwo całkowite obserwacji, wzór (2.4)")),
+              legend = c("A_j" = "stan, o który pytamy", "P(A_j)" = "udział stanu przed obserwacją", "P(O\\mid A_j)" = "prawdopodobieństwo obserwacji w tym stanie", "\\sum_{i=1}^{k} P(O\\mid A_i)\\,P(A_i)" = "prawdopodobieństwo całkowite obserwacji, wzór (2.4)")),
             "Wzór (3.4) jest przypadkiem k = 2: stanami są A i Aᶜ, a obserwacją alarm 🚨. Ogólna postać przydaje się wszędzie tam, gdzie po fakcie pytamy o źródło.",
             risk_example("3.4", "Po incydencie: który tryb?",
               problem = list(
@@ -785,7 +785,7 @@ alarm_block <- list(
             )),
             "Przy warunkowej niezależności ilorazy wiarygodności się mnożą, a wzór (3.7) stosujemy dwa razy z rzędu. Posterior po pierwszej informacji staje się szansami a priori dla drugiej.",
             risk_formula("\\frac{P(A\\mid \\text{🚨}_1,\\text{🚨}_2)}{P(A^{c}\\mid \\text{🚨}_1,\\text{🚨}_2)}=\\mathrm{LR}_1\\cdot \\mathrm{LR}_2\\cdot\\frac{P(A)}{P(A^{c})}", num = "3.8",
-              legend = c("\\mathrm{LR}_1,\\ \\mathrm{LR}_2" = "ilorazy wiarygodności obu informacji", "\\text{🚨}_1,\\text{🚨}_2" = "alarm pierwszego i drugiego detektora")),
+              legend = c("\\mathrm{LR}_1\\cdot \\mathrm{LR}_2" = "ilorazy wiarygodności obu informacji", "\\text{🚨}_1,\\text{🚨}_2" = "alarm pierwszego i drugiego detektora")),
             risk_example("3.7", "Dwa niezależne alarmy",
               problem = "W hali Bananpolu (częstość awarii 0.01) alarmują dwa identyczne czujniki (czułość 0.95, FPR 0.05), których wyniki są warunkowo niezależne. Oblicz posterior po dwóch alarmach dwiema metodami.",
               steps = c(

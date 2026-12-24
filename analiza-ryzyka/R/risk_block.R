@@ -353,7 +353,7 @@ risk_mark_symbols <- function(tex, syms, k0 = 0L) {
     if (m[1] < 0) return(matrix(0L, 0, 2))
     cbind(as.integer(m), as.integer(m) + attr(m, "match.length") - 1L)
   }
-  marks <- spans("⟦[0-9]+\\|.*?⟧")
+  marks <- spans("⟦((?:[^⟦⟧]|⟦(?1)⟧)*)⟧")
   texts <- spans("\\\\(text|mathrm|operatorname|mathit)\\{[^{}]*\\}")
   cmds <- spans("\\\\[A-Za-z]+")
   chars <- strsplit(tex, "")[[1]]
@@ -371,7 +371,8 @@ risk_mark_symbols <- function(tex, syms, k0 = 0L) {
       b <- a + nchar(s) - 1L
       before <- if (a > 1) chars[[a - 1]] else ""
       after <- if (b < length(chars)) chars[[b + 1]] else ""
-      if (grepl("[A-Za-z\\\\]", before) && grepl("[A-Za-z\\\\]", first)) next
+      if (grepl("[A-Za-z\\\\]", before) && grepl("[A-Za-z]", first)) next
+      if (before == "\\" && first == "\\") next
       if (grepl("[0-9]", first) && grepl("[0-9.]", before)) next
       if (grepl("[A-Za-z]", last) && grepl("[A-Za-z]", after) && (single || grepl("\\\\[A-Za-z]+$", s))) next
       if (grepl("[0-9]", last) && grepl("[0-9]", after)) next
@@ -414,7 +415,7 @@ risk_formula <- function(tex, num = NULL, legend = NULL, colors = NULL,
   # i TeX bez znaczników ⟦k|…⟧.
   drawer_attrs <- if (!is.null(num)) list(
     `data-lc-anchor` = paste0("wzor-", num), `data-lc-formula` = num,
-    `data-lc-tex` = gsub("⟦[0-9]+\\|(.*?)⟧", "\\1", tex, perl = TRUE))
+    `data-lc-tex` = .lc_tex_replace_marks(tex, "\\2"))
   steps <- list(); step_colors <- character()
   if (!is.null(notes)) {
     steps <- notes

@@ -706,8 +706,8 @@ warunki_block <- list(
               "Najprostszym układem zupełnym jest para: zdarzenie B i jego dopełnienie Bᶜ (czytamy „nie B”)."
             )),
             "Przegrzanie i brak przegrzania tworzą układ zupełny: każda zmiana należy do dokładnie jednej z tych grup. Podobnie tryby „przeciążenie” i „normalna praca”, jeśli każdą zmianę zakwalifikowano do jednego z nich. Nie tworzą natomiast układu zupełnego kategorie „zmiana nocna” i „zmiana w przeciążeniu”, bo zmiana nocna może być przeciążona, a zmiana dzienna normalna nie należy do żadnej z nich.",
-            risk_formula(colors = warunki_event_colors, "P(A)=\\sum_{i=1}^{k} P(B_i)\\,P(A\\mid B_i)", num = "2.4",
-              legend = c("B_1,\\ldots,B_k" = "układ zupełny zdarzeń (tryby pracy)", "P(B_i)" = "waga drogi: udział trybu i", "P(A\\mid B_i)" = "prawdopodobieństwo A wewnątrz trybu i")),
+            risk_formula(colors = warunki_event_colors, "P(A)=⟦1|\\sum_{i=1}^{k}⟧ P(B_i)\\,P(A\\mid B_i)", num = "2.4",
+              legend = c("B_1,\\ldots,B_k" = "układ zupełny zdarzeń (tryby pracy); suma biegnie po wszystkich", "P(B_i)" = "waga drogi: udział trybu i", "P(A\\mid B_i)" = "prawdopodobieństwo A wewnątrz trybu i")),
             "Wagi P(B_i) są udziałami trybów pracy i sumują się do jedności.",
             risk_derivation("wzór na prawdopodobieństwo całkowite", c(
               "Ponieważ tryby B_i pokrywają wszystkie przypadki, każde wystąpienie A leży dokładnie w jednym z nich. Zdarzenie A rozpada się więc na rozłączne kawałki A ∩ B₁, …, A ∩ B_k — jeden kawałek na każdą drogę drzewa.",

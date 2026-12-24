@@ -88,7 +88,7 @@ Kanoniczne komponenty:
 
 Ogólna reguła jest w `shared/DESIGN_CONTRACT.md` (sekcja „Wzór z objaśnieniami krokowymi”). W analizie ryzyka objaśnienia wzoru (części ⟦k|…⟧ z `notes` i symbole z `legend`) pokazuje `risk_formula()` przez `lc_formula_steps()`; prototypy oglądane 2026-12-15 pod wzorami 1.7, 4.5 i 4.7. Karty zastępują też akapit „gdzie: …”.
 
-- Symbol z `legend` podświetla się we wzorze tylko tam, gdzie stoi w nim dosłownie (`risk_mark_symbols()`); inaczej karta go tylko opisuje. Gdy podświetlenie ma działać, oznacz część w `tex` znacznikiem ⟦k|…⟧ i opisz ją w `notes`.
+- Symbol z `legend` podświetla się we wzorze tylko tam, gdzie stoi w nim dosłownie (`risk_mark_symbols()`); inaczej karta go tylko opisuje. Gdy podświetlenie ma działać, oznacz część w `tex` znacznikiem ⟦k|…⟧ i opisz ją w `notes` albo zostaw w `legend` (numery symboli z legendy idą po numerach z `notes`).
 
 ### Wzór z adnotacjami
 

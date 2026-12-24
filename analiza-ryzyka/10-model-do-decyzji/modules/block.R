@@ -267,7 +267,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, title = "Od modelu d
         text = "Wybierz hipotezę o czasie życia wentylatora i długość okresu pracy. Model wykładniczy ma MTTF=1500 h; Weibull β=2 i η=1693 h też ma MTTF 1500 h. Średnie są równe, ale krzywe różne. Wynik R(t) tej karty trafia bezpośrednio do obu gałęzi systemu.",
         body = list(
           "Dwie hipotezy pochodzą z wykładu 07. Model wykładniczy zakłada stały hazard: wentylator nie starzeje się, a awarie są przypadkowe. Weibull z parametrem kształtu β = 2 opisuje zużycie: hazard rośnie liniowo z czasem pracy. Funkcje niezawodności obu modeli mają postać:",
-          risk_formula("R_{\\exp}(t)=e^{-t/1500},\\qquad R_{W}(t)=e^{-(t/1693)^{2}}", num = "10.4",
+          risk_formula("⟦2|R_{\\exp}(⟦1|t⟧)⟧=e^{-t/1500},\\qquad ⟦2|R_{W}(⟦1|t⟧)⟧=e^{-(t/1693)^{2}}", num = "10.4",
             legend = c("t" = "wymagany czas pracy w godzinach", "R(t)" = "prawdopodobieństwo, że wentylator pracuje nieprzerwanie do chwili t", "1500" = "MTTF modelu wykładniczego (h)", "1693" = "parametr skali Weibulla η (h)")),
           risk_example("10.5", "Ta sama średnia, inne ryzyko w okresie pracy",
             problem = "Oblicz MTTF Weibulla, a następnie R(1000) i R(3000) w obu modelach. Po ilu godzinach krzywe się przecinają?",
@@ -355,7 +355,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, title = "Od modelu d
           risk_formula("R(t)=R(1000)^{t/1000}", num = "10.6",
             legend = c("R(1000)" = "niezawodność elementu na 1000 h (0.98 dla zasilania, 0.95 dla sterownika)", "t" = "wymagany czas pracy w godzinach")),
           "Mając wszystkie R(t) dla tego samego czasu, redukujemy schemat blokowy tak jak w wykładzie 08. Zasilanie P i sterownik C są połączone szeregowo z resztą — każdy z nich jest konieczny. Wentylatory A i B tworzą układ równoległy — wystarcza jeden. Ponieważ zasilanie jest wspólne, jego R stoi przed nawiasem i mnoży całą gałąź chłodzenia.",
-          risk_formula("R_{sys}(t)=R_P(t)R_C(t)[1-(1-R_A(t))(1-R_B(t))]", num = "10.7",
+          risk_formula("R_{sys}(t)=⟦1|R_P⟧(t)⟦1|R_C⟧(t)[1-(1-⟦2|R_A⟧(t))(1-⟦2|R_B⟧(t))]", num = "10.7",
             legend = c("R_P, R_C" = "niezawodność zasilania i sterownika", "R_A, R_B" = "niezawodność wentylatorów z karty 3", "R_{sys}" = "niezawodność układu chłodzenia, czyli 1 - P(S | I)")),
           risk_example("10.7", "Redukcja układu dla okresu pracy 1000 h",
             problem = "Oblicz R_sys(1000) dla modelu wykładniczego wentylatorów. Porównaj z wariantem, w którym jest tylko jeden wentylator, i z modelem Weibulla.",

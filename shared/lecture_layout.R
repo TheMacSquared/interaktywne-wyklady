@@ -734,6 +734,16 @@ lc_formula_box <- function(...) {
   out
 }
 
+# Zamienia znaczniki ⟦k|…⟧ od najbardziej wewnętrznych (mogą być zagnieżdżone).
+# replacement: wzorzec gsub(), gdzie \\1 to numer części, a \\2 jej treść.
+.lc_tex_replace_marks <- function(tex, replacement) {
+  repeat {
+    out <- gsub("⟦([0-9]+)\\|([^⟦⟧]*)⟧", replacement, tex, perl = TRUE)
+    if (identical(out, tex)) return(out)
+    tex <- out
+  }
+}
+
 lc_formula_annotated <- function(tex, notes, colors = NULL,
                                  side = c("below", "right"), above = NULL,
                                  break_eq = FALSE) {
@@ -802,7 +812,8 @@ lc_formula_annotated <- function(tex, notes, colors = NULL,
 # działają wszędzie. W druku zostaje tylko karta zbiorcza. Obsługa:
 # shared/lc_formula_steps.js, style: .lc-fs w shared_styles.css.
 #
-# tex: wzór; część k oznaczamy ⟦k|…⟧ (może wystąpić w kilku miejscach).
+# tex: wzór; część k oznaczamy ⟦k|…⟧ (może wystąpić w kilku miejscach
+# i stać wewnątrz innej części: ⟦2|(1-⟦3|r⟧)^{n}⟧).
 # notes: lista kroków; element to tekst albo list(sym = "TeX", text = "opis").
 #   Nagłówek karty to sym albo pierwsze wystąpienie części k we wzorze; krok
 #   bez znacznika we wzorze tylko opisuje symbol (wzór się wtedy nie barwi).
@@ -820,12 +831,12 @@ lc_formula_steps <- function(tex, notes, colors = NULL, num = NULL, footer = NUL
                 ifelse(colors == "param", "var(--fa-param)", paste0("var(--upwr-cat-", colors, ")")))
   notes <- lapply(notes, function(x) if (!is.list(x) || inherits(x, "shiny.tag")) list(text = x) else x)
   fragment <- function(k) {
-    m <- regmatches(tex, regexpr(paste0("⟦", k, "\\|(.*?)⟧"), tex, perl = TRUE))
-    if (length(m)) sub(paste0("^⟦", k, "\\|(.*)⟧$"), "\\1", m, perl = TRUE) else NULL
+    m <- regmatches(tex, regexpr(paste0("⟦", k, "\\|((?:[^⟦⟧]|⟦(?1)⟧)*)⟧"), tex, perl = TRUE))
+    if (length(m)) .lc_tex_replace_marks(m, "\\2") else NULL
   }
   head_tex <- lapply(seq_len(n), function(k) if (!is.null(notes[[k]]$sym)) notes[[k]]$sym else fragment(k))
   mark <- function(x) {
-    x <- gsub("⟦([0-9]+)\\|(.*?)⟧", "\\\\class{lc-fs-p\\1}{\\2}", x, perl = TRUE)
+    x <- .lc_tex_replace_marks(x, "\\\\class{lc-fs-p\\1}{\\2}")
     stopifnot(!grepl("⟦|⟧", x))
     x
   }

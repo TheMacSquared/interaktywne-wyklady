@@ -22,7 +22,9 @@
     // Zwinięte <details> ma szerokość, ale jego wzory nie mają jeszcze wymiarów.
     if (!parts.length || !parts[0].getBBox().width) return;
     box._lcFsHl = true;
-    parts.forEach(function (g) {
+    // Od końca: każdy prostokąt trafia na spód, więc tło części zewnętrznej
+    // ląduje pod tłem części, która stoi w jej środku.
+    Array.prototype.slice.call(parts).reverse().forEach(function (g) {
       var svg = g.ownerSVGElement;
       while (svg.ownerSVGElement) svg = svg.ownerSVGElement;
       var root = svg.querySelector(':scope > g');

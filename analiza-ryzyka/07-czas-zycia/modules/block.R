@@ -716,11 +716,11 @@ zycie_block <- list(id = "zycie", title = "Czas życia elementu", chapters = lis
           ),
           # P18: scena trzech zegarów przed wzorem (7.15)
           c7p_get("c7p_18_ui"),
-          risk_formula("⟦1|R(t)⟧=⟦2|R_1(t)\\,R_2(t)\\,R_3(t)⟧,\\qquad ⟦3|h(t)⟧=⟦4|h_1(t)+h_2(t)+h_3(t)⟧", num = "7.15",
+          risk_formula("⟦1|R(t)⟧=⟦2|⟦5|R_1⟧(t)\\,⟦5|R_2⟧(t)\\,⟦5|R_3⟧(t)⟧,\\qquad ⟦3|h(t)⟧=⟦4|⟦5|h_1⟧(t)+⟦5|h_2⟧(t)+⟦5|h_3⟧(t)⟧", num = "7.15",
             notes = list("niezawodność: nie zadziałał żaden mechanizm", "iloczyn niezawodności trzech mechanizmów",
               "hazard całkowity", "suma hazardów trzech mechanizmów"),
             note_colors = c("szalwia", "niebo", "terakota", "bursztyn"), above = c(2, 4),
-            legend = c("R_i(t),\\ h_i(t)" = "niezawodność i hazard i-tego mechanizmu")),
+            legend = c("R_i,\\ h_i" = "niezawodność i hazard i-tego mechanizmu")),
           risk_derivation("sumowanie hazardów", c(
             "Czas życia to T = min(T₁, T₂, T₃). Element działa w chwili t wtedy i tylko wtedy, gdy żaden mechanizm jeszcze nie zadziałał, więc przy niezależnych mechanizmach niezawodności się mnożą.",
             "Logarytm iloczynu jest sumą logarytmów, więc ze wzoru (7.6) skumulowane hazardy się sumują. Różniczkując, dostajemy sumę hazardów."

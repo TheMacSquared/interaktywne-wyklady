@@ -169,7 +169,7 @@ TOC wykrywa tylko sekcje tworzone przez `lc_h2()` albo zgodne z atrybutem `data-
 
 Objaśnienia części wzoru pokazuje `lc_formula_steps()`: pod wzorem pasek kart, krok po kroku. Kroki: cały wzór, potem kolejne części (część zakreślona: barwne tło, mocniejszy odcień i grubsza kreska, reszta wzoru lekko blednie; ten sam znacznik ma symbol w objaśnieniu), na końcu „Wszystkie części razem”. Na telefonie karty przesuwa się palcem (widać brzeg następnej karty i kreski), na rzutniku klika się ‹ ›, kreski albo strzałki klawiatury; w druku zostaje karta zbiorcza. Decyzja z 2026-12-15: zastępuje strzałki od części do opisów (`lc_formula_annotated()`), które na wąskim ekranie rozjeżdżały się i nachodziły na siebie. Obowiązuje w obu kursach.
 
-- Części oznaczamy w `tex` znacznikami ⟦k|…⟧; ta sama część może stać w kilku miejscach wzoru. Krok bez znacznika we wzorze tylko opisuje symbol (wtedy podaj `sym`).
+- Części oznaczamy w `tex` znacznikami ⟦k|…⟧; ta sama część może stać w kilku miejscach wzoru, także wewnątrz innej części (`⟦2|(1-⟦3|r⟧)^{n}⟧`). Krok bez znacznika we wzorze tylko opisuje symbol (wtedy podaj `sym`).
 - Opis części: krótka nazwa albo jedno, dwa zdania; nagłówek karty to sama część wzoru w jej kolorze, więc opis nie powtarza symbolu.
 - Kolory części trzymają role kursu (statystyka: n i df szałwia, Σ bursztyn, obserwacje niebo, estymator accent, rozrzut i SE wrzos, wartość krytyczna terakota, statystyka testowa i wynik miary indygo, parametr populacji `"param"`).
 - Wzór jednowierszowy łamie się sam przy „=” i `\qquad`; wzory wielowierszowe (`\begin`, `\\`) nie dzielą się na kawałki, więc sprawdzamy je na wąskim ekranie.

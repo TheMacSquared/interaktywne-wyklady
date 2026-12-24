@@ -65,3 +65,11 @@ testthat::test_that("lc_formula_annotated(break_eq) składa wzór w kawałkach t
   no_eq <- html(env$lc_formula_annotated("⟦1|a⟧ + b", "a", break_eq = TRUE))
   testthat::expect_match(no_eq, "$$", fixed = TRUE)
 })
+
+testthat::test_that("lc_formula_steps przyjmuje część wewnątrz innej części", {
+  env <- load_layout()
+  html <- htmltools::renderTags(env$lc_formula_steps("⟦1|R⟧=1-⟦2|(1-⟦3|r⟧)^{n}⟧", c("a", "b", "c")))$html
+  testthat::expect_match(html, "\\class{lc-fs-p2}{(1-\\class{lc-fs-p3}{r})^{n}}", fixed = TRUE)
+  testthat::expect_match(html, "\\((1-r)^{n}\\)", fixed = TRUE)
+  testthat::expect_false(grepl("⟦|⟧", html))
+})
