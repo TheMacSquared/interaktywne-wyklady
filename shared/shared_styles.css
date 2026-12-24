@@ -2803,7 +2803,10 @@ html.lc-focus-open .lc-main { overflow: hidden; }
 /* === Wzór z objaśnieniami krokowymi (lc_formula_steps) ====================
    Pod wzorem pasek kart (scroll-snap): cały wzór → części po kolei → wszystkie
    razem. Część wzoru ma klasę .lc-fs-pK; JS (shared/lc_formula_steps.js)
-   nadaje jej .is-on, a pudełku .is-pick (jedna część) albo .is-all. */
+   nadaje jej .is-on, a pudełku .is-pick (jedna część) albo .is-all.
+   Część wyróżnia zakreślacz: barwne tło (prostokąt .lc-fs-hl w SVG wzoru),
+   mocniejszy odcień i grubsza kreska; reszta wzoru blednie tylko trochę.
+   --fs-pc: kolor części z palety, --fs-hc: kolor znaków, --fs-hbg: tło. */
 .lc-formula-box.lc-fs { container-type: inline-size; --fa-param: #8f7d22; }
 html[data-lc-theme="dark"] .lc-formula-box.lc-fs { --fa-param: var(--upwr-cat-kurkuma); }
 .lc-fs-tex { display: flex; flex-wrap: wrap; justify-content: safe center; align-items: baseline; transition: color .2s; }
@@ -2813,15 +2816,33 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fs { --fa-param: var(--upwr-cat-ku
 .lc-fs-chunk svg { max-width: 100%; height: auto; }
 .lc-fs-chunk.is-gap { margin-left: 1.6em; }
 .lc-fs [class*="lc-fs-p"] { transition: color .2s; }
-.lc-fs.is-pick .lc-fs-tex { color: var(--upwr-ink-subtle); }
-.lc-fs .lc-fs-p1.is-on, .lc-fs.is-all .lc-fs-p1 { color: var(--fs-1); }
-.lc-fs .lc-fs-p2.is-on, .lc-fs.is-all .lc-fs-p2 { color: var(--fs-2); }
-.lc-fs .lc-fs-p3.is-on, .lc-fs.is-all .lc-fs-p3 { color: var(--fs-3); }
-.lc-fs .lc-fs-p4.is-on, .lc-fs.is-all .lc-fs-p4 { color: var(--fs-4); }
-.lc-fs .lc-fs-p5.is-on, .lc-fs.is-all .lc-fs-p5 { color: var(--fs-5); }
-.lc-fs .lc-fs-p6.is-on, .lc-fs.is-all .lc-fs-p6 { color: var(--fs-6); }
-.lc-fs .lc-fs-p7.is-on, .lc-fs.is-all .lc-fs-p7 { color: var(--fs-7); }
-.lc-fs .lc-fs-p8.is-on, .lc-fs.is-all .lc-fs-p8 { color: var(--fs-8); }
+.lc-fs.is-pick .lc-fs-tex { color: color-mix(in srgb, var(--upwr-ink) 68%, var(--upwr-bg)); }
+.lc-fs-p1 { --fs-pc: var(--fs-1); }
+.lc-fs-p2 { --fs-pc: var(--fs-2); }
+.lc-fs-p3 { --fs-pc: var(--fs-3); }
+.lc-fs-p4 { --fs-pc: var(--fs-4); }
+.lc-fs-p5 { --fs-pc: var(--fs-5); }
+.lc-fs-p6 { --fs-pc: var(--fs-6); }
+.lc-fs-p7 { --fs-pc: var(--fs-7); }
+.lc-fs-p8 { --fs-pc: var(--fs-8); }
+.lc-fs :is(.lc-fs-card, .lc-fs-card li) { --fs-pc: var(--fs-c, var(--upwr-ink)); }
+.lc-fs :is([class*="lc-fs-p"], .lc-fs-card, .lc-fs-card li) {
+  --fs-hc: var(--fs-pc);
+  --fs-hbg: color-mix(in srgb, var(--fs-hc) 22%, var(--upwr-surface));
+}
+@supports (color: oklch(from red l c h)) {
+  .lc-fs :is([class*="lc-fs-p"], .lc-fs-card, .lc-fs-card li) { --fs-hc: oklch(from var(--fs-pc) min(l, .44) calc(c * 1.35) h); }
+  html[data-lc-theme="dark"] .lc-fs :is([class*="lc-fs-p"], .lc-fs-card, .lc-fs-card li) { --fs-hc: oklch(from var(--fs-pc) max(l, .8) calc(c * 1.35) h); }
+}
+html[data-lc-theme="dark"] .lc-fs :is([class*="lc-fs-p"], .lc-fs-card, .lc-fs-card li) { --fs-hbg: color-mix(in srgb, var(--fs-hc) 28%, var(--upwr-bg)); }
+/* Tło CSS działa tylko poza SVG (wzory składane w przeglądarce, --no-math). */
+.lc-fs-tex .is-on, .lc-fs.is-all .lc-fs-tex [class*="lc-fs-p"] { color: var(--fs-hc); background: var(--fs-hbg); border-radius: .15em; }
+.lc-fs-tex { padding: .2em .25em; }
+.lc-fs-tex svg { overflow: visible; }
+.lc-fs-tex path { transition: stroke-width .2s; }
+.lc-fs-tex g.is-on path { stroke-width: 26; }
+.lc-fs-hl { fill: transparent; stroke: none; transition: fill .2s; }
+.lc-fs-hl.is-on, .lc-fs.is-all .lc-fs-hl { fill: var(--fs-hbg); }
 .lc-fs-track {
   display: flex; align-items: flex-start; gap: 12px; margin: .5em auto 0; max-width: 40em;
   overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; transition: height .2s; overscroll-behavior-x: contain; scrollbar-width: none;
@@ -2831,8 +2852,10 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fs { --fa-param: var(--upwr-cat-ku
 .lc-fs-track:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 2px; }
 .lc-fs-card { flex: 0 0 100%; box-sizing: border-box; scroll-snap-align: start; padding: .2em .6em;
   text-align: center; color: var(--upwr-ink-soft); }
-.lc-fs-h { font-weight: 600; color: var(--fs-c, var(--upwr-ink)); }
-.lc-fs-sym { color: var(--fs-c); font-weight: 400; }
+.lc-fs-card:not([data-k="0"], .lc-fs-card-all) { font-size: 1.15em; color: var(--upwr-ink); }
+.lc-fs-h { font-weight: 600; color: var(--fs-hc); }
+.lc-fs-sym { display: inline-block; padding: .05em .3em; border-radius: .2em; line-height: 1.5; font-weight: 400;
+  color: var(--fs-hc); background: var(--fs-hbg); }
 .lc-fs-card-all ul { list-style: none; margin: .2em 0 0; padding: 0; }
 .lc-fs-card-all li { margin: .2em 0; }
 .lc-fs-nav { display: flex; justify-content: center; align-items: center; gap: .5em; margin-top: .3em; }
@@ -2851,16 +2874,20 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fs { --fa-param: var(--upwr-cat-ku
 @container (max-width: 560px) {
   .lc-fs .lc-formula-row { flex-wrap: wrap; }
   .lc-fs .lc-formula-row > .lc-formula-num { order: -1; width: 100%; text-align: right; }
+  .lc-fs-card, .lc-fs-card:not([data-k="0"], .lc-fs-card-all) { font-size: 1em; }
   .lc-fs-card { flex-basis: 86%; text-align: left; padding: .55em .8em; background: var(--upwr-surface);
     border: 1px solid var(--upwr-rule); border-left: 4px solid var(--fs-c, var(--upwr-ink-subtle)); border-radius: 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .lc-fs-tex, .lc-fs [class*="lc-fs-p"] { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lc-fs-tex, .lc-fs-tex path, .lc-fs [class*="lc-fs-p"] { transition: none; } }
 @media print {
   .lc-fs-track { display: block; overflow: visible; }
   .lc-fs-card { display: none; }
   .lc-fs-card.lc-fs-card-all { display: block; }
   .lc-fs-nav { display: none; }
   .lc-fs .lc-fs-tex { color: inherit; }
+  .lc-fs .lc-fs-hl { fill: none; }
+  .lc-fs-tex g.is-on path { stroke-width: 1; }
+  .lc-fs .lc-fs-tex .is-on, .lc-fs .lc-fs-sym { background: none; }
   .lc-fs .lc-fs-p1 { color: var(--fs-1); } .lc-fs .lc-fs-p2 { color: var(--fs-2); }
   .lc-fs .lc-fs-p3 { color: var(--fs-3); } .lc-fs .lc-fs-p4 { color: var(--fs-4); }
   .lc-fs .lc-fs-p5 { color: var(--fs-5); } .lc-fs .lc-fs-p6 { color: var(--fs-6); }
