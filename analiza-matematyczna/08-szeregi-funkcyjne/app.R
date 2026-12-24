@@ -61,5 +61,6 @@ ui <- lecture_page(
   lecture_num   = "08",
   lecture_title = "Ciągi i szeregi funkcyjne, szeregi potęgowe",
   module_label  = "Analiza matematyczna",
-  chapters      = .chapters
+  chapters      = .chapters,
+  header_extras = lc_proto_assets(shared_root, app_dir)
 )

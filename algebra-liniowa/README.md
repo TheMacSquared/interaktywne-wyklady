@@ -21,7 +21,7 @@ w `scripts/publish_pages.sh` ani w spisie `scripts/build_index.R`.
 
 Wszystkie wykłady są rozplanowane w `modules/szkic.R`: krótka narracja, między nią widgety,
 na końcu formalizm (`flow` w `shared/lc_draft.R`). Szkice widgetów
-są narysowane w `modules/szkice.R` (`sk()` w `shared/lc_sketch.R`). Działa 7 widgetów w wykładach 06 i 07,
+są narysowane w `modules/szkice.R` (`sk()` w `shared/lc_sketch.R`), a w przeglądarce zastępują je prototypy z `modules/prototypy.js` (`shared/lc_proto.js`). Działa 7 widgetów w wykładach 06 i 07,
 pozostałe są opisane: rodzaj, co widać, co robi student i puenta.
 
 ## Uruchamianie

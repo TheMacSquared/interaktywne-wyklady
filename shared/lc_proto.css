@@ -1,0 +1,17 @@
+/* Prototypy widgetów (lc_proto.js): bursztynowa obwódka i etykieta, jak przy
+   porównywaniu wariantów w DESIGN_CONTRACT.md. Reszta wyglądu pochodzi z rdzenia. */
+.lc-proto-tag{display:inline-block;margin-left:.6em;padding:.1em .6em;border:1.5px solid var(--upwr-cat-bursztyn);border-radius:4px;color:var(--upwr-cat-bursztyn);font-size:.72em;font-weight:600;letter-spacing:.02em;vertical-align:.12em;white-space:nowrap}
+.lc-proto{border:2px solid var(--upwr-cat-bursztyn);border-radius:8px;padding:.9em 1em;margin-bottom:1em}
+.lc-proto-pic{overflow-x:auto}
+.lc-proto-pic svg{display:block;width:100%;min-width:520px;height:auto;font-family:var(--upwr-sans,"IBM Plex Sans",sans-serif);user-select:none;-webkit-user-select:none}
+.lc-proto-msg{min-height:1.5em;margin-top:.5em;color:var(--upwr-ink);line-height:1.5}
+.lc-proto-msg:empty{display:none}
+.lc-proto-drag{cursor:grab;touch-action:none}.lc-proto-drag:active{cursor:grabbing}
+.lc-proto-orbit{cursor:move;touch-action:none}
+.lc-proto-hit{cursor:pointer}
+.lc-proto-hit:hover{opacity:.8}
+.lc-proto-pic :focus{outline:none}
+.lc-proto-pic :focus-visible{outline:2px solid var(--upwr-ink);outline-offset:2px;border-radius:4px}
+.lc-proto-num{width:6em;min-height:44px;padding:.3em .5em;border:1px solid var(--upwr-rule);border-radius:4px;background:var(--upwr-surface);color:var(--upwr-accent);font:600 1em var(--upwr-mono,monospace);text-align:right}
+.lc-proto-num[aria-invalid=true]{border-color:var(--upwr-accent);border-style:dashed}
+.lc-proto-steps{display:flex;flex-direction:row;align-items:center;gap:.8em}

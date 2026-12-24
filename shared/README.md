@@ -13,6 +13,7 @@ Jeden system layoutu, stylów i bibliotek dla kursów `statystyka/` i
 | `lecture_layout.R` | `lecture_page()` i komponenty `lc_*` |
 | `lc_draft.R` | szkice rozdziałów `lc_draft_chapters()`: sytuacja, formalizm i planowany obraz, zanim powstanie treść |
 | `lc_sketch.R` | szkice poglądowe widgetów `sk()`: statyczny SVG w planie wykładu, zanim powstanie rycina |
+| `lc_proto.js`, `lc_proto.css` | prototypy widgetów: rysunek SVG jako funkcja stanu, przeciąganie, klikanie, wpisywanie, kroki, obrót w przestrzeni; zastępują szkic `sk()` o tym samym tytule, z widoczną etykietą „Prototyp” (`lc_proto_assets()` w `lc_draft.R`) |
 | `lc_stat_figures.R`, `lc_stat_figures.js` | ryciny liczone w przeglądarce (`window.lcSF`) |
 | `lc_charts.js` | wspólna obsługa wykresów ECharts (`window.lcCharts`) |
 | `lc_dist.js` | rozkłady i losowanie (`window.lcDist`) |
