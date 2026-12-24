@@ -45,7 +45,7 @@ def main():
     ).split('\0')
     docs = [ROOT / name for name in files if name]
     errors = [error for path in docs if path.is_file() for error in check_links(path)]
-    for course in ('statystyka', 'analiza-ryzyka'):
+    for course in ('statystyka', 'analiza-ryzyka', 'algebra-liniowa', 'analiza-matematyczna'):
         folder = ROOT / course
         names = sorted(app.parent.name for app in folder.glob('*/app.R'))
         expected = [(name[:2], name + '/') for name in names]

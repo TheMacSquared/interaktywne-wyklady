@@ -1,0 +1,40 @@
+/* course_styles.css — arkusz kursu „Algebra liniowa”.
+   Ładowany po shared/shared_styles.css (lista .LC_COURSE$styles w R/course.R). */
+
+/* Macierz składana w przeglądarce (macierz() w R/plane.js): strona statyczna nie
+   ładuje MathJax, a wpisy zmieniają się razem z suwakami. Wiersz wzoru to .lc-hmath. */
+.al-live { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6em 2em; }
+.al-mat {
+  position: relative; display: inline-grid; grid-template-columns: repeat(var(--al-cols), auto);
+  gap: .1em .8em; margin: 0 .15em; padding: .15em .5em; vertical-align: middle; text-align: right;
+}
+.al-mat::before, .al-mat::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: .3em; border: 1.5px solid currentColor;
+}
+.al-mat::before { left: 0; border-right: 0; }
+.al-mat::after { right: 0; border-left: 0; }
+
+/* Suwaki wpisów ułożone jak w macierzy: wiersz pod wierszem, kolumna obok kolumny. */
+.al-entries { display: grid; grid-template-columns: repeat(var(--al-cols), minmax(0, 1fr)); gap: .6em 1.4em; flex: 1 1 18em; }
+.al-entries .lc-sf-slider { min-width: 0; }
+.al-entries-title { grid-column: 1 / -1; font-weight: 600; }
+
+/* Długa suma (reguła Sarrusa) łamie się na telefonie. */
+.al-wrap { white-space: normal; }
+
+/* Płaszczyzna na telefonie: kwadrat zamiast niskiego prostokąta. */
+@media (max-width: 640px) {
+  .lc-sf[data-fig^="al_"]:not([data-fig="al_sarrus"]) .lc-sf-chart { aspect-ratio: 1 / 1 !important; }
+}
+
+/* Macierz do wpisania (al_matrix_input() w R/plane.R). */
+.al-input { display: inline-flex; align-items: center; gap: .4em; margin-right: 1.6em; }
+.al-input-name { font-style: italic; font-weight: 600; white-space: nowrap; }
+.al-input .al-mat { gap: .35em; padding: .35em .6em; }
+.al-field {
+  width: 3.6em; min-height: 44px; padding: 0 .3em; text-align: center;
+  font-family: var(--upwr-mono); font-size: max(16px, 1em); color: var(--upwr-ink);
+  background: var(--upwr-surface); border: 1px solid var(--upwr-rule); border-radius: 4px;
+}
+.al-field:focus { outline: 2px solid var(--upwr-accent); outline-offset: 1px; }
+.al-field[aria-invalid="true"] { border: 2px dashed var(--upwr-accent); }
