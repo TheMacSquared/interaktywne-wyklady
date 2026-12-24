@@ -1,6 +1,6 @@
 // Wzór z objaśnieniami krokowymi (lc_formula_steps w lecture_layout.R).
 // Pasek kart pod wzorem: krok 0 to cały wzór, kroki 1…n barwią część k
-// (reszta wzoru szara), krok n + 1 barwi wszystkie części. Karty przewija
+// (zakreślacz, reszta wzoru bledsza), krok n + 1 barwi wszystkie części. Karty przewija
 // przeglądarka (scroll-snap), więc na telefonie przesuwa się je palcem;
 // przyciski, kreski i strzałki klawiatury przewijają do wskazanej karty.
 (function () {
@@ -10,6 +10,36 @@
   function partK(el) {
     var m = (el.getAttribute('class') || '').match(/lc-fs-p(\d+)/);
     return m ? +m[1] : 0;
+  }
+
+  // Tło zakreślacza: prostokąt pod każdą częścią, na spodzie rysunku SVG, żeby
+  // nie zakrywał sąsiednich znaków. Rozmiar da się zmierzyć dopiero w widocznym
+  // rozdziale, więc wzór ukryty czeka na ResizeObserver.
+  var PAD_X = 110, PAD_Y = 70;   // jednostki SVG wzoru (1000 = 1 em)
+  function addHighlights(box) {
+    if (box._lcFsHl || !box.offsetWidth) return;
+    var parts = box.querySelectorAll('.lc-fs-tex svg g[class*="lc-fs-p"]');
+    // Zwinięte <details> ma szerokość, ale jego wzory nie mają jeszcze wymiarów.
+    if (!parts.length || !parts[0].getBBox().width) return;
+    box._lcFsHl = true;
+    parts.forEach(function (g) {
+      var svg = g.ownerSVGElement;
+      while (svg.ownerSVGElement) svg = svg.ownerSVGElement;
+      var root = svg.querySelector(':scope > g');
+      var b = g.getBBox();
+      if (!root || !b.width) return;
+      var m = root.getScreenCTM().inverse().multiply(g.getScreenCTM());
+      var p = new DOMPoint(b.x, b.y).matrixTransform(m);
+      var q = new DOMPoint(b.x + b.width, b.y + b.height).matrixTransform(m);
+      var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('x', Math.min(p.x, q.x) - PAD_X);
+      r.setAttribute('y', Math.min(p.y, q.y) - PAD_Y);
+      r.setAttribute('width', Math.abs(q.x - p.x) + 2 * PAD_X);
+      r.setAttribute('height', Math.abs(q.y - p.y) + 2 * PAD_Y);
+      r.setAttribute('rx', 110);
+      r.setAttribute('class', 'lc-fs-hl lc-fs-p' + partK(g) + (g.classList.contains('is-on') ? ' is-on' : ''));
+      root.insertBefore(r, root.firstChild);
+    });
   }
 
   function show(box, s) {
@@ -26,6 +56,7 @@
       d.classList.toggle('is-on', on);
       if (on) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
     });
+    addHighlights(box);
     fit(box, s);
     box.querySelector('[data-lc-fs-go="-1"]').disabled = s === 0;
     box.querySelector('[data-lc-fs-go="1"]').disabled = s === n + 1;
@@ -70,7 +101,7 @@
       show(box, 0);
       var t = box.querySelector('.lc-fs-track'), raf = 0;
       // Pokazanie rozdziału i zmiana szerokości zmieniają wysokość kart.
-      if (window.ResizeObserver) new ResizeObserver(function () { fit(box, +box.dataset.step); }).observe(t);
+      if (window.ResizeObserver) new ResizeObserver(function () { addHighlights(box); fit(box, +box.dataset.step); }).observe(t);
       t.addEventListener('scroll', function () {
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(function () { sync(box); });

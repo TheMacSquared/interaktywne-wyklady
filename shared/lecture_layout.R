@@ -808,7 +808,7 @@ lc_formula_annotated <- function(tex, notes, colors = NULL,
 }
 
 # Wzór z objaśnieniami krokowymi: pod wzorem pasek kart, po jednej na krok.
-# Kroki: cały wzór → kolejne części (część w kolorze, reszta wzoru szara) →
+# Kroki: cały wzór → kolejne części (część zakreślona kolorem, reszta wzoru bledsza) →
 # „Wszystkie części razem” (wszystkie części w kolorach i lista opisów).
 # Na wąskim ekranie karty przesuwa się palcem (przewijanie z przyciąganiem,
 # widać brzeg następnej karty); przyciski ‹ ›, kropki i strzałki klawiatury
