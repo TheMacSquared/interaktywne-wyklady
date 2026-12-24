@@ -46,7 +46,8 @@ f9p_12_ui <- f9p_panel("P12", "przypadek brzegowy", "Powtórzone zdarzenie pod O
 # ============================================================================
 # P24 — REDUKCJA BEZWZGLĘDNA I WZGLĘDNA (scena z rachunkami, przed P16A)
 # ============================================================================
-# Tabela jako rysunek: liść, parametr przed → po, zmiana parametru, spadek P(TOP).
+# Tabela jako rysunek: liść, parametr przed → po, zmiana parametru, spadek P(TOP),
+# P(TOP) po zmianie.
 
 f9p24_leaves <- list(
   list(lab = "Zapłon", par = "P(I)", p = f9p_pi, ib = risk_gate_or(c(f9p_d, f9p_s))),
@@ -57,13 +58,14 @@ f9p24_leaves <- list(
 f9p24_svg <- function(mode, delta = 0.004, r = 0.2) {
   num <- function(x) formatC(x, format = "fg", digits = 3, flag = "")
   pct <- function(x) paste0(formatC(100 * x, format = "f", digits = if (100 * x < 10) 1 else 0), "%")
-  hx <- c(10, 220, 410, 590); rh <- 50; y0 <- 62
+  hx <- c(10, 186, 328, 470, 706); bar <- 90; rh <- 50; y0 <- 62
   head <- paste0(
     sprintf('<text x="%d" y="26" font-size="14" font-weight="700">Liść</text>', hx[1]),
     sprintf('<text x="%d" y="26" font-size="14" font-weight="700">Parametr</text>', hx[2]),
     if (mode != "base") paste0(
       sprintf('<text x="%d" y="26" font-size="14" font-weight="700">Zmiana parametru</text>', hx[3]),
-      sprintf('<text x="%d" y="26" font-size="14" font-weight="700">Spadek P(TOP)</text>', hx[4])),
+      sprintf('<text x="%d" y="26" font-size="14" font-weight="700">Spadek P(TOP)</text>', hx[4]),
+      sprintf('<text x="%d" y="26" font-size="14" font-weight="700">P(TOP) po zmianie</text>', hx[5])),
     '<line x1="0" y1="38" x2="860" y2="38" class="f9p24-rule"/>')
   rows <- vapply(seq_along(f9p24_leaves), function(k) {
     L <- f9p24_leaves[[k]]; y <- y0 + (k - 1) * rh
@@ -76,8 +78,9 @@ f9p24_svg <- function(mode, delta = 0.004, r = 0.2) {
         if (mode == "base") num(L$p) else paste(num(L$p), "→", num(new))),
       if (mode != "base") paste0(
         sprintf('<text class="f9p-mono" x="%d" y="%d" font-size="15">−%s (−%s)</text>', hx[3], y + 6, num(L$p - new), pct((L$p - new) / L$p)),
-        sprintf('<rect class="f9p24-bar" x="%d" y="%d" width="%.1f" height="18" rx="2"/>', hx[4], y - 8, 1.6 * 100 * share),
-        sprintf('<text class="f9p-mono" x="%.1f" y="%d" font-size="14">%s (%s)</text>', hx[4] + 1.6 * 100 * share + 8, y + 6, num(dp), pct(share))),
+        sprintf('<rect class="f9p24-bar" x="%d" y="%d" width="%.1f" height="18" rx="2"/>', hx[4], y - 8, bar * share),
+        sprintf('<text class="f9p-mono" x="%.1f" y="%d" font-size="14">%s (%s)</text>', hx[4] + bar * share + 8, y + 6, num(dp), pct(share)),
+        sprintf('<text class="f9p-mono" x="%d" y="%d" font-size="15" font-weight="700">%s</text>', hx[5], y + 6, num(f9p_top - dp))),
       if (k < 3) sprintf('<line x1="0" y1="%d" x2="860" y2="%d" class="f9p24-rule is-soft"/>', y + 28, y + 28) else "")
   }, "")
   f9p_svg(860, y0 + 2 * rh + 34, switch(mode, base = "Stan wyjściowy parametrów liści.",
@@ -97,10 +100,10 @@ f9p24_frames <- list(
     read = "P(TOP) = 0.005 · 0.126 = 0.00063"),
   list(name = "Redukcja bezwzględna", mode = "abs",
     text = "Redukcja bezwzględna: od każdego parametru odejmujemy tę samą liczbę, tu 0.004. Zapłon wygrywa zdecydowanie, ale porównanie jest nieuczciwe: dla zapłonu to usunięcie 80% przypadków, a dla czujki tylko 8%.",
-    read = "spadek P(TOP) = 0.004 · I_B(i); np. zapłon: 0.004 · 0.126 = 0.000504"),
+    read = "spadek P(TOP) = 0.004 · I_B(i); np. zapłon: 0.004 · 0.126 = 0.000504, więc P(TOP) = 0.00063 − 0.000504 = 0.000126"),
   list(name = "Redukcja względna r = 0.2", mode = "rel", r = 0.2,
     text = "Redukcja względna r: każdy parametr obniżamy o ten sam ułamek własnej wartości, czyli p_i zastępujemy przez (1 − r) · p_i. Przy r = 0.2 każdy element staje się o 20% lepszy. Teraz kolejność to zapłon, instalacja, czujka.",
-    read = "np. instalacja: 0.08 → 0.8 · 0.08 = 0.064; spadek P(TOP) = 0.016 · 0.00475 = 0.000076"),
+    read = "np. instalacja: 0.08 → 0.8 · 0.08 = 0.064; spadek P(TOP) = 0.016 · 0.00475 = 0.000076, więc P(TOP) = 0.00063 − 0.000076 = 0.000554"),
   list(name = "Redukcja względna r = 0.5", mode = "rel", r = 0.5,
     text = "Przy r = 0.5 wszystkie spadki rosną w tej samej proporcji, a kolejność się nie zmienia. Spadek procentowy podzielony przez r jest stały dla każdego liścia: to istotność krytyczna.",
     read = "50% / 0.5 = 1; 30% / 0.5 ≈ 0.60; 18% / 0.5 ≈ 0.37"))
