@@ -81,12 +81,15 @@ case_extras <- tags$style(HTML("
   .cp-tools { font-size: 13px; line-height: 1.3; color: var(--upwr-ink-soft); }
   .cp-ref  { font: 12px/1.2 var(--upwr-mono); color: var(--upwr-ink-subtle); }
   .case-pipeline.is-mini { gap: 4px; margin: 4px 0 14px; }
-  .case-pipeline.is-mini .cp-step { border-top-width: 3px; padding-top: 5px; opacity: .45; }
+  .case-pipeline.is-mini .cp-step { border-top-width: 3px; padding-top: 5px;
+      border-top-color: color-mix(in srgb, var(--cp-c) 45%, transparent); }
   .case-pipeline.is-mini .cp-step::after { content: none; }
-  .case-pipeline.is-mini .cp-step.is-done { opacity: .7; }
-  .case-pipeline.is-mini .cp-step.is-current { opacity: 1; border-top-width: 6px; }
+  .case-pipeline.is-mini .cp-step:not(.is-current) :is(.cp-num, .cp-name) { color: var(--upwr-ink-subtle); }
+  .case-pipeline.is-mini .cp-step.is-done { border-top-color: var(--cp-c); }
+  .case-pipeline.is-mini .cp-step.is-current { border-top-width: 6px; border-top-color: var(--cp-c); }
   .case-pipeline.is-mini .cp-name { font-size: 12.5px; font-weight: 500; }
   .case-pipeline.is-mini .is-current .cp-name { font-weight: 700; }
+  .case-pipeline.is-mini .is-current .cp-num { color: var(--upwr-ink); }
   @media (max-width: 700px) {
     .case-pipeline:not(.is-mini) { grid-auto-flow: row; gap: 8px; }
     .case-pipeline:not(.is-mini) .cp-step { border-top: 0; border-left: 4px solid var(--cp-c);

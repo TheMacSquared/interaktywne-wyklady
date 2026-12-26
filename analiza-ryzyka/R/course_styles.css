@@ -23,11 +23,11 @@
 .lc-check-label {
   margin-bottom: 6px;
   font-family: var(--upwr-mono);
-  font-size: 10px;
-  letter-spacing: 2px;
+  font-size: 12px;
+  letter-spacing: .08em;
   text-transform: uppercase;
   font-weight: 700;
-  color: var(--upwr-reference);
+  color: var(--upwr-ink-subtle);
 }
 
 .lc-check p { margin: 0 0 0.6em; }
@@ -64,7 +64,7 @@
   gap: 12px;
 }
 .lc-formula-tex { flex: 1 1 auto; min-width: 0; overflow-x: auto; font-size: 1.3em; color: var(--upwr-ink); }
-.lc-formula-num { flex: 0 0 auto; color: var(--upwr-reference); }
+.lc-formula-num { flex: 0 0 auto; color: var(--upwr-ink-subtle); }
 /* „W praktyce”: język inżyniera przy wzorze lub definicji (risk_practice()). */
 .risk-practice {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .6em;
@@ -117,7 +117,7 @@
   font-size: calc(12px * var(--lc-font-scale));
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--upwr-reference);
+  color: var(--upwr-ink-subtle);
   text-align: center;
 }
 .lc-cm-side { padding-right: 8px; justify-content: flex-end; text-align: right; }
@@ -129,6 +129,8 @@
 }
 .lc-cm-ok  { background: #dfead6; border-color: #b9cfa9; border-left-color: #3f7a3a; }
 .lc-cm-bad { background: #f3dcd8; border-color: #dfb4ad; border-left-color: #a3342a; }
+html[data-lc-theme="dark"] .lc-cm-ok  { background: var(--upwr-sage-tint); border-color: color-mix(in srgb, var(--upwr-sage) 45%, transparent); border-left-color: var(--upwr-sage); }
+html[data-lc-theme="dark"] .lc-cm-bad { background: var(--upwr-accent-tint); border-color: color-mix(in srgb, var(--upwr-accent) 45%, transparent); border-left-color: var(--upwr-accent); }
 .lc-cm-abbr {
   font-family: var(--upwr-mono);
   font-size: calc(20px * var(--lc-font-scale));
@@ -137,6 +139,8 @@
 }
 .lc-cm-ok .lc-cm-abbr  { color: #2f5f2b; }
 .lc-cm-bad .lc-cm-abbr { color: #8a271e; }
+html[data-lc-theme="dark"] .lc-cm-ok .lc-cm-abbr  { color: var(--upwr-sage); }
+html[data-lc-theme="dark"] .lc-cm-bad .lc-cm-abbr { color: var(--upwr-accent); }
 .lc-cm-name { font-weight: 600; margin-top: 4px; }
 .lc-cm-desc { color: var(--upwr-ink-soft); font-size: 0.95em; }
 
@@ -152,7 +156,7 @@
 .lc-annot-op {
   align-self: center;
   font-size: calc(24px * var(--lc-font-scale));
-  color: var(--upwr-reference);
+  color: var(--upwr-ink-subtle);
   text-align: center;
 }
 .lc-annot-symbol {
@@ -231,7 +235,7 @@
   margin: 10px 0 0;
   text-align: center;
   font-size: calc(13px * var(--lc-font-scale));
-  color: var(--upwr-reference);
+  color: var(--upwr-ink-subtle);
 }
 .lc-chain-detail {
   max-width: 680px;

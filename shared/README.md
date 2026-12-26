@@ -20,6 +20,7 @@ Jeden system layoutu, stylów i bibliotek dla kursów `statystyka/` i
 | `lc_dist.js` | rozkłady i losowanie (`window.lcDist`) |
 | `lc_widgets.js`, `lc_dragdrop.js`, `lc_formula.js`, `shared_toc.js` | kontrolki v2, przeciąganie kart, wzór ze znacznikami, spis sekcji |
 | `lc_focus.js` | tryb focus pod rzutnik: powiększenie definicji, zasady, wzoru albo panelu na cały ekran (tylko desktop; `window.lcFocus`) |
+| `lc_zoom.js` | telefon: przycisk „Powiększ” w panelu z rysunkiem o zbyt drobnych napisach, podgląd na cały ekran |
 | `lc_quiz.js` | quiz kafelkowy `lc_tile_quiz()`: losowanie pytań, ocena, wynik (`window.lcTileQuiz`) |
 | `shared_styles.css` | style powłoki i komponentów |
 | `season.js` | kalendarz trybów sezonowych: `lcSeason()`, `lcDomyslnyTryb()` |

@@ -187,7 +187,7 @@ app_extras <- tagList(
     padding: 10px 18px; font-weight: 700; font-size: 15px; color: var(--upwr-ink);
     white-space: nowrap;
   }
-  .tax-node small { font-weight: 400; font-size: 12px; color: var(--upwr-reference); }
+  .tax-node small { font-weight: 400; font-size: 12px; color: var(--upwr-ink-subtle); }
   .tax-leaf {
     border-radius: 8px; padding: 12px 16px; font-weight: 700; font-size: 14px;
     color: white; cursor: pointer; transition: all 0.2s; white-space: nowrap;
@@ -267,7 +267,7 @@ app_extras <- tagList(
     color: var(--tmap-c); border: 1.5px solid var(--tmap-c);
     background: color-mix(in srgb, var(--tmap-c) 10%, var(--upwr-surface));
   }
-  .tmap-none { color: var(--upwr-reference); font-size: 18px; }
+  .tmap-none { color: var(--upwr-ink-subtle); font-size: 18px; }
   @media (max-width: 600px) {
     .tmap { grid-template-columns: 78px repeat(2, minmax(0, 1fr)); gap: 4px; }
     .tmap-row, .tmap-head { font-size: 11px; }

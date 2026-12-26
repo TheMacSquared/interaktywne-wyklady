@@ -229,6 +229,15 @@ element można dołączyć atrybutem `data-lc-focus`. Kod: `shared/lc_focus.js`,
 style: sekcja „Tryb focus” w `shared_styles.css`. Wykład niczego nie musi
 deklarować.
 
+### Rysunki na telefonie
+
+Rysunek SVG o stałym układzie zmniejsza się z ekranem. Gdy na ekranie do 768 px
+najmniejszy napis ma poniżej 9 px, panel dostaje przycisk „Powiększ”
+(`shared/lc_zoom.js`): kopia rysunku w bieżącym stanie otwiera się na cały ekran
+i można ją przesuwać. Wykład niczego nie deklaruje, ale rysunek stoi
+w `figure_panel()` albo w kontenerze z atrybutem `data-lc-zoom`. Kopia służy do czytania; kontrolki zostają w panelu. Nowe
+ryciny projektujemy tak, żeby przycisk nie był potrzebny.
+
 `gloss("hasło", "forma w tekście")` owija pierwsze wprowadzenie kluczowego terminu w każdym rozdziale, nie każde wystąpienie. Hasło musi istnieć w `.GLOSSARY` (`R/glossary.R`), drugi argument to forma odmieniona. Statyczne ramki `lc_feedback()` w UI (np. Problem / Zasada / Werdykt, ściągi) traktujemy jak narrację. Nie owijaj terminów w nagłówkach, przyciskach, quizach, etykietach wykresów ani w tekstach generowanych po stronie serwera (dynamiczny feedback, `renderUI()`).
 
 ## Zakazane Wzorce
@@ -657,8 +666,12 @@ Zasady:
 `lc_table_region()` zostaje dla tabel jeszcze niezmigrowanych; nowe tabele
 korzystają z `lc_table(..., scroll = TRUE)`.
 
-Tekst pomocniczy (`--upwr-ink-subtle`) ma w jasnym motywie kolor `#6e665c`
-(kontrast 4,5:1 na białym tle).
+Tekst pomocniczy (`--upwr-ink-subtle`) ma w każdym motywie kontrast co najmniej
+4,5:1 na tłach strony, paska i panelu (jasny `#6e665c`, ciemny `#9a8f82`).
+`--upwr-reference` to kolor linii odniesienia i obrysów; nie używamy go do tekstu.
+Etykiety wersalikami (nadtytuły, plakietki, „Definicja”, „Dalej”) mają co najmniej
+11 px i rozstrzelenie najwyżej 0,1 em. Stan „nieaktywny” kroku pokazuje kreska
+i kolor tekstu, nie `opacity` na napisie.
 
 ## Bloki treści v2
 
@@ -725,8 +738,8 @@ Treść rozdziału stoi w jednej kolumnie o szerokości `--lc-col` (51.25em, ok.
 820 px przy zwykłym rozmiarze tekstu; skaluje się z trybem rzutnika). Tekst,
 notki, tabele i panele mają tę samą szerokość; prawego marginesu nie ma.
 `width_mode = "text"` i `"wide"` dają ten sam panel na całą szerokość kolumny,
-`"compact"` dopasowuje panel do treści. Akapity i notki są justowane
-z dzieleniem wyrazów (`lang="pl"`), a na wąskim ekranie wyrównane do lewej.
+`"compact"` dopasowuje panel do treści. Akapity i notki są wyrównane
+do lewej na każdym ekranie, bez justowania i dzielenia wyrazów (decyzja 2026-12-26).
 `lc_chapter_next()` to blok w treści, wyrównany do prawej.
 
 ## Widgety krokowe

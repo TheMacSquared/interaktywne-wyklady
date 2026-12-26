@@ -247,7 +247,7 @@ lc_sf_styles <- function() tags$style(HTML("
   .lc-sf { position: relative; }
   /* Rycina chowa elementy atrybutem hidden; style przycisków (display) by go przebiły. */
   .lc-sf [hidden] { display: none !important; }
-  .lc-sf-empty { text-align: center; color: var(--upwr-reference); font-size: 1.2em; padding: 3em 0; }
+  .lc-sf-empty { text-align: center; color: var(--upwr-ink-subtle); font-size: 1.2em; padding: 3em 0; }
   .lc-sf-chart { position: relative; width: 100%; min-height: 14em; }
   .lc-sf-chart.is-strip { min-height: 7em; }
   .lc-sf-chart > .lc-ec { position: absolute; inset: 0; }

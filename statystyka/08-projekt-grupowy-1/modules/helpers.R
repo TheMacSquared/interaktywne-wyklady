@@ -97,9 +97,12 @@ pg_styles <- tags$style(HTML("
   .pg-name { font-weight: 600; font-size: 14.5px; line-height: 1.2; color: var(--upwr-ink); }
   .pg-sub  { font-size: 12.5px; line-height: 1.3; color: var(--upwr-ink-soft); }
   .pg-map.is-mini .pg-steps { gap: 4px; }
-  .pg-map.is-mini .pg-step { border-top-width: 3px; padding-top: 5px; opacity: .45; }
-  .pg-map.is-mini .pg-step.is-done { opacity: .7; }
-  .pg-map.is-mini .pg-step.is-current { opacity: 1; border-top-width: 6px; }
+  .pg-map.is-mini .pg-step { border-top-width: 3px; padding-top: 5px;
+    border-top-color: color-mix(in srgb, var(--pg-c) 45%, transparent); }
+  .pg-map.is-mini .pg-step:not(.is-current) :is(.pg-num, .pg-name) { color: var(--upwr-ink-subtle); }
+  .pg-map.is-mini .pg-step.is-done { border-top-color: var(--pg-c); }
+  .pg-map.is-mini .pg-step.is-current { border-top-width: 6px; border-top-color: var(--pg-c); }
+  .pg-map.is-mini .is-current .pg-num { color: var(--upwr-ink); }
   .pg-map.is-mini .pg-name { font-size: 12px; font-weight: 500; }
   .pg-map.is-mini .is-current .pg-name { font-weight: 700; }
   @media (max-width: 700px) {
