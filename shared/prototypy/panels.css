@@ -62,8 +62,11 @@ html[data-st] .lc-focus-btn {display:none}
 .st-card summary span:first-child {color:var(--upwr-accent);font:italic 600 1.15em var(--upwr-serif)}
 .st-card details>div {padding:.4em 0 .4em 2.25em;line-height:1.55}
 .st-model .st-folds details>ul {padding-left:1.4em}
+/* Mapa analizy (case studies): kroki czytamy wierszami, najwyżej trzy w rzędzie. */
+.st-model .case-pipeline.st-folds {grid-auto-flow:row}
 @container lc-fig (min-width:640px) {
-  .st-model .case-pipeline.st-folds,.st-model .pm-steps.st-folds {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.2em;align-items:start}
+  .st-model .case-pipeline.st-folds {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em 1.2em;align-items:start}
+  .st-model .pm-steps.st-folds {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.2em;align-items:start}
   .st-model .pm-steps.st-folds {grid-template-rows:repeat(4,auto);grid-auto-flow:column}
 }
 .st-model .st-folds:not(.st-card) details {padding:.18em .6em}

@@ -311,7 +311,7 @@ lecture_page <- function(lecture_id      = NULL,
         `data-lc-theme` = "light",
         title = "Jasny tryb",
         `aria-label` = "Jasny tryb",
-        "J"
+        tags$i(class = "bi bi-sun", `aria-hidden` = "true")
       ),
       tags$button(
         class = "lc-theme-option",
@@ -319,7 +319,7 @@ lecture_page <- function(lecture_id      = NULL,
         `data-lc-theme` = "dark",
         title = "Ciemny tryb",
         `aria-label` = "Ciemny tryb",
-        "C"
+        tags$i(class = "bi bi-moon-stars", `aria-hidden` = "true")
       ),
       # Tryb sezonowy: przycisk zostaje tylko w sezonie (daty w season.js),
       # poza nim usuwa go shared_toc.js.
@@ -330,7 +330,7 @@ lecture_page <- function(lecture_id      = NULL,
         `data-lc-season` = "winter",
         title = "Zimowy tryb",
         `aria-label` = "Zimowy tryb",
-        "Z"
+        tags$i(class = "bi bi-snow", `aria-hidden` = "true")
       )
     )
   )
@@ -407,6 +407,8 @@ lecture_page <- function(lecture_id      = NULL,
       includeScript(file.path(shared_root, "lc_drawer.js")),
       # Tryb focus (rzutnik): powiększenie definicji, zasad, wzorów i paneli.
       includeScript(file.path(shared_root, "lc_focus.js")),
+      # Telefon: rysunki z drobnymi napisami otwierane w oknie do przesuwania.
+      includeScript(file.path(shared_root, "lc_zoom.js")),
       tags$script(HTML("
 function lcUpdateTabsScrollState(list) {
   if (!list) return;
@@ -1083,7 +1085,7 @@ html[data-lc-theme=\"dark\"] {
   --upwr-surface-sunken:    #1b1815;
   --upwr-ink:               #f7efe4;
   --upwr-ink-soft:          #ded1c2;
-  --upwr-ink-subtle:        #8d8276;
+  --upwr-ink-subtle:        #9a8f82;
   --upwr-reference:         #aa9d90;
   --upwr-rule:              #4a4238;
   --upwr-rule-soft:         #342f29;

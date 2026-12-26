@@ -131,7 +131,7 @@ warunki_ratio_figure <- local({
     bx, by, br, ax, ay, ar, rx, ry, round(br * k, 1),
     round(rx + (ax - bx) * k, 1), round(ry + (ay - by) * k, 1), round(ar * k, 1),
     round(rx + (ax - bx) * k - 22, 1), round(ry + (ay - by) * k + 26, 1))
-  tags$figure(class = "lc-ratio", HTML(svg),
+  tags$figure(class = "lc-ratio", `data-lc-zoom` = "", HTML(svg),
     tags$figcaption("Filtr B nie zmienia części wspólnej A ∩ B — zmienia tylko to, do czego ją porównujemy: do całego świata albo do samego B."))
 })
 
@@ -174,7 +174,7 @@ warunki_chain_figure <- local({
     '<tspan class="is-3">0.12</tspan> = <tspan class="is-res">0.009</tspan></text>',
     '<text class="lc-chain2-den" x="340" y="426" text-anchor="middle">9 na 1000 zmian; mianowniki: 1000 → 250 → 75</text>',
     '</svg>')
-  tags$figure(class = "lc-chain2", HTML(svg),
+  tags$figure(class = "lc-chain2", `data-lc-zoom` = "", HTML(svg),
     tags$figcaption("Każda gałąź liczy udział wewnątrz grupy, do której już doszliśmy; iloczyn wraca do wspólnego mianownika 1000 zmian."))
 })
 

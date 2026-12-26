@@ -93,7 +93,7 @@ ui <- lecture_page(
     includeScript(file.path(app_dir, "modules", "figures.js")),
     lc_sf_styles(),
     tags$style(HTML("
-      .lc-sf-empty { text-align: center; color: var(--upwr-reference); font-size: 1.2em; padding: 3em 0; }
+      .lc-sf-empty { text-align: center; color: var(--upwr-ink-subtle); font-size: 1.2em; padding: 3em 0; }
     "))
   )
 )

@@ -9,18 +9,18 @@
 
   # Moduły w górnym pasku
   modules = list(
-    list(num = "0",    slug = "wstep",      title = "Dane i populacja",            short = "Wstęp",        href = "#"),
-    list(num = "I",    slug = "opisowa",    title = "Statystyka opisowa",          short = "Opisowa",      href = "#"),
-    list(num = "II",   slug = "zwiazki",    title = "Związki dwóch zmiennych",     short = "Związki",      href = "#"),
-    list(num = "III",  slug = "rozklady",   title = "Rozkłady prawdopodobieństwa", short = "Rozkłady",     href = "#"),
-    list(num = "IV",   slug = "przedzialy", title = "Przedziały ufności",          short = "Przedziały",   href = "#"),
-    list(num = "V",    slug = "testowanie", title = "Testowanie",                  short = "Testowanie",   href = "#"),
-    list(num = "VI",   slug = "zalozenia",  title = "Założenia testów",            short = "Założenia",    href = "#"),
-    list(num = "VII",  slug = "regresja",   title = "Regresja",                    short = "Regresja",     href = "#"),
-    list(num = "VIII", slug = "projekt-1",  title = "Projekt grupowy I",           short = "Projekt cz. I",  href = "#"),
-    list(num = "IX",   slug = "dane",       title = "Dobre dane",                  short = "Dane",         href = "#"),
-    list(num = "X",    slug = "projekt-2",  title = "Projekt grupowy II",          short = "Projekt cz. II", href = "#"),
-    list(num = "XI",   slug = "case",       title = "Case studies",                short = "Case studies", href = "#"),
+    list(num = "00", slug = "wstep",      title = "Dane i populacja",            short = "Wstęp",        href = "#"),
+    list(num = "01", slug = "opisowa",    title = "Statystyka opisowa",          short = "Opisowa",      href = "#"),
+    list(num = "02", slug = "zwiazki",    title = "Związki dwóch zmiennych",     short = "Związki",      href = "#"),
+    list(num = "03", slug = "rozklady",   title = "Rozkłady prawdopodobieństwa", short = "Rozkłady",     href = "#"),
+    list(num = "04", slug = "przedzialy", title = "Przedziały ufności",          short = "Przedziały",   href = "#"),
+    list(num = "05", slug = "testowanie", title = "Testowanie",                  short = "Testowanie",   href = "#"),
+    list(num = "06", slug = "zalozenia",  title = "Założenia testów",            short = "Założenia",    href = "#"),
+    list(num = "07", slug = "regresja",   title = "Regresja",                    short = "Regresja",     href = "#"),
+    list(num = "08", slug = "projekt-1",  title = "Projekt grupowy I",           short = "Projekt cz. I",  href = "#"),
+    list(num = "09", slug = "dane",       title = "Dobre dane",                  short = "Dane",         href = "#"),
+    list(num = "10", slug = "projekt-2",  title = "Projekt grupowy II",          short = "Projekt cz. II", href = "#"),
+    list(num = "11", slug = "case",       title = "Case studies",                short = "Case studies", href = "#"),
     # Listy zadań i quizy do ćwiczeń: gotowe strony z folderu przedmiotu, kopiowane
     # do <kurs>/cwiczenia/ (scripts/sync_cwiczenia.sh). kind = "practice":
     # zakładka wyróżniona i prowadząca wprost do pliku (href).

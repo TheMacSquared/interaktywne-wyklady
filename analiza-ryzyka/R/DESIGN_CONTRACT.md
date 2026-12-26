@@ -450,8 +450,8 @@ Treść rozdziału stoi w jednej kolumnie o szerokości `--lc-col` (51.25em, ok.
 820 px przy zwykłym rozmiarze tekstu; skaluje się z trybem rzutnika). Tekst,
 notki, tabele i panele mają tę samą szerokość; prawego marginesu nie ma.
 `width_mode = "text"` i `"wide"` dają ten sam panel na całą szerokość kolumny,
-`"compact"` dopasowuje panel do treści. Akapity i notki są justowane
-z dzieleniem wyrazów (`lang="pl"`), a na wąskim ekranie wyrównane do lewej.
+`"compact"` dopasowuje panel do treści. Akapity i notki są wyrównane
+do lewej na każdym ekranie, bez justowania i dzielenia wyrazów (decyzja 2026-12-26).
 `lc_chapter_next()` to blok w treści, wyrównany do prawej.
 
 ## Widgety krokowe
