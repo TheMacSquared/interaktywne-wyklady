@@ -478,7 +478,9 @@ ch2_ui <- list(
       takich jak zadowolenie, kategorię środkową już można wskazać; tę miarę,
       ", gloss("mediana", "medianę"), ", poznamy w następnym rozdziale."),
 
-    los_stat_guide("zmienna-jakosciowa"),
+    los_stat_guide("tabela-liczebnosci"),
+
+    los_stat_guide("wykres-slupkowy"),
 
     lc_chapter_next(
       num       = "03",

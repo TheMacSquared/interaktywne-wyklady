@@ -807,6 +807,7 @@ Dwa wzorce, wybierane per widget:
   wykres o stałej proporcji, opis kroku i nawigacja „‹ Wstecz” / „Dalej ›”,
   strzałki ← →. Gdy nazwy kroków niosą narrację (np. budowa histogramu).
   Rysunek i opis kroku: rycina lcSF (`fig.text`, pole `<id>_text`) albo `texts = `;
+  napis nad opisem inny niż „Krok 2 z 5 · nazwa”: `kickers = `;
   kontrolka aktywna od kroku k w
   `lc_step_from(k, ...)` (wcześniej wyszarzona).
 - `lc_step_nav()` + `lc_step_text()` — kreski i „Dalej”, gdy liczy się

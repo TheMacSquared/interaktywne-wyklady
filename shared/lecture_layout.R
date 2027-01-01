@@ -2260,11 +2260,12 @@ em_ <- function(...) tags$em(..., .noWS = "outside")
 # kroku i nawigacja. Kroki od 1. Logika: shared/lc_widgets.js.
 # body: treść widgetu (np. rycina lcSF: lc_sf_chart()). Opis kroku: `texts` (lista
 # opisów, po jednym na krok) albo pole <id>_text, które wypełnia rycina lcSF (fig.text).
+# kickers: napisy nad opisem kroku zamiast domyślnych „Krok 2 z 5 · nazwa”.
 # above: treść między paskiem kroków a wykresem (np. tabela i odczyty w rzędzie).
 lc_step_widget <- function(id, steps, body, toolbar = NULL, title = NULL,
-                           extra = NULL, above = NULL, texts = NULL) {
+                           extra = NULL, above = NULL, texts = NULL, kickers = NULL) {
   n <- length(steps)
-  stopifnot(n >= 2, is.null(texts) || length(texts) == n)
+  stopifnot(n >= 2, is.null(texts) || length(texts) == n, is.null(kickers) || length(kickers) == n)
   tags$div(
     class = "lc-stepper", id = id, `data-lc-step` = 1L,
     tags$div(class = "lc-stepper-head",
@@ -2277,6 +2278,7 @@ lc_step_widget <- function(id, steps, body, toolbar = NULL, title = NULL,
       lapply(seq_len(n), function(i) tags$li(
         tags$button(type = "button", class = "lc-step-tab", `data-lc-go` = i,
                     `aria-current` = if (i == 1L) "step",
+                    `data-lc-kicker` = if (!is.null(kickers)) kickers[[i]],
                     tags$b(i), tags$span(steps[[i]]))
       ))
     ),
@@ -2284,7 +2286,8 @@ lc_step_widget <- function(id, steps, body, toolbar = NULL, title = NULL,
     tags$div(class = "lc-step-body", body),
     tags$div(class = "lc-stepper-foot",
       tags$div(class = "lc-stepper-text", `aria-live` = "polite",
-        tags$span(class = "lc-stepper-kicker", sprintf("Krok 1 z %d · %s", n, steps[[1]])),
+        tags$span(class = "lc-stepper-kicker", 
+          if (is.null(kickers)) sprintf("Krok 1 z %d · %s", n, steps[[1]]) else kickers[[1]]),
         if (is.null(texts)) {
           tags$span(id = paste0(id, "_text"))
         } else {

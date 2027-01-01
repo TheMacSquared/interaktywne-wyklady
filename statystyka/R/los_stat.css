@@ -22,10 +22,12 @@
 .lc-los-shot{position:relative;border:1px solid var(--upwr-rule);border-radius:6px;background:#fff}
 .lc-los-shot img{display:block;width:100%;height:auto;aspect-ratio:7/4;object-fit:cover;border-radius:5px}
 .lc-los-hit{position:absolute;padding:0;border:0;border-radius:6px;background:none;cursor:pointer}
-.lc-los-hit:hover,.lc-los-shot:has(.lc-los-mark:hover) .lc-los-hit{box-shadow:0 0 0 2px var(--upwr-accent),0 0 0 4px #fff}
+.lc-los-hit:hover,.lc-los-hit:has(+.lc-los-mark:hover){box-shadow:0 0 0 2px var(--upwr-accent),0 0 0 4px #fff}
 .lc-los-mark{position:absolute;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;cursor:pointer;transform:translate(-50%,-50%);border-radius:50%;background:var(--upwr-accent);color:#fff;font:700 14px/1 var(--upwr-mono);box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--upwr-accent) 35%,transparent)}
 .lc-los-mark::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 .lc-los-mark:hover,.lc-los-hit:hover+.lc-los-mark{box-shadow:0 0 0 2px #fff,0 0 0 6px var(--upwr-accent)}
+/* Odhaczony numer na kadrze z kilkoma kliknięciami. */
+.lc-los-mark.is-ticked{background:#fff;color:var(--upwr-accent);box-shadow:0 0 0 2px var(--upwr-accent)}
 .lc-los-mark:focus-visible{outline:3px solid var(--upwr-ink);outline-offset:4px}
 .lc-los .lc-stepper-foot{align-items:flex-start;border-top:0}
 .lc-los-v{margin:.9em 0 0;font-size:.82em;color:var(--upwr-ink-subtle)}
