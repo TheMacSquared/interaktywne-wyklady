@@ -2,12 +2,12 @@
 #
 #   c7p_7_ui   — Piaskownica „Te same awarie, dwa mianowniki” (P7): scena okno
 #                (modules/proto_re.js), park 200 wentylatorów, okno 300 h. Przy
-#                t = 1000 h oferta A: 19 z 200 i 19 ze 103; przy 3000 h: 5 z 200 i 5 z 27.
+#                t = 1000 h oferta 1: 19 z 200 i 19 ze 103; przy 3000 h: 5 z 200 i 5 z 27.
 #   c7p_9_ui   — Pojęcie „MTTF to pole pod R(t)” (P9), 4 kadry policzone w R: sto
-#                linii → obwiednia R(t) → prostokąt o tym samym polu → oferta B.
+#                linii → obwiednia R(t) → prostokąt o tym samym polu → oferta 2.
 #   c7p_11_ui  — Pojęcie „Ocalali wyglądają jak nowi” (P11), 4 kadry: nowy park →
 #                po 1000 h → zegar od zera → to samo dla parku, który się zużywa.
-#                Liczby: 143 z 200 i 74 ze 103 (0.72); oferta B: 92 ze 141 (0.65)
+#                Liczby: 143 z 200 i 74 ze 103 (0.72); oferta 2: 92 ze 141 (0.65)
 #                wobec 183 z 200 (0.92), jak w przykładach 7.5 i 7.11.
 # Wymaga: stop_proto_common.R.
 
@@ -41,7 +41,7 @@ c7p_7_ui <- tagList(c7pe_css,
       models = list(a = list(beta = 1, eta = c7p_mttf), b = list(beta = c7p_beta, eta = c7p_eta))),
     tags$div(class = "c7p-nav",
       c7pe_slider("c7p7_t", "Początek okna t", 0, 3600, 1000, 100, suffix = " h"),
-      c7p_seg("model", "Hala", c("oferta A" = "a", "oferta B" = "b"))),
+      c7p_seg("model", "Hala", c("oferta 1" = "a", "oferta 2" = "b"))),
     tags$div(class = "lc-reads c7pe-reads",
       lc_readout("\\(F(t)\\): zawiodło przed t", c7p_out("before")),
       lc_readout("\\(R(t)\\): działa w chwili t", c7p_out("surv")),
@@ -89,10 +89,10 @@ c7p9_box <- function(m, label) paste0(
 c7p9_svg <- function(step) {
   b <- step == 4
   t <- if (b) c7p9_b else c7p9_a
-  aria <- c("Sto linii życia oferty A ułożonych od najkrótszej do najdłuższej.",
+  aria <- c("Sto linii życia oferty 1 ułożonych od najkrótszej do najdłuższej.",
     "Obwiednia linii życia to krzywa niezawodności; po 1000 godzinach działa 51 ze 100.",
     "Prostokąt o podstawie 1500 godzin i wysokości 1 ma to samo pole co obszar pod krzywą niezawodności.",
-    "Oferta B: inny kształt krzywej niezawodności, to samo pole 1500 godzin.")[step]
+    "Oferta 2: inny kształt krzywej niezawodności, to samo pole 1500 godzin.")[step]
   c7p_svg(860, c7pe_base + 44, aria,
     c7pe_park(t, if (b) "c7p-life-b" else "c7p-life-a"),
     c7p_axis(c7pe_x, c7pe_base + 4, seq(0, 4000, 1000), "czas pracy (h)"),
@@ -106,7 +106,7 @@ c7p9_svg <- function(step) {
 
 c7p9_frames <- list(
   list(name = "Sto linii życia",
-    text = "Sto wentylatorów oferty A z rozdziału 1: linia to czas pracy jednego egzemplarza, od najkrótszej do najdłuższej.",
+    text = "Sto wentylatorów oferty 1 z rozdziału 1: linia to czas pracy jednego egzemplarza, od najkrótszej do najdłuższej.",
     read = NULL),
   list(name = "Obwiednia",
     text = "W każdej chwili t liczymy linie, które sięgają dalej. Ich udział to R(t), a brzeg zamalowanego obszaru to krzywa niezawodności.",
@@ -114,8 +114,8 @@ c7p9_frames <- list(
   list(name = "Pole",
     text = "Zamalowany obszar to suma długości linii podzielona przez ich liczbę, czyli średni czas życia. Prostokąt 1500 h × 1 ma to samo pole.",
     read = "MTTF = pole pod R(t) = 1500 h"),
-  list(name = "Oferta B",
-    text = "Oferta B ma inną krzywą: mało krótkich linii, żadnej bardzo długiej. Pole wychodzi to samo.",
+  list(name = "Oferta 2",
+    text = "Oferta 2 ma inną krzywą: mało krótkich linii, żadnej bardzo długiej. Pole wychodzi to samo.",
     read = "pole pod R(t): 1500 h w obu ofertach")
 )
 
@@ -166,7 +166,7 @@ c7p11_frames <- local({
   a <- c7p11_cnt$a; b <- c7p11_cnt$b
   list(
     list(name = "Nowa hala",
-      text = "Dwieście nowych wentylatorów o stałym hazardzie (oferta A). Zapamiętaj kształt brzegu i udział tych, które przetrwają pierwsze 500 h.",
+      text = "Dwieście nowych wentylatorów o stałym hazardzie (oferta 1). Zapamiętaj kształt brzegu i udział tych, które przetrwają pierwsze 500 h.",
       read = sprintf("pierwsze 500 h przetrwa %d z 200 = %s", a[["new"]], c7p_num(a[["new"]] / 200, 2))),
     list(name = "Po 1000 h",
       text = "Mija 1000 h. Część wentylatorów zawiodła; zostają ci, którzy wciąż działają.",
@@ -175,7 +175,7 @@ c7p11_frames <- local({
       text = "Bierzemy tylko ocalałych i liczymy im czas od nowa. Brzeg ma ten sam kształt co w nowej hali: wiek niczego nie zmienił.",
       read = sprintf("kolejne 500 h przetrwa %d ze %d = %s", a[["later"]], a[["alive"]], c7p11_frac("a"))),
     list(name = "Zużywające się wentylatory",
-      text = "To samo dla oferty B, w której hazard rośnie. Ocaleli po 1000 h wypadają poniżej brzegu nowej hali: te wentylatory pamiętają swój wiek.",
+      text = "To samo dla oferty 2, w której hazard rośnie. Ocaleli po 1000 h wypadają poniżej brzegu nowej hali: te wentylatory pamiętają swój wiek.",
       read = sprintf("kolejne 500 h przetrwa %d ze %d = %s; nowych: %d z 200 = %s", b[["later"]], b[["alive"]], c7p11_frac("b"),
         b[["new"]], c7p_num(b[["new"]] / 200, 2)))
   )

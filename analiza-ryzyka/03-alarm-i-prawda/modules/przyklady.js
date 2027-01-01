@@ -84,9 +84,9 @@
       v.textContent = E.react ? "→ reagować" : "→ najpierw zweryfikować";
       svg("line", { class: "lc-ex-thr", x1: xs, x2: xs, y1: y - 24, y2: y + 8, "stroke-width": 2.5 }, all);
       var a = anchorFor(xs);
-      txt({ class: "lc-ex-thr-label", x: xs, dx: dxFor(a), y: y + 27, "text-anchor": a }, "q* = " + E.qstarText, all);
+      txt({ class: "lc-ex-thr-label", x: xs, dx: dxFor(a), y: y + 27, "text-anchor": a }, "p* = " + E.qstarText, all);
       svg("circle", { class: "lc-ex-dot", cx: xq, cy: y, r: 8 }, all);
-      txt({ class: "lc-ex-dot-label", x: xq + 13, y: y - 6, "text-anchor": "start" }, "q = " + E.qText, all);
+      txt({ class: "lc-ex-dot-label", x: xq + 13, y: y - 6, "text-anchor": "start" }, "P(A | alarm) = " + E.qText, all);
     });
     svg("line", { class: "lc-ex-axis", x1: X0, x2: X1, y1: tickY, y2: tickY, "stroke-width": 1, opacity: 0.5 }, all);
     ticks(all, tickY);
@@ -113,13 +113,13 @@
         out("c").textContent = E.cText;
         out("L").textContent = E.LText;
         fill(out("formula"), [
-          span("lc-ex-is-qs", "q*"), span("lc-ex-op", "="),
+          span("lc-ex-is-qs", "p*"), span("lc-ex-op", "="),
           span("lc-ex-is-c", "c"), span("lc-ex-op", "/"), span("lc-ex-is-L", "L"), span("lc-ex-op", "="),
           span("lc-ex-is-c", E.cText), span("lc-ex-op", "/"), span("lc-ex-is-L", E.LText),
           span("lc-ex-op", E.qstarEq), span("lc-ex-is-qs", E.qstarText)
         ]);
         fill(out("cmp"), [
-          span("lc-ex-is-q", "q = " + E.qText), span("lc-ex-op", " " + E.cmp + " "), span("lc-ex-is-qs", "q* = " + E.qstarText)
+          span("lc-ex-is-q", "P(A | alarm) = " + E.qText), span("lc-ex-op", " " + E.cmp + " "), span("lc-ex-is-qs", "p* = " + E.qstarText)
         ]);
         var v = out("verdict");
         v.textContent = E.verdict;
@@ -130,9 +130,9 @@
         dot.style.transform = "translate(" + xq + "px,0)";
         var a = anchorFor(xs), b = anchorFor(xq);
         thrLabel.setAttribute("text-anchor", a); thrLabel.setAttribute("dx", dxFor(a));
-        thrLabel.textContent = "q* = " + E.qstarText;
+        thrLabel.textContent = "p* = " + E.qstarText;
         dotLabel.setAttribute("text-anchor", b); dotLabel.setAttribute("dx", b === "start" ? -10 : (b === "end" ? 10 : 0));
-        dotLabel.textContent = "q = " + E.qText;
+        dotLabel.textContent = "P(A | alarm) = " + E.qText;
       }
       prevBtn.disabled = i === 0;
       nextBtn.disabled = i === last;

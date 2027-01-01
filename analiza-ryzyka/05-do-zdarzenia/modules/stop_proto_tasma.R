@@ -61,31 +61,31 @@ d5p_rule_frames <- list(
   list(name = "Ten sam protokół",
     text = "Taśma to 50 kontroli palet z Bananpolu. Dwóch audytorów czyta ten sam protokół. Wada to kratka w kolorze akcentu.",
     read = NULL),
-  list(name = "Audytor A",
-    text = "Audytor A ma zlecenie: skontrolować 50 palet. Kończy po pięćdziesiątej kontroli, bez względu na liczbę wad.",
+  list(name = "Audytor 1",
+    text = "Audytor 1 ma zlecenie: skontrolować 50 palet. Kończy po pięćdziesiątej kontroli, bez względu na liczbę wad.",
     read = sprintf("n = 50 ustalone;  wad: Y = %d", d5p_wads_50)),
-  list(name = "Audytor B",
-    text = "Audytor B ma inne zlecenie: znaleźć trzy wady. Kończy w chwili trzeciej wady, a kolejne kontrole się nie odbywają.",
+  list(name = "Audytor 2",
+    text = "Audytor 2 ma inne zlecenie: znaleźć trzy wady. Kończy w chwili trzeciej wady, a kolejne kontrole się nie odbywają.",
     read = sprintf("r = %d ustalone;  kontroli: X = %d", d5p_r, d5p_third_wad)),
   list(name = "Co jest losowe",
-    text = "Te same kontrole, inna chwila zatrzymania. A z góry zna liczbę kontroli, a liczbę wad pokaże dopiero protokół. B z góry zna liczbę wad, a nie wie, ile kontroli to zajmie.",
-    read = "A: losowa liczba wad;  B: losowa liczba kontroli"),
-  list(name = "Gdy B potrzebuje więcej",
-    text = "Zmieńmy zlecenie B: sześć wad zamiast trzech. W 50 kontrolach A jest ich tylko pięć, więc B kontroluje dalej, niż sięga cały protokół A. Reguła „do r-tej wady” nie ma z góry ustalonej granicy liczby kontroli.",
-    read = sprintf("A: n = 50, Y = %d;  B: r = 6, X = %d", d5p_wads_50, d5p_sixth_wad))
+    text = "Te same kontrole, inna chwila zatrzymania. Audytor 1 z góry zna liczbę kontroli, a liczbę wad pokaże dopiero protokół. Audytor 2 z góry zna liczbę wad, a nie wie, ile kontroli to zajmie.",
+    read = "Audytor 1: losowa liczba wad;  audytor 2: losowa liczba kontroli"),
+  list(name = "Gdy audytor 2 potrzebuje więcej",
+    text = "Zmieńmy zlecenie audytora 2: sześć wad zamiast trzech. W 50 kontrolach audytora 1 jest ich tylko pięć, więc audytor 2 kontroluje dalej, niż sięga cały protokół audytora 1. Reguła „do r-tej wady” nie ma z góry ustalonej granicy liczby kontroli.",
+    read = sprintf("Audytor 1: n = 50, Y = %d;  audytor 2: r = 6, X = %d", d5p_wads_50, d5p_sixth_wad))
 )
 
 d5p_rule_svg <- function(step) {
   body <- switch(step,
     paste0(d5p_rule_row(80), d5p_rule_axis(111)),
     paste0(d5p_rule_row(80, stop = d5p_tape_n, limit_label = "stop: 50"), d5p_rule_axis(111)),
-    paste0(d5p_rule_row(80, stop = d5p_third_wad, label = "B", limit_label = sprintf("stop: %d", d5p_third_wad)),
+    paste0(d5p_rule_row(80, stop = d5p_third_wad, label = "2", limit_label = sprintf("stop: %d", d5p_third_wad)),
       d5p_rule_axis(111)),
-    paste0(d5p_rule_row(60, stop = d5p_tape_n, label = "A", limit_label = "stop: 50"),
-      d5p_rule_row(130, stop = d5p_third_wad, label = "B", limit_label = sprintf("stop: %d", d5p_third_wad)),
+    paste0(d5p_rule_row(60, stop = d5p_tape_n, label = "1", limit_label = "stop: 50"),
+      d5p_rule_row(130, stop = d5p_third_wad, label = "2", limit_label = sprintf("stop: %d", d5p_third_wad)),
       d5p_rule_axis(161)),
-    paste0(d5p_rule_row(60, stop = d5p_tape_n, label = "A", limit_label = "stop: 50"),
-      d5p_rule_row(130, stop = d5p_sixth_wad, label = "B", n_cells = length(d5p_long_tape),
+    paste0(d5p_rule_row(60, stop = d5p_tape_n, label = "1", limit_label = "stop: 50"),
+      d5p_rule_row(130, stop = d5p_sixth_wad, label = "2", n_cells = length(d5p_long_tape),
         tape_outcomes = d5p_long_tape, limit_label = sprintf("stop: %d", d5p_sixth_wad)),
       d5p_rule_axis(161, max_n = length(d5p_long_tape)))
   )
@@ -93,8 +93,8 @@ d5p_rule_svg <- function(step) {
     "Taśma 50 kontroli palet z pięcioma wadami, wspólna dla obu audytorów.",
     "Taśma 50 kontroli z pionową linią po pięćdziesiątej kontroli.",
     "Taśma kontroli zatrzymana po trzeciej wadzie, przy 24. kontroli.",
-    "Dwie taśmy: linia A po 50. kontroli, linia B po 24. kontroli.",
-    sprintf("Dwie taśmy: A kończy po 50. kontroli z pięcioma wadami, B czeka na szóstą wadę do %d. kontroli.", d5p_sixth_wad))
+    "Dwie taśmy: linia 1 po 50. kontroli, linia 2 po 24. kontroli.",
+    sprintf("Dwie taśmy: audytor 1 kończy po 50. kontroli z pięcioma wadami, audytor 2 czeka na szóstą wadę do %d. kontroli.", d5p_sixth_wad))
   d5p_svg(800, 185, aria, body)
 }
 

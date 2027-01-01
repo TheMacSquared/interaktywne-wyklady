@@ -134,7 +134,7 @@
         out("lr").textContent = S.lrText;
         out("lrSub").textContent = S.lrCalc;
         out("lrSub2").textContent = S.lrWords;
-        out("postLabel").textContent = "szanse po " + S.sym;
+        out("postLabel").textContent = "szanse po: " + S.sym;
         out("post").textContent = S.postText;
         out("postSub").textContent = S.postCalc;
         out("pLabel").textContent = "P(A | " + S.sym + ")";

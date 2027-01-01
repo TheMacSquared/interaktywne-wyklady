@@ -2,7 +2,7 @@
 // Kontenery w R: lc_sf_figure() w stop_proto_re.R.
 //
 //   s8_architektury — Piaskownica „Te same R, dwa systemy” (P9B): elementy, szereg i układ równoległy.
-//   s8_czas         — Piaskownica „System pod najsłabszym szeregiem” (P11A): wentylatory A, B i sterownik C.
+//   s8_czas         — Piaskownica „System pod najsłabszym szeregiem” (P11A): wentylatory 1, 2 i sterownik C.
 (function () {
   "use strict";
   var C = window.lcCharts, S = window.lcSF, Z = window.lcS8;
@@ -86,13 +86,13 @@
             dot(t, fs(t), P.accent, 9)
           ],
           legend: [
-            { text: "wentylator A", color: P.niebo },
-            { text: "wentylator B", color: P.szalwia },
+            { text: "wentylator 1", color: P.niebo },
+            { text: "wentylator 2", color: P.szalwia },
             { text: "sterownik C", color: P.secondary },
             { text: "system", color: P.accent }
           ],
           xName: "Czas (h)", yName: fail ? "Prawdopodobieństwo awarii 1 − R(t)" : "R(t)",
-          aria: (fail ? "Prawdopodobieństwo awarii do chwili " : "Niezawodność w chwili ") + t + " h: A " + U.fmt(fa(t), 3) + ", B " + U.fmt(fb(t), 3) +
+          aria: (fail ? "Prawdopodobieństwo awarii do chwili " : "Niezawodność w chwili ") + t + " h: wentylator 1 " + U.fmt(fa(t), 3) + ", wentylator 2 " + U.fmt(fb(t), 3) +
             ", C " + U.fmt(fc(t), 3) + ", system " + U.fmt(fs(t), 3) + "."
         };
       },

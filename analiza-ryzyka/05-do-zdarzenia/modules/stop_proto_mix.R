@@ -26,7 +26,7 @@ d5p_mix_ui <- d5p_panel("Piaskownica", "Limit 61 kontroli przy dwóch dostawcach
   d5p_css, d5p_mix_css,
   tags$div(class = "lc-mix", `data-r` = "3", `data-p` = "0.10", `data-d` = "0.05", `data-n` = "61",
     lc_toolbar(
-      lc_group("Dostawcy A / B: p − d / p + d", tags$div(class = "lc-seg", role = "group",
+      lc_group("Dostawcy 1 / 2: p − d / p + d", tags$div(class = "lc-seg", role = "group",
         lapply(seq_along(d5p_mix_ds), function(i) tags$button(type = "button", `data-mix-d` = d5p_mix_ds[[i]],
           `aria-pressed` = if (d5p_mix_ds[[i]] == "0.05") "true" else "false", names(d5p_mix_ds)[i])))),
       tags$button(type = "button", class = "lc-action is-ghost is-icon", `data-mix-reset` = "1",

@@ -42,7 +42,7 @@ window.f9Story = function (id, frame = 0) {
         '<path fill="#c1d9df" d="M573 73H599V104H573Z"/><path d="M576 104L586 129L596 104M574 129H598" stroke-width="4"/><path stroke="#d34d37" stroke-width="5" d="M586 108V120"/>'+
         cabinet + crates + status(329,94) + status(676,106) + status(497,69));
     }
-    return framed("Dojrzewalnia bananów. Jedna rozdzielnica Z zasila wentylatory A i B.",coolingRoom());
+    return framed("Dojrzewalnia bananów. Jedna rozdzielnica Z zasila wentylatory 1 i 2.",coolingRoom());
   }
   if (id === "P21") {
     const nut = '<path fill="#efb967" d="M-4-4C-1-12 12-9 8-2C7 3 3 1 1 5C-3 13-14 5-9 0Z"/><path stroke-width="1.5" d="M-5 1L-2 4M2-5L5-2"/>';

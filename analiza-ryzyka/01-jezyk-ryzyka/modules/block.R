@@ -3,7 +3,7 @@
 jezyk_sciaga_widget <- tagList(
   lc_h2("jezyk-sprawdzenie-wzorzec", "Wzorzec poprawionego komunikatu"),
   lc_note("Przykład",
-    "„W czerwcu magazyn A zgłosił 3 zdarzenia, a magazyn B — 5. Przed
+    "„W czerwcu magazyn 1 zgłosił 3 zdarzenia, a magazyn 2 — 5. Przed
       porównaniem potrzebujemy wspólnej definicji zdarzenia, porównywalnej
       ekspozycji i danych o skutkach. Same liczniki nie uzasadniają rankingu
       bezpieczeństwa.”"

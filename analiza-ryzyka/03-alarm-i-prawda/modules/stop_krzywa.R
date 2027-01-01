@@ -1,5 +1,5 @@
 # Galeria sekcji „Pułapka częstości bazowej”:
-#   a3_stop_curve_ui — „P(awaria | 🚨) a częstość bazowa: trzy czujniki”.
+#   a3_stop_curve_ui — „P(awaria | alarm) a częstość bazowa: trzy czujniki”.
 # Zamiast suwaków trzy warianty czujnika, każdy ze swoim powodem: obecny,
 # tańszy (niższa czułość) i z cichym tłem (niski FPR). Krzywa bieżącego wariantu
 # na tle bladej krzywej obecnego czujnika, trzy nazwane hale jako punkty
@@ -50,7 +50,7 @@ a3_curve_svg <- function(sens, fpr, ref_sens = 0.95, ref_fpr = 0.05) {
       c("0", "0.25", "0.5", "0.75", "1")), collapse = ""),
     paste(sprintf('<text class="a3-cv-tick" x="%g" y="%g" text-anchor="middle">%d</text>', X(c(0, 5, 10, 15, 20)), y0 + 20, c(0, 5, 10, 15, 20)), collapse = ""),
     sprintf('<text class="a3-cv-axis" x="%g" y="%g" text-anchor="middle">awarie na 100 zmian</text>', (x0 + x1) / 2, y0 + 42),
-    sprintf('<text class="a3-cv-axis" x="18" y="%g" transform="rotate(-90 18 %g)" text-anchor="middle">P(awaria | 🚨)</text>', (y0 + y1) / 2, (y0 + y1) / 2)
+    sprintf('<text class="a3-cv-axis" x="18" y="%g" transform="rotate(-90 18 %g)" text-anchor="middle">P(awaria | alarm)</text>', (y0 + y1) / 2, (y0 + y1) / 2)
   )
   pts <- paste(vapply(seq_len(nrow(a3_curve_halls)), function(i) {
     h <- a3_curve_halls[i, ]

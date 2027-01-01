@@ -23,7 +23,7 @@ s8p_19b_ui <- s8p_panel("P19B", "piaskownica", "Ryzyko awarii a liczba niezależ
       s8p_read("risk6", "Ryzyko przy 6 gałęziach", upwr_accent)
     ),
     ratio = "2.4/1", max_height = "340px", legend = TRUE,
-    after = lc_caption("Każda gałąź mnoży ryzyko przez 1 − r, więc na tej osi punkty leżą na prostej. Wspólne zasilanie zatrzymuje je na wysokości q.")
+    after = lc_caption("Każda gałąź mnoży ryzyko przez 1 − R, więc na tej osi punkty leżą na prostej. Wspólne zasilanie zatrzymuje je na wysokości q.")
   )
 )
 

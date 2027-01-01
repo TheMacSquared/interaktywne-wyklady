@@ -57,7 +57,7 @@
             mttfLayers(cfg, P, 0.00055),
             missionLayers(t, P)),
           xName: "Czas pracy (h)", yName: "",
-          aria: (isA ? "Gęstość oferty A" : "Gęstość oferty B") + " z kreską " + t +
+          aria: (isA ? "Gęstość oferty 1" : "Gęstość oferty 2") + " z kreską " + t +
             " godzin pracy: pole przed kreską to wentylatory, które zawiodły."
         };
       },
@@ -143,7 +143,7 @@
               { type: "point", x: t, y: hB(t), color: P.bursztyn, size: 12 },
               { type: "text", x: t, y: "top", text: "t = " + t + " h", color: P.ink, align: t > 1500 ? "right" : "left", mono: true }
             ],
-            legend: [{ text: "oferta A: hazard stały", color: P.niebo }, { text: "oferta B: hazard rośnie", color: P.bursztyn }],
+            legend: [{ text: "oferta 1: hazard stały", color: P.niebo }, { text: "oferta 2: hazard rośnie", color: P.bursztyn }],
             xName: "Czas pracy (h)", yName: "1/h",
             aria: "Hazardy obu ofert z zacienionym polem do chwili " + t + " godzin."
           };

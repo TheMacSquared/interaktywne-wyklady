@@ -120,8 +120,8 @@
     }
     hall.classList.toggle("is-outage",outage);
     hall.querySelector("svg").setAttribute("aria-label",outage ?
-      "Awaria rozdzielnicy Z. Wentylatory A i B stoją." :
-      "Hala dojrzewalni. Rozdzielnica Z zasila oba pracujące wentylatory A i B.");
+      "Awaria rozdzielnicy Z. Wentylatory 1 i 2 stoją." :
+      "Hala dojrzewalni. Rozdzielnica Z zasila oba pracujące wentylatory 1 i 2.");
   }
 
   var scenes = {

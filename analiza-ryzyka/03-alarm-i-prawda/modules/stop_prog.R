@@ -72,17 +72,17 @@ a3_cost_cases <- data.frame(
 )
 
 # Wykres: modules/detektor.js (rycina lcSF „a3_cost”): koszt reakcji c (linia
-# ciągła), oczekiwany koszt braku reakcji L · q (przerywana), próg q* = c/L.
+# ciągła), oczekiwany koszt braku reakcji L · q (przerywana), próg p* = c/L.
 a3_stop_cost_ui <- figure_panel(label = "Decyzja", title = "Koszt reakcji a koszt zaniechania", width_mode = "wide",
   lc_sf_figure("a3_cost",
     control = list(
       lc_sf_slider("a3_cost_c", "Koszt reakcji c (zł)", 20, 500, 100, 10),
       lc_sf_slider("a3_cost_L", "Strata przy zignorowanej awarii L (zł)", 1000, 10000, 2000, 100)),
     toolbar = lc_readouts(
-      lc_readout("Próg q* = c/L", lc_sf_value("qs"), color = upwr_reference),
-      lc_readout(sprintf("Hala 0.01 (q = %.3f)", a3_cost_cases$q[a3_cost_cases$label == "hala 0.01"]),
+      lc_readout("Próg p* = c/L", lc_sf_value("qs"), color = upwr_reference),
+      lc_readout(sprintf("Hala 0.01 (%.3f)", a3_cost_cases$q[a3_cost_cases$label == "hala 0.01"]),
         lc_sf_value("hall"), color = upwr_accent)),
     ratio = "1.9/1", max_height = "400px",
     config = list(cases = a3_cost_cases),
-    after = lc_caption("Linia ciągła: koszt reakcji c. Linia przerywana: oczekiwany koszt braku reakcji L · q. Punkty: sytuacje z przykładu 3.8."))
+    after = lc_caption("Linia ciągła: koszt reakcji c. Linia przerywana: oczekiwany koszt braku reakcji L · P(A | alarm). Punkty: sytuacje z przykładu 3.8."))
 )

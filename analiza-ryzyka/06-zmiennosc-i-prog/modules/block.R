@@ -95,10 +95,10 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
             answer = "Przy tej samej średniej ryzyko przekroczenia zmienia się ponad dwustukrotnie — od około 1 do około 274 pomiarów na tysiąc. O wyniku decyduje rozrzut."
           ),
           risk_check("z6_chk_srednia",
-            "Dwa łożyska mają tę samą średnią 82°C. Łożysko A ma σ = 1°C, łożysko B σ = 3°C. Które częściej przekracza próg 85°C?",
-            c("A, bo ma mniejsze σ" = "a", "B, bo jego wyniki sięgają dalej od średniej" = "b", "Oba jednakowo, bo średnie są równe" = "same"),
+            "Dwa łożyska mają tę samą średnią 82°C. Łożysko 1 ma σ = 1°C, łożysko 2 σ = 3°C. Które częściej przekracza próg 85°C?",
+            c("Łożysko 1, bo ma mniejsze σ" = "a", "Łożysko 2, bo jego wyniki sięgają dalej od średniej" = "b", "Oba jednakowo, bo średnie są równe" = "same"),
             correct = "b",
-            explanation = "Próg leży powyżej średniej, więc większy rozrzut przesuwa więcej wyników poza próg: dla B około 0.159, dla A około 0.0013 (przykład 6.1).",
+            explanation = "Próg leży powyżej średniej, więc większy rozrzut przesuwa więcej wyników poza próg: dla łożyska 2 około 0.159, dla łożyska 1 około 0.0013 (przykład 6.1).",
             hints = c(a = "Mniejsze σ oznacza wyniki skupione bliżej 82°C. Czy to ułatwia, czy utrudnia dotarcie do 85°C?", same = "Równe średnie nie oznaczają równego ryzyka — to główna teza tego rozdziału.")
           )
         )
@@ -329,25 +329,24 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
           ),
           # Scena P8 (przyjęta 17.11.2026): dzienniki zmian, pytanie o pomiar / o zmianę / oba
           z6p_get("z6p_8_ui"),
-          risk_formula("⟦1|P(\\text{co najmniej jedno przekroczenie w zmianie})⟧=1-⟦2|(1-p)^{n}⟧", num = "6.7",
-            notes = list("zmiana z choć jednym pomiarem powyżej progu", "wszystkie n pomiarów zmiany poniżej progu; p z wzoru (6.5)"),
-            note_colors = c("accent", "indygo")),
+          "Liczbę przekroczeń w zmianie oznaczmy X. Szansę na co najmniej jedno przekroczenie liczy znany wzór z wykładu 04, w którym p to teraz prawdopodobieństwo przekroczenia progu w jednym pomiarze (6.5):",
+          risk_formula_known("P(X\\ge 1)=1-P(X=0)=1-(1-p)^n", "4.6", "04-wiele-prob"),
           risk_example("6.6", "Osiem pomiarów na zmianę",
             problem = "Temperatura łożyska jest zapisywana co godzinę, osiem razy na zmianę. Przyjmij p = 0.159 i niezależność pomiarów. Jaki odsetek zmian ma co najmniej jedno przekroczenie? Porównaj z czterema pomiarami na zmianę.",
             steps = c(
-              "Ze wzoru (6.7) dla n = 8: 1 - 0.841⁸ ≈ 1 - 0.251 = 0.749.",
+              "Ze wzoru (4.6) dla n = 8: 1 - 0.841⁸ ≈ 1 - 0.251 = 0.749.",
               "Dla n = 4: 1 - 0.841⁴ ≈ 0.499."
             ),
             answer = "Przy niezależnych pomiarach około trzech zmian na cztery ma alarm, choć pojedynczy pomiar przekracza próg tylko w 16% przypadków. Częstsze pomiary „podnoszą” ryzyko w zmianie, bo pytanie dotyczy innej zmiennej."
           ),
-          "Założenie niezależności jest tu najsłabszym ogniwem. Temperatura łożyska zmienia się powoli: jeśli o 10:00 było gorąco, o 11:00 zapewne też będzie. Pomiary dodatnio skorelowane dają mniej zmian z alarmem, niż mówi (6.7), bo przekroczenia skupiają się w tych samych zmianach. Wzór (6.7) jest więc górnym oszacowaniem dla pomiarów dodatnio skorelowanych — prawdziwa wartość leży między p a 1 - (1 - p)ⁿ.",
+          "Założenie niezależności jest tu najsłabszym ogniwem. Temperatura łożyska zmienia się powoli: jeśli o 10:00 było gorąco, o 11:00 zapewne też będzie. Pomiary dodatnio skorelowane dają mniej zmian z alarmem, niż mówi (4.6), bo przekroczenia skupiają się w tych samych zmianach. Wzór (4.6) jest więc górnym oszacowaniem dla pomiarów dodatnio skorelowanych — prawdziwa wartość leży między p a 1 - (1 - p)ⁿ.",
           # Przypadek brzegowy P8b (przyjęty 17.11.2026): pomiary skorelowane; scena P8 ma tylko niezależne
           z6p_get("z6p_8b_ui"),
           risk_check("z6_chk_horyzont",
             "Pojedynczy pomiar przekracza próg z prawdopodobieństwem 0.159. W zmianie jest 8 niezależnych pomiarów. Jaki odsetek zmian ma co najmniej jedno przekroczenie?",
             c("0.159" = "single", "około 0.75" = "shift", "8 · 0.159 ≈ 1.27" = "sum"),
             correct = "shift",
-            explanation = "1 - 0.841⁸ ≈ 0.749 — wzór (6.7). Pytanie o zmianę dotyczy innej zmiennej niż pytanie o pomiar.",
+            explanation = "1 - 0.841⁸ ≈ 0.749 — wzór (4.6). Pytanie o zmianę dotyczy innej zmiennej niż pytanie o pomiar.",
             hints = c(single = "To prawdopodobieństwo dla jednego pomiaru, a pytanie dotyczy ośmiu.", sum = "Prawdopodobieństwo nie może przekroczyć 1. Policz przez zdarzenie przeciwne: osiem pomiarów bez przekroczenia.")
           )
         )
@@ -468,7 +467,7 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
             "Zwróć uwagę, że chmura jest ukośną elipsą dopiero wtedy, gdy L i S są skorelowane; tutaj jest zbliżona do okręgu, bo losujemy je niezależnie. O ryzyku decyduje to, jaka część tej chmury leży po złej stronie przekątnej."
           ),
           "Chmura punktów podpowiada właściwą miarę ryzyka: to udział par poniżej przekątnej, czyli prawdopodobieństwo, że różnica D = S - L wypadnie ujemna:",
-          risk_formula("P(\\text{awarii})=P(⟦1|L⟧>⟦2|S⟧)=P(⟦3|D⟧<0),\\qquad ⟦3|D⟧=S-L", num = "6.8",
+          risk_formula("P(\\text{awarii})=P(⟦1|L⟧>⟦2|S⟧)=P(⟦3|D⟧<0),\\qquad ⟦3|D⟧=S-L", num = "6.7",
             notes = list("obciążenie", "wytrzymałość", "zapas bezpieczeństwa (margines) w danej parze; awaria, gdy spada poniżej zera"),
             note_colors = c("bursztyn", "niebo", "terakota")),
           "Dla niezależnych rozkładów normalnych różnica D też jest normalna: o średniej μ_S - μ_L i wariancji σ_S² + σ_L². Rachunek progowy z poprzednich rozdziałów stosuje się wtedy do D i progu zero."
@@ -481,7 +480,7 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
             "W modelu obciążenie–wytrzymałość awaria zachodzi, gdy losowe obciążenie L przekroczy losową wytrzymałość S. Prawdopodobieństwo awarii to P(L > S) = P(D < 0), gdzie D = S - L jest marginesem bezpieczeństwa.",
             "Iloraz średniej marginesu przez jego odchylenie standardowe, β = μ_D/σ_D, nazywamy indeksem niezawodności: mówi, o ile odchyleń standardowych zero leży poniżej średniego marginesu."
           )),
-          risk_formula("\\mu_D=⟦1|\\mu_S-\\mu_L⟧,\\qquad \\sigma_D=\\sqrt{⟦2|\\sigma_S^{2}⟧+⟦3|\\sigma_L^{2}⟧}", num = "6.9",
+          risk_formula("\\mu_D=⟦1|\\mu_S-\\mu_L⟧,\\qquad \\sigma_D=\\sqrt{⟦2|\\sigma_S^{2}⟧+⟦3|\\sigma_L^{2}⟧}", num = "6.8",
             notes = list("średni margines: średnia wytrzymałość minus średnie obciążenie", "wariancja wytrzymałości", "wariancja obciążenia: dodaje się, choć odejmujemy (L i S niezależne)"),
             note_colors = c("terakota", "niebo", "bursztyn")),
           risk_derivation("dlaczego wariancje się dodają, choć odejmujemy", c(
@@ -489,14 +488,14 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
             "Formalnie wariancja sumy niezależnych zmiennych to suma wariancji, a Var(-L) = (-1)² · Var(L) = Var(L). Gdy L i S są skorelowane ze współczynnikiem ρ, dochodzi składnik -2ρσ_Sσ_L: dodatnia korelacja (na przykład oba zależą od temperatury otoczenia) zmniejsza rozrzut marginesu."
           ), lines = c("D = S + (-L)", "Var(D) = Var(S) + Var(-L) = σ_S² + σ_L²", "przy korelacji: Var(D) = σ_S² + σ_L² - 2ρ·σ_S·σ_L")),
           "Skoro D ~ N(μ_D, σ_D), prawdopodobieństwo awarii dostajemy ze wzoru (6.5) zastosowanego do progu zero — tym razem z lewego ogona:",
-          risk_formula("P(L>S)=⟦1|\\Phi⟧\\!\\left(\\frac{0-\\mu_D}{\\sigma_D}\\right)=\\Phi(-\\beta),\\quad ⟦2|\\beta⟧=\\frac{⟦3|\\mu_S-\\mu_L⟧}{⟦4|\\sqrt{\\sigma_S^{2}+\\sigma_L^{2}}⟧}", num = "6.10",
-            notes = list("dystrybuanta N(0, 1): lewy ogon, bo awaria to D < 0", "indeks niezawodności (definicja 6.7): ile σ_D dzieli zero od średniego marginesu", "średni margines μ_D, wzór (6.9)", "rozrzut marginesu σ_D, wzór (6.9)"),
+          risk_formula("P(L>S)=⟦1|\\Phi⟧\\!\\left(\\frac{0-\\mu_D}{\\sigma_D}\\right)=\\Phi(-\\beta),\\quad ⟦2|\\beta⟧=\\frac{⟦3|\\mu_S-\\mu_L⟧}{⟦4|\\sqrt{\\sigma_S^{2}+\\sigma_L^{2}}⟧}", num = "6.9",
+            notes = list("dystrybuanta N(0, 1): lewy ogon, bo awaria to D < 0", "indeks niezawodności (definicja 6.7): ile σ_D dzieli zero od średniego marginesu", "średni margines μ_D, wzór (6.8)", "rozrzut marginesu σ_D, wzór (6.8)"),
             note_colors = c("wrzos", "accent", "terakota", "szalwia"), above = c(1, 3)),
-          # Pojęcie P12 (przyjęte 17.11.2026): od chmury par do marginesu D; stoi po (6.9)–(6.10),
+          # Pojęcie P12 (przyjęte 17.11.2026): od chmury par do marginesu D; stoi po (6.8)–(6.9),
           # bo kadry używają β i σ_D
           z6p_get("z6p_12_ui"),
           c(
-            "Wzór (6.10) tłumaczy, dlaczego normy mówią o rozrzutach, a nie tylko o średnich. Tradycyjny współczynnik bezpieczeństwa μ_S/μ_L nie zawiera σ, więc dwie konstrukcje o tym samym współczynniku mogą mieć zupełnie różne ryzyko awarii.",
+            "Wzór (6.9) tłumaczy, dlaczego normy mówią o rozrzutach, a nie tylko o średnich. Tradycyjny współczynnik bezpieczeństwa μ_S/μ_L nie zawiera σ, więc dwie konstrukcje o tym samym współczynniku mogą mieć zupełnie różne ryzyko awarii.",
             "Tu też wraca pułapka z nakładaniem krzywych. Kusi, by za ryzyko uznać pole wspólne dwóch gęstości narysowanych na jednym wykresie. Dla L ~ N(85, 8) i S ~ N(95, 7) to pole wynosi około 0.50, podczas gdy P(L > S) ≈ 0.173. Pole nakładania mierzy podobieństwo kształtów, a nie częstość par, w których obciążenie wygrywa."
           ),
           # Przypadek brzegowy P13 (przyjęty 17.11.2026): pole nakładania to nie ryzyko
@@ -505,7 +504,7 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
             "L ~ N(85, 8) i S ~ N(95, 7) są niezależne. Jakie jest odchylenie standardowe marginesu D = S - L?",
             c("√(8² - 7²) ≈ 3.9" = "minus", "√(8² + 7²) ≈ 10.6" = "plus", "8 - 7 = 1" = "diff"),
             correct = "plus",
-            explanation = "Wariancje niezależnych składników się dodają, także przy odejmowaniu zmiennych: σ_D = √113 ≈ 10.63 — wzór (6.9). Użycie √15 dałoby P(awarii) ≈ 0.005 zamiast 0.173, czyli fałszywe poczucie bezpieczeństwa.",
+            explanation = "Wariancje niezależnych składników się dodają, także przy odejmowaniu zmiennych: σ_D = √113 ≈ 10.63 — wzór (6.8). Użycie √15 dałoby P(awarii) ≈ 0.005 zamiast 0.173, czyli fałszywe poczucie bezpieczeństwa.",
             hints = c(minus = "Odejmowanie zmiennych nie odejmuje ich niepewności. Co to jest Var(-L)?", diff = "Odchyleń standardowych nie odejmuje się; działamy na wariancjach.")
           )
         )
@@ -518,9 +517,9 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
             problem = "Obciążenie L ~ N(85, 8) kN, wytrzymałość S ~ N(95, 7) kN, zmienne niezależne. Oblicz współczynnik bezpieczeństwa μ_S/μ_L, indeks niezawodności β i prawdopodobieństwo awarii pojedynczego podniesienia.",
             steps = c(
               "Współczynnik bezpieczeństwa: 95/85 ≈ 1.12.",
-              "Ze wzoru (6.9): μ_D = 95 - 85 = 10 kN; σ_D = √(7² + 8²) = √113 ≈ 10.63 kN.",
+              "Ze wzoru (6.8): μ_D = 95 - 85 = 10 kN; σ_D = √(7² + 8²) = √113 ≈ 10.63 kN.",
               "β = 10/10.63 ≈ 0.94.",
-              "Ze wzoru (6.10): P(L > S) = Φ(-0.94) ≈ 0.173."
+              "Ze wzoru (6.9): P(L > S) = Φ(-0.94) ≈ 0.173."
             ),
             answer = "Około 0.173, czyli mniej więcej 173 awarie na 1000 podniesień — nie do przyjęcia, mimo że średnia wytrzymałość przewyższa średnie obciążenie o 12%. To te same liczby, co w scenie z liną na początku rozdziału."
           ),
@@ -586,7 +585,7 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
           )),
           # Pojęcie P15B (18.11.2026): budowa wykresu Q–Q krok po kroku; zastępuje kadry P15A
           z6p_get("z6p_15b_ui"),
-          risk_formula("\\left(⟦1|\\Phi^{-1}⟧\\!\\left(⟦2|\\frac{i-0.5}{n}⟧\\right),\\; ⟦3|x_{(i)}⟧\\right),\\qquad i=1,\\ldots,n", num = "6.11",
+          risk_formula("\\left(⟦1|\\Phi^{-1}⟧\\!\\left(⟦2|\\frac{i-0.5}{n}⟧\\right),\\; ⟦3|x_{(i)}⟧\\right),\\qquad i=1,\\ldots,n", num = "6.10",
             notes = list("funkcja kwantylowa N(0, 1)", "rząd kwantyla i-tego pomiaru, z poprawką 0.5", "i-ty najmniejszy pomiar"),
             note_colors = c("wrzos", "terakota", "accent"), above = 1),
           c(
@@ -599,7 +598,7 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
             controls = lc_segmented("z6_shape", "Kształt", choices = c("Symetryczny" = "normal", "Skośny" = "skew", "Ciężki ogon" = "heavy")),
             config = z6_shapes_config),
           risk_example("6.11", "Pięć pomiarów na wykresie Q–Q",
-            problem = "Pięć uporządkowanych pomiarów temperatury łożyska: 79.4; 80.9; 82.3; 83.1; 88.6°C. Wyznacz współrzędne punktów Q–Q według (6.11) i porównaj pomiary z kwantylami modelu N(82, 3).",
+            problem = "Pięć uporządkowanych pomiarów temperatury łożyska: 79.4; 80.9; 82.3; 83.1; 88.6°C. Wyznacz współrzędne punktów Q–Q według (6.10) i porównaj pomiary z kwantylami modelu N(82, 3).",
             steps = c(
               "Rzędy (i - 0.5)/5: 0.1; 0.3; 0.5; 0.7; 0.9. Kwantyle N(0, 1): -1.28; -0.52; 0; 0.52; 1.28.",
               "Kwantyle modelu N(82, 3) ze wzoru (6.6): 78.2; 80.4; 82.0; 83.6; 85.8°C.",
@@ -635,7 +634,7 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
           risk_example("6.12", "Trzy zdania dla kierownika dojrzewalni",
             problem = "Na podstawie danych łożyska (μ = 82°C, σ = 3°C, próg 85°C, 8 pomiarów na zmianę) i przykładu 6.7 zredaguj komunikat o ryzyku w trzech zdaniach: poziom ryzyka i częstość alarmu, źródło ryzyka, postępowanie z ryzykiem.",
             steps = c(
-              "Poziom ryzyka i częstość alarmu: około 159 na 1000 pomiarów przekracza 85°C (6.5); przy ośmiu niezależnych pomiarach na zmianę alarm pojawiłby się w około 75% zmian (6.7) — przy skorelowanych pomiarach rzadziej.",
+              "Poziom ryzyka i częstość alarmu: około 159 na 1000 pomiarów przekracza 85°C (6.5); przy ośmiu niezależnych pomiarach na zmianę alarm pojawiłby się w około 75% zmian (4.6) — przy skorelowanych pomiarach rzadziej.",
               "Źródło ryzyka: średnia leży tylko 1σ pod progiem, więc ryzyko tworzy zarówno położenie, jak i rozrzut temperatury.",
               "Postępowanie z ryzykiem: chłodzenie o 2°C obniża częstość do około 48 na 1000, a połączenie z ograniczeniem σ do 2°C — do około 6 na 1000 (przykład 6.7); podniesienie progu tylko po badaniu materiałowym łożyska."
             ),
@@ -660,8 +659,8 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
         id = "podsumowanie", title = "Podsumowanie",
         text = c(
           "Wykład zaczął się od raportu, w którym średnia 82°C leżała poniżej progu 85°C, i od obserwacji, że bez miary rozrzutu nie da się ocenić ryzyka. Temperatura jest zmienną ciągłą, więc prawdopodobieństwa są polami pod gęstością (6.1), a pojedyncza wartość ma prawdopodobieństwo zero. Pola odczytujemy z dystrybuanty (6.2). Rozkład normalny N(μ, σ) o gęstości (6.3) opisują dwa parametry: położenie μ i szerokość σ — w tym kursie zawsze z odchyleniem standardowym na drugim miejscu.",
-          "Standaryzacja (6.4) przekłada każdy próg na wspólną linijkę z, a wzór (6.5) zamienia z na prawdopodobieństwo przekroczenia; kwantyl (6.6) odpowiada na pytanie odwrotne. Dla łożyska z = 1 i P(T > 85) ≈ 0.159, czyli około 159 pomiarów na tysiąc. Ryzyko w zmianie z wieloma pomiarami to inna zmienna — wzór (6.7). Chłodzenie, stabilizacja i zmiana progu działają przez to samo z, ale tylko dwa pierwsze zmieniają fizykę. Gdy próg sam jest losowy, jak wytrzymałość liny, ryzyko to P(D < 0) dla marginesu D = S - L (6.8), którego wariancja jest sumą wariancji (6.9), a prawdopodobieństwo awarii to Φ(-β) (6.10).",
-          "Wszystkie te rachunki zależą od kształtu ogona. Wykres kwantylowy (6.11) pokazuje, czy model normalny opisuje ekstremalne pomiary; skośność i ciężkie ogony potrafią zwiększyć częstość przekroczeń odległych progów kilkakrotnie, przy tej samej średniej i tym samym σ."
+          "Standaryzacja (6.4) przekłada każdy próg na wspólną linijkę z, a wzór (6.5) zamienia z na prawdopodobieństwo przekroczenia; kwantyl (6.6) odpowiada na pytanie odwrotne. Dla łożyska z = 1 i P(T > 85) ≈ 0.159, czyli około 159 pomiarów na tysiąc. Ryzyko w zmianie z wieloma pomiarami to inna zmienna — wzór (4.6). Chłodzenie, stabilizacja i zmiana progu działają przez to samo z, ale tylko dwa pierwsze zmieniają fizykę. Gdy próg sam jest losowy, jak wytrzymałość liny, ryzyko to P(D < 0) dla marginesu D = S - L (6.7), którego wariancja jest sumą wariancji (6.8), a prawdopodobieństwo awarii to Φ(-β) (6.9).",
+          "Wszystkie te rachunki zależą od kształtu ogona. Wykres kwantylowy (6.10) pokazuje, czy model normalny opisuje ekstremalne pomiary; skośność i ciężkie ogony potrafią zwiększyć częstość przekroczeń odległych progów kilkakrotnie, przy tej samej średniej i tym samym σ."
         )
       ),
       list(

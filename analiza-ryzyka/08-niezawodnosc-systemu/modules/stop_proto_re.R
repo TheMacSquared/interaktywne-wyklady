@@ -1,7 +1,7 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — wykład 08, grupa RE: piaskownice z ryciny lcSF ----
 #
 #   s8p_9b_ui  — P9B „Te same R, dwa systemy”: elementy, szereg i układ równoległy (s8_architektury)
-#   s8p_11a_ui — P11A „System pod najsłabszym szeregiem”: wentylatory A, B i sterownik C (s8_czas)
+#   s8p_11a_ui — P11A „System pod najsłabszym szeregiem”: wentylatory 1, 2 i sterownik C (s8_czas)
 #
 # Rysunki liczy modules/proto_re.js (window.lcSF, ECharts); R tylko składa kontenery,
 # suwaki, przełączniki i odczyty. Wymaga: stop_proto_common.R, R/lc_stat_figures.R.
@@ -31,14 +31,14 @@ s8p_9b_ui <- s8p_panel("P9B", "piaskownica", "Układ szeregowy a równoległy pr
 # P11A — SYSTEM POD NAJSŁABSZYM SZEREGIEM
 # ============================================================================
 
-s8p_11a_ui <- s8p_panel("P11A", "piaskownica", "Systemowa R(t) układu mieszanego: wentylatory A, B i sterownik C",
+s8p_11a_ui <- s8p_panel("P11A", "piaskownica", "Systemowa R(t) układu mieszanego: wentylatory 1, 2 i sterownik C",
   lc_sf_figure("s8_czas",
     control = list(
       lc_segmented("s8p11a_view", "Pokaż", c("Niezawodność R(t)" = "r", "Awarie 1 − R(t)" = "f")),
       lc_sf_slider("s8p11a_t", "Wymagany czas pracy",100, 3000, 1000, 50, suffix = " h")),
     toolbar = lc_readouts(
-      s8p_read("ra", "Wentylator A"),
-      s8p_read("rb", "Wentylator B"),
+      s8p_read("ra", "Wentylator 1"),
+      s8p_read("rb", "Wentylator 2"),
       s8p_read("rc", "Sterownik C"),
       s8p_read("rs", "System", upwr_accent)
     ),

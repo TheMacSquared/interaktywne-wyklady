@@ -19,15 +19,15 @@ a3_signals_fmt_p <- function(p) {
 a3_signals_fmt_int <- function(x) format(round(x), scientific = FALSE, trim = TRUE)
 
 a3_signals_raw <- list(
-  list(key = "alarm", name = "🚨 Alarm", sym = "🚨", lrName = "LR alarmu",
-    lrWords = "P(🚨 | A) / P(🚨 | Aᶜ)", pA = 0.95, pAc = 0.05,
-    text = "Wiemy, że awaria zdarza się średnio raz na 100 zmian: na 1 zmianę z awarią przypada 99 spokojnych, więc szanse awarii to 1 : 99. Trzecia w nocy, czujnik zgłasza przegrzanie 🚨. Alarm pojawia się przy 95% awarii i przy 5% zmian bez awarii, więc jest 0.95 / 0.05 = 19 razy częstszy przy awarii: LR = 19."),
-  list(key = "thermo", name = "🌡️ Termometr", sym = "🌡️", lrName = "LR odczytu",
-    lrWords = "P(🌡️ | A) / P(🌡️ | Aᶜ)", pA = 0.80, pAc = 0.10,
+  list(key = "alarm", name = "Alarm", sym = "alarm", lrName = "LR alarmu",
+    lrWords = "P(alarm | A) / P(alarm | Aᶜ)", pA = 0.95, pAc = 0.05,
+    text = "Wiemy, że awaria zdarza się średnio raz na 100 zmian: na 1 zmianę z awarią przypada 99 spokojnych, więc szanse awarii to 1 : 99. Trzecia w nocy, czujnik zgłasza przegrzanie. Alarm pojawia się przy 95% awarii i przy 5% zmian bez awarii, więc jest 0.95 / 0.05 = 19 razy częstszy przy awarii: LR = 19."),
+  list(key = "thermo", name = "Termometr", sym = "odczyt", lrName = "LR odczytu",
+    lrWords = "P(odczyt | A) / P(odczyt | Aᶜ)", pA = 0.80, pAc = 0.10,
     text = "Ta sama hala: szanse awarii 1 : 99. Zamiast czujnika operator idzie z termometrem i odczyt pokazuje przegrzanie. Taki odczyt zdarza się przy 80% awarii i przy 10% zmian bez awarii, więc LR = 0.80 / 0.10 = 8."),
-  list(key = "silence", name = "🔕 Cisza", sym = "🔕", lrName = "LR ciszy",
-    lrWords = "P(🔕 | A) / P(🔕 | Aᶜ)", pA = 0.05, pAc = 0.95,
-    text = "Ta sama hala: szanse awarii 1 : 99. Czujnik milczy 🔕 przez całą zmianę. Przy awarii milczy tylko w 5% przypadków, bez awarii w 95%, więc LR = 0.05 / 0.95 = 1/19: cisza dzieli szanse przez 19.")
+  list(key = "silence", name = "Cisza", sym = "cisza", lrName = "LR ciszy",
+    lrWords = "P(cisza | A) / P(cisza | Aᶜ)", pA = 0.05, pAc = 0.95,
+    text = "Ta sama hala: szanse awarii 1 : 99. Czujnik milczy przez całą zmianę. Przy awarii milczy tylko w 5% przypadków, bez awarii w 95%, więc LR = 0.05 / 0.95 = 1/19: cisza dzieli szanse przez 19.")
 )
 
 a3_signals <- lapply(a3_signals_raw, function(s) {
@@ -102,7 +102,8 @@ a3_stop_signals_css <- "
 @media (max-width: 700px) {
   .lc-sg-chain { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); row-gap: .8em; }
   .lc-sg-op-big.is-arrow { display: none; }
-  .lc-sg-step-num { font-size: 1.4em; }
+  .lc-sg-step-num { font-size: 1.2em; }
+  .lc-sg-step-label, .lc-sg-step-sub { font-size: .72em; }
 }
 @media (prefers-reduced-motion: reduce) { .lc-sg-move, .lc-sg-draw { transition: none !important; } }
 .lc-sg[data-anim='0'] .lc-sg-move, .lc-sg[data-anim='0'] .lc-sg-draw { transition: none !important; }

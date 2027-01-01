@@ -255,8 +255,8 @@ proby_block <- list(id = "proby", first_num = 0L, title = "Wiele prób", chapter
             problem = list(
               "Partia stu zaworów pochodzi w całości od jednego z dwóch dostawców, każdego z prawdopodobieństwem 1/2:",
               tags$ul(
-                tags$li("dostawca A: \\(p = 0.01\\);"),
-                tags$li("dostawca B: \\(p = 0.03\\).")
+                tags$li("dostawca 1: \\(p = 0.01\\);"),
+                tags$li("dostawca 2: \\(p = 0.03\\).")
               ),
               "Średnie \\(p\\) wynosi 0.02, tak jak w danych Bananpolu.",
               risk_parts(
@@ -265,7 +265,7 @@ proby_block <- list(id = "proby", first_num = 0L, title = "Wiele prób", chapter
               )
             ),
             steps = c(
-              "Warunkowo, przy znanym dostawcy, schemat Bernoulliego obowiązuje. Dla A: \\(P(X = 0 \\mid A) = 0.99^{100} \\approx 0.366\\). Dla B: \\(P(X = 0 \\mid B) = 0.97^{100} \\approx 0.048\\).",
+              "Warunkowo, przy znanym dostawcy, schemat Bernoulliego obowiązuje. Dla dostawcy 1: \\(P(X = 0 \\mid \\text{dostawca 1}) = 0.99^{100} \\approx 0.366\\). Dla dostawcy 2: \\(P(X = 0 \\mid \\text{dostawca 2}) = 0.97^{100} \\approx 0.048\\).",
               "Prawdopodobieństwo całkowite z wykładu 02: \\(P(X = 0) = 0.5 \\cdot 0.366 + 0.5 \\cdot 0.048 \\approx 0.207\\).",
               "Model ze stałym \\(p = 0.02\\) daje \\(0.98^{100} \\approx 0.133\\).",
               "Średnia liczba wad jest w obu modelach taka sama: \\(0.5 \\cdot 1 + 0.5 \\cdot 3 = 2\\) w mieszance, \\(100 \\cdot 0.02 = 2\\) w modelu stałego \\(p\\)."
@@ -293,7 +293,7 @@ proby_block <- list(id = "proby", first_num = 0L, title = "Wiele prób", chapter
             full_width = TRUE
           ),
           p4_proto_assumptions_ui,
-          "Diagnoza nie mówi „model jest zły”, lecz wskazuje, które założenie trzeba sprawdzić w danych. Mieszankę dostaw leczy się podziałem na warstwy: osobno partie od A, osobno od B, każda z własnym \\(p\\). Zależność prób wymaga innego modelu albo zmiany jednostki — na przykład próbą staje się cała skrzynia zaworów, a nie pojedynczy zawór.",
+          "Diagnoza nie mówi „model jest zły”, lecz wskazuje, które założenie trzeba sprawdzić w danych. Mieszankę dostaw leczy się podziałem na warstwy: osobno partie od dostawcy 1, osobno od dostawcy 2, każda z własnym \\(p\\). Zależność prób wymaga innego modelu albo zmiany jednostki — na przykład próbą staje się cała skrzynia zaworów, a nie pojedynczy zawór.",
           risk_check("p4_chk_zalozenia",
             "Kontroler po znalezieniu niesprawnego zaworu zaczyna dokładniej oglądać kolejne zawory i częściej wykrywa drobne wady. Które założenie schematu Bernoulliego jest złamane?",
             c("Niezależność prób" = "indep", "Stałość p" = "p", "Ustalone n" = "n", "Dwa wyniki próby" = "two"),
