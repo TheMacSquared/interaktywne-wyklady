@@ -255,17 +255,17 @@ f9p7_rbd <- function(type) {
     sprintf('<text class="f9p-mono f9p-ok" x="%g" y="%g" font-size="13" text-anchor="middle">działa: %s</text>', x + 65, y + 42, r))
   ends <- '<circle class="f9p-dot" cx="14" cy="110" r="5"/><circle class="f9p-dot" cx="406" cy="110" r="5"/>'
   if (type == "series") {
-    f9p_svg(420, 220, "Schemat blokowy: wentylatory A i B w szeregu.",
-      '<path class="f9p-line" d="M14,110 H406"/>', ends, box(55, 83, "Wentylator A", "0.92"), box(235, 83, "Wentylator B", "0.95"))
+    f9p_svg(420, 220, "Schemat blokowy: wentylatory 1 i 2 w szeregu.",
+      '<path class="f9p-line" d="M14,110 H406"/>', ends, box(55, 83, "Wentylator 1", "0.92"), box(235, 83, "Wentylator 2", "0.95"))
   } else {
-    f9p_svg(420, 220, "Schemat blokowy: wentylatory A i B równolegle.",
+    f9p_svg(420, 220, "Schemat blokowy: wentylatory 1 i 2 równolegle.",
       '<path class="f9p-line" d="M14,110 H70 M70,50 V170 M70,50 H350 M70,170 H350 M350,50 V170 M350,110 H406"/>', ends,
-      box(145, 23, "Wentylator A", "0.92"), box(145, 143, "Wentylator B", "0.95"))
+      box(145, 23, "Wentylator 1", "0.92"), box(145, 143, "Wentylator 2", "0.95"))
   }
 }
 f9p7_css <- tags$style(HTML(".f9p-dot { fill: var(--upwr-ink-soft); }"))
 f9p7_tree <- function(gate) f9p_gate("M", c("Chłodzenie", "zawodzi"), gate,
-  f9p_leaf("A", c("Wentylator A", "zawodzi")), f9p_leaf("B", c("Wentylator B", "zawodzi")))
+  f9p_leaf("A", c("Wentylator 1", "zawodzi"), sym = "W₁"), f9p_leaf("B", c("Wentylator 2", "zawodzi"), sym = "W₂"))
 f9p7_p <- c(A = "0.08", B = "0.05")
 
 f9p_7_ui <- tagList(f9p7_css, f9p_tree_ui("P7", "pojęcie", "Schemat blokowy i drzewo błędów jednego systemu", nav = "seg", seg_label = "Architektura",
@@ -300,11 +300,11 @@ f9p_11a_ui <- f9p_tree_ui("P11A", "galeria", "Przekroje drzewa Bananpolu", nav =
 # Chłodzenie dojrzewalni z wykładu 08: dwa wentylatory (R = 0.92 i 0.95), każdy sam
 # wystarcza, oba zasila jedna rozdzielnica (q = 0.01).
 f9p13_naive <- f9p_gate("ND", c("Chłodzenie", "zawodzi"), "and",
-  f9p_gate("K1", c("Tor A", "zawodzi"), "or", f9p_leaf("Z1", "Rozdzielnica", sym = "Z", ev = "Z"), f9p_leaf("A", "Wentylator A")),
-  f9p_gate("K2", c("Tor B", "zawodzi"), "or", f9p_leaf("Z2", "Rozdzielnica", sym = "Z", ev = "Z"), f9p_leaf("B", "Wentylator B")))
+  f9p_gate("K1", c("Tor 1", "zawodzi"), "or", f9p_leaf("Z1", "Rozdzielnica", sym = "Z", ev = "Z"), f9p_leaf("A", "Wentylator 1", sym = "W₁")),
+  f9p_gate("K2", c("Tor 2", "zawodzi"), "or", f9p_leaf("Z2", "Rozdzielnica", sym = "Z", ev = "Z"), f9p_leaf("B", "Wentylator 2", sym = "W₂")))
 f9p13_reduced <- f9p_gate("ND", c("Chłodzenie", "zawodzi"), "or",
   f9p_leaf("Z", "Rozdzielnica"),
-  f9p_gate("G", c("Oba wentylatory", "zawodzą"), "and", f9p_leaf("A", "Wentylator A"), f9p_leaf("B", "Wentylator B")))
+  f9p_gate("G", c("Oba wentylatory", "zawodzą"), "and", f9p_leaf("A", "Wentylator 1", sym = "W₁"), f9p_leaf("B", "Wentylator 2", sym = "W₂")))
 f9p13_q <- 0.01; f9p13_a <- 0.08; f9p13_b <- 0.05
 f9p13_p <- c(Z = "0.01", A = "0.08", B = "0.05")
 # Liczby z przykładu 9.6 policzone, nie przepisane.
@@ -320,10 +320,10 @@ f9p13_rbd <- local({
     sprintf('<rect class="f9p13-blk" x="%d" y="%d" width="150" height="52" rx="6"/>', x, y),
     sprintf('<text x="%d" y="%d" text-anchor="middle" font-size="15" font-weight="600">%s</text>', x + 75, y + 22, name),
     sprintf('<text class="f9p-mono" x="%d" y="%d" text-anchor="middle" font-size="14">R = %s</text>', x + 75, y + 42, r))
-  f9p_svg(620, 220, "Schemat blokowy z wykładu 08: rozdzielnica (R = 0.99) szeregowo przed dwoma równoległymi wentylatorami A (R = 0.92) i B (R = 0.95).",
+  f9p_svg(620, 220, "Schemat blokowy z wykładu 08: rozdzielnica (R = 0.99) szeregowo przed dwoma równoległymi wentylatorami 1 (R = 0.92) i 2 (R = 0.95).",
     '<path class="f9p13-wire" d="M4,110 H40 M190,110 H240 M240,51 V169 M240,51 H290 M240,169 H290 M440,51 H490 M440,169 H490 M490,51 V169 M490,110 H612"/>',
     '<circle class="f9p13-dot" cx="240" cy="110" r="3.5"/><circle class="f9p13-dot" cx="490" cy="110" r="3.5"/>',
-    blk(40, 84, "Rozdzielnica", "0.99"), blk(290, 25, "Wentylator A", "0.92"), blk(290, 143, "Wentylator B", "0.95"))
+    blk(40, 84, "Rozdzielnica", "0.99"), blk(290, 25, "Wentylator 1", "0.92"), blk(290, 143, "Wentylator 2", "0.95"))
 })
 f9p13_css <- tags$style(HTML("
   .f9p13-blk { fill: var(--upwr-surface); stroke: var(--upwr-ink); stroke-width: 1.6; }
@@ -337,7 +337,7 @@ f9p_13_ui <- tagList(f9p13_css, f9p_tree_ui("P13", "pojęcie", "Powtórzone zdar
     f9p_view(svg = f9p13_rbd),
     read = "R = 0.99 · (1 − 0.08 · 0.05) = 0.98604; ryzyko 1 − 0.98604 = 0.01396"),
   f9p_frame("Rysunek", "To samo chłodzenie jako drzewo błędów. Tor zawodzi, gdy stanie jego wentylator albo zabraknie zasilania z rozdzielnicy; chłodzenie zawodzi, gdy zawiodą oba tory. Liście to teraz prawdopodobieństwa awarii: 1 − 0.99 = 0.01, 1 − 0.92 = 0.08, 1 − 0.95 = 0.05. Rozdzielnica Z jest na rysunku dwa razy.",
-    f9p_view(tree = "naive", p = f9p13_p), read = "(Z ∪ A) ∩ (Z ∪ B)"),
+    f9p_view(tree = "naive", p = f9p13_p), read = "(Z ∪ W₁) ∩ (Z ∪ W₂)"),
   f9p_frame("Naiwnie", "Rachunek bramka po bramce traktuje dwa koła Z jak dwa niezależne zdarzenia.",
     f9p_view(tree = "naive", p = f9p13_p, mark = c("Z1", "Z2"), values = f9p13_naive_vals),
     read = sprintf("%s · %s = %s", f9p_num(f9p13_ka, 4), f9p_num(f9p13_kb, 4), f9p_num(f9p13_wrong, 5))),

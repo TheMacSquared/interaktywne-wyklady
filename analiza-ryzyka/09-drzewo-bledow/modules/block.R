@@ -440,16 +440,16 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
         body = list(
           risk_example("9.6", "Dwa wentylatory i jedna rozdzielnica",
             problem = list(
-              "Komorę chłodzą wentylatory A i B; każdy sam wystarcza, więc chłodzenie zawodzi dopiero przy awarii obu torów (AND). Tor zawodzi, gdy stanie jego wentylator albo gdy zawiedzie wspólna rozdzielnica Z (OR). Zatem: chłodzenie zawodzi = (Z ∪ A) ∩ (Z ∪ B).",
-              "Przyjmij dane z wykładu 08: P(Z) = 0.01, P(A) = 0.08 i P(B) = 0.05, wszystkie niezależne. Oblicz prawdopodobieństwo awarii chłodzenia:",
+              "Komorę chłodzą wentylatory 1 i 2; każdy sam wystarcza, więc chłodzenie zawodzi dopiero przy awarii obu torów (AND). Tor zawodzi, gdy stanie jego wentylator albo gdy zawiedzie wspólna rozdzielnica Z (OR). Zdarzenia W₁ i W₂ to awarie wentylatorów 1 i 2. Zatem: chłodzenie zawodzi = (Z ∪ W₁) ∩ (Z ∪ W₂).",
+              "Przyjmij dane z wykładu 08: P(Z) = 0.01, P(W₁) = 0.08 i P(W₂) = 0.05, wszystkie niezależne. Oblicz prawdopodobieństwo awarii chłodzenia:",
               risk_parts(
                 "Naiwnie, bramka po bramce.",
                 "Z minimalnych przekrojów."
               )
             ),
             steps = c(
-              "Naiwnie: tor A 1 - 0.99 · 0.92 = 0.0892, tor B 1 - 0.99 · 0.95 = 0.0595; AND dwóch torów 0.0892 · 0.0595 ≈ 0.00531. Rachunek traktuje dwa wystąpienia Z jak dwa niezależne zdarzenia.",
-              "Rozwijamy: (Z ∪ A) ∩ (Z ∪ B) = Z ∪ (Z ∩ B) ∪ (A ∩ Z) ∪ (A ∩ B). Pochłanianie usuwa oba iloczyny zawierające Z: zostaje Z ∪ (A ∩ B). Minimalne przekroje: {Z} (rzędu 1) i {A, B} (rzędu 2). Ze wzoru (9.6): P = 0.01 + 0.004 - 0.01 · 0.004 = 0.01396. Przybliżenie rzadkich zdarzeń: 0.014. Porównanie: 0.01396 / 0.00531 ≈ 2.6."
+              "Naiwnie: tor 1: 1 - 0.99 · 0.92 = 0.0892, tor 2: 1 - 0.99 · 0.95 = 0.0595; AND dwóch torów 0.0892 · 0.0595 ≈ 0.00531. Rachunek traktuje dwa wystąpienia Z jak dwa niezależne zdarzenia.",
+              "Rozwijamy: (Z ∪ W₁) ∩ (Z ∪ W₂) = Z ∪ (Z ∩ W₂) ∪ (W₁ ∩ Z) ∪ (W₁ ∩ W₂). Pochłanianie usuwa oba iloczyny zawierające Z: zostaje Z ∪ (W₁ ∩ W₂). Minimalne przekroje: {Z} (rzędu 1) i {W₁, W₂} (rzędu 2). Ze wzoru (9.6): P = 0.01 + 0.004 - 0.01 · 0.004 = 0.01396. Przybliżenie rzadkich zdarzeń: 0.014. Porównanie: 0.01396 / 0.00531 ≈ 2.6."
             ),
             steps_type = "a",
             answer = "Poprawnie 0.01396, czyli dopełnienie niezawodności 0.98604 z wykładu 08; rachunek naiwny zaniża wynik ponad dwa i pół raza. Redukcja ujawnia też pojedynczy punkt awarii {Z}, którego rysunek z dwoma torami nie pokazywał wprost."
