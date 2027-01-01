@@ -83,7 +83,6 @@ i10p_get <- function(name) {
 }
 
 # Podpis wariantu nad panelem (np. to samo miejsce w dwóch wersjach do porównania).
-i10p_variant <- function(text) lc_caption(tags$strong("Wariant:"), " ", text, tone = "info")
 
 i10p_css <- tags$style(HTML("
   .i10p-svg { display: block; width: 100%; height: auto; margin: .2em auto .4em; }

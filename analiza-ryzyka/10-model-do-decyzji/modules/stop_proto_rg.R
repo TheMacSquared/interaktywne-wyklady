@@ -1,50 +1,10 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa rg: dodatek (kontrola partii) i odnowa ----
+# PUNKTY STOP — odnowa (rozdział 2) ------------------------------------------------------
 #
-#   i10p_6a_ui — Piaskownica „Zero wad w n kontrolach” (P6A): krzywa (1 − p)ⁿ, poziom
-#                1 − conf i górna granica p przy zerze wad (wzór 4.8).
-#   i10p_6b_ui — Pojęcie „Dziesięć razy niżej, dziesięć razy więcej” (P6B): granica
-#                jako funkcja n na osiach logarytmicznych; prosta reguły trzech.
 #   i10p_8_ui  — Scena „Wymiana wentylatorów w ciągu 3000 h pracy” (P8): oś czasu trzech
 #                polityk (rysunek z R) i krzywe, model Weibulla i wykładniczy.
-# Ryciny lcSF (ECharts) rejestrowane w modules/proto_rg.js: i10_zero, i10_zero_n, i10_odnowa.
+# Ryciny lcSF (ECharts) rejestrowane w modules/proto_rg.js: i10_odnowa.
 # Wymaga: stop_proto_common.R (i10p_cfg, i10p_panel, i10p_read), R/lc_stat_figures.R,
 # stop_proto_rb.R (i10p3_fan), shared/lc_story.R (rs_*).
-
-# Poziom ufności granicy (wzór 4.8). Brak go w i10p_cfg, więc trzymany tu,
-# a przekazywany do JS w config (nie wpisujemy go w kodzie rysunku w JS).
-i10p6_conf <- 0.95
-# Zakres osi p w P6A (stała oś; górna granica osi p).
-i10p6a_pmax <- 0.3
-# Zakres osi p w P6B: od 0.001 do 1 (granice osi logarytmicznej).
-i10p6b_p_axis <- c(0.001, 1)
-
-# ============================================================================
-# P6A — PIASKOWNICA „ZERO WAD W n KONTROLACH”
-# ============================================================================
-
-i10p_6a_ui <- i10p_panel("P6A", "piaskownica", "Górna granica p przy zerze wad w n kontrolach",
-  lc_sf_figure("i10_zero",
-    control = list(lc_sf_slider("i10p6a_n", "Liczba kontroli bez wady n", 10, 1000, 100, 10)),
-    toolbar = lc_readouts(
-      i10p_read("up", "Górna granica 95% dla p", upwr_accent),
-      i10p_read("r3", "Reguła trzech 3/n")),
-    ratio = "2.2/1", max_height = "360px", legend = TRUE,
-    config = list(conf = i10p6_conf, p_max = i10p6a_pmax),
-    after = lc_caption("Im więcej kontroli bez wady, tym węższy pas wartości p, których wynik nie wyklucza. Zero wad nigdy nie daje granicy równej zero.")))
-
-# ============================================================================
-# P6B — POJĘCIE „DZIESIĘĆ RAZY NIŻEJ, DZIESIĘĆ RAZY WIĘCEJ”
-# ============================================================================
-
-i10p_6b_ui <- i10p_panel("P6B", "pojęcie", "Reguła trzech: granica p a liczba kontroli n",
-  lc_sf_figure("i10_zero_n",
-    control = list(lc_sf_slider("i10p6b_n", "Liczba kontroli bez wady n", 10, 1000, 100, 10)),
-    toolbar = lc_readouts(
-      i10p_read("up", "Górna granica 95% dla p", upwr_accent),
-      i10p_read("r3", "Reguła trzech 3/n")),
-    ratio = "2.2/1", max_height = "360px", legend = TRUE,
-    config = list(conf = i10p6_conf, marks = c(10, 100, 1000), p_axis = i10p6b_p_axis),
-    after = lc_caption("Obie osie są logarytmiczne. Dziesięć razy niższa granica wymaga dziesięć razy większej próby.")))
 
 # ============================================================================
 # P8 — SCENA „WYMIANA WENTYLATORÓW W CIĄGU 3000 h”

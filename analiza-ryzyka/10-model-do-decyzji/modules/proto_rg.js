@@ -1,11 +1,7 @@
-// Prototypy punktów stop wykładu 10, grupa rg (dodatek i odnowa). Ryciny lcSF liczone
+// Punkt stop wykładu 10, grupa rg (odnowa). Rycina lcSF liczona
 // w przeglądarce; kontenery w R: stop_proto_rg.R. Parametry przychodzą z R w data-config
 // (i10p_cfg i pola podane w R); w tym pliku nie ma liczb modelu.
 //
-//   i10_zero   — Piaskownica „Zero wad w n kontrolach” (P6A): (1 − p)ⁿ, poziom 1 − conf,
-//                górna granica p przy zerze wad.
-//   i10_zero_n — Pojęcie „Dziesięć razy niżej, dziesięć razy więcej” (P6B): granica
-//                jako funkcja n na osiach logarytmicznych (x = log10 n, y = log10 p + const).
 //   i10_odnowa — Krzywe sceny „Wymiana wentylatorów w ciągu 3000 h” (P8): G(t) = R(T)^⌊t/T⌋ · R(t − T⌊t/T⌋).
 (function () {
   "use strict";
@@ -17,102 +13,8 @@
   var RULE_OF_THREE = 3;
   // Granica przy zerze wad: trzy cyfry znaczące (0.259, 0.0295, 0.00299). U.fmtP zaokrągla
   // 0.0295 do 0.030, a tu granica ma być czytelna w tym samym rzędzie wielkości co wzór.
-  function fmtSig(x) { return x.toPrecision(3); }
-
-  // ---- P6A i P6B: granica przy zerze wad ---------------------------------------
-  // Wspólne odczyty obu rycin: górna granica dla bieżącego n i reguła trzech.
-  function readZero(root, state) {
-    S.setValue(root, "up", fmtSig(state.up));
-    S.setValue(root, "r3", fmtSig(RULE_OF_THREE / state.n));
-  }
-
-  // ---- P6B: pomocnicze przekształcenia osi logarytmicznych ---------------------
-  function logN(n) { return Math.log10(n); }
-  function logP(p, cfg) { return Math.log10(p / cfg.p_axis[0]); }  // oś y od 0 (p_axis[0])
 
   S.register({
-    i10_zero: {
-      draw: function (v, P, k, state, vals) {
-        var cfg = state.config, n = Number(vals.i10p6a_n);
-        var alpha = 1 - cfg.conf, up = U.zeroUpper(n, cfg.conf);
-        var clip = Math.min(up, cfg.p_max);  // rysunek przycięty do osi p
-        var pts = [], N = 300, i, p;
-        for (i = 0; i <= N; i++) { p = cfg.p_max * i / N; pts.push([p, Math.pow(1 - p, n)]); }
-        state.n = n; state.up = up;
-        return {
-          x: [0, cfg.p_max], y: [0, 1],
-          xName: "Prawdziwe p (udział wad)", yName: "P(zero wad w n kontrolach)",
-          layers: [
-            { type: "band", lo: 0, hi: clip, color: P.szalwia, alpha: 0.18 },
-            { type: "line", data: pts, color: P.secondary, width: 2.4 },
-            { type: "line", data: [[0, alpha], [cfg.p_max, alpha]], color: P.ink, width: 1.4, dash: [6, 4] },
-            { type: "text", x: cfg.p_max, y: alpha, text: "poziom " + S.fmt(alpha, 3), color: P.ink, align: "right", mono: true },
-            { type: "vline", x: clip, from: 0, to: alpha, color: P.accent, width: 2 },
-            { type: "point", x: clip, y: alpha, color: P.accent, size: 9 },
-            // Przy prawej krawędzi napis staje po lewej stronie kreski, żeby nie wyszedł poza wykres.
-            // Kotwica napisu tuż nad kreską poziomu (przesunięcie w jednostkach osi y).
-            { type: "text", x: clip, y: alpha + 0.06, text: "p górne = " + fmtSig(up), color: P.accent,
-              align: clip > cfg.p_max * 0.8 ? "right" : "left", mono: true, bold: true, halo: true }
-          ],
-          legend: [{ text: "P(zero wad) przy danym p", color: P.secondary },
-                   { text: "p zgodne z wynikiem", color: P.szalwia, box: true },
-                   { text: "górna granica", color: P.accent }],
-          aria: "Zero wad w " + n + " kontrolach: górna granica " + fmtSig(up) +
-                ". Krzywa (1 − p) do potęgi n przecina poziom " + S.fmt(alpha, 3) + " w tym punkcie."
-        };
-      },
-      update: function (root, state) { readZero(root, state); }
-    },
-
-    i10_zero_n: {
-      draw: function (v, P, k, state, vals) {
-        var cfg = state.config, n = Number(vals.i10p6b_n);
-        var lo = Math.min.apply(null, cfg.marks), hi = Math.max.apply(null, cfg.marks);
-        var up = U.zeroUpper(n, cfg.conf);
-        var pLo = cfg.p_axis[0], pHi = cfg.p_axis[1];
-        var yMax = logP(pHi, cfg), xs = [logN(lo), logN(hi)];
-        var curve = [], rule = [], N = 200, i, nn;
-        for (i = 0; i <= N; i++) {
-          nn = Math.pow(10, xs[0] + (xs[1] - xs[0]) * i / N);
-          curve.push([logN(nn), logP(U.zeroUpper(nn, cfg.conf), cfg)]);
-          rule.push([logN(nn), logP(RULE_OF_THREE / nn, cfg)]);
-        }
-        // Etykiety osi: podziałki co dekadę od p_axis[0] do p_axis[1].
-        var yLabels = {}, d;
-        for (d = 0; d <= yMax + 1e-9; d++) yLabels[d] = S.fmt(pLo * Math.pow(10, d), 3);
-        var xLabels = {};
-        cfg.marks.forEach(function (m) { xLabels[logN(m)] = String(m); });
-        // Punkty znaczników: napisy z prawej strony, a przy prawej krawędzi z lewej.
-        var marks = cfg.marks.map(function (m) {
-          var p = U.zeroUpper(m, cfg.conf);
-          return { x: logN(m), y: logP(p, cfg), text: fmtSig(p) };
-        });
-        var layers = [
-          { type: "line", data: rule, color: P.ref, width: 1.6, dash: [5, 4] },
-          { type: "line", data: curve, color: P.secondary, width: 2.4 },
-          { type: "points", data: marks.map(function (m) { return [m.x, m.y]; }), color: P.secondary, size: 6 }
-        ];
-        marks.forEach(function (m, j) {
-          layers.push({ type: "text", x: m.x, y: m.y, text: m.text, color: P.secondary,
-            align: j === marks.length - 1 ? "right" : "left", mono: true, bold: true, halo: true });
-        });
-        layers.push(
-          { type: "vline", x: logN(n), from: 0, to: logP(up, cfg), color: P.accent, width: 1.2, dash: [4, 3] },
-          { type: "point", x: logN(n), y: logP(up, cfg), color: P.accent, size: 12 });
-        state.n = n; state.up = up;
-        return {
-          x: xs, y: [0, yMax], xLabels: xLabels, yLabels: yLabels,
-          xName: "Liczba kontroli bez wady n", yName: "Górna granica dla p",
-          layers: layers,
-          legend: [{ text: "granica " + Math.round(cfg.conf * 100) + "% przy zerze wad", color: P.secondary },
-                   { text: "reguła trzech 3/n", color: P.ref, dash: true }],
-          aria: "Górna granica dla p przy zerze wad na osiach logarytmicznych; dla n = " + n +
-                " granica " + fmtSig(up) + "."
-        };
-      },
-      update: function (root, state) { readZero(root, state); }
-    },
-
     i10_odnowa: {
       draw: function (v, P, k, state, vals) {
         var cfg = state.config, model = v === "exp" ? "exp" : "weibull";

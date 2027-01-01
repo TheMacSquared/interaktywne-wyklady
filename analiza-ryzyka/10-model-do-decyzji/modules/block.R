@@ -154,7 +154,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         body = list(
           c(
             "Dobór modelu zaczyna się od pytania, a nie od danych. To samo zdanie z raportu — na przykład „w stu kontrolach zaworów nie było wady” — prowadzi do różnych modeli zależnie od tego, czy pytamy o liczbę wad w następnej partii, o czas do pierwszej wady, czy o to, jak duże może być nieznane p. Poniżej osiem pytań z kursu prowadzi do ośmiu modeli.",
-            "Trzy rodzaje niepewności z akapitu wyżej odpowiadają trzem różnym narzędziom. Losowość przy znanym p opisuje rozkład, na przykład dwumianowy. Niewiedzę o p opisuje granica ufności, na przykład przy zerze zdarzeń; jej rachunek dla partii zaworów stoi w dodatku na końcu wykładu. Niepewność co do logiki barier nie ma wzoru — ujawniają ją dopiero scenariusze i recenzja drzewa."
+            "Trzy rodzaje niepewności z akapitu wyżej odpowiadają trzem różnym narzędziom. Losowość przy znanym p opisuje rozkład, na przykład dwumianowy. Niewiedzę o p opisuje granica ufności, na przykład przy zerze zdarzeń; liczymy ją wzorem (4.8) z wykładu 04. Niepewność co do logiki barier nie ma wzoru — ujawniają ją dopiero scenariusze i recenzja drzewa."
           ),
           risk_try("przeprowadź każde z ośmiu pytań od „O co pytamy?” do modelu. Zanim zobaczysz odpowiedź, przypomnij sobie założenie, bez którego ten model nie działa."),
           i10p_get("i10p_4_ui"),
@@ -504,46 +504,6 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           "Wspólny wniosek z całego kursu jest prosty: liczba jest tak wiarygodna jak zdanie, które ją opisuje. Alarm to nie przeoczenie, okres pracy to nie rok, a najlepsze działanie nie musi być wystarczająco dobre. Dlatego na koniec wracamy do czterech kartek z biurka zarządu i dopisujemy do nich brakujące zdania."
         ),
         body = list(i10p_get("i10p_18b_ui"))
-      )
-    )
-  ),
-  # Poza głównym tokiem od 2027-01-01: wynik kontroli partii nie zasila drzewa.
-  list(
-    id = "dodatek", title = "Dodatek: kontrola partii zaworów",
-    lead = "Jak wnioskować o odsetku wad, gdy w próbie nie było żadnej wady?",
-    intro = "Ten rozdział stoi poza studium ochrony termicznej. Zawory nie są liściem drzewa błędów, więc żadna liczba stąd nie zmienia P(TOP) ani rekomendacji. Ten sam zakład musi jednak odbierać części od dostawców, a to jest dobre miejsce, żeby odróżnić losowość przy znanym p od niewiedzy o p.",
-    sections = list(
-      list(
-        id = "karta-kontrola", title = "Wady w partii zaworów",
-        text = "Partia zaworów jest osobnym problemem odbiorczym. Dla zadanego p liczymy rozkład liczby wad. Gdy p jest nieznane, wnioskujemy z próby: zero wad w n niezależnych kontrolach daje oszacowanie punktowe zero, ale dodatnią górną granicę ufności.",
-        body = list(
-          "Pytamy tu o dwie różne rzeczy. W pierwszym rachunku p jest znane i pytamy o losowy wynik kontroli — to rozkład dwumianowy z wykładu 04: średnia liczba wad n · p i prawdopodobieństwo co najmniej jednej wady 1 - (1 - p)ⁿ. W drugim p jest nieznane, a w próbie nie znaleziono żadnej wady. Oszacowanie punktowe wynosi wtedy zero, ale nikt rozsądny nie napisze w raporcie, że zawory są doskonałe.",
-          "Górną granicę 95% liczymy wzorem z wykładu 04. Stamtąd pochodzi też reguła trzech, 3/n:",
-          risk_formula_known("p_U=1-0.05^{1/n}\\approx\\frac{3}{n}", "4.8", "04-wiele-prob"),
-          # PROTOTYPY P6A i P6B: granica przy zerze zdarzeń
-          i10p_variant("P6A — krzywa (1 − p)ⁿ i poziom 0.05."),
-          i10p_get("i10p_6a_ui"),
-          i10p_variant("P6B — granica jako funkcja n na osiach logarytmicznych."),
-          i10p_get("i10p_6b_ui"),
-          risk_example("10.2", "Sto kontroli bez wady",
-            problem = "Kontrola odbiorcza 100 zaworów nie wykazała żadnej wady. Podaj górną granicę 95% dla p i porównaj ją z regułą trzech. Ile kontroli bez wady potrzeba, żeby granica spadła poniżej 0.003?",
-            steps = c(
-              "Ze wzoru (4.8): p_U = 1 - 0.05^(1/100) ≈ 0.0295. Reguła trzech daje 3/100 = 0.030 — różnica na trzecim miejscu po przecinku.",
-              "Dla n = 1000: p_U = 1 - 0.05^(1/1000) ≈ 0.00299, czyli już poniżej 0.003.",
-              "Dla porównania n = 10: p_U ≈ 0.259 — dziesięć kontroli bez wady prawie niczego nie wyklucza."
-            ),
-            answer = "Po 100 kontrolach bez wady możemy twierdzić tylko, że p nie przekracza około 0.03. Dziesięciokrotnie niższa granica wymaga dziesięciokrotnie większej próby."
-          ),
-          risk_try("ustaw n = 100 i p = 0.02, odczytaj trzy liczby, a potem przesuń n do 1000. Zwróć uwagę, które liczby zależą od suwaka p, a które nie."),
-          figure_panel(label = "Dodatek", title = "Partia zaworów i niepewność p", i10_reads_figure("i10m_inspection", lc_toolbar(
-              lc_sf_slider("i10_n", "Liczba niezależnych kontroli n", 10, 1000, 100, 10),
-              lc_sf_slider("i10_p", "Zadane p do prognozy liczby wad", .001, .1, .02, .001),
-              lc_readouts(risk_sf_read("insp_mean", "E(X) przy zadanym p"), risk_sf_read("insp_any", "P(co najmniej jednej wady)"),
-                          risk_sf_read("insp_upper", "Granica 95% dla p przy zerze awarii"))
-            )), full_width = TRUE),
-          "Przy n = 100 i p = 0.02 panel pokazuje średnio 2 wady i prawdopodobieństwo co najmniej jednej wady około 0.867. Granica przy zerze zdarzeń wynosi 0.030 i nie reaguje na suwak p — bo odpowiada na inne pytanie: nie „co zobaczymy przy znanym p”, lecz „jakie p jest zgodne z tym, co zobaczyliśmy”. Po przesunięciu n do 1000 granica spada do około 0.003, co potwierdza Przykład 10.2."
-        ),
-        pitfall = "Granica ufności opisuje procedurę wnioskowania przy ustalonym n. Nie jest stwierdzeniem, że po obejrzeniu próby stały parametr ma 95% szans leżeć w przedziale."
       )
     )
   )

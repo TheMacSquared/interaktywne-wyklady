@@ -19,9 +19,6 @@ integracja_terms <- list(
   lc_term("przeoczenie", "Prawdopodobieństwo przeoczenia", at = "wzor-3.4", symbol = "P(D\\mid I)",
     def = "Pytanie analityka: jak często detektor milczy, gdy powinien alarmować? To liść drzewa; FPR go nie zmienia.",
     tex = "P(D\\mid I)=1-\\text{czułość}"),
-  lc_term("zero", "Granica przy zerze zdarzeń", at = "wzor-4.8", symbol = "p_U",
-    def = "Zero wad w \\(n\\) kontrolach daje oszacowanie punktowe 0, ale dodatnią górną granicę ufności. Reguła trzech: \\(p_U \\approx 3/n\\).",
-    tex = "p_U=1-0.05^{1/n}"),
   lc_term("odnowa", "Polityka odnowy", at = "def-10.1",
     def = "Zasada, w jakim stanie element zaczyna każdy okres pracy: nowy albo używany z historią. Trzy okresy po 1000 h nowych urządzeń to \\(R(1000)^3\\), a nie \\(R(3000)\\)."),
   lc_term("warunkowa", "Niezawodność elementu używanego", at = "wzor-7.17", symbol = "R(t\\mid s)",
@@ -46,7 +43,6 @@ integracja_terms <- list(
 
 integracja_formula_names <- c(
   "3.4"  = "Wiarygodność alarmu (Bayes)",
-  "4.8"  = "Granica przy zerze zdarzeń",
   "7.8"  = "Model wykładniczy wentylatora",
   "7.12" = "Model Weibulla wentylatora",
   "7.17" = "Niezawodność elementu używanego",

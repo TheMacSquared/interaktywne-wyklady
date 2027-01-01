@@ -25,7 +25,7 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
   }, args = list(path = file.path(risk_root, "10-model-do-decyzji")), show = FALSE)
 
   # P1 obejmuje głosowanie, P5B przejmuje kontrolki detektora.
-  expected <- c("P1", "P2", "P3", "P4", "P5A", "P5B", "P6A", "P6B", "P7", "P8", "P9",
+  expected <- c("P1", "P2", "P3", "P4", "P5A", "P5B", "P7", "P8", "P9",
     "P11B", "P12", "P13B", "P15", "P16", "P17", "P18B")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
@@ -43,10 +43,10 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
       testthat::expect_equal(cfg[[k]], res$cfg[[k]], info = k)
     }
   }
-  testthat::expect_setequal(res$figs, c("i10_zero", "i10_zero_n", "i10_odnowa",
+  testthat::expect_setequal(res$figs, c("i10_odnowa",
     "i10_odwrocenie", "i10_kryterium",
-    # Siedem głównych rycin wykładu (dawniej wykresy i odczyty z serwera): modules/wykresy.js.
-    "i10m_inspection", "i10m_life", "i10m_system", "i10m_fta", "i10m_interventions",
+    # Sześć głównych rycin wykładu (dawniej wykresy i odczyty z serwera): modules/wykresy.js.
+    "i10m_life", "i10m_system", "i10m_fta", "i10m_interventions",
     "i10m_scenarios", "i10m_memo"))
   testthat::expect_true(all(c("i10p5_prev","i10_sens","i10_fpr") %in% res$ids))
   # P(I) z piaskownicy P5B (od 0.05) nie może sterować rycinami dalszych rozdziałów.

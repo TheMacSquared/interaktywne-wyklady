@@ -9,7 +9,6 @@
 // rozdziałach; settings() czyta je z całego dokumentu, a zmiana dowolnego z nich
 // odświeża wszystkie ryciny (zdarzenie lc:sf-redraw).
 //
-//   i10m_inspection     — Dodatek: partia zaworów (same odczyty)
 //   i10m_life           — Karta 2: oba modele czasu życia wentylatora
 //   i10m_system         — Redukcja: elementy systemu w tym samym okresie pracy (schemat blokowy)
 //   i10m_fta            — Integracja: drzewo błędów z bieżącymi P(I), P(D | I), P(S | I) i P(TOP)
@@ -45,10 +44,9 @@
              initiation: init, miss: miss, cooling_failure: 1 - system,
              top: init * (1 - (1 - miss) * (1 - (1 - system))), efficacy: efficacy };
   }
-  // risk_bayes(), risk_at_least_one(), risk_zero_failure_upper(n, 0.95).
+  // risk_bayes(), risk_at_least_one().
   function bayes(prev, sens, fpr) { var den = sens * prev + fpr * (1 - prev); return den === 0 ? NaN : sens * prev / den; }
   function atLeastOne(n, p) { return 1 - Math.pow(1 - p, n); }
-  function zeroFailureUpper(n) { return -Math.expm1(Math.log1p(-0.95) / n); }
   // risk_format_probability(): liczba i procent w nawiasie.
   function formatProbability(x) {
     if (typeof x !== "number" || !isFinite(x)) return "—";
@@ -71,7 +69,7 @@
     return (s.model === "exp" ? "wykładniczy" : "Weibull") + ", " + s.time + " h, P(I) " + R.fmtP(s.init) + ", czułość " + R.fmtP(s.sens);
   }
   root.lcI10Charts = { mission: mission, lifeCurve: lifeCurve, bayes: bayes, atLeastOne: atLeastOne,
-    zeroFailureUpper: zeroFailureUpper, formatProbability: formatProbability, scenarios: scenarios,
+    formatProbability: formatProbability, scenarios: scenarios,
     winners: winners, settingsLabel: settingsLabel, parallel: parallel };
 
   var C = root.lcCharts, S = root.lcSF;
@@ -128,15 +126,6 @@
 
   function byId(options, id) { return options.filter(function (o) { return o.id === id; })[0]; }
   function ids(options) { return options.map(function (o) { return o.id; }); }
-
-  figures.i10m_inspection = {
-    update: function (el) {
-      var n = Number(el.querySelector("#i10_n").value), p = Number(el.querySelector("#i10_p").value);
-      S.setValue(el, "insp_mean", R.rnd(n * p, 2));
-      S.setValue(el, "insp_any", R.fmtP(atLeastOne(n, p)));
-      S.setValue(el, "insp_upper", R.fmtP(zeroFailureUpper(n)));
-    }
-  };
 
   // Oba modele na stałych osiach (0–3000 h, 0–1) i w stałych kolorach; model przekazany
   // dalej ma grubszą linię. Kreska pionowa: przecięcie krzywych (config.cross).
