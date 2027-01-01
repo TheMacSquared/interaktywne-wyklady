@@ -1,0 +1,19 @@
+/* Poradniki „Jak to zrobić w LOS-stat” (statystyka/los-stat/poradniki.R) */
+.lc-los>.lc-more-l{text-transform:none;letter-spacing:.02em;font-size:.82em;text-align:left}
+.lc-los>.lc-more-l::before{flex:none}
+.lc-los .lc-los-steps{margin:.8em 0;padding-left:0;list-style:none;counter-reset:los}
+.lc-los-steps>li{position:relative;margin:.55em 0;padding-left:2.2em;counter-increment:los}
+.lc-los-steps>li::before{content:counter(los);position:absolute;left:0;top:.05em}
+.lc-los-steps>li::before,.lc-los-mark{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--upwr-accent);color:#fff;font:700 13px/1 var(--upwr-mono)}
+.lc-los-ui{font-weight:600;color:var(--upwr-ink)}
+/* Zrzuty mają jedną skalę: 1 px programu odpowiada stałej liczbie pikseli pliku. */
+.lc-los-shot{position:relative;max-width:calc(var(--los-w)*.56px);margin:.7em 0 1.1em;border:1px solid var(--upwr-rule);border-radius:6px;background:#fff}
+.lc-los-shot img{display:block;width:100%;height:auto;border-radius:5px}
+.lc-los-mark{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}
+.lc-los-h{margin:1.2em 0 .3em;font-weight:700;color:var(--upwr-ink)}
+.lc-los-v{margin-top:.8em;font-size:.85em;color:var(--upwr-ink-subtle)}
+@media (max-width:640px){
+  .lc-los-steps>li{padding-left:0}
+  .lc-los-steps>li::before{position:static;display:inline-grid;margin-right:.5em}
+  .lc-los-mark{width:18px;height:18px;font-size:11px;box-shadow:0 0 0 1px #fff}
+}

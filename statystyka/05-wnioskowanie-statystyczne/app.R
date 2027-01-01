@@ -56,6 +56,7 @@ lc_apply_ggplot_defaults()
 
 addResourcePath("assets", file.path(app_dir, "assets"))
 
+source(file.path(project_root, "los-stat", "poradniki.R"), local = TRUE)
 source(file.path(app_dir, "modules", "helpers.R"),              local = TRUE)
 source(file.path(app_dir, "modules", "figures.R"),              local = TRUE)
 source(file.path(app_dir, "modules", "proto05.R"),              local = TRUE)  # sceny Ryc. 3.1, 7.1, 9.1

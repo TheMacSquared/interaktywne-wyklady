@@ -68,6 +68,7 @@ source(file.path(project_root, "R", "ankieta.R"),          local = TRUE)
 # Globalne defaulty ggplot2 — motyw + kolory geom-ów (upwr_single = burgund)
 lc_apply_ggplot_defaults()
 
+source(file.path(project_root, "los-stat", "poradniki.R"), local = TRUE)
 source(file.path(app_dir, "modules", "helpers.R"),        local = TRUE)
 source(file.path(app_dir, "modules", "scene_helpers.R"),  local = TRUE)
 source(file.path(app_dir, "modules", "survey_data.R"),    local = TRUE)

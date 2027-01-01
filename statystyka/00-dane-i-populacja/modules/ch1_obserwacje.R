@@ -82,6 +82,8 @@ ch1_ui <- list(
        dodatkowych przekształceń."
     ),
 
+    los_stat_guide("otwarcie-zbioru"),
+
     lc_h2("ch1-jednostka", "Co jest jednostką obserwacji"),
 
     lc_p("Jednostka obserwacji nie wynika z samych danych, tylko z pytania,

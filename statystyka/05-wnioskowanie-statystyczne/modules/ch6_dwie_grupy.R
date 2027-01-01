@@ -525,6 +525,8 @@ ch6_ui <- list(
       i ", gloss("test nieparametryczny", "testom nieparametrycznym"), ",
       których używa się, gdy założenia zawodzą, poświęcony jest wykład 06."),
 
+    los_stat_guide("test-t-dwie-grupy"),
+
     lc_h2("ch6-cas", "Ćwiczenia", "CASchools — test t dwóch grup"),
 
     lc_p("Na koniec dwa zadania na prawdziwych danych. W obu porównujemy
