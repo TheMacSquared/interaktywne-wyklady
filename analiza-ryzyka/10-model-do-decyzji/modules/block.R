@@ -230,35 +230,27 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           )
         )
       ),
-      list(id = "odnowa", title = "Podział czasu nie odmładza", text = "Dla jednego urządzenia bez wymiany przetrwanie 3000 h to R(3000). Trzy okresy pracy nowych urządzeń po 1000 h dają R(1000)³; sześć po 500 h — R(500)⁶. To różne polityki odnowy. Przy kontynuacji pracy kolejne prawdopodobieństwa są warunkowe: R(2000)/R(1000), a nie ponownie R(1000).",
+      list(id = "odnowa", title = "Praca z wymianą i bez wymiany",
+        text = "Jeden okres pracy trwa 1000 h, a w roku są trzy. Przez 3000 h może pracować ten sam wentylator albo można go co jakiś czas wymieniać na nowy. Łączny czas jest taki sam, ale szansa na pracę bez awarii już nie.",
         body = list(
+          i10p_get("i10p_8_ui"),
+          c(
+            "Bez wymiany liczymy od razu R(3000) ≈ 0.043. Przy wymianie co 1000 h każdy okres zaczyna nowy wentylator, więc mnożymy trzy jednakowe szanse: R(1000)³ ≈ 0.351. Przy wymianie co 500 h czynników jest sześć: R(500)⁶ ≈ 0.593.",
+            "Gdy awarie są przypadkowe, wszystkie trzy wyniki wynoszą e^(-2) ≈ 0.135. Wymiana jest wtedy wydatkiem bez efektu. Zanim więc zaplanujemy wymiany, trzeba wiedzieć, czy wentylator się zużywa."
+          ),
           risk_definition("10.1", "Polityka odnowy", c(
             "Polityka odnowy to zasada określająca stan elementu na początku każdego okresu pracy: nowy (wymiana lub naprawa do stanu „jak nowy”) albo używany, z historią dotychczasowej pracy. Rachunek dla kolejnych okresów pracy zależy od tej zasady, a nie tylko od łącznego czasu pracy."
           )),
-          "Dla elementu używanego pytamy o przetrwanie kolejnych t godzin pod warunkiem, że przepracował już s godzin. Odpowiedź znamy z wykładu 07:",
+          "Studium Bananpolu zakłada, że każdy element zaczyna okres pracy nowy. Dzięki temu możemy liczyć każdy okres osobno, zawsze tym samym R(t). Jeśli w praktyce wentylator pracuje dalej bez wymiany, potrzebna jest szansa przetrwania kolejnych t godzin pod warunkiem, że przepracował już s godzin. Wzór znamy z wykładu 07:",
           risk_formula_known("R(t\\mid s)=\\frac{R(s+t)}{R(s)}", "7.17", "07-czas-zycia"),
-          risk_example("10.1", "Trzy polityki dla wentylatora Weibulla",
-            problem = list(
-              "Wentylator Weibulla (β = 2, η = 1693 h) ma pracować łącznie 3000 h. Porównaj trzy polityki i odpowiedz na pytanie o egzemplarz używany.",
-              risk_parts(
-                "Jeden egzemplarz bez wymiany.",
-                "Wymiana na nowy co 1000 h.",
-                "Wymiana co 500 h.",
-                "Ile wynosi szansa przetrwania drugiego okresu pracy 1000 h przez egzemplarz używany?"
-              )
-            ),
+          risk_example("10.1", "Drugi okres pracy używanego wentylatora",
+            problem = "Wentylator, który się zużywa (Weibull, β = 2, η = 1693 h), przepracował 1000 h bez awarii. Jaka jest szansa, że przetrwa następne 1000 h? Porównaj ją z szansą nowego wentylatora.",
             steps = c(
-              "R(3000) ≈ 0.043.",
-              "Każdy okres pracy zaczyna się od nowego egzemplarza: R(1000)³ ≈ 0.705³ ≈ 0.351.",
-              "R(500)⁶ ≈ 0.916⁶ ≈ 0.593.",
-              "Ze wzoru (7.17) R(1000 | 1000) = R(2000)/R(1000) ≈ 0.248 / 0.705 ≈ 0.351. Równość z wynikiem b) nie jest przypadkiem: dla β = 2 iloraz R(2000)/R(1000) wynosi R(1000)³ przy każdym η. Przypadkowe jest tylko to, że 0.351 wypada blisko połowy wartości 0.705 dla nowego egzemplarza — ważne, że używany egzemplarz jest wyraźnie mniej niezawodny niż nowy. Dla modelu wykładniczego wszystkie trzy polityki dają e^(-2) ≈ 0.135: brak pamięci sprawia, że wymiana nic nie zmienia."
+              "Nowy wentylator: R(1000) ≈ 0.705.",
+              "Używany, ze wzoru (7.17): R(1000 | 1000) = R(2000)/R(1000) ≈ 0.248 / 0.705 ≈ 0.351."
             ),
-            steps_type = "a",
-            answer = "Przy zużyciu wymiana prewencyjna radykalnie poprawia przetrwanie łącznego czasu pracy (0.043 → 0.351 → 0.593). Przy stałym hazardzie ta sama wymiana jest wydatkiem bez efektu."
+            answer = "Używany wentylator ma szansę około 0.351, czyli mniej więcej połowę szansy nowego. Gdyby w Bananpolu wentylatory pracowały bez wymiany, trzeba by to dopisać do listy niepewności."
           ),
-          # PROTOTYP P8: trzy polityki odnowy
-          i10p_get("i10p_8_ui"),
-          "Studium Bananpolu zakłada, że każdy element zaczyna okres pracy nowy. To właśnie polityka (b) i warunek, dzięki któremu możemy liczyć każdy okres pracy osobno tym samym R(t). Jeśli w praktyce wentylatory pracują bez wymiany przez wiele okresów pracy, R dla kolejnego okresu pracy trzeba liczyć ze wzoru (7.17), a to założenie staje się pozycją na liście niepewności.",
           risk_check("i10_chk_odnowa",
             "Wentylator wykładniczy przepracował już 2000 h bez awarii. Ile wynosi szansa, że przetrwa kolejne 1000 h?",
             c("R(1000) ≈ 0.513, tyle co nowy" = "same", "R(3000) ≈ 0.135" = "total", "Mniej niż dla nowego, bo jest zużyty" = "less"),
