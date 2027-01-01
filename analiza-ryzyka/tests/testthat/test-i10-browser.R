@@ -26,7 +26,7 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
 
   # P1 obejmuje głosowanie, P5B przejmuje kontrolki detektora.
   expected <- c("P1", "P2", "P3", "P4", "P5A", "P5B", "P6A", "P6B", "P7", "P8", "P9",
-    "P11B", "P12", "P13A", "P13B", "P14", "P15", "P16", "P17", "P18A", "P18B")
+    "P11B", "P12", "P13B", "P14", "P15", "P16", "P17", "P18A", "P18B")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
 
@@ -44,7 +44,7 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
     }
   }
   testthat::expect_setequal(res$figs, c("i10_zero", "i10_zero_n", "i10_odnowa",
-    "i10_opcje", "i10_scen", "i10_odwrocenie", "i10_kryterium",
+    "i10_scen", "i10_odwrocenie", "i10_kryterium",
     # Siedem głównych rycin wykładu (dawniej wykresy i odczyty z serwera): modules/wykresy.js.
     "i10m_inspection", "i10m_life", "i10m_system", "i10m_fta", "i10m_interventions",
     "i10m_scenarios", "i10m_memo"))

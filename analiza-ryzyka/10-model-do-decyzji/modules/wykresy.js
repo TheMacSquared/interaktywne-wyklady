@@ -226,7 +226,11 @@
     return '<text class="i10p-mono" x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="' + anchor + '">' + R.fmtP(p) + "</text>";
   }
   // Zdarzenie z bramką pod spodem; (x, y) to środek górnej krawędzi.
-  function treeBox(x, y, lines, p, gate, icon, bold) {
+  // was: poprzednia liczba pokazana pod bieżącą, gdy działanie ją zmieniło.
+  function treeWas(x, y, was, anchor) {
+    return was == null ? "" : '<text class="i10p-mono i10p-subtle" x="' + x + '" y="' + y + '" font-size="12" text-anchor="' + anchor + '">było ' + R.fmtP(was) + "</text>";
+  }
+  function treeBox(x, y, lines, p, gate, icon, bold, was) {
     var t = y + 54, b = t + 36;
     var shape = gate === "AND"
       ? "M" + (x - 23) + "," + b + " V" + (t + 23) + " A23 23 0 0 1 " + (x + 23) + "," + (t + 23) + " V" + b + " Z"
@@ -234,12 +238,15 @@
     return '<path class="i10p-link" d="M' + x + "," + (y + 46) + " V" + t + '"/>' +
       '<rect class="i10re-event" x="' + (x - 75) + '" y="' + y + '" width="150" height="46" rx="5"/>' + treeLines(x, y + 20, lines, bold) +
       '<path class="i10re-gate" d="' + shape + '"/><text x="' + x + '" y="' + (b - 12) + '" font-size="11" font-weight="700" text-anchor="middle">' + gate + "</text>" +
-      treeIcon(icon, x - 102, y + 23) + treeValue(x + 84, y + 29, p, "start", bold ? 19 : 16);
+      treeIcon(icon, x - 102, y + 23) + treeValue(x + 84, y + 29, p, "start", bold ? 19 : 16) + treeWas(x + 84, y + 46, was, "start");
   }
-  function treeLeaf(x, y, letter, lines, p, icon) {
-    return '<circle class="i10re-event" cx="' + x + '" cy="' + (y + 28) + '" r="26"/><text x="' + x + '" y="' + (y + 34) + '" font-size="18" font-weight="700" text-anchor="middle">' + letter + "</text>" +
-      treeLines(x, y + 73, lines) + treeIcon(icon, x - 53, y + 28) + treeValue(x, y + 110, p, "middle", 16);
+  function treeLeaf(x, y, letter, lines, p, icon, was) {
+    var hit = was != null;
+    return '<circle class="i10re-event' + (hit ? " is-hit" : "") + '" cx="' + x + '" cy="' + (y + 28) + '" r="26"/><text x="' + x + '" y="' + (y + 34) + '"' + (hit ? ' style="fill:#142842"' : "") + ' font-size="18" font-weight="700" text-anchor="middle">' + letter + "</text>" +
+      treeLines(x, y + 73, lines) + treeIcon(icon, x - 53, y + 28) + treeValue(x, y + 110, p, "middle", 16) + treeWas(x, y + 127, was, "middle");
   }
+  // Te same symbole rysuje scena „drzewo” (modules/proto_rd.js).
+  root.lcI10Tree = { box: treeBox, leaf: treeLeaf };
   function treeStage(b) {
     var or = 1 - (1 - b.miss) * b.system_r;
     return '<svg class="i10p-svg" style="max-width:700px" viewBox="0 0 560 402" role="img" aria-label="Drzewo błędów: utrata ochrony ' + R.fmtP(b.top) +
@@ -268,28 +275,31 @@
 
   figures.i10m_interventions = {
     draw: function (v, P, k, state, vals) {
-      var s = settings(), options = state.config.options, budget = Number(vals.i10_budget), cat = R.cat(2);
-      var rows = options.map(function (o) { return { o: o, top: mission(s, o.id).top }; });
-      // Najmniejsze ryzyko na dole; równe wyniki w kolejności alfabetycznej (jak reorder() w R).
-      rows.sort(function (a, b) { return a.top - b.top || (a.o.label < b.o.label ? -1 : 1); });
-      var layers = [], labels = {}, max = 0;
-      // Stałe przypisanie kolorów, kreska stanu bazowego i obrys wybranej interwencji.
-      rows.forEach(function (r, i) {
-        labels[i + 1] = r.o.wrapped; max = Math.max(max, r.top);
-        var chosen = r.o.id === vals.i10_intervention;
-        layers.push({ type: "hbins", data: [[i + 0.55, i + 1.45, r.top]], color: r.o.cost_index <= budget ? cat[1] : cat[0],
-                      stroke: chosen ? P.ink : undefined, lineWidth: 3 });
+      var s = settings(), options = state.config.options, budget = Number(vals.i10_budget), base = mission(s, "none").top;
+      var layers = [], labels = {}, n = options.length, INK = "#142842";
+      // Kolejność wierszy jak w przełączniku, więc słupek nie zmienia miejsca.
+      options.forEach(function (o, i) {
+        var y = n - i, top = mission(s, o.id).top, ok = o.cost_index <= budget;
+        labels[y] = o.wrapped;
+        layers.push({ type: "hbins", data: [[y - 0.36, y + 0.36, top]], color: ok ? "#ffce88" : "#e3eaef",
+                      stroke: o.id === vals.i10_intervention ? "#d7633c" : undefined, lineWidth: 3 });
+        layers.push({ type: "text", x: 0, y: y, text: " " + R.fmtP(top) + ", koszt " + o.cost_index,
+                      color: INK, align: "left", valign: "middle", mono: true, bold: ok });
       });
-      layers.push({ type: "vline", x: mission(s, "none").top, color: P.ref, width: 1.4, dash: DASH });
-      return { x: [0, max * 1.08], y: [0.4, 4.6], layers: layers, yLabels: labels, noYGrid: true,
-        legend: [{ color: cat[1], text: "W budżecie", box: true }, { color: cat[0], text: "Poza budżetem", box: true }],
-        xName: "P(TOP) na okres pracy (linia przerywana: bez działania)", yName: "",
-        aria: "Porównanie ryzyka po czterech działaniach z oznaczeniem dostępności w budżecie." };
+      layers.push({ type: "vline", x: base, color: P.ink, width: 1.6, dash: DASH });
+      layers.push({ type: "text", x: base, y: "top", text: "bez działania " + R.fmtP(base), color: P.ink, align: "right", mono: true });
+      return { x: [0, base * 1.06], y: [0.4, n + 0.9], layers: layers, yLabels: labels, noYGrid: true,
+        legend: [{ color: "#ffce88", text: "W budżecie", box: true }, { color: "#e3eaef", text: "Poza budżetem", box: true }],
+        xName: "P(TOP) na okres pracy po działaniu", yName: "",
+        aria: "Ryzyko po czterech działaniach z oznaczeniem dostępności w budżecie; bez działania " + R.fmtP(base) + "." };
     },
     update: function (el, state) {
-      var o = byId(state.config.options, el.querySelector("#i10_intervention").value);
-      S.setValue(el, "int_top", R.fmtP(mission(settings(), o.id).top));
+      var o = byId(state.config.options, control("i10_intervention")), s = settings();
+      var base = mission(s, "none").top, top = mission(s, o.id).top;
+      S.setValue(el, "int_top", R.fmtP(top));
+      S.setValue(el, "int_cut", Math.round(100 * (1 - top / base)) + "%");
       S.setValue(el, "int_cost", String(o.cost_index)); S.setValue(el, "int_feasibility", o.feasibility);
+      S.setValue(el, "int_unit", ((base - top) / o.cost_index).toFixed(5));
     }
   };
 
