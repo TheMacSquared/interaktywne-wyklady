@@ -575,6 +575,8 @@ z odczytami, wykres i podpis.
 | Pasek sterowania nad treścią | `lc_toolbar()` |
 | Grupa z etykietą | `lc_group()` |
 | Radio z ≤ 4 krótkimi opcjami | `lc_segmented()` |
+| Wybór jednego z 2–4 (najwyżej 5) krótkich stanów, które mieszczą się w szerokości panelu: zmienna, przykład, rozkład, model | `lc_segmented(toggle = TRUE)`, obok suwaka i odczytów `toggle = "vertical"` |
+| Wybór z wielu opcji, o długich nazwach albo zmienianych w trakcie pracy | lista: `lc_select()` / `selectInput(selectize = FALSE)` |
 | Odpowiedzi-zdania (quiz, „Najpierw zdecyduj”) | `radioButtons()` / `checkboxGroupInput()` w `tags$div(class = "lc-choices", …)` |
 | Seria akcji (np. +1 · +10 · +100) | `lc_action_group()` |
 | Pojedyncza akcja | `lc_action(variant = "outline" / "solid" / "ghost")` |

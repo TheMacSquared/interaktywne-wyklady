@@ -118,10 +118,8 @@ ch4_ui <- list(
                   "Jeszcze więcej (30)", "Skala gęstości", "Krzywa gęstości",
                   "Tylko PDF"),
         toolbar = lc_toolbar(
-          lc_sf_ctl(lc_group("Rozkład źródłowy", lc_select("ch4_step_dist",
-            choices = c("Normalny" = "normal", "Wykładniczy" = "exp",
-                        "Jednostajny" = "unif"),
-            selected = "normal", aria_label = "Rozkład źródłowy"))),
+          lc_sf_ctl(lc_segmented("ch4_step_dist", "Rozkład źródłowy", choices = c("Normalny" = "normal", "Wykładniczy" = "exp",
+                        "Jednostajny" = "unif"), selected = "normal", toggle = TRUE)),
           lc_sf_slider("ch4_step_n", "Wielkość próby", 50, 10000, 500, 50)
         ),
         body = lc_sf_chart(0, ratio = "2.5/1", max_height = "400px")

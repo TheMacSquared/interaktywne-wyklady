@@ -236,8 +236,7 @@ ch3_ui <- list(
       label = "Ryc. 3.2",
       title = "Średnia jako punkt równowagi",
       lc_sf_figure("mean", ratio = "2.4/1", max_height = "320px",
-        control = lc_group("Zmienna", lc_select("ch3_mean_var", ch3_mean_choices,
-                                                aria_label = "Zmienna")),
+        control = lc_segmented("ch3_mean_var", "Zmienna", ch3_mean_choices, toggle = TRUE),
         selected = "wzrost", notes = ch3_mean_notes())
     ),
 
@@ -275,8 +274,7 @@ ch3_ui <- list(
       label = "Ryc. 3.3",
       title = "Mediana dzieli dane na pół",
       lc_sf_figure("median", ratio = "2.4/1", max_height = "320px",
-        control = lc_group("Zmienna", lc_select("ch3_median_var", ch3_median_choices,
-                                                selected = "czas_dojazdu", aria_label = "Zmienna")),
+        control = lc_segmented("ch3_median_var", "Zmienna", ch3_median_choices, selected = "czas_dojazdu", toggle = TRUE),
         selected = "czas_dojazdu", notes = ch3_median_notes())
     ),
 

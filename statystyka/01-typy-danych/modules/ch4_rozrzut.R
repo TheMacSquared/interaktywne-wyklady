@@ -266,7 +266,7 @@ ch4_ui <- list(
       label = "Ryc. 4.4",
       title = "Reguła 68–95–99.7 — czy zawsze działa?",
       lc_sf_figure("emp", ratio = "1.7/1", max_height = "400px",
-        control = lc_group("Zmienna", lc_select("ch4_emp_var", ch4_emp_choices, aria_label = "Zmienna")),
+        control = lc_segmented("ch4_emp_var", "Zmienna", ch4_emp_choices, toggle = TRUE),
         selected = "wzrost", notes = ch4_emp_notes())
     ),
 
@@ -364,8 +364,7 @@ ch4_ui <- list(
       label = "Ryc. 4.6",
       title = "Wykresy pudełkowe w grupach",
       lc_sf_figure("groups", ratio = "1.6/1", max_height = "400px",
-        control = lc_group("Zmienna ilościowa", lc_select("ch4_grp_var", ch4_grp_choices,
-                                                          aria_label = "Zmienna ilościowa")),
+        control = lc_segmented("ch4_grp_var", "Zmienna ilościowa", ch4_grp_choices, toggle = TRUE),
         toolbar = tagList(
           htmltools::tagAppendAttributes(lc_segmented("ch4_grp_by", "Grupuj wg",
             choices = c("Płeć" = "plec", "Kierunek" = "kierunek")), class = "lc-sf-ctl"),

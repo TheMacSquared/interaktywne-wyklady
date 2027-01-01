@@ -214,8 +214,7 @@ ch5_ui <- list(
       # Losowanie i model logistyczny (IRLS) liczy przeglądarka (rycina s07_logit).
       lc_sf_figure("s07_logit",
         control = list(lc_sf_slider("ch5_n", "n", 50, 300, 150, 25),
-          selectInput("ch5_predictor", "Prezentowany predyktor", selectize = FALSE,
-            choices = c("Godziny nauki" = "godziny_nauki", "Średnia ocen" = "srednia_ocen"), selected = "godziny_nauki")),
+          lc_segmented("ch5_predictor", "Prezentowany predyktor", choices = c("Godziny nauki" = "godziny_nauki", "Średnia ocen" = "srednia_ocen"), selected = "godziny_nauki", toggle = TRUE)),
         toolbar = tagList(lc_sf_action("fit", "ch5_fit", "Dopasuj model", variant = "solid"),
                           lc_readouts(tags$div(`data-role` = "stats", style = "display: contents"))),
         ratio = "2.2/1", max_height = "350px",

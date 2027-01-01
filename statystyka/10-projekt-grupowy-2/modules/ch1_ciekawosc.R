@@ -90,9 +90,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i pytania 
       lc_toolbar(
         lc_sf_ctl(numericInput("ch1_row_from", "Pokaż od wiersza", value = 1,
                      min = 1, max = nrow(tr_data), step = 10)),
-        lc_sf_ctl(selectInput("ch1_col_view", "Zakres kolumn", selectize = FALSE,
-            choices = c("Kluczowe zmienne" = "key", "Wszystkie zmienne" = "all"),
-            selected = "key")),
+        lc_sf_ctl(lc_segmented("ch1_col_view", "Zakres kolumn", choices = c("Kluczowe zmienne" = "key", "Wszystkie zmienne" = "all"), selected = "key", toggle = TRUE)),
         lc_sf_ctl(selectInput("ch1_sort_var", "Sortuj wg", selectize = FALSE,
             choices = setNames(
               c("none", "eval", "beauty", "response.rate", "age"),

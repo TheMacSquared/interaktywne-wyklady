@@ -3120,6 +3120,8 @@ label:has(input[type="checkbox"]:disabled) {opacity:.5;cursor:default}
 .lc-seg.lc-seg-toggle>label:hover{color:var(--upwr-ink)}
 .lc-seg.lc-seg-toggle>label:has(input:checked){color:var(--upwr-surface);--lc-face:var(--upwr-accent)}
 .lc-seg.lc-seg-toggle.lc-seg-toggle>label:not(:disabled):active::before{transform:none}
+/* Etykiety pól obok przełącznika w tej samej wielkości co jego etykieta. */
+.lc-toolbar:has(.lc-seg-toggle) .form-group>.control-label{font-size:.78em;font-weight:700;color:var(--upwr-ink-soft)}
 .lc-seg.lc-seg-vertical{display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px;padding:8px 3px 6px}
 .lc-seg.lc-seg-vertical>label{flex:none;min-height:30px;padding-block:.3em}
 .lc-seg.lc-seg-vertical>label::before{inset:0}
@@ -3127,6 +3129,7 @@ label:has(input[type="checkbox"]:disabled) {opacity:.5;cursor:default}
 .lc-toolbar:has(>.lc-seg-input .lc-seg-vertical){display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8em 2em;align-items:center}
 .lc-toolbar>.lc-seg-input:has(.lc-seg-vertical){grid-row:1/span 2;align-self:start}
 .lc-toolbar:has(>.lc-seg-input .lc-seg-vertical)>.lc-push{margin-left:0}
+.lc-toolbar:has(>.lc-seg-input .lc-seg-vertical)>.lc-action{justify-self:start}
 @media (max-width:560px){
   .lc-toolbar:has(>.lc-seg-input .lc-seg-vertical){grid-template-columns:minmax(0,1fr)}
   .lc-toolbar>.lc-seg-input:has(.lc-seg-vertical){grid-row:auto;align-self:stretch}

@@ -91,7 +91,7 @@
 
   figures.s06_normality = {
     act: function (state, action, el) {
-      var dist = el.querySelector("#ch1_dist").value;
+      var dist = el.querySelector('input[name="ch1_dist"]:checked').value;
       store.ch1 = { x: sample(rng, Number(el.querySelector("#ch1_n").value), dist), dist: dist };
       notify(["s06_sw"]);
     },
