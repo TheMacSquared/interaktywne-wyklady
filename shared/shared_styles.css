@@ -3110,13 +3110,20 @@ label:has(input[type="checkbox"]:disabled) {opacity:.5;cursor:default}
 .lc-formula-src:hover, .lc-formula-src:focus-visible { text-decoration: underline; }
 .lc-formula-src-l { font-size: .78em; }
 
-/* Przełącznik: opcje we wspólnej ramce, wybrana na pełnym tle (lc_segmented(toggle = TRUE)). */
-.lc-seg.lc-seg-toggle{gap:.2em;padding:.25em;border:1.5px solid var(--upwr-rule);border-radius:10px;background:color-mix(in srgb,var(--upwr-surface-sunken) 45%,var(--upwr-surface))}
-.lc-seg.lc-seg-toggle>label{flex:1 1 auto;padding:.4em 1em;border:0;border-radius:7px;background:none;box-shadow:none;color:var(--upwr-ink-subtle);font-weight:500;cursor:pointer;transition:background-color .15s,color .15s}
-.lc-seg.lc-seg-toggle>label::before{display:none}
+/* Przełącznik: opcje we wspólnej ramce, wybrana na pełnym tle (lc_segmented(toggle = TRUE)).
+   Skala jak w klawiszach (.lc-action): ten sam krój, pole kliknięcia 44 px i widoczna
+   wysokość 36 px. Ramkę i tło wybranej opcji rysują ::before, węższe od pola kliknięcia. */
+.lc-seg.lc-seg-toggle{position:relative;isolation:isolate;gap:0 2px;padding:0 3px}
+.lc-seg.lc-seg-toggle::before{content:"";position:absolute;inset:5px 0 3px;z-index:-1;pointer-events:none;box-sizing:border-box;border:1px solid var(--upwr-rule);border-radius:6px;background:color-mix(in srgb,var(--upwr-surface-sunken) 45%,var(--upwr-surface))}
+.lc-seg.lc-seg-toggle>label{flex:1 1 auto;padding-block:.42em .3em;color:var(--upwr-ink-subtle);--lc-face:transparent;--lc-depth:none}
+.lc-seg.lc-seg-toggle>label::before{inset:8px 0 6px;border:0}
 .lc-seg.lc-seg-toggle>label:hover{color:var(--upwr-ink)}
-.lc-seg.lc-seg-toggle>label:has(input:checked){background:var(--upwr-accent);color:var(--upwr-surface);font-weight:700}
-.lc-seg.lc-seg-vertical{display:flex;flex-direction:column;flex-wrap:nowrap}
+.lc-seg.lc-seg-toggle>label:has(input:checked){color:var(--upwr-surface);--lc-face:var(--upwr-accent)}
+.lc-seg.lc-seg-toggle.lc-seg-toggle>label:not(:disabled):active::before{transform:none}
+.lc-seg.lc-seg-vertical{display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px;padding:8px 3px 6px}
+.lc-seg.lc-seg-vertical>label{flex:none;min-height:30px;padding-block:.3em}
+.lc-seg.lc-seg-vertical>label::before{inset:0}
+@media (pointer:coarse){.lc-seg.lc-seg-vertical>label{min-height:44px}}
 .lc-toolbar:has(>.lc-seg-input .lc-seg-vertical){display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8em 2em;align-items:center}
 .lc-toolbar>.lc-seg-input:has(.lc-seg-vertical){grid-row:1/span 2;align-self:start}
 .lc-toolbar:has(>.lc-seg-input .lc-seg-vertical)>.lc-push{margin-left:0}
