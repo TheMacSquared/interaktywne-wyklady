@@ -125,3 +125,9 @@ zachowanie i wymaga poprawki przy redakcji (tekstu nie ruszano).
 - Odrzucone: usunąć obiekt i jego rycinę albo scenę z plików grupy oraz
   wiersz z testu `tests/testthat/test-i10-browser.R`.
 - Pliki `ra`–`rg` nazwać według rozdziałów, gdy lista się ustali.
+
+## Łączenie modeli (2027-01-01)
+
+Przyjęte przez Maćka na prototypach: „Łańcuch wyników” (rozdz. 00 oraz końce rozdz. 2, 3 i 4),
+P19 „Nowe dane: co trzeba policzyć od nowa?” i P20 „Czy analityk dostał te liczby, o które
+prosił?” (rozdz. 3, sekcja „Łączenie modeli”). Kod: `modules/stop_proto_ri.R`, `modules/proto_ri.js`.

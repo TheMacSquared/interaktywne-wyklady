@@ -49,7 +49,7 @@ source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 # Prototypy punktów stop (PUNKTY-STOP-PROPOZYCJA.md): wspólne narzędzia, potem
 # pliki rozdziałów; block.R wpina obiekty przez i10p_get().
 source(file.path(app_dir, "modules", "stop_proto_common.R"), local = TRUE)
-.proto_groups <- c("ra", "rb", "rc", "rd", "re", "rf", "rg", "rh")
+.proto_groups <- c("ra", "rb", "rc", "rd", "re", "rf", "rg", "rh", "ri")
 for (.f in .proto_groups) {
   source(file.path(app_dir, "modules", paste0("stop_proto_", .f, ".R")), local = TRUE)
 }
@@ -86,7 +86,7 @@ ui <- lecture_page(
     includeScript(file.path(project_root, "R", "risk_figures.js")),
     includeScript(file.path(app_dir, "modules", "wykresy.js")),
     # Grupa rf to same karty i kadry z R, bez własnego pliku JS.
-    lapply(c("ra", "rb", "rc", "rd", "rg", "rh"), function(f)
+    lapply(c("ra", "rb", "rc", "rd", "rg", "rh", "ri"), function(f)
       includeScript(file.path(app_dir, "modules", paste0("proto_", f, ".js"))))
   )
 )
