@@ -15,14 +15,14 @@ d5p_dost_mean <- function(l) mean(vapply(l, function(x) x[3], numeric(1)))
 d5p_dost_col <- c(B = "var(--upwr-cat-niebo)", A = "var(--upwr-accent)")
 
 d5p_dost_frames <- list(
-  list(name = "Dostawca B: p = 0.15",
+  list(name = "Dostawca 2: p = 0.15",
     text = "Dziesięć audytów u dostawcy z częstszymi wadami. Każdy pasek to jeden audyt, kreski to trzy wady; pasek kończy się na trzeciej wadzie.",
     read = sprintf("Średnio %.0f kontroli", d5p_dost_mean(d5p_dost_audits$B))),
-  list(name = "Dostawca A: p = 0.05",
+  list(name = "Dostawca 1: p = 0.05",
     text = "Dziesięć audytów u dostawcy z rzadszymi wadami. Jego towar jest lepszy, ale wady są trzy razy rzadsze, więc audyt trwa około trzy razy dłużej.",
     read = sprintf("Średnio %.0f kontroli", d5p_dost_mean(d5p_dost_audits$A))),
   list(name = "Razem: średnie p = 0.10",
-    text = "Wszystkie dwadzieścia audytów razem. Średnie p obu dostawców to 0.10, a model ze średnim p obiecuje 30 kontroli. Krótkie paski B nie nadrabiają długich pasków A.",
+    text = "Wszystkie dwadzieścia audytów razem. Średnie p obu dostawców to 0.10, a model ze średnim p obiecuje 30 kontroli. Krótkie paski dostawcy 2 nie nadrabiają długich pasków dostawcy 1.",
     read = sprintf("Średnio %.0f kontroli, a nie 30", mean(c(d5p_dost_mean(d5p_dost_audits$A), d5p_dost_mean(d5p_dost_audits$B)))))
 )
 
@@ -40,7 +40,7 @@ d5p_dost_svg <- function(step) {
     }, character(1))
     m <- d5p_dost_mean(d5p_dost_audits[[key]])
     paste0(
-      sprintf('<text x="0" y="%g" font-size="13" font-weight="700" style="fill:%s">Dostawca %s</text>', y0 + 30, d5p_dost_col[[key]], key),
+      sprintf('<text x="0" y="%g" font-size="13" font-weight="700" style="fill:%s">Dostawca %s</text>', y0 + 30, d5p_dost_col[[key]], c(A = "1", B = "2")[[key]]),
       sprintf('<text class="d5p-mono d5p-subtle" x="0" y="%g" font-size="11">p = %s</text>', y0 + 46, if (key == "A") "0.05" else "0.15"),
       paste(rows, collapse = ""),
       sprintf('<line x1="%g" x2="%g" y1="%g" y2="%g" style="stroke:%s" stroke-width="2"/>', x_of(m), x_of(m), y0 - 4, y0 + 10 * rowh, d5p_dost_col[[key]]),

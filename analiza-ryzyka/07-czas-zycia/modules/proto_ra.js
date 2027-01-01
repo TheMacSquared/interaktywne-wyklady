@@ -2,7 +2,7 @@
 // w przeglądarce; kontener w R: lc_sf_figure() w stop_proto_ra.R.
 //
 //   c7_staly — Piaskownica „Stały hazard” (P12): R(t) = exp(−t/MTTF) z suwaka na
-//              tle oferty A, kreska 1000 h pracy, punkt (MTTF, e⁻¹), stałe osie.
+//              tle oferty 1, kreska 1000 h pracy, punkt (MTTF, e⁻¹), stałe osie.
 (function () {
   "use strict";
   var C = window.lcCharts, S = window.lcSF, Z = window.lcC7;
@@ -29,7 +29,7 @@
             { type: "text", x: t0, y: "top", text: "wymagane " + t0 + " h", color: P.ink, align: "left", mono: true },
             { type: "text", x: m, y: e1, text: "t = MTTF", color: P.soft, align: "left", halo: true }
           ],
-          legend: [{ text: "R(t) dla MTTF z suwaka", color: P.niebo }, { text: "oferta A (MTTF 1500 h)", color: P.ref, dash: true }],
+          legend: [{ text: "R(t) dla MTTF z suwaka", color: P.niebo }, { text: "oferta 1 (MTTF 1500 h)", color: P.ref, dash: true }],
           xName: "Czas pracy (h)", yName: "R(t)",
           aria: "Krzywa niezawodności rozkładu wykładniczego o średniej " + m + " godzin z kreską " + t0 + " godzin pracy." };
       },

@@ -4,8 +4,8 @@
 #               2026-12-02, zastąpił tabelę w podsekcji „Tempo to nie wynik: analogia
 #               z prędkością”. Dwa równoległe obrazy: u góry trasa podróży
 #               z samochodem i dwoma prędkościomierzami, u dołu park 100 wentylatorów.
-#               Kadry 1–4: oferta A po 1000 h (liczby z przykładu 7.3): F, R, f, h.
-#               Kadr 5: oferta B po 3000 h — jedzie wolno (mała f), ale to, co zostało,
+#               Kadry 1–4: oferta 1 po 1000 h (liczby z przykładu 7.3): F, R, f, h.
+#               Kadr 5: oferta 2 po 3000 h — jedzie wolno (mała f), ale to, co zostało,
 #               znika szybko (duże h); 1/h jak w P25A.
 #               Tempa w przeliczeniu na 100 h: f · 100 h to zepsute na 100 nowych,
 #               h · 100 h to udział działających, które padną w najbliższych 100 h.
@@ -16,7 +16,7 @@ c7pn_state <- function(t, beta, eta) {
   list(t = t, F = 1 - R, R = R, h = h, f = h * R)
 }
 c7pn_a <- c7pn_state(1000, 1, c7p_mttf)        # przykład 7.3
-c7pn_b <- c7pn_state(3000, c7p_beta, c7p_eta)  # koniec trasy oferty B
+c7pn_b <- c7pn_state(3000, c7p_beta, c7p_eta)  # koniec trasy oferty 2
 
 c7pn_css <- tags$style(HTML("
   .c7pn-road { fill: var(--upwr-surface-sunken); }
@@ -104,7 +104,7 @@ c7p31_svg <- function(step) {
     "Zostało 0.513 trasy, hala: 51 ze 100 wentylatorów działa.",
     "Prędkość: 3.4 zepsutych na 100 nowych w ciągu 100 godzin.",
     "Prędkość w stosunku do tego, co zostało: 3.4 z 51 działających w ciągu 100 godzin, około 6.7 procent.",
-    "Oferta B po 3000 godzinach: jedzie wolno, 0.9 na 100 nowych, ale z czterech działających w 100 godzin znika około 21 procent.")[step]
+    "Oferta 2 po 3000 godzinach: jedzie wolno, 0.9 na 100 nowych, ale z czterech działających w 100 godzin znika około 21 procent.")[step]
   c7p_svg(730, 250, aria,
     c7pn_road(s, hi),
     c7pn_gauge(560, gf, 5, "f · 100 h", sprintf("%s na 100", c7p_num(gf, 1)), "var(--upwr-cat-niebo)", hi %in% c("f", "h", "end")),
@@ -115,7 +115,7 @@ c7p31_svg <- function(step) {
 c7p31_frames <- list(
   list(name = "Przejechane",
     text = "F(t) to przejechana część trasy. W hali: jaka część wentylatorów już zawiodła.",
-    read = sprintf("oferta A, t = 1000 h: F = %s", c7p_num(c7pn_a$F, 3))),
+    read = sprintf("oferta 1, t = 1000 h: F = %s", c7p_num(c7pn_a$F, 3))),
   list(name = "Zostało",
     text = "R(t) to część trasy, która została. W hali: jaka część jeszcze działa.",
     read = sprintf("R = %s; F + R = 1", c7p_num(c7pn_a$R, 3))),
@@ -126,7 +126,7 @@ c7p31_frames <- list(
     text = "h(t) to prędkość w stosunku do tego, co zostało: te same awarie, ale liczone na działające. Dlatego hazard jest prawie dwa razy większy od gęstości.",
     read = sprintf("h = %s na godzinę ≈ 3.4 z 51 działających w 100 h", c7p_num(c7pn_a$h, 6))),
   list(name = "Koniec trasy",
-    text = "Oferta B po 3000 h: samochód jedzie już wolno (mała gęstość), ale zostało tak mało, że znika w szybkim tempie (duży hazard).",
+    text = "Oferta 2 po 3000 h: samochód jedzie już wolno (mała gęstość), ale zostało tak mało, że znika w szybkim tempie (duży hazard).",
     read = sprintf("f ≈ %s, h ≈ %s na godzinę; przy tym tempie reszta znika za 1/h ≈ %d h",
       c7p_num(c7pn_b$f, 6), c7p_num(c7pn_b$h, 5), round(1 / c7pn_b$h)))
 )

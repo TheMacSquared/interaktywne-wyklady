@@ -438,7 +438,7 @@ f9p26_draft <- function(label) f9p26_top(label, f9p26_i,
       f9p_leaf("C2", c("Brak prądu", "pompy"), sym = "C₂"),
       f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀")), short = "D ∪ S"))
 f9p26_label_bad <- c("Pożar", "w magazynie")
-f9p26_label_ok <- c("Nieopanowany pożar", "hali B w roku")
+f9p26_label_ok <- c("Nieopanowany pożar", "hali 2 w roku")
 f9p26_t2 <- f9p26_top(f9p26_label_ok, f9p26_i,
   f9p_gate("M", c("Zabezpieczenia", "zawiodły"), "or",
     f9p_gate("D", c("Czujka", "milczy"), "or",
@@ -472,7 +472,7 @@ f9p_26_ui <- f9p_tree_ui("P26", "scena", "Przegląd ekspercki szkicu drzewa",
   f9p_frame("Szkic do przeglądu", "Praktykant oddał drzewo pożaru i wynik roczny. Na oko wszystko się zgadza: bramki są na miejscu, liczby wpisane, rachunek policzony od dołu. Przejdziemy je pięcioma pytaniami recenzenta.",
     f9p_view(tree = "d0", p = f9p26_p_draft, values = c(D = f9p_num(f9p26_d, 4), S = f9p_num(f9p26_s, 4), M = f9p_num(f9p26_m_draft, 4), TOP = f9p_num(f9p26_top_draft, 6))),
     read = sprintf("wynik szkicu: P(TOP) = 0.0004 · %s ≈ %s", f9p_num(f9p26_m_draft, 4), f9p_num(f9p26_top_draft, 6))),
-  f9p_frame("1. Zdarzenie szczytowe", "Czy zdarzenie szczytowe jest jednoznaczne? „Pożar w magazynie” nie mówi, w której hali, w jakim czasie ani od kiedy pożar się liczy: czy każde zadymienie, czy dopiero straty. Poprawka: nieopanowany pożar hali B w ciągu roku, straty powyżej 100 tys. zł.",
+  f9p_frame("1. Zdarzenie szczytowe", "Czy zdarzenie szczytowe jest jednoznaczne? „Pożar w magazynie” nie mówi, w której hali, w jakim czasie ani od kiedy pożar się liczy: czy każde zadymienie, czy dopiero straty. Poprawka: nieopanowany pożar hali 2 w ciągu roku, straty powyżej 100 tys. zł.",
     f9p_view(tree = "d0", p = f9p26_p_draft, mark = "TOP"),
     read = "brakuje: granic systemu, horyzontu i kryterium (definicja 9.1)"),
   f9p_frame("2. Lista przyczyn", "Czego w drzewie brakuje? Instalacja nie gasi także wtedy, gdy zawór po przeglądzie został zamknięty, jak w panelu P17. Brakującego liścia nie zauważy żaden rachunek: wynik jest wtedy zaniżony po cichu. Poprawka: liść Z, P(Z | I) = 0.02.",

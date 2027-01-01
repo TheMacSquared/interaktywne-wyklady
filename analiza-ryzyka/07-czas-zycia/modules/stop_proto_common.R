@@ -16,13 +16,13 @@
 # trójkątem „działa” (szałwia). Park wentylatorów to linie życia ułożone rosnąco:
 # obwiednia jest krzywą R(t). Linie parku nie są losowane — wentylator i ma czas
 # życia równy kwantylowi (i − 0.5)/n modelu (c7p_park), więc liczby na obrazie
-# zgadzają się z tekstem. Oferta A (wykładnicza) ma kolor „niebo”, oferta B
+# zgadzają się z tekstem. Oferta 1 (wykładnicza) ma kolor „niebo”, oferta 2
 # (Weibull) „bursztyn”; wczesne defekty (β < 1) „terakota”.
 
 # Karty katalogowe Bananpolu (R/bananpol.R, lifetime.*; decyzja 2026-10-02).
-c7p_mttf <- 1500     # oferta A: wykładniczy, MTTF (h)
-c7p_beta <- 2        # oferta B: Weibull, kształt
-c7p_eta <- 1693      # oferta B: Weibull, skala (h)
+c7p_mttf <- 1500     # oferta 1: wykładniczy, MTTF (h)
+c7p_beta <- 2        # oferta 2: Weibull, kształt
+c7p_eta <- 1693      # oferta 2: Weibull, skala (h)
 c7p_mission <- 1000  # wymagany czas pracy (h)
 
 # Niezawodność i kwantyl Weibulla (β = 1: wykładniczy z MTTF = η).

@@ -95,10 +95,10 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
             answer = "Przy tej samej średniej ryzyko przekroczenia zmienia się ponad dwustukrotnie — od około 1 do około 274 pomiarów na tysiąc. O wyniku decyduje rozrzut."
           ),
           risk_check("z6_chk_srednia",
-            "Dwa łożyska mają tę samą średnią 82°C. Łożysko A ma σ = 1°C, łożysko B σ = 3°C. Które częściej przekracza próg 85°C?",
-            c("A, bo ma mniejsze σ" = "a", "B, bo jego wyniki sięgają dalej od średniej" = "b", "Oba jednakowo, bo średnie są równe" = "same"),
+            "Dwa łożyska mają tę samą średnią 82°C. Łożysko 1 ma σ = 1°C, łożysko 2 σ = 3°C. Które częściej przekracza próg 85°C?",
+            c("Łożysko 1, bo ma mniejsze σ" = "a", "Łożysko 2, bo jego wyniki sięgają dalej od średniej" = "b", "Oba jednakowo, bo średnie są równe" = "same"),
             correct = "b",
-            explanation = "Próg leży powyżej średniej, więc większy rozrzut przesuwa więcej wyników poza próg: dla B około 0.159, dla A około 0.0013 (przykład 6.1).",
+            explanation = "Próg leży powyżej średniej, więc większy rozrzut przesuwa więcej wyników poza próg: dla łożyska 2 około 0.159, dla łożyska 1 około 0.0013 (przykład 6.1).",
             hints = c(a = "Mniejsze σ oznacza wyniki skupione bliżej 82°C. Czy to ułatwia, czy utrudnia dotarcie do 85°C?", same = "Równe średnie nie oznaczają równego ryzyka — to główna teza tego rozdziału.")
           )
         )

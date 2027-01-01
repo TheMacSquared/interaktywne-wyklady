@@ -71,7 +71,7 @@ testthat::test_that("wykład 07: prototypy punktów stop są wpięte i działaj�
   testthat::expect_equal(round(res$p11$b[["later"]] / res$p11$b[["alive"]], 2), 0.65)
   testthat::expect_equal(res$p18, c(4L, 3L, 5L))
   testthat::expect_equal(round(res$p13, 3), 0.677)
-  # P26: styczna do F(t) dochodzi do jedynki po 1/h(t) = 1500 h (oferta A); P32: oferta B coraz bliżej.
+  # P26: styczna do F(t) dochodzi do jedynki po 1/h(t) = 1500 h (oferta 1); P32: oferta 2 coraz bliżej.
   testthat::expect_equal(res$p26$a, rep(1500, 3))
   testthat::expect_equal(round(res$p32), c(2866, 1433, 717))
   # P22 startuje od przykładu 7.11: s = 1000 h, kolejne 500 h.

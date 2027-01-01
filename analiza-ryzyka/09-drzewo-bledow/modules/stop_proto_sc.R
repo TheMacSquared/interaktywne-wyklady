@@ -214,7 +214,7 @@ f9p_4b_ui <- f9p4_ui("P4B", "Bramka OR i bramka AND w dwóch instalacjach", hint
     parts = list(list(name = "Detekcja", ok = "sprawna", bad = "niesprawna"), list(name = "Tłumienie", ok = "sprawne", bad = "niesprawne")),
     ok = "Sygnał dociera, instalacja gasi ogień.", bad = "Łańcuch przerwany. Ogień wymyka się spod kontroli.", count = "Pożar"),
   list(title = "Dwie samodzielne instalacje", type = "par", start = "zapłon", end_ok = "ugaszony", end_bad = "pożar",
-    parts = list(list(name = "Instalacja A", ok = "sprawna", bad = "niesprawna"), list(name = "Instalacja B", ok = "sprawna", bad = "niesprawna")),
+    parts = list(list(name = "Instalacja 1", ok = "sprawna", bad = "niesprawna"), list(name = "Instalacja 2", ok = "sprawna", bad = "niesprawna")),
     ok = "Co najmniej jedna instalacja gasi ogień.", bad = "Zawiodły obie. Ogień wymyka się spod kontroli.", count = "Pożar")
 ))
 
@@ -334,13 +334,13 @@ f9p14c_tree_c <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "a
     f9p_leaf("D0", c("Czujka", "uszkodzona"), sym = "D₀"),
     f9p_leaf("S0", c("Instalacja", "uszkodzona"), sym = "S₀"), short = "C ∪ D₀ ∪ S₀"))
 f9p14c_p <- c(I = "0.005", C = "0.01", D0 = "0.05", S0 = "0.08")
-# Wtrącenie: dwie instalacje gaśnicze A i B, każda sama gasi pożar (redundancja).
+# Wtrącenie: dwie instalacje gaśnicze 1 i 2, każda sama gasi pożar (redundancja).
 f9p14c_g <- f9p_gate("G", c("Obie instalacje", "zawiodły"), "and",
-  f9p_leaf("A0", c("Instalacja A", "uszkodzona"), sym = "A₀"),
-  f9p_leaf("B0", c("Instalacja B", "uszkodzona"), sym = "B₀"), short = "A₀ ∩ B₀")
+  f9p_leaf("A0", c("Instalacja 1", "uszkodzona"), sym = "S₁"),
+  f9p_leaf("B0", c("Instalacja 2", "uszkodzona"), sym = "S₂"), short = "S₁ ∩ S₂")
 f9p14c_tree_ab <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and", f9p_leaf("I", "Zapłon"), f9p14c_g)
 f9p14c_tree_abc <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), "and", f9p_leaf("I", "Zapłon"),
-  f9p_gate("M", c("Gaszenie", "zawiodło"), "or", f9p_leaf("C", c("Brak", "zasilania")), f9p14c_g, short = "C ∪ (A₀ ∩ B₀)"))
+  f9p_gate("M", c("Gaszenie", "zawiodło"), "or", f9p_leaf("C", c("Brak", "zasilania")), f9p14c_g, short = "C ∪ (S₁ ∩ S₂)"))
 f9p14c_pab <- c(I = "0.005", C = "0.01", A0 = "0.05", B0 = "0.08")
 
 f9p_14_ui <- tagList(f9p14c_calc_css, f9p_tree_ui("P14", "scena", "Wspólna przyczyna w drzewie",
@@ -364,7 +364,7 @@ f9p_14_ui <- tagList(f9p14c_calc_css, f9p_tree_ui("P14", "scena", "Wspólna przy
     f9p_frame("Dolne ograniczenie P(I) · q", "Nawet gdyby czujka i instalacja nigdy się nie psuły, przekrój {I, C} zostaje. Lepsze urządzenia go nie usuną; pomoże tylko pewniejsze albo osobne zasilanie.",
       f9p_view(tree = "c", p = c(I = "0.005", C = "0.01", D0 = "0", S0 = "0"), no = c("D0", "S0"), mark = c("C", "TOP"), values = c(M = "0.01", TOP = "0.00005")),
       read = "P(TOP) ≥ P(I) · P(C | I) = 0.005 · 0.01 = 0.00005"),
-    f9p_frame("Redundancja: dwie instalacje gaśnicze", "Inny magazyn ma dwie instalacje gaśnicze A i B, a każda sama gasi pożar. Pożar wymyka się spod kontroli dopiero wtedy, gdy zawiodą obie, więc pod zapłonem stoi bramka AND.",
+    f9p_frame("Redundancja: dwie instalacje gaśnicze", "Inny magazyn ma dwie instalacje gaśnicze 1 i 2, a każda sama gasi pożar. Pożar wymyka się spod kontroli dopiero wtedy, gdy zawiodą obie, więc pod zapłonem stoi bramka AND.",
       f9p_view(tree = "ab", p = f9p14c_pab, mark = c("G", "TOP"), values = c(G = "0.004", TOP = "0.00002")),
       read = "P(TOP) = 0.005 · 0.05 · 0.08 = 0.00002 (31.5 razy mniej niż 0.00063)"),
     f9p_frame("Redundancja ze wspólnym zasilaniem", "Obie instalacje biorą prąd z jednej rozdzielnicy. Droga przez instalacje wymaga trzech zdarzeń, a droga przez brak zasilania tylko dwóch. Najsłabszym ogniwem staje się zasilanie, nie instalacje.",

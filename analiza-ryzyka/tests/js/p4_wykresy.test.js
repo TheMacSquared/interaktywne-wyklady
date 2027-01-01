@@ -78,7 +78,7 @@ test("Trzy partie: widok razem i osobno", () => {
   assert.equal(byType(spec, "text").length, 2);
   fig.update(fakeRoot(), state, "mixture");
   assert.equal(values.as1, "1.00 · 3.01");
-  assert.equal(values.as3_l, "P(X = 0) w B");
+  assert.equal(values.as3_l, "P(X = 0), mag. 2");
 });
 
 test("Galeria B(n, p): oś do 0.9999 kwantyla, pusta bez wyboru", () => {

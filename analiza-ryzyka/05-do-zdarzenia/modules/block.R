@@ -452,7 +452,7 @@ dozd_block <- list(id = "dozd", first_num = 0L, title = "Ile prób do zdarzenia"
         body = list(
           "Najłatwiej zobaczyć mechanizm na najprostszej mieszance: dwóch rodzajach partii. Średnie \\(p\\) się nie zmienia, a mimo to średni czas audytu rośnie.",
           risk_definition("5.5", "Rozrzut jakości dostawców", c(
-            "Połowa partii pochodzi od dostawcy A z prawdopodobieństwem wady \\(p - d\\), a połowa od dostawcy B z prawdopodobieństwem \\(p + d\\). Liczbę \\(d\\) (\\(0 \\le d < p\\)) nazywamy rozrzutem jakości dostawców.",
+            "Połowa partii pochodzi od dostawcy 1 z prawdopodobieństwem wady \\(p - d\\), a połowa od dostawcy 2 z prawdopodobieństwem \\(p + d\\). Liczbę \\(d\\) (\\(0 \\le d < p\\)) nazywamy rozrzutem jakości dostawców.",
             "Średnie prawdopodobieństwo wady wynosi \\(p\\) bez względu na \\(d\\). Rozrzut mierzy tylko, jak bardzo dostawcy się różnią: \\(d = 0\\) oznacza jednego dostawcę o stałym \\(p\\)."
           ),
             practice = c(term = "zróżnicowanie (heterogeniczność) dostawców", question = "Czy mogę planować na średnim p, skoro dostawcy się różnią?")),

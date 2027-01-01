@@ -19,13 +19,13 @@ test("gotowe układy dają liczby z wykładu", () => {
   near(B.birnbaum(mixed, c.id), 0.996);                      // przykład 8.11
   near(B.birnbaum(mixed, a.id), 0.049);
   near(B.birnbaum(mixed, b.id), 0.0784);
-  assert.equal(B.formula(mixed), "Sterownik C · (Wentylator A ∥ Wentylator B)");
+  assert.equal(B.formula(mixed), "Sterownik C · (Wentylator 1 ∥ Wentylator 2)");
 });
 
 test("drogi sukcesu i przekroje minimalne", () => {
   const mixed = B.presets.mixed();
-  assert.deepEqual(names(mixed, B.sets(mixed, "path")), ["Sterownik C+Wentylator A", "Sterownik C+Wentylator B"]);
-  assert.deepEqual(names(mixed, B.sets(mixed, "cut")), ["Sterownik C", "Wentylator A+Wentylator B"]);
+  assert.deepEqual(names(mixed, B.sets(mixed, "path")), ["Sterownik C+Wentylator 1", "Sterownik C+Wentylator 2"]);
+  assert.deepEqual(names(mixed, B.sets(mixed, "cut")), ["Sterownik C", "Wentylator 1+Wentylator 2"]);
   const lines = B.presets.lines();
   assert.equal(B.sets(lines, "path").length, 2);
   assert.equal(B.sets(lines, "cut").length, 4);
@@ -63,11 +63,11 @@ test("usuwanie i przenoszenie porządkują drzewo", () => {
   let t = B.presets.mixed();
   const [c, a, b] = B.blocks(t);
   t = B.move(t, a.id, c.id, "left");                         // A przed C: szereg A · C · B
-  assert.equal(B.formula(t), "Wentylator A · Sterownik C · Wentylator B");
+  assert.equal(B.formula(t), "Wentylator 1 · Sterownik C · Wentylator 2");
   t = B.move(t, b.id, a.id, "top");
-  assert.equal(B.formula(t), "(Wentylator B ∥ Wentylator A) · Sterownik C");
+  assert.equal(B.formula(t), "(Wentylator 2 ∥ Wentylator 1) · Sterownik C");
   t = B.remove(t, b.id);
-  assert.equal(B.formula(t), "Wentylator A · Sterownik C");
+  assert.equal(B.formula(t), "Wentylator 1 · Sterownik C");
   assert.equal(B.move(t, a.id, a.id, "left"), t);            // na samego siebie: bez zmian
   t = B.remove(t, a.id);
   assert.equal(t.type, "block");

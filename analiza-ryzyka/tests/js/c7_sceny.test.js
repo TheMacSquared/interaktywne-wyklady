@@ -10,8 +10,8 @@ const Z = globalThis.lcC7, U = Z.util;
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} ≉ ${b}`);
 
 test("Weibull i wykładniczy zgadzają się z przykładami wykładu", () => {
-  near(U.wR(1000, 1, 1500), 0.5134171, 1e-6);       // przykład 7.1, oferta A
-  near(U.wR(1000, 2, 1693), 0.7055, 1e-4);          // oferta B
+  near(U.wR(1000, 1, 1500), 0.5134171, 1e-6);       // przykład 7.1, oferta 1
+  near(U.wR(1000, 2, 1693), 0.7055, 1e-4);          // oferta 2
   near(U.wR(3000, 2, 1693), 0.0433, 1e-4);
   near(U.wh(1000, 2, 1693), 0.000698, 1e-6);        // przykład 7.4
   near(U.wh(1000, 1, 1500), 1 / 1500, 1e-12);

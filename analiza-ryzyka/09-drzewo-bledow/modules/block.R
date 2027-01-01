@@ -212,7 +212,7 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
               "Wracamy do magazynu. Przy zaistniałym zapłonie dwa elementy ochrony działają z prawdopodobieństwami 0.95 i 0.92 (niezależnie), czyli tak samo jak wentylatory z panelu wyżej. Oblicz prawdopodobieństwo niepowodzenia ochrony w dwóch wariantach. Każdy wynik policz dwiema drogami: drzewem błędów i schematem blokowym.",
               risk_parts(
                 "Elementy to detekcja (0.95) i moduł tłumienia (0.92); potrzebne są oba, bo czujka uruchamia tłumienie.",
-                "Elementy to dwie instalacje gaśnicze A (0.95) i B (0.92), jak w panelu P4B; każda sama gasi pożar."
+                "Elementy to dwie instalacje gaśnicze, nr 1 (0.95) i nr 2 (0.92), jak w panelu P4B; każda sama gasi pożar."
               )
             ),
             steps = c(
@@ -488,12 +488,12 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
               "Przyjmij q = 0.01 oraz lokalne P(D₀ | I) = 0.05 i P(S₀ | I) = 0.08. Oblicz P(TOP) i porównaj z wersjami bez wspólnej przyczyny:",
               risk_parts(
                 "Dla łańcucha z drzewa Bananpolu.",
-                "Dla wariantu z dwiema instalacjami gaśniczymi A i B z przykładu 9.2 (b), z których każda sama gasi pożar, a obie biorą prąd z tej samej rozdzielnicy. Lokalne niepowodzenia A₀ i B₀ mają prawdopodobieństwa 0.05 i 0.08."
+                "Dla wariantu z dwiema instalacjami gaśniczymi nr 1 i nr 2 z przykładu 9.2 (b), z których każda sama gasi pożar, a obie biorą prąd z tej samej rozdzielnicy. Lokalne niepowodzenia S₁ i S₂ mają prawdopodobieństwa 0.05 i 0.08."
               )
             ),
             steps = c(
               "Łańcuch, wzór (9.8): 0.005 · [0.01 + 0.99 · 0.126] = 0.005 · 0.13474 ≈ 0.000674. Bez C: 0.00063. Wzrost o około 7%.",
-              "Dwie instalacje: TOP = I ∩ (C ∪ (A₀ ∩ B₀)), więc P(TOP) = 0.005 · [0.01 + 0.99 · 0.004] = 0.005 · 0.01396 ≈ 0.0000698. Bez C: 0.005 · 0.004 = 0.00002. Wzrost 3.49-krotny. W tym wariancie przekrój {I, C} jest rzędu 2, a przekrój {I, A₀, B₀} rzędu 3: wspólna przyczyna skraca najkrótszą drogę do katastrofy."
+              "Dwie instalacje: TOP = I ∩ (C ∪ (S₁ ∩ S₂)), więc P(TOP) = 0.005 · [0.01 + 0.99 · 0.004] = 0.005 · 0.01396 ≈ 0.0000698. Bez C: 0.005 · 0.004 = 0.00002. Wzrost 3.49-krotny. W tym wariancie przekrój {I, C} jest rzędu 2, a przekrój {I, S₁, S₂} rzędu 3: wspólna przyczyna skraca najkrótszą drogę do katastrofy."
             ),
             steps_type = "a",
             answer = "(a) ≈ 0.000674, (b) ≈ 0.0000698. Wspólna przyczyna najmocniej uderza w redundancję: w łańcuchu dodaje kilka procent, w układzie z dwiema instalacjami zjada większość zysku z redundancji."
@@ -530,9 +530,9 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
           risk_derivation("dlaczego różnica równa się pochodnej", c(
             "Przy niezależnych zdarzeniach bazowych P(TOP) jest liniowe względem każdego p_i z osobna: rozkładając względem stanu zdarzenia i, dostajemy P(TOP) = p_i · P(TOP | i) + (1 - p_i) · P(TOP | nie i). Współczynnik przy p_i to właśnie różnica z (9.9), a więc i pochodna."
           ), lines = c(
-            "P(TOP) = p_i · A + (1 - p_i) · B",
-            "       = B + p_i · (A - B)",
-            "∂P(TOP)/∂p_i = A - B = I_B(i)"
+            "P(TOP) = p_i · P(TOP | i) + (1 - p_i) · P(TOP | nie i)",
+            "       = P(TOP | nie i) + p_i · [P(TOP | i) - P(TOP | nie i)]",
+            "∂P(TOP)/∂p_i = P(TOP | i) - P(TOP | nie i) = I_B(i)"
           )),
           risk_example("9.8", "Istotności w drzewie Bananpolu",
             problem = "Oblicz istotność Birnbauma zapłonu I, braku detekcji D i niepowodzenia tłumienia S dla P(I) = 0.005, P(D | I) = 0.05, P(S | I) = 0.08.",

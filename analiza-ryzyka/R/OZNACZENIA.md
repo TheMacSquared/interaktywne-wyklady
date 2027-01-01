@@ -7,7 +7,7 @@ Wspólny słownik liter i zapisów (przyjęty 2027-01-01). Przed wprowadzeniem n
 1. Oznaczenie z wykładu, w którym pojęcie padło pierwszy raz, obowiązuje we wszystkich następnych.
 2. Wielka litera w P(·) to zdarzenie. Parametr warunkowy zapisujemy w całości, np. P(D | I), bez skrótu d.
 3. Znany wzór podajemy przez `risk_formula_known()`: z numerem i odsyłaczem do wykładu źródłowego, bez nowego numeru i bez objaśniania części.
-4. Wentylatory, hale i detektory mają numery 1, 2, 3, nie litery A, B, C. Litery A i B zostają dla zdarzeń.
+4. Egzemplarze i warianty (wentylatory, hale, detektory, oferty, dostawcy, łożyska, audytorzy, instalacje) mają numery 1, 2, 3, nie litery A, B, C. Litery A i B zostają dla zdarzeń.
 5. Wynik detektora zapisujemy słowem: P(A | alarm), P(Aᶜ | cisza), bez emoji. Zapis podręcznikowy + i − wspomina raz wykład 03.
 
 ## Słownik
@@ -42,6 +42,8 @@ Wspólny słownik liter i zapisów (przyjęty 2027-01-01). Przed wprowadzeniem n
 | I_B(i) | istotność Birnbauma | 08 | 09 |
 | TOP (pismem prostym) | zdarzenie szczytowe | 09 | 10 |
 | I, D, S | zdarzenie inicjujące (zapłon, przegrzanie), brak wykrycia, niepowodzenie zabezpieczenia | 09 | 10 |
+| S₁, S₂ | niepowodzenie instalacji gaśniczej 1, instalacji 2 | 09 | |
+| D₀, S₀ | lokalne niepowodzenie, bez wspólnej przyczyny C | 09 | |
 | W₁, W₂, Z | awaria wentylatora 1, wentylatora 2, rozdzielnicy | 09 | |
 | K₁, …, Kₘ | minimalne przekroje | 09 | |
 | r | względna redukcja parametru | 09 | 10 |
