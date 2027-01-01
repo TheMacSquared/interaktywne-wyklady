@@ -3116,3 +3116,11 @@ label:has(input[type="checkbox"]:disabled) {opacity:.5;cursor:default}
 .lc-seg.lc-seg-toggle>label::before{display:none}
 .lc-seg.lc-seg-toggle>label:hover{color:var(--upwr-ink)}
 .lc-seg.lc-seg-toggle>label:has(input:checked){background:var(--upwr-accent);color:var(--upwr-surface);font-weight:700}
+.lc-seg.lc-seg-vertical{display:flex;flex-direction:column;flex-wrap:nowrap}
+.lc-toolbar:has(>.lc-seg-input .lc-seg-vertical){display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8em 2em;align-items:center}
+.lc-toolbar>.lc-seg-input:has(.lc-seg-vertical){grid-row:1/span 2;align-self:start}
+.lc-toolbar:has(>.lc-seg-input .lc-seg-vertical)>.lc-push{margin-left:0}
+@media (max-width:560px){
+  .lc-toolbar:has(>.lc-seg-input .lc-seg-vertical){grid-template-columns:minmax(0,1fr)}
+  .lc-toolbar>.lc-seg-input:has(.lc-seg-vertical){grid-row:auto;align-self:stretch}
+}
