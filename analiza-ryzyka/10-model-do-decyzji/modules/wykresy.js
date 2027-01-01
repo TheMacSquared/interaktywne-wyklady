@@ -83,6 +83,7 @@
   function control(id) {
     var el = document.getElementById(id);
     if (!el) return DEFAULTS[id];
+    if (el.classList.contains("lc-seg-input")) return el.querySelector("input:checked").value;  // lc_segmented()
     return el.tagName === "SELECT" ? el.value : Number(el.value);
   }
   // Ustawienia kart z całego dokumentu.
@@ -92,7 +93,8 @@
   }
   // Zmiana ustawienia na dowolnej karcie odświeża wszystkie ryciny wykładu.
   function refresh(e) {
-    if (!e.target || !Object.prototype.hasOwnProperty.call(DEFAULTS, e.target.id)) return;
+    // Opcje lc_segmented() nie mają id, tylko wspólną nazwę.
+    if (!e.target || !Object.prototype.hasOwnProperty.call(DEFAULTS, e.target.id || e.target.name)) return;
     document.querySelectorAll('.lc-sf[data-fig^="i10m_"]').forEach(function (fig) {
       if (!fig.contains(e.target)) fig.dispatchEvent(new CustomEvent("lc:sf-redraw"));
     });
