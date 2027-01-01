@@ -181,7 +181,7 @@
       " h: zasilanie " + R.fmtP(b.power_r) + ", sterownik " + R.fmtP(b.controller_r) + ", wentylatory po " + R.fmtP(b.fan_r) +
       ", oba razem " + R.fmtP(b.parallel_r) + ", układ " + R.fmtP(b.system_r) + '.">' +
       '<rect class="i10re-group" x="474" y="6" width="260" height="226" rx="10"/>' +
-      '<text x="604" y="26" font-size="13" text-anchor="middle">oba wentylatory razem: <tspan class="i10p-mono" font-size="16" font-weight="700">' + R.fmtP(b.parallel_r) + "</tspan></text>" +
+      '<text x="604" y="26" fill="#142842" font-size="13" text-anchor="middle">oba wentylatory razem: <tspan class="i10p-mono" font-size="16" font-weight="700">' + R.fmtP(b.parallel_r) + "</tspan></text>" +
       link("M24,130 H52 M222,130 H258 M428,130 H492 M492,82 V178 M492,82 H519 M492,178 H519 M689,82 H716 M689,178 H716 M716,82 V178 M716,130 H776") +
       '<circle class="i10p-ink" cx="18" cy="130" r="6"/><circle class="i10p-ink" cx="782" cy="130" r="6"/>' +
       sysBlock(52, 90, "Zasilanie Z", b.power_r) + sysBlock(258, 90, "Sterownik C", b.controller_r) +
@@ -206,31 +206,50 @@
     }
   };
 
-  // Drzewo błędów z bieżącymi liczbami; paski w zdarzeniach mają wspólną skalę 0–1.
-  function treeEvent(x, y, w, fill, name, p) {
-    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="88" rx="8" fill="' + fill + '" stroke="#365475" stroke-width="1.4"/>' +
-      '<text x="' + (x + w / 2) + '" y="' + (y + 23) + '" font-size="14.5" text-anchor="middle">' + name + "</text>" +
-      '<text class="i10p-mono" x="' + (x + w / 2) + '" y="' + (y + 53) + '" font-size="24" font-weight="700" text-anchor="middle">' + R.fmtP(p) + "</text>" +
-      '<rect x="' + (x + 14) + '" y="' + (y + 67) + '" width="' + (w - 28) + '" height="9" rx="4.5" fill="#ffffff"/>' +
-      '<rect x="' + (x + 14) + '" y="' + (y + 67) + '" width="' + ((w - 28) * p).toFixed(1) + '" height="9" fill="#d7633c"/>';
+  // Drzewo błędów z bieżącymi liczbami, rysowane jak w wykładzie 09 (09-drzewo-bledow/modules/sceny.js):
+  // prostokąty zdarzeń, bramki AND i OR, liście w kołach, symbol po lewej, liczba po prawej albo pod opisem.
+  var TREE_ICONS = {
+    top: '<path fill="#eab478" d="M-19 14V-2L0-10L19-2V14Z"/><path fill="#365475" d="M-14 14V2H-5V14M5 14V2H14V14"/>' +
+      '<g transform="translate(0 -4) scale(.8)"><path fill="#fff" d="M-5 1V-12a5 5 0 0 1 10 0V1a9 9 0 1 1-10 0Z"/><circle fill="#e05229" cy="8" r="5"/><path stroke="#e05229" stroke-width="4" d="M0 7V-7"/></g>',
+    heat: '<path fill="#fff" d="M-5 1V-12a5 5 0 0 1 10 0V1a9 9 0 1 1-10 0Z"/><circle fill="#e05229" cy="8" r="5"/><path stroke="#e05229" stroke-width="4" d="M0 7V-7"/><path d="M9-12H15M9-6H13"/>',
+    shield: '<path fill="#adcfd6" d="M0-17L15-11Q15 9 0 18Q-15 9-15-11Z"/><path stroke="#942728" stroke-width="4" d="M-6-7L6 6M6-7L-6 6"/>',
+    detector: '<path fill="#98bfce" d="M-18-6H18L14 5Q0 15-14 5Z"/><ellipse cy="-6" rx="18" ry="6" fill="#f3fbfd"/><ellipse cy="-6" rx="6" ry="2" fill="#609aa9"/><path d="M-9 1V5M-3 2V7M3 2V7M9 1V5"/>',
+    fan: '<circle r="18" fill="#ecf7f6"/>' + [0, 120, 240].map(function (a) { return '<path transform="rotate(' + a + ')" fill="#6ba6b7" d="M0 0Q-16-16 1-15Q11-13 0 0Z"/>'; }).join("") + '<circle r="4" fill="#ffb562"/>'
+  };
+  function treeIcon(key, x, y) {
+    return '<g transform="translate(' + x + " " + y + ')" fill="none" stroke="var(--upwr-ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' + TREE_ICONS[key] + "</g>";
   }
-  function treeGate(x, y, label) {
-    return '<rect x="' + (x - 34) + '" y="' + (y - 13) + '" width="68" height="26" rx="13" fill="#365475"/>' +
-      '<text class="i10p-mono" x="' + x + '" y="' + (y + 5) + '" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">' + label + "</text>";
+  function treeLines(x, y, lines, bold) {
+    return lines.map(function (t, i) { return '<text x="' + x + '" y="' + (y + 16 * i) + '" font-size="13" text-anchor="middle"' + (bold ? ' font-weight="700"' : "") + ">" + t + "</text>"; }).join("");
+  }
+  function treeValue(x, y, p, anchor, size) {
+    return '<text class="i10p-mono" x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" text-anchor="' + anchor + '">' + R.fmtP(p) + "</text>";
+  }
+  // Zdarzenie z bramką pod spodem; (x, y) to środek górnej krawędzi.
+  function treeBox(x, y, lines, p, gate, icon, bold) {
+    var t = y + 54, b = t + 36;
+    var shape = gate === "AND"
+      ? "M" + (x - 23) + "," + b + " V" + (t + 23) + " A23 23 0 0 1 " + (x + 23) + "," + (t + 23) + " V" + b + " Z"
+      : "M" + (x - 23) + "," + b + " Q" + (x - 23) + "," + (t + 11) + " " + x + "," + t + " Q" + (x + 23) + "," + (t + 11) + " " + (x + 23) + "," + b + " Q" + x + "," + (b - 11) + " " + (x - 23) + "," + b + " Z";
+    return '<path class="i10p-link" d="M' + x + "," + (y + 46) + " V" + t + '"/>' +
+      '<rect class="i10re-event" x="' + (x - 75) + '" y="' + y + '" width="150" height="46" rx="5"/>' + treeLines(x, y + 20, lines, bold) +
+      '<path class="i10re-gate" d="' + shape + '"/><text x="' + x + '" y="' + (b - 12) + '" font-size="11" font-weight="700" text-anchor="middle">' + gate + "</text>" +
+      treeIcon(icon, x - 102, y + 23) + treeValue(x + 84, y + 29, p, "start", bold ? 19 : 16);
+  }
+  function treeLeaf(x, y, letter, lines, p, icon) {
+    return '<circle class="i10re-event" cx="' + x + '" cy="' + (y + 28) + '" r="26"/><text x="' + x + '" y="' + (y + 34) + '" font-size="18" font-weight="700" text-anchor="middle">' + letter + "</text>" +
+      treeLines(x, y + 73, lines) + treeIcon(icon, x - 53, y + 28) + treeValue(x, y + 110, p, "middle", 16);
   }
   function treeStage(b) {
     var or = 1 - (1 - b.miss) * b.system_r;
-    return '<svg class="i10p-svg" style="max-width:800px" viewBox="0 0 800 404" role="img" aria-label="Drzewo błędów: utrata ochrony ' + R.fmtP(b.top) +
+    return '<svg class="i10p-svg" style="max-width:700px" viewBox="0 0 560 402" role="img" aria-label="Drzewo błędów: utrata ochrony ' + R.fmtP(b.top) +
       ", przegrzanie " + R.fmtP(b.initiation) + ", niewykrycie " + R.fmtP(b.miss) + ", awaria chłodzenia " + R.fmtP(b.cooling_failure) + '.">' +
-      '<path class="i10p-link" d="M330,80 V112 M150,166 V112 H540 V166 M540,248 V284 M420,308 V284 H665 V308"/>' +
-      '<rect x="190" y="6" width="280" height="76" rx="8" fill="#142842"/>' +
-      '<text x="330" y="30" font-size="14.5" text-anchor="middle" fill="#ffffff">TOP: utrata ochrony w okresie pracy</text>' +
-      '<text class="i10p-mono" x="330" y="64" font-size="27" font-weight="700" text-anchor="middle" fill="#ffffff">' + R.fmtP(b.top) + "</text>" +
-      treeGate(330, 112, "ORAZ") + treeGate(540, 281, "LUB") +
-      treeEvent(40, 160, 220, "#ffdfa8", "I: przegrzanie komory", b.initiation) +
-      treeEvent(405, 160, 270, "#eef2f5", "D ∪ S: brak detekcji lub chłodzenia", or) +
-      treeEvent(310, 308, 220, "#f6cdb8", "D: niewykrycie przegrzania", b.miss) +
-      treeEvent(555, 308, 230, "#c9d3e6", "S: chłodzenie nie wytrzyma", b.cooling_failure) + "</svg>";
+      '<path class="i10p-link" d="M237,92 V128 M125,146 V128 H350 V146 M350,227 V268 M275,288 V268 H425 V288"/>' +
+      treeBox(237, 6, ["Utrata ochrony", "w okresie pracy"], b.top, "AND", "top", true) +
+      treeLeaf(125, 144, "I", ["Przegrzanie", "komory"], b.initiation, "heat") +
+      treeBox(350, 146, ["Brak detekcji", "lub chłodzenia"], or, "OR", "shield") +
+      treeLeaf(275, 286, "D", ["Przegrzanie", "niewykryte"], b.miss, "detector") +
+      treeLeaf(425, 286, "S", ["Chłodzenie", "nie wytrzyma"], b.cooling_failure, "fan") + "</svg>";
   }
   figures.i10m_fta = {
     update: function (el) {

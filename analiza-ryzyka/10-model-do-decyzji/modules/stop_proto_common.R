@@ -101,6 +101,8 @@ i10p_css <- tags$style(HTML("
   .i10p-box { fill: var(--upwr-surface); stroke: var(--upwr-ink-subtle); stroke-width: 1.4; }
   .i10p-box-hit { fill: color-mix(in srgb, var(--upwr-accent) 14%, var(--upwr-surface)); stroke: var(--upwr-accent); stroke-width: 2.2; }
   .i10p-box-ok { fill: color-mix(in srgb, var(--upwr-sage) 18%, var(--upwr-surface)); stroke: var(--upwr-sage); stroke-width: 1.8; }
+  .i10re-event { fill: var(--upwr-surface); stroke: var(--upwr-ink-soft); stroke-width: 1.6; }
+  .i10re-gate { fill: var(--upwr-surface-sunken); stroke: var(--upwr-ink-soft); stroke-width: 1.6; }
   .i10re-track { fill: #e3eaef; }
   .i10re-bar { fill: #365475; }
   .i10re-bar.is-sys { fill: #d7633c; }

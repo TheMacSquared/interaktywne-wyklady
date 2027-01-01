@@ -320,7 +320,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         text = "TOP to utrata wymaganej ochrony: komora się przegrzewa, a zabraknie detekcji albo ciągłego chłodzenia. Mamy już wszystkie trzy składniki: P(I) z danych wejściowych, P(D | I) z karty detekcji i P(S | I) = 1 - R_sys z redukcji układu. Najpierw połączymy je na liczbie okresów pracy, a potem jednym wzorem.",
         body = list(
           i10p_get("i10p_11b_ui"),
-          "W drzewie z wykładu 09 zdarzenia D i S łączy bramka LUB, a ich wynik łączy się z I bramką ORAZ. Rachunek ze sceny to wzór z tamtego wykładu, bez żadnych zmian:",
+          "W drzewie z wykładu 09 zdarzenia D i S łączy bramka OR, a ich wynik łączy się z I bramką AND. Rachunek ze sceny to wzór z tamtego wykładu, bez żadnych zmian:",
           risk_formula_known("P(\\mathrm{TOP})=P(I)\\,[1-(1-P(D\\mid I))(1-P(S\\mid I))]", "9.4", "09-drzewo-bledow"),
           c(
             "Nie wystarczy tu dodać P(D | I) i P(S | I). Suma 0.05 + 0.289 = 0.339 jest większa niż 0.325 ze wzoru, bo okresy pracy, w których zawiodłyby obie funkcje, liczy dwa razy. Dodawanie jest dobrym przybliżeniem tylko wtedy, gdy oba prawdopodobieństwa są małe.",
@@ -354,39 +354,24 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
       list(
         id = "rok", title = "Horyzont roczny",
         body = list(
-          c(
-            "Zarząd myśli w latach, nie w okresach pracy. Bananpol wykonuje trzy okresy pracy po 1000 h rocznie. Jeśli przed każdym okresem pracy elementy są odnawiane (Definicja 10.1), a okresy pracy nie wpływają na siebie nawzajem, roczny wynik to schemat Bernoulliego z wykładu 04: trzy niezależne próby, każda z prawdopodobieństwem P(TOP). Pytamy o co najmniej jedno zdarzenie w roku.",
-            "Kusi też inny rachunek: skoro układ ma R_sys na okres pracy, to w roku ma R_sys³, więc „roczne ryzyko” wynosi 1 - R_sys³. Ta liczba istnieje, ale odpowiada na inne pytanie — i jest pułapką, przed którą ostrzega pytanie quizu o rocznej awarii i braku gotowości."
-          ),
-          "Wzór na co najmniej jedno zdarzenie też już znamy. Tutaj n = 3, a p = P(TOP):",
-          risk_formula_known("P_{rok}=1-\\bigl(1-P(\\mathrm{TOP})\\bigr)^{3}\\approx 3\\,P(\\mathrm{TOP})", "4.6", "04-wiele-prob"),
-          risk_example("10.2", "Rok z trzema okresami pracy",
-            problem = list(
-              "Dla modelu wykładniczego i okresu pracy 1000 h oblicz:",
-              risk_parts(
-                "Roczne prawdopodobieństwo co najmniej jednej utraty ochrony.",
-                "Wielkość 1 - R_sys³.",
-                "Prawdopodobieństwo co najmniej jednego przegrzania w roku."
-              ),
-              "Zinterpretuj różnicę między a) i b)."
-            ),
-            steps = c(
-              "Ze wzoru (4.6): 1 - (1 - 0.00162)³ ≈ 0.0049; przybliżenie 3 · 0.00162 ≈ 0.0049 jest tu praktycznie dokładne. Dla Weibulla ≈ 0.0029.",
-              "1 - 0.711³ ≈ 1 - 0.359 = 0.641; dla Weibulla ≈ 0.385. Ta liczba to szansa, że układ zawiódłby w co najmniej jednym z trzech okresów pracy, gdyby w każdym musiał pracować pod wymaganym obciążeniem. Tymczasem jest potrzebny tylko w okresach pracy z przegrzaniem, a rok z co najmniej jednym przegrzaniem zdarza się średnio raz na około 67 lat (patrz c).",
-              "1 - 0.995³ ≈ 0.015."
-            ),
-            steps_type = "a",
-            answer = "Roczne ryzyko utraty ochrony wynosi około 0.005, a nie 0.64. Wielkość 1 - R_sys³ opisuje niezawodność układu — przydaje się np. do planowania części zamiennych — ale nie jest ryzykiem zdarzenia TOP, bo pomija warunek I."
-          ),
-          # PROTOTYP P12: 1000 lat, 0.005 a nie 0.64
+          "Zarząd myśli w latach, nie w okresach pracy. Bananpol wykonuje trzy okresy pracy po 1000 h rocznie, więc trzeba przeliczyć P(TOP) na rok. Łatwo przy tym pomylić ryzyko utraty ochrony z ryzykiem, że zawiedzie sam układ chłodzenia.",
           i10p_get("i10p_12_ui"),
-          "Ten rachunek opiera się na dwóch założeniach, które trzeba wpisać do notatki. Pierwsze to odnowa przed każdym okresem pracy; bez niej prawdopodobieństwa w kolejnych okresach pracy byłyby warunkowe, jak we wzorze (7.17), i dla wentylatora zużywającego się rosłyby z okresu na okres. Drugie to niezależność okresów pracy: jeśli jedna przyczyna, np. wadliwa partia wentylatorów, dotyka wszystkich trzech okresów pracy naraz, mnożenie prawdopodobieństw zaniża ryzyko roczne.",
+          "Pytamy o co najmniej jedną utratę ochrony w roku. Trzy okresy pracy to trzy niezależne próby, czyli schemat Bernoulliego z wykładu 04, w którym n = 3, a p = P(TOP):",
+          risk_formula_known("P_{rok}=1-\\bigl(1-P(\\mathrm{TOP})\\bigr)^{3}\\approx 3\\,P(\\mathrm{TOP})", "4.6", "04-wiele-prob"),
+          c(
+            "Dla modelu wykładniczego P_rok ≈ 0.0049, a dla Weibulla około 0.0029. Liczba 1 - R_sys³ ≈ 0.64 też się przydaje, na przykład do planowania części zamiennych, ale nie jest ryzykiem zdarzenia TOP.",
+            "Wzór opiera się na dwóch założeniach, które trzeba wpisać do notatki:"
+          ),
+          lc_list(
+            "odnowa przed każdym okresem pracy (Definicja 10.1); bez niej prawdopodobieństwa w kolejnych okresach byłyby warunkowe, jak we wzorze (7.17), i dla zużywającego się wentylatora rosłyby z okresu na okres;",
+            "niezależność okresów pracy; jeśli jedna przyczyna, na przykład wadliwa partia wentylatorów, dotyka całego roku, wzór (4.6) przestaje obowiązywać."
+          ),
           risk_check("i10_chk_rok",
-            "Kierownik pisze w raporcie: „roczne ryzyko awarii chłodzenia wynosi 64%, więc ochrona termiczna jest nieakceptowalna”. Co jest błędne?",
-            c("Liczba 0.64 pomija warunek I: chłodzenie jest potrzebne tylko w okresach pracy z przegrzaniem" = "missing_i", "Liczba jest poprawna, ale wniosek zbyt ostry" = "tone", "Należało policzyć R_sys³ zamiast 1 - R_sys³" = "complement"),
-            correct = "missing_i",
-            explanation = "1 - R_sys³ dotyczy pracy przez wszystkie trzy okresy pracy bez warunku przegrzania. Ryzyko utraty ochrony w roku wynosi ze wzoru (4.6) około 0.005.",
-            hints = c(tone = "Sprawdź, jakie zdarzenie opisuje 1 - R_sys³ — czy jest w nim I?", complement = "R_sys³ to szansa przetrwania wszystkich trzech okresów pracy; nie o to chodzi w pytaniu o ryzyko.")
+            "Kierownik liczy dalej: „Dziewięć okresów pracy w trzy lata, każdy z P(TOP) ≈ 0.0016, więc ryzyko wynosi około 0.015”. Kiedy ten rachunek jest poprawny?",
+            c("Gdy przed każdym okresem następuje odnowa, a okresy są niezależne" = "assumptions", "Zawsze, bo małe prawdopodobieństwa można dodawać" = "always", "Nigdy, bo trzeba liczyć 1 - R_sys⁹" = "system"),
+            correct = "assumptions",
+            explanation = "Ze wzoru (4.6) dla n = 9 otrzymujemy 1 - (1 - 0.00162)⁹ ≈ 0.015. Odnowa zapewnia to samo P(TOP) w każdym okresie pracy, a niezależność pozwala mnożyć prawdopodobieństwa.",
+            hints = c(always = "Skąd wiadomo, że P(TOP) w dziewiątym okresie pracy jest takie samo jak w pierwszym?", system = "1 - R_sys⁹ opisuje sam układ chłodzenia. Gdzie jest w nim przegrzanie komory?")
           )
         ),
         pitfall = "Roczny horyzont wymaga jawnej polityki odnowy i niezależności okresów pracy. Potęgowanie R_sys bez warunku I zamienia pytanie o ryzyko w pytanie o niezawodność sprzętu."
@@ -409,7 +394,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           risk_definition("10.2", "Ryzyko rezydualne", c(
             "Ryzyko rezydualne to ryzyko, które pozostaje po wdrożeniu działań. W tym wykładzie mierzymy je jako ryzyko po działaniu: prawdopodobieństwo zdarzenia TOP policzone dla systemu po wdrożeniu interwencji, przy tych samych definicjach, jednostce i horyzoncie co ryzyko bazowe. Dopiero ono jest porównywane z kryterium akceptowalności; sama redukcja względem stanu bazowego nie wystarcza."
           )),
-          risk_example("10.3", "Cztery interwencje dla bazowego okresu pracy",
+          risk_example("10.2", "Cztery interwencje dla bazowego okresu pracy",
             problem = "Dla modelu wykładniczego i okresu pracy 1000 h oblicz P(TOP) po każdej interwencji (bazowo 0.00162) oraz redukcję ryzyka na jednostkę kosztu. Koszty umowne: czujnik 2, ograniczenie źródła ciepła 1, zasilanie 4, wentylator 3.",
             steps = c(
               "Lepszy czujnik: P(D | I) = 0.025; nawias = 1 - 0.975 · 0.711 ≈ 0.307; P(TOP) ≈ 0.00154. Redukcja ≈ 0.00009, czyli około 5%.",
@@ -420,7 +405,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             ),
             answer = "Najwięcej daje ograniczenie źródła ciepła, które jest też najtańsze. Czujnik i zasilanie poprawiają elementy, które i tak są mocne (P(D | I) = 0.05, R_Z = 0.98), więc mają małą dźwignię."
           ),
-          risk_try("przejrzyj kolejno cztery interwencje przy budżecie 2, a potem zwiększ budżet do 4. Porównaj długości słupków z wynikami Przykładu 10.3 i zwróć uwagę, które opcje zmieniają kolor."),
+          risk_try("przejrzyj kolejno cztery interwencje przy budżecie 2, a potem zwiększ budżet do 4. Porównaj długości słupków z wynikami Przykładu 10.2 i zwróć uwagę, które opcje zmieniają kolor."),
           risk_sf_panel("Opcje", "Ryzyko po działaniu", "i10m_interventions", legend = TRUE, config = i10_config,
             controls = list(selectInput("i10_intervention", "Interwencja", selectize = FALSE, setNames(bananpol$interventions$id, bananpol$interventions$label)),
                             lc_sf_slider("i10_budget", "Budżet w jednostkach demonstracyjnych", 1, 4, 2, 1)),
@@ -454,7 +439,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             legend = c("u" = "zakres niepewności ustawiany suwakiem", "m" = "mnożnik scenariusza: optymistyczny, bazowy, ostrożny", "P(D\\mid I)" = "prawdopodobieństwo przeoczenia, 1 - czułość", "r_m" = "skuteczność czujnika i ograniczenia źródła ciepła w scenariuszu")),
           lc_anchor("odpornosc-rekomendacji"),
           "Powtarzanie rachunku przy zmienionych założeniach to analiza wrażliwości. Rekomendację nazwiemy odporną w badanym zakresie, jeśli to samo działanie jest najlepsze wśród dopuszczalnych opcji i spełnia kryterium w każdym rozpatrzonym scenariuszu. Odporność dotyczy zawsze konkretnego zestawu scenariuszy; nie jest gwarancją wobec założeń, których nie zmieniano.",
-          risk_example("10.4", "Czy ranking się odwraca?",
+          risk_example("10.3", "Czy ranking się odwraca?",
             problem = list(
               risk_parts(
                 "Dla modelu wykładniczego, u = 0.2 i budżetu 2 policz P(TOP) po obu dopuszczalnych działaniach w trzech scenariuszach.",
@@ -468,7 +453,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             steps_type = "a",
             answer = "W (a) rekomendacja jest odporna. W (b) ranking odwraca się przy największej niepewności, bo scenariusz osłabia tylko działania z założoną skutecznością. To nie jest błąd rachunku, lecz informacja: wynik zależy od hipotezy o skuteczności, więc pilotaż ograniczenia źródła ciepła jest warunkiem rekomendacji."
           ),
-          # PROTOTYP P15: ranking, który się odwraca (przykład 10.4 b)
+          # PROTOTYP P15: ranking, który się odwraca (przykład 10.3 b)
           i10p_get("i10p_15_ui"),
           risk_try("przy ustawieniach bazowych przesuń u od 0 do 0.5 i śledź tekst pod wykresem. Potem przełącz model na Weibulla na karcie 2, ustaw budżet 3 i powtórz."),
           risk_sf_panel("Niepewność", "Opcje w trzech scenariuszach", "i10m_scenarios", legend = TRUE, config = i10_config,
@@ -531,7 +516,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             "Przy ustawieniach bazowych (model wykładniczy, 1000 h, budżet 2, u = 0.2) lepszy czujnik jest w budżecie, ale w najgorszym scenariuszu daje 0.00230 i przekracza limit 0.002. Ograniczenie źródła ciepła daje w najgorszym scenariuszu 0.00144 i limit spełnia. Niezależne zasilanie notatka oznacza jako będące poza budżetem.",
             "Po obniżeniu limitu do 0.001 ograniczenie źródła ciepła nadal jest najlepsze i bazowo spełnia limit (0.00081), ale w scenariuszu ostrożnym już nie (0.00144). Notatka pisze wtedy „nie jest spełniony” — i to jest poprawny wynik, a nie usterka. Zgodnie z decyzją poniżej wracamy do zakresu okresu pracy, budżetu lub projektu barier, zamiast łagodzić kryterium."
           ),
-          risk_example("10.5", "Wzorcowa notatka decyzyjna",
+          risk_example("10.4", "Wzorcowa notatka decyzyjna",
             problem = c(
               "Napisz pełną notatkę decyzyjną dla zarządu Bananpolu przy ustawieniach bazowych: model wykładniczy wentylatorów, okres pracy 1000 h, budżet 2 jednostki, zakres niepewności u = 0.2, demonstracyjny limit P(TOP) = 0.002 na okres pracy.",
               "Rozwiązanie jest wzorem formy: tak powinna wyglądać notatka oddawana po każdym studium przypadku."
@@ -597,7 +582,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           i10p_get("i10p_6a_ui"),
           i10p_variant("P6B — granica jako funkcja n na osiach logarytmicznych."),
           i10p_get("i10p_6b_ui"),
-          risk_example("10.6", "Sto kontroli bez wady",
+          risk_example("10.5", "Sto kontroli bez wady",
             problem = "Kontrola odbiorcza 100 zaworów nie wykazała żadnej wady. Podaj górną granicę 95% dla p i porównaj ją z regułą trzech. Ile kontroli bez wady potrzeba, żeby granica spadła poniżej 0.003?",
             steps = c(
               "Ze wzoru (4.8): p_U = 1 - 0.05^(1/100) ≈ 0.0295. Reguła trzech daje 3/100 = 0.030 — różnica na trzecim miejscu po przecinku.",
@@ -613,7 +598,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
               lc_readouts(risk_sf_read("insp_mean", "E(X) przy zadanym p"), risk_sf_read("insp_any", "P(co najmniej jednej wady)"),
                           risk_sf_read("insp_upper", "Granica 95% dla p przy zerze awarii"))
             )), full_width = TRUE),
-          "Przy n = 100 i p = 0.02 panel pokazuje średnio 2 wady i prawdopodobieństwo co najmniej jednej wady około 0.867. Granica przy zerze zdarzeń wynosi 0.030 i nie reaguje na suwak p — bo odpowiada na inne pytanie: nie „co zobaczymy przy znanym p”, lecz „jakie p jest zgodne z tym, co zobaczyliśmy”. Po przesunięciu n do 1000 granica spada do około 0.003, co potwierdza Przykład 10.6."
+          "Przy n = 100 i p = 0.02 panel pokazuje średnio 2 wady i prawdopodobieństwo co najmniej jednej wady około 0.867. Granica przy zerze zdarzeń wynosi 0.030 i nie reaguje na suwak p — bo odpowiada na inne pytanie: nie „co zobaczymy przy znanym p”, lecz „jakie p jest zgodne z tym, co zobaczyliśmy”. Po przesunięciu n do 1000 granica spada do około 0.003, co potwierdza Przykład 10.5."
         ),
         pitfall = "Granica ufności opisuje procedurę wnioskowania przy ustalonym n. Nie jest stwierdzeniem, że po obejrzeniu próby stały parametr ma 95% szans leżeć w przedziale."
       )

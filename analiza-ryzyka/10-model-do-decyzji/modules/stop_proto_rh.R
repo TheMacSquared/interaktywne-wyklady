@@ -170,6 +170,8 @@ i10rh_css <- tags$style(HTML("
   .i10rh g { transition: opacity .5s, transform .7s; }
   .i10rh-zone { opacity: 0; }
   .i10rh-card { fill: var(--upwr-surface); stroke: var(--upwr-rule); stroke-width: 1.4; transition: fill .5s; }
+  /* Napisy na kolorowych polach są ciemne także w trybie ciemnym. */
+  .i10rh-zone > text, .i10rh-block text, .i10p-scene:not([data-step='0']) .i10rh-person text { fill: #142842 !important; }
   .i10rh-answer { opacity: 0; transition: opacity .5s; }
   .i10rh-person:focus-visible { outline: none !important; }
   .i10rh-person:focus-visible .i10rh-card { stroke: var(--upwr-ink); stroke-width: 3; }

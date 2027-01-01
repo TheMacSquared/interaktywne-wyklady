@@ -2,7 +2,7 @@
 #
 #   i10p_11b_ui — Pojęcie (kadry) „Lejek 10 000 okresów pracy” (P11B): 5 kadrów, trzy poziomy pasków,
 #                 każdy niższy jest powiększeniem fragmentu wyższego.
-#   i10p_12_ui  — Przypadek brzegowy (kadry) „Tysiąc lat po trzy okresy pracy” (P12): siatka 1000 lat,
+#   i10p_12_ui  — Scena „Czy roczne ryzyko utraty ochrony wynosi 64%?” (P12): siatka 1000 lat,
 #                 4 kadry; położenia kratek losowane raz, ze stałym ziarnem (set.seed(10)).
 # Wymaga: stop_proto_common.R (i10p_cfg, i10p_mission, i10p_panel, i10p_frames_ui, i10p_scene_ui,
 # i10p_svg, i10p_p, i10p_num) oraz risk_math.R / risk_block.R (risk_fmt_p).
@@ -91,7 +91,7 @@ i10re_11_svg <- function(k) {
   # Poziom 2: 50 z przegrzaniem, od kadru 3 podzielone na przeoczone i wykryte.
   if (k == 2) add(bar(x0, y2, W, col$hot), lab(x0 + W / 2, y2 + 28, sprintf("%s z przegrzaniem komory", i10re_fmt(R$dem))))
   if (k >= 3) add(bar(x0, y2, miss_w, col$lost), bar(x0 + miss_w, y2, W - miss_w, col$hot),
-    lab(x0 + 8, y2 - 10, sprintf("%s przeoczone", i10re_fmt(R$miss)), "start"),
+    lab(x0 + 8, y2 - 10, sprintf("%s przeoczone", i10re_fmt(R$miss)), "start", "var(--upwr-ink)"),
     lab(x0 + miss_w + (W - miss_w) / 2, y2 + 28, sprintf("%s wykryte", i10re_fmt(R$det))))
 
   # Poziom 3: wykryte okresy pracy, od kadru 4 podzielone na awarie chłodzenia i utrzymaną ochronę.
@@ -183,7 +183,8 @@ i10re_12_svg <- function(k) {
 
 i10re_12_frames <- list(
   list(name = "1000 lat",
-    text = sprintf("Każda kratka to jeden rok z trzema okresami pracy po %s %s.", i10p_cfg$time, i10p_cfg$unit),
+    text = sprintf("Kierownik utrzymania napisał w raporcie: „W roku są trzy okresy pracy, więc roczne ryzyko wynosi 1 − %s³, czyli %.0f%%”. Sprawdźmy to na 1000 lat. Każda kratka to jeden rok z trzema okresami pracy po %s %s.",
+      i10p_num(i10re_12_m$system_r, 3), 100 * i10re_12_p$sys, i10p_cfg$time, i10p_cfg$unit),
     read = NULL),
   list(name = "Układ by zawiódł",
     text = sprintf("Gdyby układ chłodzenia musiał pracować w każdym okresie pracy, zawiódłby w co najmniej jednym z trzech okresów pracy w %d latach na 1000.",
@@ -194,12 +195,12 @@ i10re_12_frames <- list(
       i10re_12_n$dem),
     read = sprintf("1 − %s³ = %s", i10p_num(1 - i10p_cfg$init, 3), i10p_p(i10re_12_p$dem))),
   list(name = "Utrata ochrony",
-    text = sprintf("Ochronę tracimy w %d latach na 1000, nie w %d. Liczba %.2f opisuje niezawodność sprzętu i gubi warunek przegrzania.",
-      i10re_12_n$year, i10re_12_n$sys, i10re_12_p$sys),
+    text = sprintf("Ochronę tracimy w %d latach na 1000, nie w %d. Raport kierownika opisuje sam układ chłodzenia i pomija to, że jest on potrzebny tylko przy przegrzaniu.",
+      i10re_12_n$year, i10re_12_n$sys),
     read = sprintf("P_rok = 1 − (1 − %s)³ = %s", i10p_p(i10re_12_m$top), i10p_p(i10re_12_p$year)))
 )
 
 i10p_12_ui <- tagList(
   tags$style(HTML(".i10p-svg .i10re-dem { stroke: var(--upwr-ink); stroke-width: 2.5; }")),
-  i10p_frames_ui("P12", "przypadek brzegowy", "Prawdopodobieństwo na okres pracy a horyzont wielu lat", i10re_12_frames,
-    function(i) i10re_12_svg(i)))
+  i10p_frames_ui("P12", "scena", "Czy roczne ryzyko utraty ochrony wynosi 64%?", i10re_12_frames,
+    function(i) i10re_12_svg(i), proto = FALSE))
