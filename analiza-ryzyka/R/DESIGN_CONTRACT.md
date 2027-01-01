@@ -118,10 +118,10 @@ i „Co już umiemy”. We wszystkich wykładach jest to osobny rozdział 00
   Kadr z danymi to czysty schemat (`rs_diagram()`) z ikonami i liczbami.
   Przedmiot wygląda tak samo we wszystkich kadrach.
 - **Pytanie z Bananpolu:** jeden akapit z rozwidleniem „jeśli…, to…”.
-- **Mapa wykładu:** `lc_map_table()`: pytanie, rozdział, narzędzie. Nazwy
-  rozdziałów są takie same jak `title`; po zmianie tytułu popraw mapę.
-  Z `case_questions` mapa ma obok pytania ogólnego jego wersję z Bananpolu,
-  a rozdział podaje tylko numer (wzór: wykład 10).
+- **Mapa wykładu:** `lc_map_table()` z `case_questions`: numer rozdziału,
+  pytanie ogólne (dobre w każdej firmie), to samo pytanie w Bananpolu,
+  narzędzie. Pytań jest tyle, ile rozdziałów bez ściągi, w tej samej
+  kolejności; po zmianie układu rozdziałów popraw mapę.
 - **Co już umiemy:** co wraca z wcześniejszych wykładów i co jest nowe.
 
 Po dodaniu rozdziału popraw `chapter_count` w `R/course_catalog.R`

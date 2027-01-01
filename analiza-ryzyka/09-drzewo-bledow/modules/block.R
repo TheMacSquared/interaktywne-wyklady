@@ -1,37 +1,37 @@
 # Blok 09: Analiza drzewa błędów ----------------------------------------
 
 # Mapa wykładu: pytania o pożar magazynu i rozdziały, które na nie odpowiadają.
-fta_map_table <- lc_table(
-  data.frame(
-    question = paste0(1:8, ". ", c(
-      "Czego dokładnie się boimy i jak to zapisać?",
-      "Czy do pożaru wystarczy jedna przyczyna, czy potrzebna jest kombinacja?",
-      "Jak prawdopodobny jest nieopanowany pożar w ciągu roku?",
-      "Które najmniejsze kombinacje zdarzeń wystarczą do pożaru?",
-      "Co, jeśli jedna usterka wyłącza kilka zabezpieczeń naraz?",
-      "Które zabezpieczenie poprawić najpierw?",
-      "Czego drzewo nie widzi i kto to sprawdzi?",
-      "Czy ta sama metoda działa poza magazynem?")),
-    chapter = c("Zdarzenie szczytowe", "Bramki AND i OR", "Prawdopodobieństwo zdarzenia szczytowego",
-      "Minimalny przekrój", "Powtórzone zdarzenie i wspólna przyczyna",
-      "Istotność Birnbauma i istotność krytyczna", "Kompletność drzewa i przegląd ekspercki",
-      "Studia przypadków"),
-    tool = c("definicja zdarzenia szczytowego; zdarzenia pośrednie i bazowe",
-      "bramka AND, bramka OR, tabela stanów",
-      "rachunek od liści do korzenia, wrażliwość wyniku",
-      "minimalne przekroje, przybliżenie rzadkich zdarzeń",
-      "jedno zdarzenie w kilku gałęziach, wspólna przyczyna C",
-      "istotność Birnbauma, istotność krytyczna",
-      "granice systemu, niepewność danych, przegląd ekspercki",
-      "drzewa błędów w produkcji żywności, szpitalu i bazie paliw")
-  ),
-  cols = list(
-    lc_col("question", "Pytanie", "row"),
-    lc_col("chapter", "Rozdział", "text"),
-    lc_col("tool", "Narzędzie", "text")
-  ),
-  caption = "Osiem pytań o pożar magazynu",
-  narrow = "cards", prose = TRUE
+fta_map_table <- lc_map_table(
+  questions = c(
+    "Czego dokładnie się boimy i jak to zapisać?",
+    "Czy wystarczy jedna przyczyna, czy potrzebna jest kombinacja?",
+    "Jak prawdopodobne jest zdarzenie, którego jeszcze nie było?",
+    "Które najmniejsze kombinacje usterek wystarczą?",
+    "Co, jeśli jedna usterka wyłącza kilka zabezpieczeń naraz?",
+    "Które zabezpieczenie poprawić najpierw?",
+    "Czego model nie widzi i kto to sprawdzi?",
+    "Czy metoda działa w innych miejscach?"),
+  case_questions = c(
+    "Jak opisać nieopanowany pożar magazynu, żeby dało się go policzyć?",
+    "Czy do pożaru wystarczy zapłon, czy musi też zawieść ochrona?",
+    "Jak prawdopodobny jest nieopanowany pożar w ciągu roku?",
+    "Jakie najkrótsze drogi prowadzą do pożaru magazynu?",
+    "Co, jeśli ta sama usterka wyłącza czujkę i tryskacze?",
+    "Najpierw czujka czy instalacja tryskaczowa?",
+    "O czym zapomniano w drzewie pożaru magazynu?",
+    "Czy takie drzewo przyda się wytwórni masła orzechowego, szpitalowi i bazie paliw?"),
+  case_label = "W Bananpolu",
+  chapters = as.character(1:8),
+  tools = c(
+    "definicja zdarzenia szczytowego; zdarzenia pośrednie i bazowe",
+    "bramka AND, bramka OR, tabela stanów",
+    "rachunek od liści do korzenia, wrażliwość wyniku",
+    "minimalne przekroje, przybliżenie rzadkich zdarzeń",
+    "jedno zdarzenie w kilku gałęziach, wspólna przyczyna C",
+    "istotność Birnbauma, istotność krytyczna",
+    "granice systemu, niepewność danych, przegląd ekspercki",
+    "drzewa błędów w produkcji żywności, szpitalu i bazie paliw"),
+  caption = "Osiem pytań o pożar magazynu"
 )
 
 fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów", chapters = list(

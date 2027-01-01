@@ -15,7 +15,7 @@ integracja_map_table <- lc_map_table(
     "Lepszy czujnik, ograniczenie źródła ciepła, niezależne zasilanie czy dodatkowy wentylator?",
     "Co zarząd ma przeczytać na jednej stronie, zanim wyda pieniądze?"),
   case_label = "W Bananpolu",
-  chapters = c("1", "2", "3", "4", "5"),
+  chapters = as.character(1:5),
   tools = c(
     "definicje zdarzeń, jednostka, horyzont czasu",
     "wzór Bayesa, rozkład dwumianowy, niezawodność R(t)",

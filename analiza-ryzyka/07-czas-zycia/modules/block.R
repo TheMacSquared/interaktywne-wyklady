@@ -92,28 +92,34 @@ zycie_direction_table <- lc_table(
 )
 
 # Mapa wykładu: pytania kierownika utrzymania ruchu i rozdziały, które na nie odpowiadają.
-zycie_map_table <- lc_table(
-  data.frame(
-    question = paste0(1:7, ". ", c("Którą ofertę kupić, skoro średnie są równe?",
-                 "Co mówi badanie, w którym połowa wentylatorów jeszcze działa?",
-                 "Jak ryzykowna jest najbliższa godzina dla wentylatora, który już pracuje?",
-                 "Co, jeśli wentylator się nie starzeje? Ile sztuk trzymać w zapasie?",
-                 "Co, jeśli się zużywa?",
-                 "Dlaczego psuje się na początku i na końcu życia?",
-                 "Kiedy zaplanować przegląd i czy wymieniać sprawny egzemplarz?")),
-    chapter = c("Funkcja niezawodności i MTTF", "Obserwacja cenzorowana", "Dystrybuanta, gęstość i hazard",
-                "Rozkład wykładniczy i gamma", "Rozkład Weibulla", "Krzywa wannowa",
-                "Czas życia Bq i wymiana profilaktyczna"),
-    tool = c("niezawodność R(t)", "łączny czas pracy", "hazard h(t)", "brak pamięci, czas do trzeciej awarii (gamma)",
-             "kształt β i skala η", "suma trzech mechanizmów", "termin przeglądu, wymiana")
-  ),
-  cols = list(
-    lc_col("question", "Pytanie kierownika", "row"),
-    lc_col("chapter", "Rozdział", "text"),
-    lc_col("tool", "Narzędzie", "text")
-  ),
-  caption = "Siedem pytań o jeden wentylator",
-  narrow = "cards", prose = TRUE
+zycie_map_table <- lc_map_table(
+  questions = c(
+    "Jak opisać trwałość, gdy moment awarii jest losowy?",
+    "Jak korzystać z obserwacji, które skończyły się przed awarią?",
+    "Jak ryzyko awarii zależy od wieku urządzenia?",
+    "Jak opisać urządzenie, które się nie starzeje?",
+    "Jak opisać urządzenie, które się zużywa?",
+    "Dlaczego ryzyko awarii bywa duże na początku i na końcu życia?",
+    "Kiedy wymieniać urządzenie, które jeszcze działa?"),
+  case_questions = c(
+    "Którą ofertę kupić, skoro średnie są równe?",
+    "Co mówi badanie, w którym połowa wentylatorów jeszcze działa?",
+    "Jak ryzykowna jest najbliższa godzina dla wentylatora, który już pracuje?",
+    "Ile wentylatorów trzymać w zapasie, jeśli się nie starzeją?",
+    "Co, jeśli wentylator się zużywa?",
+    "Dlaczego wentylatory psują się tuż po montażu i po latach pracy?",
+    "Kiedy zaplanować przegląd i czy wymieniać sprawny wentylator?"),
+  case_label = "Pytanie kierownika Bananpolu",
+  chapters = as.character(1:7),
+  tools = c(
+    "niezawodność R(t)",
+    "łączny czas pracy",
+    "hazard h(t)",
+    "brak pamięci, czas do trzeciej awarii (gamma)",
+    "kształt β i skala η",
+    "suma trzech mechanizmów",
+    "termin przeglądu, wymiana"),
+  caption = "Siedem pytań o jeden wentylator"
 )
 
 zycie_block <- list(id = "zycie", first_num = 0L, title = "Czas życia elementu", chapters = list(

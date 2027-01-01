@@ -51,17 +51,19 @@ proby_sciaga_widget <- tagList(
 # Mapa wykładu: pytania inspektora na rampie i rozdziały, które na nie odpowiadają.
 proby_map_table <- lc_map_table(
   questions = c(
-    "Co jest pojedynczą próbą: zawór, kiść czy skrzynia?",
-    "Kiedy kontrole można traktować jak powtórzenia tej samej próby?",
+    "Co jest pojedynczą próbą i jaki ma wynik?",
+    "Kiedy próby można traktować jak powtórzenia tej samej próby?",
+    "Jaka jest szansa na dokładnie k zdarzeń w n próbach?",
+    "Ilu zdarzeń się spodziewać i jaka jest szansa na co najmniej jedno?",
+    "Jak na podstawie próby zdecydować o całości?"),
+  case_questions = c(
+    "Co sprawdzamy: zawór, kiść czy skrzynię?",
+    "Czy kontrole kolejnych zaworów z dostawy są od siebie niezależne?",
     "Jaka jest szansa na dokładnie dwa niesprawne zawory, a jaka na więcej?",
     "Ilu niesprawnych zaworów się spodziewać i ile zamówić na zapas?",
     "Kiedy przyjąć dostawę, a kiedy ją odesłać?"),
-  chapters = c(
-    "Próba Bernoulliego",
-    "Schemat Bernoulliego",
-    "Zmienna losowa i rozkład dwumianowy",
-    "Wartość oczekiwana i ryzyko skumulowane",
-    "Plan odbioru"),
+  case_label = "W Bananpolu",
+  chapters = as.character(1:5),
   tools = c(
     "jednostka ekspozycji, wynik 0/1",
     "stałe p, niezależność prób",

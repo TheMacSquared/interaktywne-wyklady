@@ -27,35 +27,34 @@ system_sciaga_widget <- figure_panel(
 )
 
 # Mapa wykładu: pytania o chłodzenie dojrzewalni i rozdziały, które na nie odpowiadają.
-system_map_table <- lc_table(
-  data.frame(
-    question = paste0(1:7, ". ", c(
-      "Kiedy uznajemy, że chłodzenie zadziałało?",
-      "Co dokładnie ma robić instalacja i przez ile godzin?",
-      "Ile daje drugi wentylator, a ile odbiera każdy kolejny niezbędny element?",
-      "Jak policzyć instalację, w której tylko część elementów ma zapas?",
-      "Jak zapisać logikę dowolnej instalacji jednym wzorem?",
-      "Co, jeśli jedna usterka zatrzymuje oba wentylatory naraz?",
-      "Dołożyć trzeci wentylator czy poprawić element, który już pracuje?")),
-    chapter = c("Logika sukcesu systemu", "Niezawodność systemu i schemat blokowy",
-      "Układ szeregowy i równoległy", "Układ mieszany i systemowa R(t)",
-      "Funkcja struktury i system koherentny", "Awaria ze wspólnej przyczyny",
-      "Redundancja i istotność Birnbauma"),
-    tool = c("trzy logiki sukcesu tych samych elementów",
-      "definicja sukcesu, wymagany czas pracy, schemat blokowy",
-      "iloczyn niezawodności, iloczyn prawdopodobieństw awarii",
-      "redukcja schematu krok po kroku, niezawodność w czasie",
-      "funkcja struktury φ(x), układ k z n",
-      "zdarzenie wspólne w rachunku, model beta-factor",
-      "malejąca korzyść z zapasu, istotność Birnbauma")
-  ),
-  cols = list(
-    lc_col("question", "Pytanie", "row"),
-    lc_col("chapter", "Rozdział", "text"),
-    lc_col("tool", "Narzędzie", "text")
-  ),
-  caption = "Siedem pytań o chłodzenie dojrzewalni",
-  narrow = "cards", prose = TRUE
+system_map_table <- lc_map_table(
+  questions = c(
+    "Co to znaczy, że system zadziałał?",
+    "Jaką funkcję ma spełnić system i jak długo?",
+    "Ile daje element zapasowy, a ile odbiera niezbędny?",
+    "Jak policzyć system, w którym tylko część elementów ma zapas?",
+    "Jak zapisać logikę dowolnego systemu jednym wzorem?",
+    "Co, jeśli jedna usterka wyłącza kilka elementów naraz?",
+    "Dodać zapas czy poprawić istniejący element?"),
+  case_questions = c(
+    "Kiedy uznajemy, że chłodzenie zadziałało?",
+    "Co dokładnie ma robić instalacja chłodzenia i przez ile godzin?",
+    "Ile daje drugi wentylator, a ile odbiera każdy kolejny niezbędny element?",
+    "Jaka jest szansa, że cała instalacja przepracuje 1000 h?",
+    "Jak zapisać, które awarie zatrzymują chłodzenie, a które nie?",
+    "Co, jeśli awaria rozdzielnicy zatrzymuje oba wentylatory?",
+    "Dołożyć trzeci wentylator czy poprawić element, który już pracuje?"),
+  case_label = "W Bananpolu",
+  chapters = as.character(1:7),
+  tools = c(
+    "trzy logiki sukcesu tych samych elementów",
+    "definicja sukcesu, wymagany czas pracy, schemat blokowy",
+    "iloczyn niezawodności, iloczyn prawdopodobieństw awarii",
+    "redukcja schematu krok po kroku, niezawodność w czasie",
+    "funkcja struktury φ(x), układ k z n",
+    "zdarzenie wspólne w rachunku, model beta-factor",
+    "malejąca korzyść z zapasu, istotność Birnbauma"),
+  caption = "Siedem pytań o chłodzenie dojrzewalni"
 )
 
 system_block <- list(id = "system", first_num = 0L, title = "Niezawodność systemu", chapters = list(

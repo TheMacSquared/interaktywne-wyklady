@@ -58,17 +58,19 @@ dozd_sciaga_widget <- tagList(
 # Mapa wykładu: pytania o audyt palet i rozdziały, które na nie odpowiadają.
 dozd_map_table <- lc_map_table(
   questions = c(
-    "Co jest losowe: liczba wad czy liczba kontroli?",
-    "Ile kontroli do pierwszej wady?",
-    "Ile kontroli do trzeciej wady?",
-    "Ile kontroli zaplanować, żeby zdążyć?",
+    "Co jest ustalone, a co losowe?",
+    "Ile prób minie do pierwszego zdarzenia?",
+    "Ile prób minie do r-tego zdarzenia?",
+    "Ile prób zaplanować, żeby zdążyć?",
+    "Co, jeśli prawdopodobieństwo nie jest stałe?"),
+  case_questions = c(
+    "Kończymy po ustalonej liczbie palet czy po trzeciej wadliwej?",
+    "Ile palet sprawdzimy, zanim trafimy na pierwszą wadliwą?",
+    "Ile palet sprawdzimy, zanim znajdziemy trzy wadliwe?",
+    "Na ile kontroli zarezerwować czas inspektora?",
     "Czy jeden plan wystarczy dla dostawców o różnej jakości?"),
-  chapters = c(
-    "Reguła zatrzymania",
-    "Rozkład geometryczny",
-    "Rozkład ujemny dwumianowy",
-    "Limit i zapas planistyczny",
-    "Rozrzut jakości dostawców"),
+  case_label = "W Bananpolu",
+  chapters = as.character(1:5),
   tools = c(
     "stała liczba prób albo stała liczba wykryć",
     "rozkład geometryczny, długi ogon, brak pamięci",

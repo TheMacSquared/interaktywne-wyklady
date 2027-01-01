@@ -324,17 +324,19 @@ alarm_sciaga_widget <- tagList(
 # Mapa wykładu: pytania kierownika o czujnik i rozdziały, które na nie odpowiadają.
 alarm_map_table <- lc_map_table(
   questions = c(
+    "Czym różni się „alarm, gdy jest awaria” od „awaria, gdy jest alarm”?",
+    "Jak opisać jakość testu albo czujnika?",
+    "Jak bardzo wierzyć pojedynczemu alarmowi?",
+    "Od czego poza jakością czujnika zależy wartość alarmu?",
+    "Od jakiej szansy zdarzenia warto reagować?"),
+  case_questions = c(
     "Czy czujnik jest zepsuty, skoro wykrywa 95% awarii, a wyjazdy bywają puste?",
-    "Co dokładnie mówią liczby z karty katalogowej?",
-    "Jaka jest szansa awarii, gdy dzwoni telefon?",
+    "Co dokładnie mówią liczby z karty katalogowej czujnika?",
+    "Jaka jest szansa awarii, gdy w nocy dzwoni telefon?",
     "Czy ten sam czujnik sprawdzi się w innej hali? Czy drugi czujnik pomoże?",
     "Kiedy wysyłać ekipę?"),
-  chapters = c(
-    "Kierunek warunku",
-    "Czułość i swoistość",
-    "Wartości predykcyjne i wzór Bayesa",
-    "Częstość bazowa i iloraz wiarygodności",
-    "Próg reakcji"),
+  case_label = "W Bananpolu",
+  chapters = as.character(1:5),
   tools = c(
     "P(alarm | awaria) a P(awaria | alarm)",
     "tablica 2×2, czułość, odsetek fałszywych alarmów",

@@ -1,30 +1,34 @@
 # Blok 06: Przekroczenie progu ---------------------------------------------
 
 # Mapa wykładu: wiersze raportu P21 i rozdziały, które je poprawiają.
-prog_map_table <- lc_table(
-  data.frame(
-    row = c("Wiersz 2: poziom ryzyka",
-            "Skąd liczba w wierszu 2",
-            "Wiersze 3 i 4: częstość alarmu, źródło ryzyka",
-            "Wiersz 6: postępowanie z ryzykiem",
-            "Drugi raport: lina dźwigu",
-            "Wiersz 5: założenia i niepewność",
-            "Wiersze 1 i 7: zakres i kryteria, monitorowanie"),
-    chapter = c("Zmienność a próg", "Gęstość i rozkład normalny",
-                "Standaryzacja i prawdopodobieństwo przekroczenia", "Hierarchia interwencji",
-                "Model obciążenie–wytrzymałość", "Ciężki ogon i wykres kwantylowy", "Komunikat o ryzyku"),
-    tool = c("odchylenie standardowe σ", "gęstość, pole pod krzywą, N(μ, σ)",
-             "standaryzacja z, przekroczenie w zmianie", "przesunąć μ, zwęzić σ albo zmienić próg",
-             "P(L > S), margines D = S − L", "wykres kwantylowy, ogon rozkładu",
-             "komunikat o ryzyku w trzech zdaniach")
-  ),
-  cols = list(
-    lc_col("row", "Co poprawiamy", "row"),
-    lc_col("chapter", "Rozdział", "text"),
-    lc_col("tool", "Narzędzie", "text")
-  ),
-  caption = "Jeden raport, siedem rozdziałów",
-  narrow = "cards", prose = TRUE
+prog_map_table <- lc_map_table(
+  questions = c(
+    "Dlaczego sama średnia nie wystarcza do oceny ryzyka?",
+    "Jak opisać wielkość, która przyjmuje dowolne wartości?",
+    "Jak często przekraczamy próg?",
+    "Jak zmniejszyć częstość przekroczeń?",
+    "Co, jeśli zmienia się i obciążenie, i wytrzymałość?",
+    "Co, jeśli dane nie pasują do rozkładu normalnego?",
+    "Jak przekazać ocenę ryzyka?"),
+  case_questions = c(
+    "Czy średnia 82°C pozwala napisać „w normie”? (wiersz 2)",
+    "Jak opisać temperaturę łożyska wentylatora? (liczba w wierszu 2)",
+    "Jak często łożysko przekracza 85°C i z czego to wynika? (wiersze 3 i 4)",
+    "Schłodzić łożysko, ustabilizować pracę czy zmienić próg? (wiersz 6)",
+    "Jak często obciążenie przekroczy wytrzymałość liny dźwigu? (drugi raport)",
+    "Czy temperatura łożyska na pewno ma rozkład normalny? (wiersz 5)",
+    "Co napisać, żeby kierownik wiedział, co zrobić? (wiersze 1 i 7)"),
+  case_label = "W raporcie Bananpolu",
+  chapters = as.character(1:7),
+  tools = c(
+    "odchylenie standardowe σ",
+    "gęstość, pole pod krzywą, N(μ, σ)",
+    "standaryzacja z, przekroczenie w zmianie",
+    "przesunąć μ, zwęzić σ albo zmienić próg",
+    "P(L > S), margines D = S − L",
+    "wykres kwantylowy, ogon rozkładu",
+    "komunikat o ryzyku w trzech zdaniach"),
+  caption = "Jeden raport, siedem rozdziałów"
 )
 
 prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", chapters = list(
