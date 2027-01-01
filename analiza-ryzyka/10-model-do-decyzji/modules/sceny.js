@@ -80,7 +80,7 @@
   // --- Rachunek okresu pracy (jak risk_mission_analysis() w R/risk_math.R) ---------------
   // Wszystkie parametry przychodzą z R w cfg (i10p_cfg w stop_proto_common.R):
   // mttf, beta, eta, base_time, power_r, controller_r, init, sens, efficacy, time.
-  // Niezawodność wentylatora (wzór 10.4).
+  // Niezawodność wentylatora (wzór 7.8 i 7.12).
   function fanR(cfg, t, model) {
     return model === "weibull" ? Math.exp(-Math.pow(t / cfg.eta, cfg.beta)) : Math.exp(-t / cfg.mttf);
   }
@@ -105,9 +105,9 @@
              initiation: init, miss: miss, cooling_failure: 1 - sys,
              top: init * (1 - (1 - miss) * sys), efficacy: e, branches: branches };
   }
-  // Jednostronna górna granica ufności dla p przy zerze zdarzeń w n próbach (wzór 10.3).
+  // Jednostronna górna granica ufności dla p przy zerze zdarzeń w n próbach (wzór 4.8).
   function zeroUpper(n, conf) { return 1 - Math.pow(1 - (conf == null ? 0.95 : conf), 1 / n); }
-  // Wzór Bayesa (10.2): P(I | alarm).
+  // Wzór Bayesa (3.4): P(I | alarm).
   function bayes(prev, sens, fpr) {
     var den = sens * prev + fpr * (1 - prev);
     return den === 0 ? NaN : sens * prev / den;

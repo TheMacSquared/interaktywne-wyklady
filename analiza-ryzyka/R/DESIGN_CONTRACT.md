@@ -90,6 +90,14 @@ Ogólna reguła jest w `shared/DESIGN_CONTRACT.md` (sekcja „Wzór z objaśnien
 
 - Symbol z `legend` podświetla się we wzorze tylko tam, gdzie stoi w nim dosłownie (`risk_mark_symbols()`); inaczej karta go tylko opisuje. Gdy podświetlenie ma działać, oznacz część w `tex` znacznikiem ⟦k|…⟧ i opisz ją w `notes` albo zostaw w `legend` (numery symboli z legendy idą po numerach z `notes`).
 
+### Wzór znany z wcześniejszego wykładu
+
+Wzór wprowadzony w innym wykładzie nie dostaje nowego numeru ani objaśnień krokowych, bo nowy numer sugeruje nową treść. Stawia go `risk_formula_known(tex, num, lecture)`: sam zapis, a po prawej numer źródłowy z odsyłaczem, np. „(3.4) wykład 03”. Odsyłacz otwiera wykład na kotwicy `#wzor-3.4`.
+
+- W tekście, przykładach i quizach odsyłamy do numeru źródłowego („wzór (3.4)”), także wtedy, gdy podstawiono już dane.
+- Oznaczenia bierzemy z wykładu źródłowego. Zdanie przed wzorem mówi, skąd go znamy i co się zmienia w rolach symboli.
+- Własny numer mają tylko wzory nowe w danym wykładzie; numeracja pozostaje ciągła.
+
 ### Wzór z adnotacjami
 
 `risk_annotated_formula(items, ops)` pokazuje wzór policzony na konkretnych liczbach: w pierwszym rzędzie symbole, w drugim te same wyrazy jako liczby, a pod nimi opisy połączone strzałkami. Zamiast rzędu kafelków ze statystykami i osobnego pola z komentarzem.

@@ -1,7 +1,7 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa rg: karta 2 (kontrola partii) i odnowa ----
 #
 #   i10p_6a_ui — Piaskownica „Zero wad w n kontrolach” (P6A): krzywa (1 − p)ⁿ, poziom
-#                1 − conf i górna granica p przy zerze wad (wzór 10.3).
+#                1 − conf i górna granica p przy zerze wad (wzór 4.8).
 #   i10p_6b_ui — Pojęcie „Dziesięć razy niżej, dziesięć razy więcej” (P6B): granica
 #                jako funkcja n na osiach logarytmicznych; prosta reguły trzech.
 #   i10p_8_ui  — Galeria „Trzy polityki odnowy” (P8): trzy polityki wymiany wentylatora
@@ -10,7 +10,7 @@
 # Wymaga: stop_proto_common.R (i10p_cfg, i10p_panel, i10p_read), R/lc_stat_figures.R,
 # R/palette.R (upwr_cat).
 
-# Poziom ufności granicy (wzór 10.3). Brak go w i10p_cfg, więc trzymany tu,
+# Poziom ufności granicy (wzór 4.8). Brak go w i10p_cfg, więc trzymany tu,
 # a przekazywany do JS w config (nie wpisujemy go w kodzie rysunku w JS).
 i10p6_conf <- 0.95
 # Zakres osi p w P6A (stała oś; górna granica osi p).

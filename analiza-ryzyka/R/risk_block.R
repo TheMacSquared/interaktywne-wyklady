@@ -447,6 +447,21 @@ risk_formula <- function(tex, num = NULL, legend = NULL, colors = NULL,
   )))
 }
 
+# Wzór znany z wcześniejszego wykładu: numer z wykładu źródłowego jest odsyłaczem do
+# tamtego miejsca, bez objaśniania części i bez nowego numeru. `lecture` to katalog
+# wykładu, np. "03-alarm-i-prawda". Trafia do szuflady pojęć pod numerem źródłowym.
+risk_formula_known <- function(tex, num, lecture) {
+  stopifnot(grepl("^[0-9]{2}-", lecture), dir.exists(file.path(project_root, lecture)))
+  nn <- sub("-.*", "", lecture)
+  lc_formula_box(class = "lc-formula-numbered lc-formula-known",
+    `data-lc-anchor` = paste0("wzor-", num), `data-lc-formula` = num, `data-lc-tex` = tex,
+    tags$div(class = "lc-formula-row",
+      tags$div(class = "lc-formula-tex", withMathJax(paste0("$$", tex, "$$"))),
+      tags$a(class = "lc-formula-num lc-formula-src", href = paste0(lecture, ".html#wzor-", num),
+        target = "_blank", rel = "noopener", title = paste0("Otwórz wzór (", num, ") w wykładzie ", nn),
+        tags$span(paste0("(", num, ")")), tags$span(class = "lc-formula-src-l", paste("wykład", nn)))))
+}
+
 # Przykład z rozwiązaniem krok po kroku. Rozwiązanie jest zwinięte, żeby czytelnik
 # mógł najpierw spróbować sam. W krokach używaj zapisu Unicode, nie MathJax:
 # treść zwiniętego elementu nie zawsze jest poprawnie składana.

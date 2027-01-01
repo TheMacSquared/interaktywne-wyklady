@@ -36,7 +36,7 @@ i10p_cfg <- list(
   sens = bananpol$integration$sensitivity,
   fpr = bananpol$integration$false_positive_rate,
   efficacy = bananpol$integration$intervention_efficacy,
-  missions = 3,                                      # okresy pracy w roku (wzór 10.9)
+  missions = 3,                                      # okresy pracy w roku (wzór 4.6)
   limit = .002,                                      # demonstracyjny limit P(TOP) na okres pracy
   budget = 2,                                        # budżet bazowy
   u = .2,                                            # bazowy zakres niepewności
@@ -54,7 +54,7 @@ i10p_mission <- function(intervention = "none", stress = 1, model = "exp", time 
   risk_mission_analysis(time, model, i10p_cfg$power_r, i10p_cfg$controller_r, init, sens, intervention, stress)
 }
 i10p_top <- function(...) i10p_mission(...)$top
-# Niezawodność wentylatora w obu modelach (wzór 10.4) z parametrów i10p_cfg.
+# Niezawodność wentylatora w obu modelach (wzór 7.8 i 7.12) z parametrów i10p_cfg.
 i10p_fan_r <- function(t, model = "exp") {
   if (model == "exp") exp(-t / i10p_cfg$mttf) else exp(-(t / i10p_cfg$eta)^i10p_cfg$beta)
 }

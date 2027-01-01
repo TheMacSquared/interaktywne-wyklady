@@ -17,7 +17,7 @@
 
 i10pf_base <- i10p_mission()
 i10pf_top <- i10pf_base$top
-# Roczne ryzyko: 1 − (1 − P(TOP))^(liczba okresów pracy w roku), wzór 10.9.
+# Roczne ryzyko: 1 − (1 − P(TOP))^(liczba okresów pracy w roku), wzór 4.6.
 i10pf_year <- 1 - (1 - i10pf_top)^i10p_cfg$missions
 
 # Ograniczenie źródła ciepła w trzech scenariuszach: m = 1 − u, 1, 1 + u.
@@ -64,14 +64,14 @@ i10p17_rows <- list(
   list(lbl = "Wynik",
     text = sprintf("P(TOP) ≈ %s na okres pracy, czyli około %s na 10 000 okresów pracy; około %s rocznie przy %s okresach pracy.",
       i10p_p(i10pf_top), i10p_num(1e4 * i10pf_top, 0), i10p_p(i10pf_year), i10pf_word(i10p_cfg$missions)),
-    src = "wzory 10.8, 10.9"),
+    src = "wzory 9.4, 4.6"),
   list(lbl = "Rekomendacja",
     text = sprintf("%s (koszt %s, %s). Ryzyko po działaniu: %s / %s / %s w trzech scenariuszach.",
       i10pf_rec$label, i10p_num(i10pf_rec$cost, 0),
       if (i10pf_in_budget) paste0("w budżecie ", i10p_num(i10p_cfg$budget, 0))
         else paste0("ponad budżet ", i10p_num(i10p_cfg$budget, 0)),
       i10p_p(i10pf_prev[[1]]), i10p_p(i10pf_prev[[2]]), i10p_p(i10pf_prev[[3]])),
-    src = "wzory 10.10, 10.11"),
+    src = "wzory 10.2, 10.3"),
   list(lbl = "Kryterium",
     text = if (i10pf_met)
         sprintf("Limit demonstracyjny %s na okres pracy jest spełniony we wszystkich scenariuszach; najgorszy wynik %s.",
@@ -83,7 +83,7 @@ i10p17_rows <- list(
   list(lbl = "Założenia i granice",
     text = sprintf("Brak napraw w okresie pracy, elementy nowe, D i S niezależne przy I; skuteczność działania %s%% to hipoteza bez pilotażu.",
       i10p_num(100 * i10p_cfg$efficacy, 0)),
-    src = "wzór 10.1, definicja 10.1"),
+    src = "definicje zdarzeń, definicja 10.1"),
   list(lbl = "Właściciel i kontrola",
     text = "Kierownik utrzymania; pomiar częstości przegrzań po pierwszych okresach pracy, przegląd po każdej zmianie instalacji.",
     src = "elementy notatki")
@@ -136,7 +136,7 @@ i10p_17_ui <- i10p_panel("P17", "domknięcie", "Notatka decyzyjna na jednej stro
 # ============================================================================
 
 i10p18a_names <- c("Założenia", "Karty", "Układ", "Drzewo", "Scenariusze", "Notatka")
-i10p18a_src <- c("wykłady 01–02", "wykłady 03, 07", "wykład 08", "wykład 09", "wzory 10.10–10.11", "rozdział 5")
+i10p18a_src <- c("wykłady 01–02", "wykłady 03, 07", "wykład 08", "wykład 09", "wzory 10.2–10.3", "rozdział 5")
 i10p18a_stage <- c("dane", "parametr", "model", "model", "decyzja", "decyzja")
 
 # Wyniki ogniw: wiersze tekstu w ogniwie i klasa każdego wiersza.
