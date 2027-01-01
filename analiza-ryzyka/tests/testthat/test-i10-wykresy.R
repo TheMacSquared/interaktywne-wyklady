@@ -23,8 +23,6 @@ testthat::test_that("wykład 10: dane rycin z tabeli interwencji Bananpolu", {
   testthat::expect_equal(vapply(opts, function(o) o$id, ""), env$bananpol$interventions$id)
   testthat::expect_equal(vapply(opts, function(o) o$cost_index, 0), env$bananpol$interventions$cost_index)
   testthat::expect_equal(opts[[2]]$wrapped, "Ograniczenie\nźródła ciepła")
-  testthat::expect_setequal(names(env$i10_question_models),
-    c("conditional", "bayes", "binomial", "geometric", "negative", "threshold", "survival", "system"))
 })
 
 testthat::test_that("wykład 10: kontrakt okresu pracy w przeglądarce jak risk_mission_analysis() w R", {

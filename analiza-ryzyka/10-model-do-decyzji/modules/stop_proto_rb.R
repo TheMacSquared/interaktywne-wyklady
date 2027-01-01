@@ -6,10 +6,10 @@
 #   i10p_3_ui — „Co model liczy, a co pomija” (P3), scena JS „granica”
 #               (modules/proto_rb.js): klikalne elementy dojrzewalni (i10p3_items),
 #               ramka granicy modelu; rysunek z rs_*() (shared/lc_story.R).
-#   i10p_4_ui — Scena „Osiem pytań, osiem modeli” (P4), 2 kadry policzone w R:
-#               mapa kursu i drzewo Bananpolu z trzema wynikami; liczby z i10p_mission().
-# Wymaga: stop_proto_common.R (i10p_cfg, i10p_mission, i10p_frames_ui, i10p_scene_ui),
-# sceny.js (window.lcI10) i proto_rb.js (sceny „diagram” i „granica”).
+#   i10p_4_ui — „Dobór modelu do pytania” (P4), scena JS „wybor” (modules/proto_rb.js):
+#               osiem pytań Bananpolu (i10p4_items) i drzewo wyboru modelu (i10p4_tree).
+# Wymaga: stop_proto_common.R (i10p_cfg, i10p_scene_ui),
+# sceny.js (window.lcI10) i proto_rb.js (sceny „granica”, „diagram”, „wybor”).
 
 # ============================================================================
 # P2 — CZTERY OKRESY PRACY NA DIAGRAMIE ZDARZEŃ
@@ -209,74 +209,116 @@ i10p_3_ui <- i10p_scene_ui("P3", "scena", "Co model liczy, a co pomija", "granic
     i10p_out("count")))
 
 # ============================================================================
-# P4 — OSIEM PYTAŃ, OSIEM MODELI
+# P4 — DOBÓR MODELU DO PYTANIA
 # ============================================================================
 
-i10p4_m <- i10p_mission()
+# Ikona ze wzornika (motifs w shared/prototypy/*.js); tam każda stoi w jednym wierszu,
+# oprócz wentylatora składanego w JS, dlatego jego rysunek jest powtórzony tutaj.
+i10p4_fan <- '<rect x="6" y="3" width="50" height="50" rx="6" fill="var(--paper)"/><circle cx="31" cy="28" r="21"/><path transform="rotate(0 31 28)" fill="var(--sea)" d="M30 28C12 17 35 4 41 16Q44 21 30 28Z"/><path transform="rotate(120 31 28)" fill="var(--sea)" d="M30 28C12 17 35 4 41 16Q44 21 30 28Z"/><path transform="rotate(240 31 28)" fill="var(--sea)" d="M30 28C12 17 35 4 41 16Q44 21 30 28Z"/><circle cx="31" cy="28" r="5" fill="var(--sun)"/>'
+i10p4_icon <- local({
+  src <- unlist(lapply(c("risk.js", "risk-scenes.js", "art.js"), function(f)
+    readLines(file.path(.LC_SHARED_ROOT, "prototypy", f), encoding = "UTF-8", warn = FALSE)))
+  function(name) {
+    if (name == "fan") return(i10p4_fan)
+    hit <- regmatches(src, regexec(paste0("^  ", name, ": ?'(<.*>)',?$"), src))
+    hit <- Filter(length, hit)
+    stopifnot(length(hit) >= 1)
+    hit[[1]][[2]]
+  }
+})
 
-i10p4_tiles <- list(
-  list(wyklad = "wykład 02", q = "Warunek zmienia ocenę", model = "Warunkowe i całkowite"),
-  list(wyklad = "wykład 03", q = "Co oznacza alarm", model = "Bayes"),
-  list(wyklad = "wykład 04", q = "Ile zdarzeń w n próbach", model = "Dwumianowy"),
-  list(wyklad = "wykład 05", q = "Ile prób do pierwszego zdarzenia", model = "Geometryczny"),
-  list(wyklad = "wykład 05", q = "Ile prób do r zdarzeń", model = "Ujemny dwumianowy"),
-  list(wyklad = "wykład 06", q = "Jak często przekraczamy próg", model = "Rozkład ciągły i ogon"),
-  list(wyklad = "wykład 07", q = "Czy element dotrwa do czasu t", model = "Funkcje czasu życia"),
-  list(wyklad = "wykłady 08–09", q = "Czy system spełni funkcję", model = "Funkcja struktury i FTA")
+# Osiem pytań Bananpolu w kolejności pokazywania. need: założenie, bez którego model
+# nie działa; tree: wynik, który trafia do drzewa błędów w rozdziale 3.
+i10p4_items <- list(
+  list(id = "bayes", icon = "alarm", q = "Detektor dał alarm. Jaka jest szansa, że komora naprawdę się przegrzała?",
+    model = "Wzór Bayesa", lecture = "wykład 03", tree = "1 − czułość",
+    need = "Trzeba znać nie tylko czułość detektora, ale też P(I) i odsetek fałszywych alarmów."),
+  list(id = "survival", icon = "fan", q = "Czy wentylator dotrwa do końca okresu pracy, czyli do 1000 h?",
+    model = "Model czasu życia R(t)", lecture = "wykład 07", tree = "R(t) wentylatora",
+    need = "Trzeba wiedzieć, czy ryzyko awarii rośnie z wiekiem wentylatora."),
+  list(id = "binomial", icon = "valve", q = "Losujemy 50 zaworów. Jaka jest szansa, że co najmniej dwa są niesprawne?",
+    model = "Rozkład dwumianowy", lecture = "wykład 04",
+    need = "Liczba prób jest ustalona z góry, a p jest takie samo w każdej próbie."),
+  list(id = "threshold", icon = "curve", q = "Jak często temperatura łożyska przekracza 85 °C?",
+    model = "Rozkład normalny i jego ogon", lecture = "wykład 06",
+    need = "Kształt rozkładu musi pasować do danych także daleko od średniej."),
+  list(id = "negative", icon = "survey", q = "Ile palet trzeba skontrolować, żeby znaleźć trzy z wadliwym zabezpieczeniem?",
+    model = "Rozkład ujemny dwumianowy", lecture = "wykład 05",
+    need = "Z góry ustalona jest liczba wykryć, a nie liczba kontroli."),
+  list(id = "system", icon = "circuit", q = "Czy chłodzenie jako całość wytrzyma, gdy jeden z elementów się zepsuje?",
+    model = "Struktura układu i drzewo błędów", lecture = "wykłady 08 i 09", tree = "R układu",
+    need = "Trzeba sprawdzić, czy awarie nie mają wspólnej przyczyny."),
+  list(id = "geometric", icon = "lens", q = "Ile palet trzeba skontrolować, żeby trafić na pierwszą z wadliwym zabezpieczeniem?",
+    model = "Rozkład geometryczny", lecture = "wykład 05",
+    need = "Kontrole są niezależne, a p się nie zmienia."),
+  list(id = "conditional", icon = "temp", q = "O ile częstszy jest incydent na zmianie z przegrzanym łożyskiem?",
+    model = "Prawdopodobieństwo warunkowe", lecture = "wykład 02",
+    need = "Trzeba jasno powiedzieć, w jakiej grupie liczymy: wśród zmian z przegrzaniem, a nie wśród wszystkich.")
 )
-i10p4_selected <- c(2, 7, 8)
+i10p4_items <- lapply(i10p4_items, function(x) { x$icon <- i10p4_icon(x$icon); x })
 
-# Kafel 1–8: układ 4 × 2, kafel 180 × 120; wiersz 1 y = 10, wiersz 2 y = 190.
-i10p4_tile_xy <- function(k) c(x = 10 + ((k - 1) %% 4) * 200, y = 10 + ((k - 1) %/% 4) * 180)
+# Drzewo wyboru: gałąź prowadzi do modelu (id) albo do drugiego pytania (ask + to).
+# y: środek gałęzi na rysunku; hint: podpowiedź po wejściu w gałąź.
+i10p4_tree <- list(
+  list(label = "O wpływ informacji", ask = c("Co jest", "informacją?"), y = 55,
+    hint = "Pytanie zaczyna się od informacji: coś już wiemy.", to = list(
+      list(label = "znany warunek", id = "conditional", y = 30),
+      list(label = "sygnał, np. alarm", id = "bayes", y = 80))),
+  list(label = "O liczbę", ask = c("Do kiedy", "liczymy?"), y = 180,
+    hint = "Pytamy, ile będzie zdarzeń albo prób.", to = list(
+      list(label = "do ustalonej liczby prób", id = "binomial", y = 130),
+      list(label = "do pierwszego wykrycia", id = "geometric", y = 180),
+      list(label = "do r-tego wykrycia", id = "negative", y = 230))),
+  list(label = "O wynik pomiaru", id = "threshold", y = 280),
+  list(label = "O przetrwanie", ask = c("Ile", "elementów?"), y = 355,
+    hint = "Pytamy, czy coś wytrzyma do końca.", to = list(
+      list(label = "jeden", id = "survival", y = 330),
+      list(label = "cały układ", id = "system", y = 380)))
+)
+# Kontrola: do każdego modelu prowadzi dokładnie jedna droga.
+stopifnot(identical(
+  sort(unlist(lapply(i10p4_tree, function(b) if (is.null(b$to)) b$id else vapply(b$to, `[[`, "", "id")))),
+  sort(vapply(i10p4_items, `[[`, "", "id"))))
 
-i10p4_tile <- function(k, state) {
-  t <- i10p4_tiles[[k]]; xy <- i10p4_tile_xy(k); x <- xy[["x"]]; y <- xy[["y"]]
-  cls <- if (state == "hit") "i10p-box-ok" else "i10p-paper"
-  opening <- if (state == "dim") '<g opacity=".45">' else ""
-  paste0(opening,
-    sprintf('<rect class="%s" x="%g" y="%g" width="180" height="120" rx="6"/>', cls, x, y),
-    sprintf('<text class="i10p-mono i10p-subtle" x="%g" y="%g" font-size="12">%s</text>', x + 10, y + 20, t$wyklad),
-    paste(sprintf('<text x="%g" y="%g" font-size="13" text-anchor="middle">%s</text>', x + 90, y + 44 + 16 * (seq_along(strwrap(t$q, 24)) - 1), strwrap(t$q, 24)), collapse = ""),
-    paste(sprintf('<text x="%g" y="%g" font-size="14" font-weight="700" text-anchor="middle">%s</text>', x + 90, y + 92 + 16 * (seq_along(strwrap(t$model, 18)) - 1), strwrap(t$model, 18)), collapse = ""),
-    if (state == "dim") "</g>" else "")
-}
+i10p4_css <- tags$style(HTML("
+  .i10p4-dots { display: flex; padding: 4px; gap: .4em; flex-wrap: wrap; margin-bottom: .7em; }
+  .i10p4-dots button { width: 2.1em; height: 2.1em; padding: 0; border-radius: 50%; font: inherit; font-size: .9em; cursor: pointer;
+    color: var(--upwr-ink); background: var(--upwr-surface); border: 1px solid var(--upwr-ink-subtle); }
+  .i10p4-dots .is-done { background: var(--upwr-sage); border-color: var(--upwr-sage); color: var(--upwr-surface); }
+  .i10p4-dots [aria-current='true'] { box-shadow: 0 0 0 2px var(--upwr-surface), 0 0 0 4px var(--upwr-ink); }
+  .i10p4-dots button:focus-visible { outline: 3px solid var(--upwr-accent); outline-offset: 4px; }
+  .i10p4-card { --ink: #142842; --sea: #609aa9; --sun: #ffce88; --paper: #fffdf3; display: flex; gap: 1.1em; align-items: center;
+    background: #f8e6bf; color: #142842; border-radius: 8px; padding: .7em 1.2em; min-height: 6em; }
+  .i10p4-card svg { width: 4.6em; height: 4.4em; flex: none; }
+  .i10p4-card p { margin: 0; font-size: 1.25em; font-weight: 600; line-height: 1.3; color: inherit; }
+  .i10p4-scroll { overflow-x: auto; margin: .5em 0 0; }
+  .i10p4-map text { font-size: 14px; }
+  .i10p4-map .edge { fill: none; stroke: var(--upwr-rule); stroke-width: 2.5; }
+  .i10p4-map .edge.is-on { stroke: var(--upwr-sage); stroke-width: 5; }
+  .i10p4-map .node rect { fill: var(--upwr-surface); stroke: var(--upwr-ink-subtle); stroke-width: 1.4; }
+  .i10p4-map .node text { font-weight: 600; }
+  .i10p4-map .ask.is-on rect { fill: var(--upwr-ink); }
+  .i10p4-map .leaf.is-on rect { fill: var(--upwr-sage); stroke: var(--upwr-sage); }
+  .i10p4-map .node.is-on text { fill: var(--upwr-surface) !important; }
+  .i10p4-map .leaf.is-tree rect { fill: #ffe3b0; stroke: #8a5a10; stroke-width: 2.5; }
+  .i10p4-map .leaf.is-tree text { fill: #142842 !important; }
+  .i10p4-map .lab rect { fill: var(--upwr-surface); stroke: none; }
+  .i10p4-map .lab.is-act { cursor: pointer; }
+  .i10p4-map .lab.is-act rect { stroke: var(--upwr-ink); stroke-width: 1.6; }
+  .i10p4-map .lab.is-act:hover rect { fill: var(--upwr-surface-sunken); }
+  .i10p4-map .lab:focus { outline: none; }
+  .i10p4-map .lab:focus-visible rect { stroke: var(--upwr-accent); stroke-width: 4; }
+  .i10p4-map .lab.is-on rect { fill: color-mix(in srgb, var(--upwr-sage) 22%, var(--upwr-surface)); stroke: var(--upwr-sage); stroke-width: 1.6; }
+  .i10p4-map .lab.is-bad rect { fill: color-mix(in srgb, var(--upwr-accent) 16%, var(--upwr-surface)); stroke: var(--upwr-accent); stroke-width: 2.5; }
+  .i10p4-map .is-far { opacity: .45; }
+  .i10p4-say { min-height: 4.8em; margin: .4em 0; }
+  .i10p4-say p { margin: 0 0 .35em; }
+  @media (max-width: 700px) { .i10p4-scroll .i10p4-map { width: 760px; } .i10p4-card p { font-size: 1.08em; } .i10p4-card svg { width: 3.2em; } }
+"))
 
-# Kadr 1: wszystkie kafle zwykłe.
-i10p4_svg_1 <- function() {
-  tiles <- vapply(seq_along(i10p4_tiles), i10p4_tile, character(1), state = "plain")
-  i10p_svg(800, 320, "Osiem kafli: osiem pytań kursu i osiem modeli.", paste(tiles, collapse = ""))
-}
-
-# Kadr 2: kafle 2, 7, 8 wyróżnione; linie do drzewa z trzema wynikami.
-i10p4_svg_2 <- function() {
-  sel <- i10p4_selected
-  tiles <- vapply(seq_along(i10p4_tiles), function(k)
-    i10p4_tile(k, if (k %in% sel) "hit" else "dim"), character(1))
-  vals <- c(miss = i10p_num(i10p4_m$miss, 3), fan = i10p_p(i10p4_m$fan_r),
-            sys = i10p_p(i10p4_m$system_r), top = i10p_p(i10p4_m$top))
-  links <- paste0(
-    # kafel 2 (wiersz 1): w dół przez szczelinę między wierszami, potem w szczelinę kolumny 2/3
-    '<path class="i10p-link" d="M300,130 V160 H400 V350"/>',
-    '<path class="i10p-link" d="M500,310 V350"/>',
-    '<path class="i10p-link" d="M700,310 V350"/>',
-    sprintf('<text class="i10p-mono i10p-subtle" x="392" y="176" font-size="12" text-anchor="end">1 − czułość = %s</text>', vals[["miss"]]),
-    sprintf('<text class="i10p-mono i10p-subtle" x="492" y="334" font-size="12" text-anchor="end">R(t) = %s</text>', vals[["fan"]]),
-    sprintf('<text class="i10p-mono i10p-subtle" x="692" y="334" font-size="12" text-anchor="end">R<tspan baseline-shift="sub" font-size="75%%">sys</tspan> = %s</text>', vals[["sys"]]))
-  box <- paste0(
-    sprintf('<rect class="i10p-box-hit" x="10" y="350" width="780" height="70" rx="8"/>'),
-    '<text x="400" y="378" font-size="15" font-weight="700" text-anchor="middle">Drzewo ochrony termicznej Bananpolu</text>',
-    sprintf('<text class="i10p-mono" x="400" y="406" font-size="14" text-anchor="middle">P(TOP) = %s</text>', vals[["top"]]))
-  i10p_svg(800, 430, "Trzy wyniki trafiają do drzewa ochrony termicznej: przeoczenia detektora, czas życia wentylatora i struktura układu.",
-    paste(tiles, collapse = ""), links, box)
-}
-
-i10p_4_ui <- i10p_frames_ui("P4", "domknięcie (mapa kursu)", "Mapa kursu: osiem pytań, osiem modeli",
-  list(
-    list(name = "Osiem pytań",
-      text = "Każde pytanie kursu ma swój model. Wybór zaczyna się od pytania, nie od danych.",
-      read = NULL),
-    list(name = "Trzy do drzewa",
-      text = "Do drzewa trafiają wyniki trzech modeli: przeoczenia detektora, czas życia wentylatora i struktura układu.",
-      read = NULL)
-  ),
-  function(i) if (i == 1) i10p4_svg_1() else i10p4_svg_2())
+i10p_4_ui <- i10p_scene_ui("P4", "przykłady", "Dobór modelu do pytania", "wybor", proto = FALSE,
+  list(items = i10p4_items, tree = i10p4_tree),
+  i10p4_css, i10p_out("dots"), i10p_out("card"),
+  i10p_out("map", class = "i10p4-scroll"),
+  tags$div(`aria-live` = "polite", class = "i10p4-say", i10p_out("say")),
+  tags$div(class = "i10p-nav", i10p_prev_next()))

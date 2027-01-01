@@ -153,16 +153,12 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         text = "Prześledź drogę od rejestru do decyzji. Losowość wyników przy znanym p różni się od niewiedzy o p, a obie różnią się od niepewności, czy wybrano właściwą logikę barier.",
         body = list(
           c(
-            "Dobór modelu zaczyna się od pytania, a nie od danych. To samo zdanie z raportu — na przykład „w stu kontrolach zaworów nie było wady” — prowadzi do różnych modeli zależnie od tego, czy pytamy o liczbę wad w następnej partii, o czas do pierwszej wady, czy o to, jak duże może być nieznane p. Mapa poniżej zestawia pytania, które padały w kursie, z modelami, które na nie odpowiadają.",
+            "Dobór modelu zaczyna się od pytania, a nie od danych. To samo zdanie z raportu — na przykład „w stu kontrolach zaworów nie było wady” — prowadzi do różnych modeli zależnie od tego, czy pytamy o liczbę wad w następnej partii, o czas do pierwszej wady, czy o to, jak duże może być nieznane p. Poniżej osiem pytań z kursu prowadzi do ośmiu modeli.",
             "Trzy rodzaje niepewności z akapitu wyżej odpowiadają trzem różnym narzędziom. Losowość przy znanym p opisuje rozkład, na przykład dwumianowy. Niewiedzę o p opisuje granica ufności, na przykład przy zerze zdarzeń. Niepewność co do logiki barier nie ma wzoru — ujawniają ją dopiero scenariusze i recenzja drzewa."
           ),
-          risk_try("wybieraj kolejno pytania z listy i przy każdym przypomnij sobie wykład, w którym ten model się pojawił, oraz jedno założenie, bez którego przestaje działać."),
-          figure_panel(label = "Nawigacja", title = "Wybierz pytanie", selectInput("i10_question", "Pytanie", selectize = FALSE, c("Warunek zmienia ocenę" = "conditional", "Co oznacza alarm" = "bayes", "Ile zdarzeń w n próbach" = "binomial", "Ile prób do pierwszego zdarzenia" = "geometric", "Ile prób do r zdarzeń" = "negative", "Jak często przekraczamy próg" = "threshold", "Czy element dotrwa do czasu t" = "survival", "Czy system spełni funkcję" = "system")),
-            lc_variants("i10_question", lapply(i10_question_models, function(m) lc_caption(m, tone = "info"))),
-            full_width = TRUE),
-          # PROTOTYP P4: mapa kursu — pytanie, model, wykład
+          risk_try("przeprowadź każde z ośmiu pytań od „O co pytamy?” do modelu. Zanim zobaczysz odpowiedź, przypomnij sobie założenie, bez którego ten model nie działa."),
           i10p_get("i10p_4_ui"),
-          "Mapa podaje tylko nazwę modelu, bo reszta należy do analityka. Warunek zmieniający ocenę to wykład 02, alarm — 03, liczba zdarzeń w n próbach — 04, próby do pierwszego lub r-tego zdarzenia — 05, przekroczenie progu — 06, dotrwanie do czasu t — 07, a funkcja systemu — 08 i 09. W studium Bananpolu do końcowego drzewa trafią wyniki tylko trzech z nich: Bayesa w postaci 1 - czułość, czasu życia i struktury systemu.",
+          "Żeby dojść do modelu, wystarczyły najwyżej dwa pytania: czego dotyczy pytanie, a potem jeden szczegół. Nazwa modelu to jednak dopiero początek, bo założenia musi sprawdzić analityk. W studium Bananpolu do końcowego drzewa trafią wyniki trzech modeli: 1 - czułość z karty detekcji, czas życia wentylatora i niezawodność układu.",
           risk_example("10.1", "Pytania zarządu a modele",
             problem = list(
               "Przypisz model i wykład źródłowy do każdego pytania zarządu.",

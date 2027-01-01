@@ -20,7 +20,7 @@ w którym miałby zostać. Tam, gdzie są warianty, nad panelem jest notka
 | 1 | P1 „Cztery liczby na biurku” | scena | ra | miejsce: przed głosowaniem (B) czy po nim (A); stoi w obu |
 | 1 | P2 „Cztery okresy pracy na diagramie zdarzeń” | przykłady | rb | przyjęty 2027-01-01 (zastąpił oś czasu i dawny przykład 10.1; przykłady przenumerowane) |
 | 1 | P3 „Co model liczy, a co pomija” | scena | rb | przyjęta 2027-01-01; zastąpiła „Awaria to nie niedostępność” |
-| 1 | P4 „Osiem pytań, osiem modeli” | domknięcie (mapa kursu) | rb | zastępuje listę „Wybierz pytanie” albo stoi obok |
+| 1 | P4 „Dobór modelu do pytania” | przykłady | rb | przyjęta 2027-01-01 (wariant C); zastąpiła listę „Wybierz pytanie” i kafle „Osiem pytań, osiem modeli” |
 | 2 | P5A „10 000 okresów pracy, dwa pytania” | pojęcie (kadry) | rc | P5A, P5B albo oba (różne miejsca) |
 | 2 | P5B „Co zmienia FPR, a co czułość” | piaskownica | rc | zastępuje panel „Karta 1”? (jej suwaki zasilają dziś dalsze rozdziały) |
 | 2 | P6A „Zero wad w n kontrolach” | piaskownica | rg | P6A, P6B albo żaden (karta 2 nie zasila drzewa) |

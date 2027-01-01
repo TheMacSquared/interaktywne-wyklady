@@ -11,13 +11,6 @@ i10_config <- list(
   })
 )
 
-# Nazwy modeli dla pytań z mapy kursu (panel „Wybierz pytanie”).
-i10_question_models <- c(
-  conditional = "Warunkowe i całkowite", bayes = "Bayes", binomial = "Dwumianowy",
-  geometric = "Geometryczny", negative = "Ujemny dwumianowy", threshold = "Rozkład ciągły i ogon",
-  survival = "Funkcje czasu życia", system = "Funkcja struktury i FTA"
-)
-
 # Rycina bez wykresu (same odczyty albo tekst): kontener lcSF z atrybutem data-lc-nochart.
 i10_reads_figure <- function(fig, ..., config = NULL) {
   tags$div(class = "lc-sf", `data-fig` = fig, `data-lc-nochart` = NA,
