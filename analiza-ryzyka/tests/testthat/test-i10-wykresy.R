@@ -87,7 +87,7 @@ testthat::test_that("wykład 10: kontrakt okresu pracy w przeglądarce jak risk_
     }, "")
   }
   testthat::expect_equal(res$text$winners, do.call(rbind, winners))
-  # Przykład 10.10 (b): Weibull, budżet 3, u = 0.5 — w scenariuszu ostrożnym wygrywa dodatkowy wentylator.
+  # Przykład 10.9 (b): Weibull, budżet 3, u = 0.5 — w scenariuszu ostrożnym wygrywa dodatkowy wentylator.
   testthat::expect_equal(res$text$winners[21, ], c("Ograniczenie źródła ciepła", "Ograniczenie źródła ciepła", "Dodatkowy wentylator"))
   # Notatka: lepszy czujnik w najgorszym scenariuszu przekracza limit 0.002.
   testthat::expect_equal(env$risk_format_probability(res$text$worst), "0.00230 (0.230%)")

@@ -114,7 +114,7 @@
   };
 
   // Oba modele na stałych osiach (0–3000 h, 0–1): wybrany linią ciągłą, drugi
-  // przerywaną, żeby było widać przecięcie krzywych z przykładu 10.4.
+  // przerywaną, żeby było widać przecięcie krzywych z przykładu 10.3.
   figures.i10m_life = {
     draw: function (v, P) {
       var s = settings(), other = s.model === "exp" ? "weibull" : "exp";

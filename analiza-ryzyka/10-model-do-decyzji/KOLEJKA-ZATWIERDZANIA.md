@@ -65,7 +65,7 @@ JS nie ma liczb modelu. Po unifikacji wystarczy zmienić `i10p_cfg` (w tym
   tej funkcji trzeba przekazać jej parametry z `i10p_cfg`;
 - przeczytać zdania kadrów pisane w R (P1, P2, P9, P11B, P12, P17, P18A,
   P18B): liczby wstawia `sprintf`, ale słowa („trzy okresy pracy”, „1000 h”
-  w podpisach przykładu 10.1: zatrzymania po 0.4 i 0.2 okresu pracy) są pisane ręcznie;
+  w podpisach P2: zatrzymania po 0.4 i 0.2 okresu pracy) są pisane ręcznie;
 - zakresy suwaków P6A/P6B (n), P16 (limit 0.0005–0.003) są
   ustawione w R obok obiektów; oś P13A to `top_axis / 2`, oś P15 `0.75 · top_axis`;
 - test `tests/js/i10_sceny.test.js` ma liczby kontrolne obecnego modelu.

@@ -178,7 +178,7 @@ i10p_10_ui <- i10p_scene_ui("P10", "piaskownica", "Wspólny czas pracy", "uklad"
 
 i10p11_n <- 10000
 
-# Lejek: liczby okresów pracy na każdym poziomie (ten sam rachunek co w przykładzie 10.7).
+# Lejek: liczby okresów pracy na każdym poziomie (ten sam rachunek co w przykładzie 10.6).
 i10re_11 <- local({
   m <- i10p_mission()
   dem <- i10p11_n * i10p_cfg$init
