@@ -103,7 +103,7 @@ c7pk_frac_plot <- function(m = 1, ghost = FALSE, tmax = c7p27_H) {
     if (ghost) sprintf('<path class="c7pk-ghost" d="M%s"/>', pts(1)) else "",
     sprintf('<line class="c7p-mean" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>', xs(0), xs(tmax), c7pk_yf(A), c7pk_yf(A)),
     # Napis pod linią A przy lewym końcu osi: tam krzywa udziału jest jeszcze przy 1.
-    sprintf('<text class="c7p-mono c7pk-halo" x="%.1f" y="%.1f" font-size="13">A = %s</text>',
+    sprintf('<text class="c7p-mono c7pk-halo" x="%.1f" y="%.1f" font-size="13">gotowość = %s</text>',
       xs(0) + 8, c7pk_yf(A) + 17, c7p_num(A, 3)),
     sprintf('<path class="c7pk-line" d="M%s"/>', pts(m)))
 }
@@ -116,7 +116,7 @@ c7pk_r_plot <- function() {
     c7pk_yaxis(c(0, 0.5, 1), c("0", "0.5", "1"), c7pk_yr, "prawdopodobieństwo"),
     c7p_axis(xr, c7pk_base + 4, seq(0, 4000, 1000), "wymagany czas pracy t (h)"),
     sprintf('<line class="c7p-mean" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>', xr(0), xr(4500), c7pk_yr(A), c7pk_yr(A)),
-    sprintf('<text class="c7p-mono c7pk-halo" x="%.1f" y="%.1f" font-size="13" text-anchor="end">gotowość A = %s (nie zależy od t)</text>',
+    sprintf('<text class="c7p-mono c7pk-halo" x="%.1f" y="%.1f" font-size="13" text-anchor="end">gotowość = %s (nie zależy od t)</text>',
       xr(4500), c7pk_yr(A) + 17, c7p_num(A, 3)),
     sprintf('<path class="c7p-life c7p-life-a" style="stroke-width:2.6" d="%s"/>',
       c7p_path(function(t) c7p_R(t, 1, c7p_mttf), xr, c7pk_yr, 0, 4500, n = 160)),
@@ -150,11 +150,11 @@ c7p27_frames <- local({
       text = sprintf("Wentylator pracuje, psuje się, jest naprawiany i pracuje dalej. Pierwsza awaria przyszła po %d h; potem cykl się powtarza. Wykres pod paskiem to udział czasu, w którym wentylator działał od uruchomienia.", round(c7p27_first)),
       read = sprintf("po 6000 h działał przez %s czasu", c7p_num(c7p27_frac(6000), 3))),
     list(name = "Długi horyzont",
-      text = sprintf("Po %d cyklach udział czasu działania ustala się blisko A = MTTF/(MTTF + MTTR) = 1500/1524. To gotowość: ile czasu funkcja jest dostępna, gdy naprawy są dozwolone.", nrow(c7p27_cycles)),
-      read = sprintf("po 30 000 h: %s; A = %s", c7p_num(c7p27_frac(c7p27_H), 4), c7p_num(A, 4))),
+      text = sprintf("Po %d cyklach udział czasu działania ustala się blisko MTTF/(MTTF + MTTR) = 1500/1524. To gotowość: ile czasu funkcja jest dostępna, gdy naprawy są dozwolone.", nrow(c7p27_cycles)),
+      read = sprintf("po 30 000 h: %s; gotowość = %s", c7p_num(c7p27_frac(c7p27_H), 4), c7p_num(A, 4))),
     list(name = "Inna liczba: R(t)",
       text = "Niezawodność pyta o coś innego: czy wentylator przepracuje cały wymagany czas bez żadnej awarii. Liczy się tylko pierwszy odcinek pracy; naprawy niczego tu nie ratują.",
-      read = sprintf("R(1000) = %s, choć A = %s", c7p_num(c7p_R(1000, 1, c7p_mttf), 3), c7p_num(A, 3))),
+      read = sprintf("R(1000) = %s, choć gotowość = %s", c7p_num(c7p_R(1000, 1, c7p_mttf), 3), c7p_num(A, 3))),
     list(name = "Szybszy serwis",
       text = "Serwis skraca naprawy o połowę. Gotowość rośnie, bo przestoje są krótsze. R(t) się nie zmienia: wentylator psuje się tak samo często.",
       read = sprintf("A: %s → %s; R(1000) zostaje %s", c7p_num(A, 3), c7p_num(A2, 3), c7p_num(c7p_R(1000, 1, c7p_mttf), 3)))

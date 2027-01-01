@@ -4,13 +4,13 @@
 # Drzewa (podświetlone obie drogi do alarmu) rysuje alarm_tree_svg z block.R,
 # dlatego panel składa block.R po zdefiniowaniu drzewa.
 # Trzy realizacje wzoru (3.3) P(alarm) = P(alarm | A) P(A) + P(alarm | Aᶜ) P(Aᶜ):
-# hala A z obecnym czujnikiem, hala B ze starszym sprzętem i hala A
+# hala 1 z obecnym czujnikiem, hala 2 ze starszym sprzętem i hala 1
 # z innym czujnikiem. Każda sytuacja to drzewo na 10 000 zmian z podświetlonymi
 # drogami do alarmu i wzór rozpisany w trzech linijkach; składniki w kolorach
 # swoich dróg (prawdziwe alarmy — akcent, fałszywe — złoto).
 # Przełączanie działa w przeglądarce (modules/calkowite.js); bez serwera.
 # Liczby: czujnik 0.95/0.05 z rozdziału „Czułość i swoistość”, inny czujnik
-# 0.80/0.01 (detektor B z galerii „Trzy detektory w tej samej hali”).
+# 0.80/0.01 (detektor 2 z galerii „Trzy detektory w tej samej hali”).
 
 a3_total_population <- 10000
 
@@ -29,15 +29,15 @@ a3_total_fmt_int <- function(x) {
 }
 
 a3_total_raw <- list(
-  list(key = "a", short = "Hala A", name = "Hala A, czujnik obecny",
+  list(key = "a", short = "Hala 1", name = "Hala 1, czujnik obecny",
     prevalence = 0.01, sensitivity = 0.95, fpr = 0.05,
     text = "Awaria zdarza się na 1% zmian; czujnik łapie 95% awarii i alarmuje fałszywie na 5% zmian bez awarii."),
-  list(key = "b", short = "Hala B", name = "Hala B ze starszym sprzętem",
+  list(key = "b", short = "Hala 2", name = "Hala 2 ze starszym sprzętem",
     prevalence = 0.05, sensitivity = 0.95, fpr = 0.05,
     text = "Ten sam czujnik, ale awarie zdarzają się pięć razy częściej: na 5% zmian."),
-  list(key = "c", short = "Inny czujnik", name = "Hala A, inny czujnik",
+  list(key = "c", short = "Inny czujnik", name = "Hala 1, inny czujnik",
     prevalence = 0.01, sensitivity = 0.80, fpr = 0.01,
-    text = "Hala A z innym detektorem: łapie tylko 80% awarii, ale alarmuje fałszywie na 1% zmian bez awarii.")
+    text = "Hala 1 z innym detektorem: łapie tylko 80% awarii, ale alarmuje fałszywie na 1% zmian bez awarii.")
 )
 
 a3_total_cases <- lapply(a3_total_raw, function(s) {

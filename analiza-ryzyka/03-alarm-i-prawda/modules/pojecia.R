@@ -36,9 +36,9 @@ alarm_terms <- list(
     tex = "\\mathrm{LR}_{+}=\\frac{\\text{czułość}}{\\text{FPR}}"),
   lc_term("condindep", "Warunkowa niezależność detektorów", at = "def-3.7",
     def = "Przy ustalonym stanie hali drugi detektor nie wie, co pokazał pierwszy. Wtedy ilorazy wiarygodności się mnożą, a posterior po pierwszej informacji jest a priori dla drugiej."),
-  lc_term("threshold", "Próg reakcji", at = "def-3.8", symbol = "q^{*}",
-    def = "Posterior, przy którym oczekiwane koszty reakcji i jej braku są równe. Zależy od kosztów, a nie od detektora: reaguj, gdy \\(q>q^{*}\\).",
-    tex = "q^{*}=\\frac{c}{L}")
+  lc_term("threshold", "Próg reakcji", at = "def-3.8", symbol = "p^{*}",
+    def = "Posterior, przy którym oczekiwane koszty reakcji i jej braku są równe. Zależy od kosztów, a nie od detektora: reaguj, gdy \\(P(A\\mid \\text{alarm})>p^{*}\\).",
+    tex = "p^{*}=\\frac{c}{L}")
 )
 
 alarm_formula_names <- c(

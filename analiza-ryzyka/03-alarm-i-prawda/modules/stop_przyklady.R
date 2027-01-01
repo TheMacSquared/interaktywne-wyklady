@@ -36,7 +36,7 @@ a3_examples <- lapply(a3_examples_raw, function(e) {
     cmp = if (react) ">" else "<",
     react = react,
     verdict = if (react) "reagować" else "nie reagować — najpierw zweryfikować",
-    read = sprintf("Oczekiwana strata bez reakcji: q · L ≈ %s %s c = %s",
+    read = sprintf("Oczekiwana strata bez reakcji: P(A | alarm) · L ≈ %s %s c = %s",
       a3_examples_fmt_zl(loss), if (react) ">" else "<", a3_examples_fmt_zl(e$c))
   )
 })
@@ -95,7 +95,7 @@ a3_stop_examples_css <- "
 
 a3_stop_examples_ui <- figure_panel(
   label = "Przykład",
-  title = "Próg reakcji q* = c/L w trzech firmach",
+  title = "Próg reakcji p* = c/L w trzech firmach",
   full_width = TRUE,
   tags$style(HTML(a3_stop_examples_css)),
   tags$div(class = "lc-ex", `data-mode` = "one",
@@ -122,7 +122,7 @@ a3_stop_examples_ui <- figure_panel(
       tags$div(class = "lc-ex-tiles",
         tags$div(class = "lc-ex-tile",
           tags$div(class = "lc-ex-tile-label", "posterior po alarmie"),
-          tags$div(class = "lc-ex-tile-sym lc-ex-is-q", "q = P(A | alarm)"),
+          tags$div(class = "lc-ex-tile-sym lc-ex-is-q", "P(A | alarm)"),
           tags$div(class = "lc-ex-tile-num lc-ex-is-q", `data-ex-out` = "q")),
         tags$div(class = "lc-ex-tile",
           tags$div(class = "lc-ex-tile-label", "koszt reakcji"),
@@ -135,7 +135,7 @@ a3_stop_examples_ui <- figure_panel(
       ),
       tags$div(class = "lc-ex-formula", `data-ex-out` = "formula")
     ),
-    tags$div(class = "lc-ex-stage", role = "img", `aria-label` = "Posterior q i próg q* na osi od 0 do 0.5"),
+    tags$div(class = "lc-ex-stage", role = "img", `aria-label` = "Posterior i próg p* na osi od 0 do 0.5"),
     tags$div(class = "lc-ex-one",
       tags$div(class = "lc-ex-status", `aria-live` = "polite",
         tags$span(class = "lc-ex-cmp", `data-ex-out` = "cmp"),
@@ -148,5 +148,5 @@ a3_stop_examples_ui <- figure_panel(
       tags$button(type = "button", class = "lc-action is-solid", `data-ex` = "next", tags$span("Dalej"), lc_icon("next"))
     )
   ),
-  lc_caption("Ta sama reguła daje różne decyzje, bo próg q* zależy od kosztów, a nie od detektora.")
+  lc_caption("Ta sama reguła daje różne decyzje, bo próg p* zależy od kosztów, a nie od detektora.")
 )

@@ -1,8 +1,8 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — P2A, P5A, P21, P22 ---------------
 #
 #   s8p_2a_ui — Galeria „Sto okresów pracy, trzy logiki” (P2A): najpierw dziennik stu
-#               okresów pracy w kolejności zdarzeń (kratki dwukolorowe: 1 nad przekątną,
-#               2 pod nią), potem kratki 81 / 9 / 9 / 1 z przełącznikiem logiki;
+#               okresów pracy w kolejności zdarzeń (kratki dwukolorowe: E₁ nad przekątną,
+#               E₂ pod nią), potem kratki 81 / 9 / 9 / 1 z przełącznikiem logiki;
 #               19, 10 i 1 nieudany okres pracy (przykład 8.1).
 #   s8p_5a_ui — Piaskownica „Zepsuj blok, szukaj drogi” (P5A): klikalny schemat,
 #               trzy architektury pod przełącznikiem.
@@ -16,17 +16,17 @@
 # ============================================================================
 
 s8p2_r <- 0.9
-# Sto okresów pracy według stanu dwóch elementów: oba działają, tylko 1, tylko 2, żaden.
+# Sto okresów pracy według stanu dwóch elementów: oba działają, tylko E₁, tylko E₂, żaden.
 s8p2_n <- round(100 * c(both = s8p2_r^2, e1 = s8p2_r * (1 - s8p2_r), e2 = (1 - s8p2_r) * s8p2_r, none = (1 - s8p2_r)^2))
 s8p2_logic <- list(
   series = list(stages = list(1, 2), fail = c("e1", "e2", "none"), text = "System wymaga obu elementów. Nieudany jest każdy okres pracy, w którym zawiódł choć jeden."),
-  single = list(stages = list(1), fail = c("e2", "none"), text = "System wymaga tylko 1. Nieudane są okresy pracy, w których 1 stał, bez względu na 2."),
+  single = list(stages = list(1), fail = c("e2", "none"), text = "System wymaga tylko E₁. Nieudane są okresy pracy, w których E₁ stał, bez względu na E₂."),
   parallel = list(stages = list(c(1, 2)), fail = "none", text = "Wystarczy którykolwiek element. Nieudany jest tylko okres pracy, w którym stały oba.")
 )
 s8p2_failed <- function(key) sum(s8p2_n[s8p2_logic[[key]]$fail])
 
-# Stan pary (1, 2) w każdej grupie i kratka dwukolorowa: trójkąt nad przekątną to 1,
-# pod przekątną 2; zielony działał, czerwony stał.
+# Stan pary (E₁, E₂) w każdej grupie i kratka dwukolorowa: trójkąt nad przekątną to E₁,
+# pod przekątną E₂; zielony działał, czerwony stał.
 s8p2_state <- list(both = c(TRUE, TRUE), e1 = c(TRUE, FALSE), e2 = c(FALSE, TRUE), none = c(FALSE, FALSE))
 s8p2_pair <- function(x, y, size, group) {
   cls <- ifelse(s8p2_state[[group]], "s8p-cell-ok", "s8p-cell-bad")
@@ -45,14 +45,14 @@ s8p2_log_svg <- function() {
   size <- 31; gap <- 6; ncol <- 20; i <- seq_along(s8p2_log) - 1
   cells <- paste(vapply(seq_along(s8p2_log), function(k) s8p2_pair(
     33 + (i[k] %% ncol) * (size + gap), 28 + (i[k] %/% ncol) * (size + gap), size, s8p2_log[[k]]), character(1)), collapse = "")
-  labs <- c(both = "oba działały", e1 = "stał 2", e2 = "stał 1", none = "stały oba")
+  labs <- c(both = "oba działały", e1 = "stał E₂", e2 = "stał E₁", none = "stały oba")
   legend <- paste(vapply(seq_along(labs), function(k) { g <- names(labs)[k]; x <- 33 + (k - 1) * 190; paste0(
     s8p2_pair(x, 234, 26, g),
     s8p_text(x + 62, 253, s8p2_n[[g]], 18, "s8p-mono", "end", 700),
     s8p_text(x + 72, 253, labs[[g]], 16)) }, character(1)), collapse = "")
   s8p_svg(800, 278, "Dziennik stu okresów pracy w kolejności zdarzeń: w 81 działały oba elementy, w 9 stał element 2, w 9 stał element 1, w jednym stały oba.",
     s8p_text(33, 16, "sto okresów pracy po kolei, wiersz po wierszu", 13, "s8p-subtle"),
-    s8p_text(767, 16, "kratka: 1 nad przekątną, 2 pod nią", 13, "s8p-subtle", "end"),
+    s8p_text(767, 16, "kratka: E₁ nad przekątną, E₂ pod nią", 13, "s8p-subtle", "end"),
     cells, legend)
 }
 
@@ -61,7 +61,7 @@ s8p2_svg <- function(key) {
   cls <- function(g) if (g %in% lg$fail) "s8p-cell-bad" else "s8p-cell-ok"
   cols <- c(both = 9, e1 = 1, e2 = 1, none = 1)
   xs <- c(both = 30, e1 = 256, e2 = 326, none = 396)
-  heads <- c(both = "oba działały", e1 = "stał 2", e2 = "stał 1", none = "stały oba")
+  heads <- c(both = "oba działały", e1 = "stał E₂", e2 = "stał E₁", none = "stały oba")
   groups <- paste(vapply(names(s8p2_n), function(g) paste0(
     s8p2_pair(xs[[g]] + cols[[g]] * 10 - 9, -16, 14, g),
     s8p_text(xs[[g]] + cols[[g]] * 10 - 2, 28, heads[[g]], 13, "s8p-subtle", "middle"),
@@ -72,7 +72,7 @@ s8p2_svg <- function(key) {
   s8p_svg(800, 278, sprintf("Sto okresów pracy w czterech grupach: 81, 9, 9 i 1. W tej logice nieudanych jest %d.", s8p2_failed(key)),
     '<g transform="translate(0,22)">',
     groups,
-    s8p_rbd(lg$stages, c("1", "2"), x = 480, y = 80, scale = .85, lamp = NULL),
+    s8p_rbd(lg$stages, c("E₁", "E₂"), x = 480, y = 80, scale = .85, lamp = NULL),
     s8p_text(480, 190, s8p2_failed(key), 54, "s8p-mono s8p-bad", weight = 700),
     s8p_text(480 + if (s8p2_failed(key) > 9) 76 else 44, 190, "na 100 nieudanych okresów pracy", 15, "s8p-subtle"),
     '</g>')
@@ -81,12 +81,12 @@ s8p2_views <- lapply(names(s8p2_logic), function(key) list(svg = s8p2_svg(key), 
   read = sprintf("R = %s", s8p_fix(1 - s8p2_failed(key) / 100, 2))))
 names(s8p2_views) <- names(s8p2_logic)
 s8p2_views <- c(list(log = list(svg = s8p2_log_svg(),
-  text = "Dziennik stu okresów pracy dwóch elementów, w kolejności zdarzeń. W kratce 1 leży nad przekątną, 2 pod nią: zielona połowa działała, czerwona stała. Żadnej logiki sukcesu jeszcze nie ma.",
+  text = "Dziennik stu okresów pracy dwóch elementów, w kolejności zdarzeń. W kratce E₁ leży nad przekątną, E₂ pod nią: zielona połowa działała, czerwona stała. Żadnej logiki sukcesu jeszcze nie ma.",
   read = NULL)),
   s8p2_views)
 
 s8p_2a_ui <- s8p_views_ui("P2A", "galeria", "Trzy logiki sukcesu na stu okresach pracy",
-  s8p_seg("view", "Widok", c("Dziennik" = "log", "Oba wymagane" = "series", "Tylko 1" = "single", "Wystarczy jeden" = "parallel")),
+  s8p_seg("view", "Widok", c("Dziennik" = "log", "Oba wymagane" = "series", "Tylko E₁" = "single", "Wystarczy jeden" = "parallel")),
   s8p2_views,
   lc_caption("Kratka to jeden okres pracy dwóch elementów o R = 0.9. Logiki porządkują dziennik w cztery grupy; przełącznik zmienia tylko to, które grupy liczą się jako porażka."))
 

@@ -30,8 +30,8 @@ s8p1_hall <- function(x, y, w, h, r = 34, labels = TRUE) {
     sprintf('<rect class="s8p-sunken" x="%g" y="%g" width="%g" height="%g" rx="8"/>', x, y, w, h),
     s8p_text(x + 14, y + 24, "Komora dojrzewalni", 13, "s8p-subtle"),
     s8p_text(x + w - 14, y + 24, "02:40", 13, "s8p-mono s8p-subtle", "end"),
-    s8p_fan(x + w * .3, y + h * .5 + 4, r, s8p1_night[1], if (labels) "1 pracuje", if (labels) "R = 0.9"),
-    s8p_fan(x + w * .7, y + h * .5 + 4, r, s8p1_night[2], if (labels) "2 stoi", if (labels) "R = 0.9")
+    s8p_fan(x + w * .3, y + h * .5 + 4, r, s8p1_night[1], if (labels) "nr 1 pracuje", if (labels) "R = 0.9"),
+    s8p_fan(x + w * .7, y + h * .5 + 4, r, s8p1_night[2], if (labels) "nr 2 stoi", if (labels) "R = 0.9")
   )
 }
 
@@ -67,16 +67,16 @@ s8p1_three <- function() {
 
 s8p1_frames <- list(
   list(name = "Noc",
-    text = "Dojrzewalnia, 02:40. Komorę chłodzą dwa wentylatory, każdy o niezawodności 0.9. Wentylator 2 staje, 1 pracuje dalej.",
+    text = "Dojrzewalnia, 02:40. Komorę chłodzą dwa wentylatory, każdy o niezawodności 0.9. Wentylator 2 staje, wentylator 1 pracuje dalej.",
     read = NULL),
   list(name = "Raport serwisanta",
     text = "Serwisant: przy pełnym załadunku komora potrzebuje obu wentylatorów. Na jego schemacie droga jest przerwana i lampka gaśnie.",
     read = NULL),
   list(name = "Raport kierowniczki",
-    text = "Kierowniczka zmiany: jeden wentylator wystarcza, drugi jest zapasem. Na jej schemacie droga przez 1 nadal świeci.",
+    text = "Kierowniczka zmiany: jeden wentylator wystarcza, drugi jest zapasem. Na jej schemacie droga przez wentylator 1 nadal świeci.",
     read = NULL),
   list(name = "Raport automatyka",
-    text = "Automatyk: komorę chłodzi 1, a 2 tylko przewietrza przedsionek. Na jego schemacie 2 w ogóle nie ma.",
+    text = "Automatyk: komorę chłodzi wentylator 1, a wentylator 2 tylko przewietrza przedsionek. Na jego schemacie wentylatora 2 w ogóle nie ma.",
     read = NULL),
   list(name = "Trzy liczby",
     text = "Ta sama noc i te same dwa wentylatory. Każde z trojga policzy inną niezawodność instalacji, bo każde przyjęło inną definicję sukcesu.",
@@ -104,7 +104,7 @@ s8p_1_ui <- s8p_frames_ui("P1", "scena", "Logika sukcesu: trzy odczytania tej sa
 # wprowadzenie miało co pokazać. Ten sam kadr wraca potem w scenie.
 s8p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Logika sukcesu: dwa wentylatory, jeden staje", width_mode = "wide",
   s8p_css, s8p1_svg(1),
-  lc_caption("Komorę chłodzą dwa wentylatory. 2 staje, 1 pracuje dalej. Czy instalacja chłodzenia zawiodła?"))
+  lc_caption("Komorę chłodzą dwa wentylatory. Wentylator 2 staje, wentylator 1 pracuje dalej. Czy instalacja chłodzenia zawiodła?"))
 
 # ============================================================================
 # P7 — PIASKOWNICA „DŁUGI ŁAŃCUCH”

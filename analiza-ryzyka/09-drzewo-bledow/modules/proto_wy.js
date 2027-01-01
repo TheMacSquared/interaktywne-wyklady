@@ -43,7 +43,7 @@
             { type: "rect", x0: 0, x1: d, y0: 0, y1: top, fill: P.niebo, alpha: 0.3 },
             { type: "rect", x0: 0, x1: top, y0: 0, y1: s, fill: P.bursztyn, alpha: 0.3 },
             { type: "rect", x0: 0, x1: d, y0: 0, y1: s, fill: P.accent, alpha: 0.75 },
-            { type: "text", x: d, y: s, text: "d · s = " + U.num(cor, 4), color: P.ink,
+            { type: "text", x: d, y: s, text: "iloczyn = " + U.num(cor, 4), color: P.ink,
               align: "left", mono: true, halo: true }
           ],
           legend: [
@@ -51,7 +51,7 @@
             { text: "zawodzi tłumienie", color: P.bursztyn, box: true },
             { text: "zawodzą obie (liczone dwa razy)", color: P.accent, box: true }
           ],
-          aria: "Kwadrat prawdopodobieństw dla d " + d + " i s " + s + ": pas detekcji, pas tłumienia i ich wspólny narożnik d · s."
+          aria: "Kwadrat prawdopodobieństw dla P(D | I) = " + d + " i P(S | I) = " + s + ": pas detekcji, pas tłumienia i ich wspólny narożnik."
         };
       },
       update: function (root, state) {
@@ -140,7 +140,7 @@
         var lo = 0.02, hi = 0.10, mid = 0.05;
         return {
           x: [0, 0.15], y: [0, 12],
-          xName: "d = P(braku detekcji | I)",
+          xName: "P(D | I): brak detekcji przy zapłonie",
           yName: "P(TOP) na 10 000 magazyno-lat",
           layers: [
             { type: "band", lo: lo, hi: hi, color: P.bursztyn, alpha: 0.15 },
@@ -154,7 +154,7 @@
             { type: "text", x: mid, y: y(mid), text: "6.3", color: P.ink, align: "right", mono: true },
             { type: "text", x: hi, y: y(hi), text: "8.6", color: P.ink, align: "right", mono: true }
           ],
-          aria: "Krzywa P(TOP) względem d: dla d od 0.02 do 0.10 wynik od 4.9 do 8.6 na 10 000 magazyno-lat, punkt nominalny 6.3 dla d = 0.05."
+          aria: "Krzywa P(TOP) względem P(D | I): dla wartości od 0.02 do 0.10 wynik od 4.9 do 8.6 na 10 000 magazyno-lat, punkt nominalny 6.3 dla P(D | I) = 0.05."
         };
       }
     }

@@ -581,8 +581,8 @@ alarm_block <- list(
               "Wniosek jest praktyczny: przy rzadkich awariach o wiarygodności alarmu decyduje przede wszystkim FPR, a nie czułość. Podniesienie czułości z 0.95 do 1 dodałoby pięć prawdziwych alarmów; obniżenie FPR o jeden punkt procentowy usuwa 99 fałszywych."
             ),
             risk_check("d3_chk_ppv",
-              "W hali o częstości awarii 0.01 porównujemy detektor A (czułość 0.95, FPR 0.05) z detektorem B (czułość 0.80, FPR 0.01). Który ma wyższą wiarygodność alarmu P(awaria | alarm)?",
-              c("Detektor A, bo ma wyższą czułość" = "a", "Detektor B" = "b", "Oba jednakową, bo działają w tej samej hali" = "same"),
+              "W hali o częstości awarii 0.01 porównujemy detektor 1 (czułość 0.95, FPR 0.05) z detektorem 2 (czułość 0.80, FPR 0.01). Który ma wyższą wiarygodność alarmu P(awaria | alarm)?",
+              c("Detektor 1, bo ma wyższą czułość" = "a", "Detektor 2" = "b", "Oba jednakową, bo działają w tej samej hali" = "same"),
               correct = "b",
               explanation = "Na 10 000 zmian: A daje 95 prawdziwych i 495 fałszywych alarmów (PPV ≈ 0.161), B daje 80 prawdziwych i 99 fałszywych (PPV = 80/179 ≈ 0.447). Ceną jest 20 przeoczonych awarii na 100 zamiast 5 — wybór detektora to kompromis, nie ranking.",
               hints = c(
@@ -591,7 +591,7 @@ alarm_block <- list(
               )
             ),
             a3_stop_detectors_ui,
-            "Detektor C łapie każdą awarię, a mimo to jego P(awaria | alarm) wynosi tylko 0.17 — złoty stos jest taki sam jak u A. Przy 9900 sprawnych zmianach nawet 5% fałszywych alarmów daje 495 pomyłek, więc P(awaria | alarm) podnosi dopiero niższy FPR detektora B — za cenę 20 przeoczonych awarii zamiast 5. Wybór detektora to kompromis między fałszywymi alarmami a przeoczeniami, a nie ranking: który jest lepszy, zależy od tego, co w tej hali kosztuje więcej."
+            "Detektor 3 łapie każdą awarię, a mimo to jego P(awaria | alarm) wynosi tylko 0.17 — złoty stos jest taki sam jak u detektora 1. Przy 9900 sprawnych zmianach nawet 5% fałszywych alarmów daje 495 pomyłek, więc P(awaria | alarm) podnosi dopiero niższy FPR detektora 2 — za cenę 20 przeoczonych awarii zamiast 5. Wybór detektora to kompromis między fałszywymi alarmami a przeoczeniami, a nie ranking: który jest lepszy, zależy od tego, co w tej hali kosztuje więcej."
           )
         ),
         list(
@@ -612,7 +612,7 @@ alarm_block <- list(
               legend = c("P(\\text{alarm})" = "prawdopodobieństwo alarmu na losowej zmianie", "P(\\text{alarm}\\mid A)" = "czułość", "P(\\text{alarm}\\mid A^{c})" = "FPR", "P(A)" = "częstość bazowa")),
             "W Bananpolu P(alarm) = 0.95 · 0.01 + 0.05 · 0.99 = 0.0095 + 0.0495 = 0.059, czyli 590 alarmów na 10 000 zmian. Podstawiając licznik z kroku drugiego i mianownik (3.3) do definicji, dostajemy wzór Bayesa.",
             a3_stop_total_ui,
-            "Obie drogi do alarmu widać na drzewie: w hali B awarii jest pięć razy więcej, więc droga przez awarię zrównuje się z drogą przez fałszywe alarmy, a inny czujnik zwęża przede wszystkim drogę fałszywą, więc z 590 alarmów zostaje 179.",
+            "Obie drogi do alarmu widać na drzewie: w hali 2 awarii jest pięć razy więcej, więc droga przez awarię zrównuje się z drogą przez fałszywe alarmy, a inny czujnik zwęża przede wszystkim drogę fałszywą, więc z 590 alarmów zostaje 179.",
             risk_formula("P(A\\mid \\text{alarm})=\\frac{P(\\text{alarm}\\mid A)\\,P(A)}{P(\\text{alarm}\\mid A)\\,P(A)+P(\\text{alarm}\\mid A^{c})\\,P(A^{c})}", num = "3.4",
               legend = c("P(A\\mid \\text{alarm})" = "wiarygodność alarmu (PPV, posterior)", "P(\\text{alarm}\\mid A)\\,P(A)" = "droga przez awarię — licznik", "P(\\text{alarm}\\mid A^{c})\\,P(A^{c})" = "droga przez fałszywe alarmy")),
             lc_p("Licznik jest drogą przez awarię; mianownik sumą obu dróg kończących się alarmem."),
@@ -736,14 +736,14 @@ alarm_block <- list(
             a3_stop_signals_ui,
             "Alarm mnoży szanse przez 19, dodatni odczyt termometru przez 8, a cisza czujnika dzieli je przez 19. Na osi logarytmicznej to trzy strzałki z tego samego punktu, o długości log LR. Ile sygnał zmienia ocenę, zależy od jego LR, a skąd startujemy, zależy od hali. Dlatego w przykładzie 3.5 ten sam czujnik da w dwóch halach różne wyniki.",
             risk_example("3.5", "Ten sam czujnik w dwóch halach",
-              problem = "Czujnik (czułość 0.95, FPR 0.05) pracuje w hali A, gdzie awaria zdarza się na 0.01 zmian, i w hali B ze starszym sprzętem, gdzie awaria zdarza się na 0.05 zmian. Oblicz wiarygodność alarmu w obu halach metodą szans.",
+              problem = "Czujnik (czułość 0.95, FPR 0.05) pracuje w hali 1, gdzie awaria zdarza się na 0.01 zmian, i w hali 2 ze starszym sprzętem, gdzie awaria zdarza się na 0.05 zmian. Oblicz wiarygodność alarmu w obu halach metodą szans.",
               steps = c(
                 "LR₊ = 0.95/0.05 = 19 w obu halach — to cecha czujnika.",
-                "Hala A: szanse a priori 0.01/0.99 = 1/99. Ze wzoru (3.7) szanse a posteriori = 19/99. Prawdopodobieństwo: 19/(19 + 99) = 19/118 ≈ 0.161.",
-                "Hala B: szanse a priori 0.05/0.95 = 1/19. Szanse a posteriori = 19 · 1/19 = 1, czyli 1 : 1. Prawdopodobieństwo: 1/(1 + 1) = 0.5.",
-                "Kontrola wzorem (3.4) dla hali B: 0.95 · 0.05/(0.95 · 0.05 + 0.05 · 0.95) = 0.0475/0.095 = 0.5."
+                "Hala 1: szanse a priori 0.01/0.99 = 1/99. Ze wzoru (3.7) szanse a posteriori = 19/99. Prawdopodobieństwo: 19/(19 + 99) = 19/118 ≈ 0.161.",
+                "Hala 2: szanse a priori 0.05/0.95 = 1/19. Szanse a posteriori = 19 · 1/19 = 1, czyli 1 : 1. Prawdopodobieństwo: 1/(1 + 1) = 0.5.",
+                "Kontrola wzorem (3.4) dla hali 2: 0.95 · 0.05/(0.95 · 0.05 + 0.05 · 0.95) = 0.0475/0.095 = 0.5."
               ),
-              answer = "Hala A: około 0.16; hala B: 0.5. Pięciokrotnie wyższa częstość bazowa daje ponad trzykrotnie wyższą wiarygodność alarmu przy identycznym czujniku."
+              answer = "Hala 1: około 0.16; hala 2: 0.5. Pięciokrotnie wyższa częstość bazowa daje ponad trzykrotnie wyższą wiarygodność alarmu przy identycznym czujniku."
             ),
             risk_check("d3_chk_baza",
               "Ten sam czujnik (LR₊ = 19) zamontowano w hali, w której awaria zdarza się na 0.1 zmian. Jaka jest wiarygodność alarmu?",
@@ -846,22 +846,22 @@ alarm_block <- list(
         list(
           id = "rachunek", title = "Koszt reakcji a koszt zaniechania",
           body = list(
-            "Do rachunku potrzebujemy trzech liczb. Oznaczmy: q = P(awaria | alarm) — posterior po alarmie, policzony w poprzednich rozdziałach (w Bananpolu 0.161); c — koszt reakcji, czyli wyjazdu ekipy (100 zł); L — strata, której reakcja zapobiega, czyli partia owoców (2000 zł). Rozważamy wyłącznie szkodę materialną i zakładamy, że reakcja kosztuje c niezależnie od stanu i całkowicie zapobiega stracie.",
-            "Jeśli reagujemy, płacimy c zawsze — przy awarii i bez niej. Jeśli nie reagujemy, płacimy L, ale tylko wtedy, gdy awaria rzeczywiście jest, czyli z prawdopodobieństwem q. Średnio, na wielu takich alarmach:",
-            lc_formula_box(withMathJax("$$\\begin{aligned}\\text{oczekiwany koszt reakcji} &= c = 100\\text{ zł}\\\\[0.4em] \\text{oczekiwany koszt braku reakcji} &= q\\cdot L = 2000\\,q\\end{aligned}$$")),
-            "Reagujemy, gdy q · L > c, czyli w Bananpolu gdy q > 0.05. Przy q = 0.161 brak reakcji kosztuje średnio około 322 zł, więc wyjazd za 100 zł jest uzasadniony, mimo że większość alarmów jest fałszywa.",
+            "Do rachunku potrzebujemy trzech liczb. Oznaczmy: P(A | alarm) — posterior po alarmie, policzony w poprzednich rozdziałach (w Bananpolu 0.161); c — koszt reakcji, czyli wyjazdu ekipy (100 zł); L — strata, której reakcja zapobiega, czyli partia owoców (2000 zł). Rozważamy wyłącznie szkodę materialną i zakładamy, że reakcja kosztuje c niezależnie od stanu i całkowicie zapobiega stracie.",
+            "Jeśli reagujemy, płacimy c zawsze — przy awarii i bez niej. Jeśli nie reagujemy, płacimy L, ale tylko wtedy, gdy awaria rzeczywiście jest, czyli z prawdopodobieństwem P(A | alarm). Średnio, na wielu takich alarmach:",
+            lc_formula_box(withMathJax("$$\\begin{aligned}\\text{oczekiwany koszt reakcji} &= c = 100\\text{ zł}\\\\[0.4em] \\text{oczekiwany koszt braku reakcji} &= P(A\\mid \\text{alarm})\\cdot L\\end{aligned}$$")),
+            "Reagujemy, gdy P(A | alarm) · L > c, czyli w Bananpolu gdy P(A | alarm) > 0.05. Przy P(A | alarm) = 0.161 brak reakcji kosztuje średnio około 322 zł, więc wyjazd za 100 zł jest uzasadniony, mimo że większość alarmów jest fałszywa.",
             risk_try("ustaw koszt reakcji c na 350 zł i obserwuj punkty na osi. Która z trzech sytuacji zmienia decyzję i dlaczego właśnie ta? Potem wróć do 100 zł i zwiększaj stratę L."),
             a3_stop_cost_ui,
             c(
-              "Na wykresie linia ciągła to c, a przerywana to q · L. Przecinają się tam, gdzie oba koszty są równe: q · L = c, czyli q = c / L. Na prawo od tego punktu reakcja jest tańsza."
+              "Na wykresie linia ciągła to c, a przerywana to P(A | alarm) · L. Przecinają się tam, gdzie oba koszty są równe: P(A | alarm) · L = c, czyli P(A | alarm) = c / L. Na prawo od tego punktu reakcja jest tańsza."
             ),
             risk_definition("3.8", "Próg reakcji", c(
-              "Próg reakcji q* to wartość posterioru, przy której oczekiwany koszt reakcji i jej braku są równe. Przy posteriorze powyżej progu reakcja minimalizuje oczekiwany koszt; poniżej — nie. Próg zależy od kosztów i skuteczności reakcji, a nie od detektora."
+              "Próg reakcji p* to wartość posterioru, przy której oczekiwany koszt reakcji i jej braku są równe. Przy posteriorze powyżej progu reakcja minimalizuje oczekiwany koszt; poniżej — nie. Próg zależy od kosztów i skuteczności reakcji, a nie od detektora."
             )),
-            risk_formula("q^{*}=\\frac{c}{L},\\qquad \\text{reaguj, gdy } q>q^{*}", num = "3.9",
-              legend = c("q" = "P(A | alarm), posterior po alarmie", "c" = "koszt reakcji", "L" = "strata, której reakcja zapobiega", "q^{*}" = "próg reakcji")),
-            "Jeśli reakcja ogranicza stratę tylko o połowę, oczekiwany koszt reakcji to c + q · L/2 = 100 + 1000q; próg rośnie do q > 0.10. Skuteczność działania jest osobnym założeniem. Urazów i pełnej oceny bezpieczeństwa nie sprowadzamy w tym przykładzie do jednej kwoty.",
-            "W Bananpolu q* = 100/2000 = 0.05. Łącząc wzór (3.9) z wzorem (3.7), można przełożyć próg na posteriorze na próg na częstości bazowej: reagujemy na alarm, gdy szanse a priori · 19 > 0.05/0.95 = 1/19, czyli gdy szanse a priori przekraczają 1/361. Odpowiada to częstości awarii około 0.0028. Poniżej tej częstości pojedynczy alarm tego czujnika nie uzasadnia wyjazdu przy tych kosztach.",
+            risk_formula("p^{*}=\\frac{c}{L},\\qquad \\text{reaguj, gdy } P(A\\mid \\text{alarm})>p^{*}", num = "3.9",
+              legend = c("P(A\\mid \\text{alarm})" = "posterior po alarmie", "c" = "koszt reakcji", "L" = "strata, której reakcja zapobiega", "p^{*}" = "próg reakcji")),
+            "Jeśli reakcja ogranicza stratę tylko o połowę, oczekiwany koszt reakcji to c + P(A | alarm) · L/2 = 100 + 1000 · P(A | alarm); próg rośnie do 0.10. Skuteczność działania jest osobnym założeniem. Urazów i pełnej oceny bezpieczeństwa nie sprowadzamy w tym przykładzie do jednej kwoty.",
+            "W Bananpolu p* = 100/2000 = 0.05. Łącząc wzór (3.9) z wzorem (3.7), można przełożyć próg na posteriorze na próg na częstości bazowej: reagujemy na alarm, gdy szanse a priori · 19 > 0.05/0.95 = 1/19, czyli gdy szanse a priori przekraczają 1/361. Odpowiada to częstości awarii około 0.0028. Poniżej tej częstości pojedynczy alarm tego czujnika nie uzasadnia wyjazdu przy tych kosztach.",
             "Zanim policzymy przykład 3.8, zobaczmy tę samą regułę w trzech firmach, z tym samym rodzajem alarmu, ale innymi kosztami.",
             a3_stop_examples_ui,
             "Posterior opisuje czujnik i halę, próg — pieniądze i skutki. Dopiero ich porównanie jest decyzją.",
@@ -875,7 +875,7 @@ alarm_block <- list(
                 )
               ),
               steps = c(
-                "Próg ze wzoru (3.9): q* = 100/2000 = 0.05. Posterior 0.161 > 0.05. Oczekiwany koszt braku reakcji: 2000 · 0.161 ≈ 322 zł > 100 zł. Reagujemy.",
+                "Próg ze wzoru (3.9): p* = 100/2000 = 0.05. Posterior 0.161 > 0.05. Oczekiwany koszt braku reakcji: 2000 · 0.161 ≈ 322 zł > 100 zł. Reagujemy.",
                 "Ze wzoru (3.4): 0.95 · 0.002/(0.95 · 0.002 + 0.05 · 0.998) ≈ 0.037 < 0.05. Oczekiwany koszt braku reakcji: 2000 · 0.037 ≈ 73 zł < 100 zł. Sam alarm nie uzasadnia wyjazdu; opłaca się tania druga informacja. Jeśli drugi, warunkowo niezależny czujnik też alarmuje, ze wzoru (3.8): szanse 0.002/0.998 · 361 ≈ 0.72, posterior ≈ 0.42 > 0.05. Reagujemy.",
                 "Z przykładu 3.3: P(awaria | brak alarmu) ≈ 0.00053. Oczekiwany koszt braku reakcji: około 1.06 zł. Nie reagujemy."
               ),
@@ -886,7 +886,7 @@ alarm_block <- list(
               "Wyjazd ekipy podrożał do 300 zł; strata przy zignorowanej awarii nadal wynosi 2000 zł, a reakcja w pełni jej zapobiega. Jaki jest próg reakcji?",
               c("0.05" = "old", "0.15" = "new", "0.50" = "half"),
               correct = "new",
-              explanation = "Ze wzoru (3.9): q* = 300/2000 = 0.15. Posterior 0.161 w hali Bananpolu nadal przekracza próg, ale już tylko nieznacznie — niewielka zmiana kosztów lub częstości bazowej może odwrócić decyzję.",
+              explanation = "Ze wzoru (3.9): p* = 300/2000 = 0.15. Posterior 0.161 w hali Bananpolu nadal przekracza próg, ale już tylko nieznacznie — niewielka zmiana kosztów lub częstości bazowej może odwrócić decyzję.",
               hints = c(
                 old = "0.05 odpowiadało kosztowi reakcji 100 zł. Przelicz iloraz c/L dla nowego kosztu.",
                 half = "Próg 0.5 odpowiadałby równym kosztom obu pomyłek. Tu strata jest znacznie większa od kosztu reakcji."

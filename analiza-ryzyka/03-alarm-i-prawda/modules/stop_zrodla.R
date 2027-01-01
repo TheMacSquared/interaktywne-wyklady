@@ -127,7 +127,7 @@ a3_stop_sources_ui <- local({
         "Odblask słońca od chmur myli czujnik podczerwieni satelity, ale nie radar: oba mylą się z różnych powodów.",
         0),
       card("Dwa czujniki na jednym wsporniku", "częściowa zależność", FALSE, "bracket",
-        "Dwa czujniki A i B na wspólnym wsporniku; drgania wspornika dochodzą do obu.",
+        "Dwa czujniki 1 i 2 na wspólnym wsporniku; drgania wspornika dochodzą do obu.",
         "Wspólne drgania wspornika czasem wywołują alarm w obu naraz; w modelu w połowie zmian B powtarza wynik A (kopiowanie 0.5).",
         0.5),
       card("Czujnik i jego kopia", "pełna zależność", FALSE, "wire",

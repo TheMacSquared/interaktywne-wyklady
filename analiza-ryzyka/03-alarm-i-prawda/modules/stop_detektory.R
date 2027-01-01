@@ -7,7 +7,7 @@
 
 a3_detectors_data <- function(prevalence = .01, population = 10000L) {
   specs <- data.frame(
-    id = c("A", "B", "C"),
+    id = c("1", "2", "3"),
     sensitivity = c(.95, .80, 1.00),
     fpr = c(.05, .01, .05)
   )
