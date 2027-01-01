@@ -120,7 +120,7 @@
     if (f === 0) {
       return framed("Czujnik temperatury w komorze chłodniczej Bananpolu", room+
         crate(-23,51)+crate(-23,112)+crate(55,141)+crate(785,60)+crate(785,120)+crate(707,144)+
-        fan(271,"A")+fan(629,"B")+
+        fan(271,"1")+fan(629,"2")+
         '<path stroke-width="6" d="M451 0V41M424 101V135H399V156"/>'+
         '<rect x="409" y="33" width="82" height="81" rx="6" fill="#6c919e"/>'+
         '<rect x="415" y="39" width="70" height="69" rx="3" fill="#fff5d8"/>'+

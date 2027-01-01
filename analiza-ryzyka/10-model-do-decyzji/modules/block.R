@@ -32,10 +32,10 @@ integracja_dane <- local({
     c("Przegrzanie komory na początku okresu pracy", "P(I)", "0.005", "dane fikcyjne"),
     c("Czułość detektora", "P(alarm | I)", "0.95", "dane fikcyjne"),
     c("Fałszywe alarmy (FPR)", "P(alarm | Iᶜ)", "0.05", "dane fikcyjne"),
-    c("Niezawodność zasilania", "R_P(1000)", "0.98", "model wykładniczy"),
+    c("Niezawodność zasilania", "R_Z(1000)", "0.98", "model wykładniczy"),
     c("Niezawodność sterownika", "R_C(1000)", "0.95", "model wykładniczy"),
     c("Czas życia wentylatora", "R(t)", "dwa modele", "wykład 07"),
-    c("Skuteczność działań", "e", "50%", "hipoteza do sprawdzenia w pilotażu"))
+    c("Skuteczność działań", "r", "50%", "hipoteza do sprawdzenia w pilotażu"))
   tags$table(class = "lc-note-table",
     tags$thead(tags$tr(lapply(c("Wielkość", "Zapis", "Wartość", "Skąd"), tags$th))),
     tags$tbody(lapply(rows, function(r) {
@@ -326,13 +326,13 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           ),
           risk_formula("R(t)=R(1000)^{t/1000}", num = "10.1",
             legend = c("R(1000)" = "niezawodność elementu na 1000 h (0.98 dla zasilania, 0.95 dla sterownika)", "t" = "wymagany czas pracy w godzinach")),
-          "Mając wszystkie R(t) dla tego samego czasu, redukujemy schemat blokowy tak jak w wykładzie 08. Zasilanie P i sterownik C są połączone szeregowo z resztą — każdy z nich jest konieczny. Wentylatory A i B tworzą układ równoległy — wystarcza jeden. Ponieważ zasilanie jest wspólne, jego R stoi przed nawiasem i mnoży całą gałąź chłodzenia.",
-          "To wzór (8.4) z dopisanym zasilaniem R_P:",
-          risk_formula_known("R_{sys}(t)=R_P(t)\\,R_C(t)\\,[1-(1-R_A(t))(1-R_B(t))]", "8.4", "08-niezawodnosc-systemu"),
+          "Mając wszystkie R(t) dla tego samego czasu, redukujemy schemat blokowy tak jak w wykładzie 08. Zasilanie Z i sterownik C są połączone szeregowo z resztą — każdy z nich jest konieczny. Wentylatory 1 i 2 tworzą układ równoległy — wystarcza jeden. Ponieważ zasilanie jest wspólne, jego R stoi przed nawiasem i mnoży całą gałąź chłodzenia.",
+          "To wzór (8.4) z dopisanym zasilaniem R_Z:",
+          risk_formula_known("R_{sys}(t)=R_Z(t)\\,R_C(t)\\,[1-(1-R_1(t))(1-R_2(t))]", "8.4", "08-niezawodnosc-systemu"),
           risk_example("10.4", "Redukcja układu dla okresu pracy 1000 h",
             problem = "Oblicz R_sys(1000) dla modelu wykładniczego wentylatorów. Porównaj z wariantem, w którym jest tylko jeden wentylator, i z modelem Weibulla.",
             steps = c(
-              "Przy t = 1000 h wzór (10.1) daje R_P = 0.98 i R_C = 0.95 bez zmian.",
+              "Przy t = 1000 h wzór (10.1) daje R_Z = 0.98 i R_C = 0.95 bez zmian.",
               "Gałąź równoległa: 1 - (1 - 0.513)² = 1 - 0.487² ≈ 0.763.",
               "Ze wzoru (8.4) z zasilaniem: R_sys = 0.98 · 0.95 · 0.763 ≈ 0.711, więc P(S | I) ≈ 0.289.",
               "Z jednym wentylatorem: 0.98 · 0.95 · 0.513 ≈ 0.478 — redundancja podnosi R_sys o ponad 0.23.",
@@ -358,10 +358,10 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           ),
           risk_check("i10_chk_system",
             "Gdzie we wzorze na R_sys widać, że zasilanie jest wspólną przyczyną dla obu wentylatorów?",
-            c("R_P stoi przed nawiasem i mnoży całą gałąź równoległą" = "outside", "R_P występuje w każdym czynniku nawiasu" = "inside", "Nigdzie, zasilanie pominięto" = "missing"),
+            c("R_Z stoi przed nawiasem i mnoży całą gałąź równoległą" = "outside", "R_Z występuje w każdym czynniku nawiasu" = "inside", "Nigdzie, zasilanie pominięto" = "missing"),
             correct = "outside",
-            explanation = "Awaria zasilania wyłącza oba wentylatory naraz, więc zasilanie jest szeregowe względem całej gałęzi. Gdyby każdy wentylator miał własne zasilanie, R_P weszłoby do nawiasu — to właśnie zmienia interwencja „niezależne zasilanie”.",
-            hints = c(inside = "Wtedy każdy wentylator miałby osobne zasilanie. Czy tak jest w Bananpolu?", missing = "R_P to niezawodność zasilania. Znajdź ją we wzorze na R_sys.")
+            explanation = "Awaria zasilania wyłącza oba wentylatory naraz, więc zasilanie jest szeregowe względem całej gałęzi. Gdyby każdy wentylator miał własne zasilanie, R_Z weszłoby do nawiasu — to właśnie zmienia interwencja „niezależne zasilanie”.",
+            hints = c(inside = "Wtedy każdy wentylator miałby osobne zasilanie. Czy tak jest w Bananpolu?", missing = "R_Z to niezawodność zasilania. Znajdź ją we wzorze na R_sys.")
           )
         )
       ),
@@ -457,10 +457,10 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         id = "opcje", title = "Cztery interwencje",
         body = list(
           c(
-            "Każda interwencja zmienia dokładnie jeden liść lub jeden element układu, więc jej efekt policzymy tym samym wzorem (9.4), podstawiając zmieniony składnik. Dwie pierwsze działają przez założoną skuteczność e — bazowo 0.5. Dwie pozostałe zmieniają strukturę układu: niezależne zasilanie zamienia element szeregowy P na dwa równoległe, a dodatkowy wentylator dokłada trzeci element do gałęzi równoległej."
+            "Każda interwencja zmienia dokładnie jeden liść lub jeden element układu, więc jej efekt policzymy tym samym wzorem (9.4), podstawiając zmieniony składnik. Dwie pierwsze działają przez założoną skuteczność r — bazowo 0.5. Dwie pozostałe zmieniają strukturę układu: niezależne zasilanie zamienia element szeregowy Z na dwa równoległe, a dodatkowy wentylator dokłada trzeci element do gałęzi równoległej."
           ),
-          risk_formula("P(D\\mid I)'=(1-e)P(D\\mid I),\\quad P(I)'=(1-e)P(I),\\quad R_P'=1-(1-R_P)^{2},\\quad R_{AB}'=1-(1-R_A)^{3}", num = "10.2",
-            legend = c("e" = "założona skuteczność działania (bazowo 0.5)", "R_P'" = "niezawodność zdublowanego, niezależnego zasilania", "R_{AB}'" = "niezawodność gałęzi z trzema wentylatorami", "'" = "wielkość po interwencji")),
+          risk_formula("\\begin{gathered}P(D\\mid I)'=(1-r)P(D\\mid I),\\quad P(I)'=(1-r)P(I)\\\\ R_Z'=1-(1-R_Z)^{2},\\quad R_{\\text{rów}}'=1-(1-R_1)^{3}\\end{gathered}", num = "10.2",
+            legend = c("r" = "założona skuteczność działania, czyli redukcja względna parametru z wykładu 09 (bazowo 0.5)", "R_Z'" = "niezawodność zdublowanego, niezależnego zasilania", "R_{\\text{rów}}'" = "niezawodność gałęzi z trzema wentylatorami", "'" = "wielkość po interwencji")),
           risk_definition("10.2", "Ryzyko rezydualne", c(
             "Ryzyko rezydualne to ryzyko, które pozostaje po wdrożeniu działań. W tym wykładzie mierzymy je jako ryzyko po działaniu: prawdopodobieństwo zdarzenia TOP policzone dla systemu po wdrożeniu interwencji, przy tych samych definicjach, jednostce i horyzoncie co ryzyko bazowe. Dopiero ono jest porównywane z kryterium akceptowalności; sama redukcja względem stanu bazowego nie wystarcza."
           )),
@@ -469,11 +469,11 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             steps = c(
               "Lepszy czujnik: P(D | I) = 0.025; nawias = 1 - 0.975 · 0.711 ≈ 0.307; P(TOP) ≈ 0.00154. Redukcja ≈ 0.00009, czyli około 5%.",
               "Ograniczenie źródła ciepła: P(I) = 0.0025; P(TOP) = 0.0025 · 0.325 ≈ 0.00081. Redukcja o połowę, bo P(I) mnoży cały wzór (9.4).",
-              "Niezależne zasilanie: R_P = 1 - 0.02² = 0.9996; R_sys ≈ 0.9996 · 0.95 · 0.763 ≈ 0.725; P(TOP) ≈ 0.00156. Redukcja około 4%.",
+              "Niezależne zasilanie: R_Z = 1 - 0.02² = 0.9996; R_sys ≈ 0.9996 · 0.95 · 0.763 ≈ 0.725; P(TOP) ≈ 0.00156. Redukcja około 4%.",
               "Dodatkowy wentylator: gałąź = 1 - 0.487³ ≈ 0.885; R_sys ≈ 0.98 · 0.95 · 0.885 ≈ 0.824; P(TOP) ≈ 0.00109. Redukcja około 33%.",
               "Redukcja na jednostkę kosztu: ograniczenie źródła ciepła ≈ 0.00081, wentylator ≈ 0.00018, czujnik ≈ 0.00004, zasilanie ≈ 0.00002."
             ),
-            answer = "Najwięcej daje ograniczenie źródła ciepła, które jest też najtańsze. Czujnik i zasilanie poprawiają elementy, które i tak są mocne (P(D | I) = 0.05, R_P = 0.98), więc mają małą dźwignię."
+            answer = "Najwięcej daje ograniczenie źródła ciepła, które jest też najtańsze. Czujnik i zasilanie poprawiają elementy, które i tak są mocne (P(D | I) = 0.05, R_Z = 0.98), więc mają małą dźwignię."
           ),
           risk_try("przejrzyj kolejno cztery interwencje przy budżecie 2, a potem zwiększ budżet do 4. Porównaj długości słupków z wynikami Przykładu 10.7 i zwróć uwagę, które opcje zmieniają kolor."),
           risk_sf_panel("Opcje", "Ryzyko po działaniu", "i10m_interventions", legend = TRUE, config = i10_config,
@@ -505,8 +505,8 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         text = "Mnożnik m=1±u skaluje P(I), prawdopodobieństwo przeoczenia oraz skumulowane hazardy elementów; prawdopodobieństwa ograniczamy do 1. Skuteczność czujnika i ograniczenia źródła ciepła wynosi 0.5(2-m): w ostrożnym scenariuszu jest niższa. Te same założenia stosujemy do wszystkich opcji przed ich porównaniem. Redundancja zakłada niezależność dodanej gałęzi także w scenariuszach.",
         body = list(
           "Skalowanie skumulowanego hazardu ma prostą postać. Dla każdego elementu R(t) = e^(-H(t)), gdzie H(t) to skumulowany hazard z wykładu 07. Zwiększenie H o czynnik m daje e^(-mH(t)) = R(t)^m. Dlatego scenariusz ostrożny nie „odejmuje” stałej od niezawodności, tylko podnosi ją do potęgi większej od 1 — tak samo dla każdego elementu i w każdej opcji.",
-          risk_formula("m\\in\\{1-u,\\;1,\\;1+u\\},\\quad P(I)_m=\\min(1,\\,m\\,P(I)),\\quad P(D\\mid I)_m=\\min(1,\\,m\\,P(D\\mid I)),\\quad R_m(t)=R(t)^{m},\\quad e_m=0.5\\,(2-m)", num = "10.3",
-            legend = c("u" = "zakres niepewności ustawiany suwakiem", "m" = "mnożnik scenariusza: optymistyczny, bazowy, ostrożny", "P(D\\mid I)" = "prawdopodobieństwo przeoczenia, 1 - czułość", "e_m" = "skuteczność czujnika i ograniczenia źródła ciepła w scenariuszu")),
+          risk_formula("\\begin{gathered}m\\in\\{1-u,\\;1,\\;1+u\\}\\\\ P(I)_m=\\min(1,\\,m\\,P(I)),\\quad P(D\\mid I)_m=\\min(1,\\,m\\,P(D\\mid I))\\\\ R_m(t)=R(t)^{m},\\quad r_m=0.5\\,(2-m)\\end{gathered}", num = "10.3",
+            legend = c("u" = "zakres niepewności ustawiany suwakiem", "m" = "mnożnik scenariusza: optymistyczny, bazowy, ostrożny", "P(D\\mid I)" = "prawdopodobieństwo przeoczenia, 1 - czułość", "r_m" = "skuteczność czujnika i ograniczenia źródła ciepła w scenariuszu")),
           lc_anchor("odpornosc-rekomendacji"),
           "Powtarzanie rachunku przy zmienionych założeniach to analiza wrażliwości. Rekomendację nazwiemy odporną w badanym zakresie, jeśli to samo działanie jest najlepsze wśród dopuszczalnych opcji i spełnia kryterium w każdym rozpatrzonym scenariuszu. Odporność dotyczy zawsze konkretnego zestawu scenariuszy; nie jest gwarancją wobec założeń, których nie zmieniano.",
           risk_example("10.8", "Czy ranking się odwraca?",
@@ -518,7 +518,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             ),
             steps = c(
               "Lepszy czujnik: 0.00092 / 0.00154 / 0.00230 (m = 0.8 / 1 / 1.2). Ograniczenie źródła ciepła: 0.00040 / 0.00081 / 0.00144. Ograniczenie źródła ciepła wygrywa we wszystkich trzech scenariuszach.",
-              "Przy m = 1.5 skuteczność e = 0.5 · (2 - 1.5) = 0.25, więc ograniczenie źródła ciepła obniża P(I) = 0.0075 tylko do 0.0056; wynik ≈ 0.00173. Dodatkowy wentylator nie ma parametru skuteczności: R wentylatora = 0.705^1.5 ≈ 0.593, gałąź z trzema ≈ 0.932; wynik ≈ 0.00169. W scenariuszu ostrożnym wygrywa więc wentylator, choć w pozostałych dwóch wygrywa ograniczenie źródła ciepła."
+              "Przy m = 1.5 skuteczność r = 0.5 · (2 - 1.5) = 0.25, więc ograniczenie źródła ciepła obniża P(I) = 0.0075 tylko do 0.0056; wynik ≈ 0.00173. Dodatkowy wentylator nie ma parametru skuteczności: R wentylatora = 0.705^1.5 ≈ 0.593, gałąź z trzema ≈ 0.932; wynik ≈ 0.00169. W scenariuszu ostrożnym wygrywa więc wentylator, choć w pozostałych dwóch wygrywa ograniczenie źródła ciepła."
             ),
             steps_type = "a",
             answer = "W (a) rekomendacja jest odporna. W (b) ranking odwraca się przy największej niepewności, bo scenariusz osłabia tylko działania z założoną skutecznością. To nie jest błąd rachunku, lecz informacja: wynik zależy od hipotezy o skuteczności, więc pilotaż ograniczenia źródła ciepła jest warunkiem rekomendacji."

@@ -3,7 +3,7 @@
 // Parametry modelu przychodzą z R w data-config (i10p_cfg); w tym pliku nie ma liczb modelu.
 //
 //   uklad — Piaskownica „Wspólny czas pracy” (P10): suwak wymaganego czasu pracy (i10p10_t) i przełącznik
-//           modelu wentylatora przeliczają zasilanie, sterownik, oba wentylatory, gałąź A ∥ B i R_sys naraz
+//           modelu wentylatora przeliczają zasilanie, sterownik, oba wentylatory, gałąź wentylatorów i R_sys naraz
 //           na wspólnej, stałej skali 0–1.
 (function () {
   "use strict";
@@ -38,14 +38,14 @@
     var yA = LINE_Y - FAN_DY, yB = LINE_Y + FAN_DY;
     var body =
       path("M20," + LINE_Y + " H40") + dot(16) +
-      block(40, LINE_Y, "Zasilanie P", m.power_r, "i10p-box") +
+      block(40, LINE_Y, "Zasilanie Z", m.power_r, "i10p-box") +
       path("M210," + LINE_Y + " H240") +
       block(240, LINE_Y, "Sterownik C", m.controller_r, "i10p-box") +
       path("M410," + LINE_Y + " H440 M440," + yA + " V" + yB + " M440," + yA + " H470 M440," + yB + " H470") +
-      block(470, yA, "Wentylator A", m.fan_r, "i10p-box") +
-      block(470, yB, "Wentylator B", m.fan_r, "i10p-box") +
+      block(470, yA, "Wentylator 1", m.fan_r, "i10p-box") +
+      block(470, yB, "Wentylator 2", m.fan_r, "i10p-box") +
       path("M640," + yA + " H670 V" + yB + " H640 M670," + LINE_Y + " H700") + dot(704) +
-      '<text x="716" y="' + (LINE_Y - 12) + '" font-size="12" class="i10p-subtle">gałąź A ∥ B</text>' +
+      '<text x="716" y="' + (LINE_Y - 12) + '" font-size="12" class="i10p-subtle">oba razem</text>' +
       '<text x="716" y="' + (LINE_Y + 12) + '" font-size="18" font-weight="700" class="i10p-mono">' + U.fmtP(m.parallel_r) + "</text>" +
       '<text x="40" y="' + (SYS_Y + 12) + '" font-size="14" class="i10p-mono">R<tspan baseline-shift="sub" font-size="75%">sys</tspan></text>' +
       '<rect class="i10p-fill-idle" x="' + SYS_X0 + '" y="' + SYS_Y + '" width="' + SYS_W + '" height="14" rx="4"/>' +
@@ -55,7 +55,7 @@
     return U.svgWrap(800, 300,
       "Schemat układu chłodzenia przy wymaganym czasie pracy " + t + " " + cfg.unit + ": zasilanie " +
       U.fmtP(m.power_r) + ", sterownik " + U.fmtP(m.controller_r) + ", wentylatory po " + U.fmtP(m.fan_r) +
-      ", gałąź A ∥ B " + U.fmtP(m.parallel_r) + ", układ " + U.fmtP(m.system_r) + ".", body);
+      ", gałąź wentylatorów " + U.fmtP(m.parallel_r) + ", układ " + U.fmtP(m.system_r) + ".", body);
   }
 
   function readout(m, cfg, t) {
