@@ -1,6 +1,6 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa re: P9, P10, P11B, P12 (wykład 10) -----
 #
-#   i10p_9_ui   — Pojęcie (kadry) „Redukcja schematu” (P9): schemat P – C – (W₁ ∥ W₂) redukowany
+#   i10p_9_ui   — Pojęcie (kadry) „Redukcja schematu” (P9): schemat Z – C – (W₁ ∥ W₂) redukowany
 #                 krok po kroku, 5 kadrów; liczby z i10p_mission() dla modelu wykładniczego
 #                 i Weibulla. Bloki i schemat rysuje R (i10re_block, i10re_scheme).
 #   i10p_10_ui  — Piaskownica „Wspólny czas pracy” (P10): suwak czasu i przełącznik modelu
@@ -43,9 +43,9 @@ i10re_block <- function(x, y, name, value, cls = "i10p-box") {
     i10re_txt(cx, y + 50, value, size = 20, cls = "i10p-mono", extra = ' font-weight="700"'))
 }
 
-# Schemat z listy wartości v (P, C, A, B, par, sys, one — napisy liczb).
-# mode: „full” — P, C, rozgałęzienie na wentylatory 1 i 2; „par” — P, C, blok wentylatorów;
-# „sys” — jeden blok układu chłodzenia; „one” — P, C, wentylator 1 bez 2 i wynik pod spodem.
+# Schemat z listy wartości v (Z, C, A, B, par, sys, one — napisy liczb).
+# mode: „full” — Z, C, rozgałęzienie na wentylatory 1 i 2; „par” — Z, C, blok wentylatorów;
+# „sys” — jeden blok układu chłodzenia; „one” — Z, C, wentylator 1 bez 2 i wynik pod spodem.
 i10re_scheme <- function(v, mode = "full") {
   yc <- 120
   dot_in <- i10re_dot(30, yc)
@@ -56,7 +56,7 @@ i10re_scheme <- function(v, mode = "full") {
     i10re_link(465, yc, 764, yc), dot_out))
   if (mode == "par") return(paste0(
     i10re_link(36, yc, 70, yc), dot_in,
-    i10re_block(70, 88, "Zasilanie P", v$P),
+    i10re_block(70, 88, "Zasilanie Z", v$P),
     i10re_link(200, yc, 240, yc),
     i10re_block(240, 88, "Sterownik C", v$C),
     i10re_link(370, yc, 450, yc),
@@ -64,18 +64,18 @@ i10re_scheme <- function(v, mode = "full") {
     i10re_link(580, yc, 764, yc), dot_out))
   if (mode == "one") return(paste0(
     i10re_link(46, yc, 90, yc), i10re_dot(40, yc),
-    i10re_block(90, 88, "Zasilanie P", v$P),
+    i10re_block(90, 88, "Zasilanie Z", v$P),
     i10re_link(220, yc, 270, yc),
     i10re_block(270, 88, "Sterownik C", v$C),
     i10re_link(400, yc, 450, yc),
     i10re_block(450, 88, "Wentylator 1", v$A),
     i10re_link(580, yc, 714, yc), i10re_dot(720, yc),
     sprintf('<rect class="i10p-box-dim" x="270" y="186" width="260" height="44" rx="6"/>'),
-    i10re_txt(400, 214, sprintf("R z jednym = %s", v$one), size = 18, cls = "i10p-mono", extra = ' font-weight="700"')))
+    i10re_txt(400, 214, sprintf("R_sys = %s", v$one), size = 18, cls = "i10p-mono", extra = ' font-weight="700"')))
   # mode „full”
   paste0(
     i10re_link(36, yc, 70, yc), dot_in,
-    i10re_block(70, 88, "Zasilanie P", v$P),
+    i10re_block(70, 88, "Zasilanie Z", v$P),
     i10re_link(200, yc, 240, yc),
     i10re_block(240, 88, "Sterownik C", v$C),
     i10re_link(370, yc, 410, yc),
@@ -142,7 +142,7 @@ i10re_9_svg <- function(i) {
       i10re_9_x$P, i10re_9_x$C, i10re_9_x$A),
     sprintf("Gałąź równoległa zastąpiona jednym blokiem wentylatorów o wartości %s.", i10re_9_x$par),
     sprintf("Cały układ chłodzenia jako jeden blok o wartości %s.", i10re_9_x$sys),
-    sprintf("Schemat bez wentylatora 2: P, C, wentylator 1 i wynik %s.", i10re_9_x$one),
+    sprintf("Schemat bez wentylatora 2: Z, C, wentylator 1 i wynik %s.", i10re_9_x$one),
     sprintf("Schemat dla Weibulla: wentylatory %s, gałąź %s, układ %s.",
       i10re_9_w$A, i10p_p(i10re_9_num$wpar), i10re_9_w$sys))[i]
   i10p_svg(800, 260, aria, svg)

@@ -38,7 +38,7 @@
     var yA = LINE_Y - FAN_DY, yB = LINE_Y + FAN_DY;
     var body =
       path("M20," + LINE_Y + " H40") + dot(16) +
-      block(40, LINE_Y, "Zasilanie P", m.power_r, "i10p-box") +
+      block(40, LINE_Y, "Zasilanie Z", m.power_r, "i10p-box") +
       path("M210," + LINE_Y + " H240") +
       block(240, LINE_Y, "Sterownik C", m.controller_r, "i10p-box") +
       path("M410," + LINE_Y + " H440 M440," + yA + " V" + yB + " M440," + yA + " H470 M440," + yB + " H470") +
