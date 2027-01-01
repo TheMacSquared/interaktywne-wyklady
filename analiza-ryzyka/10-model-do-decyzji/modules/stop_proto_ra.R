@@ -102,14 +102,13 @@ i10p_1_ui <- i10p_panel("P1", "scena", "Cztery wyniki analizy i pytania, na któ
       `data-name` = i10p1_frames[[i]]$name, i10p_frame_body(i10p1_frames[[i]]))),
     tags$div(`data-desk` = "1", `data-name` = "Głosowanie",
       tags$h4("Która kartka jest najbliżej pytania zarządu?"),
-      tags$div(class = "lc-choices", `data-correct` = "analyst", `data-reveal` = "i10_vote_check",
-        radioButtons("i10_vote", NULL, choices = c("Operator: 91% alarmów jest fałszywych" = "operator", "Serwis: 29% okresów pracy kończy się awarią chłodzenia" = "service", "Utrzymanie: 64% rocznie, ryzyko awarii chłodzenia" = "maintenance", "Analityk: 16 na 10 000 okresów pracy bez ochrony" = "analyst"), selected = character(0))),
-      lc_check_button("i10_vote_check", "Sprawdź odpowiedź", "i10_vote"),
-      lc_choice_feedback("i10_vote", "i10_vote_feedback", list(
-        operator = lc_caption("Ta liczba mówi, jak wierzyć alarmowi. Nie mówi, jak często komora zostaje bez ochrony."),
-        service = lc_caption("Ta liczba dotyczy tylko układu chłodzenia, i to wtedy, gdy jest potrzebny. Pomija, jak rzadko się to zdarza i czy detektor zadziałał."),
-        maintenance = lc_caption("Ta liczba zakłada, że chłodzenie jest potrzebne w każdym okresie pracy, a tak nie jest."),
-        analyst = lc_caption("Tylko ta kartka mówi o utracie ochrony wśród wszystkich okresów pracy.")))),
+      # Głosuje się kliknięciem kartki; odpowiedź sprawdza od razu sceny.js.
+      tags$div(`aria-live` = "polite", lapply(0:4, function(j) tags$div(`data-vote` = j,
+        lc_caption(c("Kliknij wybraną kartkę.",
+          "Operator: ta liczba mówi, jak wierzyć alarmowi. Nie mówi, jak często komora zostaje bez ochrony.",
+          "Serwis: ta liczba dotyczy tylko układu chłodzenia, i to wtedy, gdy jest potrzebny. Pomija, jak rzadko się to zdarza i czy detektor zadziałał.",
+          "Utrzymanie: ta liczba zakłada, że chłodzenie jest potrzebne w każdym okresie pracy, a tak nie jest.",
+          "Analityk: tak, tylko ta kartka mówi o utracie ochrony wśród wszystkich okresów pracy.")[j + 1]))))),
     tags$div(class="i10p-nav", i10p_prev_next())))
 
 

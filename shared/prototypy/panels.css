@@ -261,7 +261,11 @@ html[data-st] .lc-focus-btn {display:none}
 [data-scene="desk"] .case-slip.is-analyst { outline-color:var(--upwr-cat-szalwia) }
 [data-scene="desk"] [hidden] { display:none !important }
 [data-scene="desk"] [data-desk="1"] { margin:.85em 0 }
-[data-scene="desk"] [data-desk="1"] .lc-choices .shiny-options-group { margin-top:.5em !important }
+.case-slip.is-choice { cursor:pointer }
+.case-slip.is-choice:hover { box-shadow:0 0 0 3px var(--upwr-rule),1px 3px 0 3px #44241c33 }
+.case-slip.is-choice:focus-visible { outline:3px solid var(--upwr-ink); outline-offset:2px }
+.case-slip.is-right { background:color-mix(in srgb,var(--upwr-cat-szalwia) 18%,var(--upwr-surface)); outline:3px solid var(--upwr-cat-szalwia); outline-offset:-3px }
+.case-slip.is-wrong { background:color-mix(in srgb,var(--upwr-accent) 12%,var(--upwr-surface)); outline:3px solid var(--upwr-accent); outline-offset:-3px }
 @media(max-width:760px){.case-desk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .detector-pair { display:grid; grid-template-columns:1fr 3.4fr; gap:1em; align-items:center }

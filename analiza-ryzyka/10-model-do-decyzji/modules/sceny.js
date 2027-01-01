@@ -152,20 +152,32 @@
   var scenes = {
     desk: function (cfg, ui) {
       const root = ui.root, names = root.querySelectorAll("[data-name][data-desk]");
-      const vote = root.querySelector("#i10_vote_check");
-      let f = 0, checked = false;
+      const cards = Array.from(root.querySelectorAll(".case-desk .case-slip"));
+      // vote: numer klikniętej kartki (0 = jeszcze nic); poprawna jest ostatnia.
+      let f = 0, vote = 0;
       function render() {
         const name = Array.from(names).find(el=>+el.dataset.desk===f).dataset.name;
         ui.set("head",head(name,"Kadr " + (f+1) + " z " + names.length));
         root.querySelectorAll("[data-desk]").forEach(el=>el.hidden = +el.dataset.desk!==f);
         root.querySelectorAll("[data-from]").forEach(el=>el.hidden = +el.dataset.from>f);
-        root.querySelector(".case-slip:last-child").classList.toggle("is-analyst", f===4);
+        root.querySelectorAll("[data-vote]").forEach(el=>el.hidden = +el.dataset.vote!==vote);
+        cards.forEach((el,i)=>{
+          const on = f===1, picked = on && vote===i+1, right = i===cards.length-1;
+          el.classList.toggle("is-choice", on);
+          el.classList.toggle("is-right", picked && right);
+          el.classList.toggle("is-wrong", picked && !right);
+          if (on) { el.setAttribute("role","button"); el.tabIndex = 0; el.setAttribute("aria-pressed",String(picked)); }
+          else ["role","tabindex","aria-pressed"].forEach(k=>el.removeAttribute(k));
+        });
+        cards[cards.length-1].classList.toggle("is-analyst", f===4);
         ui.ends(f,names.length);
-        if (f===1 && !checked) root.querySelector('[data-i10p="next"]').disabled = true;
-        vote.disabled = !root.querySelector('input[name="i10_vote"]:checked');
+        if (f===1 && !vote) root.querySelector('[data-i10p="next"]').disabled = true;
       }
-      vote.addEventListener("click",()=>{checked=true;render()});
-      root.addEventListener("change",e=>{if(e.target.name==="i10_vote"){checked=false;render()}});
+      const pick = i => { if (f===1) { vote = i+1; render(); } };
+      cards.forEach((el,i)=>{
+        el.addEventListener("click",()=>pick(i));
+        el.addEventListener("keydown",e=>{ if (f===1 && (e.key==="Enter"||e.key===" ")) { e.preventDefault(); pick(i); } });
+      });
       return {render, on:{prev:()=>{f=Math.max(0,f-1)},next:()=>{f=Math.min(names.length-1,f+1)}}};
     },
     // Kadry policzone w R: config.frames = [{name, svg, body}].
