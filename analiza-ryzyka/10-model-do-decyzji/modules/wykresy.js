@@ -323,8 +323,7 @@
       layers.unshift({ type: "segs", width: 13, items: items });
       layers.push({ type: "points", data: points, color: "#142842", size: 10 });
       return { x: [0, max * 1.25], y: [0.4, n + 0.6], layers: layers, yLabels: labels, noYGrid: true,
-        legend: [{ color: "#ff9f45", text: "w budżecie", box: true }, { color: "#dbe3e9", text: "poza budżetem", box: true },
-                 { color: P.ink, text: "kropka: scenariusz bazowy" }],
+        legend: [{ color: "#ff9f45", text: "w budżecie", box: true }, { color: "#dbe3e9", text: "poza budżetem", box: true }],
         xName: "P(TOP) na okres pracy: od scenariusza optymistycznego do ostrożnego", yName: "",
         aria: "Przedziały ryzyka po każdym działaniu w trzech scenariuszach przy u = " + u + "." };
     },
@@ -335,7 +334,7 @@
       S.setValue(el, "scen_text", "Najmniejsze ryzyko w budżecie " + budget + (same
         ? " daje w każdym scenariuszu: " + best[0] + "."
         : " zależy od scenariusza. " + SCENARIOS.map(function (name, j) { return (j ? "w " : "W ") + name + ": " + best[j]; }).join("; ") + "."));
-      S.setValue(el, "scen_settings", "Ustawienia z poprzednich rozdziałów: " + settingsLabel(s) + ".");
+      S.setValue(el, "scen_settings", "Kropka to scenariusz bazowy, liczba z prawej to wynik w scenariuszu ostrożnym. Ustawienia z poprzednich rozdziałów: " + settingsLabel(s) + ".");
     }
   };
 
