@@ -54,8 +54,10 @@ i10p_17_ui <- function(config) figure_panel(label = "Notatka", title = "Notatka 
   tags$div(`data-proto` = "P17", i10p_css, i10p17_css,
     i10_reads_figure("i10m_memo", config = c(config, list(missions = i10p_cfg$missions, efficacy = i10p_cfg$efficacy)),
       lc_toolbar(
-        lc_segmented("i10_recommend", "Działanie", setNames(bananpol$interventions$id, bananpol$interventions$label),
-          selected = "prevention", toggle = "vertical"),
+        # lc-sf-ctl: bez tej klasy silnik rycin nie zauważa zmiany wyboru.
+        htmltools::tagAppendAttributes(class = "lc-sf-ctl",
+          lc_segmented("i10_recommend", "Działanie", setNames(bananpol$interventions$id, bananpol$interventions$label),
+            selected = "prevention", toggle = "vertical")),
         lc_sf_slider("i10_target", "Limit P(TOP) na okres pracy (ćwiczeniowy)", .0005, .003, i10p_cfg$limit, .0001),
         lc_caption(lc_sf_value("memo_settings"))),
       tags$div(class = "i10memo", `aria-live` = "polite",

@@ -17,6 +17,9 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
       configs = lapply(xml2::xml_attr(scenes, "data-config"), function(x) if (is.na(x)) list() else jsonlite::fromJSON(x, simplifyVector = FALSE)),
       figs = xml2::xml_attr(xml2::xml_find_all(doc, "//div[contains(@class, 'lc-sf') and @data-fig]"), "data-fig"),
       ids = xml2::xml_attr(xml2::xml_find_all(doc, "//*[@id]"), "id"),
+      # Kontrolki rycin bez klasy lc-sf-ctl: silnik lcSF nie odświeża po nich ryciny.
+      deaf = xml2::xml_attr(xml2::xml_find_all(doc,
+        "//div[contains(concat(' ', @class, ' '), ' lc-sf ')]//*[self::input or self::select][not(ancestor-or-self::*[contains(concat(' ', @class, ' '), ' lc-sf-ctl ')])]"), "name"),
       head = paste(t$head, t$html),
       cfg = env$i10p_cfg,
       base = env$i10p_mission(),
@@ -29,6 +32,7 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
     "P11B", "P12", "P13B", "P15", "P16", "P17", "P18B")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
+  testthat::expect_length(res$deaf, 0L)
 
   # Sceny: kadry (P5A, P11B, P12) i interaktywne.
   testthat::expect_equal(sort(res$scenes),
