@@ -3,7 +3,8 @@
 #   i10ri_chain(stage) — „Łańcuch wyników”: stały rysunek w tekście na początku wykładu
 #                i na końcu rozdziałów 2, 3 i 4; stage mówi, które pola mają już liczbę.
 #   i10p_19_ui — „Nowe dane: co trzeba policzyć od nowa?” (P19), scena JS „lancuch”:
-#                ten sam rysunek, student zaznacza wyniki zależne od jednej zmiany.
+#                ten sam rysunek; krok 1: student wskazuje pole, do którego wchodzi nowa
+#                informacja, krok 2: zaznacza wyniki, które od niego zależą.
 #   i10p_20_ui — „Czy analityk dostał te liczby, o które prosił?” (P20), scena JS „prosba”.
 # Wszystkie liczby liczy i10ri_calc() z parametrów i10p_cfg; modules/proto_ri.js tylko
 # przełącza klasy i gotowe napisy z data-config.
@@ -58,7 +59,7 @@ i10ri_edge <- function(e, cls = "") {
 i10ri_node <- function(k, value = NULL, sub = NULL, pick = FALSE) {
   n <- i10ri_nodes[[k]]; cx <- n$x + i10ri_w / 2
   paste0(sprintf('<g class="i10ri-node%s" data-node="%s"%s>', if (is.null(value)) " is-empty" else "", k,
-      if (pick) sprintf(' data-i10p="node" data-value="%s" role="checkbox" aria-checked="false" tabindex="0" aria-label="%s"', k, n$name) else ""),
+      if (pick) sprintf(' data-i10p="node" data-value="%s" role="button" aria-pressed="false" tabindex="0" aria-label="%s"', k, n$name) else ""),
     sprintf('<rect class="body" x="%g" y="%g" width="%g" height="%g" rx="8" style="--tone:%s"/>', n$x, n$y, i10ri_w, i10ri_h, n$fill),
     sprintf('<text x="%g" y="%g" font-size="15" font-weight="600" text-anchor="middle">%s</text>', cx, n$y + 21, n$name),
     sprintf('<text class="i10p-mono num" x="%g" y="%g" font-weight="700" text-anchor="middle">%s</text>', cx, n$y + 53, if (is.null(value)) "?" else value),
@@ -91,7 +92,10 @@ i10ri_css <- tags$style(HTML("
   .i10ri-node.is-on .body { stroke: #142842; stroke-width: 3.5; }
   .i10ri-node[data-i10p] { cursor: pointer; }
   .i10ri-node.is-source, .is-checked .i10ri-node { cursor: default; }
-  .i10ri-node.is-source .tick, .is-checked .i10ri-node .tick { display: none; }
+  .i10ri-node.is-source .tick, .is-checked .i10ri-node .tick, .is-locating .i10ri-node .tick { display: none; }
+  .i10ri-node.is-source .body { stroke: #d7633c; stroke-width: 4; }
+  .is-locating .i10ri-node:hover .body { stroke: #142842; stroke-width: 3; }
+  .i10ri-step { min-height: 3.2em; margin: .6em 0; }
   .i10ri-node.is-good .body { stroke: #1f7a54; stroke-width: 4; }
   .i10ri-node.is-miss .body { stroke: #b3213f; stroke-width: 4; }
   .i10ri-node:focus { outline: none; }
@@ -150,33 +154,45 @@ i10p_chain4_ui <- i10ri_chain("Po ograniczeniu źródła ciepła", c(i10ri_ch3, 
 # P19 — CO TRZEBA POLICZYĆ OD NOWA
 # ============================================================================
 
-i10ri_case <- function(label, what, source, r, why) {
+# Co stoi w danym polu (odpowiedź na błędne wskazanie w kroku 1).
+i10ri_says <- list(
+  I = "jak często komora się przegrzewa", D = "jak często detektor milczy, gdy komora się przegrzeje",
+  fan = "czy jeden wentylator przepracuje cały okres", S = "jak często zawodzi cały układ chłodzenia",
+  top = "jak często Bananpol traci ochronę w jednym okresie pracy", rok = "jakie jest ryzyko w całym roku",
+  dec = "czy ryzyko mieści się w limicie", al = "jak często alarm oznacza prawdziwe przegrzanie")
+
+i10ri_case <- function(what, source, r, where, why) {
   new <- i10ri_text(r); old <- i10ri_text(i10ri_base)
-  need <- if (is.null(source)) "al" else i10ri_reach(source)
-  # Liczba zmienia się tylko tam, dokąd prowadzą strzałki.
-  stopifnot(all(names(old)[unlist(new) != unlist(old)] %in% c(source, need)))
-  list(label = label, what = what, source = source, need = as.list(need), old = old, new = new, why = why)
+  need <- i10ri_reach(source)
+  # Liczba zmienia się w polu z nową informacją i najwyżej tam, dokąd prowadzą strzałki.
+  moved <- names(old)[unlist(new) != unlist(old)]
+  stopifnot(source %in% moved, all(moved %in% c(source, need)))
+  list(what = what, source = source, need = as.list(need), old = old, new = new, where = where, why = why)
 }
 i10ri_cases <- local({
-  sens <- i10ri_calc(sens = .9); hot <- i10ri_calc(init = 2 * i10p_cfg$init)
+  sens <- i10ri_calc(sens = .9)
   list(
-    i10ri_case("Detektor: fałszywe alarmy", "Detektor zaczął częściej alarmować bez powodu: w 20% okresów bez przegrzania zamiast w 5%.",
-      NULL, i10ri_calc(fpr = .2), "Od nowa liczymy tylko wiarygodność alarmu. To ważne dla operatora, ale drzewo z niej nie korzysta, więc ryzyko utraty ochrony się nie zmienia."),
-    i10ri_case("Detektor: czułość", "Detektor wykrywa 90% przegrzań zamiast 95%.", "D", sens,
+    i10ri_case("Komora przegrzewa się dwa razy częściej, niż zakładaliśmy.", "I", i10ri_calc(init = 2 * i10p_cfg$init),
+      "Nowa informacja zmienia wprost częstość przegrzań, P(I).",
+      "Ryzyko rośnie dwa razy i przekracza limit, więc zmienia się też decyzja. Zmienia się nawet wiarygodność alarmu, choć detektor jest ten sam."),
+    i10ri_case("Serwis ustalił, że wentylatory się zużywają. Zamiast modelu wykładniczego bierzemy model Weibulla.", "fan", i10ri_calc(model = "weibull"),
+      "Model czasu życia opisuje jeden wentylator. Układ chłodzenia dopiero z niego korzysta.",
+      "Zmiana w wyniku z wykładu 07 przechodzi przez układ i drzewo aż do ryzyka rocznego. Detektora nie dotyczy, więc jego wyniki zostają."),
+    i10ri_case("Detektor wykrywa 90% przegrzań zamiast 95%.", "D", sens,
+      "Detektor przeoczy teraz 10% przegrzań, więc zmienia się P(D | I).",
       sprintf("Brak alarmu zdarza się dwa razy częściej, a ryzyko rośnie tylko o około %.0f%%, bo więcej zależy od chłodzenia. Decyzję trzeba sprawdzić, ale zostaje taka sama.", 100 * (sens$top / i10ri_base$top - 1))),
-    i10ri_case("Wentylator", "Serwis ustalił, że wentylatory się zużywają. Zamiast modelu wykładniczego bierzemy model Weibulla.", "fan",
-      i10ri_calc(model = "weibull"), "Zmiana w wyniku z wykładu 07 przechodzi przez układ i drzewo aż do ryzyka rocznego. Detektora nie dotyczy, więc jego wyniki zostają."),
-    i10ri_case("Komora", "Komora przegrzewa się dwa razy częściej, niż zakładaliśmy.", "I", hot,
-      "Ryzyko rośnie dwa razy i przekracza limit, więc zmienia się też decyzja. Zmienia się nawet wiarygodność alarmu, choć detektor jest ten sam."))
+    i10ri_case("Detektor zaczął częściej alarmować bez powodu: w 20% okresów bez przegrzania zamiast w 5%.", "al", i10ri_calc(fpr = .2),
+      "Fałszywe alarmy zmieniają tylko to, jak bardzo można wierzyć alarmowi. Przegrzania detektor wykrywa tak samo jak wcześniej.",
+      "Z tego pola nie wychodzi żadna strzałka, więc dalej nic się nie zmienia. To ważna liczba dla operatora, ale ryzyko utraty ochrony zostaje takie samo."))
 })
 stopifnot(i10ri_text(i10ri_calc(init = 2 * i10p_cfg$init))$dec == "za dużo")
 
 i10p_19_ui <- i10p_scene_ui("P19", "zadanie", "Nowe dane: co trzeba policzyć od nowa?", "lancuch", proto = FALSE,
-  list(cases = i10ri_cases, sym = lapply(i10ri_nodes, function(n) n$sym)),
+  list(cases = i10ri_cases, sym = lapply(i10ri_nodes, function(n) n$sym), says = i10ri_says),
   i10ri_css,
-  i10p_seg("case", "Skąd przyszła informacja", setNames(as.character(seq_along(i10ri_cases) - 1L), vapply(i10ri_cases, function(x) x$label, ""))),
+  i10p_seg("case", "Nowa informacja", setNames(as.character(seq_along(i10ri_cases) - 1L), paste("Przykład", seq_along(i10ri_cases)))),
   i10p_out("what", class = "i10ri-task", `aria-live` = "polite"),
-  tags$p(tags$strong("Zadanie:"), " zaznacz wszystkie wyniki, które trzeba policzyć od nowa. Pozostałe zostają takie, jak były."),
+  i10p_out("task", class = "i10ri-step", `aria-live` = "polite"),
   i10ri_svg("Łańcuch wyników do zaznaczania", role = "group", paste0(
     paste(vapply(i10ri_side, i10ri_edge, "", cls = "is-side"), collapse = ""), paste(vapply(i10ri_edges, i10ri_edge, ""), collapse = ""),
     paste(vapply(names(i10ri_nodes), function(k) i10ri_node(k, i10ri_text(i10ri_base)[[k]], pick = TRUE), ""), collapse = ""))),

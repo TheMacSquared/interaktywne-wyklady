@@ -65,7 +65,7 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
   # Łańcuch (P19): liczby ruszają się tylko tam, dokąd prowadzą strzałki od miejsca zmiany.
   for (case in res$configs[[which(res$scenes == "lancuch")]]$cases) {
     moved <- names(case$old)[unlist(case$old) != unlist(case$new)]
-    testthat::expect_true(all(moved %in% c(unlist(case$need), case$source)), info = case$label)
+    testthat::expect_true(all(moved %in% c(unlist(case$need), case$source)), info = case$what)
   }
   # P20: błędna liczba w każdym zestawie zawyża ryzyko.
   for (set in res$configs[[which(res$scenes == "prosba")]]$sets) testthat::expect_gt(as.numeric(set$ratio), 1)
