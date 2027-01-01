@@ -18,7 +18,7 @@ w którym miałby zostać. Tam, gdzie są warianty, nad panelem jest notka
 | Rozdz. | Prototyp | Rodzaj | Plik | Decyzja do podjęcia |
 |---|---|---|---|---|
 | 1 | P1 „Cztery liczby na biurku” | scena | ra | miejsce: przed głosowaniem (B) czy po nim (A); stoi w obu |
-| 1 | P2 „Cztery protokoły okresu pracy” | przykłady | rb | przyjąć / odrzucić (obraz przykładu 10.1) |
+| 1 | P2 „Cztery okresy pracy na diagramie zdarzeń” | przykłady | rb | przyjęty 2027-01-01 (zastąpił oś czasu i dawny przykład 10.1; przykłady przenumerowane) |
 | 1 | P3 „Awaria to nie niedostępność” | przypadek brzegowy | rb | przyjąć / odrzucić; oś roku jest wymyślona |
 | 1 | P4 „Osiem pytań, osiem modeli” | domknięcie (mapa kursu) | rb | zastępuje listę „Wybierz pytanie” albo stoi obok |
 | 2 | P5A „10 000 okresów pracy, dwa pytania” | pojęcie (kadry) | rc | P5A, P5B albo oba (różne miejsca) |

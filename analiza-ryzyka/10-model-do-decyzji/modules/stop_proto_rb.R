@@ -1,8 +1,8 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa rb: P2, P3, P4 ----------------------
 #
-#   i10p_2_ui — Scena „Cztery protokoły okresu pracy” (P2), 5 kadrów policzonych w R:
-#               cztery okresy pracy na osi czasu i zestawienie. Zdarzenia (I, D, S) i werdykt
-#               TOP = I ∩ (D ∪ S) wynikają z flag okresów pracy; liczby z i10p_cfg.
+#   i10p_2_ui — „Cztery okresy pracy na diagramie zdarzeń” (P2), scena JS „diagram”
+#               (modules/proto_rb.js): student wskazuje miejsce okresu na diagramie
+#               z kołami I, D, S; pole TOP = I ∩ (D ∪ S) jest wyróżnione.
 #   i10p_3_ui — Scena „Awaria to nie brak gotowości” (P3), scena JS „rok”
 #               (modules/proto_rb.js): suwak dnia przegrzania na osi roku,
 #               okna niesprawności z i10p3_cfg (dane scenariusza, nie model).
@@ -12,136 +12,72 @@
 # sceny.js (window.lcI10) i proto_rb.js (scena „rok”).
 
 # ============================================================================
-# P2 — CZTERY PROTOKOŁY OKRESU PRACY
+# P2 — CZTERY OKRESY PRACY NA DIAGRAMIE ZDARZEŃ
 # ============================================================================
 
-# Chwile zatrzymania jako ułamki wymaganego czasu pracy (scenariusz, nie parametr modelu).
-i10p2_stop_a <- 0.4   # sterownik C w okresie pracy a
-i10p2_stop_c <- 0.2   # wentylator A w okresie pracy c
-
-i10p2_T <- function() i10p_cfg$time
-i10p2_h <- function(frac) i10p_num(frac * i10p2_T(), 0)
-
-# Zdarzenia: I przegrzanie; D detektor milczy; S = sterownik zatrzymany
-# albo oba wentylatory zatrzymane; TOP = I ∩ (D ∪ S).
-i10p2_missions <- list(
-  list(name = "Okres a", demand = TRUE, detector = "alarm", ctrl_stop = i10p2_stop_a,
-    fan_a_stop = NA, fan_b_stop = NA, dim = FALSE, expect = TRUE,
-    zapis = "I ∩ Dᶜ ∩ S", short = "padł sterownik",
-    text = paste0("Przegrzanie wykryto, ale po ", i10p2_h(i10p2_stop_a), " ", i10p_cfg$unit,
-      " zatrzymał się sterownik. Sterownik jest szeregowy, więc chłodzenia zabrakło. ",
-      "Wentylatory A i B pracują do końca, lecz bez sterownika nie dają chłodzenia.")),
-  list(name = "Okres b", demand = FALSE, detector = "fałszywy", ctrl_stop = NA,
-    fan_a_stop = NA, fan_b_stop = NA, dim = FALSE, expect = FALSE,
-    zapis = "Iᶜ", short = "fałszywy alarm",
-    text = "Alarm był fałszywy. Bez przegrzania ochrony nie da się utracić; zbędne uruchomienie ma koszt, ale leży poza TOP."),
-  list(name = "Okres c", demand = TRUE, detector = "alarm", ctrl_stop = NA,
-    fan_a_stop = i10p2_stop_c, fan_b_stop = NA, dim = FALSE, expect = FALSE,
-    zapis = "I ∩ Dᶜ ∩ Sᶜ", short = "padł tylko A",
-    text = paste0("Wentylator A zatrzymał się po ", i10p2_h(i10p2_stop_c), " ", i10p_cfg$unit,
-      ", B pracował do końca. Jeden wentylator wystarcza.")),
-  list(name = "Okres d", demand = TRUE, detector = "milczy", ctrl_stop = NA,
-    fan_a_stop = NA, fan_b_stop = NA, dim = TRUE, expect = TRUE,
-    zapis = "I ∩ D", short = "detektor milczał",
-    text = "Detektor milczał. Sprawny układ nie pomoże, jeśli nie dostanie sygnału.")
+# Zdarzenia: I przegrzanie; D przegrzania nie wykryto; S chłodzenie nie wytrzymało
+# (stoi sterownik albo oba wentylatory). TOP = I ∩ (D ∪ S).
+# Chwile zatrzymania to ułamki wymaganego czasu pracy (scenariusz, nie parametr modelu).
+i10p2_h <- function(frac) paste(i10p_num(frac * i10p_cfg$time, 0), i10p_cfg$unit)
+i10p2_cases <- list(
+  list(k = "a", I = TRUE, D = FALSE, S = TRUE, at = c(300, 128), zapis = "I ∩ Dᶜ ∩ S",
+    text = sprintf("Komora się przegrzała, detektor dał alarm. Po %s zatrzymał się sterownik.", i10p2_h(0.4)),
+    why = "Sterownik jest jeden. Gdy stanie, sprawne wentylatory nie pomogą."),
+  list(k = "b", I = FALSE, D = FALSE, S = FALSE, at = c(48, 62), zapis = "Iᶜ ∩ Dᶜ ∩ Sᶜ",
+    text = "Temperatura była w normie, ale detektor dał alarm. Wentylatory pracowały przez cały okres.",
+    why = "To był fałszywy alarm. Zbędne uruchomienie kosztuje, ale ochrony nie utracono."),
+  list(k = "c", I = TRUE, D = FALSE, S = FALSE, at = c(222, 62), zapis = "I ∩ Dᶜ ∩ Sᶜ",
+    text = sprintf("Komora się przegrzała, detektor dał alarm. Po %s zatrzymał się wentylator A, B pracował do końca.", i10p2_h(0.2)),
+    why = "Zepsuł się element, ale nie układ: jeden wentylator wystarcza."),
+  list(k = "d", I = TRUE, D = TRUE, S = FALSE, at = c(160, 172), zapis = "I ∩ D ∩ Sᶜ",
+    text = "Komora się przegrzała, ale detektor milczał. Sterownik i wentylatory były sprawne.",
+    why = "Sprawny układ nie pomoże, jeśli nie dostanie sygnału.")
 )
+# Koła diagramu: środek i promień. D leży w całości w I, S wystaje poza I, D i S się przecinają.
+i10p2_circles <- list(I = c(235, 150, 128), D = c(186, 160, 62), S = c(312, 150, 82))
+# Kontrola: miejsce każdego okresu na diagramie zgadza się z jego zdarzeniami.
+stopifnot(all(vapply(i10p2_cases, function(x) all(vapply(c("I", "D", "S"), function(e) {
+  z <- i10p2_circles[[e]]
+  (sqrt(sum((x$at - z[1:2])^2)) < z[3]) == x[[e]]
+}, NA)), NA)))
 
-i10p2_top <- function(m) {
-  S <- !is.na(m$ctrl_stop) || (!is.na(m$fan_a_stop) && !is.na(m$fan_b_stop))
-  D <- m$detector == "milczy"
-  m$demand && (D || S)
-}
-# Kontrola: werdykt z flag zgadza się z zapisem w wykładzie (TOP w okresach pracy a i d).
-stopifnot(identical(vapply(i10p2_missions, i10p2_top, logical(1)),
-                    vapply(i10p2_missions, function(m) m$expect, logical(1))))
+i10p2_css <- tags$style(HTML("
+  .i10p2-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1em; align-items: center; }
+  .i10p2-list { display: grid; gap: .45em; }
+  .i10p2-list button { font: inherit; font-size: .9em; line-height: 1.35; text-align: left; color: var(--upwr-ink); cursor: pointer;
+    background: var(--upwr-surface); border: 1px solid var(--upwr-rule); border-radius: 6px; padding: .5em .7em; }
+  .i10p2-list button[aria-pressed='true'] { border-color: var(--upwr-ink); box-shadow: inset 0 0 0 1px var(--upwr-ink); }
+  .i10p2-list button.is-placed { background: color-mix(in srgb, var(--upwr-sage) 18%, var(--upwr-surface)); border-color: var(--upwr-sage); }
+  .i10p2-list button:focus-visible { outline: 3px solid var(--upwr-accent); outline-offset: 2px; }
+  .i10p2-venn { cursor: crosshair; }
+  .i10p2-venn .zone { fill: color-mix(in srgb, var(--upwr-accent) 20%, var(--upwr-surface)); }
+  .i10p2-venn .ring { fill: none; stroke: var(--upwr-ink); stroke-width: 2; }
+  .i10p2-venn .key { fill: transparent; }
+  .i10p2-venn .key:focus { outline: none; }
+  .i10p2-venn .key:focus-visible { stroke: var(--upwr-accent); stroke-width: 3; }
+  .i10p2-venn .miss { stroke: var(--upwr-accent); stroke-width: 4; stroke-linecap: round; }
+  .i10p2-venn .pin { fill: var(--upwr-ink); }
+  .i10p2-list .i10p2-zapis { display: block; margin-top: .25em; }
+  .i10p2-tools { align-items: center; gap: 1em; }
+  .i10p-scene .i10p2-zapis[hidden] { display: none; }
+  .i10p2-say { min-height: 3.2em; margin: .6em 0 0; }
+  @media (max-width: 700px) { .i10p2-grid { grid-template-columns: minmax(0, 1fr); } }
+"))
 
-# Werdykt: ramka i napis TOP (akcent) albo brak TOP (szałwia).
-i10p2_verdict <- function(top, x, y, w, h, size = 22) {
-  paste0(
-    sprintf('<rect class="%s" x="%g" y="%g" width="%g" height="%g" rx="6"/>',
-      if (top) "i10p-box-hit" else "i10p-box-ok", x, y, w, h),
-    sprintf('<text class="%s" x="%g" y="%g" font-size="%g" font-weight="700" text-anchor="middle">%s</text>',
-      if (top) "i10p-bad" else "i10p-ok", x + w / 2, y + h / 2 + size / 3, size, if (top) "TOP" else "brak TOP")
-  )
-}
-
-i10p2_mission_svg <- function(m) {
-  T <- i10p2_T(); W <- 420; X0 <- 180; BH <- 24
-  xo <- function(t) X0 + t / T * W
-  yo <- function(i) 40 + (i - 1) * 46          # górna krawędź wiersza i (1–5)
-  mid <- function(i) yo(i) + BH / 2
-  labels <- c("Przegrzanie I", "Detektor", "Sterownik C", "Wentylator A", "Wentylator B")
-  rows <- vapply(seq_along(labels), function(i)
-    sprintf('<text x="0" y="%g" font-size="14">%s</text>', mid(i) + 5, labels[i]), character(1))
-
-  # Wiersz 1: przegrzanie.
-  demand <- if (m$demand)
-    paste0(sprintf('<rect class="i10p-fill-warn" x="%g" y="%g" width="%g" height="%g" rx="3"/>', X0, yo(1), W, BH),
-      sprintf('<text x="%g" y="%g" font-size="13">jest od początku okresu pracy</text>', X0 + 10, mid(1) + 5))
-  else
-    paste0(sprintf('<rect class="i10p-fill-idle" x="%g" y="%g" width="%g" height="%g" rx="3"/>', X0, yo(1), W, BH),
-      sprintf('<text class="i10p-subtle" x="%g" y="%g" font-size="13">brak</text>', X0 + 10, mid(1) + 5))
-
-  # Wiersz 2: detektor — znacznik przy t = 0.
-  det <- if (m$detector == "milczy")
-    c(cls = "i10p-fill-bad", txt = "i10p-bad", label = "milczy")
-  else
-    c(cls = "i10p-fill-ok", txt = "i10p-ok", label = if (m$detector == "fałszywy") "alarm (fałszywy)" else "alarm")
-  detector <- paste0(
-    sprintf('<circle class="%s" cx="%g" cy="%g" r="7"/>', det[["cls"]], X0, mid(2)),
-    sprintf('<text class="%s" x="%g" y="%g" font-size="13">%s</text>', det[["txt"]], X0 + 16, mid(2) + 5, det[["label"]]))
-
-  # Wiersze 3–5: pasek pracy do chwili zatrzymania, dalej bezczynność.
-  bar <- function(i, stop_frac) {
-    end <- if (is.na(stop_frac)) T else stop_frac * T
-    paste0(
-      sprintf('<rect class="i10p-fill-ok" x="%g" y="%g" width="%g" height="%g" rx="3"/>', xo(0), yo(i), xo(end) - xo(0), BH),
-      if (end < T) paste0(
-        sprintf('<rect class="i10p-fill-idle" x="%g" y="%g" width="%g" height="%g" rx="3"/>', xo(end), yo(i), xo(T) - xo(end), BH),
-        sprintf('<text class="i10p-mono" x="%g" y="%g" font-size="12">stop %s %s</text>', xo(end) + 6, mid(i) + 4,
-          i10p_num(end, 0), i10p_cfg$unit)) else "")
-  }
-  dimmed <- function(s, on) if (on) paste0('<g opacity=".45">', s, "</g>") else s
-  ctrl <- dimmed(bar(3, m$ctrl_stop), m$dim)
-  fan_a <- dimmed(bar(4, m$fan_a_stop), m$dim)
-  fan_b <- dimmed(bar(5, m$fan_b_stop), m$dim)
-
-  verdict <- paste0(
-    i10p2_verdict(i10p2_top(m), 630, 40, 156, 70),
-    sprintf('<text class="i10p-mono" x="708" y="134" font-size="14" text-anchor="middle">%s</text>', m$zapis))
-
-  i10p_svg(800, 310, paste0(m$name, ": ", m$short, "."),
-    paste(rows, collapse = ""), demand, detector, ctrl, fan_a, fan_b, verdict,
-    i10p_axis(xo, 270, c(0, T / 4, T / 2, 3 * T / 4, T), label = i10p_cfg$unit,
-      labels = i10p_num(c(0, T / 4, T / 2, 3 * T / 4, T), 0)))
-}
-
-i10p2_table_svg <- function() {
-  rows <- vapply(seq_along(i10p2_missions), function(i) {
-    m <- i10p2_missions[[i]]; top <- i10p2_top(m)
-    top_y <- 24 + (i - 1) * 64; mid <- top_y + 24
-    paste0(
-      if (i > 1) sprintf('<line class="i10p-grid" x1="20" x2="780" y1="%g" y2="%g"/>', top_y - 8, top_y - 8) else "",
-      sprintf('<text class="i10p-mono" x="24" y="%g" font-size="20" font-weight="700">%s</text>', mid + 7, substr(m$name, 7, 7)),
-      sprintf('<text class="i10p-mono" x="64" y="%g" font-size="14">%s</text>', mid + 5, m$zapis),
-      sprintf('<text x="300" y="%g" font-size="14">%s</text>', mid + 5, m$short),
-      sprintf('<rect class="%s" x="610" y="%g" width="150" height="30" rx="15"/>',
-        if (top) "i10p-box-hit" else "i10p-box-ok", mid - 15),
-      sprintf('<text class="%s" x="685" y="%g" font-size="14" font-weight="700" text-anchor="middle">%s</text>',
-        if (top) "i10p-bad" else "i10p-ok", mid + 5, if (top) "TOP" else "brak TOP"))
-  }, character(1))
-  i10p_svg(800, 270, "Zestawienie: okresy a i d kończą się TOP, b i c nie.", paste(rows, collapse = ""))
-}
-
-i10p2_frames <- c(
-  lapply(i10p2_missions, function(m) list(name = m$name, text = m$text, read = NULL)),
-  list(list(name = "Zestawienie",
-    text = "Ochronę utracono w okresach pracy a i d. W nawiasie jest suma D ∪ S: brak każdej z dwóch funkcji wystarcza.",
-    read = "TOP = I ∩ (D ∪ S)"))
-)
-
-i10p_2_ui <- i10p_frames_ui("P2", "przykłady", "Zdarzenia I, D, S w czterech protokołach okresu pracy", i10p2_frames,
-  function(i) if (i <= length(i10p2_missions)) i10p2_mission_svg(i10p2_missions[[i]]) else i10p2_table_svg())
+i10p_2_ui <- i10p_scene_ui("P2", "przykłady", "Cztery okresy pracy na diagramie zdarzeń", "diagram", proto = FALSE,
+  list(cases = i10p2_cases, circles = i10p2_circles),
+  i10p2_css,
+  tags$div(class = "i10p2-grid",
+    tags$div(class = "i10p2-list", role = "group", `aria-label` = "Okresy pracy", lapply(i10p2_cases, function(x)
+      tags$button(type = "button", `data-i10p` = "pick", `data-case` = x$k, `aria-pressed` = "false", tags$strong(x$k), " ", x$text,
+        tags$span(class = "i10p2-zapis", hidden = NA, lc_im(x$zapis))))),
+    i10p_out("stage")),
+  tags$div(`aria-live` = "polite", class = "i10p2-say", i10p_out("say")),
+  tags$div(class = "i10p-nav i10p2-tools",
+    tags$button(type = "button", class = "lc-action is-solid", `data-i10p` = "zapis", `aria-pressed` = "false", "Pokaż zapis"),
+    tags$span(class = "i10p2-zapis", hidden = NA, lc_im("TOP = I ∩ (D ∪ S)")),
+    tags$span(class = "i10p2-zapis", hidden = NA, i10p_out("pole"))),
+  lc_caption("I: komora się przegrzała. D: przegrzania nie wykryto. S: chłodzenie nie wytrzymało do końca okresu."))
 
 # ============================================================================
 # P3 — AWARIA TO NIE NIEDOSTĘPNOŚĆ
