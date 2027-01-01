@@ -71,7 +71,7 @@ html[data-st] .lc-focus-btn {display:none}
 }
 .st-model .st-folds:not(.st-card) details {padding:.18em .6em}
 .st-model .st-folds:not(.st-card) summary {min-height:1.75em}
-.st-model :is(.z6p16a-rows,.i10p17-rows).st-folds details>span {white-space:normal}
+.st-model :is(.z6p16a-rows).st-folds details>span {white-space:normal}
 .st-model .st-quartet {grid-template-columns:repeat(2,minmax(0,1fr));max-width: min(100%, 78vh);margin:auto}
 .st-quartet-toggle {
   display:grid;place-items:center;flex:none;margin-inline-start:auto;
@@ -249,9 +249,23 @@ html[data-st] .lc-focus-btn {display:none}
 .case-value { font:700 2em/1.1 var(--upwr-mono) }
 .case-desk .case-slip { font-size:.9em; line-height:1.35 }
 .case-slip em { border-top:1px solid var(--upwr-rule); padding-top:.45em }
+.case-missing { border-top:1px solid var(--upwr-rule); padding-top:.45em }
 .case-slip [data-from="4"] { margin-top:auto; font-size:.9em }
+.case-slip .case-stamp {
+  position:absolute; top:2.1em; right:.5em; margin:0; transform:rotate(-9deg);
+  font:700 .74em/1 var(--upwr-mono); letter-spacing:.04em; text-transform:uppercase;
+  color:var(--upwr-accent); border:2px solid; border-radius:4px; padding:.35em .45em;
+}
+.case-slip .case-stamp.is-ok { color:var(--upwr-cat-szalwia) }
+@media(max-width:760px){.case-slip .case-stamp { font-size:.58em; top:4.9em; right:.4em }}
+[data-scene="desk"] .case-slip.is-analyst { outline-color:var(--upwr-cat-szalwia) }
 [data-scene="desk"] [hidden] { display:none !important }
 [data-scene="desk"] [data-desk="1"] { margin:.85em 0 }
+.case-slip.is-choice { cursor:pointer }
+.case-slip.is-choice:hover { box-shadow:0 0 0 3px var(--upwr-rule),1px 3px 0 3px #44241c33 }
+.case-slip.is-choice:focus-visible { outline:3px solid var(--upwr-ink); outline-offset:2px }
+.case-slip.is-right { background:color-mix(in srgb,var(--upwr-cat-szalwia) 18%,var(--upwr-surface)); outline:3px solid var(--upwr-cat-szalwia); outline-offset:-3px }
+.case-slip.is-wrong { background:color-mix(in srgb,var(--upwr-accent) 12%,var(--upwr-surface)); outline:3px solid var(--upwr-accent); outline-offset:-3px }
 @media(max-width:760px){.case-desk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .detector-pair { display:grid; grid-template-columns:1fr 3.4fr; gap:1em; align-items:center }

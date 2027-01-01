@@ -86,9 +86,19 @@ Kanoniczne komponenty:
 
 ### Wzór z objaśnieniami krokowymi
 
+Litery i zapisy bierzemy ze wspólnego słownika [OZNACZENIA.md](OZNACZENIA.md).
+
 Ogólna reguła jest w `shared/DESIGN_CONTRACT.md` (sekcja „Wzór z objaśnieniami krokowymi”). W analizie ryzyka objaśnienia wzoru (części ⟦k|…⟧ z `notes` i symbole z `legend`) pokazuje `risk_formula()` przez `lc_formula_steps()`; prototypy oglądane 2026-12-15 pod wzorami 1.7, 4.5 i 4.7. Karty zastępują też akapit „gdzie: …”.
 
 - Symbol z `legend` podświetla się we wzorze tylko tam, gdzie stoi w nim dosłownie (`risk_mark_symbols()`); inaczej karta go tylko opisuje. Gdy podświetlenie ma działać, oznacz część w `tex` znacznikiem ⟦k|…⟧ i opisz ją w `notes` albo zostaw w `legend` (numery symboli z legendy idą po numerach z `notes`).
+
+### Wzór znany z wcześniejszego wykładu
+
+Wzór wprowadzony w innym wykładzie nie dostaje nowego numeru ani objaśnień krokowych, bo nowy numer sugeruje nową treść. Stawia go `risk_formula_known(tex, num, lecture)`: sam zapis, a po prawej numer źródłowy z odsyłaczem, np. „(3.4) wykład 03”. Odsyłacz otwiera wykład na kotwicy `#wzor-3.4`.
+
+- W tekście, przykładach i quizach odsyłamy do numeru źródłowego („wzór (3.4)”), także wtedy, gdy podstawiono już dane.
+- Oznaczenia bierzemy z wykładu źródłowego. Zdanie przed wzorem mówi, skąd go znamy i co się zmienia w rolach symboli.
+- Własny numer mają tylko wzory nowe w danym wykładzie; numeracja pozostaje ciągła.
 
 ### Wzór z adnotacjami
 
@@ -118,8 +128,10 @@ i „Co już umiemy”. We wszystkich wykładach jest to osobny rozdział 00
   Kadr z danymi to czysty schemat (`rs_diagram()`) z ikonami i liczbami.
   Przedmiot wygląda tak samo we wszystkich kadrach.
 - **Pytanie z Bananpolu:** jeden akapit z rozwidleniem „jeśli…, to…”.
-- **Mapa wykładu:** `lc_map_table()`: pytanie, rozdział, narzędzie. Nazwy
-  rozdziałów są takie same jak `title`; po zmianie tytułu popraw mapę.
+- **Mapa wykładu:** `lc_map_table()` z `case_questions`: numer rozdziału,
+  pytanie ogólne (dobre w każdej firmie), to samo pytanie w Bananpolu,
+  narzędzie. Pytań jest tyle, ile rozdziałów bez ściągi, w tej samej
+  kolejności; po zmianie układu rozdziałów popraw mapę.
 - **Co już umiemy:** co wraca z wcześniejszych wykładów i co jest nowe.
 
 Po dodaniu rozdziału popraw `chapter_count` w `R/course_catalog.R`
@@ -387,15 +399,21 @@ Tekst pomocniczy (`--upwr-ink-subtle`) ma w jasnym motywie kolor `#6e665c`
 
 ## Bloki treści v2
 
-Hierarchię niesie typografia: etykiety, numeracja, odstępy, kreski. Tło mają
-tylko widgety (`figure_panel()`) i pułapki (`lc_warn()`). Marginesu bocznego
-nie ma; treść stoi w jednej kolumnie.
+Wykład ma formę skryptu: ciągły tekst w jednej kolumnie, bez marginesu bocznego.
+Hierarchię niesie typografia: etykiety, numeracja, odstępy, kreski. Ramkę albo
+tło dostają tylko elementy, które warto znaleźć wzrokiem: widgety
+(`figure_panel()`), definicje (`kind = "def"`), pułapki (`lc_warn()`) i listy (`lc_list()`, `lc_columns()`).
+Akapitów, przykładów i zwykłych notek nie zamieniamy w kafelki.
 
 | Blok | Komponent |
 |---|---|
 | Akapit | `lc_p()` |
 | Notka z etykietą (Uwaga, Przykład, Jak czytać, Zasada…) | `lc_note(label, ...)`; „Zasada”: `rule = TRUE` |
+| Definicja | `lc_note(..., kind = "def")` (w analizie ryzyka `risk_definition()`): ramka, plakietka i tytuł jak w scenie |
+| Zadanie przed widgetem („Do zrobienia”) | `lc_note(..., kind = "try")` (w analizie ryzyka `risk_try()`): układ notki z zieloną kreską i etykietą, bez tła |
+| Lista w tekście | `lc_list()` albo `lc_columns()`; zob. „Listy w tekście” w `shared/DESIGN_CONTRACT.md` |
 | Wzór | `lc_formula_box()` (bez tła) |
+| Zapis w zdaniu | zwykły tekst, składany przy budowaniu; zob. „Zapis matematyczny w zdaniach” w `shared/DESIGN_CONTRACT.md` |
 | Pułapka | `lc_warn(label, ...)` |
 | Podsumowanie sekcji | `lc_recap(...)` |
 | Widget | `figure_panel()` |
@@ -414,7 +432,9 @@ Zasady:
    `lc_more("Rozwiązanie", …)` z treścią złożoną przy budowaniu, bez przycisku „Pokaż rozwiązanie”;
    przycisk zostaje tylko wtedy, gdy odsłania coś w samym widgecie (np.
    odpowiedzi w tabeli).
-2. Etykieta stoi w wiszącej kolumnie notki, nie w ramce. Pogrubione wstępy typu
+2. Etykieta i tytuł notki stoją nad treścią, pod cienką kreską. Notki, przykłady
+   i rozwiązania zajmują całą szerokość tekstu: bez wciętej kolumny i bez
+   etykiety z boku. W definicji etykieta jest plakietką na ramce. Pogrubione wstępy typu
    `tags$strong("Przykład:")` na początku akapitu zamieniamy na
    `lc_note("Przykład", ...)`.
 3. Najwyżej jedna `lc_note(rule = TRUE)` i jedna `lc_warn()` na sekcję `lc_h2()`.

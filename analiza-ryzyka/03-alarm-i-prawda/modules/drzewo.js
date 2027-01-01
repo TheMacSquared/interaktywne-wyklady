@@ -23,26 +23,26 @@
       return [["Do alarmu prowadzą dwie drogi: przez awarię i bez awarii.", ""]];
     } },
     { name: "Pytanie dyżurnego", on: ALARM, lines: function (v) {
-      return [["P(A | 🚨) = P(A ∩ 🚨) / P(🚨)", "definicja warunku: licznik to jedna droga, mianownik to wszystkie alarmy"]];
+      return [["P(A | alarm) = P(A ∩ alarm) / P(alarm)", "definicja warunku: licznik to jedna droga, mianownik to wszystkie alarmy"]];
     } },
     { name: "Licznik", on: HIT_PATH, lines: function (v) {
-      return [["P(A | 🚨) = P(A ∩ 🚨) / P(🚨)", "definicja warunku"],
-        ["P(A ∩ 🚨) = P(A) · P(🚨 | A) = " + f(v.p, 3) + " · " + f(v.s, 2) + " = " + f(v.p * v.s, 4), "reguła mnożenia: idziemy po drodze przez awarię"]];
+      return [["P(A | alarm) = P(A ∩ alarm) / P(alarm)", "definicja warunku"],
+        ["P(A ∩ alarm) = P(A) · P(alarm | A) = " + f(v.p, 3) + " · " + f(v.s, 2) + " = " + f(v.p * v.s, 4), "reguła mnożenia: idziemy po drodze przez awarię"]];
     } },
     { name: "Mianownik", on: HIT_PATH.concat(FA_PATH, ["b-alarm"]), lines: function (v) {
-      return [["P(A | 🚨) = P(A ∩ 🚨) / P(🚨)", "definicja warunku"],
-        ["P(A ∩ 🚨) = " + f(v.p * v.s, 4), "reguła mnożenia"],
-        ["P(🚨) = " + f(v.p * v.s, 4) + " + " + f(1 - v.p, 3) + " · " + f(v.f, 2) + " = " + f(v.p * v.s + (1 - v.p) * v.f, 4), "prawdopodobieństwo całkowite: suma obu dróg do alarmu"]];
+      return [["P(A | alarm) = P(A ∩ alarm) / P(alarm)", "definicja warunku"],
+        ["P(A ∩ alarm) = " + f(v.p * v.s, 4), "reguła mnożenia"],
+        ["P(alarm) = " + f(v.p * v.s, 4) + " + " + f(1 - v.p, 3) + " · " + f(v.f, 2) + " = " + f(v.p * v.s + (1 - v.p) * v.f, 4), "prawdopodobieństwo całkowite: suma obu dróg do alarmu"]];
     } },
     { name: "Wynik", on: HIT_PATH.concat(FA_PATH, ["b-alarm"]), lines: function (v) {
       var den = v.p * v.s + (1 - v.p) * v.f;
-      return [["P(A ∩ 🚨) = " + f(v.p * v.s, 4) + ",  P(🚨) = " + f(den, 4), "licznik i mianownik"],
-        ["P(A | 🚨) = " + f(v.p * v.s, 4) + " / " + f(den, 4) + " ≈ " + f(v.p * v.s / den, 3), "wzór Bayesa (3.4): " + n(v.tp) + " z " + n(v.tp + v.fp) + " alarmów jest prawdziwych"]];
+      return [["P(A ∩ alarm) = " + f(v.p * v.s, 4) + ",  P(alarm) = " + f(den, 4), "licznik i mianownik"],
+        ["P(A | alarm) = " + f(v.p * v.s, 4) + " / " + f(den, 4) + " ≈ " + f(v.p * v.s / den, 3), "wzór Bayesa (3.4): " + n(v.tp) + " z " + n(v.tp + v.fp) + " alarmów jest prawdziwych"]];
     } },
     { name: "A cisza?", on: QUIET, quiet: true, lines: function (v) {
       var den = v.p * (1 - v.s) + (1 - v.p) * (1 - v.f);
-      return [["P(A | 🔕) = " + f(v.p, 3) + " · " + f(1 - v.s, 2) + " / " + f(den, 4) + " ≈ " + f(v.p * (1 - v.s) / den, 5), "ta sama konstrukcja dla ciszy: " + n(v.fn) + " przeoczonych awarii na " + n(v.fn + v.tn) + " cichych zmian"],
-        ["P(Aᶜ | 🔕) ≈ " + f((1 - v.p) * (1 - v.f) / den, 4), "wzór (3.5): cisza jest bardzo wiarygodna, alarm znacznie mniej"]];
+      return [["P(A | cisza) = " + f(v.p, 3) + " · " + f(1 - v.s, 2) + " / " + f(den, 4) + " ≈ " + f(v.p * (1 - v.s) / den, 5), "ta sama konstrukcja dla ciszy: " + n(v.fn) + " przeoczonych awarii na " + n(v.fn + v.tn) + " cichych zmian"],
+        ["P(Aᶜ | cisza) ≈ " + f((1 - v.p) * (1 - v.f) / den, 4), "wzór (3.5): cisza jest bardzo wiarygodna, alarm znacznie mniej"]];
     } }
   ];
 

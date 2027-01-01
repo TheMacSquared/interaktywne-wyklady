@@ -14,9 +14,9 @@
 # ============================================================================
 
 s8p1_r <- 0.9
-s8p1_lab <- c("E₁", "E₂")
+s8p1_lab <- c("1", "2")
 s8p1_sub <- rep("R = 0.9", 2)
-s8p1_night <- c(TRUE, FALSE)            # tej nocy staje E₂
+s8p1_night <- c(TRUE, FALSE)            # tej nocy staje 2
 # Trzy logiki sukcesu: etapy schematu i niezawodność systemu.
 s8p1_logic <- list(
   series = list(who = "serwisant", stages = list(1, 2), r = risk_series_reliability(c(s8p1_r, s8p1_r))),
@@ -30,8 +30,8 @@ s8p1_hall <- function(x, y, w, h, r = 34, labels = TRUE) {
     sprintf('<rect class="s8p-sunken" x="%g" y="%g" width="%g" height="%g" rx="8"/>', x, y, w, h),
     s8p_text(x + 14, y + 24, "Komora dojrzewalni", 13, "s8p-subtle"),
     s8p_text(x + w - 14, y + 24, "02:40", 13, "s8p-mono s8p-subtle", "end"),
-    s8p_fan(x + w * .3, y + h * .5 + 4, r, s8p1_night[1], if (labels) "E₁ pracuje", if (labels) "R = 0.9"),
-    s8p_fan(x + w * .7, y + h * .5 + 4, r, s8p1_night[2], if (labels) "E₂ stoi", if (labels) "R = 0.9")
+    s8p_fan(x + w * .3, y + h * .5 + 4, r, s8p1_night[1], if (labels) "nr 1 pracuje", if (labels) "R = 0.9"),
+    s8p_fan(x + w * .7, y + h * .5 + 4, r, s8p1_night[2], if (labels) "nr 2 stoi", if (labels) "R = 0.9")
   )
 }
 
@@ -42,7 +42,7 @@ s8p1_report <- function(key, verdict, tone) {
     s8p1_hall(40, 16, 250, 120, r = 26, labels = FALSE),
     '<rect class="s8p-paper" x="330" y="16" width="430" height="120" rx="6"/>',
     s8p_text(352, 46, paste0("RAPORT · ", lg$who), 14, weight = 700),
-    s8p_text(352, 76, "Zdarzenie: postój wentylatora E₂", 14, "s8p-subtle"),
+    s8p_text(352, 76, "Zdarzenie: postój wentylatora 2", 14, "s8p-subtle"),
     s8p_text(352, 112, "Ocena:", 14, "s8p-subtle"),
     s8p_chip(410, 112, verdict, tone, w = 250),
     s8p_rbd_center(400, 218, stages = lg$stages, labels = s8p1_lab, sub = s8p1_sub, up = s8p1_night,
@@ -67,16 +67,16 @@ s8p1_three <- function() {
 
 s8p1_frames <- list(
   list(name = "Noc",
-    text = "Dojrzewalnia, 02:40. Komorę chłodzą dwa wentylatory, każdy o niezawodności 0.9. Wentylator E₂ staje, E₁ pracuje dalej.",
+    text = "Dojrzewalnia, 02:40. Komorę chłodzą dwa wentylatory, każdy o niezawodności 0.9. Wentylator 2 staje, wentylator 1 pracuje dalej.",
     read = NULL),
   list(name = "Raport serwisanta",
     text = "Serwisant: przy pełnym załadunku komora potrzebuje obu wentylatorów. Na jego schemacie droga jest przerwana i lampka gaśnie.",
     read = NULL),
   list(name = "Raport kierowniczki",
-    text = "Kierowniczka zmiany: jeden wentylator wystarcza, drugi jest zapasem. Na jej schemacie droga przez E₁ nadal świeci.",
+    text = "Kierowniczka zmiany: jeden wentylator wystarcza, drugi jest zapasem. Na jej schemacie droga przez wentylator 1 nadal świeci.",
     read = NULL),
   list(name = "Raport automatyka",
-    text = "Automatyk: komorę chłodzi E₁, a E₂ tylko przewietrza przedsionek. Na jego schemacie E₂ w ogóle nie ma.",
+    text = "Automatyk: komorę chłodzi wentylator 1, a wentylator 2 tylko przewietrza przedsionek. Na jego schemacie wentylatora 2 w ogóle nie ma.",
     read = NULL),
   list(name = "Trzy liczby",
     text = "Ta sama noc i te same dwa wentylatory. Każde z trojga policzy inną niezawodność instalacji, bo każde przyjęło inną definicję sukcesu.",
@@ -85,13 +85,13 @@ s8p1_frames <- list(
 
 s8p1_svg <- function(step) {
   switch(step,
-    s8p_svg(800, 250, "Komora dojrzewalni nocą: wentylator E1 pracuje, wentylator E2 stoi.",
+    s8p_svg(800, 250, "Komora dojrzewalni nocą: wentylator 1 pracuje, wentylator 2 stoi.",
       s8p1_hall(150, 14, 500, 222, r = 46)),
-    s8p_svg(800, 290, "Raport serwisanta: schemat szeregowy, blok E2 zepsuty, lampka zgaszona. Ocena: system zawiódł.",
+    s8p_svg(800, 290, "Raport serwisanta: schemat szeregowy, blok 2 zepsuty, lampka zgaszona. Ocena: system zawiódł.",
       s8p1_report("series", "system zawiódł", "bad")),
-    s8p_svg(800, 290, "Raport kierowniczki zmiany: schemat równoległy, droga przez E1 świeci. Ocena: system działał.",
+    s8p_svg(800, 290, "Raport kierowniczki zmiany: schemat równoległy, droga przez blok 1 świeci. Ocena: system działał.",
       s8p1_report("parallel", "system działał", "ok")),
-    s8p_svg(800, 330, "Raport automatyka: w schemacie jest tylko E1, lampka świeci. Ocena: zdarzenie nie dotyczy systemu.",
+    s8p_svg(800, 330, "Raport automatyka: w schemacie jest tylko blok 1, lampka świeci. Ocena: zdarzenie nie dotyczy systemu.",
       s8p1_report("single", "nie dotyczy systemu", "idle")),
     s8p_svg(800, 360, "Trzy schematy tych samych dwóch wentylatorów i trzy niezawodności: 0.81, 0.99 i 0.90.",
       s8p1_three())
@@ -104,7 +104,7 @@ s8p_1_ui <- s8p_frames_ui("P1", "scena", "Logika sukcesu: trzy odczytania tej sa
 # wprowadzenie miało co pokazać. Ten sam kadr wraca potem w scenie.
 s8p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Logika sukcesu: dwa wentylatory, jeden staje", width_mode = "wide",
   s8p_css, s8p1_svg(1),
-  lc_caption("Komorę chłodzą dwa wentylatory. E₂ staje, E₁ pracuje dalej. Czy instalacja chłodzenia zawiodła?"))
+  lc_caption("Komorę chłodzą dwa wentylatory. Wentylator 2 staje, wentylator 1 pracuje dalej. Czy instalacja chłodzenia zawiodła?"))
 
 # ============================================================================
 # P7 — PIASKOWNICA „DŁUGI ŁAŃCUCH”

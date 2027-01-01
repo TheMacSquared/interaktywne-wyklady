@@ -32,13 +32,13 @@ alarm_wzory_cells <- list(
 alarm_wzory_steps <- list(
   list(name = "Częstość bazowa", symbol = "P(A)", num = list("tp", "fn"), den = list("tp", "fn", "fp", "tn"),
     value = "0.01", note = "Wiersz awarii wśród wszystkich zmian. Opisuje halę, nie czujnik."),
-  list(name = "Czułość", symbol = "P(🚨 | A)", num = list("tp"), den = list("tp", "fn"),
+  list(name = "Czułość", symbol = "P(alarm | A)", num = list("tp"), den = list("tp", "fn"),
     value = "0.95", note = "Liczona w wierszu awarii: ile awarii czujnik złapał."),
-  list(name = "Swoistość", symbol = "P(🔕 | Aᶜ)", num = list("tn"), den = list("fp", "tn"),
+  list(name = "Swoistość", symbol = "P(cisza | Aᶜ)", num = list("tn"), den = list("fp", "tn"),
     value = "0.95", note = "Liczona w wierszu bez awarii: ile spokojnych zmian przeszło w ciszy."),
-  list(name = "Odsetek fałszywych alarmów", symbol = "P(🚨 | Aᶜ)", num = list("fp"), den = list("fp", "tn"),
+  list(name = "Odsetek fałszywych alarmów", symbol = "P(alarm | Aᶜ)", num = list("fp"), den = list("fp", "tn"),
     value = "0.05", note = "Ten sam wiersz co swoistość, drugi licznik: FPR = 1 - swoistość."),
-  list(name = "Zapowiedź: wiarygodność alarmu", symbol = "P(A | 🚨)", num = list("tp"), den = list("tp", "fp"),
+  list(name = "Zapowiedź: wiarygodność alarmu", symbol = "P(A | alarm)", num = list("tp"), den = list("tp", "fp"),
     value = "0.16", note = "Tym razem kolumna, nie wiersz. Tej liczby potrzebuje dyżurny; wyprowadzimy ją w rozdziale „Wzór Bayesa”.")
 )
 # Panel z tablicą i krokami; ten sam widget podsumowuje rozdział „Czułość
@@ -61,7 +61,7 @@ alarm_wzory_panel <- function(steps, title, caption) {
       ),
       tags$div(class = "lc-wz-body",
         tags$div(class = "lc-wz-grid",
-          tags$div(), tags$div(class = "lc-wz-head", "Alarm 🚨"), tags$div(class = "lc-wz-head", "Brak alarmu 🔕"),
+          tags$div(), tags$div(class = "lc-wz-head", "Alarm"), tags$div(class = "lc-wz-head", "Cisza (brak alarmu)"),
           tags$div(class = "lc-wz-side", "Awaria A"), cell(cl[[1]]), cell(cl[[2]]),
           tags$div(class = "lc-wz-side", "Brak awarii Aᶜ"), cell(cl[[3]]), cell(cl[[4]])
         ),
@@ -81,13 +81,13 @@ alarm_wzory_widget <- alarm_wzory_panel(alarm_wzory_steps,
 
 # Wartości predykcyjne obok czułości i swoistości: ten sam licznik, inny mianownik.
 alarm_ppv_steps <- list(
-  list(name = "Czułość: wiersz awarii", symbol = "P(🚨 | A)", num = list("tp"), den = list("tp", "fn"),
+  list(name = "Czułość: wiersz awarii", symbol = "P(alarm | A)", num = list("tp"), den = list("tp", "fn"),
     value = "0.95", note = "Przypomnienie z rozdziału 2: liczymy wśród awarii."),
-  list(name = "PPV: kolumna alarmów", symbol = "P(A | 🚨)", num = list("tp"), den = list("tp", "fp"),
+  list(name = "PPV: kolumna alarmów", symbol = "P(A | alarm)", num = list("tp"), den = list("tp", "fp"),
     value = "0.161", note = "Ten sam licznik TP, ale mianownik to wszystkie alarmy. Tego potrzebuje dyżurny po telefonie."),
-  list(name = "Swoistość: wiersz bez awarii", symbol = "P(🔕 | Aᶜ)", num = list("tn"), den = list("fp", "tn"),
+  list(name = "Swoistość: wiersz bez awarii", symbol = "P(cisza | Aᶜ)", num = list("tn"), den = list("fp", "tn"),
     value = "0.95", note = "Przypomnienie z rozdziału 2: liczymy wśród spokojnych zmian."),
-  list(name = "NPV: kolumna ciszy", symbol = "P(Aᶜ | 🔕)", num = list("tn"), den = list("fn", "tn"),
+  list(name = "NPV: kolumna ciszy", symbol = "P(Aᶜ | cisza)", num = list("tn"), den = list("fn", "tn"),
     value = "0.9995", note = "Ten sam licznik TN, mianownik to wszystkie ciche zmiany. Cisza jest bardzo wiarygodna, alarm znacznie mniej.")
 )
 alarm_ppv_widget <- alarm_wzory_panel(alarm_ppv_steps,
@@ -316,7 +316,7 @@ alarm_sciaga_widget <- tagList(
     )
   ),
   lc_formula_box(
-    withMathJax("$$P(A\\mid \\text{🚨})=\\frac{P(\\text{🚨}\\mid A)\\,P(A)}{P(\\text{🚨}\\mid A)\\,P(A)+P(\\text{🚨}\\mid A^{c})\\,P(A^{c})}$$"),
+    withMathJax("$$P(A\\mid \\text{alarm})=\\frac{P(\\text{alarm}\\mid A)\\,P(A)}{P(\\text{alarm}\\mid A)\\,P(A)+P(\\text{alarm}\\mid A^{c})\\,P(A^{c})}$$"),
     tags$p("Licznik jest drogą przez awarię; mianownik sumą obu dróg kończących się alarmem.")
   )
 )
@@ -324,17 +324,19 @@ alarm_sciaga_widget <- tagList(
 # Mapa wykładu: pytania kierownika o czujnik i rozdziały, które na nie odpowiadają.
 alarm_map_table <- lc_map_table(
   questions = c(
+    "Czym różni się „alarm, gdy jest awaria” od „awaria, gdy jest alarm”?",
+    "Jak opisać jakość testu albo czujnika?",
+    "Jak bardzo wierzyć pojedynczemu alarmowi?",
+    "Od czego poza jakością czujnika zależy wartość alarmu?",
+    "Od jakiej szansy zdarzenia warto reagować?"),
+  case_questions = c(
     "Czy czujnik jest zepsuty, skoro wykrywa 95% awarii, a wyjazdy bywają puste?",
-    "Co dokładnie mówią liczby z karty katalogowej?",
-    "Jaka jest szansa awarii, gdy dzwoni telefon?",
+    "Co dokładnie mówią liczby z karty katalogowej czujnika?",
+    "Jaka jest szansa awarii, gdy w nocy dzwoni telefon?",
     "Czy ten sam czujnik sprawdzi się w innej hali? Czy drugi czujnik pomoże?",
     "Kiedy wysyłać ekipę?"),
-  chapters = c(
-    "Kierunek warunku",
-    "Czułość i swoistość",
-    "Wartości predykcyjne i wzór Bayesa",
-    "Częstość bazowa i iloraz wiarygodności",
-    "Próg reakcji"),
+  case_label = "W Bananpolu",
+  chapters = as.character(1:5),
   tools = c(
     "P(alarm | awaria) a P(awaria | alarm)",
     "tablica 2×2, czułość, odsetek fałszywych alarmów",
@@ -373,7 +375,8 @@ alarm_block <- list(
           id = "pytanie", title = "Alarm na zmianie",
           text = c(
         "Trzecia w nocy, telefon z chłodni Bananpolu: czujnik przegrzania znowu alarmuje. Wysyłać ekipę? Odpowiedź zależy od liczby, o którą mało kto pyta w środku nocy — od tego, jak często awaria zdarza się w ogóle.",
-        "W poprzednim wykładzie liczyliśmy w przód: znając okoliczność zmiany, pytaliśmy o ryzyko skutku. Dyżurny jest w odwrotnej sytuacji — stanu urządzenia nie widzi, widzi tylko sygnał, i z niego musi wnioskować o tym, czego nie widać. To najtrudniejszy manewr tego kursu: odwrócenie kierunku warunku. Producent czujnika podaje P(alarm | awaria); dyżurny przy telefonie potrzebuje P(awaria | alarm). To nie są te same liczby — a różnica między nimi bywa dziesięciokrotna."
+        "W poprzednim wykładzie liczyliśmy w przód: znając okoliczność zmiany, pytaliśmy o ryzyko skutku. Dyżurny jest w odwrotnej sytuacji — stanu urządzenia nie widzi, widzi tylko sygnał, i z niego musi wnioskować o tym, czego nie widać. To najtrudniejszy manewr tego kursu: odwrócenie kierunku warunku. Producent czujnika podaje P(alarm | awaria); dyżurny przy telefonie potrzebuje P(awaria | alarm). To nie są te same liczby — a różnica między nimi bywa dziesięciokrotna.",
+        "W podręcznikach alarm zapisuje się też znakiem „+” (wynik dodatni), a brak alarmu znakiem „−” (wynik ujemny): P(+ | awaria) znaczy to samo co P(alarm | awaria)."
           ),
           callout = list(
             label = "Dane Bananpolu",
@@ -459,20 +462,20 @@ alarm_block <- list(
         list(
           id = "definicje", title = "Cztery wyniki",
           body = list(
-            risk_confusion_matrix(alarm = "Alarm 🚨", no_alarm = "Brak alarmu 🔕"),
-            "Cztery wyniki układają się w tablicę o dwóch wierszach (stan instalacji) i dwóch kolumnach (wynik detektora). W analizie ryzyka i w diagnostyce medycznej przyjęła się ta sama konwencja zapisu: A oznacza zdarzenie, którego szukamy (tu: awarię), Aᶜ jego brak, 🚨 alarm detektora, a 🔕 brak alarmu. W literaturze zamiast 🚨 i 🔕 spotkasz znaki „+” (wynik dodatni) i „-” (wynik ujemny).",
+            risk_confusion_matrix(alarm = "Alarm", no_alarm = "Cisza (brak alarmu)"),
+            "Cztery wyniki układają się w tablicę o dwóch wierszach (stan instalacji) i dwóch kolumnach (wynik detektora). A oznacza zdarzenie, którego szukamy (tu: awarię), Aᶜ jego brak, a wynik detektora zapisujemy słowem: alarm albo cisza, czyli brak alarmu.",
             risk_definition("3.1", "Tablica wyników detektora", c(
-              "Tablica wyników detektora to tablica 2×2, której wiersze odpowiadają stanowi rzeczywistemu (A albo Aᶜ), a kolumny wynikowi detektora (🚨 albo 🔕). Jej komórki to liczby lub prawdopodobieństwa wyników: prawdziwie dodatnich TP (A i 🚨), fałszywie ujemnych FN (A i 🔕), fałszywie dodatnich FP (Aᶜ i 🚨) oraz prawdziwie ujemnych TN (Aᶜ i 🔕).",
-              "Suma wiersza A to liczba zdarzeń, suma wiersza Aᶜ — liczba przypadków bez zdarzenia, a suma kolumny 🚨 — liczba wszystkich alarmów."
+              "Tablica wyników detektora to tablica 2×2, której wiersze odpowiadają stanowi rzeczywistemu (A albo Aᶜ), a kolumny wynikowi detektora (alarm albo cisza). Jej komórki to liczby lub prawdopodobieństwa wyników: prawdziwie dodatnich TP (A i alarm), fałszywie ujemnych FN (A i cisza), fałszywie dodatnich FP (Aᶜ i alarm) oraz prawdziwie ujemnych TN (Aᶜ i cisza).",
+              "Suma wiersza A to liczba zdarzeń, suma wiersza Aᶜ — liczba przypadków bez zdarzenia, a suma kolumny „alarm” — liczba wszystkich alarmów."
             )),
             "Detektor opisujemy, dzieląc komórki przez sumy wierszy, bo producent testuje czujnik w warunkach, w których wie, czy awaria wystąpiła. Dwa takie ilorazy wystarczają, żeby opisać zachowanie detektora w obu stanach instalacji.",
             risk_definition("3.2", "Czułość i swoistość", c(
-              "Czułość (ang. sensitivity) to P(🚨 | A): prawdopodobieństwo alarmu, gdy zdarzenie rzeczywiście zachodzi. Swoistość (ang. specificity) to P(🔕 | Aᶜ): prawdopodobieństwo braku alarmu, gdy zdarzenia nie ma.",
-              "Odsetek fałszywych alarmów FPR (ang. false positive rate) to P(🚨 | Aᶜ) = 1 - swoistość. Obie wielkości opisują detektor, a nie populację, w której pracuje."
+              "Czułość (ang. sensitivity) to P(alarm | A): prawdopodobieństwo alarmu, gdy zdarzenie rzeczywiście zachodzi. Swoistość (ang. specificity) to P(cisza | Aᶜ): prawdopodobieństwo braku alarmu, gdy zdarzenia nie ma.",
+              "Odsetek fałszywych alarmów FPR (ang. false positive rate) to P(alarm | Aᶜ) = 1 - swoistość. Obie wielkości opisują detektor, a nie populację, w której pracuje."
             )),
-            risk_formula("\\begin{aligned}\\text{czułość} &= P(\\text{🚨}\\mid A)=\\frac{TP}{TP+FN},\\\\[0.6em] \\text{swoistość} &= P(\\text{🔕}\\mid A^{c})=\\frac{TN}{TN+FP}\\end{aligned}", num = "3.1",
+            risk_formula("\\begin{aligned}\\text{czułość} &= P(\\text{alarm}\\mid A)=\\frac{TP}{TP+FN},\\\\[0.6em] \\text{swoistość} &= P(\\text{cisza}\\mid A^{c})=\\frac{TN}{TN+FP}\\end{aligned}", num = "3.1",
               legend = c("TP" = "liczba prawdziwie dodatnich", "FN" = "liczba fałszywie ujemnych", "TN" = "liczba prawdziwie ujemnych", "FP" = "liczba fałszywie dodatnich")),
-            risk_formula("\\text{FPR}=P(\\text{🚨}\\mid A^{c})=\\frac{FP}{TN+FP}=1-\\text{swoistość}", num = "3.2"),
+            risk_formula("\\text{FPR}=P(\\text{alarm}\\mid A^{c})=\\frac{FP}{TN+FP}=1-\\text{swoistość}", num = "3.2"),
             c(
               "Trzecia potrzebna liczba nie dotyczy detektora, lecz miejsca, w którym go zamontowano. Ten sam czujnik w hali z nowymi wentylatorami i w hali ze sprzętem po dwudziestu latach eksploatacji będzie miał identyczną czułość i swoistość, ale zupełnie inną liczbę awarii do wykrycia."
             ),
@@ -514,7 +517,7 @@ alarm_block <- list(
                 "fałszywe alarmy / wszystkie zmiany" = "all"
               ),
               correct = "fpr",
-              explanation = "FPR = P(🚨 | Aᶜ), więc mianownikiem są zmiany bez awarii — wiersz Aᶜ tablicy (wzór 3.2). Iloraz fałszywych alarmów do wszystkich alarmów to zupełnie inna wielkość, zależna od częstości bazowej.",
+              explanation = "FPR = P(alarm | Aᶜ), więc mianownikiem są zmiany bez awarii — wiersz Aᶜ tablicy (wzór 3.2). Iloraz fałszywych alarmów do wszystkich alarmów to zupełnie inna wielkość, zależna od częstości bazowej.",
               hints = c(
                 fdr = "To udział fałszywych wśród alarmów, czyli kolumna tablicy. FPR jest liczony w wierszu.",
                 all = "Wszystkie zmiany obejmują też zmiany z awarią, na których fałszywy alarm nie może wystąpić."
@@ -565,12 +568,12 @@ alarm_block <- list(
           text = "Dla pytania po alarmie mianownikiem są prawdziwe i fałszywe alarmy razem. Dyżurny nie wie, z której grupy pochodzi jego telefon — wie tylko, że alarm jest. Dlatego wiarygodność alarmu to udział prawdziwych alarmów wśród wszystkich alarmów, a nie wśród awarii.",
           body = list(
             risk_definition("3.4", "Wartości predykcyjne", c(
-              "Wartość predykcyjna dodatnia PPV (ang. positive predictive value) to P(A | 🚨): prawdopodobieństwo, że zdarzenie zachodzi, gdy detektor alarmuje. W tym wykładzie nazywamy ją też wiarygodnością alarmu lub posteriorem po alarmie.",
-              "Wartość predykcyjna ujemna NPV (ang. negative predictive value) to P(Aᶜ | 🔕): prawdopodobieństwo, że zdarzenia nie ma, gdy detektor milczy. W przeciwieństwie do czułości i swoistości obie wartości predykcyjne zależą od częstości bazowej."
+              "Wartość predykcyjna dodatnia PPV (ang. positive predictive value) to P(A | alarm): prawdopodobieństwo, że zdarzenie zachodzi, gdy detektor alarmuje. W tym wykładzie nazywamy ją też wiarygodnością alarmu lub posteriorem po alarmie.",
+              "Wartość predykcyjna ujemna NPV (ang. negative predictive value) to P(Aᶜ | cisza): prawdopodobieństwo, że zdarzenia nie ma, gdy detektor milczy. W przeciwieństwie do czułości i swoistości obie wartości predykcyjne zależą od częstości bazowej."
             )),
             "W tablicy 2×2 wartości predykcyjne to ilorazy w kolumnach: PPV = TP/(TP + FP), NPV = TN/(TN + FN). Czułość i swoistość czytamy wierszami, wartości predykcyjne — kolumnami. W dzienniku dyżurnego kolumna alarmów to 118 telefonów, z których prawdziwych było 19.",
-            risk_formula("\\begin{aligned}\\text{PPV} &= P(A\\mid \\text{🚨})=\\frac{TP}{TP+FP},\\\\[0.6em] \\text{NPV} &= P(A^{c}\\mid \\text{🔕})=\\frac{TN}{TN+FN}\\end{aligned}",
-              legend = c("TP+FP" = "wszystkie alarmy (kolumna 🚨)", "TN+FN" = "wszystkie zmiany bez alarmu (kolumna 🔕)")),
+            risk_formula("\\begin{aligned}\\text{PPV} &= P(A\\mid \\text{alarm})=\\frac{TP}{TP+FP},\\\\[0.6em] \\text{NPV} &= P(A^{c}\\mid \\text{cisza})=\\frac{TN}{TN+FN}\\end{aligned}",
+              legend = c("TP+FP" = "wszystkie alarmy (kolumna „alarm”)", "TN+FN" = "wszystkie zmiany bez alarmu (kolumna „cisza”)")),
             alarm_ppv_widget,
             risk_try("w tablicy 2×2 z poprzedniego rozdziału odczytaj kolumnę alarmów przy ustawieniach domyślnych. Potem zmniejsz FPR do 0.01 i porównaj liczbę prawdziwych i fałszywych alarmów. Drzewo dróg w następnej sekcji korzysta z tych samych parametrów."),
             c(
@@ -578,17 +581,17 @@ alarm_block <- list(
               "Wniosek jest praktyczny: przy rzadkich awariach o wiarygodności alarmu decyduje przede wszystkim FPR, a nie czułość. Podniesienie czułości z 0.95 do 1 dodałoby pięć prawdziwych alarmów; obniżenie FPR o jeden punkt procentowy usuwa 99 fałszywych."
             ),
             risk_check("d3_chk_ppv",
-              "W hali o częstości awarii 0.01 porównujemy detektor A (czułość 0.95, FPR 0.05) z detektorem B (czułość 0.80, FPR 0.01). Który ma wyższą wiarygodność alarmu P(awaria | alarm)?",
-              c("Detektor A, bo ma wyższą czułość" = "a", "Detektor B" = "b", "Oba jednakową, bo działają w tej samej hali" = "same"),
+              "W hali o częstości awarii 0.01 porównujemy detektor 1 (czułość 0.95, FPR 0.05) z detektorem 2 (czułość 0.80, FPR 0.01). Który ma wyższą wiarygodność alarmu P(awaria | alarm)?",
+              c("Detektor 1, bo ma wyższą czułość" = "a", "Detektor 2" = "b", "Oba jednakową, bo działają w tej samej hali" = "same"),
               correct = "b",
-              explanation = "Na 10 000 zmian: A daje 95 prawdziwych i 495 fałszywych alarmów (PPV ≈ 0.161), B daje 80 prawdziwych i 99 fałszywych (PPV = 80/179 ≈ 0.447). Ceną jest 20 przeoczonych awarii na 100 zamiast 5 — wybór detektora to kompromis, nie ranking.",
+              explanation = "Na 10 000 zmian: detektor 1 daje 95 prawdziwych i 495 fałszywych alarmów (PPV ≈ 0.161), detektor 2 daje 80 prawdziwych i 99 fałszywych (PPV = 80/179 ≈ 0.447). Ceną jest 20 przeoczonych awarii na 100 zamiast 5 — wybór detektora to kompromis, nie ranking.",
               hints = c(
                 a = "Policz fałszywe alarmy obu detektorów wśród 9900 zmian bez awarii.",
                 same = "Ta sama hala oznacza tę samą częstość bazową, ale detektory mają różne FPR."
               )
             ),
             a3_stop_detectors_ui,
-            "Detektor C łapie każdą awarię, a mimo to jego P(awaria | 🚨) wynosi tylko 0.17 — złoty stos jest taki sam jak u A. Przy 9900 sprawnych zmianach nawet 5% fałszywych alarmów daje 495 pomyłek, więc P(awaria | 🚨) podnosi dopiero niższy FPR detektora B — za cenę 20 przeoczonych awarii zamiast 5. Wybór detektora to kompromis między fałszywymi alarmami a przeoczeniami, a nie ranking: który jest lepszy, zależy od tego, co w tej hali kosztuje więcej."
+            "Detektor 3 łapie każdą awarię, a mimo to jego P(awaria | alarm) wynosi tylko 0.17 — złoty stos jest taki sam jak u detektora 1. Przy 9900 sprawnych zmianach nawet 5% fałszywych alarmów daje 495 pomyłek, więc P(awaria | alarm) podnosi dopiero niższy FPR detektora 2 — za cenę 20 przeoczonych awarii zamiast 5. Wybór detektora to kompromis między fałszywymi alarmami a przeoczeniami, a nie ranking: który jest lepszy, zależy od tego, co w tej hali kosztuje więcej."
           )
         ),
         list(
@@ -601,17 +604,17 @@ alarm_block <- list(
             alarm_paths_widget,
             lc_p("Iloraz, który właśnie policzyliśmy — jedna droga podzielona przez sumę wszystkich dróg kończących się alarmem — ma swoją nazwę i ogólny zapis. Wyprowadzimy go z trzech narzędzi wykładu 02: definicji prawdopodobieństwa warunkowego (2.1), reguły mnożenia (2.2) i wzoru na prawdopodobieństwo całkowite (2.4)."),
             c(
-              "Krok pierwszy: z definicji prawdopodobieństwa warunkowego P(A | 🚨) = P(A ∩ 🚨) / P(🚨). Licznik to prawdopodobieństwo, że zmiana leży na drodze „awaria i alarm”; mianownik — że kończy się alarmem.",
-              "Krok drugi: licznika nie znamy wprost, ale znamy czułość. Reguła mnożenia daje P(A ∩ 🚨) = P(A) · P(🚨 | A): idziemy po drzewie najpierw gałęzią „awaria”, potem gałęzią „alarm”. W Bananpolu: 0.01 · 0.95 = 0.0095.",
+              "Krok pierwszy: z definicji prawdopodobieństwa warunkowego P(A | alarm) = P(A ∩ alarm) / P(alarm). Licznik to prawdopodobieństwo, że zmiana leży na drodze „awaria i alarm”; mianownik — że kończy się alarmem.",
+              "Krok drugi: licznika nie znamy wprost, ale znamy czułość. Reguła mnożenia daje P(A ∩ alarm) = P(A) · P(alarm | A): idziemy po drzewie najpierw gałęzią „awaria”, potem gałęzią „alarm”. W Bananpolu: 0.01 · 0.95 = 0.0095.",
               "Krok trzeci: mianownik rozkładamy na dwie rozłączne drogi. Zdarzenia A i Aᶜ tworzą podział wszystkich zmian, więc wzór na prawdopodobieństwo całkowite daje:"
             ),
-            risk_formula("P(\\text{🚨})=P(\\text{🚨}\\mid A)\\,P(A)+P(\\text{🚨}\\mid A^{c})\\,P(A^{c})", num = "3.3",
-              legend = c("P(\\text{🚨})" = "prawdopodobieństwo alarmu na losowej zmianie", "P(\\text{🚨}\\mid A)" = "czułość", "P(\\text{🚨}\\mid A^{c})" = "FPR", "P(A)" = "częstość bazowa")),
-            "W Bananpolu P(🚨) = 0.95 · 0.01 + 0.05 · 0.99 = 0.0095 + 0.0495 = 0.059, czyli 590 alarmów na 10 000 zmian. Podstawiając licznik z kroku drugiego i mianownik (3.3) do definicji, dostajemy wzór Bayesa.",
+            risk_formula("P(\\text{alarm})=P(\\text{alarm}\\mid A)\\,P(A)+P(\\text{alarm}\\mid A^{c})\\,P(A^{c})", num = "3.3",
+              legend = c("P(\\text{alarm})" = "prawdopodobieństwo alarmu na losowej zmianie", "P(\\text{alarm}\\mid A)" = "czułość", "P(\\text{alarm}\\mid A^{c})" = "FPR", "P(A)" = "częstość bazowa")),
+            "W Bananpolu P(alarm) = 0.95 · 0.01 + 0.05 · 0.99 = 0.0095 + 0.0495 = 0.059, czyli 590 alarmów na 10 000 zmian. Podstawiając licznik z kroku drugiego i mianownik (3.3) do definicji, dostajemy wzór Bayesa.",
             a3_stop_total_ui,
-            "Obie drogi do alarmu widać na drzewie: w hali B awarii jest pięć razy więcej, więc droga przez awarię zrównuje się z drogą przez fałszywe alarmy, a inny czujnik zwęża przede wszystkim drogę fałszywą, więc z 590 alarmów zostaje 179.",
-            risk_formula("P(A\\mid \\text{🚨})=\\frac{P(\\text{🚨}\\mid A)\\,P(A)}{P(\\text{🚨}\\mid A)\\,P(A)+P(\\text{🚨}\\mid A^{c})\\,P(A^{c})}", num = "3.4",
-              legend = c("P(A\\mid \\text{🚨})" = "wiarygodność alarmu (PPV, posterior)", "P(\\text{🚨}\\mid A)\\,P(A)" = "droga przez awarię — licznik", "P(\\text{🚨}\\mid A^{c})\\,P(A^{c})" = "droga przez fałszywe alarmy")),
+            "Obie drogi do alarmu widać na drzewie: w hali 2 awarii jest pięć razy więcej, więc droga przez awarię zrównuje się z drogą przez fałszywe alarmy, a inny czujnik zwęża przede wszystkim drogę fałszywą, więc z 590 alarmów zostaje 179.",
+            risk_formula("P(A\\mid \\text{alarm})=\\frac{P(\\text{alarm}\\mid A)\\,P(A)}{P(\\text{alarm}\\mid A)\\,P(A)+P(\\text{alarm}\\mid A^{c})\\,P(A^{c})}", num = "3.4",
+              legend = c("P(A\\mid \\text{alarm})" = "wiarygodność alarmu (PPV, posterior)", "P(\\text{alarm}\\mid A)\\,P(A)" = "droga przez awarię — licznik", "P(\\text{alarm}\\mid A^{c})\\,P(A^{c})" = "droga przez fałszywe alarmy")),
             lc_p("Licznik jest drogą przez awarię; mianownik sumą obu dróg kończących się alarmem."),
             a3_stop_ppv_ui,
             lc_p(
@@ -623,16 +626,16 @@ alarm_block <- list(
             risk_derivation("wzór Bayesa w trzech linijkach", c(
               "Całe wyprowadzenie to połączenie definicji z wykładu 02. Każda linijka odpowiada jednemu krokowi z tekstu."
             ), lines = c(
-              "P(A | 🚨) = P(A ∩ 🚨) / P(🚨)                          (definicja warunku)",
-              "P(A ∩ 🚨) = P(🚨 | A) · P(A)                          (reguła mnożenia)",
-              "P(🚨) = P(🚨 | A) · P(A) + P(🚨 | Aᶜ) · P(Aᶜ)          (prawdopodobieństwo całkowite, 3.3)",
-              "P(A | 🚨) = 0.0095 / (0.0095 + 0.0495) = 0.0095 / 0.059 ≈ 0.161"
+              "P(A | alarm) = P(A ∩ alarm) / P(alarm)                         (definicja warunku)",
+              "P(A ∩ alarm) = P(alarm | A) · P(A)                             (reguła mnożenia)",
+              "P(alarm) = P(alarm | A) · P(A) + P(alarm | Aᶜ) · P(Aᶜ)         (prawdopodobieństwo całkowite, 3.3)",
+              "P(A | alarm) = 0.0095 / (0.0095 + 0.0495) = 0.0095 / 0.059 ≈ 0.161"
             )),
             c(
-              "Ten sam schemat daje wartość predykcyjną ujemną. Dyżurny, który przez całą zmianę nie dostał alarmu, też ma pytanie: czy mogę spokojnie spać? Zamieniamy w rachunku 🚨 na 🔕, czułość na 1 - czułość, a FPR na swoistość."
+              "Ten sam schemat daje wartość predykcyjną ujemną. Dyżurny, który przez całą zmianę nie dostał alarmu, też ma pytanie: czy mogę spokojnie spać? Zamieniamy w rachunku alarm na ciszę, czułość na 1 - czułość, a FPR na swoistość."
             ),
-            risk_formula("P(A^{c}\\mid \\text{🔕})=\\frac{P(\\text{🔕}\\mid A^{c})\\,P(A^{c})}{P(\\text{🔕}\\mid A^{c})\\,P(A^{c})+P(\\text{🔕}\\mid A)\\,P(A)}", num = "3.5",
-              legend = c("P(\\text{🔕}\\mid A^{c})" = "swoistość", "P(\\text{🔕}\\mid A)" = "1 - czułość, czyli odsetek przeoczonych awarii")),
+            risk_formula("P(A^{c}\\mid \\text{cisza})=\\frac{P(\\text{cisza}\\mid A^{c})\\,P(A^{c})}{P(\\text{cisza}\\mid A^{c})\\,P(A^{c})+P(\\text{cisza}\\mid A)\\,P(A)}", num = "3.5",
+              legend = c("P(\\text{cisza}\\mid A^{c})" = "swoistość", "P(\\text{cisza}\\mid A)" = "1 - czułość, czyli odsetek przeoczonych awarii")),
             a3_stop_npv_ui,
             risk_example("3.3", "Czy cisza uspokaja?",
               problem = "Przy częstości awarii 0.01, czułości 0.95 i FPR 0.05 oblicz NPV oraz prawdopodobieństwo awarii na zmianie, na której czujnik milczał. Porównaj je z częstością bazową.",
@@ -658,7 +661,7 @@ alarm_block <- list(
             "Zapiszmy to ogólnie. Ukryte stany A₁, …, Aₖ tworzą układ zupełny (definicja 2.2 z wykładu 02) — tu sterownik, sprężarka i wentylator — a O oznacza obserwację: alarm, incydent, objaw. Mianownik to wzór na prawdopodobieństwo całkowite (2.4) zastosowany do O.",
             risk_formula("P(A_j\\mid O)=\\frac{P(O\\mid A_j)\\,P(A_j)}{\\sum_{i=1}^{k} P(O\\mid A_i)\\,P(A_i)}", num = "3.6",
               legend = c("A_j" = "stan, o który pytamy", "P(A_j)" = "udział stanu przed obserwacją", "P(O\\mid A_j)" = "prawdopodobieństwo obserwacji w tym stanie", "\\sum_{i=1}^{k} P(O\\mid A_i)\\,P(A_i)" = "prawdopodobieństwo całkowite obserwacji, wzór (2.4)")),
-            "Wzór (3.4) jest przypadkiem k = 2: stanami są A i Aᶜ, a obserwacją alarm 🚨. Ogólna postać przydaje się wszędzie tam, gdzie po fakcie pytamy o źródło.",
+            "Wzór (3.4) jest przypadkiem k = 2: stanami są A i Aᶜ, a obserwacją alarm. Ogólna postać przydaje się wszędzie tam, gdzie po fakcie pytamy o źródło.",
             risk_example("3.4", "Po incydencie: który tryb?",
               problem = list(
                 "Na zmianie w Bananpolu doszło do incydentu.",
@@ -712,35 +715,35 @@ alarm_block <- list(
             a3_stop_halls_ui,
             "Czujnik w obu halach jest ten sam, zmieniła się tylko częstość awarii: z 1% na 5%. To wystarczyło, by wiarygodność alarmu wzrosła z 0.16 do 0.50. Krzywa poniżej pokazuje tę zależność dla każdej częstości bazowej; dwie hale to na niej dwa punkty, przy 0.01 i przy 0.05.",
             risk_definition("3.5", "Pułapka częstości bazowej", c(
-              "Pułapka częstości bazowej (ang. base rate neglect) to ocena wyniku detektora bez uwzględnienia, jak często zdarzenie występuje w danej populacji. Najczęściej polega na utożsamieniu czułości P(🚨 | A) z wiarygodnością alarmu P(A | 🚨).",
+              "Pułapka częstości bazowej (ang. base rate neglect) to ocena wyniku detektora bez uwzględnienia, jak często zdarzenie występuje w danej populacji. Najczęściej polega na utożsamieniu czułości P(alarm | A) z wiarygodnością alarmu P(A | alarm).",
               "Pułapka jest najgroźniejsza, gdy zdarzenie jest rzadkie: wtedy nawet niewielki odsetek fałszywych alarmów daje ich więcej niż prawdziwych."
             )),
-            risk_try("przy obecnym czujniku odczytaj P(awaria | 🚨) dla trzech hal. Potem włącz tańszy czujnik: o ile zmienia się wynik w nowej hali? Na koniec włącz ciche tło i porównaj."),
+            risk_try("przy obecnym czujniku odczytaj P(awaria | alarm) dla trzech hal. Potem włącz tańszy czujnik: o ile zmienia się wynik w nowej hali? Na koniec włącz ciche tło i porównaj."),
             a3_stop_curve_ui,
             c(
               "Przy obecnym czujniku w nowej hali prawdziwy jest mniej więcej co szósty alarm (0.16), w starej co drugi (0.50), w lipcowy upał pięć na sześć (0.83). Ten sam czujnik w lipcu jest wiarygodniejszy niż w styczniu, bo w lipcu awarie są częstsze — tak jak test przesiewowy wykonany w grupie ryzyka daje wiarygodniejszy wynik dodatni niż ten sam test w całej populacji. Alarm to mieszanka dwóch strumieni: prawdziwe alarmy rosną razem z awaryjnością hali, a fałszywe są stałym tłem — około 5 na 100 spokojnych zmian. W hali, która rzadko się psuje, tło zagłusza sygnał.",
-              "Tańszy czujnik prawie nie zmienia P(awaria | 🚨) w nowej hali: 0.14 zamiast 0.16, bo fałszywych alarmów jest tyle samo, a prawdziwych ubyło niewiele. Jego cena jest gdzie indziej: przegapia 20 awarii na 100 zamiast 5. Ciche tło (FPR 0.01) podnosi wynik w nowej hali do 0.49 — prawie trzy razy. Przy rzadkich awariach o wiarygodności alarmu decyduje FPR, a nie czułość; dlatego badania przesiewowe kieruje się do grup ryzyka, czyli tam, gdzie częstość bazowa jest wyższa.",
-              "Tę stromość najłatwiej zrozumieć, gdy zamiast prawdopodobieństw użyjemy szans. Szanse zdarzenia to iloraz P(A)/P(Aᶜ): częstość 0.01 odpowiada szansom 1 : 99, częstość 0.05 — szansom 1 : 19. Dzieląc wzór Bayesa (3.4) dla A przez ten sam wzór dla Aᶜ, skracamy wspólny mianownik P(🚨) i dostajemy bardzo prostą zależność."
+              "Tańszy czujnik prawie nie zmienia P(awaria | alarm) w nowej hali: 0.14 zamiast 0.16, bo fałszywych alarmów jest tyle samo, a prawdziwych ubyło niewiele. Jego cena jest gdzie indziej: przegapia 20 awarii na 100 zamiast 5. Ciche tło (FPR 0.01) podnosi wynik w nowej hali do 0.49 — prawie trzy razy. Przy rzadkich awariach o wiarygodności alarmu decyduje FPR, a nie czułość; dlatego badania przesiewowe kieruje się do grup ryzyka, czyli tam, gdzie częstość bazowa jest wyższa.",
+              "Tę stromość najłatwiej zrozumieć, gdy zamiast prawdopodobieństw użyjemy szans. Szanse zdarzenia to iloraz P(A)/P(Aᶜ): częstość 0.01 odpowiada szansom 1 : 99, częstość 0.05 — szansom 1 : 19. Dzieląc wzór Bayesa (3.4) dla A przez ten sam wzór dla Aᶜ, skracamy wspólny mianownik P(alarm) i dostajemy bardzo prostą zależność."
             ),
             risk_definition("3.6", "Iloraz wiarygodności", c(
-              "Iloraz wiarygodności wyniku dodatniego to LR₊ = P(🚨 | A) / P(🚨 | Aᶜ) = czułość / FPR. Mówi, ile razy częściej alarm pojawia się przy awarii niż bez niej.",
-              "Analogicznie iloraz wiarygodności wyniku ujemnego to LR₋ = P(🔕 | A) / P(🔕 | Aᶜ) = (1 - czułość) / swoistość. LR₊ > 1 podnosi przekonanie o zdarzeniu, LR₋ < 1 je obniża."
+              "Iloraz wiarygodności wyniku dodatniego to LR₊ = P(alarm | A) / P(alarm | Aᶜ) = czułość / FPR. Mówi, ile razy częściej alarm pojawia się przy awarii niż bez niej.",
+              "Analogicznie iloraz wiarygodności wyniku ujemnego to LR₋ = P(cisza | A) / P(cisza | Aᶜ) = (1 - czułość) / swoistość. LR₊ > 1 podnosi przekonanie o zdarzeniu, LR₋ < 1 je obniża."
             )),
-            risk_formula("\\frac{P(A\\mid \\text{🚨})}{P(A^{c}\\mid \\text{🚨})}=\\frac{P(\\text{🚨}\\mid A)}{P(\\text{🚨}\\mid A^{c})}\\cdot\\frac{P(A)}{P(A^{c})}", num = "3.7",
-              legend = c("\\frac{P(A)}{P(A^{c})}" = "szanse a priori", "\\frac{P(\\text{🚨}\\mid A)}{P(\\text{🚨}\\mid A^{c})}" = "iloraz wiarygodności LR₊", "\\frac{P(A\\mid \\text{🚨})}{P(A^{c}\\mid \\text{🚨})}" = "szanse a posteriori")),
+            risk_formula("\\frac{P(A\\mid \\text{alarm})}{P(A^{c}\\mid \\text{alarm})}=\\frac{P(\\text{alarm}\\mid A)}{P(\\text{alarm}\\mid A^{c})}\\cdot\\frac{P(A)}{P(A^{c})}", num = "3.7",
+              legend = c("\\frac{P(A)}{P(A^{c})}" = "szanse a priori", "\\frac{P(\\text{alarm}\\mid A)}{P(\\text{alarm}\\mid A^{c})}" = "iloraz wiarygodności LR₊", "\\frac{P(A\\mid \\text{alarm})}{P(A^{c}\\mid \\text{alarm})}" = "szanse a posteriori")),
             "Wzór (3.7) mówi: szanse po alarmie = szanse przed alarmem · LR₊. Czujnik Bananpolu ma LR₊ = 0.95/0.05 = 19 — każdy alarm mnoży szanse awarii przez 19, niezależnie od hali. Jeśli szanse wyjściowe są maleńkie, nawet dziewiętnastokrotny wzrost daje mało; stąd stromość krzywej po lewej stronie.",
             "Wzór (3.7) działa tak samo dla każdej informacji: bierzemy szanse hali, 1 : 99, i mnożymy je przez iloraz wiarygodności tego, co właśnie zobaczyliśmy. Poniżej trzy różne sygnały z tej samej hali Bananpolu.",
             a3_stop_signals_ui,
             "Alarm mnoży szanse przez 19, dodatni odczyt termometru przez 8, a cisza czujnika dzieli je przez 19. Na osi logarytmicznej to trzy strzałki z tego samego punktu, o długości log LR. Ile sygnał zmienia ocenę, zależy od jego LR, a skąd startujemy, zależy od hali. Dlatego w przykładzie 3.5 ten sam czujnik da w dwóch halach różne wyniki.",
             risk_example("3.5", "Ten sam czujnik w dwóch halach",
-              problem = "Czujnik (czułość 0.95, FPR 0.05) pracuje w hali A, gdzie awaria zdarza się na 0.01 zmian, i w hali B ze starszym sprzętem, gdzie awaria zdarza się na 0.05 zmian. Oblicz wiarygodność alarmu w obu halach metodą szans.",
+              problem = "Czujnik (czułość 0.95, FPR 0.05) pracuje w hali 1, gdzie awaria zdarza się na 0.01 zmian, i w hali 2 ze starszym sprzętem, gdzie awaria zdarza się na 0.05 zmian. Oblicz wiarygodność alarmu w obu halach metodą szans.",
               steps = c(
                 "LR₊ = 0.95/0.05 = 19 w obu halach — to cecha czujnika.",
-                "Hala A: szanse a priori 0.01/0.99 = 1/99. Ze wzoru (3.7) szanse a posteriori = 19/99. Prawdopodobieństwo: 19/(19 + 99) = 19/118 ≈ 0.161.",
-                "Hala B: szanse a priori 0.05/0.95 = 1/19. Szanse a posteriori = 19 · 1/19 = 1, czyli 1 : 1. Prawdopodobieństwo: 1/(1 + 1) = 0.5.",
-                "Kontrola wzorem (3.4) dla hali B: 0.95 · 0.05/(0.95 · 0.05 + 0.05 · 0.95) = 0.0475/0.095 = 0.5."
+                "Hala 1: szanse a priori 0.01/0.99 = 1/99. Ze wzoru (3.7) szanse a posteriori = 19/99. Prawdopodobieństwo: 19/(19 + 99) = 19/118 ≈ 0.161.",
+                "Hala 2: szanse a priori 0.05/0.95 = 1/19. Szanse a posteriori = 19 · 1/19 = 1, czyli 1 : 1. Prawdopodobieństwo: 1/(1 + 1) = 0.5.",
+                "Kontrola wzorem (3.4) dla hali 2: 0.95 · 0.05/(0.95 · 0.05 + 0.05 · 0.95) = 0.0475/0.095 = 0.5."
               ),
-              answer = "Hala A: około 0.16; hala B: 0.5. Pięciokrotnie wyższa częstość bazowa daje ponad trzykrotnie wyższą wiarygodność alarmu przy identycznym czujniku."
+              answer = "Hala 1: około 0.16; hala 2: 0.5. Pięciokrotnie wyższa częstość bazowa daje ponad trzykrotnie wyższą wiarygodność alarmu przy identycznym czujniku."
             ),
             risk_check("d3_chk_baza",
               "Ten sam czujnik (LR₊ = 19) zamontowano w hali, w której awaria zdarza się na 0.1 zmian. Jaka jest wiarygodność alarmu?",
@@ -775,7 +778,7 @@ alarm_block <- list(
         list(
           id = "druga-informacja", title = "Druga informacja",
           text = c(
-            "Po jednym alarmie P(awaria | 🚨) = 0.16: pięć na sześć wyjazdów jest na próżno. Lepszy czujnik pomaga tylko wtedy, gdy ma niższy FPR, a to kosztuje. Co jeszcze może zrobić dyżurny, zanim wyśle ekipę?",
+            "Po jednym alarmie P(awaria | alarm) = 0.16: pięć na sześć wyjazdów jest na próżno. Lepszy czujnik pomaga tylko wtedy, gdy ma niższy FPR, a to kosztuje. Co jeszcze może zrobić dyżurny, zanim wyśle ekipę?",
             "Każdy z nas zna odpowiedź z życia. Pietrow czekał na radary. Lekarz po dodatnim teście przesiewowym zleca test potwierdzający, a nie od razu leczenie. Bank po podejrzanej transakcji prosi o potwierdzenie SMS-em. Jedna niepewna informacja, potem druga — z innego źródła."
           ),
           body = list(
@@ -783,11 +786,11 @@ alarm_block <- list(
             "Drugi czujnik przepuszcza prawie wszystkie prawdziwe alarmy i tylko co dwudziesty fałszywy, dlatego wiarygodność alarmu rośnie z 0.16 do 0.78. Rachunek działa tylko wtedy, gdy przy ustalonym stanie hali drugi czujnik nie wie, co pokazał pierwszy: tę własność nazywa definicja 3.7, a wzór 3.8 zapisuje ten sam przesiew w szansach.",
             "Scena pokazała też cenę. Procedura „jedź tylko po potwierdzeniu” przepuszcza więcej awarii: do 5 awarii, których pierwszy czujnik nie zauważył, dochodzi 5 odrzuconych przez drugi. Czułość całego układu spada z 0.95 do 0.95² ≈ 0.90. Drugi czujnik nie jest więc darmowy — przesuwa kompromis: mniej zbędnych wyjazdów za cenę większej liczby przeoczeń. Czy to się opłaca, rozstrzyga próg reakcji z rozdziału 5. Odwrotna procedura, „jedź, gdy alarmuje którykolwiek”, przesuwa kompromis w drugą stronę; obie wrócą jako układy szeregowe i równoległe w wykładzie 08.",
             risk_definition("3.7", "Warunkowa niezależność dwóch detektorów", c(
-              "Wyniki dwóch detektorów są warunkowo niezależne przy danym stanie, jeśli zarówno przy zdarzeniu, jak i przy jego braku prawdopodobieństwo wspólnego wyniku jest iloczynem prawdopodobieństw pojedynczych wyników: P(🚨₁ ∩ 🚨₂ | A) = P(🚨₁ | A) · P(🚨₂ | A) oraz P(🚨₁ ∩ 🚨₂ | Aᶜ) = P(🚨₁ | Aᶜ) · P(🚨₂ | Aᶜ)."
+              "Wyniki dwóch detektorów są warunkowo niezależne przy danym stanie, jeśli zarówno przy zdarzeniu, jak i przy jego braku prawdopodobieństwo wspólnego wyniku jest iloczynem prawdopodobieństw pojedynczych wyników: P(alarm₁ ∩ alarm₂ | A) = P(alarm₁ | A) · P(alarm₂ | A) oraz P(alarm₁ ∩ alarm₂ | Aᶜ) = P(alarm₁ | Aᶜ) · P(alarm₂ | Aᶜ)."
             )),
             "Przy warunkowej niezależności ilorazy wiarygodności się mnożą, a wzór (3.7) stosujemy dwa razy z rzędu. Posterior po pierwszej informacji staje się szansami a priori dla drugiej.",
-            risk_formula("\\frac{P(A\\mid \\text{🚨}_1,\\text{🚨}_2)}{P(A^{c}\\mid \\text{🚨}_1,\\text{🚨}_2)}=\\mathrm{LR}_1\\cdot \\mathrm{LR}_2\\cdot\\frac{P(A)}{P(A^{c})}", num = "3.8",
-              legend = c("\\mathrm{LR}_1\\cdot \\mathrm{LR}_2" = "ilorazy wiarygodności obu informacji", "\\text{🚨}_1,\\text{🚨}_2" = "alarm pierwszego i drugiego detektora")),
+            risk_formula("\\frac{P(A\\mid \\text{alarm}_1,\\text{alarm}_2)}{P(A^{c}\\mid \\text{alarm}_1,\\text{alarm}_2)}=\\mathrm{LR}_1\\cdot \\mathrm{LR}_2\\cdot\\frac{P(A)}{P(A^{c})}", num = "3.8",
+              legend = c("\\mathrm{LR}_1\\cdot \\mathrm{LR}_2" = "ilorazy wiarygodności obu informacji", "\\text{alarm}_1,\\text{alarm}_2" = "alarm pierwszego i drugiego detektora")),
             risk_example("3.7", "Dwa niezależne alarmy",
               problem = "W hali Bananpolu (częstość awarii 0.01) alarmują dwa identyczne czujniki (czułość 0.95, FPR 0.05), których wyniki są warunkowo niezależne. Oblicz posterior po dwóch alarmach dwiema metodami.",
               steps = c(
@@ -843,22 +846,22 @@ alarm_block <- list(
         list(
           id = "rachunek", title = "Koszt reakcji a koszt zaniechania",
           body = list(
-            "Do rachunku potrzebujemy trzech liczb. Oznaczmy: q = P(awaria | 🚨) — posterior po alarmie, policzony w poprzednich rozdziałach (w Bananpolu 0.161); c — koszt reakcji, czyli wyjazdu ekipy (100 zł); L — strata, której reakcja zapobiega, czyli partia owoców (2000 zł). Rozważamy wyłącznie szkodę materialną i zakładamy, że reakcja kosztuje c niezależnie od stanu i całkowicie zapobiega stracie.",
-            "Jeśli reagujemy, płacimy c zawsze — przy awarii i bez niej. Jeśli nie reagujemy, płacimy L, ale tylko wtedy, gdy awaria rzeczywiście jest, czyli z prawdopodobieństwem q. Średnio, na wielu takich alarmach:",
-            lc_formula_box(withMathJax("$$\\begin{aligned}\\text{oczekiwany koszt reakcji} &= c = 100\\text{ zł}\\\\[0.4em] \\text{oczekiwany koszt braku reakcji} &= q\\cdot L = 2000\\,q\\end{aligned}$$")),
-            "Reagujemy, gdy q · L > c, czyli w Bananpolu gdy q > 0.05. Przy q = 0.161 brak reakcji kosztuje średnio około 322 zł, więc wyjazd za 100 zł jest uzasadniony, mimo że większość alarmów jest fałszywa.",
+            "Do rachunku potrzebujemy trzech liczb. Oznaczmy: P(A | alarm) — posterior po alarmie, policzony w poprzednich rozdziałach (w Bananpolu 0.161); c — koszt reakcji, czyli wyjazdu ekipy (100 zł); L — strata, której reakcja zapobiega, czyli partia owoców (2000 zł). Rozważamy wyłącznie szkodę materialną i zakładamy, że reakcja kosztuje c niezależnie od stanu i całkowicie zapobiega stracie.",
+            "Jeśli reagujemy, płacimy c zawsze — przy awarii i bez niej. Jeśli nie reagujemy, płacimy L, ale tylko wtedy, gdy awaria rzeczywiście jest, czyli z prawdopodobieństwem P(A | alarm). Średnio, na wielu takich alarmach:",
+            lc_formula_box(withMathJax("$$\\begin{aligned}\\text{oczekiwany koszt reakcji} &= c = 100\\text{ zł}\\\\[0.4em] \\text{oczekiwany koszt braku reakcji} &= P(A\\mid \\text{alarm})\\cdot L\\end{aligned}$$")),
+            "Reagujemy, gdy P(A | alarm) · L > c, czyli w Bananpolu gdy P(A | alarm) > 0.05. Przy P(A | alarm) = 0.161 brak reakcji kosztuje średnio około 322 zł, więc wyjazd za 100 zł jest uzasadniony, mimo że większość alarmów jest fałszywa.",
             risk_try("ustaw koszt reakcji c na 350 zł i obserwuj punkty na osi. Która z trzech sytuacji zmienia decyzję i dlaczego właśnie ta? Potem wróć do 100 zł i zwiększaj stratę L."),
             a3_stop_cost_ui,
             c(
-              "Na wykresie linia ciągła to c, a przerywana to q · L. Przecinają się tam, gdzie oba koszty są równe: q · L = c, czyli q = c / L. Na prawo od tego punktu reakcja jest tańsza."
+              "Na wykresie linia ciągła to c, a przerywana to P(A | alarm) · L. Przecinają się tam, gdzie oba koszty są równe: P(A | alarm) · L = c, czyli P(A | alarm) = c / L. Na prawo od tego punktu reakcja jest tańsza."
             ),
             risk_definition("3.8", "Próg reakcji", c(
-              "Próg reakcji q* to wartość posterioru, przy której oczekiwany koszt reakcji i jej braku są równe. Przy posteriorze powyżej progu reakcja minimalizuje oczekiwany koszt; poniżej — nie. Próg zależy od kosztów i skuteczności reakcji, a nie od detektora."
+              "Próg reakcji p* to wartość posterioru, przy której oczekiwany koszt reakcji i jej braku są równe. Przy posteriorze powyżej progu reakcja minimalizuje oczekiwany koszt; poniżej — nie. Próg zależy od kosztów i skuteczności reakcji, a nie od detektora."
             )),
-            risk_formula("q^{*}=\\frac{c}{L},\\qquad \\text{reaguj, gdy } q>q^{*}", num = "3.9",
-              legend = c("q" = "P(A | 🚨), posterior po alarmie", "c" = "koszt reakcji", "L" = "strata, której reakcja zapobiega", "q^{*}" = "próg reakcji")),
-            "Jeśli reakcja ogranicza stratę tylko o połowę, oczekiwany koszt reakcji to c + q · L/2 = 100 + 1000q; próg rośnie do q > 0.10. Skuteczność działania jest osobnym założeniem. Urazów i pełnej oceny bezpieczeństwa nie sprowadzamy w tym przykładzie do jednej kwoty.",
-            "W Bananpolu q* = 100/2000 = 0.05. Łącząc wzór (3.9) z wzorem (3.7), można przełożyć próg na posteriorze na próg na częstości bazowej: reagujemy na alarm, gdy szanse a priori · 19 > 0.05/0.95 = 1/19, czyli gdy szanse a priori przekraczają 1/361. Odpowiada to częstości awarii około 0.0028. Poniżej tej częstości pojedynczy alarm tego czujnika nie uzasadnia wyjazdu przy tych kosztach.",
+            risk_formula("p^{*}=\\frac{c}{L},\\qquad \\text{reaguj, gdy } P(A\\mid \\text{alarm})>p^{*}", num = "3.9",
+              legend = c("P(A\\mid \\text{alarm})" = "posterior po alarmie", "c" = "koszt reakcji", "L" = "strata, której reakcja zapobiega", "p^{*}" = "próg reakcji")),
+            "Jeśli reakcja ogranicza stratę tylko o połowę, oczekiwany koszt reakcji to c + P(A | alarm) · L/2 = 100 + 1000 · P(A | alarm); próg rośnie do 0.10. Skuteczność działania jest osobnym założeniem. Urazów i pełnej oceny bezpieczeństwa nie sprowadzamy w tym przykładzie do jednej kwoty.",
+            "W Bananpolu p* = 100/2000 = 0.05. Łącząc wzór (3.9) z wzorem (3.7), można przełożyć próg na posteriorze na próg na częstości bazowej: reagujemy na alarm, gdy szanse a priori · 19 > 0.05/0.95 = 1/19, czyli gdy szanse a priori przekraczają 1/361. Odpowiada to częstości awarii około 0.0028. Poniżej tej częstości pojedynczy alarm tego czujnika nie uzasadnia wyjazdu przy tych kosztach.",
             "Zanim policzymy przykład 3.8, zobaczmy tę samą regułę w trzech firmach, z tym samym rodzajem alarmu, ale innymi kosztami.",
             a3_stop_examples_ui,
             "Posterior opisuje czujnik i halę, próg — pieniądze i skutki. Dopiero ich porównanie jest decyzją.",
@@ -872,7 +875,7 @@ alarm_block <- list(
                 )
               ),
               steps = c(
-                "Próg ze wzoru (3.9): q* = 100/2000 = 0.05. Posterior 0.161 > 0.05. Oczekiwany koszt braku reakcji: 2000 · 0.161 ≈ 322 zł > 100 zł. Reagujemy.",
+                "Próg ze wzoru (3.9): p* = 100/2000 = 0.05. Posterior 0.161 > 0.05. Oczekiwany koszt braku reakcji: 2000 · 0.161 ≈ 322 zł > 100 zł. Reagujemy.",
                 "Ze wzoru (3.4): 0.95 · 0.002/(0.95 · 0.002 + 0.05 · 0.998) ≈ 0.037 < 0.05. Oczekiwany koszt braku reakcji: 2000 · 0.037 ≈ 73 zł < 100 zł. Sam alarm nie uzasadnia wyjazdu; opłaca się tania druga informacja. Jeśli drugi, warunkowo niezależny czujnik też alarmuje, ze wzoru (3.8): szanse 0.002/0.998 · 361 ≈ 0.72, posterior ≈ 0.42 > 0.05. Reagujemy.",
                 "Z przykładu 3.3: P(awaria | brak alarmu) ≈ 0.00053. Oczekiwany koszt braku reakcji: około 1.06 zł. Nie reagujemy."
               ),
@@ -883,7 +886,7 @@ alarm_block <- list(
               "Wyjazd ekipy podrożał do 300 zł; strata przy zignorowanej awarii nadal wynosi 2000 zł, a reakcja w pełni jej zapobiega. Jaki jest próg reakcji?",
               c("0.05" = "old", "0.15" = "new", "0.50" = "half"),
               correct = "new",
-              explanation = "Ze wzoru (3.9): q* = 300/2000 = 0.15. Posterior 0.161 w hali Bananpolu nadal przekracza próg, ale już tylko nieznacznie — niewielka zmiana kosztów lub częstości bazowej może odwrócić decyzję.",
+              explanation = "Ze wzoru (3.9): p* = 300/2000 = 0.15. Posterior 0.161 w hali Bananpolu nadal przekracza próg, ale już tylko nieznacznie — niewielka zmiana kosztów lub częstości bazowej może odwrócić decyzję.",
               hints = c(
                 old = "0.05 odpowiadało kosztowi reakcji 100 zł. Przelicz iloraz c/L dla nowego kosztu.",
                 half = "Próg 0.5 odpowiadałby równym kosztom obu pomyłek. Tu strata jest znacznie większa od kosztu reakcji."

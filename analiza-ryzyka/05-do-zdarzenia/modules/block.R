@@ -58,17 +58,19 @@ dozd_sciaga_widget <- tagList(
 # Mapa wykładu: pytania o audyt palet i rozdziały, które na nie odpowiadają.
 dozd_map_table <- lc_map_table(
   questions = c(
-    "Co jest losowe: liczba wad czy liczba kontroli?",
-    "Ile kontroli do pierwszej wady?",
-    "Ile kontroli do trzeciej wady?",
-    "Ile kontroli zaplanować, żeby zdążyć?",
+    "Co jest ustalone, a co losowe?",
+    "Ile prób minie do pierwszego zdarzenia?",
+    "Ile prób minie do r-tego zdarzenia?",
+    "Ile prób zaplanować, żeby zdążyć?",
+    "Co, jeśli prawdopodobieństwo nie jest stałe?"),
+  case_questions = c(
+    "Kończymy po ustalonej liczbie palet czy po trzeciej wadliwej?",
+    "Ile palet sprawdzimy, zanim trafimy na pierwszą wadliwą?",
+    "Ile palet sprawdzimy, zanim znajdziemy trzy wadliwe?",
+    "Na ile kontroli zarezerwować czas inspektora?",
     "Czy jeden plan wystarczy dla dostawców o różnej jakości?"),
-  chapters = c(
-    "Reguła zatrzymania",
-    "Rozkład geometryczny",
-    "Rozkład ujemny dwumianowy",
-    "Limit i zapas planistyczny",
-    "Rozrzut jakości dostawców"),
+  case_label = "W Bananpolu",
+  chapters = as.character(1:5),
   tools = c(
     "stała liczba prób albo stała liczba wykryć",
     "rozkład geometryczny, długi ogon, brak pamięci",
@@ -450,7 +452,7 @@ dozd_block <- list(id = "dozd", first_num = 0L, title = "Ile prób do zdarzenia"
         body = list(
           "Najłatwiej zobaczyć mechanizm na najprostszej mieszance: dwóch rodzajach partii. Średnie \\(p\\) się nie zmienia, a mimo to średni czas audytu rośnie.",
           risk_definition("5.5", "Rozrzut jakości dostawców", c(
-            "Połowa partii pochodzi od dostawcy A z prawdopodobieństwem wady \\(p - d\\), a połowa od dostawcy B z prawdopodobieństwem \\(p + d\\). Liczbę \\(d\\) (\\(0 \\le d < p\\)) nazywamy rozrzutem jakości dostawców.",
+            "Połowa partii pochodzi od dostawcy 1 z prawdopodobieństwem wady \\(p - d\\), a połowa od dostawcy 2 z prawdopodobieństwem \\(p + d\\). Liczbę \\(d\\) (\\(0 \\le d < p\\)) nazywamy rozrzutem jakości dostawców.",
             "Średnie prawdopodobieństwo wady wynosi \\(p\\) bez względu na \\(d\\). Rozrzut mierzy tylko, jak bardzo dostawcy się różnią: \\(d = 0\\) oznacza jednego dostawcę o stałym \\(p\\)."
           ),
             practice = c(term = "zróżnicowanie (heterogeniczność) dostawców", question = "Czy mogę planować na średnim p, skoro dostawcy się różnią?")),

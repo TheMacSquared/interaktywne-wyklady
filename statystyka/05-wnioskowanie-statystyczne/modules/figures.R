@@ -252,8 +252,7 @@ ch10_d_fig <- function() {
   res <- s05_grid(ch10_scenario_ids, levels, one)
   lc_sf_spec(variants = lapply(res, `[[`, "spec"), html = lapply(res, `[[`, "html"), key = c("ch10_d_scenario", "ch10_d_level"),
     control = list(
-      selectInput("ch10_d_scenario", "Przykład", selectize = FALSE,
-        choices = c("Jogurt (TŻ)" = "TZ", "Pszenica (ROL)" = "ROL", "BHP (IB)" = "IB"), selected = "TZ"),
+      lc_segmented("ch10_d_scenario", "Przykład", choices = c("Jogurt (TŻ)" = "TZ", "Pszenica (ROL)" = "ROL", "BHP (IB)" = "IB"), selected = "TZ", toggle = TRUE),
       lc_segmented("ch10_d_level", "Wielkość efektu", choices = c(
         "d = 0.2 (mały)" = "0.2", "d = 0.5 (średni)" = "0.5", "d = 0.8 (duży)" = "0.8", "d = 1.2 (b. duży)" = "1.2"), selected = "0.5")
     ),
@@ -296,8 +295,7 @@ ch10_r_fig <- function() {
   res <- s05_grid(ch10_scenario_ids, levels, one)
   lc_sf_spec(variants = lapply(res, `[[`, "spec"), html = lapply(res, `[[`, "html"), key = c("ch10_r_scenario", "ch10_r_level"),
     control = list(
-      selectInput("ch10_r_scenario", "Przykład", selectize = FALSE,
-        choices = c("Jogurt (TŻ)" = "TZ", "Plon (ROL)" = "ROL", "Wypadki (IB)" = "IB"), selected = "TZ"),
+      lc_segmented("ch10_r_scenario", "Przykład", choices = c("Jogurt (TŻ)" = "TZ", "Plon (ROL)" = "ROL", "Wypadki (IB)" = "IB"), selected = "TZ", toggle = TRUE),
       lc_segmented("ch10_r_level", "Wielkość korelacji", choices = c(
         "r = 0.1 (mała)" = "0.1", "r = 0.3 (średnia)" = "0.3", "r = 0.5 (duża)" = "0.5",
         "r = 0.7 (b. duża)" = "0.7", "r = 0.9 (b. duża)" = "0.9"), selected = "0.5")
@@ -331,8 +329,7 @@ ch10_v_fig <- function() {
   res <- s05_grid(ch10_scenario_ids, levels, one)
   lc_sf_spec(variants = lapply(res, `[[`, "spec"), html = lapply(res, `[[`, "html"), key = c("ch10_v_scenario", "ch10_v_level"),
     control = list(
-      selectInput("ch10_v_scenario", "Przykład", selectize = FALSE,
-        choices = c("Pleśń (TŻ)" = "TZ", "Chwasty (ROL)" = "ROL", "Szczepienie (IB)" = "IB"), selected = "TZ"),
+      lc_segmented("ch10_v_scenario", "Przykład", choices = c("Pleśń (TŻ)" = "TZ", "Chwasty (ROL)" = "ROL", "Szczepienie (IB)" = "IB"), selected = "TZ", toggle = TRUE),
       lc_segmented("ch10_v_level", "Wielkość efektu", choices = c(
         "V = 0.10 (mały)" = "0.10", "V = 0.30 (średni)" = "0.30", "V = 0.50 (duży)" = "0.50", "V = 0.70 (b. duży)" = "0.70"), selected = "0.30")
     ),
@@ -379,8 +376,7 @@ ch10_eta_fig <- function() {
   res <- s05_grid(ch10_scenario_ids, levels, one)
   lc_sf_spec(variants = lapply(res, `[[`, "spec"), html = lapply(res, `[[`, "html"), key = c("ch10_eta_scenario", "ch10_eta_level"),
     control = list(
-      selectInput("ch10_eta_scenario", "Przykład", selectize = FALSE,
-        choices = c("Pasteryzacja (TŻ)" = "TZ", "Nawozy (ROL)" = "ROL", "Zmiany (IB)" = "IB"), selected = "TZ"),
+      lc_segmented("ch10_eta_scenario", "Przykład", choices = c("Pasteryzacja (TŻ)" = "TZ", "Nawozy (ROL)" = "ROL", "Zmiany (IB)" = "IB"), selected = "TZ", toggle = TRUE),
       lc_segmented("ch10_eta_level", "Wielkość efektu", choices = c(
         "η² = 0.01 (mały)" = "0.01", "η² = 0.06 (średni)" = "0.06", "η² = 0.14 (duży)" = "0.14", "η² = 0.30 (b. duży)" = "0.30"), selected = "0.06")
     ),

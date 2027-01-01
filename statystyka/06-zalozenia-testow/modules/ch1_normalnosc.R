@@ -167,16 +167,13 @@ ch1_ui <- lecture_chapter(
       # Losowanie i oba wykresy liczy przeglądarka (modules/figures.js, rycina s06_normality).
       lc_sf_figure("s06_normality",
         control = list(
-          selectInput("ch1_dist", "Rozkład danych", selectize = FALSE,
-            choices = c(
+          lc_segmented("ch1_dist", "Rozkład danych", choices = c(
               "Normalny" = "normal",
               "Prawoskośny" = "skewed",
               "Ciężkie ogony" = "heavy_tail",
               "Dwumodalny" = "bimodal",
               "Jednostajny" = "uniform"
-            ),
-            selected = "normal"
-          ),
+            ), selected = "normal", toggle = TRUE),
           lc_sf_slider("ch1_n", "Wielkość próby (n)", 10, 200, 50, 10)
         ),
         toolbar = lc_sf_action("gen", "ch1_gen", "Generuj dane", variant = "solid"),

@@ -465,18 +465,20 @@ warunki_sciaga_widget <- tagList(
 warunki_map_table <- lc_map_table(
   questions = c(
     "Co zmienia informacja, którą właśnie dostaliśmy?",
-    "Jak często zdarza się incydent, gdy łożysko się grzeje?",
-    "Jaka jest szansa, że kolejne zdarzenia zajdą jedno po drugim?",
-    "Jakie jest ryzyko dla całej hali, skoro zmiany różnią się warunkami?",
+    "Jak często zdarza się A, gdy zaszło B?",
+    "Jaka jest szansa, że zdarzenia zajdą jedno po drugim?",
+    "Jakie jest ryzyko łączne, gdy grupy różnią się warunkami?",
     "Kiedy informacja niczego nie zmienia?",
-    "Jak porównać ryzyko w dwóch grupach zmian?"),
-  chapters = c(
-    "Warunek",
-    "Prawdopodobieństwo warunkowe",
-    "Reguła iloczynu i reguła łańcuchowa",
-    "Układ zupełny zdarzeń i prawdopodobieństwo całkowite",
-    "Niezależność zdarzeń",
-    "Różnica i iloraz ryzyk"),
+    "Jak porównać ryzyko w dwóch grupach?"),
+  case_questions = c(
+    "Co zmienia wiadomość, że grzeje się łożysko?",
+    "Jak często zdarza się incydent, gdy łożysko się grzeje?",
+    "Jaka jest szansa, że jest lato, łożysko się przegrzeje i dojdzie do incydentu?",
+    "Jakie jest ryzyko dla całej hali, skoro zmiany różnią się warunkami?",
+    "Czy nocna zmiana zmienia ryzyko incydentu?",
+    "O ile większe jest ryzyko na zmianach z przegrzaniem?"),
+  case_label = "W Bananpolu",
+  chapters = as.character(1:6),
   tools = c(
     "liczenie w zawężonej grupie przypadków",
     "P(A | B), naturalne częstości",

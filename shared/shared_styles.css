@@ -716,6 +716,7 @@ html, body {
   box-sizing: border-box;
   background: var(--upwr-surface);
   border: 1px solid var(--upwr-rule);
+  border-radius: 8px;
   padding: 1.5em clamp(.9em, 3.5vw, 2em) 1.2em;
   margin: 2em 0;
   width: 100%;
@@ -761,6 +762,7 @@ html, body {
   padding: 2px 10px;
   letter-spacing: .08em;
   text-transform: uppercase;
+  border-radius: 6px;
 }
 
 html[data-lc-theme="dark"] .lc-figure-panel-badge,
@@ -1922,31 +1924,73 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-tbl.is-data th,.lc-tbl.is-data td{padding-top:.38em;padding-bottom:.38em}
 
 /* --- Bloki treści v2 (handoff „Bloki v2”): typografia zamiast ramek. --- */
-/* Kolumna treści jest kontenerem zapytań dla notek; --lc-gutter to szerokość
-   kolumny etykiet notek. */
-.lc-content-wrap{container-type:inline-size;--lc-gutter:7.5em}
+/* Kolumna treści jest kontenerem zapytań dla notek. */
+.lc-content-wrap{container-type:inline-size}
 
-/* Notka z wiszącą etykietą: Zasada, Uwaga, Przykład, Kontrprzykład, Jak czytać */
-.lc-note{display:grid;grid-template-columns:var(--lc-gutter) minmax(0,1fr);gap:.2em 1.2em;margin:1.3em 0;line-height:1.55}
-.lc-note-l{font:700 .75em/2.3 var(--upwr-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--upwr-ink-subtle);text-align:right}
+/* Notka (Zasada, Uwaga, Przykład, Jak czytać): kreska, etykieta i tytuł nad
+   treścią, która zajmuje całą szerokość tekstu, bez wcięcia. */
+.lc-note{margin:1.8em 0;padding-top:.8em;border-top:1px solid var(--upwr-rule);line-height:1.55}
+.lc-note-l{margin-bottom:.25em;font:700 .75em/1.5 var(--upwr-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--upwr-ink-subtle)}
 .lc-note-b{color:var(--upwr-ink-soft);text-wrap:pretty}
 .lc-note-b>:first-child{margin-top:0}.lc-note-b>:last-child{margin-bottom:0}
-.lc-note-t{font-weight:700;color:var(--upwr-ink);margin-bottom:.25em}
+.lc-note-t{margin-bottom:.4em;color:var(--upwr-ink);font-size:1.15em;font-weight:700;line-height:1.3}
 .lc-note-rule .lc-note-l{color:var(--upwr-accent)}
 .lc-note-rule .lc-note-b{color:var(--upwr-ink);font-weight:700}
-.lc-note+.lc-note{margin-top:-.3em}
+
+/* Numery i litery punktów stoją przy krawędzi tekstu, bez dodatkowego wcięcia. */
+.lc-note-b ol,.lc-note-b ol.lc-example-list,.lc-more-b ol{padding-left:1.45em}
+
+/* Definicja: ramka, plakietka i tytuł jak w panelu widgetu */
+.lc-note-def{position:relative;margin:2em 0;padding:1.5em clamp(.9em,3.5vw,2em) 1.2em;background:var(--upwr-surface);border:1px solid var(--upwr-rule);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.04);--lc-im-bg:var(--upwr-bg)}
+.lc-note-def>.lc-note-l{position:absolute;top:-11px;left:20px;margin:0;padding:2px 10px;border-radius:6px;background:var(--upwr-accent);color:#fff;font-size:12px;line-height:1.43}
+html[data-lc-theme="dark"] .lc-note-def>.lc-note-l{color:var(--upwr-bg)}
+.lc-note-def>.lc-note-b{color:var(--upwr-ink)}
+.lc-note-def .lc-note-t{margin-bottom:.6em;font-family:var(--upwr-serif);font-size:calc(19px*var(--lc-font-scale));font-weight:600;line-height:1.3}
+/* Zadanie przed widgetem: układ notki, zielona kreska i etykieta */
+.lc-note-try{border-top-color:var(--upwr-cat-szalwia)}
+.lc-note-try>.lc-note-l{color:var(--upwr-cat-szalwia)}
+
+/* Listy w tekście: punkty na tle (lc_list) albo pojęcia obok siebie (lc_columns) */
+.lc-chapter>.lc-list,.lc-list{margin:1.3em 0;padding:.9em 1.3em .9em 2.3em;background:var(--upwr-surface);border-radius:6px;--lc-im-bg:var(--upwr-bg)}
+.lc-list>li{margin:.3em 0}
+.lc-chapter>.lc-columns,.lc-columns{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto auto auto;margin:1.3em 0;padding:1.1em 0;background:var(--upwr-surface);border-radius:6px;list-style:none;--lc-im-bg:var(--upwr-bg)}
+.lc-columns>li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin:0;padding:0 1.3em;font-size:.95em;line-height:1.45;color:var(--upwr-ink)}
+.lc-columns>li+li{border-left:1px solid var(--upwr-rule)}
+.lc-columns-s{font-size:1.9em;line-height:1.1}
+.lc-columns-n{margin:.2em 0 .25em;font-weight:700}
+.lc-columns-f{margin-top:.8em;line-height:1.6}
+.lc-columns-f:empty{display:none}
+
+/* Dane wejściowe w notce: wielkość, zapis, wartość, źródło */
+.lc-note-table{width:100%;border-collapse:collapse;color:var(--upwr-ink)}
+.lc-note-table :is(th,td){padding:.45em .7em .45em 0;border-bottom:1px solid var(--upwr-rule);text-align:left;vertical-align:baseline}
+.lc-note-table th{padding-top:.2em;color:var(--upwr-ink-subtle);font-size:.85em;font-weight:600}
+.lc-note-table tr:last-child td{border-bottom:0}
+.lc-note-table td:nth-child(3){font:600 .95em var(--upwr-mono);white-space:nowrap}
+.lc-note-table td:nth-child(4){color:var(--upwr-ink-subtle);font-size:.9em}
+
+/* Zapis matematyczny w zdaniach (shared/lc_inline_math.R) */
+.lc-im{margin:0 -.04em;padding:.12em .28em;border-radius:.2em;background:var(--lc-im-bg,var(--upwr-surface));color:var(--upwr-ink);font:400 1.1em/1 'LC Math Main',var(--upwr-sans);white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lc-im-p{margin-right:-.24em}
+.lc-im-one{margin:0;padding:0;background:none}
+.lc-im-long{white-space:normal}
+.lc-im i{font-family:'LC Math Italic';font-style:normal}
+.lc-im-w,.lc-im sub{font-family:var(--upwr-sans)}
+.lc-im-w{font-size:.88em}
+.lc-im-op{margin:0 .24em}.lc-im-bar{margin:0 .2em}
+.lc-im :is(sub,sup){font-size:.68em;line-height:0}
 
 /* Wzór wyświetlany: bez tła, oddech zamiast ramki (lc_formula_box) */
-.lc-formula-box{background:none;border:0;box-shadow:none;margin:1.1em 0 1.3em;padding:.2em 0;text-align:center;font-size:1.12em;overflow-x:auto;max-width:calc(var(--lc-gutter) + 41.2em)}
+.lc-formula-box{background:none;border:0;box-shadow:none;margin:1.1em 0 1.3em;padding:.2em 0;text-align:center;font-size:1.12em;overflow-x:auto}
 
 /* Treść zwinięta: rozwiązania, odpowiedzi, opcjonalne rozwinięcia */
-.lc-more{margin:1.3em 0;max-width:calc(var(--lc-gutter) + 41.2em)}
+.lc-more{margin:1.3em 0}
 .lc-more-l{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.5em;min-height:2.4em;font:700 .72em var(--upwr-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--upwr-accent)}
 .lc-more-l::-webkit-details-marker{display:none}
 .lc-more-l::before{content:"+";display:inline-grid;place-items:center;width:1.5em;height:1.5em;border:1px solid currentColor;border-radius:50%;font-size:1.1em;letter-spacing:0}
 .lc-more[open]>.lc-more-l::before{content:"−"}
 .lc-more-l:focus-visible{outline:2px solid var(--upwr-accent);outline-offset:2px}
-.lc-more-b{padding:.4em 0 .2em 1.1em;border-left:2px solid var(--upwr-rule-soft);color:var(--upwr-ink-soft);line-height:1.55}
+.lc-more-b{padding:.3em 0 .9em;border-bottom:1px solid var(--upwr-rule);color:var(--upwr-ink-soft);line-height:1.55}
 .lc-more-b>:first-child{margin-top:0}.lc-more-b>:last-child{margin-bottom:0}
 .lc-note-b pre,.lc-more-b pre{margin:.3em 0;font:.9em/1.5 var(--upwr-mono);background:var(--upwr-surface-sunken);padding:.5em .7em;overflow-x:auto;white-space:pre}
 
@@ -1956,12 +2000,12 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-formula-box>p{margin:.2em 0}
 
 /* Pułapka — jedyny wypełniony blok tekstowy, max 1 na sekcję */
-.lc-warn{background:var(--upwr-accent-tint);padding:.95em 1.2em 1.05em;margin:1.8em 0;max-width:calc(var(--lc-gutter) + 41.2em);line-height:1.55;color:var(--upwr-ink)}
+.lc-warn{background:var(--upwr-accent-tint);padding:.95em 1.2em 1.05em;margin:1.8em 0;line-height:1.55;color:var(--upwr-ink)}
 .lc-warn-l{font:700 .75em var(--upwr-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--upwr-accent);margin-bottom:.45em}
 .lc-warn-b>:first-child{margin-top:0}.lc-warn-b>:last-child{margin-bottom:0}
 
 /* Podsumowanie sekcji */
-.lc-recap{border-top:2px solid var(--upwr-ink);padding-top:.7em;margin:2.6em 0 1.6em;max-width:calc(var(--lc-gutter) + 41.2em)}
+.lc-recap{border-top:2px solid var(--upwr-ink);padding-top:.7em;margin:2.6em 0 1.6em}
 .lc-recap-l{font:700 .75em var(--upwr-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--upwr-ink);margin-bottom:.3em}
 .lc-recap ol{list-style:none;margin:0;padding:0;counter-reset:r}
 .lc-recap li{counter-increment:r;display:grid;grid-template-columns:2em minmax(0,1fr);gap:.6em;padding:.55em 0;border-bottom:1px solid var(--upwr-rule-soft);line-height:1.5;color:var(--upwr-ink-soft)}
@@ -1978,7 +2022,7 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-tracker dd{margin:0;font-family:var(--upwr-mono);color:var(--upwr-ink)}
 
 /* Spis przykładów (zamiast listy z emoji) */
-.lc-index{list-style:none;margin:.6em 0 1.6em;padding:0;max-width:calc(var(--lc-gutter) + 41.2em);border-top:1px solid var(--upwr-rule)}
+.lc-index{list-style:none;margin:.6em 0 1.6em;padding:0;border-top:1px solid var(--upwr-rule)}
 .lc-index a{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;align-items:center;gap:.8em;min-height:2.75em;padding:.35em 0;border-bottom:1px solid var(--upwr-rule-soft);color:var(--upwr-ink);text-decoration:none}
 .lc-index a:hover{color:var(--upwr-accent)}
 .lc-index-c{font:700 .78em var(--upwr-mono);color:var(--upwr-accent)}
@@ -1999,8 +2043,10 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 .lc-chips-l{color:var(--upwr-ink-subtle);margin-right:.2em}
 
 @container (max-width:560px){
-  .lc-note{grid-template-columns:minmax(0,1fr);gap:0}
-  .lc-note-l{text-align:left;line-height:1.6}
+  .lc-columns>li{display:block}
+  .lc-chapter>.lc-columns,.lc-columns{grid-template-columns:minmax(0,1fr)}
+  .lc-columns>li+li{margin-top:1em;padding-top:1em;border-top:1px solid var(--upwr-rule);border-left:0}
+  .lc-note-table :is(th,td):nth-child(4){display:none}
   .lc-tracker{gap:.15em .9em}
 }
 
@@ -2673,7 +2719,7 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-ku
   height: 22px;
   padding: 0;
   border: 1px solid var(--upwr-rule);
-  border-radius: 2px;
+  border-radius: 6px;
   background: var(--upwr-surface);
   color: var(--upwr-ink-subtle);
   cursor: pointer;
@@ -2695,7 +2741,8 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-ku
   [data-lc-focusable="text"]:hover > .lc-focus-btn,
   [data-lc-focusable="text"] > .lc-focus-btn:focus-visible { opacity: 1; }
   [data-lc-focusable="text"]:not(.lc-focus-on) { cursor: zoom-in; }
-  [data-lc-focusable="text"]:not(.lc-focus-on):hover {
+  .lc-note-def > .lc-focus-btn { top: -12px; right: 16px; opacity: 1; }
+  [data-lc-focusable="text"]:not(.lc-focus-on, .lc-note-def):hover {
     outline: 1px dashed var(--upwr-rule);
     outline-offset: 8px;
   }
@@ -2730,9 +2777,7 @@ html[data-lc-theme="dark"] .lc-formula-box.lc-fa { --fa-param: var(--upwr-cat-ku
   padding: 1.5em clamp(.9em, 3.5vw, 2em) 1.2em;
   background: var(--upwr-surface);
 }
-/* Notka w powiększeniu: etykieta nad treścią, bez kolumny marginesu. */
-.lc-note.lc-focus-on { grid-template-columns: minmax(0, 1fr); gap: .35em; }
-.lc-note.lc-focus-on .lc-note-l { text-align: left; line-height: 1.6; }
+.lc-note-def.lc-focus-on { background: var(--upwr-surface); }
 /* Duże litery i justowanie dają dziury między słowami. */
 .lc-note.lc-focus-on .lc-note-b,
 .lc-note.lc-focus-on .lc-note-b * { text-align: left; }
@@ -3059,3 +3104,33 @@ label:has(input[type="checkbox"]:disabled) {opacity:.5;cursor:default}
 .lc-zoom-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px; }
 .lc-zoom-body > svg { display: block; max-width: none; margin: 0 0 24px; }
 @media print { .lc-zoom-btn { display: none; } }
+
+/* Wzór z wcześniejszego wykładu: numer źródłowy jest odsyłaczem. */
+.lc-formula-src { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.25; text-decoration: none; }
+.lc-formula-src:hover, .lc-formula-src:focus-visible { text-decoration: underline; }
+.lc-formula-src-l { font-size: .78em; }
+
+/* Przełącznik: opcje we wspólnej ramce, wybrana na pełnym tle (lc_segmented(toggle = TRUE)).
+   Skala jak w klawiszach (.lc-action): ten sam krój, pole kliknięcia 44 px i widoczna
+   wysokość 36 px. Ramkę i tło wybranej opcji rysują ::before, węższe od pola kliknięcia. */
+.lc-seg.lc-seg-toggle{position:relative;isolation:isolate;gap:0 2px;padding:0 3px}
+.lc-seg.lc-seg-toggle::before{content:"";position:absolute;inset:5px 0 3px;z-index:-1;pointer-events:none;box-sizing:border-box;border:1px solid var(--upwr-rule);border-radius:6px;background:color-mix(in srgb,var(--upwr-surface-sunken) 45%,var(--upwr-surface))}
+.lc-seg.lc-seg-toggle>label{flex:1 1 auto;padding-block:.42em .3em;color:var(--upwr-ink-subtle);--lc-face:transparent;--lc-depth:none}
+.lc-seg.lc-seg-toggle>label::before{inset:8px 0 6px;border:0}
+.lc-seg.lc-seg-toggle>label:hover{color:var(--upwr-ink)}
+.lc-seg.lc-seg-toggle>label:has(input:checked){color:var(--upwr-surface);--lc-face:var(--upwr-accent)}
+.lc-seg.lc-seg-toggle.lc-seg-toggle>label:not(:disabled):active::before{transform:none}
+/* Etykiety pól obok przełącznika w tej samej wielkości co jego etykieta. */
+.lc-toolbar:has(.lc-seg-toggle) .form-group>.control-label{font-size:.78em;font-weight:700;color:var(--upwr-ink-soft)}
+.lc-seg.lc-seg-vertical{display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px;padding:8px 3px 6px}
+.lc-seg.lc-seg-vertical>label{flex:none;min-height:30px;padding-block:.3em}
+.lc-seg.lc-seg-vertical>label::before{inset:0}
+@media (pointer:coarse){.lc-seg.lc-seg-vertical>label{min-height:44px}}
+.lc-toolbar:has(>.lc-seg-input .lc-seg-vertical){display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8em 2em;align-items:center}
+.lc-toolbar>.lc-seg-input:has(.lc-seg-vertical){grid-row:1/span 2;align-self:start}
+.lc-toolbar:has(>.lc-seg-input .lc-seg-vertical)>.lc-push{margin-left:0}
+.lc-toolbar:has(>.lc-seg-input .lc-seg-vertical)>.lc-action{justify-self:start}
+@media (max-width:560px){
+  .lc-toolbar:has(>.lc-seg-input .lc-seg-vertical){grid-template-columns:minmax(0,1fr)}
+  .lc-toolbar>.lc-seg-input:has(.lc-seg-vertical){grid-row:auto;align-self:stretch}
+}

@@ -80,7 +80,7 @@
   // --- Rachunek okresu pracy (jak risk_mission_analysis() w R/risk_math.R) ---------------
   // Wszystkie parametry przychodzą z R w cfg (i10p_cfg w stop_proto_common.R):
   // mttf, beta, eta, base_time, power_r, controller_r, init, sens, efficacy, time.
-  // Niezawodność wentylatora (wzór 10.4).
+  // Niezawodność wentylatora (wzór 7.8 i 7.12).
   function fanR(cfg, t, model) {
     return model === "weibull" ? Math.exp(-Math.pow(t / cfg.eta, cfg.beta)) : Math.exp(-t / cfg.mttf);
   }
@@ -105,9 +105,9 @@
              initiation: init, miss: miss, cooling_failure: 1 - sys,
              top: init * (1 - (1 - miss) * sys), efficacy: e, branches: branches };
   }
-  // Jednostronna górna granica ufności dla p przy zerze zdarzeń w n próbach (wzór 10.3).
+  // Jednostronna górna granica ufności dla p przy zerze zdarzeń w n próbach (wzór 4.8).
   function zeroUpper(n, conf) { return 1 - Math.pow(1 - (conf == null ? 0.95 : conf), 1 / n); }
-  // Wzór Bayesa (10.2): P(I | alarm).
+  // Wzór Bayesa (3.4): P(I | alarm).
   function bayes(prev, sens, fpr) {
     var den = sens * prev + fpr * (1 - prev);
     return den === 0 ? NaN : sens * prev / den;
@@ -120,7 +120,7 @@
     if (f === 0) {
       return framed("Czujnik temperatury w komorze chłodniczej Bananpolu", room+
         crate(-23,51)+crate(-23,112)+crate(55,141)+crate(785,60)+crate(785,120)+crate(707,144)+
-        fan(271,"A")+fan(629,"B")+
+        fan(271,"1")+fan(629,"2")+
         '<path stroke-width="6" d="M451 0V41M424 101V135H399V156"/>'+
         '<rect x="409" y="33" width="82" height="81" rx="6" fill="#6c919e"/>'+
         '<rect x="415" y="39" width="70" height="69" rx="3" fill="#fff5d8"/>'+
@@ -152,20 +152,32 @@
   var scenes = {
     desk: function (cfg, ui) {
       const root = ui.root, names = root.querySelectorAll("[data-name][data-desk]");
-      const vote = root.querySelector("#i10_vote_check");
-      let f = 0, checked = false;
+      const cards = Array.from(root.querySelectorAll(".case-desk .case-slip"));
+      // vote: numer klikniętej kartki (0 = jeszcze nic); poprawna jest ostatnia.
+      let f = 0, vote = 0;
       function render() {
         const name = Array.from(names).find(el=>+el.dataset.desk===f).dataset.name;
         ui.set("head",head(name,"Kadr " + (f+1) + " z " + names.length));
         root.querySelectorAll("[data-desk]").forEach(el=>el.hidden = +el.dataset.desk!==f);
         root.querySelectorAll("[data-from]").forEach(el=>el.hidden = +el.dataset.from>f);
-        root.querySelector(".case-slip:last-child").classList.toggle("is-analyst", f===4);
+        root.querySelectorAll("[data-vote]").forEach(el=>el.hidden = +el.dataset.vote!==vote);
+        cards.forEach((el,i)=>{
+          const on = f===1, picked = on && vote===i+1, right = i===cards.length-1;
+          el.classList.toggle("is-choice", on);
+          el.classList.toggle("is-right", picked && right);
+          el.classList.toggle("is-wrong", picked && !right);
+          if (on) { el.setAttribute("role","button"); el.tabIndex = 0; el.setAttribute("aria-pressed",String(picked)); }
+          else ["role","tabindex","aria-pressed"].forEach(k=>el.removeAttribute(k));
+        });
+        cards[cards.length-1].classList.toggle("is-analyst", f===4);
         ui.ends(f,names.length);
-        if (f===1 && !checked) root.querySelector('[data-i10p="next"]').disabled = true;
-        vote.disabled = !root.querySelector('input[name="i10_vote"]:checked');
+        if (f===1 && !vote) root.querySelector('[data-i10p="next"]').disabled = true;
       }
-      vote.addEventListener("click",()=>{checked=true;render()});
-      root.addEventListener("change",e=>{if(e.target.name==="i10_vote"){checked=false;render()}});
+      const pick = i => { if (f===1) { vote = i+1; render(); } };
+      cards.forEach((el,i)=>{
+        el.addEventListener("click",()=>pick(i));
+        el.addEventListener("keydown",e=>{ if (f===1 && (e.key==="Enter"||e.key===" ")) { e.preventDefault(); pick(i); } });
+      });
       return {render, on:{prev:()=>{f=Math.max(0,f-1)},next:()=>{f=Math.min(names.length-1,f+1)}}};
     },
     // Kadry policzone w R: config.frames = [{name, svg, body}].

@@ -26,7 +26,8 @@ Jeden system layoutu, stylów i bibliotek dla kursów `statystyka/` i
 | `season.js` | kalendarz trybów sezonowych: `lcSeason()`, `lcDomyslnyTryb()` |
 | `winter.css`, `winter.js`, `winter_peek.png` | tryb zimowy (1.12–6.01): tokeny `--upwr-*`, wzorek tła, ozdoby; żart z postacią wychylającą się zza krawędzi (bez pliku PNG wyłączony) |
 | `halloween.css`, `halloween.js` | tryb halloweenowy (wyłączony) |
-| `fonts/` | IBM Plex Sans i Mono (wagi 400–700): wykresy R i strony statyczne |
+| `fonts/` | IBM Plex Sans i Mono (wagi 400–700): wykresy R i strony statyczne; `MathJax_*.woff` (MathJax 2.7.9, licencja Apache 2.0): zapis matematyczny w zdaniach |
+| `lc_inline_math.R` | zapis matematyczny w zdaniach krojem wzorów, składany przy budowaniu: `lc_inline_math_tags()`, ręcznie `lc_im()` |
 | `DESIGN_CONTRACT.md`, `LECTURE_LAYOUT.md` | kontrakt designu i opis komponentów |
 
 ## Co zostaje w kursie

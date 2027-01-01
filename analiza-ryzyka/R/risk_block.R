@@ -322,7 +322,7 @@ risk_definition <- function(num, term, text, practice = NULL) {
   # Elementy będące już tagami (np. lista pojęć) wchodzą bez opakowania w <p>.
   # data-lc-anchor: miejsce wprowadzenia pojęcia dla szuflady (lc_drawer()).
   tagAppendAttributes(
-    lc_note(paste0("Definicja ", num), title = term,
+    lc_note(paste0("Definicja ", num), title = term, kind = "def",
       lapply(text, function(x) if (inherits(x, "shiny.tag")) x else tags$p(x)),
       risk_practice(practice)),
     `data-lc-anchor` = paste0("def-", num))
@@ -447,6 +447,21 @@ risk_formula <- function(tex, num = NULL, legend = NULL, colors = NULL,
   )))
 }
 
+# Wzór znany z wcześniejszego wykładu: numer z wykładu źródłowego jest odsyłaczem do
+# tamtego miejsca, bez objaśniania części i bez nowego numeru. `lecture` to katalog
+# wykładu, np. "03-alarm-i-prawda". Trafia do szuflady pojęć pod numerem źródłowym.
+risk_formula_known <- function(tex, num, lecture) {
+  stopifnot(grepl("^[0-9]{2}-", lecture), dir.exists(file.path(project_root, lecture)))
+  nn <- sub("-.*", "", lecture)
+  lc_formula_box(class = "lc-formula-numbered lc-formula-known",
+    `data-lc-anchor` = paste0("wzor-", num), `data-lc-formula` = num, `data-lc-tex` = tex,
+    tags$div(class = "lc-formula-row",
+      tags$div(class = "lc-formula-tex", withMathJax(paste0("$$", tex, "$$"))),
+      tags$a(class = "lc-formula-num lc-formula-src", href = paste0(lecture, ".html#wzor-", num),
+        target = "_blank", rel = "noopener", title = paste0("Otwórz wzór (", num, ") w wykładzie ", nn),
+        tags$span(paste0("(", num, ")")), tags$span(class = "lc-formula-src-l", paste("wykład", nn)))))
+}
+
 # Przykład z rozwiązaniem krok po kroku. Rozwiązanie jest zwinięte, żeby czytelnik
 # mógł najpierw spróbować sam. W krokach używaj zapisu Unicode, nie MathJax:
 # treść zwiniętego elementu nie zawsze jest poprawnie składana.
@@ -526,7 +541,8 @@ risk_check <- function(id, question, choices, correct, explanation, hints = NULL
               if (inherits(h, "html")) as.character(h) else htmltools::htmlEscape(hints[[value]])
             }
           ),
-          " ", names(choices)[i]
+          # span: etykieta jest kontenerem flex i rozsuwałaby indeksy („R_P”).
+          tags$span(names(choices)[i])
         )
       })
     ),
@@ -543,7 +559,7 @@ risk_capitalize <- function(text) {
 }
 
 risk_try <- function(text) {
-  lc_note("Do zrobienia", tags$p(risk_capitalize(text)))
+  lc_note("Do zrobienia", tags$p(risk_capitalize(text)), kind = "try")
 }
 
 risk_prose <- function(text) {
@@ -645,6 +661,8 @@ risk_block_chapters <- function(block) {
     ch <- risk_chapter_from_config(block, block$chapters[[index]], index + offset, next_chapter)
     # Indeksy dolne w tekście („R_sys” → R<sub>sys</sub>), poza wzorami TeX.
     ch$content <- risk_subscripts(ch$content)
+    # `inline_math = TRUE` w bloku: zapis w zdaniach krojem wzorów (shared/lc_inline_math.R).
+    if (isTRUE(block$inline_math)) ch$content <- lc_inline_math_tags(ch$content)
     ch
   })
 }

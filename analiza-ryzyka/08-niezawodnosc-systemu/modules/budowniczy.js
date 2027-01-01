@@ -224,12 +224,12 @@
   var presets = {
     mixed: function () {
       return group("series", [block("Sterownik C", 0.98),
-        group("parallel", [block("Wentylator A", 0.92), block("Wentylator B", 0.95)])]);
+        group("parallel", [block("Wentylator 1", 0.92), block("Wentylator 2", 0.95)])]);
     },
     series: function () {
       return group("series", [block("Wentylator", 0.92), block("Czujnik", 0.95), block("Zasilanie", 0.98)]);
     },
-    parallel: function () { return group("parallel", [block("Wentylator A", 0.92), block("Wentylator B", 0.95)]); },
+    parallel: function () { return group("parallel", [block("Wentylator 1", 0.92), block("Wentylator 2", 0.95)]); },
     lines: function () {
       return group("parallel", [
         group("series", [block("Sterownik 1", 0.98), block("Wentylator 1", 0.92)]),

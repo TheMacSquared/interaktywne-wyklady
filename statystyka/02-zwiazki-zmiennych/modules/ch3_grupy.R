@@ -97,9 +97,7 @@ ch3_ui <- list(
           lc_group("Zmienna",
             lc_select("ch3_num", ch3_num_choices, selected = "wzrost",
                       aria_label = "Zmienna ilościowa")),
-          lc_group("Grupy",
-            lc_select("ch3_grp", ch3_grp_choices, selected = "plec",
-                      aria_label = "Zmienna dzieląca na grupy"))
+          lc_segmented("ch3_grp", "Grupy", ch3_grp_choices, selected = "plec", toggle = TRUE)
         ),
         after = tagList(
           tags$div(`data-role` = "table"),

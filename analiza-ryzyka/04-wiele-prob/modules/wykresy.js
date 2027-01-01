@@ -87,11 +87,11 @@
                     { type: "vline", x: 11, color: P.rule, width: 1 });
         layers = layers.concat(modelDots(P, sp.refA.map(function (y, i) { return [i, y]; }).concat(
           sp.refB.map(function (y, i) { return [i + 12, y]; }))));
-        layers.push({ type: "text", x: 5, y: "top", text: "Magazyn A: p = 0.01", color: P.ink, bold: true },
-                    { type: "text", x: 17, y: "top", text: "Magazyn B: p = 0.03", color: P.ink, bold: true });
+        layers.push({ type: "text", x: 5, y: "top", text: "Magazyn 1: p = 0.01", color: P.ink, bold: true },
+                    { type: "text", x: 17, y: "top", text: "Magazyn 2: p = 0.03", color: P.ink, bold: true });
         return { x: [-0.6, 22.6], y: [0, 0.4], xLabels: labels, noXGrid: true, layers: layers,
                  xName: "Liczba niesprawnych w partii", yName: "Udział partii",
-                 aria: "Udziały partii z liczbą wad osobno dla magazynu A i B, każdy na tle swojego modelu dwumianowego." };
+                 aria: "Udziały partii z liczbą wad osobno dla magazynu 1 i 2, każdy na tle swojego modelu dwumianowego." };
       }
       var lab = {};
       range(0, 10).forEach(function (x) { lab[x] = x === 10 ? "10+" : String(x); });
@@ -105,9 +105,9 @@
       var cfg = state.config, splitCtl = rootEl.querySelector("#p4p_split");
       if (splitCtl) splitCtl.style.display = v === "mixture" ? "" : "none";
       if (state.split) {
-        S.setValue(rootEl, "as1_l", "Średnia A · B"); S.setValue(rootEl, "as1", cfg.split.mean);
-        S.setValue(rootEl, "as2_l", "P(X = 0) w A"); S.setValue(rootEl, "as2", cfg.split.p0A);
-        S.setValue(rootEl, "as3_l", "P(X = 0) w B"); S.setValue(rootEl, "as3", cfg.split.p0B);
+        S.setValue(rootEl, "as1_l", "Średnia, mag. 1 i 2"); S.setValue(rootEl, "as1", cfg.split.mean);
+        S.setValue(rootEl, "as2_l", "P(X = 0), mag. 1"); S.setValue(rootEl, "as2", cfg.split.p0A);
+        S.setValue(rootEl, "as3_l", "P(X = 0), mag. 2"); S.setValue(rootEl, "as3", cfg.split.p0B);
         readColor(rootEl, "as2", "var(--upwr-cat-szalwia)");
       } else {
         var r = cfg.reads[v];

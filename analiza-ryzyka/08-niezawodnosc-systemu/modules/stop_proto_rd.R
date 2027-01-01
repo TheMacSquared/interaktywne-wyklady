@@ -162,22 +162,22 @@ s8p10_risk <- 1 - s8p_r_mixed                         # 0.02392
 s8p10_risk_c <- 1 - s8p_r_c                           # 0.020
 s8p10_risk_ab <- s8p_r_c * (1 - s8p_r_ab)             # 0.00392
 s8p10_frames <- list(
-  list(name = "Układ", text = "Sukces: działa sterownik C oraz co najmniej jeden z wentylatorów A i B.", read = NULL),
-  list(name = "Zwiń A i B", text = "Grupa równoległa zachowuje się jak jeden blok. Dwa wentylatory zastępuje blok o niezawodności 0.996.",
-    read = sprintf("R_AB = 1 − 0.08 · 0.05 = %s", s8p_fix(s8p_r_ab, 3))),
+  list(name = "Układ", text = "Sukces: działa sterownik C oraz co najmniej jeden z wentylatorów 1 i 2.", read = NULL),
+  list(name = "Zwiń 1 i 2", text = "Grupa równoległa zachowuje się jak jeden blok. Dwa wentylatory zastępuje blok o niezawodności 0.996.",
+    read = sprintf("R_rów = 1 − 0.08 · 0.05 = %s", s8p_fix(s8p_r_ab, 3))),
   list(name = "Połącz z C", text = "Został szereg dwóch bloków. Mnożymy i cały układ staje się jednym blokiem.",
     read = sprintf("R_sys = 0.98 · 0.996 = %s", s8p_fix(s8p_r_mixed, 5))),
   list(name = "Co zostało", text = "Ryzyko systemu to 0.024. Z tego 0.020 to sterownik, którego redundancja nie dotyczy.",
     read = sprintf("ryzyko %s = sterownik %s + oba wentylatory %s", s8p_fix(s8p10_risk, 3), s8p_fix(s8p10_risk_c, 3), s8p_fix(s8p10_risk_ab, 3)))
 )
 s8p10_svg <- function(step) {
-  full <- function(y) s8p_rbd_center(400, y, stages = list(1, c(2, 3)), labels = c("Sterownik C", "Wentylator A", "Wentylator B"),
+  full <- function(y) s8p_rbd_center(400, y, stages = list(1, c(2, 3)), labels = c("Sterownik C", "Wentylator 1", "Wentylator 2"),
     sub = s8p_fix(c(s8p_r_c, s8p_r_a, s8p_r_b), 2), bw = 132)
-  two <- function(y) s8p_rbd_center(400, y, stages = list(1, 2), labels = c("Sterownik C", "A lub B"),
+  two <- function(y) s8p_rbd_center(400, y, stages = list(1, 2), labels = c("Sterownik C", "1 lub 2"),
     sub = c(s8p_fix(s8p_r_c, 2), s8p_fix(s8p_r_ab, 3)), mark = 2, bw = 132)
   switch(step,
-    s8p_svg(800, 170, "Układ mieszany: sterownik C w szeregu z równoległymi wentylatorami A i B.", full(80)),
-    s8p_svg(800, 170, "Wentylatory A i B zwinięte w jeden blok o niezawodności 0.996.", two(80)),
+    s8p_svg(800, 170, "Układ mieszany: sterownik C w szeregu z równoległymi wentylatorami 1 i 2.", full(80)),
+    s8p_svg(800, 170, "Wentylatory 1 i 2 zwinięte w jeden blok o niezawodności 0.996.", two(80)),
     s8p_svg(800, 170, "Cały układ jako jeden blok o niezawodności 0.976.",
       s8p_rbd_center(400, 80, stages = list(1), labels = "System", sub = s8p_fix(s8p_r_mixed, 3), mark = 1, bw = 132)),
     s8p_svg(800, 250, "Pasek ryzyka systemu 0.024 podzielony na sterownik 0.020 i wentylatory 0.004.", two(70),
@@ -188,7 +188,7 @@ s8p10_svg <- function(step) {
           sprintf('<rect x="%g" y="168" width="%g" height="34" fill="var(--upwr-accent)"/>', x0, wc),
           sprintf('<rect x="%g" y="168" width="%g" height="34" fill="var(--upwr-single-alt)"/>', x0 + wc + 2, w - wc - 2),
           s8p_text(x0 + wc / 2, 190, "sterownik C · 0.020", 15, anchor = "middle", weight = 700) |> sub(pattern = "<text", replacement = '<text style="fill:var(--upwr-surface)"', fixed = TRUE),
-          s8p_text(x0 + wc + (w - wc) / 2, 226, "A i B naraz · 0.004", 14, "s8p-mono", "middle"))
+          s8p_text(x0 + wc + (w - wc) / 2, 226, "1 i 2 naraz · 0.004", 14, "s8p-mono", "middle"))
       })
   )
 }
@@ -217,7 +217,7 @@ s8p15_frames <- list(
     read = sprintf("nieudane: %d na 1000;  R = 0.99 · 0.996 = %s", s8p15_pow + s8p15_fans, s8p_fix(s8p15_r, 3)))
 )
 s8p15_svg <- function(step) {
-  lab <- c("Wentylator A", "Wentylator B", "Rozdzielnica"); sub <- c("0.92", "0.95", "0.99")
+  lab <- c("Wentylator 1", "Wentylator 2", "Rozdzielnica"); sub <- c("0.92", "0.95", "0.99")
   switch(step,
     s8p_svg(800, 280, "Schemat równoległy dwóch wentylatorów i tysiąc okresów pracy, z których cztery są nieudane.",
       s8p_rbd_center(400, 84, stages = list(c(1, 2)), labels = lab, sub = sub, bw = 132),
@@ -281,14 +281,14 @@ s8p_18_ui <- s8p_frames_ui("P18", "scena", "Malejący zysk z redundancji: czwart
 s8p24_r <- risk_common_cause_reliability(s8p_r_mixed, s8p_q)          # 0.9663
 # Zysk z poprawy elementu o 0.01 w pełnym układzie (istotność Birnbauma · 0.01).
 s8p24_gain <- 0.01 * c("Sterownik C" = (1 - s8p_q) * s8p_r_ab, "Rozdzielnica" = s8p_r_mixed,
-  "Wentylator B" = (1 - s8p_q) * s8p_r_c * (1 - s8p_r_a), "Wentylator A" = (1 - s8p_q) * s8p_r_c * (1 - s8p_r_b))
+  "Wentylator 2" = (1 - s8p_q) * s8p_r_c * (1 - s8p_r_a), "Wentylator 1" = (1 - s8p_q) * s8p_r_c * (1 - s8p_r_b))
 s8p24_steps <- c("Zdefiniuj sukces", "Wspólny czas pracy", "Zredukuj etapami", "Wspólne przyczyny", "Wrażliwość")
 # Mapa: pięć kart w rzędzie, każda z wynikiem kroku.
 s8p24_results <- list(
-  c("C oraz", "(A lub B)"), c("wszystkie R", "na 1000 h"),
+  c("C oraz", "(1 lub 2)"), c("wszystkie R", "na 1000 h"),
   c("0.98 · 0.996", sprintf("= %s", s8p_fix(s8p_r_mixed, 3))),
   c(sprintf("0.99 · %s", s8p_fix(s8p_r_mixed, 3)), sprintf("= %s", s8p_fix(s8p24_r, 3))),
-  c(sprintf("C: +%s", s8p_fix(s8p24_gain[["Sterownik C"]], 4)), sprintf("A: +%s", s8p_fix(s8p24_gain[["Wentylator A"]], 4))))
+  c(sprintf("C: +%s", s8p_fix(s8p24_gain[["Sterownik C"]], 4)), sprintf("went. 1: +%s", s8p_fix(s8p24_gain[["Wentylator 1"]], 4))))
 s8p_24b_ui <- s8p_panel("P24B", "domknięcie", "Analiza niezawodności w pięciu krokach: wyniki", s8p_css,
   s8p_svg(800, 170, "Mapa pięciu kroków analizy: sukces, wymagany czas pracy, redukcja 0.976, wspólna przyczyna 0.966, wrażliwość.",
     paste(vapply(1:5, function(i) { x <- 8 + (i - 1) * 160; paste0(
@@ -301,5 +301,5 @@ s8p_24b_ui <- s8p_panel("P24B", "domknięcie", "Analiza niezawodności w pięciu
       s8p_text(x + 12, 132, s8p24_results[[i]][2], 14, "s8p-mono", weight = if (i %in% 3:4) 700),
       if (i < 5) sprintf('<path d="M%g,84 l10,0 m-4,-4 l4,4 l-4,4" fill="none" stroke="var(--upwr-ink-subtle)" stroke-width="1.6"/>', x + 147) else "") },
       character(1)), collapse = "")),
-  tags$p(class = "s8p-caption", "Układ z wykładu: sterownik C, wentylatory A i B, wspólna rozdzielnica o q = 0.01. Każdy krok zostawia jeden wynik, a ostatni mówi, gdzie poprawa o 0.01 daje najwięcej.")
+  tags$p(class = "s8p-caption", "Układ z wykładu: sterownik C, wentylatory 1 i 2, wspólna rozdzielnica o q = 0.01. Każdy krok zostawia jeden wynik, a ostatni mówi, gdzie poprawa o 0.01 daje najwięcej.")
 )

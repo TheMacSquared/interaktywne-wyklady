@@ -102,8 +102,14 @@
       box.dataset.step = -1;
       show(box, 0);
       var t = box.querySelector('.lc-fs-track'), raf = 0;
-      // Pokazanie rozdziału i zmiana szerokości zmieniają wysokość kart.
-      if (window.ResizeObserver) new ResizeObserver(function () { addHighlights(box); fit(box, +box.dataset.step); }).observe(t);
+      // Pokazanie rozdziału i zmiana szerokości zmieniają wysokość kart. Pasek jest
+      // obserwowany, więc jego wysokość ustawiamy w następnej klatce; ustawiona
+      // wprost w obserwatorze daje błąd „ResizeObserver loop”.
+      var resizeRaf = 0;
+      if (window.ResizeObserver) new ResizeObserver(function () {
+        cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(function () { addHighlights(box); fit(box, +box.dataset.step); });
+      }).observe(t);
       t.addEventListener('scroll', function () {
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(function () { sync(box); });

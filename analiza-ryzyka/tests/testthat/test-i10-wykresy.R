@@ -23,8 +23,6 @@ testthat::test_that("wykład 10: dane rycin z tabeli interwencji Bananpolu", {
   testthat::expect_equal(vapply(opts, function(o) o$id, ""), env$bananpol$interventions$id)
   testthat::expect_equal(vapply(opts, function(o) o$cost_index, 0), env$bananpol$interventions$cost_index)
   testthat::expect_equal(opts[[2]]$wrapped, "Ograniczenie\nźródła ciepła")
-  testthat::expect_setequal(names(env$i10_question_models),
-    c("conditional", "bayes", "binomial", "geometric", "negative", "threshold", "survival", "system"))
 })
 
 testthat::test_that("wykład 10: kontrakt okresu pracy w przeglądarce jak risk_mission_analysis() w R", {
@@ -46,7 +44,6 @@ testthat::test_that("wykład 10: kontrakt okresu pracy w przeglądarce jak risk_
       }
     const base = { time: 1000, model: "exp", power: 0.98, controller: 0.95, init: 0.005, sens: 0.95 };
     out.cards.bayes = [[0.005, 0.95, 0.05], [0.005, 0.95, 0.02], [0.03, 0.5, 0.2], [0.001, 1, 0]].map((a) => R.fmtP(Z.bayes(...a)));
-    out.cards.insp = [[100, 0.02], [1000, 0.02], [10, 0.001], [370, 0.047]].map(([n, p]) => [R.rnd(n * p, 2), R.fmtP(Z.atLeastOne(n, p)), R.fmtP(Z.zeroFailureUpper(n))]);
     out.cards.life = [100, 1000, 1950, 3000].map((t) => [R.fmtP(Z.lifeCurve("exp", t)), R.fmtP(Z.lifeCurve("weibull", t))]);
     out.text.label = Z.settingsLabel(base);
     out.text.format = [0.00162, 0.00230, 0.002, 0.0001, 0.01, 0.325, 0].map(Z.formatProbability);
@@ -69,9 +66,6 @@ testthat::test_that("wykład 10: kontrakt okresu pracy w przeglądarce jak risk_
 
   testthat::expect_equal(res$cards$bayes, c(env$risk_fmt_p(env$risk_bayes(.005, .95, .05)), env$risk_fmt_p(env$risk_bayes(.005, .95, .02)),
                                             env$risk_fmt_p(env$risk_bayes(.03, .5, .2)), env$risk_fmt_p(env$risk_bayes(.001, 1, 0))))
-  insp <- list(c(100, .02), c(1000, .02), c(10, .001), c(370, .047))
-  testthat::expect_equal(res$cards$insp, do.call(rbind, lapply(insp, function(x) c(
-    as.character(round(x[1] * x[2], 2)), env$risk_fmt_p(env$risk_at_least_one(x[1], x[2])), env$risk_fmt_p(env$risk_zero_failure_upper(x[1]))))))
   t <- c(100, 1000, 1950, 3000)
   testthat::expect_equal(res$cards$life, cbind(vapply(exp(-t / 1500), env$risk_fmt_p, ""), vapply(exp(-(t / 1693)^2), env$risk_fmt_p, "")))
 
@@ -89,7 +83,7 @@ testthat::test_that("wykład 10: kontrakt okresu pracy w przeglądarce jak risk_
     }, "")
   }
   testthat::expect_equal(res$text$winners, do.call(rbind, winners))
-  # Przykład 10.11 (b): Weibull, budżet 3, u = 0.5 — w scenariuszu ostrożnym wygrywa dodatkowy wentylator.
+  # Weibull, budżet 3, u = 0.5 — w scenariuszu ostrożnym wygrywa dodatkowy wentylator.
   testthat::expect_equal(res$text$winners[21, ], c("Ograniczenie źródła ciepła", "Ograniczenie źródła ciepła", "Dodatkowy wentylator"))
   # Notatka: lepszy czujnik w najgorszym scenariuszu przekracza limit 0.002.
   testthat::expect_equal(env$risk_format_probability(res$text$worst), "0.00230 (0.230%)")

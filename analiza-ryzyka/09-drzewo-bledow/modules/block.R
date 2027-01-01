@@ -1,37 +1,37 @@
 # Blok 09: Analiza drzewa błędów ----------------------------------------
 
 # Mapa wykładu: pytania o pożar magazynu i rozdziały, które na nie odpowiadają.
-fta_map_table <- lc_table(
-  data.frame(
-    question = paste0(1:8, ". ", c(
-      "Czego dokładnie się boimy i jak to zapisać?",
-      "Czy do pożaru wystarczy jedna przyczyna, czy potrzebna jest kombinacja?",
-      "Jak prawdopodobny jest nieopanowany pożar w ciągu roku?",
-      "Które najmniejsze kombinacje zdarzeń wystarczą do pożaru?",
-      "Co, jeśli jedna usterka wyłącza kilka zabezpieczeń naraz?",
-      "Które zabezpieczenie poprawić najpierw?",
-      "Czego drzewo nie widzi i kto to sprawdzi?",
-      "Czy ta sama metoda działa poza magazynem?")),
-    chapter = c("Zdarzenie szczytowe", "Bramki AND i OR", "Prawdopodobieństwo zdarzenia szczytowego",
-      "Minimalny przekrój", "Powtórzone zdarzenie i wspólna przyczyna",
-      "Istotność Birnbauma i istotność krytyczna", "Kompletność drzewa i przegląd ekspercki",
-      "Studia przypadków"),
-    tool = c("definicja zdarzenia szczytowego; zdarzenia pośrednie i bazowe",
-      "bramka AND, bramka OR, tabela stanów",
-      "rachunek od liści do korzenia, wrażliwość wyniku",
-      "minimalne przekroje, przybliżenie rzadkich zdarzeń",
-      "jedno zdarzenie w kilku gałęziach, wspólna przyczyna C",
-      "istotność Birnbauma, istotność krytyczna",
-      "granice systemu, niepewność danych, przegląd ekspercki",
-      "drzewa błędów w produkcji żywności, szpitalu i bazie paliw")
-  ),
-  cols = list(
-    lc_col("question", "Pytanie", "row"),
-    lc_col("chapter", "Rozdział", "text"),
-    lc_col("tool", "Narzędzie", "text")
-  ),
-  caption = "Osiem pytań o pożar magazynu",
-  narrow = "cards", prose = TRUE
+fta_map_table <- lc_map_table(
+  questions = c(
+    "Czego dokładnie się boimy i jak to zapisać?",
+    "Czy wystarczy jedna przyczyna, czy potrzebna jest kombinacja?",
+    "Jak prawdopodobne jest zdarzenie, którego jeszcze nie było?",
+    "Które najmniejsze kombinacje usterek wystarczą?",
+    "Co, jeśli jedna usterka wyłącza kilka zabezpieczeń naraz?",
+    "Które zabezpieczenie poprawić najpierw?",
+    "Czego model nie widzi i kto to sprawdzi?",
+    "Czy metoda działa w innych miejscach?"),
+  case_questions = c(
+    "Jak opisać nieopanowany pożar magazynu, żeby dało się go policzyć?",
+    "Czy do pożaru wystarczy zapłon, czy musi też zawieść ochrona?",
+    "Jak prawdopodobny jest nieopanowany pożar w ciągu roku?",
+    "Jakie najkrótsze drogi prowadzą do pożaru magazynu?",
+    "Co, jeśli ta sama usterka wyłącza czujkę i tryskacze?",
+    "Najpierw czujka czy instalacja tryskaczowa?",
+    "O czym zapomniano w drzewie pożaru magazynu?",
+    "Czy takie drzewo przyda się wytwórni masła orzechowego, szpitalowi i bazie paliw?"),
+  case_label = "W Bananpolu",
+  chapters = as.character(1:8),
+  tools = c(
+    "definicja zdarzenia szczytowego; zdarzenia pośrednie i bazowe",
+    "bramka AND, bramka OR, tabela stanów",
+    "rachunek od liści do korzenia, wrażliwość wyniku",
+    "minimalne przekroje, przybliżenie rzadkich zdarzeń",
+    "jedno zdarzenie w kilku gałęziach, wspólna przyczyna C",
+    "istotność Birnbauma, istotność krytyczna",
+    "granice systemu, niepewność danych, przegląd ekspercki",
+    "drzewa błędów w produkcji żywności, szpitalu i bazie paliw"),
+  caption = "Osiem pytań o pożar magazynu"
 )
 
 fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów", chapters = list(
@@ -129,7 +129,7 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
           # Piaskownica P25: nazwy elementów drzewa, potem klikanie i odkrywanie pojęć.
           f9p_get("f9p_25_ui"),
           c(
-            "W drzewie Bananpolu mamy trzy zdarzenia bazowe: zapłon I (powstanie ognia w magazynie; w literaturze: zdarzenie inicjujące), brak detekcji D (czujka milczy) i niepowodzenie modułu tłumienia S (instalacja nie gasi). Zdarzeniem pośrednim jest „zabezpieczenia zawiodły”, czyli D lub S. Parametry D i S są warunkowe: d = P(D | I) i s = P(S | I) opisują zachowanie barier w chwili, gdy pożar już się zaczął. To ważne, bo czujnik, który jest sprawny w codziennych testach, może zawieść w dymie i temperaturze prawdziwego pożaru.",
+            "W drzewie Bananpolu mamy trzy zdarzenia bazowe: zapłon I (powstanie ognia w magazynie; w literaturze: zdarzenie inicjujące), brak detekcji D (czujka milczy) i niepowodzenie modułu tłumienia S (instalacja nie gasi). Zdarzeniem pośrednim jest „zabezpieczenia zawiodły”, czyli D lub S. Parametry D i S są warunkowe: P(D | I) i P(S | I) opisują zachowanie barier w chwili, gdy pożar już się zaczął. To ważne, bo czujnik, który jest sprawny w codziennych testach, może zawieść w dymie i temperaturze prawdziwego pożaru.",
             "Granica „bazowości” jest decyzją analityka, nie właściwością świata. Brak detekcji można zostawić jako liść z parametrem z karty czujnika albo rozwinąć w osobne poddrzewo. Reguła praktyczna: rozwijaj dotąd, aż dojdziesz do zdarzeń, dla których masz dane albo które ktoś potrafi bezpośrednio poprawić.",
             "Z drzewa wynika też, czego nie modelujemy. Nie ma w nim zachowania ludzi, dostępu straży ani rozmieszczenia towaru. Te czynniki nie są nieistotne; w tej wersji analizy zostały poza granicą systemu z definicji 9.1. Do konsekwencji takich decyzji wrócimy w rozdziale o kompletności drzewa."
           ),
@@ -212,7 +212,7 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
               "Wracamy do magazynu. Przy zaistniałym zapłonie dwa elementy ochrony działają z prawdopodobieństwami 0.95 i 0.92 (niezależnie), czyli tak samo jak wentylatory z panelu wyżej. Oblicz prawdopodobieństwo niepowodzenia ochrony w dwóch wariantach. Każdy wynik policz dwiema drogami: drzewem błędów i schematem blokowym.",
               risk_parts(
                 "Elementy to detekcja (0.95) i moduł tłumienia (0.92); potrzebne są oba, bo czujka uruchamia tłumienie.",
-                "Elementy to dwie instalacje gaśnicze A (0.95) i B (0.92), jak w panelu P4B; każda sama gasi pożar."
+                "Elementy to dwie instalacje gaśnicze, nr 1 (0.95) i nr 2 (0.92), jak w panelu P4B; każda sama gasi pożar."
               )
             ),
             steps = c(
@@ -252,21 +252,21 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
           f9p_get("f9p_8_ui"),
           c(
             "Rachunek od liści do korzenia jest prosty mechanicznie: każdą bramkę zastępujemy jedną liczbą, zaczynając od najniższego poziomu. Bramka AND niezależnych wejść daje iloczyn (9.1), bramka OR dopełnienie iloczynu dopełnień (9.2). Wynik bramki staje się wejściem bramki poziom wyżej i tak aż do szczytu.",
-            "Drugi krok ma subtelność. Parametry d = P(D | I) i s = P(S | I) są warunkowe względem I, więc nie mnożymy „niezależnych” prawdopodobieństw, tylko stosujemy regułę iloczynu z wykładu 02: P(I ∩ B) = P(I) · P(B | I), gdzie B = D ∪ S. Ta reguła jest zawsze prawdziwa. Założenie niezależności pojawia się w jednym miejscu: wewnątrz bramki OR, gdy D i S łączymy wzorem (9.2) przy ustalonym I."
+            "Drugi krok ma subtelność. Parametry P(D | I) i P(S | I) są warunkowe względem I, więc nie mnożymy „niezależnych” prawdopodobieństw, tylko stosujemy regułę iloczynu z wykładu 02: P(I ∩ (D ∪ S)) = P(I) · P(D ∪ S | I). Ta reguła jest zawsze prawdziwa. Założenie niezależności pojawia się w jednym miejscu: wewnątrz bramki OR, gdy D i S łączymy wzorem (9.2) przy ustalonym I."
           ),
           risk_formula("P(\\mathrm{TOP})=⟦1|P(I)⟧\\,[1-(1-⟦2|P(D\\mid I)⟧)(1-⟦3|P(S\\mid I)⟧)]", num = "9.4",
-            notes = list("prawdopodobieństwo zapłonu w roku", list(sym = "P(D\\mid I)=d", text = "prawdopodobieństwo braku detekcji przy zapłonie"), list(sym = "P(S\\mid I)=s", text = "prawdopodobieństwo niepowodzenia modułu tłumienia przy zapłonie"))),
+            notes = list("prawdopodobieństwo zapłonu w roku", list(sym = "P(D\\mid I)", text = "prawdopodobieństwo braku detekcji przy zapłonie"), list(sym = "P(S\\mid I)", text = "prawdopodobieństwo niepowodzenia modułu tłumienia przy zapłonie"))),
           risk_derivation("wzór (9.4)", c(
             "Zdarzenie szczytowe to TOP = I ∩ (D ∪ S). Reguła iloczynu daje P(TOP) = P(I) · P(D ∪ S | I).",
             "Wewnątrz bramki OR przechodzimy do dopełnienia: D ∪ S nie zachodzi dokładnie wtedy, gdy nie zachodzi ani D, ani S. Przy warunkowej niezależności D i S względem I prawdopodobieństwo tego dopełnienia to iloczyn."
           ), lines = c(
             "P(D ∪ S | I) = 1 - P(D' ∩ S' | I)",
             "             = 1 - P(D' | I) · P(S' | I)",
-            "             = 1 - (1 - d)(1 - s)",
-            "P(TOP)       = P(I) · [1 - (1 - d)(1 - s)]"
+            "             = 1 - [1 - P(D | I)] · [1 - P(S | I)]",
+            "P(TOP)       = P(I) · [1 - (1 - P(D | I))(1 - P(S | I))]"
           )),
           risk_example("9.3", "Nieopanowany pożar magazynu",
-            problem = "Dla danych Bananpolu (P(I) = 0.005, d = 0.05, s = 0.08) oblicz P(TOP) rachunkiem od liści do korzenia. Zinterpretuj wynik w skali 10 000 magazyno-lat.",
+            problem = "Dla danych Bananpolu (P(I) = 0.005, P(D | I) = 0.05, P(S | I) = 0.08) oblicz P(TOP) rachunkiem od liści do korzenia. Zinterpretuj wynik w skali 10 000 magazyno-lat.",
             steps = c(
               "Poziom 1, bramka OR przy I: P(D ∪ S | I) = 1 - 0.95 · 0.92 = 1 - 0.874 = 0.126.",
               "Poziom 2, bramka AND z zapłonem: P(TOP) = 0.005 · 0.126 = 0.00063.",
@@ -440,16 +440,16 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
         body = list(
           risk_example("9.6", "Dwa wentylatory i jedna rozdzielnica",
             problem = list(
-              "Komorę chłodzą wentylatory A i B; każdy sam wystarcza, więc chłodzenie zawodzi dopiero przy awarii obu torów (AND). Tor zawodzi, gdy stanie jego wentylator albo gdy zawiedzie wspólna rozdzielnica Z (OR). Zatem: chłodzenie zawodzi = (Z ∪ A) ∩ (Z ∪ B).",
-              "Przyjmij dane z wykładu 08: P(Z) = 0.01, P(A) = 0.08 i P(B) = 0.05, wszystkie niezależne. Oblicz prawdopodobieństwo awarii chłodzenia:",
+              "Komorę chłodzą wentylatory 1 i 2; każdy sam wystarcza, więc chłodzenie zawodzi dopiero przy awarii obu torów (AND). Tor zawodzi, gdy stanie jego wentylator albo gdy zawiedzie wspólna rozdzielnica Z (OR). Zdarzenia W₁ i W₂ to awarie wentylatorów 1 i 2. Zatem: chłodzenie zawodzi = (Z ∪ W₁) ∩ (Z ∪ W₂).",
+              "Przyjmij dane z wykładu 08: P(Z) = 0.01, P(W₁) = 0.08 i P(W₂) = 0.05, wszystkie niezależne. Oblicz prawdopodobieństwo awarii chłodzenia:",
               risk_parts(
                 "Naiwnie, bramka po bramce.",
                 "Z minimalnych przekrojów."
               )
             ),
             steps = c(
-              "Naiwnie: tor A 1 - 0.99 · 0.92 = 0.0892, tor B 1 - 0.99 · 0.95 = 0.0595; AND dwóch torów 0.0892 · 0.0595 ≈ 0.00531. Rachunek traktuje dwa wystąpienia Z jak dwa niezależne zdarzenia.",
-              "Rozwijamy: (Z ∪ A) ∩ (Z ∪ B) = Z ∪ (Z ∩ B) ∪ (A ∩ Z) ∪ (A ∩ B). Pochłanianie usuwa oba iloczyny zawierające Z: zostaje Z ∪ (A ∩ B). Minimalne przekroje: {Z} (rzędu 1) i {A, B} (rzędu 2). Ze wzoru (9.6): P = 0.01 + 0.004 - 0.01 · 0.004 = 0.01396. Przybliżenie rzadkich zdarzeń: 0.014. Porównanie: 0.01396 / 0.00531 ≈ 2.6."
+              "Naiwnie: tor 1: 1 - 0.99 · 0.92 = 0.0892, tor 2: 1 - 0.99 · 0.95 = 0.0595; AND dwóch torów 0.0892 · 0.0595 ≈ 0.00531. Rachunek traktuje dwa wystąpienia Z jak dwa niezależne zdarzenia.",
+              "Rozwijamy: (Z ∪ W₁) ∩ (Z ∪ W₂) = Z ∪ (Z ∩ W₂) ∪ (W₁ ∩ Z) ∪ (W₁ ∩ W₂). Pochłanianie usuwa oba iloczyny zawierające Z: zostaje Z ∪ (W₁ ∩ W₂). Minimalne przekroje: {Z} (rzędu 1) i {W₁, W₂} (rzędu 2). Ze wzoru (9.6): P = 0.01 + 0.004 - 0.01 · 0.004 = 0.01396. Przybliżenie rzadkich zdarzeń: 0.014. Porównanie: 0.01396 / 0.00531 ≈ 2.6."
             ),
             steps_type = "a",
             answer = "Poprawnie 0.01396, czyli dopełnienie niezawodności 0.98604 z wykładu 08; rachunek naiwny zaniża wynik ponad dwa i pół raza. Redukcja ujawnia też pojedynczy punkt awarii {Z}, którego rysunek z dwoma torami nie pokazywał wprost."
@@ -480,31 +480,31 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
         body = list(
           # Scena P14: wspólna przyczyna krok po kroku w drzewie Bananpolu.
           f9p_get("f9p_14_ui"),
-          risk_formula("P(\\mathrm{TOP})=P(I)\\,\\bigl[⟦1|q⟧+(1-⟦1|q⟧)\\bigl(1-(1-⟦2|d_0⟧)(1-⟦2|s_0⟧)\\bigr)\\bigr]", num = "9.8",
-            notes = list(list(sym = "q=P(C\\mid I)", text = "prawdopodobieństwo wspólnego niepowodzenia obu funkcji przy zapłonie"), list(sym = "d_0, s_0", text = "lokalne niepowodzenia detekcji i tłumienia bez przyczyny C"))),
+          risk_formula("P(\\mathrm{TOP})=P(I)\\,\\bigl[⟦1|q⟧+(1-⟦1|q⟧)\\bigl(1-(1-⟦2|P(D_0\\mid I)⟧)(1-⟦2|P(S_0\\mid I)⟧)\\bigr)\\bigr]", num = "9.8",
+            notes = list(list(sym = "q=P(C\\mid I)", text = "prawdopodobieństwo wspólnego niepowodzenia obu funkcji przy zapłonie"), list(sym = "P(D_0\\mid I),\\ P(S_0\\mid I)", text = "lokalne niepowodzenia detekcji i tłumienia bez przyczyny C"))),
           "Wzór (9.8) czyta się jak drzewo: albo zachodzi wspólna przyczyna (q), albo nie zachodzi (1 - q) i wtedy działa zwykła bramka OR lokalnych niepowodzeń. Zapis przez przekroje daje to samo: TOP = (I ∩ C) ∪ (I ∩ D₀) ∪ (I ∩ S₀). Nowy przekrój {I, C} ma dwa elementy, tak samo jak pozostałe; nie musi być krótszy ani dominujący.",
           risk_example("9.7", "Ile kosztuje wspólne zasilanie?",
             problem = list(
-              "Przyjmij q = 0.01 oraz lokalne d₀ = 0.05 i s₀ = 0.08. Oblicz P(TOP) i porównaj z wersjami bez wspólnej przyczyny:",
+              "Przyjmij q = 0.01 oraz lokalne P(D₀ | I) = 0.05 i P(S₀ | I) = 0.08. Oblicz P(TOP) i porównaj z wersjami bez wspólnej przyczyny:",
               risk_parts(
                 "Dla łańcucha z drzewa Bananpolu.",
-                "Dla wariantu z dwiema instalacjami gaśniczymi A i B z przykładu 9.2 (b), z których każda sama gasi pożar, a obie biorą prąd z tej samej rozdzielnicy. Lokalne niepowodzenia A₀ i B₀ mają prawdopodobieństwa 0.05 i 0.08."
+                "Dla wariantu z dwiema instalacjami gaśniczymi nr 1 i nr 2 z przykładu 9.2 (b), z których każda sama gasi pożar, a obie biorą prąd z tej samej rozdzielnicy. Lokalne niepowodzenia S₁ i S₂ mają prawdopodobieństwa 0.05 i 0.08."
               )
             ),
             steps = c(
               "Łańcuch, wzór (9.8): 0.005 · [0.01 + 0.99 · 0.126] = 0.005 · 0.13474 ≈ 0.000674. Bez C: 0.00063. Wzrost o około 7%.",
-              "Dwie instalacje: TOP = I ∩ (C ∪ (A₀ ∩ B₀)), więc P(TOP) = 0.005 · [0.01 + 0.99 · 0.004] = 0.005 · 0.01396 ≈ 0.0000698. Bez C: 0.005 · 0.004 = 0.00002. Wzrost 3.49-krotny. W tym wariancie przekrój {I, C} jest rzędu 2, a przekrój {I, A₀, B₀} rzędu 3: wspólna przyczyna skraca najkrótszą drogę do katastrofy."
+              "Dwie instalacje: TOP = I ∩ (C ∪ (S₁ ∩ S₂)), więc P(TOP) = 0.005 · [0.01 + 0.99 · 0.004] = 0.005 · 0.01396 ≈ 0.0000698. Bez C: 0.005 · 0.004 = 0.00002. Wzrost 3.49-krotny. W tym wariancie przekrój {I, C} jest rzędu 2, a przekrój {I, S₁, S₂} rzędu 3: wspólna przyczyna skraca najkrótszą drogę do katastrofy."
             ),
             steps_type = "a",
             answer = "(a) ≈ 0.000674, (b) ≈ 0.0000698. Wspólna przyczyna najmocniej uderza w redundancję: w łańcuchu dodaje kilka procent, w układzie z dwiema instalacjami zjada większość zysku z redundancji."
           ),
           "Nawet gdy lokalne niepowodzenia sprowadzimy do zera, wynik nie spadnie poniżej P(I) · q: przekroju {I, C} nie da się usunąć poprawianiem pojedynczych urządzeń. To ten sam sufit, który w wykładzie 08 ograniczał zysk z kolejnych gałęzi. Wzór (9.8) wymaga parametrów lokalnych; nie dodajemy q do danych, które już zawierają wspólną przyczynę.",
           risk_check("f9_chk_wspolna",
-            "Dane o niezawodności detekcji (d = 0.05) pochodzą z przeglądów, w których liczono także awarie spowodowane zanikiem zasilania. Co trzeba zrobić, dodając do drzewa osobny liść C?",
-            c("Nic — dodać C z q i zostawić d = 0.05" = "keep", "Oczyścić d z przypadków zaniku zasilania, żeby otrzymać d₀" = "clean", "Usunąć D z drzewa, bo zawiera się w C" = "drop"),
+            "Dane o niezawodności detekcji (P(D | I) = 0.05) pochodzą z przeglądów, w których liczono także awarie spowodowane zanikiem zasilania. Co trzeba zrobić, dodając do drzewa osobny liść C?",
+            c("Nic — dodać C z q i zostawić P(D | I) = 0.05" = "keep", "Oczyścić P(D | I) z przypadków zaniku zasilania, żeby otrzymać P(D₀ | I)" = "clean", "Usunąć D z drzewa, bo zawiera się w C" = "drop"),
             correct = "clean",
-            explanation = "Jeśli d już zawiera wspólną przyczynę, dodanie C liczy ją podwójnie. Wzór (9.8) wymaga lokalnych parametrów d₀ i s₀, z których wyłączono C.",
-            hints = c(keep = "Wtedy zanik zasilania byłby w drzewie dwa razy: raz w d, raz w q.", drop = "D ma też przyczyny lokalne, niezwiązane z zasilaniem.")
+            explanation = "Jeśli P(D | I) już zawiera wspólną przyczynę, dodanie C liczy ją podwójnie. Wzór (9.8) wymaga lokalnych parametrów P(D₀ | I) i P(S₀ | I), z których wyłączono C.",
+            hints = c(keep = "Wtedy zanik zasilania byłby w drzewie dwa razy: raz w P(D | I), raz w q.", drop = "D ma też przyczyny lokalne, niezwiązane z zasilaniem.")
           )
         )
       )
@@ -530,9 +530,9 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
           risk_derivation("dlaczego różnica równa się pochodnej", c(
             "Przy niezależnych zdarzeniach bazowych P(TOP) jest liniowe względem każdego p_i z osobna: rozkładając względem stanu zdarzenia i, dostajemy P(TOP) = p_i · P(TOP | i) + (1 - p_i) · P(TOP | nie i). Współczynnik przy p_i to właśnie różnica z (9.9), a więc i pochodna."
           ), lines = c(
-            "P(TOP) = p_i · A + (1 - p_i) · B",
-            "       = B + p_i · (A - B)",
-            "∂P(TOP)/∂p_i = A - B = I_B(i)"
+            "P(TOP) = p_i · P(TOP | i) + (1 - p_i) · P(TOP | nie i)",
+            "       = P(TOP | nie i) + p_i · [P(TOP | i) - P(TOP | nie i)]",
+            "∂P(TOP)/∂p_i = P(TOP | i) - P(TOP | nie i) = I_B(i)"
           )),
           risk_example("9.8", "Istotności w drzewie Bananpolu",
             problem = "Oblicz istotność Birnbauma zapłonu I, braku detekcji D i niepowodzenia tłumienia S dla P(I) = 0.005, P(D | I) = 0.05, P(S | I) = 0.08.",
@@ -725,7 +725,7 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
             c("Kompletność", "Brakujący liść ma zero", "niekompletne drzewo zaniża ryzyko")))
         )
       ),
-      list(id = "most", title = "Co dalej", text = "Masz komplet narzędzi: od definicji zdarzenia po drzewo błędów. Ostatni wykład połączy je w jedno studium — z teczki danych Bananpolu, przez karty obliczeniowe, do czterozdaniowej rekomendacji dla zarządu.")
+      list(id = "most", title = "Co dalej", text = "Masz komplet narzędzi: od definicji zdarzenia po drzewo błędów. Ostatni wykład połączy je w jedno studium — od danych Bananpolu, przez karty obliczeniowe, do czterozdaniowej rekomendacji dla zarządu.")
     )
   )
 ))

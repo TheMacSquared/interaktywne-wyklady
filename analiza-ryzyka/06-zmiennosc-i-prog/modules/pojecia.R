@@ -25,12 +25,12 @@ prog_terms <- list(
   lc_term("quantile", "Kwantyl", at = "def-6.6", symbol = "x_\\alpha",
     def = "Próg, którego nie przekracza odsetek \\(\\alpha\\) wyników: \\(P(X \\le x_\\alpha) = \\alpha\\). Dla \\(N(0, 1)\\) oznaczamy go \\(z_\\alpha\\), np. \\(z_{0.95} \\approx 1.645\\).",
     tex = "x_\\alpha=\\mu+z_\\alpha\\,\\sigma"),
-  lc_term("shift", "Przekroczenie w zmianie", at = "wzor-6.7", symbol = "n",
+  lc_term("shift", "Przekroczenie w zmianie", at = "wzor-4.6", symbol = "n",
     def = "Pytanie o zmianę to nie pytanie o jeden pomiar. Przy \\(n\\) niezależnych pomiarach co najmniej jeden alarm ma szansę \\(1 - (1 - p)^{n}\\), gdzie \\(p\\) to szansa dla jednego pomiaru."),
   lc_term("LS", "Model obciążenie–wytrzymałość", at = "def-6.7", symbol = "L,\\ S",
     def = "Awaria, gdy losowe obciążenie \\(L\\) przekroczy losową wytrzymałość \\(S\\). Margines \\(D = S - L\\); awaria to \\(D < 0\\).",
     tex = "P(L>S)=P(D<0)"),
-  lc_term("sigmaD", "Rozrzut marginesu", at = "wzor-6.9", symbol = "\\sigma_D",
+  lc_term("sigmaD", "Rozrzut marginesu", at = "wzor-6.8", symbol = "\\sigma_D",
     def = "Średnie się odejmują, wariancje niezależnych \\(L\\) i \\(S\\) się dodają: obie niepewności rozmywają margines.",
     tex = "\\mu_D=\\mu_S-\\mu_L,\\qquad \\sigma_D=\\sqrt{\\sigma_S^{2}+\\sigma_L^{2}}"),
   lc_term("beta", "Indeks niezawodności", at = "def-6.7", symbol = "\\beta",
@@ -47,11 +47,11 @@ prog_formula_names <- c(
   "6.4"  = "Standaryzacja",
   "6.5"  = "Przekroczenie progu",
   "6.6"  = "Kwantyl rozkładu normalnego",
-  "6.7"  = "Przekroczenie w zmianie",
-  "6.8"  = "Awaria jako ujemny margines",
-  "6.9"  = "Średnia i rozrzut marginesu",
-  "6.10" = "Ryzyko awarii z indeksu β",
-  "6.11" = "Punkty wykresu kwantylowego"
+  "4.6"  = "Co najmniej jedno przekroczenie",
+  "6.7"  = "Awaria jako ujemny margines",
+  "6.8"  = "Średnia i rozrzut marginesu",
+  "6.9"  = "Ryzyko awarii z indeksu β",
+  "6.10" = "Punkty wykresu kwantylowego"
 )
 
 prog_drawer <- lc_drawer(prog_terms, prog_formula_names)

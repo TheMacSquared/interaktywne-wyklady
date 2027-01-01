@@ -6,7 +6,7 @@
 #               1000 h; P(T₃ > 1000) = 5e⁻² ≈ 0.677, E(T₃) = 1500 h.
 #   c7p_24_ui — Scena „Wentylator za wentylatorem” (P24): ta sama scena magazyn
 #               z k = 1, czyli czas do pierwszej awarii przy stałym ryzyku
-#               (oferta A, MTTF 1500 h). Wentylator po wentylatorze powstaje
+#               (oferta 1, MTTF 1500 h). Wentylator po wentylatorze powstaje
 #               rozkład wykładniczy: R(1000 h) = e^(−2/3) ≈ 0.513.
 # Wymaga: stop_proto_common.R.
 
@@ -43,7 +43,7 @@ c7p_13_ui <- tagList(c7p13_css,
 # ============================================================================
 
 c7p24_config <- list(gap = c7p_mttf, k = 1, limit = c7p_mission, tmax = 6000, bin = 250, seed = 11,
-  p = exp(-c7p_mission / c7p_mttf),   # R(1000 h) oferty A
+  p = exp(-c7p_mission / c7p_mttf),   # R(1000 h) oferty 1
   txt = list(
     axis = "czas pracy od montażu (h)", limit = "przegląd",
     hist = "Kiedy przyszła awaria (wszystkie wentylatory)", haxis = "czas do awarii (h)",

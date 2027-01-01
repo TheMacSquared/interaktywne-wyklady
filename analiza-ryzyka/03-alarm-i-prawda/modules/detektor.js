@@ -229,7 +229,7 @@
       }
     },
 
-    // Koszt reakcji c a oczekiwany koszt braku reakcji L · q; próg q* = c/L.
+    // Koszt reakcji c a oczekiwany koszt braku reakcji L · q; próg p* = c/L.
     a3_cost: {
       draw: function (v, P, k, state, vals) {
         var c = Number(vals.a3_cost_c), L = Number(vals.a3_cost_L), qs = c / L, qmax = 0.5, top = L * qmax, band = -0.13 * top;
@@ -246,8 +246,8 @@
         });
         state.qs = qs; state.c = c; state.L = L;
         return { x: [-0.015, 0.51], y: [1.25 * band, top * 1.04], xTicks: [0, 0.1, 0.2, 0.3, 0.4, 0.5], layers: layers,
-                 xName: "Posterior q = P(awaria | alarm)", yName: "Oczekiwany koszt (zł)",
-                 aria: "Oczekiwany koszt reakcji (pozioma linia) i braku reakcji (rosnąca linia) względem posterioru; pionowa linia w progu q* = c/L, punkty trzech sytuacji z przykładu 3.8." };
+                 xName: "Posterior P(awaria | alarm)", yName: "Oczekiwany koszt (zł)",
+                 aria: "Oczekiwany koszt reakcji (pozioma linia) i braku reakcji (rosnąca linia) względem posterioru; pionowa linia w progu p* = c/L, punkty trzech sytuacji z przykładu 3.8." };
       },
       update: function (rootEl, state) {
         var hall = state.config.cases[1].q, act = hall > state.qs;

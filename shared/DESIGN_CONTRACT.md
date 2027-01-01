@@ -224,7 +224,9 @@ oraz przycisk w prawym górnym rogu panelu (`figure_panel()`, także sceny
 i punkty stop) albo widgetu krokowego poza panelem. Esc, kliknięcie tła albo
 przycisk „Zamknij” wraca do tekstu. Na telefonie i tablecie nie ma przycisków
 ani wskazówek. Element zostaje w dokumencie i działa dalej (kroki, suwaki,
-wykresy); powiększa go `zoom`, więc układ jest ten sam co w tekście. Inny
+wykresy); powiększa go `zoom`, więc układ jest ten sam co w tekście. Gdy kolejny
+kadr jest wyższy, skala maleje tak, żeby zmieścił się na ekranie, i nie wraca do
+większej do zamknięcia powiększenia (litery nie skaczą między kadrami). Inny
 element można dołączyć atrybutem `data-lc-focus`. Kod: `shared/lc_focus.js`,
 style: sekcja „Tryb focus” w `shared_styles.css`. Wykład niczego nie musi
 deklarować.
@@ -573,6 +575,8 @@ z odczytami, wykres i podpis.
 | Pasek sterowania nad treścią | `lc_toolbar()` |
 | Grupa z etykietą | `lc_group()` |
 | Radio z ≤ 4 krótkimi opcjami | `lc_segmented()` |
+| Wybór jednego z 2–4 (najwyżej 5) krótkich stanów, które mieszczą się w szerokości panelu: zmienna, przykład, rozkład, model | `lc_segmented(toggle = TRUE)`, obok suwaka i odczytów `toggle = "vertical"` |
+| Wybór z wielu opcji, o długich nazwach albo zmienianych w trakcie pracy | lista: `lc_select()` / `selectInput(selectize = FALSE)` |
 | Odpowiedzi-zdania (quiz, „Najpierw zdecyduj”) | `radioButtons()` / `checkboxGroupInput()` w `tags$div(class = "lc-choices", …)` |
 | Seria akcji (np. +1 · +10 · +100) | `lc_action_group()` |
 | Pojedyncza akcja | `lc_action(variant = "outline" / "solid" / "ghost")` |
@@ -675,15 +679,22 @@ i kolor tekstu, nie `opacity` na napisie.
 
 ## Bloki treści v2
 
-Hierarchię niesie typografia: etykiety, numeracja, odstępy, kreski. Tło mają
-tylko widgety (`figure_panel()`) i pułapki (`lc_warn()`). Marginesu bocznego
-nie ma; treść stoi w jednej kolumnie.
+Wykład ma formę skryptu: ciągły tekst w jednej kolumnie, bez marginesu bocznego.
+Hierarchię niesie typografia: etykiety, numeracja, odstępy, kreski. Ramkę albo
+tło dostają tylko elementy, które warto znaleźć wzrokiem: widgety
+(`figure_panel()`), definicje (`kind = "def"`), pułapki (`lc_warn()`) i listy (`lc_list()`, `lc_columns()`).
+Akapitów, przykładów i zwykłych notek nie zamieniamy w kafelki. Plakietki paneli
+i definicji oraz przycisk powiększania mają narożniki 6 px, ramki 8 px.
 
 | Blok | Komponent |
 |---|---|
 | Akapit | `lc_p()` |
 | Notka z etykietą (Uwaga, Przykład, Jak czytać, Zasada…) | `lc_note(label, ...)`; „Zasada”: `rule = TRUE` |
+| Definicja | `lc_note(..., kind = "def")` (w analizie ryzyka `risk_definition()`): ramka, plakietka i tytuł jak w scenie |
+| Zadanie przed widgetem („Do zrobienia”) | `lc_note(..., kind = "try")` (w analizie ryzyka `risk_try()`): układ notki z zieloną kreską i etykietą, bez tła |
+| Lista w tekście | `lc_list()` albo `lc_columns()`; zob. „Listy w tekście” |
 | Wzór | `lc_formula_box()` (bez tła) |
+| Zapis w zdaniu | zwykły tekst, składany przy budowaniu; zob. „Zapis matematyczny w zdaniach” |
 | Pułapka | `lc_warn(label, ...)` |
 | Podsumowanie sekcji | `lc_recap(...)` |
 | Widget | `figure_panel()` |
@@ -702,7 +713,9 @@ Zasady:
    `lc_more("Rozwiązanie", …)` z treścią złożoną przy budowaniu, bez przycisku „Pokaż rozwiązanie”;
    przycisk zostaje tylko wtedy, gdy odsłania coś w samym widgecie (np.
    odpowiedzi w tabeli).
-2. Etykieta stoi w wiszącej kolumnie notki, nie w ramce. Pogrubione wstępy typu
+2. Etykieta i tytuł notki stoją nad treścią, pod cienką kreską. Notki, przykłady
+   i rozwiązania zajmują całą szerokość tekstu: bez wciętej kolumny i bez
+   etykiety z boku. W definicji etykieta jest plakietką na ramce. Pogrubione wstępy typu
    `tags$strong("Przykład:")` na początku akapitu zamieniamy na
    `lc_note("Przykład", ...)`.
 3. Najwyżej jedna `lc_note(rule = TRUE)` i jedna `lc_warn()` na sekcję `lc_h2()`.
@@ -731,6 +744,49 @@ Zakazane wzorce (uzupełnienie):
 - `lc_feedback()` w nowym kodzie: komunikat widgetu to `lc_status()` /
   `lc_caption()`, blok w toku tekstu to `lc_note()` / `lc_warn()`;
 - więcej niż jedna `lc_warn()` i jedna `lc_note(rule = TRUE)` na sekcję.
+
+## Kiedy ramka definicji
+
+Ramkę i numer definicji dostają tylko pojęcia, które student znajdzie
+w podręczniku, normie albo literaturze (decyzja z 1 stycznia 2027). Przed
+dodaniem definicji sprawdź, czy termin istnieje i jak brzmi jego przyjęta nazwa.
+
+- Nazwy własne kursu, metafory („teczka”, „kontrakt”) i opisy dokumentów nie są
+  definicjami. Opisujemy je w akapicie albo w liście, a zamiast metafory używamy
+  nazwy fachowej.
+- Definicja zawężona do przykładu podaje najpierw znaczenie ogólne, a potem to,
+  co mierzymy w wykładzie (np. ryzyko rezydualne i P(TOP) po działaniu).
+- Pojęcie opisane w tekście może trafić do szuflady pojęć: miejsce wskazuje
+  `lc_anchor("…")` przed akapitem.
+
+## Listy w tekście
+
+Przy każdej liście rozpatrz osobno dwa warianty (decyzja z 1 stycznia 2027):
+
+| Wariant | Kiedy | Komponent |
+|---|---|---|
+| Lista na jasnym tle | punkty to zdania albo hasła czytane po kolei: podsumowanie, ściąga, lista kontrolna, kroki; także gdy punktów jest więcej niż cztery | `lc_list("…", "…")` |
+| Kolumny na wspólnym tle | od dwóch do czterech równorzędnych pojęć o tej samej budowie (symbol, nazwa, znaczenie, zapis), które czytelnik porównuje ze sobą | `lc_columns(list(symbol=, name=, text=, formula=, note=), …)` |
+
+- Pytanie rozstrzygające: czy punkty porównuje się ze sobą, czy czyta po kolei?
+  Zdarzenia I, D, S z wykładu 10 to kolumny, podsumowanie tego wykładu to lista.
+- Kolumny mają jedno tło i kreski między pojęciami. Nie robimy z nich osobnych
+  kafelków.
+- Gdy jeden punkt nie pasuje do budowy pozostałych (np. założenie obok
+  definicji zdarzeń), wychodzi z listy do zwykłego zdania.
+- Przy nowej liście w kodzie lub w propozycji zmian podaj, który wariant
+  wybrano i dlaczego. Gdy oba pasują, pokaż je do wyboru.
+
+## Zapis matematyczny w zdaniach
+
+Krótki zapis w akapicie, liście albo notce („P(D | I) = 0.05”, „I ∩ (D ∪ S)”)
+ma krój wzorów i jasne tło; pojedyncze litery mają sam krój. Piszemy go zwykłym
+tekstem Unicode, a składa go przy budowaniu `lc_inline_math_tags()`
+(`shared/lc_inline_math.R`). W analizie ryzyka włącza to pole
+`inline_math = TRUE` w bloku wykładu (`risk_block_chapters()`); na razie ma je
+wykład 10. Przed włączeniem w kolejnym wykładzie obejrzyj wszystkie wykryte
+miejsca. Ręcznie, np. w tabeli, wstawia go `lc_im("R_sys(t)")`; fragment
+wyłącza klasa `lc-no-math`. Widgety, pytania i nagłówki zostają bez zmian.
 
 ## Kolumna treści
 

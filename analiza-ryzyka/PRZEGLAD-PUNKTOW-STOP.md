@@ -15,7 +15,7 @@ Wykłady 01–10 zawierają 262 wystąpienia paneli, w tym dwie pozycje tej same
 
 Zachowano istniejące warianty i ich kolejność. Litery w nazwach P5A–P18B dotyczą przebiegu ćwiczeń. Ich oprawa graficzna jest już wspólna.
 
-- [P1 · Teczka](http://127.0.0.1:8878/analiza-ryzyka/10-model-do-decyzji.html#ch-teczka) — te same cztery wyniki przed głosowaniem albo po nim.
+- [P1 · Zakres analizy](http://127.0.0.1:8878/analiza-ryzyka/10-model-do-decyzji.html#ch-zakres) — te same cztery wyniki przed głosowaniem albo po nim.
 - [P5 i P6 · Karty](http://127.0.0.1:8878/analiza-ryzyka/10-model-do-decyzji.html#ch-karty) — P5 porównuje pokaz krokowy z eksperymentem na detektorze. P6 zestawia prawdopodobieństwo zera wad z granicą p na skali logarytmicznej.
 - [P11 · System](http://127.0.0.1:8878/analiza-ryzyka/10-model-do-decyzji.html#ch-system) — drzewo z liczbami, symulacja 10 000 okresów lub oba ujęcia.
 - [P13 · Interwencje](http://127.0.0.1:8878/analiza-ryzyka/10-model-do-decyzji.html#ch-interwencje) — porównanie efektów na jednej osi lub wskazanie miejsca działania w drzewie.

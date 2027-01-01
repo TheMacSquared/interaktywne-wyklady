@@ -68,9 +68,9 @@ function adaptLists(copy,variant,label) {
     });
     addToggle(list);
   }
-  for(const list of copy.querySelectorAll('ol.pm-steps,ol.case-pipeline,ol.z6p16a-rows,ol.i10p17-rows')){
+  for(const list of copy.querySelectorAll('ol.pm-steps,ol.case-pipeline,ol.z6p16a-rows')){
     const rows=[...list.children];
-    if(rows.length<3 || list.querySelector('.z6p21-rowfix') || !rows.every(row=>row.querySelector('.pm-sub,.cp-tools,.z6p16a-text,.i10p17-text'))) continue;
+    if(rows.length<3 || list.querySelector('.z6p21-rowfix') || !rows.every(row=>row.querySelector('.pm-sub,.cp-tools,.z6p16a-text'))) continue;
     const active=rows.find(row=>row.matches('.is-current')) || rows[0];
     list.classList.add('st-folds');
     list.closest('[role="img"]')?.setAttribute('role','group');
@@ -79,7 +79,7 @@ function adaptLists(copy,variant,label) {
     rows.forEach((row,i)=>{
       const details=document.createElement('details'), summary=document.createElement('summary');
       details.open=row===active;
-      summary.append(...row.querySelectorAll('.pm-num,.pm-name,.cp-num,.cp-name,.z6p16a-num,.z6p16a-lbl,.i10p17-num,.i10p17-lbl'));
+      summary.append(...row.querySelectorAll('.pm-num,.pm-name,.cp-num,.cp-name,.z6p16a-num,.z6p16a-lbl'));
       details.append(summary,...row.childNodes);
       if(phases.length && i%(rows.length/2)===0) row.append(phases[i?1:0].cloneNode(true));
       row.append(details);

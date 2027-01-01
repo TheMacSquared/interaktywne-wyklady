@@ -126,8 +126,8 @@
       if (read.pmix) read.pmix.textContent = Charts.fmt(pm, 2);
       if (read.q95) read.q95.textContent = S.showQ ? String(cur.q95) : "?";
       if (read.split) read.split.hidden = !S.showSplit;
-      if (read.split) read.split.textContent = "d = " + Charts.fmt(S.d, 2) + ", plan " + S.n + ": dostawca A (p = " + Charts.fmt(p - S.d, 2) + ") " +
-        Charts.fmt(pa, 2) + "; dostawca B (p = " + Charts.fmt(p + S.d, 2) + ") " + Charts.fmt(pb, 2) +
+      if (read.split) read.split.textContent = "d = " + Charts.fmt(S.d, 2) + ", plan " + S.n + ": dostawca 1 (p = " + Charts.fmt(p - S.d, 2) + ") " +
+        Charts.fmt(pa, 2) + "; dostawca 2 (p = " + Charts.fmt(p + S.d, 2) + ") " + Charts.fmt(pb, 2) +
         "; razem " + Charts.fmt(pm, 2) + " (przy stałym p: " + Charts.fmt(pc, 2) + "); średnio " + Charts.fmt(0.5 * r / (p - S.d) + 0.5 * r / (p + S.d), 0) + " kontroli";
       box.querySelectorAll("[data-mix-show]").forEach(function (b) {
         b.setAttribute("aria-pressed", S[b.dataset.mixShow] ? "true" : "false");

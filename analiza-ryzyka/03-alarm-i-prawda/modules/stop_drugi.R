@@ -43,7 +43,7 @@ a3_second_frames <- list(
     text = sprintf("Ekipa jedzie tylko wtedy, gdy drugi czujnik też alarmuje. Przy awarii potwierdza prawie zawsze: zostaje %d z %d. Fałszywy alarm potwierdza rzadko: zostaje %d z %d.",
       a3_second_tp2, a3_second_tp1, a3_second_fp2, a3_second_fp1)),
   list(name = "Po dwóch alarmach", step = 4L,
-    read = sprintf("P(awaria | 🚨🚨) = %d/%d ≈ %s;  po jednym alarmie P(awaria | 🚨) = %d/%d ≈ %s",
+    read = sprintf("P(awaria | alarm₁, alarm₂) = %d/%d ≈ %s;  po jednym alarmie P(awaria | alarm) = %d/%d ≈ %s",
       a3_second_tp2, a3_second_tp2 + a3_second_fp2, a3_second_ppv2,
       a3_second_tp1, a3_second_tp1 + a3_second_fp1, a3_second_ppv1),
     text = sprintf("Prawdziwych telefonów ubyło niewiele, fałszywych prawie wszystkie. Z %d podwójnych alarmów %d to awarie.",

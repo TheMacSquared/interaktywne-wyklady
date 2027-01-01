@@ -34,7 +34,7 @@ c7p1_panel <- function(k, step) {
   cut <- c(NA, NA, NA, 1000, 3000)[step]
   cls <- paste0("c7p-life-", k)
   if (!is.na(cut)) cls <- ifelse(t > cut, cls, paste(cls, "c7p-life-dim"))
-  name <- c(a = "Oferta A, MTTF 1500 h", b = "Oferta B, MTTF 1500 h")[[k]]
+  name <- c(a = "Oferta 1, MTTF 1500 h", b = "Oferta 2, MTTF 1500 h")[[k]]
   paste0(
     sprintf('<rect class="c7p-fill-%s" x="%g" y="18" width="14" height="14" rx="2"/>', k, c7p1_x0[[k]]),
     sprintf('<text x="%g" y="30" font-size="15" font-weight="700">%s</text>', c7p1_x0[[k]] + 22, name),
@@ -61,8 +61,8 @@ c7p1_cards <- function() {
     sprintf('<line class="c7p-grid" x1="%g" x2="%g" y1="146" y2="146"/>', x + 24, x + 306),
     sprintf('<text class="c7p-subtle" x="%g" y="178" font-size="14">średni czas do awarii (MTTF)</text>', x + 24),
     sprintf('<text class="c7p-mono" x="%g" y="226" font-size="38" font-weight="700">%s h</text>', x + 24, mttf))
-  paste0(card(70, "a", "Wentylator A", "dojrzewalnia, praca ciągła", "1500"),
-    card(460, "b", "Wentylator B", "dojrzewalnia, praca ciągła", "1500"),
+  paste0(card(70, "a", "Wentylator 1", "dojrzewalnia, praca ciągła", "1500"),
+    card(460, "b", "Wentylator 2", "dojrzewalnia, praca ciągła", "1500"),
     '<text class="c7p-subtle" x="430" y="300" font-size="15" text-anchor="middle">Pytanie kierownika: ile wentylatorów dotrwa do przeglądu po 1000 h?</text>')
 }
 
@@ -74,14 +74,14 @@ c7p1_frames <- list(
     text = "W hali uruchamiamy jednocześnie sto nowych wentylatorów każdej oferty; zepsutego nikt nie wymienia, więc każda linia to jeden czas życia. Kreska na końcu linii to awaria.",
     read = NULL),
   list(name = "Od najkrótszej",
-    text = "Te same linie ułożone od najkrócej do najdłużej żyjącego. Oferta A ma wiele bardzo krótkich i kilka bardzo długich żyć; oferta B trzyma się środka.",
+    text = "Te same linie ułożone od najkrócej do najdłużej żyjącego. Oferta 1 ma wiele bardzo krótkich i kilka bardzo długich żyć; oferta 2 trzyma się środka.",
     read = NULL),
   list(name = "Po 1000 h",
     text = "Kreska przeglądu po 1000 h. Linie, które jej nie sięgają, to wentylatory, które zawiodły wcześniej.",
-    read = sprintf("po 1000 h działa: A %d ze 100; B %d ze 100", c7p1_alive(1000)[["a"]], c7p1_alive(1000)[["b"]])),
+    read = sprintf("po 1000 h działa: oferta 1: %d ze 100; oferta 2: %d ze 100", c7p1_alive(1000)[["a"]], c7p1_alive(1000)[["b"]])),
   list(name = "Po 3000 h",
     text = "Ta sama kreska przesunięta na 3000 h. Kolejność ofert się odwraca, choć średnie się nie zmieniły.",
-    read = sprintf("po 3000 h działa: A %d ze 100; B %d ze 100", c7p1_alive(3000)[["a"]], c7p1_alive(3000)[["b"]]))
+    read = sprintf("po 3000 h działa: oferta 1: %d ze 100; oferta 2: %d ze 100", c7p1_alive(3000)[["a"]], c7p1_alive(3000)[["b"]]))
 )
 
 c7p1_svg <- function(step) {
@@ -90,8 +90,8 @@ c7p1_svg <- function(step) {
   aria <- c("",
     "Sto linii życia z każdej oferty w kolejności montażu.",
     "Sto linii życia z każdej oferty ułożonych od najkrótszej do najdłuższej.",
-    sprintf("Po 1000 godzinach działa %d wentylatorów oferty A i %d oferty B.", c7p1_alive(1000)[["a"]], c7p1_alive(1000)[["b"]]),
-    sprintf("Po 3000 godzinach działa %d wentylatorów oferty A i %d oferty B.", c7p1_alive(3000)[["a"]], c7p1_alive(3000)[["b"]]))[step]
+    sprintf("Po 1000 godzinach działa %d wentylatorów oferty 1 i %d oferty 2.", c7p1_alive(1000)[["a"]], c7p1_alive(1000)[["b"]]),
+    sprintf("Po 3000 godzinach działa %d wentylatorów oferty 1 i %d oferty 2.", c7p1_alive(3000)[["a"]], c7p1_alive(3000)[["b"]]))[step]
   c7p_svg(860, c7p1_base + 40, aria, c7p1_panel("a", step), c7p1_panel("b", step))
 }
 
@@ -108,5 +108,5 @@ c7p_12_ui <- c7p_panel("P12", "piaskownica", "Rozkład wykładniczy: stały haza
       c7p_read("fm", "Zawodzi przed MTTF")),
     ratio = "2.2/1", max_height = "360px", legend = TRUE,
     config = list(mttf = c7p_mttf, mission = c7p_mission),
-    after = lc_caption("Osie są stałe. Przerywany kontur to oferta A (MTTF 1500 h). Punkt na krzywej leży zawsze na wysokości 0.37: do chwili t = MTTF zawodzi 63% wentylatorów."))
+    after = lc_caption("Osie są stałe. Przerywany kontur to oferta 1 (MTTF 1500 h). Punkt na krzywej leży zawsze na wysokości 0.37: do chwili t = MTTF zawodzi 63% wentylatorów."))
 )

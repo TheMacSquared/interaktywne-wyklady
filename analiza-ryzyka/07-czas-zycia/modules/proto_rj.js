@@ -9,7 +9,7 @@
   if (!C || !S || !Z) return;
   var U = Z.util;
 
-  // Model z przełącznika: oferta A (β = 1, η = MTTF) albo oferta B.
+  // Model z przełącznika: oferta 1 (β = 1, η = MTTF) albo oferta 2.
   function model(cfg, offer) {
     var b = offer === "b";
     return { beta: b ? cfg.beta : 1, eta: b ? cfg.eta : cfg.mttf, b: b };
@@ -47,12 +47,12 @@
             { type: "text", x: t, y: (F + 1) / 2, text: "R(t)", color: P.szalwia, align: t < 700 ? "left" : "right", valign: "middle", halo: true, bold: true }
           ],
           legend: [
-            { text: (m.b ? "F(t) oferty B" : "F(t) oferty A"), color: col },
+            { text: (m.b ? "F(t) oferty 2" : "F(t) oferty 1"), color: col },
             { text: "styczna: nachylenie f(t)", color: P.accent },
             { text: "do jedynki brakuje R(t)", color: P.szalwia }
           ],
           xName: "Czas pracy (h)", yName: "F(t)",
-          aria: "Dystrybuanta " + (m.b ? "oferty B" : "oferty A") + " ze styczną w chwili " + t +
+          aria: "Dystrybuanta " + (m.b ? "oferty 2" : "oferty 1") + " ze styczną w chwili " + t +
             " godzin; styczna dochodzi do jedynki po " + Math.round(gap) + " godzinach."
         };
       },

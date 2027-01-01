@@ -3,7 +3,7 @@
 jezyk_sciaga_widget <- tagList(
   lc_h2("jezyk-sprawdzenie-wzorzec", "Wzorzec poprawionego komunikatu"),
   lc_note("Przykład",
-    "„W czerwcu magazyn A zgłosił 3 zdarzenia, a magazyn B — 5. Przed
+    "„W czerwcu magazyn 1 zgłosił 3 zdarzenia, a magazyn 2 — 5. Przed
       porównaniem potrzebujemy wspólnej definicji zdarzenia, porównywalnej
       ekspozycji i danych o skutkach. Same liczniki nie uzasadniają rankingu
       bezpieczeństwa.”"
@@ -204,17 +204,19 @@ jezyk_matrix_widget <- figure_panel(
 # Mapa wykładu: pytania dyrektora i rozdziały, które na nie odpowiadają.
 jezyk_map_table <- lc_map_table(
   questions = c(
-    "Co w jednej historii jest zagrożeniem, a co zdarzeniem i skutkiem?",
-    "Jak często coś takiego się zdarza?",
+    "Co jest zagrożeniem, co zdarzeniem, a co skutkiem?",
+    "Jak często zdarza się dane zdarzenie?",
     "Jak policzyć szansę, gdy wszystkie wyniki są równie możliwe?",
     "Jak zapisać „A lub B”, „A i B” oraz „nie A”?",
     "Którym problemem zająć się najpierw?"),
-  chapters = c(
-    "Łańcuch ryzyka",
-    "Częstość empiryczna",
-    "Przestrzeń zdarzeń i klasyczna definicja prawdopodobieństwa",
-    "Działania na zdarzeniach i aksjomaty Kołmogorowa",
-    "Macierz ryzyka"),
+  case_questions = c(
+    "Co jest czym w historii o skórce od banana na korytarzu?",
+    "Jak często na zmianie ktoś się poślizgnie?",
+    "Jaka jest szansa, że do kontroli trafi uszkodzona paleta?",
+    "Jak zapisać „na korytarzu jest skórka lub mokra podłoga”?",
+    "Najpierw częste poślizgnięcia czy rzadkie, ale groźniejsze wypadki?"),
+  case_label = "W Bananpolu",
+  chapters = as.character(1:5),
   tools = c(
     "zagrożenie, ekspozycja, zdarzenie, skutek, zabezpieczenie",
     "częstość, mianownik, długa seria obserwacji",

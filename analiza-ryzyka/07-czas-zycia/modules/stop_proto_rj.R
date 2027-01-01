@@ -3,10 +3,10 @@
 #   c7p_25a_ui — Piaskownica „Styczna do F(t) aż do jedynki” (P25A): rycina lcSF
 #                c7_styczna (modules/proto_rj.js). Styczna do F(t) w punkcie t ma
 #                nachylenie f(t); przedłużona dochodzi do F = 1 po R(t)/f(t) = 1/h(t)
-#                godzinach. Oferta A: zawsze 1500 h; oferta B: maleje z wiekiem.
+#                godzinach. Oferta 1: zawsze 1500 h; oferta 2: maleje z wiekiem.
 #   c7p_26_ui  — Scena „Styczna zawsze 1500 h dalej” (P26), 4 kadry policzone w R:
-#                oferta A przy t = 500, 1000, 2000 h (zawsze 1500 h: brak pamięci),
-#                potem oferta B przy tych samych t (2866, 1433, 717 h: hazard rośnie).
+#                oferta 1 przy t = 500, 1000, 2000 h (zawsze 1500 h: brak pamięci),
+#                potem oferta 2 przy tych samych t (2866, 1433, 717 h: hazard rośnie).
 # Odczyt dla studenta: „gdyby park dalej tracił działające w dzisiejszym tempie,
 # wszystkie działające padłyby za 1/h(t) godzin”. To czas przy niezmienionym
 # trendzie, nie oczekiwany pozostały czas życia (wyjątek: rozkład wykładniczy).
@@ -18,7 +18,7 @@ c7pj_cfg <- list(mttf = c7p_mttf, beta = c7p_beta, eta = c7p_eta, tmax = 4500)
 c7pj_h <- function(t, beta, eta) (beta / eta) * (t / eta)^(beta - 1)
 c7pj_gap <- function(t, beta, eta) 1 / c7pj_h(t, beta, eta)
 
-c7pj_offer <- c("oferta A: wykładniczy" = "a", "oferta B: Weibull β = 2" = "b")
+c7pj_offer <- c("oferta 1: wykładniczy" = "a", "oferta 2: Weibull β = 2" = "b")
 
 # ============================================================================
 # P25A — PIASKOWNICA „STYCZNA DO F(t) AŻ DO JEDYNKI”
@@ -110,15 +110,15 @@ c7pj_scene_svg <- function(step, offer, aria) {
 }
 
 c7p26_svg <- function(step) c7pj_scene_svg(step, "a",
-  c("Oferta A, t = 500 godzin: styczna do dystrybuanty dochodzi do jedynki po 1500 godzinach.",
-    "Oferta A, t = 1000 godzin: styczna znów dochodzi do jedynki po 1500 godzinach.",
-    "Oferta A: trzy styczne w chwilach 500, 1000 i 2000 godzin, każda dochodzi do jedynki po 1500 godzinach.")[step])
+  c("Oferta 1, t = 500 godzin: styczna do dystrybuanty dochodzi do jedynki po 1500 godzinach.",
+    "Oferta 1, t = 1000 godzin: styczna znów dochodzi do jedynki po 1500 godzinach.",
+    "Oferta 1: trzy styczne w chwilach 500, 1000 i 2000 godzin, każda dochodzi do jedynki po 1500 godzinach.")[step])
 
 c7p26_frames <- list(
-  list(name = "Oferta A po 500 h",
+  list(name = "Oferta 1 po 500 h",
     text = "Styczna do F(t) pokazuje dzisiejsze tempo awarii. Do jedynki brakuje R(t): to wentylatory, które jeszcze działają. Gdyby w hali dalej ubywało działających w tym tempie, wszystkie padłyby 1500 h później.",
     read = "t = 500 h: 1/h(t) = 1500 h"),
-  list(name = "Oferta A po 1000 h",
+  list(name = "Oferta 1 po 1000 h",
     text = "Po 1000 h działa już tylko połowa i krzywa jest bardziej płaska. Tempo spadło jednak w tej samej proporcji co liczba działających, więc styczna znów dochodzi do jedynki po 1500 h.",
     read = "t = 1000 h: 1/h(t) = 1500 h"),
   list(name = "Brak pamięci",
@@ -130,21 +130,21 @@ c7p_26_ui <- tagList(c7pj_css,
   c7p_frames_ui("P26", "scena", "Stały a rosnący hazard: styczna do F(t) w trzech chwilach", c7p26_frames, c7p26_svg))
 
 # ============================================================================
-# P32 — SCENA „STYCZNA CORAZ BLIŻEJ” (rozkład Weibulla, analog P26 dla oferty B)
-# Stoi po przykładzie 7.7, który liczy h(500), h(1000) i h(2000) oferty B;
+# P32 — SCENA „STYCZNA CORAZ BLIŻEJ” (rozkład Weibulla, analog P26 dla oferty 2)
+# Stoi po przykładzie 7.7, który liczy h(500), h(1000) i h(2000) oferty 2;
 # klamry 1/h(t) to odwrotności tych liczb: 2866, 1433 i 717 h.
 # ============================================================================
 
 c7p32_svg <- function(step) c7pj_scene_svg(step, "b",
-  c("Oferta B, t = 500 godzin: styczna do dystrybuanty dochodzi do jedynki po 2866 godzinach.",
-    "Oferta B, t = 1000 godzin: styczna dochodzi do jedynki po 1433 godzinach.",
-    "Oferta B: styczne w chwilach 500, 1000 i 2000 godzin dochodzą do jedynki po 2866, 1433 i 717 godzinach.")[step])
+  c("Oferta 2, t = 500 godzin: styczna do dystrybuanty dochodzi do jedynki po 2866 godzinach.",
+    "Oferta 2, t = 1000 godzin: styczna dochodzi do jedynki po 1433 godzinach.",
+    "Oferta 2: styczne w chwilach 500, 1000 i 2000 godzin dochodzą do jedynki po 2866, 1433 i 717 godzinach.")[step])
 
 c7p32_frames <- list(
-  list(name = "Oferta B po 500 h",
-    text = sprintf("Ta sama konstrukcja co w scenie z rozdziału o rozkładzie wykładniczym: styczna do F(t) przedłużona do jedynki. Młody wentylator oferty B psuje się wolno, więc klamra ma %d h, dłużej niż 1500 h oferty A.", round(c7p32_gap[1])),
+  list(name = "Oferta 2 po 500 h",
+    text = sprintf("Ta sama konstrukcja co w scenie z rozdziału o rozkładzie wykładniczym: styczna do F(t) przedłużona do jedynki. Młody wentylator oferty 2 psuje się wolno, więc klamra ma %d h, dłużej niż 1500 h oferty 1.", round(c7p32_gap[1])),
     read = sprintf("t = 500 h: 1/h(t) ≈ %d h", round(c7p32_gap[1]))),
-  list(name = "Oferta B po 1000 h",
+  list(name = "Oferta 2 po 1000 h",
     text = sprintf("Wiek podwoił się i hazard też (przykład 7.7), więc klamra skróciła się o połowę, do %d h.", round(c7p32_gap[2])),
     read = sprintf("t = 1000 h: 1/h(t) ≈ %d h", round(c7p32_gap[2]))),
   list(name = "Klamra się skraca",

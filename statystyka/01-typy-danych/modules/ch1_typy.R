@@ -280,9 +280,7 @@ ch1_ui <- list(
         "Wybierz jedną zmienną ilościową. Każdy kolejny rozdział pokaże,
          jakie nowe informacje dają kolejne narzędzia statystyczne zastosowane
          do tej samej zmiennej."),
-      # Zwykła lista przeglądarki (selectize = FALSE): działa bez skryptów Shiny.
-      lc_toolbar(selectInput("tracked_var", "Zmienna do śledzenia",
-        choices = tracked_vars, selected = "wzrost", selectize = FALSE))
+      lc_toolbar(lc_segmented("tracked_var", "Zmienna do śledzenia", choices = tracked_vars, selected = "wzrost", toggle = TRUE))
     ),
 
     lc_chapter_next(

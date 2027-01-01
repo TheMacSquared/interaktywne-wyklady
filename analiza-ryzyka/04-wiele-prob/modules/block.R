@@ -51,17 +51,19 @@ proby_sciaga_widget <- tagList(
 # Mapa wykładu: pytania inspektora na rampie i rozdziały, które na nie odpowiadają.
 proby_map_table <- lc_map_table(
   questions = c(
-    "Co jest pojedynczą próbą: zawór, kiść czy skrzynia?",
-    "Kiedy kontrole można traktować jak powtórzenia tej samej próby?",
+    "Co jest pojedynczą próbą i jaki ma wynik?",
+    "Kiedy próby można traktować jak powtórzenia tej samej próby?",
+    "Jaka jest szansa na dokładnie k zdarzeń w n próbach?",
+    "Ilu zdarzeń się spodziewać i jaka jest szansa na co najmniej jedno?",
+    "Jak na podstawie próby zdecydować o całości?"),
+  case_questions = c(
+    "Co sprawdzamy: zawór, kiść czy skrzynię?",
+    "Czy kontrole kolejnych zaworów z dostawy są od siebie niezależne?",
     "Jaka jest szansa na dokładnie dwa niesprawne zawory, a jaka na więcej?",
     "Ilu niesprawnych zaworów się spodziewać i ile zamówić na zapas?",
     "Kiedy przyjąć dostawę, a kiedy ją odesłać?"),
-  chapters = c(
-    "Próba Bernoulliego",
-    "Schemat Bernoulliego",
-    "Zmienna losowa i rozkład dwumianowy",
-    "Wartość oczekiwana i ryzyko skumulowane",
-    "Plan odbioru"),
+  case_label = "W Bananpolu",
+  chapters = as.character(1:5),
   tools = c(
     "jednostka ekspozycji, wynik 0/1",
     "stałe p, niezależność prób",
@@ -253,8 +255,8 @@ proby_block <- list(id = "proby", first_num = 0L, title = "Wiele prób", chapter
             problem = list(
               "Partia stu zaworów pochodzi w całości od jednego z dwóch dostawców, każdego z prawdopodobieństwem 1/2:",
               tags$ul(
-                tags$li("dostawca A: \\(p = 0.01\\);"),
-                tags$li("dostawca B: \\(p = 0.03\\).")
+                tags$li("dostawca 1: \\(p = 0.01\\);"),
+                tags$li("dostawca 2: \\(p = 0.03\\).")
               ),
               "Średnie \\(p\\) wynosi 0.02, tak jak w danych Bananpolu.",
               risk_parts(
@@ -263,7 +265,7 @@ proby_block <- list(id = "proby", first_num = 0L, title = "Wiele prób", chapter
               )
             ),
             steps = c(
-              "Warunkowo, przy znanym dostawcy, schemat Bernoulliego obowiązuje. Dla A: \\(P(X = 0 \\mid A) = 0.99^{100} \\approx 0.366\\). Dla B: \\(P(X = 0 \\mid B) = 0.97^{100} \\approx 0.048\\).",
+              "Warunkowo, przy znanym dostawcy, schemat Bernoulliego obowiązuje. Dla dostawcy 1: \\(P(X = 0 \\mid \\text{dostawca 1}) = 0.99^{100} \\approx 0.366\\). Dla dostawcy 2: \\(P(X = 0 \\mid \\text{dostawca 2}) = 0.97^{100} \\approx 0.048\\).",
               "Prawdopodobieństwo całkowite z wykładu 02: \\(P(X = 0) = 0.5 \\cdot 0.366 + 0.5 \\cdot 0.048 \\approx 0.207\\).",
               "Model ze stałym \\(p = 0.02\\) daje \\(0.98^{100} \\approx 0.133\\).",
               "Średnia liczba wad jest w obu modelach taka sama: \\(0.5 \\cdot 1 + 0.5 \\cdot 3 = 2\\) w mieszance, \\(100 \\cdot 0.02 = 2\\) w modelu stałego \\(p\\)."
@@ -274,7 +276,7 @@ proby_block <- list(id = "proby", first_num = 0L, title = "Wiele prób", chapter
           figure_panel(
             label = "Diagnoza", title = "Założenia schematu Bernoulliego: trzy sytuacje partii",
             lc_toolbar(
-              lc_group("Sytuacja", lc_select("p4_scenario", c("Zwykły dzień na linii" = "stable", "Paleta z dwóch magazynów" = "mixture", "Ciasna skrzynia" = "dependent"), aria_label = "Sytuacja")),
+              lc_segmented("p4_scenario", "Sytuacja", c("Zwykły dzień na linii" = "stable", "Paleta z dwóch magazynów" = "mixture", "Ciasna skrzynia" = "dependent"), toggle = TRUE),
               lc_action("p4_scenario_show", "Pokaż diagnozę", variant = "solid")
             ),
             lc_variants("p4_scenario", list(
@@ -291,7 +293,7 @@ proby_block <- list(id = "proby", first_num = 0L, title = "Wiele prób", chapter
             full_width = TRUE
           ),
           p4_proto_assumptions_ui,
-          "Diagnoza nie mówi „model jest zły”, lecz wskazuje, które założenie trzeba sprawdzić w danych. Mieszankę dostaw leczy się podziałem na warstwy: osobno partie od A, osobno od B, każda z własnym \\(p\\). Zależność prób wymaga innego modelu albo zmiany jednostki — na przykład próbą staje się cała skrzynia zaworów, a nie pojedynczy zawór.",
+          "Diagnoza nie mówi „model jest zły”, lecz wskazuje, które założenie trzeba sprawdzić w danych. Mieszankę dostaw leczy się podziałem na warstwy: osobno partie od dostawcy 1, osobno od dostawcy 2, każda z własnym \\(p\\). Zależność prób wymaga innego modelu albo zmiany jednostki — na przykład próbą staje się cała skrzynia zaworów, a nie pojedynczy zawór.",
           risk_check("p4_chk_zalozenia",
             "Kontroler po znalezieniu niesprawnego zaworu zaczyna dokładniej oglądać kolejne zawory i częściej wykrywa drobne wady. Które założenie schematu Bernoulliego jest złamane?",
             c("Niezależność prób" = "indep", "Stałość p" = "p", "Ustalone n" = "n", "Dwa wyniki próby" = "two"),

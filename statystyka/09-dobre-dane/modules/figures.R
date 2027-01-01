@@ -63,7 +63,7 @@ s08_tab1_scatter_figure <- function() {
   lc_sf_ggplot(plots, aria = "Wynik testu a wybrana cecha okręgu z prostą regresji.",
     control = list(
       selectInput("tab1_x", "Zmienna X", choices = .ch2_choices(xs), selected = "income", selectize = FALSE),
-      selectInput("tab1_y", "Zmienna Y", choices = .ch2_choices(ys), selected = "read", selectize = FALSE)),
+      lc_segmented("tab1_y", "Zmienna Y", choices = .ch2_choices(ys), selected = "read", toggle = TRUE)),
     key = c("tab1_x", "tab1_y"), ratio = "2/1", max_height = "350px")
 }
 

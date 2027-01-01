@@ -426,13 +426,10 @@ ch6_ui <- list(
       title = "Test t dla danych sparowanych: przed i po",
       lc_sf_figure("s05_paired",
         control = list(
-          selectInput("ch6_paired_scenario", "Scenariusz", selectize = FALSE,
-            choices = c(
+          lc_segmented("ch6_paired_scenario", "Scenariusz", choices = c(
               "Korepetycje: wynik przed i po" = "tutoring",
               "Susza: zieleń pól w czerwcu i sierpniu (IDSiK)" = "ndvi"
-            ),
-            selected = "tutoring"
-          ),
+            ), selected = "tutoring", toggle = "vertical"),
           lc_sf_slider("ch6_paired_n", "Liczba par", 10, 50, 25, 5),
           lc_sf_slider("ch6_paired_effect", "Wielkość zmiany", 0, 15, 5, 1)
         ),

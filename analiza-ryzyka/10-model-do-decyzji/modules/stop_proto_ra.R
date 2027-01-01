@@ -4,8 +4,8 @@
 #               pytania → warunki → która odpowiada zarządowi. Liczby z i10p_cfg:
 #               1 − P(I | alarm), P(S | I), 1 − R_sys³ i P(TOP) na 10 000 okresów pracy.
 #               Dane kartek (i10p1_notes) wracają w domknięciu P18B.
-#   i10p_7_ui — Galeria „Ta sama średnia, inne ryzyko” (P7): rycina lcSF i10_modele
-#               (modules/proto_ra.js), oba modele czasu życia na stałych osiach.
+#   i10p_7_ui — „Wybór wentylatora przy tej samej średniej” (P7), scena JS „zywotnosc”
+#               (modules/proto_ra.js). Krzywe R(t) rysuje panel karty 2 (i10m_life).
 # Wymaga: stop_proto_common.R, R/lc_stat_figures.R.
 
 # ============================================================================
@@ -17,16 +17,18 @@ i10p1_post <- risk_bayes(i10p_cfg$init, i10p_cfg$sens, i10p_cfg$fpr)
 i10p1_year_sys <- 1 - i10p1_base$system_r^i10p_cfg$missions
 i10p1_pct <- function(p) paste0(round(100 * p), "%")
 
-# Kartki: kto pisze, liczba, zdanie z kartki, pytanie, warunek, gdzie wraca.
+# Kartki: kto pisze, liczba, zdanie z kartki, pytanie, czego na niej brakuje, w którym rozdziale
+# zajmujemy się tą liczbą, czy odpowiada na pytanie zarządu (pieczątka).
 i10p1_notes <- list(
   list(who = "OPERATOR", num = i10p1_pct(1 - i10p1_post), says = c("alarmów jest", "fałszywych"),
-    ask = c("Czy wierzyć", "alarmowi?"), cond = "wśród alarmów", back = "wraca: rozdz. 2"),
+    ask = c("Czy wierzyć", "alarmowi?"), miss = "że liczono wśród alarmów, a nie wśród okresów pracy", back = "Tę liczbę wyjaśnimy w rozdziale 2.", ok = FALSE),
   list(who = "SERWIS", num = i10p1_pct(i10p1_base$cooling_failure), says = c("okresów pracy kończy się", "awarią chłodzenia"),
-    ask = c("Czy układ wytrzyma", "okres pracy, gdy jest potrzebny?"), cond = "gdy jest zapotrzebowanie", back = "wraca: rozdz. 3"),
+    ask = c("Czy układ wytrzyma", "okres pracy, gdy jest potrzebny?"), miss = "że dotyczy okresów, w których chłodzenie jest potrzebne", back = "Ta liczba będzie częścią rachunku w rozdziale 3.", ok = FALSE),
   list(who = "UTRZYMANIE", num = i10p1_pct(i10p1_year_sys), says = c("rocznie: ryzyko", "awarii chłodzenia"),
-    ask = c("Czy układ przepracuje", "trzy okresy pracy bez awarii?"), cond = "zapotrzebowanie pominięte", back = "pułapka: rozdz. 3"),
+    ask = c("Czy układ przepracuje", "trzy okresy pracy bez awarii?"), miss = sprintf("że rok to %s okresy po %s %s, każdy z nowymi elementami i stale potrzebnym chłodzeniem",
+      i10p_cfg$missions, i10p_cfg$time, i10p_cfg$unit), back = "W rozdziale 3 pokażemy, dlaczego ta liczba myli.", ok = FALSE),
   list(who = "ANALITYK", num = as.character(round(1e4 * i10p1_base$top)), says = c("na 10 000 okresów pracy", "kończy się bez ochrony"),
-    ask = c("Jak często okres pracy", "zostaje bez ochrony?"), cond = "wśród wszystkich okresów pracy", back = "odpowiada zarządowi")
+    ask = c("Jak często okres pracy", "zostaje bez ochrony?"), miss = "skąd są dane i jak bardzo są pewne", back = "Tę liczbę policzymy w rozdziale 3.", ok = TRUE)
 )
 
 i10p1_frames <- list(
@@ -36,11 +38,11 @@ i10p1_frames <- list(
   list(name = "Pytania",
     text = "Każda liczba jest poprawnie policzona. Każda odpowiada jednak na inne pytanie.",
     read = NULL),
-  list(name = "Warunki",
-    text = "Liczby różni warunek: wśród których okresów pracy je liczono. Tego na kartkach nie było.",
+  list(name = "Czego brakuje na kartkach",
+    text = "Przy każdej liczbie zabrakło informacji, bez której łatwo ją źle zrozumieć: wśród czego liczono, za jaki czas, przy jakim stanie początkowym i na jakich danych.",
     read = NULL),
-  list(name = "Która liczba",
-    text = "Na pytanie zarządu odpowiada tylko ostatnia kartka. Pozostałe trzy wrócą jako składniki rachunku albo jako pułapki.",
+  list(name = "Kartka dla zarządu",
+    text = "Odrzucone kartki są policzone poprawnie, ale nie odpowiadają na pytanie zarządu. Kartka analityka mówi o utracie ochrony wśród wszystkich okresów pracy. Żeby ocenić, czy to ryzyko jest akceptowalne, potrzebny jest jeszcze limit. Ustalimy go w rozdziale 5.",
     read = sprintf("P(TOP) ≈ %s na okres pracy %s %s", i10p_p(i10p1_base$top), i10p_cfg$time, i10p_cfg$unit))
 )
 
@@ -92,35 +94,47 @@ i10p_1_ui <- i10p_panel("P1", "scena", "Cztery wyniki analizy i pytania, na któ
       n <- i10p1_notes[[j]]
       i10p1_card(j, tags$span(paste(n$says, collapse=" ")),
         tags$em(`data-from` = "2", paste(n$ask, collapse=" ")),
-        tags$strong(`data-from` = "3", n$cond),
-        tags$span(`data-from` = "4", n$back))
+        tags$div(class = "case-missing", `data-from` = "3", tags$strong("Nie napisano:"), " ", n$miss),
+        tags$span(`data-from` = "4", n$back),
+        tags$span(class = paste("case-stamp", if (n$ok) "is-ok"), `data-from` = "4", if (n$ok) "Przyjęte" else "Odrzucone"))
     })),
     lapply(seq_along(i10p1_frames), function(i) tags$div(`data-desk` = c(0,2,3,4)[i],
       `data-name` = i10p1_frames[[i]]$name, i10p_frame_body(i10p1_frames[[i]]))),
     tags$div(`data-desk` = "1", `data-name` = "Głosowanie",
-      tags$h4("Od czego zacząć analizę przypadku?"),
-      tags$div(class = "lc-choices", `data-correct` = "audit", `data-reveal` = "i10_vote_check",
-        radioButtons("i10_vote", NULL, choices = c("Od definicji i audytu danych" = "audit", "Od wzoru" = "model", "Od najtańszego działania" = "cost"), selected = character(0))),
-      lc_check_button("i10_vote_check", "Sprawdź intuicję", "i10_vote"),
-      lc_choice_feedback("i10_vote", "i10_vote_feedback", list(".other" = lc_caption("Najpierw definicje, czas, warunki i źródła danych.")))),
+      tags$h4("Która kartka jest najbliżej pytania zarządu?"),
+      # Głosuje się kliknięciem kartki; odpowiedź sprawdza od razu sceny.js.
+      tags$div(`aria-live` = "polite", lapply(0:4, function(j) tags$div(`data-vote` = j,
+        lc_caption(c("Kliknij wybraną kartkę.",
+          "Operator: ta liczba mówi, jak wierzyć alarmowi. Nie mówi, jak często komora zostaje bez ochrony.",
+          "Serwis: ta liczba dotyczy tylko układu chłodzenia, i to wtedy, gdy jest potrzebny. Pomija, jak rzadko się to zdarza i czy detektor zadziałał.",
+          "Utrzymanie: ta liczba zakłada, że chłodzenie jest potrzebne w każdym okresie pracy, a tak nie jest.",
+          "Analityk: tak, tylko ta kartka mówi o utracie ochrony wśród wszystkich okresów pracy.")[j + 1]))))),
     tags$div(class="i10p-nav", i10p_prev_next())))
 
 
 # ============================================================================
-# P7 — GALERIA „TA SAMA ŚREDNIA, INNE RYZYKO”
+# P7 — SCENA „WYBÓR WENTYLATORA PRZY TEJ SAMEJ ŚREDNIEJ”
 # ============================================================================
 
-# Przecięcie krzywych: t/mttf = (t/η)^β.
+# Przecięcie krzywych: t/mttf = (t/η)^β; potrzebne też panelowi karty 2.
 i10p7_cross <- (i10p_cfg$eta^i10p_cfg$beta / i10p_cfg$mttf)^(1 / (i10p_cfg$beta - 1))
-i10p7_mttf_w <- i10p_cfg$eta * gamma(1 + 1 / i10p_cfg$beta)
+i10p7_times <- c(1000, 3000)
+stopifnot(abs(i10p_cfg$eta * gamma(1 + 1 / i10p_cfg$beta) - i10p_cfg$mttf) < 1,
+          i10p7_times[1] < i10p7_cross, i10p7_times[2] > i10p7_cross)
 
-i10p_7_ui <- i10p_panel("P7", "galeria", "Ten sam MTTF, różne ryzyko: model wykładniczy a Weibull",
-  lc_sf_figure("i10_modele",
-    control = list(lc_sf_slider("i10p7_t", "Wymagany czas pracy", 100, i10p_cfg$time_max, i10p_cfg$time, 50, suffix = paste0(" ", i10p_cfg$unit))),
-    toolbar = lc_readouts(i10p_read("re", "R wykładniczy", upwr_secondary), i10p_read("rw", "R Weibull", upwr_accent),
-      i10p_read("d", "Różnica")),
-    ratio = "2.2/1", max_height = "360px", legend = TRUE,
-    config = c(i10p_cfg, list(cross = i10p7_cross)),
-    after = lc_caption(sprintf("Średni czas życia: %s %s (wykładniczy) i %s %s (Weibull). Krzywe przecinają się przy %s %s; osie są stałe.",
-      i10p_num(i10p_cfg$mttf, 0), i10p_cfg$unit, i10p_num(i10p7_mttf_w, 0), i10p_cfg$unit, i10p_num(i10p7_cross, 0), i10p_cfg$unit)))
-)
+i10p7_css <- tags$style(HTML("
+  .i10p7-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19em, 100%), 1fr)); gap: 1em; margin-top: .8em; }
+  .i10p7-fan { min-width: 0; padding: 0; border: 0; background: none; border-radius: 8px; cursor: pointer; font: inherit; }
+  .i10p7-fan .i10p-svg { margin: 0; }
+  .i10p7-fan:hover, .i10p7-fan[aria-pressed='true'] { box-shadow: 0 0 0 3px #d7633c; }
+  .i10p7-fan:focus-visible { outline: 3px solid var(--upwr-ink); outline-offset: 4px; }
+  .i10p7-say { min-height: 4.8em; margin: .8em 0 0; }
+"))
+
+i10p_7_ui <- i10p_scene_ui("P7", "scena", "Wybór wentylatora przy tej samej średniej czasu życia", "zywotnosc", proto = FALSE,
+  c(i10p_cfg, list(times = i10p7_times)),
+  i10p7_css,
+  i10p_seg("time", "Wymagany czas pracy", setNames(as.character(i10p7_times), paste(i10p7_times, "h"))),
+  tags$div(class = "i10p7-pair", lapply(c("exp", "weibull"), function(m) tags$button(type = "button",
+    class = "i10p7-fan", `data-i10p` = "pick", `data-value` = m, `aria-pressed` = "false", i10p_out(m)))),
+  i10p_out("say", class = "i10p7-say", `aria-live` = "polite"))

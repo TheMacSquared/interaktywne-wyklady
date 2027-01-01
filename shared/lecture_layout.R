@@ -20,6 +20,12 @@
   "shared_root", file.path(dirname(.LC_PROJ_ROOT), "shared")
 )
 
+# Zapis matematyczny w zdaniach: lc_im(), lc_inline_math_tags().
+# Testy komponentów wczytują ten plik bez shared_root; wtedy te funkcje są zbędne.
+if (file.exists(file.path(.LC_SHARED_ROOT, "lc_inline_math.R"))) {
+  source(file.path(.LC_SHARED_ROOT, "lc_inline_math.R"), local = TRUE)
+}
+
 # ============================================================================
 # KONFIGURACJA KURSU (moduły i wykłady — top nav): <przedmiot>/R/course.R
 # ============================================================================
@@ -1194,8 +1200,12 @@ lc_group <- function(label = NULL, ..., grow = FALSE) {
 # Radio z ≤ 4 krótkimi opcjami jako segment. Wartość w input$<id>.
 # exclusive_with: id drugiego segmentu, w którym nie można wybrać tej samej
 # wartości (np. zmienna w wierszach i kolumnach tabeli krzyżowej).
+# toggle = TRUE: wszystkie opcje we wspólnej ramce, wybrana na pełnym tle
+# (wybór jednego z 2–4 stanów zamiast listy rozwijanej). toggle = "vertical": opcje
+# jedna pod drugą; w lc_toolbar() przełącznik stoi wtedy po lewej, na wysokość
+# suwaka i odczytów.
 lc_segmented <- function(input_id, label = NULL, choices, selected = NULL,
-                         exclusive_with = NULL) {
+                         exclusive_with = NULL, toggle = FALSE) {
   ch <- .lc_choices(choices)
   selected <- if (is.null(selected)) ch$values[[1]] else as.character(selected)
   label_id <- paste0(input_id, "-label")
@@ -1203,7 +1213,7 @@ lc_segmented <- function(input_id, label = NULL, choices, selected = NULL,
     id = input_id, class = "lc-grp shiny-input-radiogroup lc-seg-input",
     `data-lc-exclusive` = exclusive_with,
     if (!is.null(label)) tags$span(class = "lc-grp-l", id = label_id, label),
-    tags$div(class = "lc-seg", role = "radiogroup",
+    tags$div(class = paste(c("lc-seg", if (!isFALSE(toggle)) "lc-seg-toggle", if (identical(toggle, "vertical")) "lc-seg-vertical"), collapse = " "), role = "radiogroup",
       `aria-labelledby` = if (!is.null(label)) label_id,
       lapply(seq_along(ch$values), function(i) {
         tags$label(
@@ -1868,17 +1878,48 @@ lc_crosstab <- function(tab, measure = c("n", "row", "col"), target = NULL,
 # widgety (figure_panel) i pułapki (lc_warn). Margines boczny nie istnieje;
 # dawne margin_callout() / inline_callout() renderują się jako lc_note().
 
-# Notka z wiszącą etykietą (Zasada, Uwaga, Przykład, Jak czytać…).
+# Notka z etykietą nad treścią (Zasada, Uwaga, Przykład, Jak czytać…).
 # rule = TRUE tylko dla „Zasady”: najwyżej jedna na sekcję.
 # title: pogrubiony tytuł nad treścią (np. termin definicji, tytuł przykładu).
-lc_note <- function(label, ..., rule = FALSE, title = NULL) {
-  tags$div(class = .lc_classes("lc-note", if (isTRUE(rule)) "lc-note-rule"),
+# kind: "def" — definicja w ramce z plakietką, jak scena; "try" — zadanie przed
+# widgetem, pod zieloną kreską; "note" — notka w tekście, pod cienką kreską.
+lc_note <- function(label, ..., rule = FALSE, title = NULL, kind = c("note", "def", "try")) {
+  kind <- match.arg(kind)
+  tags$div(class = .lc_classes("lc-note", if (isTRUE(rule)) "lc-note-rule",
+                               if (kind != "note") paste0("lc-note-", kind)),
     tags$div(class = "lc-note-l", label),
     tags$div(class = "lc-note-b",
       if (!is.null(title)) tags$div(class = "lc-note-t", title),
       ...
     )
   )
+}
+
+# Lista w tekście ma dwa warianty; wybór przy każdej liście osobno
+# (shared/DESIGN_CONTRACT.md, „Listy w tekście”).
+# lc_list(): punkty na jasnym tle. Każdy argument to jeden punkt.
+# ordered = TRUE: numery, gdy tekst się do nich odwołuje.
+lc_list <- function(..., ordered = FALSE) {
+  tag <- if (isTRUE(ordered)) tags$ol else tags$ul
+  tag(class = "lc-list", lapply(list(...), tags$li))
+}
+
+# lc_columns(): od dwóch do czterech równorzędnych pojęć obok siebie, na jednym
+# tle, rozdzielone kreską. Każdy argument: list(symbol, name, text, formula, note);
+# wymagane jest tylko `name`. symbol i formula to zapis dla lc_im().
+lc_columns <- function(...) {
+  items <- list(...)
+  stopifnot(length(items) >= 2L, length(items) <= 4L,
+            all(vapply(items, function(x) !is.null(x$name), TRUE)))
+  tags$ul(class = "lc-columns", style = paste0("--n:", length(items)),
+    lapply(items, function(x) tags$li(class = "lc-no-math",
+      tags$div(class = "lc-columns-h",
+        if (!is.null(x$symbol)) tags$div(class = "lc-columns-s", lc_im(x$symbol)),
+        tags$div(class = "lc-columns-n", x$name)),
+      tags$div(class = "lc-columns-t", x$text),
+      tags$div(class = "lc-columns-f",
+        if (!is.null(x$formula)) tags$div(lc_im(x$formula)),
+        x$note))))
 }
 
 # ============================================================================

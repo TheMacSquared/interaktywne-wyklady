@@ -21,10 +21,10 @@
 f9p_10_ui <- f9p_panel("P10", "przypadek brzegowy", "Błąd przybliżenia sumą",
   lc_sf_figure("f9_suma",
     control = list(
-      lc_sf_slider("f9p10_d", "d = P(D | I)", 0.01, 0.5, 0.05, 0.01),
-      lc_sf_slider("f9p10_s", "s = P(S | I)", 0.01, 0.5, 0.08, 0.01)),
-    toolbar = lc_readouts(f9p_read("sum", "Suma d + s"), f9p_read("ex", "Dokładnie"),
-      f9p_read("cor", "Narożnik d · s", upwr_accent), f9p_read("err", "Błąd sumy")),
+      lc_sf_slider("f9p10_d", "P(D | I)", 0.01, 0.5, 0.05, 0.01),
+      lc_sf_slider("f9p10_s", "P(S | I)", 0.01, 0.5, 0.08, 0.01)),
+    toolbar = lc_readouts(f9p_read("sum", "Suma P(D | I) + P(S | I)"), f9p_read("ex", "Dokładnie"),
+      f9p_read("cor", "Narożnik (iloczyn)", upwr_accent), f9p_read("err", "Błąd sumy")),
     ratio = "1.5/1", max_height = "400px", legend = TRUE,
     after = lc_caption("Pole całego kwadratu to 1; oś pokazuje jego róg do 0.6. Suma dodaje oba pasy, więc narożnik wchodzi do niej dwa razy."))
 )

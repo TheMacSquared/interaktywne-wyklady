@@ -565,8 +565,7 @@ ch3_multi_fig <- function() {
   facet <- function(k) tags$div(class = "s07-facet", tags$h4(`data-role` = paste0("facet", k)), lc_sf_chart(k, "1.5/1", "300px"))
   lc_sf_figure("s07_multi", config = config, legend = TRUE,
     control = list(
-      selectInput("ch3_outcome", "Zmienna zależna Y", choices = c("Wynik: czytanie" = "read", "Wynik: matematyka" = "math"),
-                  selected = "read", selectize = FALSE),
+      lc_segmented("ch3_outcome", "Zmienna zależna Y", choices = c("Wynik: czytanie" = "read", "Wynik: matematyka" = "math"), selected = "read", toggle = TRUE),
       checkboxGroupInput("ch3_predictors", "Predyktory dodane do dochodu okręgu", choices = ch3_extra_choices,
                          selected = "lunch", inline = TRUE)),
     toolbar = lc_readouts(tags$div(`data-role` = "stats", style = "display: contents")),

@@ -22,7 +22,7 @@
 # Dane Bananpolu (R/bananpol.R) i liczby przykładów 8.4–8.8.
 s8p_sys <- bananpol$system
 s8p_r_fan <- s8p_sys$fan_reliability        # wentylator (A) 0.92
-s8p_r_det <- s8p_sys$detector_reliability   # czujnik 0.95, w przykładach także wentylator B
+s8p_r_det <- s8p_sys$detector_reliability   # czujnik 0.95, w przykładach także wentylator 2
 s8p_r_pow <- s8p_sys$power_reliability      # zasilanie 0.98, w przykładzie 8.5 sterownik C
 s8p_q <- s8p_sys$common_power_failure       # utrata wspólnego zasilania 0.01
 s8p_r_a <- 0.92; s8p_r_b <- 0.95; s8p_r_c <- 0.98
