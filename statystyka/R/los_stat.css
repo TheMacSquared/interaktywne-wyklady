@@ -1,19 +1,25 @@
 /* Poradniki „Jak to zrobić w LOS-stat” (statystyka/los-stat/poradniki.R) */
-.lc-los>.lc-more-l{text-transform:none;letter-spacing:.02em;font-size:.82em;text-align:left}
-.lc-los>.lc-more-l::before{flex:none}
-.lc-los .lc-los-steps{margin:.8em 0;padding-left:0;list-style:none;counter-reset:los}
-.lc-los-steps>li{position:relative;margin:.55em 0;padding-left:2.2em;counter-increment:los}
-.lc-los-steps>li::before{content:counter(los);position:absolute;left:0;top:.05em}
-.lc-los-steps>li::before,.lc-los-mark{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--upwr-accent);color:#fff;font:700 13px/1 var(--upwr-mono)}
+.lc-los-intro{margin:0 0 1.2em}
 .lc-los-ui{font-weight:600;color:var(--upwr-ink)}
-/* Zrzuty mają jedną skalę: 1 px programu odpowiada stałej liczbie pikseli pliku. */
-.lc-los-shot{position:relative;max-width:calc(var(--los-w)*.56px);margin:.7em 0 1.1em;border:1px solid var(--upwr-rule);border-radius:6px;background:#fff}
+/* Kadry leżą jeden na drugim, więc scena ma stałą wysokość, a przyciski nie skaczą. */
+.lc-los .lc-stepper-head{display:none}
+.lc-los .lc-step-body{max-width:none}
+.lc-los-stage{display:grid;align-items:center;padding:16px;border-radius:6px;background:var(--upwr-surface-sunken)}
+.lc-los-frame{grid-area:1/1;min-width:0;visibility:hidden}
+.lc-stepper[data-lc-step="1"] [data-los-step="1"],
+.lc-stepper[data-lc-step="2"] [data-los-step="2"],
+.lc-stepper[data-lc-step="3"] [data-los-step="3"],
+.lc-stepper[data-lc-step="4"] [data-los-step="4"],
+.lc-stepper[data-lc-step="5"] [data-los-step="5"],
+.lc-stepper[data-lc-step="6"] [data-los-step="6"],
+.lc-stepper[data-lc-step="7"] [data-los-step="7"],
+.lc-stepper[data-lc-step="8"] [data-los-step="8"]{visibility:visible}
+.lc-los-shot{position:relative;margin:0 auto;border:1px solid var(--upwr-rule);border-radius:6px;background:#fff}
 .lc-los-shot img{display:block;width:100%;height:auto;border-radius:5px}
-.lc-los-mark{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}
-.lc-los-h{margin:1.2em 0 .3em;font-weight:700;color:var(--upwr-ink)}
-.lc-los-v{margin-top:.8em;font-size:.85em;color:var(--upwr-ink-subtle)}
+.lc-los-mark{position:absolute;display:grid;place-items:center;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:var(--upwr-accent);color:#fff;font:700 14px/1 var(--upwr-mono);box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--upwr-accent) 35%,transparent)}
+.lc-los .lc-stepper-foot{align-items:flex-start;border-top:0}
+.lc-los-v{margin:.9em 0 0;font-size:.82em;color:var(--upwr-ink-subtle)}
 @media (max-width:640px){
-  .lc-los-steps>li{padding-left:0}
-  .lc-los-steps>li::before{position:static;display:inline-grid;margin-right:.5em}
-  .lc-los-mark{width:18px;height:18px;font-size:11px;box-shadow:0 0 0 1px #fff}
+  .lc-los-stage{padding:8px}
+  .lc-los-mark{width:17px;height:17px;font-size:11px;box-shadow:0 0 0 1px #fff,0 0 0 2px color-mix(in srgb,var(--upwr-accent) 35%,transparent)}
 }
