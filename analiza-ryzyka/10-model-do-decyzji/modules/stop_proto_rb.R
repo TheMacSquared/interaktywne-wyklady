@@ -200,7 +200,7 @@ i10p3_css <- tags$style(HTML("
   .i10p3-say p { margin: 0 0 .35em; }
 "))
 
-i10p_3_ui <- i10p_scene_ui("P3", "scena", "Co model liczy, a co pomija", "granica",
+i10p_3_ui <- i10p_scene_ui("P3", "scena", "Co model liczy, a co pomija", "granica", proto = FALSE,
   list(items = lapply(i10p3_items, function(x) x[c("id", "name", "inside", "text", "need")])),
   i10p3_css, i10p3_svg,
   tags$div(`aria-live` = "polite", class = "i10p3-say", i10p_out("say")),

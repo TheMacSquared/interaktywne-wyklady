@@ -129,7 +129,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         body = list(
           "W poprzedniej sekcji zdefiniowaliśmy zdarzenia I, D i S. Tylko z nich składa się TOP, więc do modelu należy to, co wpływa na któreś z nich w okresie pracy. Reszta dojrzewalni istnieje i bywa ważna, ale nasz wynik nic o niej nie mówi.",
           risk_try("kliknij elementy, które model uwzględnia. Przed kliknięciem powiedz, do którego zdarzenia należą: I, D czy S."),
-          # PROTOTYP P3: granica modelu na rysunku dojrzewalni
+          # P3: granica modelu na rysunku dojrzewalni
           i10p_get("i10p_3_ui"),
           "To, co zostało na zewnątrz, dzieli się na trzy grupy:",
           lc_list(
