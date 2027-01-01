@@ -1,6 +1,7 @@
 /* Poradniki „Jak to zrobić w LOS-stat” (statystyka/los-stat/poradniki.R) */
 .lc-los-intro{margin:0 0 1.2em}
 .lc-los-ui{font-weight:600;color:var(--upwr-ink)}
+.lc-los code{white-space:nowrap}
 /* Kadry mają te same proporcje i leżą jeden na drugim, więc panel ma stałą wysokość, a przyciski nie skaczą. */
 /* Kolejne kroki klika się na obrazie, więc zamiast paska kroków jest „Krok 1 z 5” nad opisem. */
 .lc-los .lc-stepper-head,.lc-los .lc-step-track{display:none}

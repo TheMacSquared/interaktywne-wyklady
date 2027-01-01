@@ -482,6 +482,8 @@ ch7_ui <- list(
       duże. Miarą tego jest ", gloss("wielkość efektu"), ", której poświęcony jest następny
       rozdział."),
 
+    los_stat_guide("anova"),
+
     lc_h2("ch7-cas", "Ćwiczenia", "CASchools — ANOVA"),
 
     lc_p("Na koniec ćwiczenie na prawdziwych danych. W rozdziale 08 porównywaliśmy

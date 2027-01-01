@@ -544,6 +544,10 @@ ch3_ui <- list(
       jak w teście t. Założenia testu dwumianowego, przede wszystkim
       ", gloss("niezależność obserwacji"), ", omawiamy w wykładzie 06."),
 
+    los_stat_guide("nowa-zmienna"),
+
+    los_stat_guide("test-dwumianowy"),
+
     # ========================================================================
     # Ćwiczenia CASchools
     # ========================================================================

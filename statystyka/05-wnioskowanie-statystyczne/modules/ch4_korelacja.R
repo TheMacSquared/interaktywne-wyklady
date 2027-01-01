@@ -424,6 +424,8 @@ ch4_ui <- list(
       na podstawie pytania badawczego. Wybranie go po obejrzeniu wykresu
       dzieliłoby p-wartość na pół bez żadnego uzasadnienia."),
 
+    los_stat_guide("test-korelacji"),
+
     lc_h2("ch4-cas", "Ćwiczenia", "CASchools — korelacja Pearsona"),
 
     lc_p("Na koniec trzy zadania na prawdziwych danych o szkołach w Kalifornii.

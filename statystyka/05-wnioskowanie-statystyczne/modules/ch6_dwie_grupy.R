@@ -449,6 +449,8 @@ ch6_ui <- list(
       każdemu pomiarowi „przed” odpowiada pomiar „po” tej samej osoby: różnice
       liczymy w parach, a nie między dowolnymi obserwacjami z obu momentów."),
 
+    los_stat_guide("test-t-pary"),
+
     # ========================================================================
     # WIDGET 3: Sparowane vs. niesparowane — te same dane, inny wynik
     # ========================================================================

@@ -558,6 +558,8 @@ ch5_ui <- list(
       praktycznie ten sam wynik, więc wybór nie ma znaczenia. Przy małych próbach albo rzadkich kategoriach bezpieczniej
       oprzeć decyzję na teście Fishera."),
 
+    los_stat_guide("test-chi-kwadrat"),
+
     # ========================================================================
     # Ćwiczenia CASchools
     # ========================================================================
