@@ -251,6 +251,14 @@ html[data-st] .lc-focus-btn {display:none}
 .case-slip em { border-top:1px solid var(--upwr-rule); padding-top:.45em }
 .case-missing { border-top:1px solid var(--upwr-rule); padding-top:.45em }
 .case-slip [data-from="4"] { margin-top:auto; font-size:.9em }
+.case-slip .case-stamp {
+  position:absolute; top:2.1em; right:.5em; margin:0; transform:rotate(-9deg);
+  font:700 .74em/1 var(--upwr-mono); letter-spacing:.04em; text-transform:uppercase;
+  color:var(--upwr-accent); border:2px solid; border-radius:4px; padding:.35em .45em;
+}
+.case-slip .case-stamp.is-ok { color:var(--upwr-cat-szalwia) }
+@media(max-width:760px){.case-slip .case-stamp { font-size:.58em; top:4.9em; right:.4em }}
+[data-scene="desk"] .case-slip.is-analyst { outline-color:var(--upwr-cat-szalwia) }
 [data-scene="desk"] [hidden] { display:none !important }
 [data-scene="desk"] [data-desk="1"] { margin:.85em 0 }
 [data-scene="desk"] [data-desk="1"] .lc-choices .shiny-options-group { margin-top:.5em !important }
