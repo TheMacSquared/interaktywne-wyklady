@@ -4,8 +4,8 @@
 #               pytania → warunki → która odpowiada zarządowi. Liczby z i10p_cfg:
 #               1 − P(I | alarm), P(S | I), 1 − R_sys³ i P(TOP) na 10 000 okresów pracy.
 #               Dane kartek (i10p1_notes) wracają w domknięciu P18B.
-#   i10p_7_ui — Galeria „Ta sama średnia, inne ryzyko” (P7): rycina lcSF i10_modele
-#               (modules/proto_ra.js), oba modele czasu życia na stałych osiach.
+#   i10p_7_ui — „Wybór wentylatora przy tej samej średniej” (P7), scena JS „zywotnosc”
+#               (modules/proto_ra.js). Krzywe R(t) rysuje panel karty 2 (i10m_life).
 # Wymaga: stop_proto_common.R, R/lc_stat_figures.R.
 
 # ============================================================================
@@ -113,20 +113,28 @@ i10p_1_ui <- i10p_panel("P1", "scena", "Cztery wyniki analizy i pytania, na któ
 
 
 # ============================================================================
-# P7 — GALERIA „TA SAMA ŚREDNIA, INNE RYZYKO”
+# P7 — SCENA „WYBÓR WENTYLATORA PRZY TEJ SAMEJ ŚREDNIEJ”
 # ============================================================================
 
-# Przecięcie krzywych: t/mttf = (t/η)^β.
+# Przecięcie krzywych: t/mttf = (t/η)^β; potrzebne też panelowi karty 2.
 i10p7_cross <- (i10p_cfg$eta^i10p_cfg$beta / i10p_cfg$mttf)^(1 / (i10p_cfg$beta - 1))
-i10p7_mttf_w <- i10p_cfg$eta * gamma(1 + 1 / i10p_cfg$beta)
+i10p7_times <- c(1000, 3000)
+stopifnot(abs(i10p_cfg$eta * gamma(1 + 1 / i10p_cfg$beta) - i10p_cfg$mttf) < 1,
+          i10p7_times[1] < i10p7_cross, i10p7_times[2] > i10p7_cross)
 
-i10p_7_ui <- i10p_panel("P7", "galeria", "Ten sam MTTF, różne ryzyko: model wykładniczy a Weibull",
-  lc_sf_figure("i10_modele",
-    control = list(lc_sf_slider("i10p7_t", "Wymagany czas pracy", 100, i10p_cfg$time_max, i10p_cfg$time, 50, suffix = paste0(" ", i10p_cfg$unit))),
-    toolbar = lc_readouts(i10p_read("re", "R wykładniczy", upwr_secondary), i10p_read("rw", "R Weibull", upwr_accent),
-      i10p_read("d", "Różnica")),
-    ratio = "2.2/1", max_height = "360px", legend = TRUE,
-    config = c(i10p_cfg, list(cross = i10p7_cross)),
-    after = lc_caption(sprintf("Średni czas życia: %s %s (wykładniczy) i %s %s (Weibull). Krzywe przecinają się przy %s %s; osie są stałe.",
-      i10p_num(i10p_cfg$mttf, 0), i10p_cfg$unit, i10p_num(i10p7_mttf_w, 0), i10p_cfg$unit, i10p_num(i10p7_cross, 0), i10p_cfg$unit)))
-)
+i10p7_css <- tags$style(HTML("
+  .i10p7-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19em, 100%), 1fr)); gap: 1em; margin-top: .8em; }
+  .i10p7-fan { min-width: 0; padding: 0; border: 0; background: none; border-radius: 8px; cursor: pointer; font: inherit; }
+  .i10p7-fan .i10p-svg { margin: 0; }
+  .i10p7-fan:hover, .i10p7-fan[aria-pressed='true'] { box-shadow: 0 0 0 3px #d7633c; }
+  .i10p7-fan:focus-visible { outline: 3px solid var(--upwr-ink); outline-offset: 4px; }
+  .i10p7-say { min-height: 4.8em; margin: .8em 0 0; }
+"))
+
+i10p_7_ui <- i10p_scene_ui("P7", "scena", "Wybór wentylatora przy tej samej średniej czasu życia", "zywotnosc",
+  c(i10p_cfg, list(times = i10p7_times)),
+  i10p7_css,
+  i10p_seg("time", "Wymagany czas pracy", setNames(as.character(i10p7_times), paste(i10p7_times, "h"))),
+  tags$div(class = "i10p7-pair", lapply(c("exp", "weibull"), function(m) tags$button(type = "button",
+    class = "i10p7-fan", `data-i10p` = "pick", `data-value` = m, `aria-pressed` = "false", i10p_out(m)))),
+  i10p_out("say", class = "i10p7-say", `aria-live` = "polite"))
