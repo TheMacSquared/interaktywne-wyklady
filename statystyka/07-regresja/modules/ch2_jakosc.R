@@ -284,6 +284,8 @@ ch2_ui <- list(
       p < 0.001, co potwierdza wachlarz widoczny na wykresie reszt. W raporcie
       najpierw opisujemy wzorzec reszt, a test podajemy co najwyżej obok."),
 
+    los_stat_guide("wykres-reszt"),
+
     lc_h2("ch2-r2", "R²: ile zmienności wyjaśnia model"),
 
     lc_p("Wzorzec reszt mówi, czy prosta nie myli się systematycznie, ale nie

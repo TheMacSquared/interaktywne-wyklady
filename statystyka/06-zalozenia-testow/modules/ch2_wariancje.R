@@ -178,6 +178,8 @@ ch2_ui <- lecture_chapter(
       Test formalny warto czytać razem z wykresem i z ilorazem wariancji z próby,
       a nie jako automatyczny przełącznik między metodami."),
 
+    los_stat_guide("levene"),
+
     # ========================================================================
     # WIDGET 3: Co robić?
     # ========================================================================

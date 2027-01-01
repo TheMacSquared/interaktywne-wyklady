@@ -180,6 +180,8 @@ ch3_ui <- lecture_chapter(
        jest mała, oprzyj decyzję na teście Fishera."
     ),
 
+    los_stat_guide("fisher"),
+
     # ========================================================================
     # Założenia korelacji
     # ========================================================================

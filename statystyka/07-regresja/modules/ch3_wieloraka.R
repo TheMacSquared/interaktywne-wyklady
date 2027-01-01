@@ -243,6 +243,8 @@ ch3_ui <- list(
        się je interpretować."
     ),
 
+    los_stat_guide("vif"),
+
     lc_h2("ch3-co-dalej", "Co dalej"),
 
     lc_p("Regresja wieloraka pozwala opisać wynik wieloma zmiennymi naraz,

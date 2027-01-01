@@ -176,6 +176,8 @@ ch3b_ui <- list(
       w modelu wielorakim, opisuje różnicę przy stałych pozostałych
       zmiennych."),
 
+    los_stat_guide("predyktor-jakosciowy"),
+
     lc_h2("ch3b-interakcja", "Czy nachylenie zależy od gatunku?"),
 
     lc_p("Model addytywny zakłada, że dodatkowy milimetr płetwy wiąże się
