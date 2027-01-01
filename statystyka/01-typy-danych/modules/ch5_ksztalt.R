@@ -398,6 +398,8 @@ ch5_ui <- list(
       kurtoza bywa więc wskazówką, żeby obejrzeć histogram i sprawdzić,
       czy w danych nie kryje się kilka grup."),
 
+    los_stat_guide("skosnosc-kurtoza"),
+
     br(), br()
   )
 )

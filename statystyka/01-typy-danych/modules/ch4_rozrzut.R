@@ -391,6 +391,8 @@ ch4_ui <- list(
       z rozrzutem wewnątrz każdego z nich. Wykres skrzypcowy dodaje do pudełek
       kształt rozkładu, podobnie jak wygładzony histogram."),
 
+    los_stat_guide("wykres-pudelkowy"),
+
     # ====================================================================
     # WIDGET 4: Spread measures comparison
     # ====================================================================
@@ -478,6 +480,8 @@ ch4_ui <- list(
       odchyleniem standardowym, okazuje się względnie trzy razy bardziej
       zmienna niż wzrost. Wzrost studentów jest najbardziej jednorodną
       z czterech zmiennych."),
+
+    los_stat_guide("statystyki-w-grupach"),
 
     lc_chapter_next(
       num       = "05",

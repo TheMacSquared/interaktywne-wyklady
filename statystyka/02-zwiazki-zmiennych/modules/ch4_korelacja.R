@@ -178,6 +178,10 @@ ch4_ui <- list(
        trzymają się prostej. O nachyleniu prostej r nie mówi nic."
     ),
 
+    los_stat_guide("wykres-rozrzutu"),
+
+    los_stat_guide("wspolczynnik-korelacji"),
+
     lc_chapter_next(
       num       = "05",
       title     = "Korelacja pozorna i paradoks Simpsona",

@@ -614,6 +614,10 @@ ch3_ui <- list(
       ch3_ops_ladder()
     ),
 
+    los_stat_guide("statystyki-opisowe"),
+
+    los_stat_guide("histogram"),
+
     lc_chapter_next(
       num       = "04",
       title     = "Statystyki rozrzutu",

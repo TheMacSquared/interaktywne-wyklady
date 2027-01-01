@@ -149,6 +149,10 @@ ch2_ui <- list(
       procenty policzyć, zależy od pytania: zmienna, której grupy porównujemy,
       wyznacza kierunek procentowania."),
 
+    los_stat_guide("tabela-krzyzowa"),
+
+    los_stat_guide("wykres-mozaikowy"),
+
     lc_chapter_next(
       num       = "03",
       title     = "Porównanie grup",

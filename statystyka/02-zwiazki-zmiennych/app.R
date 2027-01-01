@@ -61,6 +61,7 @@ addResourcePath("assets", file.path(app_dir, "assets"))
 # MODUŁY
 # ============================================================================
 
+source(file.path(project_root, "los-stat", "poradniki.R"), local = TRUE)
 source(file.path(app_dir, "modules", "helpers.R"),             local = TRUE)
 source(file.path(app_dir, "modules", "historia.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch0_wprowadzenie.R"), local = TRUE)

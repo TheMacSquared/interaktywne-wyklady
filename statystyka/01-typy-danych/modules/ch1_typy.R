@@ -266,6 +266,8 @@ ch1_ui <- list(
       studiów i ocenę wykładowcy: w tabeli wyglądają jak liczby, ale opisują
       uporządkowane kategorie. To ta sama pułapka co z kodami pocztowymi."),
 
+    los_stat_guide("poziom-pomiaru"),
+
     lc_p("Kolejne rozdziały idą według typów. Najpierw podsumujemy zmienne
       jakościowe, potem ilościowe: ich położenie, rozrzut i kształt
       rozkładu. Panel poniżej pozwala wybrać jedną zmienną ilościową, która

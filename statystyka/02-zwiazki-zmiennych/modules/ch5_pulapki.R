@@ -185,6 +185,8 @@ ch5_ui <- list(
       tags$a(href = "https://www.youtube.com/watch?v=ebEkn-BiW5k",
              target = "_blank", "film TED-Ed →"), "."),
 
+    los_stat_guide("wykres-rozrzutu-grupy"),
+
     lc_p("Pięć pułapek układa się w dwie grupy. Kwartet Anscombe’a, nieliniowość
       i wartości odstające pokazują, że \\(r\\) może źle opisywać dane, a chroni
       przed tym wykres rozrzutu. Korelacja pozorna i paradoks Simpsona pokazują,
