@@ -1,6 +1,6 @@
 # Przykłady do wzorów (3.4) i (3.5) w sekcji „Od drzewa do Bayesa”:
-#   a3_stop_bayes_panel("ppv", trees) — „P(A | 🚨) w trzech sytuacjach”,
-#   a3_stop_bayes_panel("npv", trees) — „P(Aᶜ | 🔕) w trzech sytuacjach”.
+#   a3_stop_bayes_panel("ppv", trees) — „P(A | alarm) w trzech sytuacjach”,
+#   a3_stop_bayes_panel("npv", trees) — „P(Aᶜ | cisza) w trzech sytuacjach”.
 # Te same trzy sytuacje co w przykładzie do wzoru (3.3) (a3_total_raw z
 # stop_calkowite.R) i ten sam układ: drzewo z podświetlonymi drogami (rysuje je
 # block.R) i wzór rozpisany jako ułamek, składniki w kolorach swoich dróg.
@@ -39,6 +39,11 @@ a3_bayes_css <- "
 .lc-pc-frac > span:last-child { padding-top: .1em; }
 .lc-pc-quiet { color: var(--upwr-cat-szalwia); }
 .lc-pc-bayes .lc-pc-formula { align-items: center; }
+@container (max-width: 520px) {
+  .lc-pc-bayes .lc-pc-lhs:first-child { grid-column: 1 / -1; justify-self: start; }
+  .lc-pc-bayes .lc-pc-lhs:first-child + .lc-pc-rhs { grid-column: 1 / -1; font-size: .78em; }
+  .lc-pc-bayes .lc-pc-rhs.is-big, .lc-pc-bayes .lc-pc-lhs.is-big { font-size: 1.15em; }
+}
 "
 
 a3_stop_bayes_panel <- function(mode, trees) {
@@ -49,9 +54,9 @@ a3_stop_bayes_panel <- function(mode, trees) {
   # Kolory składników: licznik i drugi składnik mianownika.
   c_num <- if (ppv) "lc-pc-tp" else "lc-pc-quiet"
   c_oth <- if (ppv) "lc-pc-fp" else "lc-pc-tp"
-  lhs <- if (ppv) "P(A | 🚨) =" else "P(Aᶜ | 🔕) ="
-  sym_num <- if (ppv) "P(🚨 | A)·P(A)" else "P(🔕 | Aᶜ)·P(Aᶜ)"
-  sym_oth <- if (ppv) "P(🚨 | Aᶜ)·P(Aᶜ)" else "P(🔕 | A)·P(A)"
+  lhs <- if (ppv) "P(A | alarm) =" else "P(Aᶜ | cisza) ="
+  sym_num <- if (ppv) "P(alarm | A)·P(A)" else "P(cisza | Aᶜ)·P(Aᶜ)"
+  sym_oth <- if (ppv) "P(alarm | Aᶜ)·P(Aᶜ)" else "P(cisza | A)·P(A)"
   frac <- function(num, den) tags$span(class = "lc-pc-frac", tags$span(num), tags$span(den))
   figure_panel(
     label = "Przykład",

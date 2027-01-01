@@ -59,10 +59,10 @@
     var s = svg("svg", { viewBox: "0 0 " + VW + " " + VH, class: "lc-dt-svg", "aria-hidden": "true" });
 
     // Etykiety stosów: lewe (po pierwszym alarmie) i prawe (po dwóch).
-    var lT = svg("text", { x: LX, y: TY - 12, class: "lc-dt-pile is-true is-left" }, s, "🚨 prawdziwe: " + fmt(cfg.tp1));
-    var lF = svg("text", { x: LX, y: FY - 12, class: "lc-dt-pile is-false is-left" }, s, "🚨 fałszywe: " + fmt(cfg.fp1));
-    svg("text", { x: RX, y: TY - 12, class: "lc-dt-pile is-true is-right" }, s, "🚨🚨 prawdziwe: " + fmt(cfg.tp2));
-    svg("text", { x: RX, y: FY - 12, class: "lc-dt-pile is-false is-right" }, s, "🚨🚨 fałszywe: " + fmt(cfg.fp2));
+    var lT = svg("text", { x: LX, y: TY - 12, class: "lc-dt-pile is-true is-left" }, s, "alarmy prawdziwe: " + fmt(cfg.tp1));
+    var lF = svg("text", { x: LX, y: FY - 12, class: "lc-dt-pile is-false is-left" }, s, "alarmy fałszywe: " + fmt(cfg.fp1));
+    svg("text", { x: RX, y: TY - 12, class: "lc-dt-pile is-true is-right" }, s, "dwa alarmy, prawdziwe: " + fmt(cfg.tp2));
+    svg("text", { x: RX, y: FY - 12, class: "lc-dt-pile is-false is-right" }, s, "dwa alarmy, fałszywe: " + fmt(cfg.fp2));
 
     // Sito: drugi czujnik w ramie z kratką, przepustowość przy każdym stosie.
     var sieve = svg("g", { class: "lc-dt-sieve" }, s);
@@ -91,9 +91,9 @@
     // Wiarygodność alarmu pod stosami (kadr 4).
     var yHit = FY + 10 * PITCH + 34;
     svg("text", { x: LX, y: yHit, class: "lc-dt-hit is-before" }, s,
-      "P(A | 🚨) = " + cfg.ppv1);
-    svg("text", { x: RX, y: yHit + 4, class: "lc-dt-hit is-after" }, s,
-      "P(A | 🚨🚨) = " + cfg.ppv2);
+      "P(A | alarm) = " + cfg.ppv1);
+    svg("text", { x: VW - 10, y: yHit + 4, class: "lc-dt-hit is-after", "text-anchor": "end" }, s,
+      "P(A | alarm₁, alarm₂) = " + cfg.ppv2);
 
     // Pola: lewe miejsce, a dla przepuszczonych miejsce w prawym stosie.
     var cells = [];

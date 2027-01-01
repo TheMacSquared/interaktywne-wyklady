@@ -122,7 +122,7 @@ a3_stop_examples_ui <- figure_panel(
       tags$div(class = "lc-ex-tiles",
         tags$div(class = "lc-ex-tile",
           tags$div(class = "lc-ex-tile-label", "posterior po alarmie"),
-          tags$div(class = "lc-ex-tile-sym lc-ex-is-q", "q = P(A | 🚨)"),
+          tags$div(class = "lc-ex-tile-sym lc-ex-is-q", "q = P(A | alarm)"),
           tags$div(class = "lc-ex-tile-num lc-ex-is-q", `data-ex-out` = "q")),
         tags$div(class = "lc-ex-tile",
           tags$div(class = "lc-ex-tile-label", "koszt reakcji"),

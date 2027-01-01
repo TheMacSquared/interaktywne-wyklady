@@ -112,7 +112,7 @@ a3_stop_sources_ui <- local({
         tags$i(style = sprintf("width:%s", pct)), tags$b(style = sprintf("left:%s", pct))),
       tags$div(class = "a3-zr-gain", sprintf("zysk z drugiego alarmu: %.0f%%", 100 * gain)),
       tags$div(class = "a3-zr-big",
-        tags$span("P(A | 🚨🚨)"), tags$strong(fmt(post)))
+        tags$span("P(A | alarm₁, alarm₂)"), tags$strong(fmt(post)))
     )
   }
 

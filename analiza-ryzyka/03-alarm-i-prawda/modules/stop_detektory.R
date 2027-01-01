@@ -2,7 +2,7 @@
 #   a3_stop_detectors_ui — Galeria „Trzy detektory w tej samej hali”.
 # Trzy kolumny stosów jak w „Dzienniku dyżurnego”: prawdziwe alarmy, fałszywe
 # alarmy i przeoczone awarie na 10 000 zmian, jedno pole = 5 zmian. Pod każdą
-# kolumną P(awaria | 🚨). Obraz statyczny (SVG z R), bez serwera.
+# kolumną P(awaria | alarm). Obraz statyczny (SVG z R), bez serwera.
 # Wymaga: palette.R, lecture_layout.R, risk_math.R.
 
 a3_detectors_data <- function(prevalence = .01, population = 10000L) {
@@ -48,8 +48,8 @@ a3_detectors_svg <- function(d = a3_detectors_data(), per_cell = 5) {
     sprintf('<svg class="a3-dt2-svg" viewBox="0 0 %g 330" role="img" aria-label="%s">', x_lab + 3 * col_w,
       paste(sprintf("Detektor %s: %d prawdziwych i %d fałszywych alarmów, %d przeoczonych awarii, P(awaria | alarm) %.2f.",
         d$id, d$tp, d$fp, d$missed, d$ppv), collapse = " ")),
-    label(y_true + 10, "🚨 prawdziwe"), label(y_false + 10, "🚨 fałszywe"),
-    label(y_miss + 10, "🔕 przeoczone awarie"), label(318, "P(awaria | 🚨)"),
+    label(y_true + 10, "alarmy prawdziwe"), label(y_false + 10, "alarmy fałszywe"),
+    label(y_miss + 10, "przeoczone awarie"), label(318, "P(awaria | alarm)"),
     paste(columns, collapse = ""),
     '</svg>'
   ))

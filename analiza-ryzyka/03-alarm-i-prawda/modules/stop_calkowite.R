@@ -1,9 +1,9 @@
 # Punkt stop sekcji „Od drzewa do Bayesa” (rozdział „Częstość bazowa”, po
-# akapicie „W Bananpolu P(🚨) = 0.95 · 0.01 + …”):
+# akapicie „W Bananpolu P(alarm) = 0.95 · 0.01 + …”):
 #   a3_stop_total_panel(trees) — Przykład „Prawdopodobieństwo alarmu w trzech sytuacjach”.
 # Drzewa (podświetlone obie drogi do alarmu) rysuje alarm_tree_svg z block.R,
 # dlatego panel składa block.R po zdefiniowaniu drzewa.
-# Trzy realizacje wzoru (3.3) P(🚨) = P(🚨 | A) P(A) + P(🚨 | Aᶜ) P(Aᶜ):
+# Trzy realizacje wzoru (3.3) P(alarm) = P(alarm | A) P(A) + P(alarm | Aᶜ) P(Aᶜ):
 # hala A z obecnym czujnikiem, hala B ze starszym sprzętem i hala A
 # z innym czujnikiem. Każda sytuacja to drzewo na 10 000 zmian z podświetlonymi
 # drogami do alarmu i wzór rozpisany w trzech linijkach; składniki w kolorach
@@ -119,10 +119,10 @@ a3_stop_total_panel <- function(trees) figure_panel(
           tags$div(`data-pc-tree` = i - 1L, hidden = if (i > 1L) NA, trees[[i]]))
       ),
       tags$div(class = "lc-pc-formula", `aria-label` = "Wzór 3.3 dla wybranej sytuacji",
-        tags$div(class = "lc-pc-lhs", "P(🚨) ="),
+        tags$div(class = "lc-pc-lhs", "P(alarm) ="),
         tags$div(class = "lc-pc-rhs",
-          tags$span(class = "lc-pc-tp", "P(🚨 | A)·P(A)"), " + ",
-          tags$span(class = "lc-pc-fp", "P(🚨 | Aᶜ)·P(Aᶜ)")),
+          tags$span(class = "lc-pc-tp", "P(alarm | A)·P(A)"), " + ",
+          tags$span(class = "lc-pc-fp", "P(alarm | Aᶜ)·P(Aᶜ)")),
         tags$div(class = "lc-pc-lhs is-big", "="),
         tags$div(class = "lc-pc-rhs is-big",
           tags$span(class = "lc-pc-tp", a3_total_out("sens"), "·", a3_total_out("pA")), " + ",
@@ -142,5 +142,5 @@ a3_stop_total_panel <- function(trees) figure_panel(
       tags$button(type = "button", class = "lc-action is-solid", `data-pc` = "next", tags$span("Dalej"), lc_icon("next"))
     )
   ),
-  lc_caption("P(🚨) to suma dwóch dróg do alarmu: przez awarię (burgund) i bez awarii (złoto).")
+  lc_caption("P(alarm) to suma dwóch dróg do alarmu: przez awarię (burgund) i bez awarii (złoto).")
 )
