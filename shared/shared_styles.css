@@ -3104,3 +3104,8 @@ label:has(input[type="checkbox"]:disabled) {opacity:.5;cursor:default}
 .lc-zoom-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px; }
 .lc-zoom-body > svg { display: block; max-width: none; margin: 0 0 24px; }
 @media print { .lc-zoom-btn { display: none; } }
+
+/* Wzór z wcześniejszego wykładu: numer źródłowy jest odsyłaczem. */
+.lc-formula-src { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.25; text-decoration: none; }
+.lc-formula-src:hover, .lc-formula-src:focus-visible { text-decoration: underline; }
+.lc-formula-src-l { font-size: .78em; }

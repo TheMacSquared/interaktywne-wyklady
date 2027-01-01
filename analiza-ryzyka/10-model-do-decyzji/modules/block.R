@@ -104,12 +104,12 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           "Definicja I podaje próg, który można zmierzyć, a nie przyczynę. Komora może się przegrzać z powodu upału, ciepłego ładunku albo źródła ciepła w hali. Dla dalszego rachunku to bez znaczenia: w każdym przypadku detektor musi przegrzanie wykryć, a układ musi chłodzić. Przyczyny wrócą w rozdziale 4, gdy będziemy szukać sposobu na zmniejszenie P(I).",
           c(
             "Założenia: D i S są niezależne warunkowo przy I, bo pomiar detekcji ma osobne zasilanie. Parametry czasu życia dotyczą pracy pod wymaganym obciążeniem.",
-            "Te definicje muszą być wspólne dla wszystkich osób, które później będą liczyć, recenzować i decydować. Składa się z nich zdarzenie szczytowe, które w wykładzie 09 nazywaliśmy TOP. Zapis I ∩ (D ∪ S) czyta się jak zdanie: komora się przegrzała i (nie wykryto tego lub chłodzenie nie wytrzymało). Iloczyn i suma zdarzeń to te same operacje, które w wykładzie 01 rysowaliśmy na diagramach Venna, a w wykładzie 09 — jako bramki AND i OR."
+            "Te definicje muszą być wspólne dla wszystkich osób, które później będą liczyć, recenzować i decydować. Składa się z nich zdarzenie szczytowe, które w wykładzie 09 nazywaliśmy TOP. Tam zapisaliśmy tak samo pożar magazynu. Zapis I ∩ (D ∪ S) czyta się jak zdanie: komora się przegrzała i (nie wykryto tego lub chłodzenie nie wytrzymało). Iloczyn i suma zdarzeń to te same operacje, które w wykładzie 01 rysowaliśmy na diagramach Venna, a w wykładzie 09 — jako bramki AND i OR."
           ),
           lc_anchor("definicje-zdarzen"),
           "Definicja zdarzenia w analizie ryzyka zawiera trzy rzeczy: jednoznaczny opis, jednostkę (tu: jeden okres pracy) i warunek, w którym mierzymy prawdopodobieństwo. Każde prawdopodobieństwo musi być albo bezwarunkowe względem jednostki (jak P(I)), albo jawnie warunkowe (jak P(D | I)).",
-          risk_formula("\\mathrm{TOP}=I\\cap(D\\cup S)", num = "10.1",
-            legend = c("I" = "przegrzanie komory: temperatura powyżej 14.5 °C na początku okresu pracy", "D" = "niewykrycie przegrzania przez detektor", "S" = "niezdolność układu chłodzenia do pracy przez cały wymagany czas pracy", "\\mathrm{TOP}" = "utrata wymaganej ochrony termicznej w okresie pracy")),
+          lc_anchor("zdarzenie-szczytowe"),
+          risk_formula("\\mathrm{TOP}=I\\cap(D\\cup S)"),
           "Warunek w definicji nie jest ozdobą. Czułość detektora zmierzono w sytuacjach, w których przegrzanie rzeczywiście wystąpiło — to jest P(alarm | I), a nie odsetek wszystkich alarmów. Niezawodność układu liczymy dla pracy pod wymaganym obciążeniem, bo właśnie wtedy jego awaria ma znaczenie. Pomylenie warunku zmienia liczbę nawet wtedy, gdy nazwa wielkości brzmi tak samo.",
           risk_try("wybierz okres pracy i kliknij jego miejsce na diagramie. Zanim klikniesz, odpowiedz na trzy pytania: czy komora się przegrzała, czy to wykryto i czy chłodzenie wytrzymało do końca."),
           i10p_get("i10p_2_ui"),
@@ -163,7 +163,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             "W 100 kontrolach zaworów nie znaleziono wady. Które pytanie wymaga granicy ufności, a nie samego rozkładu dwumianowego?",
             c("Ile wad będzie w partii przy p = 0.02?" = "known", "Jak duże może być nieznane p, skoro nie było żadnej wady?" = "unknown", "Ile kontroli do pierwszej wady przy p = 0.02?" = "geo"),
             correct = "unknown",
-            explanation = "Przy znanym p rozkład opisuje losowość wyników. Gdy p jest nieznane, wnioskujemy o nim z próby — to zadanie dla granicy ufności, np. wzoru (10.3).",
+            explanation = "Przy znanym p rozkład opisuje losowość wyników. Gdy p jest nieznane, wnioskujemy o nim z próby — to zadanie dla granicy ufności, np. wzoru (4.8).",
             hints = c(known = "Tu p jest dane, więc wystarcza rozkład dwumianowy.", geo = "To pytanie o czas oczekiwania przy znanym p — wykład 05.")
           )
         )
@@ -185,10 +185,9 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           "Karta detekcji odpowiada na dwa różne pytania i dlatego jest najczęstszym źródłem pomyłek. Operator, który widzi alarm, pyta: jak bardzo mam mu wierzyć? Analityk ryzyka pyta natomiast: jak często detektor milczy, gdy powinien alarmować?",
           risk_try("zanim przejdziesz do kadru „Pytanie operatora”, oszacuj, ile alarmów na 100 oznacza rzeczywiste przegrzanie. Czułość detektora wynosi 0.95."),
           i10p_get("i10p_5a_ui"),
-          "Obie liczby pochodzą z tej samej tabeli i opisują ten sam detektor, ale dzielimy w nich przez co innego: przez liczbę alarmów albo przez liczbę przegrzań. Przegrzania są rzadkie, więc nawet niewielki odsetek fałszywych alarmów daje ich więcej niż alarmów prawdziwych. Odpowiedź dla operatora to prawdopodobieństwo a posteriori z wykładu 03, czyli wzór Bayesa:",
-          risk_formula("P(I\\mid A)=\\frac{P(A\\mid I)\\,P(I)}{P(A\\mid I)\\,P(I)+P(A\\mid I^{c})\\,(1-P(I))}", num = "10.2",
-            legend = c("A" = "alarm detektora", "P(A\\mid I)" = "czułość (0.95)", "P(A\\mid I^{c})" = "odsetek fałszywych alarmów FPR (0.05)", "P(I)" = "udział okresów pracy z przegrzaniem (0.005)")),
-          "Po podstawieniu danych Bananpolu P(I | A) = (0.95 · 0.005) / (0.95 · 0.005 + 0.05 · 0.995) ≈ 0.087, tyle samo co w tabeli. Około 9% alarmów oznacza rzeczywiste przegrzanie, a mimo to detektor przeocza tylko 5% przegrzań. Do drzewa trafia 1 - czułość = 0.05. Liczba 0.087 zostaje na karcie jako informacja dla operatora.",
+          "Obie liczby pochodzą z tej samej tabeli i opisują ten sam detektor, ale dzielimy w nich przez co innego: przez liczbę alarmów albo przez liczbę przegrzań. Przegrzania są rzadkie, więc nawet niewielki odsetek fałszywych alarmów daje ich więcej niż alarmów prawdziwych. Odpowiedź dla operatora to prawdopodobieństwo a posteriori z wykładu 03, czyli znany już wzór Bayesa. Rolę szukanego zdarzenia pełni teraz przegrzanie I:",
+          risk_formula_known("P(I\\mid \\text{alarm})=\\frac{P(\\text{alarm}\\mid I)\\,P(I)}{P(\\text{alarm}\\mid I)\\,P(I)+P(\\text{alarm}\\mid I^{c})\\,P(I^{c})}", "3.4", "03-alarm-i-prawda"),
+          "Po podstawieniu danych Bananpolu P(I | alarm) = (0.95 · 0.005) / (0.95 · 0.005 + 0.05 · 0.995) ≈ 0.087, tyle samo co w tabeli. Około 9% alarmów oznacza rzeczywiste przegrzanie, a mimo to detektor przeocza tylko 5% przegrzań. Do drzewa trafia 1 - czułość = 0.05. Liczba 0.087 zostaje na karcie jako informacja dla operatora.",
           risk_try("zmień FPR z 0.05 na 0.02, a potem na 0.20, obserwując obie liczby w panelu. Następnie przywróć FPR = 0.05 i zmień czułość na 0.90."),
           i10p_get("i10p_5b_ui"),
           c(
@@ -209,12 +208,8 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         text = "Partia zaworów jest osobnym problemem odbiorczym. Dla zadanego p liczymy rozkład liczby wad. Gdy p jest nieznane, wnioskujemy z próby: zero wad w n niezależnych kontrolach daje oszacowanie punktowe zero, ale dodatnią górną granicę ufności. Nie wkładamy wyniku tej karty do drzewa ochrony termicznej, bo nie opisuje jego liścia.",
         body = list(
           "Karta kontroli partii ma dwie połowy. W pierwszej p jest znane i pytamy o losowy wynik kontroli — to rozkład dwumianowy z wykładu 04: średnia liczba wad n · p i prawdopodobieństwo co najmniej jednej wady 1 - (1 - p)ⁿ. W drugiej połowie p jest nieznane, a w próbie nie znaleziono żadnej wady. Oszacowanie punktowe wynosi wtedy zero, ale nikt rozsądny nie napisze w raporcie, że zawory są doskonałe.",
-          risk_formula("p_{górne}=1-0.05^{1/n}\\quad (0\\text{ zdarzeń},\\ 95\\%\\text{ jednostronnie})", num = "10.3",
-            legend = c("n" = "liczba niezależnych kontroli, z których żadna nie wykazała wady", "p_{górne}" = "jednostronna górna granica ufności 95% dla p")),
-          risk_derivation("granica przy zerze zdarzeń", c(
-            "Pytamy, dla jakich wartości p obserwacja „zero wad w n kontrolach” nie byłaby zbyt zaskakująca. Przy danym p jej prawdopodobieństwo wynosi (1 - p)ⁿ. Za zbyt zaskakujące uznajemy wyniki o prawdopodobieństwie poniżej 5%.",
-            "Granica leży tam, gdzie (1 - p)ⁿ = 0.05. Logarytmując: n · ln(1 - p) = ln 0.05 ≈ -3.00. Dla małych p ln(1 - p) ≈ -p, stąd przybliżenie p_górne ≈ 3/n, zwane regułą trzech."
-          ), lines = c("(1 - p)ⁿ = 0.05", "1 - p = 0.05^(1/n)", "p = 1 - 0.05^(1/n) ≈ 3/n")),
+          "Górną granicę 95% liczymy wzorem z wykładu 04. Stamtąd pochodzi też reguła trzech, 3/n:",
+          risk_formula_known("p_U=1-0.05^{1/n}\\approx\\frac{3}{n}", "4.8", "04-wiele-prob"),
           # PROTOTYPY P6A i P6B: granica przy zerze zdarzeń
           i10p_variant("P6A — krzywa (1 − p)ⁿ i poziom 0.05."),
           i10p_get("i10p_6a_ui"),
@@ -223,9 +218,9 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           risk_example("10.1", "Sto kontroli bez wady",
             problem = "Kontrola odbiorcza 100 zaworów nie wykazała żadnej wady. Podaj górną granicę 95% dla p i porównaj ją z regułą trzech. Ile kontroli bez wady potrzeba, żeby granica spadła poniżej 0.003?",
             steps = c(
-              "Ze wzoru (10.3): p_górne = 1 - 0.05^(1/100) ≈ 0.0295. Reguła trzech daje 3/100 = 0.030 — różnica na trzecim miejscu po przecinku.",
-              "Dla n = 1000: p_górne = 1 - 0.05^(1/1000) ≈ 0.00299, czyli już poniżej 0.003.",
-              "Dla porównania n = 10: p_górne ≈ 0.259 — dziesięć kontroli bez wady prawie niczego nie wyklucza."
+              "Ze wzoru (4.8): p_U = 1 - 0.05^(1/100) ≈ 0.0295. Reguła trzech daje 3/100 = 0.030 — różnica na trzecim miejscu po przecinku.",
+              "Dla n = 1000: p_U = 1 - 0.05^(1/1000) ≈ 0.00299, czyli już poniżej 0.003.",
+              "Dla porównania n = 10: p_U ≈ 0.259 — dziesięć kontroli bez wady prawie niczego nie wyklucza."
             ),
             answer = "Po 100 kontrolach bez wady możemy twierdzić tylko, że p nie przekracza około 0.03. Dziesięciokrotnie niższa granica wymaga dziesięciokrotnie większej próby."
           ),
@@ -244,9 +239,9 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         id = "karta-utrzymanie", title = "Karta 3: czas życia",
         text = "Wybierz hipotezę o czasie życia wentylatora i długość okresu pracy. Model wykładniczy ma MTTF=1500 h; Weibull β=2 i η=1693 h też ma MTTF 1500 h. Średnie są równe, ale krzywe różne. Wynik R(t) tej karty trafia bezpośrednio do obu gałęzi systemu.",
         body = list(
-          "Dwie hipotezy pochodzą z wykładu 07. Model wykładniczy zakłada stały hazard: wentylator nie starzeje się, a awarie są przypadkowe. Weibull z parametrem kształtu β = 2 opisuje zużycie: hazard rośnie liniowo z czasem pracy. Funkcje niezawodności obu modeli mają postać:",
-          risk_formula("⟦2|R_{\\exp}(⟦1|t⟧)⟧=e^{-t/1500},\\qquad ⟦2|R_{W}(⟦1|t⟧)⟧=e^{-(t/1693)^{2}}", num = "10.4",
-            legend = c("t" = "wymagany czas pracy w godzinach", "R(t)" = "prawdopodobieństwo, że wentylator pracuje nieprzerwanie do chwili t", "1500" = "MTTF modelu wykładniczego (h)", "1693" = "parametr skali Weibulla η (h)")),
+          "Dwie hipotezy pochodzą z wykładu 07. Model wykładniczy zakłada stały hazard: wentylator nie starzeje się, a awarie są przypadkowe. Weibull z parametrem kształtu β = 2 opisuje zużycie: hazard rośnie liniowo z czasem pracy. Po wstawieniu parametrów wentylatora funkcje niezawodności mają postać:",
+          risk_formula_known("R_{\\exp}(t)=e^{-t/1500}", "7.8", "07-czas-zycia"),
+          risk_formula_known("R_{W}(t)=e^{-(t/1693)^{2}}", "7.12", "07-czas-zycia"),
           risk_example("10.2", "Ta sama średnia, inne ryzyko w okresie pracy",
             problem = "Oblicz MTTF Weibulla, a następnie R(1000) i R(3000) w obu modelach. Po ilu godzinach krzywe się przecinają?",
             steps = c(
@@ -283,9 +278,8 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           risk_definition("10.1", "Polityka odnowy", c(
             "Polityka odnowy to zasada określająca stan elementu na początku każdego okresu pracy: nowy (wymiana lub naprawa do stanu „jak nowy”) albo używany, z historią dotychczasowej pracy. Rachunek dla kolejnych okresów pracy zależy od tej zasady, a nie tylko od łącznego czasu pracy."
           )),
-          "Dla elementu używanego pytamy o przetrwanie kolejnych s godzin pod warunkiem, że przetrwał już t godzin. To zwykłe prawdopodobieństwo warunkowe z wykładu 02: zdarzenie „przetrwa t + s” zawiera się w „przetrwa t”, więc iloraz upraszcza się do ilorazu funkcji niezawodności.",
-          risk_formula("R(t+s\\mid t)=\\frac{R(t+s)}{R(t)}", num = "10.5",
-            legend = c("t" = "czas dotychczasowej pracy bez awarii", "s" = "długość kolejnego okresu pracy", "R(t+s\\mid t)" = "prawdopodobieństwo przetrwania kolejnych s godzin przez element używany")),
+          "Dla elementu używanego pytamy o przetrwanie kolejnych t godzin pod warunkiem, że przepracował już s godzin. Odpowiedź znamy z wykładu 07:",
+          risk_formula_known("R(t\\mid s)=\\frac{R(s+t)}{R(s)}", "7.17", "07-czas-zycia"),
           risk_example("10.3", "Trzy polityki dla wentylatora Weibulla",
             problem = list(
               "Wentylator Weibulla (β = 2, η = 1693 h) ma pracować łącznie 3000 h. Porównaj trzy polityki i odpowiedz na pytanie o egzemplarz używany.",
@@ -300,19 +294,19 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
               "R(3000) ≈ 0.043.",
               "Każdy okres pracy zaczyna się od nowego egzemplarza: R(1000)³ ≈ 0.705³ ≈ 0.351.",
               "R(500)⁶ ≈ 0.916⁶ ≈ 0.593.",
-              "Ze wzoru (10.5) R(2000 | 1000) = R(2000)/R(1000) ≈ 0.248 / 0.705 ≈ 0.351. Równość z wynikiem b) nie jest przypadkiem: dla β = 2 iloraz R(2000)/R(1000) wynosi R(1000)³ przy każdym η. Przypadkowe jest tylko to, że 0.351 wypada blisko połowy wartości 0.705 dla nowego egzemplarza — ważne, że używany egzemplarz jest wyraźnie mniej niezawodny niż nowy. Dla modelu wykładniczego wszystkie trzy polityki dają e^(-2) ≈ 0.135: brak pamięci sprawia, że wymiana nic nie zmienia."
+              "Ze wzoru (7.17) R(1000 | 1000) = R(2000)/R(1000) ≈ 0.248 / 0.705 ≈ 0.351. Równość z wynikiem b) nie jest przypadkiem: dla β = 2 iloraz R(2000)/R(1000) wynosi R(1000)³ przy każdym η. Przypadkowe jest tylko to, że 0.351 wypada blisko połowy wartości 0.705 dla nowego egzemplarza — ważne, że używany egzemplarz jest wyraźnie mniej niezawodny niż nowy. Dla modelu wykładniczego wszystkie trzy polityki dają e^(-2) ≈ 0.135: brak pamięci sprawia, że wymiana nic nie zmienia."
             ),
             steps_type = "a",
             answer = "Przy zużyciu wymiana prewencyjna radykalnie poprawia przetrwanie łącznego czasu pracy (0.043 → 0.351 → 0.593). Przy stałym hazardzie ta sama wymiana jest wydatkiem bez efektu."
           ),
           # PROTOTYP P8: trzy polityki odnowy
           i10p_get("i10p_8_ui"),
-          "Studium Bananpolu zakłada, że każdy element zaczyna okres pracy nowy. To właśnie polityka (b) i warunek, dzięki któremu możemy liczyć każdy okres pracy osobno tym samym R(t). Jeśli w praktyce wentylatory pracują bez wymiany przez wiele okresów pracy, R dla kolejnego okresu pracy trzeba liczyć ze wzoru (10.5), a to założenie staje się pozycją na liście niepewności.",
+          "Studium Bananpolu zakłada, że każdy element zaczyna okres pracy nowy. To właśnie polityka (b) i warunek, dzięki któremu możemy liczyć każdy okres pracy osobno tym samym R(t). Jeśli w praktyce wentylatory pracują bez wymiany przez wiele okresów pracy, R dla kolejnego okresu pracy trzeba liczyć ze wzoru (7.17), a to założenie staje się pozycją na liście niepewności.",
           risk_check("i10_chk_odnowa",
             "Wentylator wykładniczy przepracował już 2000 h bez awarii. Ile wynosi szansa, że przetrwa kolejne 1000 h?",
             c("R(1000) ≈ 0.513, tyle co nowy" = "same", "R(3000) ≈ 0.135" = "total", "Mniej niż dla nowego, bo jest zużyty" = "less"),
             correct = "same",
-            explanation = "Ze wzoru (10.5): R(3000)/R(2000) = e^(-2)/e^(-4/3) = e^(-2/3) ≈ 0.513. Stały hazard oznacza brak pamięci — dotychczasowa praca nie zmienia przyszłości.",
+            explanation = "Ze wzoru (7.17): R(1000 | 2000) = R(3000)/R(2000) = e^(-2)/e^(-4/3) = e^(-2/3) ≈ 0.513. Stały hazard oznacza brak pamięci — dotychczasowa praca nie zmienia przyszłości.",
             hints = c(total = "R(3000) to szansa przetrwania całych 3000 h od nowości; tu 2000 h już minęło bez awarii.", less = "To prawda dla Weibulla β > 1, ale nie dla modelu wykładniczego.")
           )
         )
@@ -330,17 +324,17 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           c(
             "Dane o zasilaniu i sterowniku podano dla 1000 h, a okres pracy może trwać inaczej. Wykład 08 ostrzegał, że niezawodności dla różnych horyzontów nie wolno mnożyć. Przeliczenie wynika wprost z modelu wykładniczego: R(t) = e^(-λt) = (e^(-1000λ))^(t/1000), a e^(-1000λ) to właśnie podane R(1000)."
           ),
-          risk_formula("R(t)=R(1000)^{t/1000}", num = "10.6",
+          risk_formula("R(t)=R(1000)^{t/1000}", num = "10.1",
             legend = c("R(1000)" = "niezawodność elementu na 1000 h (0.98 dla zasilania, 0.95 dla sterownika)", "t" = "wymagany czas pracy w godzinach")),
           "Mając wszystkie R(t) dla tego samego czasu, redukujemy schemat blokowy tak jak w wykładzie 08. Zasilanie P i sterownik C są połączone szeregowo z resztą — każdy z nich jest konieczny. Wentylatory A i B tworzą układ równoległy — wystarcza jeden. Ponieważ zasilanie jest wspólne, jego R stoi przed nawiasem i mnoży całą gałąź chłodzenia.",
-          risk_formula("R_{sys}(t)=⟦1|R_P⟧(t)⟦1|R_C⟧(t)[1-(1-⟦2|R_A⟧(t))(1-⟦2|R_B⟧(t))]", num = "10.7",
-            legend = c("R_P, R_C" = "niezawodność zasilania i sterownika", "R_A, R_B" = "niezawodność wentylatorów z karty 3", "R_{sys}" = "niezawodność układu chłodzenia, czyli 1 - P(S | I)")),
+          "To wzór (8.4) z dopisanym zasilaniem R_P:",
+          risk_formula_known("R_{sys}(t)=R_P(t)\\,R_C(t)\\,[1-(1-R_A(t))(1-R_B(t))]", "8.4", "08-niezawodnosc-systemu"),
           risk_example("10.4", "Redukcja układu dla okresu pracy 1000 h",
             problem = "Oblicz R_sys(1000) dla modelu wykładniczego wentylatorów. Porównaj z wariantem, w którym jest tylko jeden wentylator, i z modelem Weibulla.",
             steps = c(
-              "Przy t = 1000 h wzór (10.6) daje R_P = 0.98 i R_C = 0.95 bez zmian.",
+              "Przy t = 1000 h wzór (10.1) daje R_P = 0.98 i R_C = 0.95 bez zmian.",
               "Gałąź równoległa: 1 - (1 - 0.513)² = 1 - 0.487² ≈ 0.763.",
-              "Ze wzoru (10.7): R_sys = 0.98 · 0.95 · 0.763 ≈ 0.711, więc P(S | I) ≈ 0.289.",
+              "Ze wzoru (8.4) z zasilaniem: R_sys = 0.98 · 0.95 · 0.763 ≈ 0.711, więc P(S | I) ≈ 0.289.",
               "Z jednym wentylatorem: 0.98 · 0.95 · 0.513 ≈ 0.478 — redundancja podnosi R_sys o ponad 0.23.",
               "Dla Weibulla: gałąź równoległa 1 - 0.295² ≈ 0.913, R_sys ≈ 0.850."
             ),
@@ -363,11 +357,11 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             "Zmiana R sterownika przenosi się na R_sys proporcjonalnie, bo sterownik jest elementem szeregowym. Poprawa wentylatorów działa słabiej, niż sugerowałaby ich niska niezawodność, bo redundancja już część ryzyka wchłania. Tę asymetrię wykorzystamy przy wyborze interwencji."
           ),
           risk_check("i10_chk_system",
-            "Gdzie we wzorze (10.7) widać, że zasilanie jest wspólną przyczyną dla obu wentylatorów?",
+            "Gdzie we wzorze na R_sys widać, że zasilanie jest wspólną przyczyną dla obu wentylatorów?",
             c("R_P stoi przed nawiasem i mnoży całą gałąź równoległą" = "outside", "R_P występuje w każdym czynniku nawiasu" = "inside", "Nigdzie, zasilanie pominięto" = "missing"),
             correct = "outside",
             explanation = "Awaria zasilania wyłącza oba wentylatory naraz, więc zasilanie jest szeregowe względem całej gałęzi. Gdyby każdy wentylator miał własne zasilanie, R_P weszłoby do nawiasu — to właśnie zmienia interwencja „niezależne zasilanie”.",
-            hints = c(inside = "Wtedy każdy wentylator miałby osobne zasilanie. Czy tak jest w Bananpolu?", missing = "Przeczytaj legendę wzoru (10.7).")
+            hints = c(inside = "Wtedy każdy wentylator miałby osobne zasilanie. Czy tak jest w Bananpolu?", missing = "R_P to niezawodność zasilania. Znajdź ją we wzorze na R_sys.")
           )
         )
       ),
@@ -375,13 +369,8 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         id = "fta", title = "Końcowe FTA",
         text = "TOP wystąpi, gdy komora się przegrzeje i zabraknie detekcji lub ciągłego chłodzenia. Iloczyn P(I) i prawdopodobieństwa warunkowego nie wymaga niezależności od I. Dopełnienie iloczynu wewnątrz nawiasu wymaga natomiast niezależności D i S przy ustalonym I. Zależność detektora od wspólnego zasilania wymagałaby przebudowy drzewa.",
         body = list(
-          "Mamy teraz wszystkie trzy liście drzewa: P(I) z danych wejściowych, P(D | I) z karty detekcji i P(S | I) = 1 - R_sys z redukcji układu. Drzewo z wykładu 09 ma bramkę OR nad D i S oraz bramkę AND łączącą ją z I. Wzór końcowy jest przekładem zdarzenia (10.1) na prawdopodobieństwa.",
-          risk_formula("P(TOP)=P(I)\\,[1-(1-P(D\\mid I))(1-P(S\\mid I))]", num = "10.8",
-            legend = c("P(I)" = "prawdopodobieństwo przegrzania w okresie pracy", "P(D\\mid I)" = "1 - czułość", "P(S\\mid I)" = "1 - R_sys(t) ze wzoru (10.7)")),
-          risk_derivation("wzór (10.8)", c(
-            "Z definicji prawdopodobieństwa warunkowego: P(I ∩ (D ∪ S)) = P(I) · P(D ∪ S | I). Ten krok nie wymaga żadnej niezależności.",
-            "Zdarzenie przeciwne do D ∪ S to Dᶜ ∩ Sᶜ (prawo de Morgana). Jeśli D i S są niezależne warunkowo przy I, to P(Dᶜ ∩ Sᶜ | I) = (1 - P(D | I)) · (1 - P(S | I)). Stąd nawias we wzorze (10.8)."
-          ), lines = c("P(TOP) = P(I) · P(D ∪ S | I)", "       = P(I) · [1 - P(Dᶜ ∩ Sᶜ | I)]", "       = P(I) · [1 - (1 - P(D | I)) · (1 - P(S | I))]")),
+          "Mamy teraz wszystkie trzy liście drzewa: P(I) z danych wejściowych, P(D | I) z karty detekcji i P(S | I) = 1 - R_sys z redukcji układu. Drzewo z wykładu 09 ma bramkę OR nad D i S oraz bramkę AND łączącą ją z I. Dlatego P(TOP) liczymy wzorem z wykładu 09, bez żadnych zmian:",
+          risk_formula_known("P(\\mathrm{TOP})=P(I)\\,[1-(1-P(D\\mid I))(1-P(S\\mid I))]", "9.4", "09-drzewo-bledow"),
           risk_example("10.5", "P(TOP) dla bazowego okresu pracy",
             problem = "Oblicz P(TOP) dla okresu pracy 1000 h w obu modelach wentylatora i przedstaw wynik jako częstość naturalną. Sprawdź, ile wyniósłby rachunek przybliżony P(I) · [P(D | I) + P(S | I)].",
             steps = c(
@@ -408,7 +397,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             "Ta proporcja jest najważniejszym wynikiem diagnostycznym studium: w Bananpolu ryzyko utraty ochrony tworzy przede wszystkim układ chłodzenia i częstość przegrzań, a nie detekcja. Działania, które nie dotykają tych dwóch składników, mają małą dźwignię."
           ),
           risk_check("i10_chk_fta",
-            "Detektor ma zasilanie wspólne z wentylatorami. Który krok wyprowadzenia (10.8) przestaje być prawdziwy?",
+            "Detektor ma zasilanie wspólne z wentylatorami. Który krok wyprowadzenia wzoru (9.4) przestaje być prawdziwy?",
             c("P(I ∩ X) = P(I) · P(X | I)" = "cond", "Rozbicie P(Dᶜ ∩ Sᶜ | I) na iloczyn" = "indep", "Prawo de Morgana" = "morgan"),
             correct = "indep",
             explanation = "Awaria zasilania powoduje wtedy jednocześnie D i S, więc zdarzenia nie są warunkowo niezależne. Iloczyn (1 - P(D | I))(1 - P(S | I)) nie opisuje już łącznej sprawności obu funkcji — drzewo trzeba przebudować, wyodrębniając zasilanie jako wspólne zdarzenie podstawowe.",
@@ -424,8 +413,8 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             "Zarząd myśli w latach, nie w okresach pracy. Bananpol wykonuje trzy okresy pracy po 1000 h rocznie. Jeśli przed każdym okresem pracy elementy są odnawiane (Definicja 10.1), a okresy pracy nie wpływają na siebie nawzajem, roczny wynik to schemat Bernoulliego z wykładu 04: trzy niezależne próby, każda z prawdopodobieństwem P(TOP). Pytamy o co najmniej jedno zdarzenie w roku.",
             "Kusi też inny rachunek: skoro układ ma R_sys na okres pracy, to w roku ma R_sys³, więc „roczne ryzyko” wynosi 1 - R_sys³. Ta liczba istnieje, ale odpowiada na inne pytanie — i jest pułapką, przed którą ostrzega pytanie quizu o rocznej awarii i braku gotowości."
           ),
-          risk_formula("P_{rok}=1-\\bigl(1-P(TOP)\\bigr)^{3}\\approx 3\\,P(TOP)", num = "10.9",
-            legend = c("P(TOP)" = "prawdopodobieństwo utraty ochrony w jednym okresie pracy ze wzoru (10.8)", "3" = "liczba okresów pracy w roku, przy odnowie przed każdym z nich", "P_{rok}" = "prawdopodobieństwo co najmniej jednej utraty ochrony w roku")),
+          "Wzór na co najmniej jedno zdarzenie też już znamy. Tutaj n = 3, a p = P(TOP):",
+          risk_formula_known("P_{rok}=1-\\bigl(1-P(\\mathrm{TOP})\\bigr)^{3}\\approx 3\\,P(\\mathrm{TOP})", "4.6", "04-wiele-prob"),
           risk_example("10.6", "Rok z trzema okresami pracy",
             problem = list(
               "Dla modelu wykładniczego i okresu pracy 1000 h oblicz:",
@@ -437,7 +426,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
               "Zinterpretuj różnicę między a) i b)."
             ),
             steps = c(
-              "Ze wzoru (10.9): 1 - (1 - 0.00162)³ ≈ 0.0049; przybliżenie 3 · 0.00162 ≈ 0.0049 jest tu praktycznie dokładne. Dla Weibulla ≈ 0.0029.",
+              "Ze wzoru (4.6): 1 - (1 - 0.00162)³ ≈ 0.0049; przybliżenie 3 · 0.00162 ≈ 0.0049 jest tu praktycznie dokładne. Dla Weibulla ≈ 0.0029.",
               "1 - 0.711³ ≈ 1 - 0.359 = 0.641; dla Weibulla ≈ 0.385. Ta liczba to szansa, że układ zawiódłby w co najmniej jednym z trzech okresów pracy, gdyby w każdym musiał pracować pod wymaganym obciążeniem. Tymczasem jest potrzebny tylko w okresach pracy z przegrzaniem, a rok z co najmniej jednym przegrzaniem zdarza się średnio raz na około 67 lat (patrz c).",
               "1 - 0.995³ ≈ 0.015."
             ),
@@ -446,12 +435,12 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           ),
           # PROTOTYP P12: 1000 lat, 0.005 a nie 0.64
           i10p_get("i10p_12_ui"),
-          "Wzór (10.9) opiera się na dwóch założeniach, które trzeba wpisać do notatki. Pierwsze to odnowa przed każdym okresem pracy; bez niej prawdopodobieństwa w kolejnych okresach pracy byłyby warunkowe, jak we wzorze (10.5), i dla wentylatora zużywającego się rosłyby z okresu na okres. Drugie to niezależność okresów pracy: jeśli jedna przyczyna, np. wadliwa partia wentylatorów, dotyka wszystkich trzech okresów pracy naraz, mnożenie prawdopodobieństw zaniża ryzyko roczne.",
+          "Ten rachunek opiera się na dwóch założeniach, które trzeba wpisać do notatki. Pierwsze to odnowa przed każdym okresem pracy; bez niej prawdopodobieństwa w kolejnych okresach pracy byłyby warunkowe, jak we wzorze (7.17), i dla wentylatora zużywającego się rosłyby z okresu na okres. Drugie to niezależność okresów pracy: jeśli jedna przyczyna, np. wadliwa partia wentylatorów, dotyka wszystkich trzech okresów pracy naraz, mnożenie prawdopodobieństw zaniża ryzyko roczne.",
           risk_check("i10_chk_rok",
             "Kierownik pisze w raporcie: „roczne ryzyko awarii chłodzenia wynosi 64%, więc ochrona termiczna jest nieakceptowalna”. Co jest błędne?",
             c("Liczba 0.64 pomija warunek I: chłodzenie jest potrzebne tylko w okresach pracy z przegrzaniem" = "missing_i", "Liczba jest poprawna, ale wniosek zbyt ostry" = "tone", "Należało policzyć R_sys³ zamiast 1 - R_sys³" = "complement"),
             correct = "missing_i",
-            explanation = "1 - R_sys³ dotyczy pracy przez wszystkie trzy okresy pracy bez warunku przegrzania. Ryzyko utraty ochrony w roku wynosi ze wzoru (10.9) około 0.005.",
+            explanation = "1 - R_sys³ dotyczy pracy przez wszystkie trzy okresy pracy bez warunku przegrzania. Ryzyko utraty ochrony w roku wynosi ze wzoru (4.6) około 0.005.",
             hints = c(tone = "Sprawdź, jakie zdarzenie opisuje 1 - R_sys³ — czy jest w nim I?", complement = "R_sys³ to szansa przetrwania wszystkich trzech okresów pracy; nie o to chodzi w pytaniu o ryzyko.")
           )
         ),
@@ -468,9 +457,9 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         id = "opcje", title = "Cztery interwencje",
         body = list(
           c(
-            "Każda interwencja zmienia dokładnie jeden liść lub jeden element układu, więc jej efekt policzymy tym samym wzorem (10.8), podstawiając zmieniony składnik. Dwie pierwsze działają przez założoną skuteczność e — bazowo 0.5. Dwie pozostałe zmieniają strukturę układu: niezależne zasilanie zamienia element szeregowy P na dwa równoległe, a dodatkowy wentylator dokłada trzeci element do gałęzi równoległej."
+            "Każda interwencja zmienia dokładnie jeden liść lub jeden element układu, więc jej efekt policzymy tym samym wzorem (9.4), podstawiając zmieniony składnik. Dwie pierwsze działają przez założoną skuteczność e — bazowo 0.5. Dwie pozostałe zmieniają strukturę układu: niezależne zasilanie zamienia element szeregowy P na dwa równoległe, a dodatkowy wentylator dokłada trzeci element do gałęzi równoległej."
           ),
-          risk_formula("P(D\\mid I)'=(1-e)P(D\\mid I),\\quad P(I)'=(1-e)P(I),\\quad R_P'=1-(1-R_P)^{2},\\quad R_{AB}'=1-(1-R_A)^{3}", num = "10.10",
+          risk_formula("P(D\\mid I)'=(1-e)P(D\\mid I),\\quad P(I)'=(1-e)P(I),\\quad R_P'=1-(1-R_P)^{2},\\quad R_{AB}'=1-(1-R_A)^{3}", num = "10.2",
             legend = c("e" = "założona skuteczność działania (bazowo 0.5)", "R_P'" = "niezawodność zdublowanego, niezależnego zasilania", "R_{AB}'" = "niezawodność gałęzi z trzema wentylatorami", "'" = "wielkość po interwencji")),
           risk_definition("10.2", "Ryzyko rezydualne", c(
             "Ryzyko rezydualne to ryzyko, które pozostaje po wdrożeniu działań. W tym wykładzie mierzymy je jako ryzyko po działaniu: prawdopodobieństwo zdarzenia TOP policzone dla systemu po wdrożeniu interwencji, przy tych samych definicjach, jednostce i horyzoncie co ryzyko bazowe. Dopiero ono jest porównywane z kryterium akceptowalności; sama redukcja względem stanu bazowego nie wystarcza."
@@ -479,7 +468,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             problem = "Dla modelu wykładniczego i okresu pracy 1000 h oblicz P(TOP) po każdej interwencji (bazowo 0.00162) oraz redukcję ryzyka na jednostkę kosztu. Koszty umowne: czujnik 2, ograniczenie źródła ciepła 1, zasilanie 4, wentylator 3.",
             steps = c(
               "Lepszy czujnik: P(D | I) = 0.025; nawias = 1 - 0.975 · 0.711 ≈ 0.307; P(TOP) ≈ 0.00154. Redukcja ≈ 0.00009, czyli około 5%.",
-              "Ograniczenie źródła ciepła: P(I) = 0.0025; P(TOP) = 0.0025 · 0.325 ≈ 0.00081. Redukcja o połowę, bo P(I) mnoży cały wzór (10.8).",
+              "Ograniczenie źródła ciepła: P(I) = 0.0025; P(TOP) = 0.0025 · 0.325 ≈ 0.00081. Redukcja o połowę, bo P(I) mnoży cały wzór (9.4).",
               "Niezależne zasilanie: R_P = 1 - 0.02² = 0.9996; R_sys ≈ 0.9996 · 0.95 · 0.763 ≈ 0.725; P(TOP) ≈ 0.00156. Redukcja około 4%.",
               "Dodatkowy wentylator: gałąź = 1 - 0.487³ ≈ 0.885; R_sys ≈ 0.98 · 0.95 · 0.885 ≈ 0.824; P(TOP) ≈ 0.00109. Redukcja około 33%.",
               "Redukcja na jednostkę kosztu: ograniczenie źródła ciepła ≈ 0.00081, wentylator ≈ 0.00018, czujnik ≈ 0.00004, zasilanie ≈ 0.00002."
@@ -499,14 +488,14 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           i10p_get("i10p_13b_ui"),
           c(
             "Wykres porządkuje interwencje od najlepszej: ograniczenie źródła ciepła (0.00081) i dodatkowy wentylator (0.00109) wyraźnie odstają, a lepszy czujnik (0.00154) i niezależne zasilanie (0.00156) mają słupki bliskie sobie i bliskie stanowi bazowemu 0.00162. Przy budżecie 2 w zasięgu są tylko czujnik i ograniczenie źródła ciepła; przy budżecie 4 wszystkie opcje zmieniają kolor, ale ranking pozostaje ten sam.",
-            "Wynik ma mocne uzasadnienie strukturalne, a słabe empiryczne. Strukturalne, bo P(I) jest czynnikiem całego wzoru (10.8). Empiryczne — słabe, bo skuteczność 50% jest tylko przyjętą hipotezą. Właśnie dlatego kolejna sekcja sprawdza, czy ranking przetrwa, gdy tę skuteczność osłabimy."
+            "Wynik ma mocne uzasadnienie strukturalne, a słabe empiryczne. Strukturalne, bo P(I) jest czynnikiem całego wzoru (9.4). Empiryczne — słabe, bo skuteczność 50% jest tylko przyjętą hipotezą. Właśnie dlatego kolejna sekcja sprawdza, czy ranking przetrwa, gdy tę skuteczność osłabimy."
           ),
           risk_check("i10_chk_czujnik",
             "Dlaczego czujnik, który zmniejsza przeoczenia o połowę, obniża P(TOP) tylko o około 5%?",
             c("Bo przeoczenia (0.05) to mały składnik sumy D ∪ S przy P(S | I) ≈ 0.29" = "small", "Bo czujnik działa tylko w połowie okresu pracy" = "half", "Bo FPR nadal wynosi 0.05" = "fpr"),
             correct = "small",
-            explanation = "Nawias we wzorze (10.8) spada z 0.325 do 0.307, bo większość ryzyka niesie S. Połowienie małego składnika daje mały efekt.",
-            hints = c(half = "Model nie ogranicza działania czujnika do części okresu pracy.", fpr = "FPR nie wchodzi do wzoru (10.8) — patrz karta 1.")
+            explanation = "Nawias we wzorze (9.4) spada z 0.325 do 0.307, bo większość ryzyka niesie S. Połowienie małego składnika daje mały efekt.",
+            hints = c(half = "Model nie ogranicza działania czujnika do części okresu pracy.", fpr = "FPR nie wchodzi do wzoru (9.4) — patrz karta 1.")
           )
         ),
         decision = "Budżet ogranicza zbiór opcji; pozostałe ryzyko porównaj z jawnym kryterium. Koszty są umownymi jednostkami, nie cenami rynkowymi."
@@ -516,7 +505,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         text = "Mnożnik m=1±u skaluje P(I), prawdopodobieństwo przeoczenia oraz skumulowane hazardy elementów; prawdopodobieństwa ograniczamy do 1. Skuteczność czujnika i ograniczenia źródła ciepła wynosi 0.5(2-m): w ostrożnym scenariuszu jest niższa. Te same założenia stosujemy do wszystkich opcji przed ich porównaniem. Redundancja zakłada niezależność dodanej gałęzi także w scenariuszach.",
         body = list(
           "Skalowanie skumulowanego hazardu ma prostą postać. Dla każdego elementu R(t) = e^(-H(t)), gdzie H(t) to skumulowany hazard z wykładu 07. Zwiększenie H o czynnik m daje e^(-mH(t)) = R(t)^m. Dlatego scenariusz ostrożny nie „odejmuje” stałej od niezawodności, tylko podnosi ją do potęgi większej od 1 — tak samo dla każdego elementu i w każdej opcji.",
-          risk_formula("m\\in\\{1-u,\\;1,\\;1+u\\},\\quad P(I)_m=\\min(1,\\,m\\,P(I)),\\quad P(D\\mid I)_m=\\min(1,\\,m\\,P(D\\mid I)),\\quad R_m(t)=R(t)^{m},\\quad e_m=0.5\\,(2-m)", num = "10.11",
+          risk_formula("m\\in\\{1-u,\\;1,\\;1+u\\},\\quad P(I)_m=\\min(1,\\,m\\,P(I)),\\quad P(D\\mid I)_m=\\min(1,\\,m\\,P(D\\mid I)),\\quad R_m(t)=R(t)^{m},\\quad e_m=0.5\\,(2-m)", num = "10.3",
             legend = c("u" = "zakres niepewności ustawiany suwakiem", "m" = "mnożnik scenariusza: optymistyczny, bazowy, ostrożny", "P(D\\mid I)" = "prawdopodobieństwo przeoczenia, 1 - czułość", "e_m" = "skuteczność czujnika i ograniczenia źródła ciepła w scenariuszu")),
           lc_anchor("odpornosc-rekomendacji"),
           "Powtarzanie rachunku przy zmienionych założeniach to analiza wrażliwości. Rekomendację nazwiemy odporną w badanym zakresie, jeśli to samo działanie jest najlepsze wśród dopuszczalnych opcji i spełnia kryterium w każdym rozpatrzonym scenariuszu. Odporność dotyczy zawsze konkretnego zestawu scenariuszy; nie jest gwarancją wobec założeń, których nie zmieniano.",
@@ -609,7 +598,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
               "Założenia i granice. Brak napraw w okresie pracy; elementy nowe na początku okresu pracy; D i S niezależne przy I (detektor ma osobne zasilanie); skuteczność działania 50% jest hipotezą bez danych z pilotażu. Przy bardzo dużej niepewności (u = 0.5) i modelu Weibulla ranking może się odwrócić na korzyść dodatkowego wentylatora. Model nie obejmuje skutków utraty ochrony ani przegrzań w trakcie okresu pracy.",
               "Właściciel i kontrola. Właściciel: kierownik utrzymania. Kontrola: pomiar częstości przegrzań po pierwszych okresach pracy po wdrożeniu; jeżeli spadek jest mniejszy niż 25%, notatka wraca do przeglądu z wariantem dodatkowego wentylatora. Przegląd także po każdej zmianie instalacji."
             ),
-            answer = "Notatka zawiera wszystkie pięć elementów, a każda liczba w niej pochodzi z jednego z wzorów (10.8)–(10.11). Czytelnik może się nie zgodzić z założeniami, ale wie dokładnie, z którymi — i to jest cel notatki."
+            answer = "Notatka zawiera wszystkie pięć elementów, a każda liczba w niej pochodzi z jednego ze wzorów (9.4), (4.6), (10.2) i (10.3). Czytelnik może się nie zgodzić z założeniami, ale wie dokładnie, z którymi — i to jest cel notatki."
           ),
           # PROTOTYP P17: notatka na jednej stronie z odsyłaczami
           i10p_get("i10p_17_ui"),
@@ -626,8 +615,8 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
       list(
         id = "podsumowanie", title = "Podsumowanie",
         text = c(
-          "Studium Bananpolu przeszło całą drogę od danych do decyzji. Zaczęło się od definicji zdarzeń (10.1), które ustaliły jednostkę — jeden okres pracy — i rozdzieliły prawdopodobieństwa bezwarunkowe od warunkowych. Trzy karty obliczeniowe dostarczyły liczb cząstkowych: Bayes (10.2) wyjaśnił, dlaczego do drzewa trafia 1 - czułość, a nie wiarygodność alarmu; granica przy zerze zdarzeń (10.3) pokazała, jak wnioskować o nieznanym p; funkcje czasu życia (10.4) i warunkowe przetrwanie (10.5) ujawniły, że sama średnia i sam podział czasu nie wystarczą bez polityki odnowy.",
-          "Redukcja układu (10.6)–(10.7) sprowadziła wszystkie elementy do wspólnego czasu pracy, a końcowe drzewo (10.8) połączyło je w P(TOP) ≈ 0.0016 na okres pracy. Horyzont roczny (10.9) wymagał jawnej odnowy i niezależności okresów pracy i dał około 0.005 rocznie — a nie 0.64, które powstaje po zgubieniu warunku I. Interwencje (10.10) i scenariusze (10.11) pokazały, że najtańsze działanie może być najskuteczniejsze, jeśli zmienia czynnik mnożący cały wzór, i że odporność rekomendacji trzeba sprawdzać wobec konkretnych, nazwanych założeń.",
+          "Studium Bananpolu przeszło całą drogę od danych do decyzji. Zaczęło się od definicji zdarzeń, które ustaliły jednostkę — jeden okres pracy — i rozdzieliły prawdopodobieństwa bezwarunkowe od warunkowych. Trzy karty obliczeniowe dostarczyły liczb cząstkowych: Bayes (3.4) wyjaśnił, dlaczego do drzewa trafia 1 - czułość, a nie wiarygodność alarmu; granica przy zerze zdarzeń (4.8) pokazała, jak wnioskować o nieznanym p; funkcje czasu życia (7.8) i (7.12) oraz warunkowe przetrwanie (7.17) ujawniły, że sama średnia i sam podział czasu nie wystarczą bez polityki odnowy.",
+          "Redukcja układu (8.4) sprowadziła wszystkie elementy do wspólnego czasu pracy, a końcowe drzewo (9.4) połączyło je w P(TOP) ≈ 0.0016 na okres pracy. Horyzont roczny (4.6) wymagał jawnej odnowy i niezależności okresów pracy i dał około 0.005 rocznie — a nie 0.64, które powstaje po zgubieniu warunku I. Interwencje (10.2) i scenariusze (10.3) pokazały, że najtańsze działanie może być najskuteczniejsze, jeśli zmienia czynnik mnożący cały wzór, i że odporność rekomendacji trzeba sprawdzać wobec konkretnych, nazwanych założeń.",
           "Wspólna lekcja całego kursu jest prosta: liczba jest tak wiarygodna jak zdanie, które ją opisuje. Każde przejście w tym wykładzie — od alarmu do przeoczenia, od R(1000) do R(t), od okresu pracy do roku, od rankingu do kryterium — wymagało nazwania warunku. Notatka decyzyjna jest miejscem, w którym te warunki zostają zapisane dla kogoś, kto nie widział rachunku."
         ),
         # PROTOTYPY P18A i P18B: domknięcie kursu

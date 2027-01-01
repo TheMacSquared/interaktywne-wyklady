@@ -216,10 +216,16 @@
     });
     // Adres z kotwicą rozdziału albo sekcji otwiera właściwy rozdział.
     var hash = decodeURIComponent((window.location.hash || "").slice(1));
-    var el = hash && document.getElementById(hash);
+    // Kotwica szuflady pojęć (#wzor-3.4, #def-5.1) działa tak samo.
+    var mark = hash && !document.getElementById(hash) &&
+      document.querySelector('[data-lc-anchor="' + hash.replace(/["\\]/g, "") + '"]');
+    var el = hash && (document.getElementById(hash) || mark);
     var section = el && el.closest("section[data-lc-static-chapter]");
     showStaticChapter(section ? section.id : "", false);
-    if (el && section && el !== section) el.scrollIntoView();
+    if (mark && section) {
+      // Ryciny przerysowują się po zmianie rozdziału i zmieniają wysokość treści.
+      setTimeout(function () { mark.scrollIntoView({ block: "center" }); mark.classList.add("lc-anchor-flash"); }, 400);
+    } else if (el && section && el !== section) el.scrollIntoView();
   }
 
   // Zmiana wariantu treści (lc_variants) może zmienić zestaw sekcji rozdziału.

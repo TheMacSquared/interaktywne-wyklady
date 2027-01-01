@@ -36,7 +36,7 @@ i10p_13b_ui <- i10pd_tree_ui("P13B", "Interwencje a zdarzenia bazowe drzewa bł�
     list(list(label = "Bez działania")),
     lapply(i10p_cfg$interventions, function(x) list(label = x$label, intervention = x$id, cost = x$cost))),
   "Działanie",
-  "Każda interwencja zmienia jeden liść. Ograniczenie źródła ciepła zmienia P(I), czyli czynnik, który mnoży cały wzór (10.8).")
+  "Każda interwencja zmienia jeden liść. Ograniczenie źródła ciepła zmienia P(I), czyli czynnik, który mnoży cały wzór (9.4).")
 
 # ============================================================================
 # P13A — CZTERY INTERWENCJE NA JEDNEJ OSI
