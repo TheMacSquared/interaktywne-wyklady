@@ -7,7 +7,7 @@
 # pokazuje szablon raportu (stop_proto_rl.R).
 # Statyczne: HTML/CSS i SVG składa R, bez JS i bez serwera (działa offline).
 # Wymaga: stop_proto_common.R (z6p_panel, z6p_css, z6p_svg, z6p_axis, z6p_norm_path,
-# z6p_mu, z6p_sd, z6p_c). Liczby z wykładu (przykład 6.7, wzory 6.4–6.7).
+# z6p_mu, z6p_sd, z6p_c). Liczby z wykładu (przykład 6.7, wzory 6.4–6.6).
 
 # ============================================================================
 # P16A — DOMKNIĘCIE „RAPORT, WERSJA POPRAWIONA”

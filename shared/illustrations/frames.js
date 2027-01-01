@@ -224,7 +224,7 @@ function storyFrame(style,id,source){
       case 'plant-alert':case 'plant-outage':case 'plant-offers':{
         const stopped=topic==='plant-outage';
         out+=rep(2,j=>fan(x-147+j*294,66,!(stopped&&j)));
-        if(stopped)out+=card(x-58,44,116,['02:40'])+rep(2,j=>r(x-233+j*294,123,172,54,k)+text(x-147+j*294,145,j?'E₂ stoi':'E₁ pracuje',18)+text(x-147+j*294,168,'R = 0.9',16,y));
+        if(stopped)out+=card(x-58,44,116,['02:40'])+rep(2,j=>r(x-233+j*294,123,172,54,k)+text(x-147+j*294,145,j?'nr 2 stoi':'nr 1 pracuje',18)+text(x-147+j*294,168,'R = 0.9',16,y));
         else if(topic==='plant-alert')place(x,101,1.38,beacon());
         else out+=rep(2,j=>card(x-185+j*294,125,76,[j?'B':'A']))+hero(E?105:G?758:763,167,1,true);
         break;

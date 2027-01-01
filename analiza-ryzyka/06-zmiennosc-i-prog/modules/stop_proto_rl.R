@@ -13,7 +13,7 @@
 #   z6p_16a_ui     — domknięcie P16A (rozdz. 7): wersja poprawiona, z przełącznikiem na
 #                    wersję z wprowadzenia; tu dochodzą wiersze „zakres i kryteria” oraz „monitorowanie i przegląd”.
 # Wygląd: klasy z6p16a-* (stop_proto_rg.R). Liczby z wykładu: przykłady 6.1, 6.7, 6.9,
-# 6.10, wzory (6.4), (6.5), (6.7). Statyczne, bez JS.
+# 6.10, wzory (6.4), (6.5), (4.6). Statyczne, bez JS.
 
 z6p21_rows <- list(
   list(key = "pytanie", lbl = "Zakres i kryteria", ch = 7,

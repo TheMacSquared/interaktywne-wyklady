@@ -584,7 +584,7 @@ alarm_block <- list(
               "W hali o częstości awarii 0.01 porównujemy detektor 1 (czułość 0.95, FPR 0.05) z detektorem 2 (czułość 0.80, FPR 0.01). Który ma wyższą wiarygodność alarmu P(awaria | alarm)?",
               c("Detektor 1, bo ma wyższą czułość" = "a", "Detektor 2" = "b", "Oba jednakową, bo działają w tej samej hali" = "same"),
               correct = "b",
-              explanation = "Na 10 000 zmian: A daje 95 prawdziwych i 495 fałszywych alarmów (PPV ≈ 0.161), B daje 80 prawdziwych i 99 fałszywych (PPV = 80/179 ≈ 0.447). Ceną jest 20 przeoczonych awarii na 100 zamiast 5 — wybór detektora to kompromis, nie ranking.",
+              explanation = "Na 10 000 zmian: detektor 1 daje 95 prawdziwych i 495 fałszywych alarmów (PPV ≈ 0.161), detektor 2 daje 80 prawdziwych i 99 fałszywych (PPV = 80/179 ≈ 0.447). Ceną jest 20 przeoczonych awarii na 100 zamiast 5 — wybór detektora to kompromis, nie ranking.",
               hints = c(
                 a = "Policz fałszywe alarmy obu detektorów wśród 9900 zmian bez awarii.",
                 same = "Ta sama hala oznacza tę samą częstość bazową, ale detektory mają różne FPR."

@@ -65,25 +65,25 @@ a3_stop_sources_css <- tags$style(HTML("
       '<rect class="a3-zr-obj" x="50" y="34" width="140" height="12" rx="3"/>',
       '<rect class="a3-zr-obj" x="56" y="46" width="30" height="24" rx="4"/>',
       '<rect class="a3-zr-obj" x="154" y="46" width="30" height="24" rx="4"/>',
-      '<text x="71" y="88" text-anchor="middle">A</text>',
-      '<text x="169" y="88" text-anchor="middle">B</text>',
+      '<text x="71" y="88" text-anchor="middle">1</text>',
+      '<text x="169" y="88" text-anchor="middle">2</text>',
       '<path class="a3-zr-cause" d="M96 112 q4 -6 8 0 t8 0"/>',
       '<path class="a3-zr-cause" d="M128 112 q4 -6 8 0 t8 0"/>',
       '<path class="a3-zr-cause" d="M60 22 q5 -7 10 0 t10 0"/>',
       '<path class="a3-zr-cause" d="M160 22 q5 -7 10 0 t10 0"/>'
     ),
-    # Czujnik A i „czujnik” B, który tylko przekazuje sygnał z tego samego przewodu.
+    # Czujnik 1 i „czujnik” 2, który tylko przekazuje sygnał z tego samego przewodu.
     wire = paste0(
       '<line class="a3-zr-ground" x1="10" y1="118" x2="230" y2="118"/>',
       '<rect class="a3-zr-obj" x="24" y="48" width="40" height="32" rx="5"/>',
-      '<text x="44" y="100" text-anchor="middle">A</text>',
+      '<text x="44" y="100" text-anchor="middle">1</text>',
       '<path class="a3-zr-cause" d="M30 40 l6 -10 l6 8 l6 -12"/>',
       '<path class="a3-zr-line" d="M64 64 H120"/>',
       '<circle class="a3-zr-obj" cx="124" cy="64" r="4"/>',
       '<path class="a3-zr-line" d="M128 64 H176"/>',
       '<path class="a3-zr-line" d="M124 68 V104 H150"/>',
       '<rect class="a3-zr-obj" x="176" y="48" width="40" height="32" rx="5" stroke-dasharray="5 4"/>',
-      '<text x="196" y="100" text-anchor="middle">B</text>',
+      '<text x="196" y="100" text-anchor="middle">2</text>',
       '<path class="a3-zr-cause" d="M140 58 l8 6 l-8 6"/>',
       '<rect class="a3-zr-obj" x="150" y="96" width="22" height="16" rx="3"/>'
     )
@@ -128,11 +128,11 @@ a3_stop_sources_ui <- local({
         0),
       card("Dwa czujniki na jednym wsporniku", "częściowa zależność", FALSE, "bracket",
         "Dwa czujniki 1 i 2 na wspólnym wsporniku; drgania wspornika dochodzą do obu.",
-        "Wspólne drgania wspornika czasem wywołują alarm w obu naraz; w modelu w połowie zmian B powtarza wynik A (kopiowanie 0.5).",
+        "Wspólne drgania wspornika czasem wywołują alarm w obu naraz; w modelu w połowie zmian czujnik 2 powtarza wynik czujnika 1 (kopiowanie 0.5).",
         0.5),
       card("Czujnik i jego kopia", "pełna zależność", FALSE, "wire",
-        "Czujnik A i element B na tym samym przewodzie; B przekazuje dalej sygnał z A.",
-        "Drugi tylko powtarza sygnał pierwszego: każda pomyłka A jest też pomyłką B.",
+        "Czujnik 1 i element 2 na tym samym przewodzie; element 2 przekazuje dalej sygnał z czujnika 1.",
+        "Drugi tylko powtarza sygnał pierwszego: każda pomyłka czujnika 1 jest też pomyłką elementu 2.",
         1)
     ),
     lc_caption(sprintf(paste0(

@@ -66,11 +66,11 @@ function riskOpening(number,title) {
     '<path fill="#efa945" d="M0 0H900V21H0Z"/>'+repeat(18,50,()=>'<path d="M0 20L25 1L50 20"/>')+
     '<path stroke-width="5" d="M438 0V45H462V0M450 45v10q19 15 0 21q-10 0-12-9"/><path d="M382 106L450 74L518 106"/><ellipse fill="#719598" stroke="none" cx="450" cy="173" rx="97" ry="5"/><path fill="#bf8150" d="M365 104H535V154H365Z"/><path stroke="#ffe49f" stroke-width="8" d="M382 107v44M518 107v44"/>');
   if (number==='R07' && title.includes('dwie oferty')) return framed('offers','Dział zakupów porównuje modele wentylatorów A i B',room+fan(340,'A')+fan(560,'B')+inspector+colleague);
-  if (number==='R08' && title.includes('dwa wentylatory, jeden staje')) return framed('outage','Komora dojrzewalni o 02:40. E₁ pracuje, E₂ stoi. Oba mają R = 0.9.',
+  if (number==='R08' && title.includes('dwa wentylatory, jeden staje')) return framed('outage','Komora dojrzewalni o 02:40. Wentylator 1 pracuje, wentylator 2 stoi. Oba mają R = 0.9.',
     '<path fill="#243d50" d="M0 0H900V180H0Z"/>'+repeat(10,95,()=>'<path stroke="#39586c" d="M35 0V180"/>')+pallets+
     '<text fill="#ffda84" stroke="none" font-size="29" x="450" y="92" text-anchor="middle">02:40</text>'+
     repeat(2,380,i=>'<g transform="translate(52 -7) scale(.8)">'+fan(260,'')+'</g>'+
       '<path stroke="'+(i?'#fb9074':'#83d9bb')+'" stroke-width="5" d="'+(i?'M245 42l30 30m0-30l-30 30':'M235 48q13-20 36-12M284 69q-12 21-35 12')+'"/>'+
-      '<text fill="#fff6d8" stroke="none" text-anchor="middle" font-size="21" x="260" y="144">'+(i?'E₂ stoi':'E₁ pracuje')+'<tspan x="260" dy="25">R = 0.9</tspan></text>'));
+      '<text fill="#fff6d8" stroke="none" text-anchor="middle" font-size="21" x="260" y="144">'+(i?'nr 2 stoi':'nr 1 pracuje')+'<tspan x="260" dy="25">R = 0.9</tspan></text>'));
   return '';
 }
