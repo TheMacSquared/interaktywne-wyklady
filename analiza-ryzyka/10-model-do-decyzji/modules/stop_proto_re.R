@@ -201,6 +201,14 @@ i10re_12_frames <- list(
 )
 
 i10p_12_ui <- tagList(
-  tags$style(HTML(".i10p-svg .i10re-dem { stroke: var(--upwr-ink); stroke-width: 2.5; }")),
+  # Kolory „Ogień i noc”; w trybie ciemnym te same znaczenia na granatowych kratkach.
+  tags$style(HTML("
+    [data-proto='P12'] .i10p-fill-idle { fill: #e3eaef; stroke: #cfdbe3; }
+    [data-proto='P12'] .i10p-fill-warn { fill: #ffce88; }
+    [data-proto='P12'] .i10p-fill-bad { fill: #d7633c; }
+    [data-proto='P12'] .i10re-dem { stroke: #142842; stroke-width: 2.5; }
+    html[data-lc-theme='dark'] [data-proto='P12'] .i10p-fill-idle { fill: #2d4a6c; stroke: #2d4a6c; }
+    html[data-lc-theme='dark'] [data-proto='P12'] .i10re-dem { stroke: #ffffff; }
+  ")),
   i10p_frames_ui("P12", "scena", "Czy roczne ryzyko utraty ochrony wynosi 64%?", i10re_12_frames,
     function(i) i10re_12_svg(i), proto = FALSE))
