@@ -293,7 +293,14 @@
     if (!root) return;
     var cur = Number(root.getAttribute('data-lc-step')) || 1;
     var go = e.target.closest('[data-lc-go]'), nav = e.target.closest('[data-lc-nav]');
-    if (go) stepperSync(root, Number(go.getAttribute('data-lc-go')));
+    if (go) {
+      stepperSync(root, Number(go.getAttribute('data-lc-go')));
+      // Przycisk na obrazie znika razem z kadrem: fokus przechodzi na nawigację.
+      if (getComputedStyle(go).visibility === 'hidden') {
+        var to = root.querySelector('[data-lc-nav="next"]:not(:disabled)') || root.querySelector('[data-lc-nav="prev"]');
+        if (to) to.focus({ preventScroll: true });
+      }
+    }
     else if (nav) {
       var a = nav.getAttribute('data-lc-nav');
       stepperSync(root, a === 'next' ? cur + 1 : a === 'prev' ? cur - 1 : 1);

@@ -2,7 +2,10 @@
 .lc-los-intro{margin:0 0 1.2em}
 .lc-los-ui{font-weight:600;color:var(--upwr-ink)}
 /* Kadry mają te same proporcje i leżą jeden na drugim, więc panel ma stałą wysokość, a przyciski nie skaczą. */
-.lc-los .lc-stepper-head{display:none}
+/* Kolejne kroki klika się na obrazie, więc zamiast paska kroków jest „Krok 1 z 5” nad opisem. */
+.lc-los .lc-stepper-head,.lc-los .lc-step-track{display:none}
+.lc-los .lc-stepper-kicker{display:block}
+.lc-los .lc-stepper-text{min-height:4.4em}
 .lc-los .lc-step-body{max-width:none}
 .lc-los-stage{display:grid}
 .lc-los-frame{grid-area:1/1;min-width:0;visibility:hidden}
@@ -13,12 +16,19 @@
 .lc-stepper[data-lc-step="5"] [data-los-step="5"],
 .lc-stepper[data-lc-step="6"] [data-los-step="6"],
 .lc-stepper[data-lc-step="7"] [data-los-step="7"],
-.lc-stepper[data-lc-step="8"] [data-los-step="8"]{visibility:visible}
+.lc-stepper[data-lc-step="8"] [data-los-step="8"],
+.lc-stepper[data-lc-step="9"] [data-los-step="9"],
+.lc-stepper[data-lc-step="10"] [data-los-step="10"]{visibility:visible}
 .lc-los-shot{position:relative;border:1px solid var(--upwr-rule);border-radius:6px;background:#fff}
 .lc-los-shot img{display:block;width:100%;height:auto;aspect-ratio:7/4;object-fit:cover;border-radius:5px}
-.lc-los-mark{position:absolute;display:grid;place-items:center;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:var(--upwr-accent);color:#fff;font:700 14px/1 var(--upwr-mono);box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--upwr-accent) 35%,transparent)}
+.lc-los-hit{position:absolute;padding:0;border:0;border-radius:6px;background:none;cursor:pointer}
+.lc-los-hit:hover,.lc-los-shot:has(.lc-los-mark:hover) .lc-los-hit{box-shadow:0 0 0 2px var(--upwr-accent),0 0 0 4px #fff}
+.lc-los-mark{position:absolute;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;cursor:pointer;transform:translate(-50%,-50%);border-radius:50%;background:var(--upwr-accent);color:#fff;font:700 14px/1 var(--upwr-mono);box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--upwr-accent) 35%,transparent)}
+.lc-los-mark::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.lc-los-mark:hover,.lc-los-hit:hover+.lc-los-mark{box-shadow:0 0 0 2px #fff,0 0 0 6px var(--upwr-accent)}
+.lc-los-mark:focus-visible{outline:3px solid var(--upwr-ink);outline-offset:4px}
 .lc-los .lc-stepper-foot{align-items:flex-start;border-top:0}
 .lc-los-v{margin:.9em 0 0;font-size:.82em;color:var(--upwr-ink-subtle)}
 @media (max-width:640px){
-  .lc-los-mark{width:17px;height:17px;font-size:11px;box-shadow:0 0 0 1px #fff,0 0 0 2px color-mix(in srgb,var(--upwr-accent) 35%,transparent)}
+  .lc-los-mark{width:19px;height:19px;font-size:11px;box-shadow:0 0 0 1px #fff,0 0 0 2px color-mix(in srgb,var(--upwr-accent) 35%,transparent)}
 }
