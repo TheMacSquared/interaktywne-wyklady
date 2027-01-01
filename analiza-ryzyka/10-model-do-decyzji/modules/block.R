@@ -461,16 +461,16 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
   list(
     id = "notatka", title = "Notatka decyzyjna",
     lead = "Mniejsze prawdopodobieństwo nie musi spełniać przyjętego kryterium; rachunek oddajemy wraz z założeniami, skutkami i planem sprawdzenia działania.",
-    intro = "Wybierz działanie i demonstracyjny limit dla utraty ochrony w jednym okresie pracy. Notatka sprawdza budżet i najgorszy z rozpatrywanych scenariuszy. Limit służy wyłącznie ćwiczeniu, nie jest normą bezpieczeństwa. Uzgodnienie rzeczywistego kryterium wymaga także oceny skutków i narażenia.",
+    intro = "W rozdziale 1 zarząd zapytał, czy ryzyko w komorze chłodniczej jest akceptowalne. Do odpowiedzi brakuje już tylko limitu. Przyjmujemy tu limit ćwiczeniowy; prawdziwy trzeba uzgodnić po ocenie skutków utraty ochrony i narażenia.",
     sections = list(
       list(
-        id = "memo", title = "Rekomendacja i ryzyko po działaniu",
+        id = "memo", title = "Limit ryzyka i notatka",
         body = list(
-          c(
-            "Cały dotychczasowy rachunek istnieje po to, żeby ktoś mógł podjąć decyzję. Decydent nie przeczyta kart obliczeniowych; przeczyta jedną stronę. Ta strona musi jednak dać się obronić przed recenzentem, który zna wszystkie karty. Dlatego notatka ma stałą strukturę, w której każda liczba ma swoje miejsce i swoje źródło."
-          ),
+          "Ranking z poprzedniego rozdziału mówi, które działanie jest najlepsze. Nie mówi, czy jest wystarczająco dobre. Przesuń limit i sprawdź, kiedy najlepsze działanie przestaje go spełniać.",
+          i10p_get("i10p_16_ui"),
+          "Przy limicie 0.002 ograniczenie źródła ciepła jest wystarczająco dobre, bo nawet w scenariuszu ostrożnym daje 0.00144. Lepszy czujnik też mieści się w budżecie, ale z wynikiem 0.00230 przekracza limit. Gdy obniżymy limit do 0.001, nie spełni go żadne dostępne działanie, choć ograniczenie źródła ciepła nadal będzie najlepsze.",
           lc_anchor("notatka-decyzyjna"),
-          "Notatka decyzyjna zawiera pięć elementów:",
+          "Zarząd nie przeczyta wszystkich obliczeń, tylko jedną stronę. Musi ona jednak obronić się przed recenzentem, który obliczenia zna. Dlatego notatka decyzyjna zawiera pięć elementów:",
           lc_list(ordered = TRUE,
             "wynik bazowy z jednostką i częstością naturalną",
             "rekomendowane działanie z kosztem i ryzykiem po działaniu w każdym scenariuszu",
@@ -478,41 +478,9 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             "kluczowe założenia i granice modelu",
             "właściciela działania i termin kontroli jego skuteczności"
           ),
-          "Najważniejsze rozróżnienie dotyczy punktów (2) i (3). Ranking mówi, które działanie jest najlepsze wśród dostępnych. Kryterium mówi, czy najlepsze jest wystarczająco dobre. Te dwa sprawdzenia są niezależne: można mieć jasnego zwycięzcę rankingu, który nie spełnia kryterium, i wtedy notatka musi to powiedzieć wprost.",
-          # PROTOTYP P16: ranking to nie kryterium
-          i10p_get("i10p_16_ui"),
-          risk_try("zostaw domyślne działanie „Lepszy czujnik” i limit 0.002, przeczytaj notatkę, a potem wybierz „Ograniczenie źródła ciepła”. Na koniec obniż limit do 0.001 i sprawdź, co zmieni się w punkcie trzecim."),
-          figure_panel(label = "Notatka", title = "Wynik, działanie, kryterium i kontrola",
-            # Tekst notatki składa rycina i10m_memo (modules/wykresy.js) z ustawień wszystkich kart.
-            i10_reads_figure("i10m_memo", config = i10_config,
-              selectInput("i10_recommend", "Rozważane działanie", selectize = FALSE, setNames(bananpol$interventions$id, bananpol$interventions$label)),
-              lc_sf_slider("i10_target", "Demonstracyjny limit P(TOP) na okres pracy", .0001, .01, .002, .0001),
-              tags$ol(
-                tags$li(lc_sf_value("memo_1")), tags$li(lc_sf_value("memo_2")), tags$li(lc_sf_value("memo_3")),
-                tags$li("Właściciel proponowanej kontroli: kierownik utrzymania; weryfikacja detekcji, awarii i skuteczności działania po pierwszym okresie pracy oraz po każdej zmianie instalacji. Oddzielnie oceniamy skutki utraty ochrony i scenariusze pominięte w modelu.")
-              ),
-              lc_caption(lc_sf_value("memo_settings"), tone = "info")),
-            full_width = TRUE),
-          c(
-            "Przy ustawieniach bazowych (model wykładniczy, 1000 h, budżet 2, u = 0.2) lepszy czujnik jest w budżecie, ale w najgorszym scenariuszu daje 0.00230 i przekracza limit 0.002. Ograniczenie źródła ciepła daje w najgorszym scenariuszu 0.00144 i limit spełnia. Niezależne zasilanie notatka oznacza jako będące poza budżetem.",
-            "Po obniżeniu limitu do 0.001 ograniczenie źródła ciepła nadal jest najlepsze i bazowo spełnia limit (0.00081), ale w scenariuszu ostrożnym już nie (0.00144). Notatka pisze wtedy „nie jest spełniony” — i to jest poprawny wynik, a nie usterka. Zgodnie z decyzją poniżej wracamy do zakresu okresu pracy, budżetu lub projektu barier, zamiast łagodzić kryterium."
-          ),
-          risk_example("10.2", "Wzorcowa notatka decyzyjna",
-            problem = c(
-              "Napisz pełną notatkę decyzyjną dla zarządu Bananpolu przy ustawieniach bazowych: model wykładniczy wentylatorów, okres pracy 1000 h, budżet 2 jednostki, zakres niepewności u = 0.2, demonstracyjny limit P(TOP) = 0.002 na okres pracy.",
-              "Rozwiązanie jest wzorem formy: tak powinna wyglądać notatka oddawana po każdym studium przypadku."
-            ),
-            steps = c(
-              "Wynik. Prawdopodobieństwo utraty wymaganej ochrony termicznej w jednym okresie pracy 1000 h wynosi bazowo około 0.0016, czyli około 16 na 10 000 porównywalnych okresów pracy; przy trzech okresach pracy rocznie i odnowie przed każdym z nich — około 0.005 rocznie. Ryzyko tworzy głównie układ chłodzenia (P(S | I) ≈ 0.29) i częstość przegrzań (0.005); przeoczenia detektora (0.05) mają mały udział.",
-              "Rekomendacja. Rekomendujemy ograniczenie źródła ciepła (koszt 1 jednostka, w budżecie). Ryzyko po działaniu wynosi około 0.0004 w scenariuszu optymistycznym, 0.0008 w bazowym i 0.0014 w ostrożnym. Działanie jest najlepsze wśród opcji dopuszczalnych w budżecie we wszystkich trzech scenariuszach. Lepszy czujnik (koszt 2) daje bazowo tylko około 5% redukcji.",
-              "Kryterium. Demonstracyjny limit 0.002 na okres pracy jest spełniony we wszystkich rozpatrzonych scenariuszach; najgorszy wynik (0.0014) leży o około 30% poniżej limitu. Limit ma charakter ćwiczeniowy i nie zastępuje uzgodnionego kryterium akceptowalności.",
-              "Założenia i granice. Brak napraw w okresie pracy; elementy nowe na początku okresu pracy; D i S niezależne przy I (detektor ma osobne zasilanie); skuteczność działania 50% jest hipotezą bez danych z pilotażu. Przy bardzo dużej niepewności (u = 0.5) i modelu Weibulla ranking może się odwrócić na korzyść dodatkowego wentylatora. Model nie obejmuje skutków utraty ochrony ani przegrzań w trakcie okresu pracy.",
-              "Właściciel i kontrola. Właściciel: kierownik utrzymania. Kontrola: pomiar częstości przegrzań po pierwszych okresach pracy po wdrożeniu; jeżeli spadek jest mniejszy niż 25%, notatka wraca do przeglądu z wariantem dodatkowego wentylatora. Przegląd także po każdej zmianie instalacji."
-            ),
-            answer = "Notatka zawiera wszystkie pięć elementów, a każda liczba w niej pochodzi z jednego ze wzorów (9.4), (4.6), (10.2) i (10.3). Czytelnik może się nie zgodzić z założeniami, ale wie dokładnie, z którymi — i to jest cel notatki."
-          ),
-          # PROTOTYP P17: notatka na jednej stronie z odsyłaczami
-          i10p_get("i10p_17_ui"),
+          risk_try("przeczytaj notatkę dla ograniczenia źródła ciepła. Potem wybierz lepszy czujnik i sprawdź, które punkty się zmieniły. Na koniec wróć do ograniczenia źródła ciepła i obniż limit do 0.001."),
+          i10p_17_ui(i10_config),
+          "Notatka używa modelu, czasu pracy, budżetu i niepewności wybranych w poprzednich rozdziałach. Czytelnik może się nie zgodzić z założeniami, ale wie dokładnie, z którymi.",
           risk_check("i10_chk_memo",
             "Przy limicie 0.001 ograniczenie źródła ciepła daje bazowo 0.00081, a w scenariuszu ostrożnym 0.00144. Co wpisać w punkcie „kryterium”?",
             c("Kryterium spełnione, bo wynik bazowy jest poniżej limitu" = "base", "Kryterium niespełnione w scenariuszu ostrożnym; potrzebna inna opcja, zakres lub projekt" = "fail", "Podnieść limit do 0.0015, żeby rekomendacja przeszła" = "move"),
@@ -524,24 +492,18 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         decision = "Jeżeli żadna dopuszczalna opcja nie spełnia kryterium, wróć do zakresu okresu pracy, budżetu lub projektu barier. Nie zmieniaj kryterium tylko po to, by zatwierdzić wynik."
       ),
       list(
+        id = "obrona", title = "Ściąga i obrona rekomendacji",
+        text = "Zespół objaśnia każdy liść i każdą bramkę. Recenzent pyta o brakujący scenariusz, błąd człowieka, zależność i źródło skuteczności działania. Na koniec trzeba nazwać ryzyko pozostałe po interwencji oraz to, czego model nie obejmuje.",
+        body = list(lc_list("Definicje i warunki poprzedzają rachunek", "Model czasu życia zasila system dla tego samego t", "Nie utożsamiamy posterioru z przeoczeniem ani awaryjności z brakiem gotowości", "Porównujemy opcje w każdym scenariuszu i w budżecie", "Notatka zawiera kryterium, ryzyko po działaniu, właściciela i termin przeglądu"))
+      ),
+      list(
         id = "podsumowanie", title = "Podsumowanie",
         text = c(
           "Studium Bananpolu przeszło całą drogę od danych do decyzji. Zaczęło się od definicji zdarzeń, które ustaliły jednostkę — jeden okres pracy — i rozdzieliły prawdopodobieństwa bezwarunkowe od warunkowych. Dwie karty obliczeniowe dostarczyły liczb cząstkowych: Bayes (3.4) wyjaśnił, dlaczego do drzewa trafia 1 - czułość, a nie wiarygodność alarmu; funkcje czasu życia (7.8) i (7.12) oraz warunkowe przetrwanie (7.17) ujawniły, że sama średnia i sam podział czasu nie wystarczą bez polityki odnowy.",
           "Redukcja układu (8.4) sprowadziła wszystkie elementy do wspólnego czasu pracy, a końcowe drzewo (9.4) połączyło je w P(TOP) ≈ 0.0016 na okres pracy. Horyzont roczny (4.6) wymagał jawnej odnowy i niezależności okresów pracy i dał około 0.005 rocznie — a nie 0.64, które powstaje po zgubieniu warunku I. Interwencje (10.2) i scenariusze (10.3) pokazały, że najtańsze działanie może być najskuteczniejsze, jeśli zmienia czynnik mnożący cały wzór, i że odporność rekomendacji trzeba sprawdzać wobec konkretnych, nazwanych założeń.",
-          "Wspólna lekcja całego kursu jest prosta: liczba jest tak wiarygodna jak zdanie, które ją opisuje. Każde przejście w tym wykładzie — od alarmu do przeoczenia, od R(1000) do R(t), od okresu pracy do roku, od rankingu do kryterium — wymagało nazwania warunku. Notatka decyzyjna jest miejscem, w którym te warunki zostają zapisane dla kogoś, kto nie widział rachunku."
+          "Wspólny wniosek z całego kursu jest prosty: liczba jest tak wiarygodna jak zdanie, które ją opisuje. Alarm to nie przeoczenie, okres pracy to nie rok, a najlepsze działanie nie musi być wystarczająco dobre. Dlatego na koniec wracamy do czterech kartek z biurka zarządu i dopisujemy do nich brakujące zdania."
         ),
-        # PROTOTYPY P18A i P18B: domknięcie kursu
-        body = list(
-          i10p_variant("P18A — łańcuch dane → parametr → model → decyzja, ogniwo po ogniwie."),
-          i10p_get("i10p_18a_ui"),
-          i10p_variant("P18B — cztery liczby z biurka (scena P1) wracają ze zdaniami."),
-          i10p_get("i10p_18b_ui")
-        )
-      ),
-      list(
-        id = "obrona", title = "Ściąga i obrona rekomendacji",
-        text = "Zespół objaśnia każdy liść i każdą bramkę. Recenzent pyta o brakujący scenariusz, błąd człowieka, zależność i źródło skuteczności działania. Na koniec trzeba nazwać ryzyko pozostałe po interwencji oraz to, czego model nie obejmuje.",
-        body = list(lc_list("Definicje i warunki poprzedzają rachunek", "Model czasu życia zasila system dla tego samego t", "Nie utożsamiamy posterioru z przeoczeniem ani awaryjności z brakiem gotowości", "Porównujemy opcje w każdym scenariuszu i w budżecie", "Notatka zawiera kryterium, ryzyko po działaniu, właściciela i termin przeglądu"))
+        body = list(i10p_get("i10p_18b_ui"))
       )
     )
   ),
@@ -563,7 +525,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           i10p_get("i10p_6a_ui"),
           i10p_variant("P6B — granica jako funkcja n na osiach logarytmicznych."),
           i10p_get("i10p_6b_ui"),
-          risk_example("10.3", "Sto kontroli bez wady",
+          risk_example("10.2", "Sto kontroli bez wady",
             problem = "Kontrola odbiorcza 100 zaworów nie wykazała żadnej wady. Podaj górną granicę 95% dla p i porównaj ją z regułą trzech. Ile kontroli bez wady potrzeba, żeby granica spadła poniżej 0.003?",
             steps = c(
               "Ze wzoru (4.8): p_U = 1 - 0.05^(1/100) ≈ 0.0295. Reguła trzech daje 3/100 = 0.030 — różnica na trzecim miejscu po przecinku.",
@@ -579,7 +541,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
               lc_readouts(risk_sf_read("insp_mean", "E(X) przy zadanym p"), risk_sf_read("insp_any", "P(co najmniej jednej wady)"),
                           risk_sf_read("insp_upper", "Granica 95% dla p przy zerze awarii"))
             )), full_width = TRUE),
-          "Przy n = 100 i p = 0.02 panel pokazuje średnio 2 wady i prawdopodobieństwo co najmniej jednej wady około 0.867. Granica przy zerze zdarzeń wynosi 0.030 i nie reaguje na suwak p — bo odpowiada na inne pytanie: nie „co zobaczymy przy znanym p”, lecz „jakie p jest zgodne z tym, co zobaczyliśmy”. Po przesunięciu n do 1000 granica spada do około 0.003, co potwierdza Przykład 10.3."
+          "Przy n = 100 i p = 0.02 panel pokazuje średnio 2 wady i prawdopodobieństwo co najmniej jednej wady około 0.867. Granica przy zerze zdarzeń wynosi 0.030 i nie reaguje na suwak p — bo odpowiada na inne pytanie: nie „co zobaczymy przy znanym p”, lecz „jakie p jest zgodne z tym, co zobaczyliśmy”. Po przesunięciu n do 1000 granica spada do około 0.003, co potwierdza Przykład 10.2."
         ),
         pitfall = "Granica ufności opisuje procedurę wnioskowania przy ustalonym n. Nie jest stwierdzeniem, że po obejrzeniu próby stały parametr ma 95% szans leżeć w przedziale."
       )

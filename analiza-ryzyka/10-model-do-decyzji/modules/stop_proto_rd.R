@@ -55,13 +55,13 @@ i10p_15_ui <- i10p_panel("P15", "scena", "Odwrócenie rankingu dwóch najlepszyc
 # P16 — RANKING TO NIE KRYTERIUM
 # ============================================================================
 
-i10p_16_ui <- i10p_panel("P16", "piaskownica", "Ranking opcji a kryterium decyzji",
+i10p_16_ui <- i10p_panel("P16", "scena", "Najlepsze działanie a limit ryzyka",
   lc_sf_figure("i10_kryterium",
-    control = list(lc_sf_slider("i10p16_limit", "Demonstracyjny limit P(TOP) na okres pracy", 0.0005, 0.003, i10p_cfg$limit, 0.0001)),
-    toolbar = lc_readouts(i10p_read("best", "Najlepsza w budżecie"), i10p_read("worst", "Jej najgorszy scenariusz"),
-      i10p_read("verdict", "Kryterium", upwr_accent)),
+    control = list(lc_sf_slider("i10p16_limit", "Limit P(TOP) na okres pracy (ćwiczeniowy)", 0.0005, 0.003, i10p_cfg$limit, 0.0001)),
+    toolbar = lc_readouts(i10p_read("best", "Najlepsze w budżecie"), i10p_read("worst", "Scenariusz ostrożny"),
+      i10p_read("verdict", "Limit")),
     ratio = "2.4/1", max_height = "340px", legend = TRUE,
     config = i10p_cfg,
-    after = lc_caption(sprintf("Model wykładniczy, okres pracy %s %s, budżet %s, zakres u = %s. Z limitem porównujemy najgorszy z rozpatrzonych scenariuszy, czyli prawy koniec odcinka.",
-      i10p_cfg$time, i10p_cfg$unit, i10p_cfg$budget, i10p_cfg$u)))
-)
+    after = lc_caption(sprintf("Z limitem porównujemy scenariusz ostrożny, czyli prawy koniec odcinka. Kropka to scenariusz bazowy. Model wykładniczy, okres pracy %s %s, budżet %s, u = %s.",
+      i10p_cfg$time, i10p_cfg$unit, i10p_cfg$budget, i10p_cfg$u))),
+  proto = FALSE)

@@ -142,20 +142,20 @@
           if (r.ok && (!best || r.mid < best.mid)) best = r;
         });
         state.best = best; state.limit = limit;
-        layers.push({ type: "segs", width: 9, items: rs.map(function (r) {
-          return { from: [r.lo, r.y], to: [r.hi, r.y], color: !r.ok ? C.alpha(P.subtle, 0.35) : r.meets ? P.szalwia : P.accent }; }) });
+        layers.push({ type: "segs", width: 13, items: rs.map(function (r) {
+          return { from: [r.lo, r.y], to: [r.hi, r.y], color: !r.ok ? "#dbe3e9" : r.meets ? "#3f8ea0" : "#e0713f" }; }) });
         layers.push({ type: "points", data: rs.map(function (r) { return [r.mid, r.y]; }),
-          colors: rs.map(function (r) { return r.ok ? P.ink : P.subtle; }), size: 11 });
+          color: "#142842", size: 10 });
         rs.forEach(function (r) {
           layers.push({ type: "text", x: Math.max(r.hi, limit), y: r.y,
             text: !r.ok ? "poza budżetem" : (r.meets ? "spełnia: " : "nie spełnia: ") + U.fmtP(r.hi),
-            color: !r.ok ? P.subtle : r.meets ? P.szalwia : P.accent, align: "left", valign: "middle", mono: true, bold: r.ok });
+            color: r.ok ? P.ink : P.subtle, align: "left", valign: "middle", mono: true, bold: r.ok });
         });
         layers.push({ type: "vline", x: limit, color: P.ink, width: 1.8, dash: [6, 4] });
         layers.push({ type: "text", x: limit, y: "top", text: "limit " + U.fmtP(limit), color: P.ink, align: "left", mono: true });
         return { x: [0, cfg.top_axis], y: [0.4, rs.length + 0.9], yLabels: yLabels(rs), noYGrid: true, layers: layers,
-          legend: [{ text: "najgorszy scenariusz w limicie", color: P.szalwia }, { text: "najgorszy scenariusz ponad limitem", color: P.accent },
-                   { text: "scenariusz bazowy", color: P.ink, box: true }],
+          legend: [{ text: "spełnia limit", color: "#3f8ea0", box: true }, { text: "przekracza limit", color: "#e0713f", box: true },
+                   { text: "poza budżetem", color: "#dbe3e9", box: true }],
           xName: "P(TOP) na okres pracy po działaniu",
           aria: "Przedziały ryzyka po działaniu na tle limitu " + U.fmtP(limit) + "." };
       },
@@ -163,7 +163,7 @@
         var b = state.best;
         S.setValue(root, "best", b.label);
         S.setValue(root, "worst", U.fmtP(b.hi));
-        S.setValue(root, "verdict", b.meets ? "spełnione" : "niespełnione");
+        S.setValue(root, "verdict", b.meets ? "spełniony" : "przekroczony");
       }
     }
   });

@@ -15,7 +15,7 @@
 //   i10m_fta            — Integracja: drzewo błędów z bieżącymi P(I), P(D | I), P(S | I) i P(TOP)
 //   i10m_interventions  — Opcje: P(TOP) po każdym działaniu, budżet
 //   i10m_scenarios      — Niepewność: opcje w trzech scenariuszach
-//   i10m_memo           — Notatka: wynik, działanie, kryterium (sam tekst)
+//   i10m_memo           — Notatka: wynik, działanie, kryterium (kartka z pięcioma punktami)
 //
 // Funkcje liczące są w window.lcI10Charts (testy: tests/testthat/test-i10-wykresy.R).
 (function () {
@@ -101,7 +101,7 @@
   }
   // Panele układu, drzewa i scenariuszy powtarzają wcześniejsze kontrolki; wszystkie kopie mają tę samą wartość.
   var TWINS = [["i10_time", "i10_sys_time"], ["i10_life_model", "i10_sys_model", "i10_fta_model", "i10_scen_model"], ["i10_sens", "i10_fta_sens"],
-               ["i10_budget", "i10_scen_budget"]];
+               ["i10_budget", "i10_scen_budget"], ["i10_target", "i10p16_limit"]];
   function mirror(e) {
     var key = e.target && (e.target.id || e.target.name);
     TWINS.forEach(function (ids) {
@@ -338,24 +338,31 @@
     }
   };
 
+  // Punkty 4 i 5 notatki zależą od rodzaju działania.
+  var MEMO = {
+    detector: ["Skuteczność czujnika (EFF mniej przeoczeń) jest założona i wymaga pilotażu.", "sprawdza, ile przegrzań nowy czujnik wykrył."],
+    prevention: ["Skuteczność działania (EFF mniej przegrzań) jest założona i wymaga pilotażu.", "mierzy, jak często komora się przegrzewa. Jeśli spadek jest mniejszy niż 25%, notatka wraca do przeglądu."],
+    power: ["Zakładamy, że drugie zasilanie zawodzi niezależnie od pierwszego.", "sprawdza, czy oba zasilania nie mają wspólnej przyczyny awarii."],
+    fan: ["Zakładamy, że trzeci wentylator zawodzi niezależnie od pozostałych.", "sprawdza, czy wentylatory nie mają wspólnej przyczyny awarii."]
+  };
   figures.i10m_memo = {
     update: function (el, state) {
-      var s = settings(), options = state.config.options, budget = control("i10_budget"), u = control("i10_uncertainty");
-      var o = byId(options, el.querySelector("#i10_recommend").value), target = Number(el.querySelector("#i10_target").value);
-      var top = mission(s, "none").top, at = options.indexOf(o);
-      var worst = Math.max.apply(null, scenarios(s, ids(options), u).map(function (row) { return row[at]; }));
-      var affordable = o.cost_index <= budget, meets = worst <= target;
-      S.setValue(el, "memo_1", "Przy okresie pracy " + s.time + " h bazowe P utraty ochrony wynosi " + formatProbability(top) + "; to " +
-        R.naturalFrequency(top, 10000) + " porównywalnych okresów pracy.");
-      S.setValue(el, "memo_2", "Rozważamy: " + o.label + "; koszt " + o.cost_index + ", " + (affordable ? "w budżecie" : "poza budżetem") +
-        "; P(TOP) po działaniu bazowo " + formatProbability(mission(s, o.id).top) + ", w najgorszym rozpatrzonym scenariuszu " +
-        formatProbability(worst) + ".");
-      S.setValue(el, "memo_3", "Demonstracyjny limit " + formatProbability(target) +
-        (meets ? " jest spełniony w badanych scenariuszach" : " nie jest spełniony") + "; " +
-        (affordable && meets ? "wariant można przekazać do oceny skutków i wdrożenia" : "potrzebna jest inna opcja, projekt lub budżet") +
-        ". Założenia: brak napraw, niezależność detekcji od chłodzenia i skuteczność działań zgodna ze scenariuszem.");
-      S.setValue(el, "memo_settings", "Ustawienia z poprzednich rozdziałów: " + settingsLabel(s) + "; budżet " + budget +
-        "; zakres u " + u + ".");
+      var s = settings(), cfg = state.config, options = cfg.options, budget = control("i10_budget"), u = control("i10_uncertainty");
+      var o = byId(options, control("i10_recommend")), target = control("i10_target"), top = mission(s, "none").top;
+      var all = scenarios(s, ids(options), u), at = options.indexOf(o), r = all.map(function (row) { return row[at]; });
+      var affordable = o.cost_index <= budget, meets = r[2] <= target, best = winners(all[1], options, budget);
+      S.setValue(el, "memo_1", "Bez działania ochrona zawodzi w " + Math.round(1e4 * top) + " okresach pracy na 10 000 (P(TOP) = " + R.fmtP(top) +
+        "). Przy " + cfg.missions + " okresach w roku, każdym z nowymi elementami, daje to rocznie " + R.fmtP(atLeastOne(cfg.missions, top)) + ".");
+      S.setValue(el, "memo_2", o.label + ", koszt " + o.cost_index + (affordable ? ", mieści się w budżecie " : ", przekracza budżet ") + budget +
+        ". P(TOP) po działaniu: " + R.fmtP(r[1]) + ", a w scenariuszach od " + R.fmtP(r[0]) + " do " + R.fmtP(r[2]) + "." +
+        (best.split(" / ").indexOf(o.label) < 0 ? " Mniejsze ryzyko w tym budżecie daje: " + best + "." : ""));
+      S.setValue(el, "memo_3", "Limit " + R.fmtP(target) + (meets ? " jest spełniony" : " nie jest spełniony") + ": scenariusz ostrożny daje " + R.fmtP(r[2]) + ".");
+      S.setValue(el, "memo_4", "Elementy są nowe na początku okresu pracy i nie są w nim naprawiane, a detekcja i chłodzenie zawodzą niezależnie. " +
+        MEMO[o.id][0].replace("EFF", Math.round(100 * cfg.efficacy) + "%") + " Model nie obejmuje skutków utraty ochrony.");
+      S.setValue(el, "memo_5", "Kierownik utrzymania. Po pierwszych okresach pracy " + MEMO[o.id][1] + " Przegląd także po każdej zmianie instalacji.");
+      S.setValue(el, "memo_verdict", affordable && meets ? "Można rekomendować" : affordable ? "Limit przekroczony" : "Poza budżetem");
+      el.querySelector('[data-role="verdict"]').classList.toggle("is-ok", affordable && meets);
+      S.setValue(el, "memo_settings", "Ustawienia z poprzednich rozdziałów: " + settingsLabel(s) + "; budżet " + budget + "; u = " + u + ".");
     }
   };
 

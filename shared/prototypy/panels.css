@@ -71,7 +71,7 @@ html[data-st] .lc-focus-btn {display:none}
 }
 .st-model .st-folds:not(.st-card) details {padding:.18em .6em}
 .st-model .st-folds:not(.st-card) summary {min-height:1.75em}
-.st-model :is(.z6p16a-rows,.i10p17-rows).st-folds details>span {white-space:normal}
+.st-model :is(.z6p16a-rows).st-folds details>span {white-space:normal}
 .st-model .st-quartet {grid-template-columns:repeat(2,minmax(0,1fr));max-width: min(100%, 78vh);margin:auto}
 .st-quartet-toggle {
   display:grid;place-items:center;flex:none;margin-inline-start:auto;
