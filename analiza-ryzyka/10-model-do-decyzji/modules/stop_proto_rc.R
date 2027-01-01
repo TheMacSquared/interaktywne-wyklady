@@ -1,4 +1,4 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa rc: P5A i P5B (karta detekcji, przykład 10.1) ----
+# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa rc: P5A i P5B (karta detekcji) ----
 #
 #   i10p_5a_ui — Scena „10 000 okresów pracy, dwa pytania” (P5A, kadry policzone w R): ta sama
 #                tabela 2 × 2 czytana dwa razy. Operator czyta kolumnę alarmów

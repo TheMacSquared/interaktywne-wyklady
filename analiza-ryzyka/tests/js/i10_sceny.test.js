@@ -29,7 +29,7 @@ test("mission zgadza się z risk_mission_analysis() w R", () => {
   near(U.mission(cfg, { sens: 1 }).top, 0.001447131, 1e-8);
 });
 
-test("interwencje i scenariusze jak w przykładach 10.8 i 10.9", () => {
+test("interwencje i scenariusze jak w przykładach 10.7 i 10.8", () => {
   const top = (id, m, model) => U.mission(cfg, { intervention: id, stress: m, model: model }).top;
   near(top("detector", 1), 0.001536, 1e-6);
   near(top("prevention", 1), 0.000812, 1e-6);
