@@ -48,7 +48,9 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
     # Siedem głównych rycin wykładu (dawniej wykresy i odczyty z serwera): modules/wykresy.js.
     "i10m_inspection", "i10m_life", "i10m_system", "i10m_fta", "i10m_interventions",
     "i10m_scenarios", "i10m_memo"))
-  testthat::expect_true(all(c("i10_init","i10_sens","i10_fpr") %in% res$ids))
+  testthat::expect_true(all(c("i10p5_prev","i10_sens","i10_fpr") %in% res$ids))
+  # P(I) z piaskownicy P5B (od 0.05) nie może sterować rycinami dalszych rozdziałów.
+  testthat::expect_false("i10_init" %in% res$ids)
   testthat::expect_equal(anyDuplicated(res$ids), 0L)
 
   # Liczby sceny P1 i stan bazowy zgadzają się z tekstem wykładu.

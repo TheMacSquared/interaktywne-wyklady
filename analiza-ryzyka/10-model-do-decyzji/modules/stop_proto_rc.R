@@ -3,9 +3,8 @@
 #   i10p_5a_ui — Scena „10 000 okresów pracy, dwa pytania” (P5A, kadry policzone w R): ta sama
 #                tabela 2 × 2 czytana dwa razy. Operator czyta kolumnę alarmów
 #                (P(I | alarm)), analityk wiersz przegrzań (P(D | I) = liść drzewa).
-#   i10p_5b_ui — Piaskownica „Co zmienia FPR, a co czułość” (P5B): scena JS „detektor”
-#                (modules/proto_rc.js). Dwa paski 100%: P(D | I) do drzewa i P(I | alarm)
-#                dla operatora; suwaki FPR i czułości.
+#   i10p_5b_ui — Piaskownica (P5B): scena JS „detektor” (modules/proto_rc.js), operator
+#                z ekranem alarmów i drzewo błędów; suwaki FPR, czułości i P(I).
 # Wymaga: stop_proto_common.R (i10p_cfg, i10p_p, i10p_num, i10p_frames_ui, i10p_scene_ui,
 # i10p_slider), R/risk_math.R (risk_bayes).
 
@@ -154,13 +153,37 @@ i10p_5a_ui <- i10p_frames_ui("P5A", "pojęcie", "Detektor przegrzania komory: cz
 # P5B — PIASKOWNICA „CO ZMIENIA FPR, A CO CZUŁOŚĆ”
 # ============================================================================
 
-# Scena „detektor” w modules/proto_rc.js; parametry z i10p_cfg i populacji i10p5_n.
+# Scena „detektor” w modules/proto_rc.js. P(I) zaczyna od 0.05, czyli dziesięć razy wyżej
+# niż w Bananpolu: przy 0.005 prawie każdy alarm jest fałszywy i suwaki FPR i czułości
+# niewiele pokazują. Ma własne id, więc nie zmienia dalszych rozdziałów; czułość jest wspólna.
+i10p5_start <- 0.05
+i10p5_slider <- function(id, label, symbol, key, min, max, value, step) tags$div(class = "i10p5-ctl",
+  tags$label(`for` = id, label, " (", symbol, ")"),
+  tags$div(class = "i10p5-n", `data-i10p-out` = paste0("n_", key)),
+  tags$input(id = id, type = "range", min = min, max = max, value = value, step = step))
+
+i10p5_css <- tags$style(HTML("
+  .i10p5-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19em, 100%), 1fr)); gap: 1em; }
+  .i10p5-stage > * { min-width: 0; }
+  .i10p5-hit { fill: #d7633c; } .i10p5-idle { fill: #ffdfa8; stroke: #e0b25e; stroke-width: 1.2; }
+  .i10p5-leaf { fill: #fffdf3; stroke: #8a9aa6; stroke-width: 1.4; } .i10p5-leaf.is-on { stroke: #d7633c; stroke-width: 3.5; }
+  .i10p5-edge { fill: none; stroke: #8a9aa6; stroke-width: 2; } .i10p5-edge.is-on { stroke: #d7633c; stroke-width: 4; }
+  .i10p5-say { min-height: 3.2em; margin: .6em 0; }
+  .i10p5-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr)); gap: .8em 1.6em; margin-bottom: .9em; }
+  .i10p5-ctl { min-width: 0; } .i10p5-ctl label { font-weight: 600; margin: 0; }
+  .i10p5-n { color: var(--upwr-ink-subtle); font-size: .92em; } .i10p5-n b { font-size: 1.35em; color: var(--upwr-ink); }
+  .i10p5-ctl input[type='range'] { width: 100%; margin: .3em 0 0; cursor: pointer; }
+"))
+
 i10p_5b_ui <- i10p_scene_ui("P5B", "piaskownica", "Co wpływa na wiarygodność alarmu i ryzyko przeoczenia?", "detektor", proto = FALSE,
-  c(i10p_cfg, list(n = i10p5_n)),
-  tags$div(class = "i10p-nav detector-controls",
-    i10p_slider("i10_init", "Przegrzanie P(I)", 0.001, 0.03, i10p_cfg$init, 0.001),
-    i10p_slider("i10_fpr", "FPR: P(alarm | brak I)", 0, 0.2, i10p_cfg$fpr, 0.005),
-    i10p_slider("i10_sens", "Czułość: P(alarm | I)", 0.5, 1, i10p_cfg$sens, 0.01)),
-  i10p_out("stage"),
-  i10p_out("read"),
-  lc_caption("Do drzewa trafia tylko P(D | I). FPR zmienia zaufanie do alarmu i koszt zbędnych reakcji."))
+  c(i10p_cfg, list(start = i10p5_start, system_r = i10p_mission()$system_r,
+    operator = lapply(c(low = "tired", mid = "doubtful", high = "alert"),
+      function(m) as.character(rs_profile("#39798a", "#204855", mood = m))))),
+  i10p5_css,
+  tags$div(class = "i10p5-stage", i10p_out("operator"), i10p_out("tree")),
+  i10p_out("say", class = "i10p5-say", `aria-live` = "polite"),
+  tags$div(class = "i10p5-controls",
+    i10p5_slider("i10_fpr", "Fałszywe alarmy", "FPR", "fpr", 0, 0.2, i10p_cfg$fpr, 0.01),
+    i10p5_slider("i10_sens", "Wykryte przegrzania", "czułość", "sens", 0.5, 1, i10p_cfg$sens, 0.01),
+    i10p5_slider("i10p5_prev", "Częstość przegrzań", "P(I)", "init", i10p_cfg$init, 0.1, i10p5_start, 0.005)),
+  i10p_button("base", "Dane Bananpolu"))
