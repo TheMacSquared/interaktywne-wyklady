@@ -99,8 +99,9 @@
       if (!fig.contains(e.target)) fig.dispatchEvent(new CustomEvent("lc:sf-redraw"));
     });
   }
-  // Panele układu i drzewa powtarzają kontrolki kart 1 i 2; wszystkie kopie mają tę samą wartość.
-  var TWINS = [["i10_time", "i10_sys_time"], ["i10_life_model", "i10_sys_model", "i10_fta_model"], ["i10_sens", "i10_fta_sens"]];
+  // Panele układu, drzewa i scenariuszy powtarzają wcześniejsze kontrolki; wszystkie kopie mają tę samą wartość.
+  var TWINS = [["i10_time", "i10_sys_time"], ["i10_life_model", "i10_sys_model", "i10_fta_model", "i10_scen_model"], ["i10_sens", "i10_fta_sens"],
+               ["i10_budget", "i10_scen_budget"]];
   function mirror(e) {
     var key = e.target && (e.target.id || e.target.name);
     TWINS.forEach(function (ids) {
@@ -303,34 +304,38 @@
     }
   };
 
-  var SCENARIOS = ["Optymistyczny", "Bazowy", "Ostrożny"];
+  var SCENARIOS = ["optymistycznym", "bazowym", "ostrożnym"];
+  // Odcinek od wyniku optymistycznego do ostrożnego, kropka to wynik bazowy.
   figures.i10m_scenarios = {
     draw: function (v, P, k, state) {
-      var s = settings(), options = state.config.options, budget = control("i10_budget"), cols = R.cat(3);
-      var res = scenarios(s, ids(options), Number(v)), layers = [], labels = {};
+      var s = settings(), budget = control("i10_budget"), u = control("i10_uncertainty"), layers = [], labels = {};
+      var rows = [{ id: "none", wrapped: "Bez działania", cost_index: 0 }].concat(state.config.options), n = rows.length;
       // Stała oś: największy wynik przy u = 0.5 dla bieżących ustawień kart, więc
-      // suwak u zmienia długość słupków, a nie skalę.
-      var max = Math.max.apply(null, ids(options).map(function (id) { return mission(s, id, 1.5).top; }));
-      options.forEach(function (o, i) {
-        // Kolejność opcji jak w tabeli interwencji (pierwsza u góry), w grupie optymistyczny u góry.
-        var c = options.length - i;
-        labels[c] = o.wrapped;
-        SCENARIOS.forEach(function (name, j) {
-          var lo = c + 0.15 - j * 0.3;
-          layers.push({ type: "hbins", data: [[lo, lo + 0.3, res[j][i]]], color: cols[j], alpha: o.cost_index <= budget ? 1 : 0.35 });
-        });
+      // suwak u zmienia długość odcinków, a nie skalę.
+      var max = mission(s, "none", 1.5).top, items = [], points = [];
+      rows.forEach(function (o, i) {
+        var y = n - i, r = [1 - u, 1, 1 + u].map(function (m) { return mission(s, o.id, m).top; }), ok = o.cost_index <= budget;
+        labels[y] = o.wrapped;
+        items.push({ from: [r[0], y], to: [r[2], y], color: o.id === "none" ? "#9fb3c4" : ok ? "#ff9f45" : "#dbe3e9" });
+        points.push([r[1], y]);
+        layers.push({ type: "text", x: r[2], y: y, text: R.fmtP(r[2]), color: P.soft, align: "left", valign: "middle", mono: true });
       });
-      return { x: [0, max * 1.04], y: [0.4, options.length + 0.6], layers: layers, yLabels: labels, noYGrid: true,
-        legend: SCENARIOS.map(function (name, j) { return { color: cols[j], text: name, box: true }; }),
-        xName: "P(TOP) po działaniu", yName: "", aria: "Trzy scenariusze ryzyka po każdej interwencji." };
+      layers.unshift({ type: "segs", width: 13, items: items });
+      layers.push({ type: "points", data: points, color: "#142842", size: 10 });
+      return { x: [0, max * 1.25], y: [0.4, n + 0.6], layers: layers, yLabels: labels, noYGrid: true,
+        legend: [{ color: "#ff9f45", text: "w budżecie", box: true }, { color: "#dbe3e9", text: "poza budżetem", box: true },
+                 { color: P.ink, text: "kropka: scenariusz bazowy" }],
+        xName: "P(TOP) na okres pracy: od scenariusza optymistycznego do ostrożnego", yName: "",
+        aria: "Przedziały ryzyka po każdym działaniu w trzech scenariuszach przy u = " + u + "." };
     },
-    update: function (el, state, v) {
+    update: function (el, state) {
       var s = settings(), options = state.config.options, budget = control("i10_budget");
-      var res = scenarios(s, ids(options), Number(v));
-      var text = SCENARIOS.map(function (name, j) { return name + ": " + winners(res[j], options, budget); }).join("; ");
-      S.setValue(el, "scen_text", text + ". Ranking minimalnego P(TOP) w budżecie " + budget +
-        " (opcje poza budżetem są wyblakłe); równe wyniki pokazano razem. To nie jest przedział ufności. Ustawienia z kart: " +
-        settingsLabel(s) + ".");
+      var best = scenarios(s, ids(options), control("i10_uncertainty")).map(function (row) { return winners(row, options, budget); });
+      var same = best.every(function (b) { return b === best[0]; });
+      S.setValue(el, "scen_text", "Najmniejsze ryzyko w budżecie " + budget + (same
+        ? " daje w każdym scenariuszu: " + best[0] + "."
+        : " zależy od scenariusza. " + SCENARIOS.map(function (name, j) { return (j ? "w " : "W ") + name + ": " + best[j]; }).join("; ") + "."));
+      S.setValue(el, "scen_settings", "Ustawienia z poprzednich rozdziałów: " + settingsLabel(s) + ".");
     }
   };
 

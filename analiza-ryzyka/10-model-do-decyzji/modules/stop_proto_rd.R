@@ -1,14 +1,13 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — drzewo, interwencje, scenariusze, kryterium ----
 #
 #   i10p_13b_ui — Scena „Miejsce każdego działania w drzewie błędów” (P13B): scena JS „drzewo”.
-#   i10p_14_ui  — Piaskownica „Wynik to przedział” (P14): rycina lcSF i10_scen.
 #   i10p_15_ui  — Przypadek brzegowy „Ranking się odwraca” (P15): rycina lcSF i10_odwrocenie.
 #   i10p_16_ui  — Piaskownica „Ranking to nie kryterium” (P16): rycina lcSF i10_kryterium.
 # Wszystkie liczby liczy JS (lcI10.util.mission) z parametrów i10p_cfg w data-config.
 # Wymaga: stop_proto_common.R, R/lc_stat_figures.R, modules/proto_rd.js.
 
 i10pd_model_seg <- function(id, selected = "exp") lc_segmented(id, "Model wentylatora",
-  c("Wykładniczy" = "exp", "Weibull" = "weibull"), selected = selected)
+  c("Wykładniczy" = "exp", "Weibull" = "weibull"), selected = selected, toggle = "vertical")
 
 # ============================================================================
 # P13B — KTÓRE MIEJSCE DRZEWA ZMIENIA DZIAŁANIE (scena „drzewo”)
@@ -38,34 +37,19 @@ i10p_13b_ui <- i10p_scene_ui("P13B", "scena", "Miejsce każdego działania w drz
   i10p_out("stage"), i10p_out("read"), proto = FALSE)
 
 # ============================================================================
-# P14 — WYNIK TO PRZEDZIAŁ
-# ============================================================================
-
-i10p_14_ui <- i10p_panel("P14", "piaskownica", "Niepewność wyniku: przedział ryzyka",
-  lc_sf_figure("i10_scen",
-    control = list(lc_sf_slider("i10p14_u", "Zakres niepewności u", 0, i10p_cfg$u_max, i10p_cfg$u, 0.05),
-      i10pd_model_seg("i10p14_model")),
-    toolbar = lc_readouts(i10p_read("spread", "Rozrzut scenariuszy najlepszej opcji"),
-      i10p_read("gap", "Różnica między opcjami (bazowo)")),
-    ratio = "2.2/1", max_height = "380px", legend = TRUE,
-    config = i10p_cfg,
-    after = lc_caption("Odcinek łączy scenariusz optymistyczny z ostrożnym, kropka to scenariusz bazowy. Scenariusze są eksperymentem na założeniach, nie przedziałem ufności. Oś jest stała."))
-)
-
-# ============================================================================
 # P15 — RANKING SIĘ ODWRACA
 # ============================================================================
 
-i10p_15_ui <- i10p_panel("P15", "przypadek brzegowy", "Odwrócenie rankingu opcji przy innych założeniach",
+i10p_15_ui <- i10p_panel("P15", "scena", "Odwrócenie rankingu dwóch najlepszych działań",
   lc_sf_figure("i10_odwrocenie",
-    control = list(lc_sf_slider("i10p15_u", "Zakres niepewności u", 0, i10p_cfg$u_max, i10p_cfg$u, 0.01),
-      i10pd_model_seg("i10p15_model", "weibull")),
-    toolbar = lc_readouts(i10p_read("prev", "Ograniczenie źródła ciepła"), i10p_read("fan", "Dodatkowy wentylator"),
-      i10p_read("win", "Wygrywa w scenariuszu ostrożnym")),
+    control = list(i10pd_model_seg("i10p15_model", "weibull"),
+      lc_sf_slider("i10p15_u", "O ile dane są gorsze (u)", 0, i10p_cfg$u_max, i10p_cfg$u, 0.01)),
+    toolbar = lc_readouts(i10p_read("prev", "Ograniczenie źródła ciepła", "#d7633c"), i10p_read("fan", "Dodatkowy wentylator", "#3f8ea0"),
+      i10p_read("eff", "Skuteczność ograniczenia"), i10p_read("win", "Mniejsze ryzyko daje")),
     ratio = "2.2/1", max_height = "380px", legend = TRUE,
     config = c(i10p_cfg, list(axis = i10p_cfg$top_axis * 0.75, pair = c("prevention", "fan"))),
-    after = lc_caption("Linie pokazują P(TOP) po działaniu w scenariuszu ostrożnym (m = 1 + u). Scenariusz osłabia skuteczność działań z założoną skutecznością; redundancja takiego parametru nie ma."))
-)
+    after = lc_caption("Bazowo zakładamy, że ograniczenie źródła ciepła usuwa połowę przegrzań. Im gorsze dane, tym mniejsza jest ta skuteczność.")),
+  proto = FALSE)
 
 # ============================================================================
 # P16 — RANKING TO NIE KRYTERIUM

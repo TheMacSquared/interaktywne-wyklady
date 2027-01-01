@@ -421,38 +421,30 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
       ),
       list(
         id = "scenariusze", title = "Gdy założenia się zmieniają",
-        text = "Mnożnik m=1±u skaluje P(I), prawdopodobieństwo przeoczenia oraz skumulowane hazardy elementów; prawdopodobieństwa ograniczamy do 1. Skuteczność czujnika i ograniczenia źródła ciepła wynosi 0.5(2-m): w ostrożnym scenariuszu jest niższa. Te same założenia stosujemy do wszystkich opcji przed ich porównaniem. Redundancja zakłada niezależność dodanej gałęzi także w scenariuszach.",
+        text = "Żadnej liczby w drzewie nie znamy dokładnie. Sprawdzamy więc, co się stanie, gdy rzeczywistość okaże się gorsza od danych: przegrzania i niewykrycia będą częstsze, elementy będą częściej zawodzić, a działania pomogą mniej, niż zakładaliśmy. Suwak u mówi, o ile wszystko się pogarsza; u = 0.2 oznacza 20%. Porównujemy dwa działania, które w poprzedniej sekcji wypadły najlepiej.",
         body = list(
-          "Skalowanie skumulowanego hazardu ma prostą postać. Dla każdego elementu R(t) = e^(-H(t)), gdzie H(t) to skumulowany hazard z wykładu 07. Zwiększenie H o czynnik m daje e^(-mH(t)) = R(t)^m. Dlatego scenariusz ostrożny nie „odejmuje” stałej od niezawodności, tylko podnosi ją do potęgi większej od 1 — tak samo dla każdego elementu i w każdej opcji.",
+          i10p_get("i10p_15_ui"),
+          c(
+            "W modelu Weibulla ograniczenie źródła ciepła prowadzi do około u = 0.46. Dalej mniejsze ryzyko daje dodatkowy wentylator. Skuteczność ograniczenia źródła ciepła tylko założyliśmy, a gorsze dane ją osłabiają: przy u = 0.5 spada z 50% do 25%. Dodatkowy wentylator takiego założenia nie potrzebuje.",
+            "W modelu wykładniczym linie zbliżają się do siebie, ale w badanym zakresie się nie przecinają. Odpowiedź zależy więc i od jakości danych, i od wyboru modelu."
+          ),
+          "Ten sam pomysł zapisujemy jednym mnożnikiem m. Oprócz scenariusza ostrożnego (m = 1 + u) rozpatrujemy bazowy (m = 1) i optymistyczny (m = 1 - u), w którym dane okazują się lepsze. Mnożnik skaluje P(I), P(D | I) i skumulowany hazard H(t) każdego elementu. Niezawodność zależy od hazardu tak jak w wykładzie 07:",
+          risk_formula_known("R(t)=e^{-H(t)}", "7.6", "07-czas-zycia"),
+          "Gdy hazard rośnie m razy, niezawodność podnosimy do potęgi m. Prawdopodobieństwa ograniczamy z góry do 1. Te same zmiany wprowadzamy przy każdym działaniu, a dodany element uznajemy za niezależny także w scenariuszach.",
           risk_formula("\\begin{gathered}m\\in\\{1-u,\\;1,\\;1+u\\}\\\\ P(I)_m=\\min(1,\\,m\\,P(I)),\\quad P(D\\mid I)_m=\\min(1,\\,m\\,P(D\\mid I))\\\\ R_m(t)=R(t)^{m},\\quad r_m=0.5\\,(2-m)\\end{gathered}", num = "10.3",
             legend = c("u" = "zakres niepewności ustawiany suwakiem", "m" = "mnożnik scenariusza: optymistyczny, bazowy, ostrożny", "P(D\\mid I)" = "prawdopodobieństwo przeoczenia, 1 - czułość", "r_m" = "skuteczność czujnika i ograniczenia źródła ciepła w scenariuszu")),
           lc_anchor("odpornosc-rekomendacji"),
           "Powtarzanie rachunku przy zmienionych założeniach to analiza wrażliwości. Rekomendację nazwiemy odporną w badanym zakresie, jeśli to samo działanie jest najlepsze wśród dopuszczalnych opcji i spełnia kryterium w każdym rozpatrzonym scenariuszu. Odporność dotyczy zawsze konkretnego zestawu scenariuszy; nie jest gwarancją wobec założeń, których nie zmieniano.",
-          risk_example("10.2", "Czy ranking się odwraca?",
-            problem = list(
-              risk_parts(
-                "Dla modelu wykładniczego, u = 0.2 i budżetu 2 policz P(TOP) po obu dopuszczalnych działaniach w trzech scenariuszach.",
-                "Dla modelu Weibulla, u = 0.5 i budżetu 3 porównaj ograniczenie źródła ciepła z dodatkowym wentylatorem w scenariuszu ostrożnym."
-              )
-            ),
-            steps = c(
-              "Lepszy czujnik: 0.00092 / 0.00154 / 0.00230 (m = 0.8 / 1 / 1.2). Ograniczenie źródła ciepła: 0.00040 / 0.00081 / 0.00144. Ograniczenie źródła ciepła wygrywa we wszystkich trzech scenariuszach.",
-              "Przy m = 1.5 skuteczność r = 0.5 · (2 - 1.5) = 0.25, więc ograniczenie źródła ciepła obniża P(I) = 0.0075 tylko do 0.0056; wynik ≈ 0.00173. Dodatkowy wentylator nie ma parametru skuteczności: R wentylatora = 0.705^1.5 ≈ 0.593, gałąź z trzema ≈ 0.932; wynik ≈ 0.00169. W scenariuszu ostrożnym wygrywa więc wentylator, choć w pozostałych dwóch wygrywa ograniczenie źródła ciepła."
-            ),
-            steps_type = "a",
-            answer = "W (a) rekomendacja jest odporna. W (b) ranking odwraca się przy największej niepewności, bo scenariusz osłabia tylko działania z założoną skutecznością. To nie jest błąd rachunku, lecz informacja: wynik zależy od hipotezy o skuteczności, więc pilotaż ograniczenia źródła ciepła jest warunkiem rekomendacji."
-          ),
-          # PROTOTYP P15: ranking, który się odwraca (przykład 10.2 b)
-          i10p_get("i10p_15_ui"),
-          risk_try("przy ustawieniach bazowych przesuń u od 0 do 0.5 i śledź tekst pod wykresem. Potem przełącz model na Weibulla na karcie 2, ustaw budżet 3 i powtórz."),
-          risk_sf_panel("Niepewność", "Opcje w trzech scenariuszach", "i10m_scenarios", legend = TRUE, config = i10_config,
-            controls = lc_sf_slider("i10_uncertainty", "Zakres u", 0, .5, .2, .05),
-            reads = list(lc_status(lc_sf_value("scen_text")))),
-          # PROTOTYP P14: wynik jako przedział w trzech scenariuszach
-          i10p_get("i10p_14_ui"),
+          risk_try("przy budżecie 2 przesuń u od 0 do 0.5 i sprawdź, czy najlepsze działanie się zmienia. Potem wybierz model Weibulla i budżet 3, a następnie powtórz."),
+          risk_sf_panel("Niepewność", "Ryzyko po działaniu w trzech scenariuszach", "i10m_scenarios", legend = TRUE, config = i10_config,
+            max_height = "380px",
+            controls = list(lc_segmented("i10_scen_model", "Model wentylatora", c("Wykładniczy" = "exp", "Weibull" = "weibull"), toggle = "vertical"),
+                            lc_sf_slider("i10_uncertainty", "Zakres niepewności u", 0, .5, .2, .05),
+                            lc_sf_slider("i10_scen_budget", "Budżet (jednostki umowne)", 1, 4, 2, 1)),
+            after = tagList(lc_status(lc_sf_value("scen_text")), lc_caption(lc_sf_value("scen_settings")))),
           c(
-            "Dla modelu wykładniczego i budżetu 2 tekst pod wykresem wskazuje ograniczenie źródła ciepła we wszystkich scenariuszach przy każdym u. Dla Weibulla przy budżecie 3 ta sama opcja wygrywa do około u = 0.45; dopiero przy u = 0.5 w scenariuszu ostrożnym na pierwsze miejsce wychodzi dodatkowy wentylator. Słupki pokazują też, że rozrzut między scenariuszami jest dla każdej opcji większy niż różnice między opcjami w jednym scenariuszu.",
-            "Ta ostatnia obserwacja jest kluczowa dla notatki: liczby „0.00081” nie wolno podawać jak pomiaru. Uczciwa rekomendacja mówi, w jakim zakresie niepewności jest najlepsza i przy jakim założeniu przestaje nią być."
+            "Dla modelu wykładniczego i budżetu 2 ograniczenie źródła ciepła wygrywa w każdym scenariuszu i przy każdym u, więc ta rekomendacja jest odporna w badanym zakresie. Dla Weibulla i budżetu 3 przestaje być odporna przy u = 0.5, bo w scenariuszu ostrożnym wygrywa dodatkowy wentylator. Przed wdrożeniem trzeba więc sprawdzić w pilotażu, ile przegrzań działanie naprawdę usuwa.",
+            "Odcinki są długie: przy u = 0.2 ryzyko po ograniczeniu źródła ciepła mieści się między 0.00040 a 0.00144. Dlatego w notatce nie podajemy 0.00081 tak, jakby to był pomiar. Piszemy, w jakim zakresie niepewności rekomendacja jest najlepsza i przy jakim założeniu przestaje nią być."
           ),
           risk_check("i10_chk_scen",
             "Opcja X jest najlepsza w scenariuszu bazowym, ale nie w ostrożnym. Co należy napisać w notatce?",
@@ -462,7 +454,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             hints = c(base = "Czy scenariuszom przypisano prawdopodobieństwa?", drop = "Pominięcie niewygodnego scenariusza zaniża ryzyko i podważa całą notatkę.")
           )
         ),
-        takeaway = "Scenariusze są jawnym eksperymentem na założeniach, a nie przedziałem ufności ani dowodem odporności na wszystkie możliwe błędy modelu."
+        takeaway = "Scenariusze pokazują, co wynika ze zmiany założeń. Nie są przedziałem ufności i nie dowodzą odporności na błędy modelu, których nie sprawdzono."
       )
     )
   ),
@@ -505,7 +497,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             "Przy ustawieniach bazowych (model wykładniczy, 1000 h, budżet 2, u = 0.2) lepszy czujnik jest w budżecie, ale w najgorszym scenariuszu daje 0.00230 i przekracza limit 0.002. Ograniczenie źródła ciepła daje w najgorszym scenariuszu 0.00144 i limit spełnia. Niezależne zasilanie notatka oznacza jako będące poza budżetem.",
             "Po obniżeniu limitu do 0.001 ograniczenie źródła ciepła nadal jest najlepsze i bazowo spełnia limit (0.00081), ale w scenariuszu ostrożnym już nie (0.00144). Notatka pisze wtedy „nie jest spełniony” — i to jest poprawny wynik, a nie usterka. Zgodnie z decyzją poniżej wracamy do zakresu okresu pracy, budżetu lub projektu barier, zamiast łagodzić kryterium."
           ),
-          risk_example("10.3", "Wzorcowa notatka decyzyjna",
+          risk_example("10.2", "Wzorcowa notatka decyzyjna",
             problem = c(
               "Napisz pełną notatkę decyzyjną dla zarządu Bananpolu przy ustawieniach bazowych: model wykładniczy wentylatorów, okres pracy 1000 h, budżet 2 jednostki, zakres niepewności u = 0.2, demonstracyjny limit P(TOP) = 0.002 na okres pracy.",
               "Rozwiązanie jest wzorem formy: tak powinna wyglądać notatka oddawana po każdym studium przypadku."
@@ -571,7 +563,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           i10p_get("i10p_6a_ui"),
           i10p_variant("P6B — granica jako funkcja n na osiach logarytmicznych."),
           i10p_get("i10p_6b_ui"),
-          risk_example("10.4", "Sto kontroli bez wady",
+          risk_example("10.3", "Sto kontroli bez wady",
             problem = "Kontrola odbiorcza 100 zaworów nie wykazała żadnej wady. Podaj górną granicę 95% dla p i porównaj ją z regułą trzech. Ile kontroli bez wady potrzeba, żeby granica spadła poniżej 0.003?",
             steps = c(
               "Ze wzoru (4.8): p_U = 1 - 0.05^(1/100) ≈ 0.0295. Reguła trzech daje 3/100 = 0.030 — różnica na trzecim miejscu po przecinku.",
@@ -587,7 +579,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
               lc_readouts(risk_sf_read("insp_mean", "E(X) przy zadanym p"), risk_sf_read("insp_any", "P(co najmniej jednej wady)"),
                           risk_sf_read("insp_upper", "Granica 95% dla p przy zerze awarii"))
             )), full_width = TRUE),
-          "Przy n = 100 i p = 0.02 panel pokazuje średnio 2 wady i prawdopodobieństwo co najmniej jednej wady około 0.867. Granica przy zerze zdarzeń wynosi 0.030 i nie reaguje na suwak p — bo odpowiada na inne pytanie: nie „co zobaczymy przy znanym p”, lecz „jakie p jest zgodne z tym, co zobaczyliśmy”. Po przesunięciu n do 1000 granica spada do około 0.003, co potwierdza Przykład 10.4."
+          "Przy n = 100 i p = 0.02 panel pokazuje średnio 2 wady i prawdopodobieństwo co najmniej jednej wady około 0.867. Granica przy zerze zdarzeń wynosi 0.030 i nie reaguje na suwak p — bo odpowiada na inne pytanie: nie „co zobaczymy przy znanym p”, lecz „jakie p jest zgodne z tym, co zobaczyliśmy”. Po przesunięciu n do 1000 granica spada do około 0.003, co potwierdza Przykład 10.3."
         ),
         pitfall = "Granica ufności opisuje procedurę wnioskowania przy ustalonym n. Nie jest stwierdzeniem, że po obejrzeniu próby stały parametr ma 95% szans leżeć w przedziale."
       )

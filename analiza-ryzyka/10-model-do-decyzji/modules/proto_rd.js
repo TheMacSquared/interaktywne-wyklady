@@ -2,7 +2,6 @@
 // Parametry modelu przychodzą z R w data-config (i10p_cfg) — tu nie ma liczb modelu.
 //
 //   scena drzewo        — P13B: drzewo błędów w stylu wykładu 09; działania z config.variants.
-//   i10_scen            — P14: przedział optymistyczny–ostrożny dla każdej opcji.
 //   i10_odwrocenie      — P15: P(TOP) w scenariuszu ostrożnym jako funkcja u.
 //   i10_kryterium       — P16: limit z suwaka na tle przedziałów.
 (function () {
@@ -76,44 +75,13 @@
   function top(cfg, id, stress, model) { return U.mission(cfg, { intervention: id, stress: stress, model: model }).top; }
   function wrap(label) { var i = label.indexOf(" "); return i < 0 ? label : label.slice(0, i) + "\n" + label.slice(i + 1); }
   // Wiersze od góry: opcje w kolejności tabeli interwencji (pozycja y malejąca).
-  function rows(cfg, withNone) {
-    var list = (withNone ? [{ id: "none", label: "Bez działania", cost: 0 }] : []).concat(cfg.interventions);
+  function rows(cfg) {
+    var list = cfg.interventions;
     return list.map(function (x, i) { return { id: x.id, label: x.label, cost: x.cost, y: list.length - i }; });
   }
   function yLabels(rs) { var o = {}; rs.forEach(function (r) { o[r.y] = wrap(r.label); }); return o; }
 
   S.register({
-    i10_scen: {
-      draw: function (v, P, k, state, vals) {
-        var cfg = state.config, u = Number(vals.i10p14_u), model = vals.i10p14_model;
-        var rs = rows(cfg, true), layers = [];
-        rs.forEach(function (r) {
-          r.lo = top(cfg, r.id, 1 - u, model); r.mid = top(cfg, r.id, 1, model); r.hi = top(cfg, r.id, 1 + u, model);
-        });
-        var acts = rs.filter(function (r) { return r.id !== "none"; });
-        var best = acts.reduce(function (a, b) { return b.mid < a.mid ? b : a; });
-        state.spread = best.hi - best.lo;
-        state.gap = Math.max.apply(null, acts.map(function (r) { return r.mid; })) - best.mid;
-        layers.push({ type: "vline", x: cfg.limit, color: P.ink, width: 1.6, dash: [6, 4] });
-        layers.push({ type: "text", x: cfg.limit, y: "top", text: "limit " + U.fmtP(cfg.limit), color: P.ink, align: "left", mono: true });
-        layers.push({ type: "segs", width: 9, items: rs.map(function (r) {
-          return { from: [r.lo, r.y], to: [r.hi, r.y], color: r.id === "none" ? P.subtle : P.niebo }; }) });
-        layers.push({ type: "points", data: rs.map(function (r) { return [r.mid, r.y]; }), color: P.ink, size: 11 });
-        rs.forEach(function (r) {
-          layers.push({ type: "text", x: Math.min(r.hi, cfg.top_axis * 0.86), y: r.y, text: U.fmtP(r.lo) + " – " + U.fmtP(r.hi), color: P.soft,
-            align: "left", valign: "middle", mono: true, size: 0.85 });
-        });
-        return { x: [0, cfg.top_axis], y: [0.4, rs.length + 0.9], yLabels: yLabels(rs), noYGrid: true, layers: layers,
-          legend: [{ text: "od scenariusza optymistycznego do ostrożnego", color: P.niebo }, { text: "scenariusz bazowy", color: P.ink, box: true }],
-          xName: "P(TOP) na okres pracy po działaniu",
-          aria: "Przedziały ryzyka po działaniu w trzech scenariuszach przy zakresie niepewności " + u + "." };
-      },
-      update: function (root, state) {
-        S.setValue(root, "spread", U.fmtP(state.spread));
-        S.setValue(root, "gap", U.fmtP(state.gap));
-      }
-    },
-
     i10_odwrocenie: {
       draw: function (v, P, k, state, vals) {
         var cfg = state.config, u = Number(vals.i10p15_u), model = vals.i10p15_model, layers = [];
@@ -134,22 +102,23 @@
           }
         }
         cfg.interventions.forEach(function (it) {
-          if (it.id !== a && it.id !== b) layers.push({ type: "line", data: curve(it.id), color: P.rule, width: 1.4 });
+          if (it.id !== a && it.id !== b) layers.push({ type: "line", data: curve(it.id), color: "#aebdc9", width: 1.6 });
         });
         if (cross != null) {
           layers.push({ type: "vline", x: cross, color: P.subtle, width: 1.2, dash: [3, 3] });
-          layers.push({ type: "text", x: cross, y: "top", text: "przecięcie u ≈ " + U.fmt(cross, 2), color: P.subtle, align: "right", mono: true });
+          layers.push({ type: "text", x: cross, y: "top", text: "zmiana kolejności u ≈ " + U.fmt(cross, 2), color: P.subtle, align: "right", mono: true });
         }
-        layers.push({ type: "line", data: curve(a), color: P.accent, width: 2.6 });
-        layers.push({ type: "line", data: curve(b), color: P.niebo, width: 2.6 });
+        layers.push({ type: "line", data: curve(a), color: "#d7633c", width: 2.6 });
+        layers.push({ type: "line", data: curve(b), color: "#3f8ea0", width: 2.6 });
         var ta = top(cfg, a, 1 + u, model), tb = top(cfg, b, 1 + u, model);
         state.ta = ta; state.tb = tb; state.cross = cross;
+        state.eff = U.mission(cfg, { intervention: a, stress: 1 + u, model: model }).efficacy;
         layers.push({ type: "vline", x: u, color: P.ink, width: 1.6, dash: [6, 4] });
-        layers.push({ type: "point", x: u, y: ta, color: P.accent, size: 11 });
-        layers.push({ type: "point", x: u, y: tb, color: P.niebo, size: 11 });
+        layers.push({ type: "point", x: u, y: ta, color: "#d7633c", size: 11 });
+        layers.push({ type: "point", x: u, y: tb, color: "#3f8ea0", size: 11 });
         var name = {}; cfg.interventions.forEach(function (it) { name[it.id] = it.label.toLowerCase(); });
         return { x: [0, cfg.u_max], y: [0, cfg.axis], layers: layers,
-          legend: [{ text: name[a], color: P.accent }, { text: name[b], color: P.niebo }, { text: "pozostałe działania", color: P.rule }],
+          legend: [{ text: name[a], color: "#d7633c" }, { text: name[b], color: "#3f8ea0" }, { text: "pozostałe działania", color: "#aebdc9" }],
           xName: "Zakres niepewności u (scenariusz ostrożny: m = 1 + u)", yName: "P(TOP) po działaniu",
           aria: "Ryzyko po działaniu w scenariuszu ostrożnym jako funkcja zakresu niepewności; przy u = " + u + " wartości " +
                 U.fmtP(ta) + " i " + U.fmtP(tb) + "." };
@@ -159,13 +128,14 @@
         cfg.interventions.forEach(function (it) { lab[it.id] = it.label; });
         S.setValue(root, "prev", U.fmtP(state.ta));
         S.setValue(root, "fan", U.fmtP(state.tb));
+        S.setValue(root, "eff", Math.round(100 * state.eff) + "%");
         S.setValue(root, "win", lab[state.ta <= state.tb ? cfg.pair[0] : cfg.pair[1]]);
       }
     },
 
     i10_kryterium: {
       draw: function (v, P, k, state, vals) {
-        var cfg = state.config, limit = Number(vals.i10p16_limit), rs = rows(cfg, false), layers = [], best = null;
+        var cfg = state.config, limit = Number(vals.i10p16_limit), rs = rows(cfg), layers = [], best = null;
         rs.forEach(function (r) {
           r.lo = top(cfg, r.id, 1 - cfg.u, "exp"); r.mid = top(cfg, r.id, 1, "exp"); r.hi = top(cfg, r.id, 1 + cfg.u, "exp");
           r.ok = r.cost <= cfg.budget; r.meets = r.hi <= limit;
