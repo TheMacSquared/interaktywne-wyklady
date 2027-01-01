@@ -29,14 +29,14 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
 
   # P1 obejmuje głosowanie, P5B przejmuje kontrolki detektora.
   expected <- c("P1", "P2", "P3", "P4", "P5A", "P5B", "P7", "P8", "P9",
-    "P11B", "P12", "P13B", "P15", "P16", "P17", "P18B")
+    "P11B", "P12", "P13B", "P15", "P16", "P17", "P18B", "P19", "P20")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
   testthat::expect_length(res$deaf, 0L)
 
   # Sceny: kadry (P5A, P11B, P12) i interaktywne.
   testthat::expect_equal(sort(res$scenes),
-    sort(c(rep("kadry", 3), "desk", "diagram", "granica", "wybor", "zywotnosc", "detektor", "szczegoly", "drzewo")))
+    sort(c(rep("kadry", 3), "desk", "diagram", "granica", "wybor", "zywotnosc", "detektor", "szczegoly", "drzewo", "lancuch", "prosba")))
   for (cfg in res$configs[res$scenes == "kadry"]) {
     testthat::expect_gte(length(cfg$frames), 2L)
     for (fr in cfg$frames) testthat::expect_true(grepl("^<svg", fr$svg))
@@ -61,6 +61,14 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
   testthat::expect_equal(res$notes, c("91%", "29%", "64%", "16"))
   testthat::expect_equal(round(res$base$top, 5), 0.00162)
   testthat::expect_equal(round(res$base$system_r, 3), 0.711)
+
+  # Łańcuch (P19): liczby ruszają się tylko tam, dokąd prowadzą strzałki od miejsca zmiany.
+  for (case in res$configs[[which(res$scenes == "lancuch")]]$cases) {
+    moved <- names(case$old)[unlist(case$old) != unlist(case$new)]
+    testthat::expect_true(all(moved %in% c(unlist(case$need), case$source)), info = case$what)
+  }
+  # P20: błędna liczba w każdym zestawie zawyża ryzyko.
+  for (set in res$configs[[which(res$scenes == "prosba")]]$sets) testthat::expect_gt(as.numeric(set$ratio), 1)
 
   for (s in c("lcI10", "window.lcSF", "echarts/6.1.0/echarts.min.js", "i10m_life", "i10_kryterium", "drzewo")) {
     testthat::expect_true(grepl(s, res$head, fixed = TRUE), info = s)

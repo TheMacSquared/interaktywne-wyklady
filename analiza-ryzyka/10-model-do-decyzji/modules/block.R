@@ -56,7 +56,11 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
       "Droga od danych do rekomendacji ma pięć pytań. Każdemu odpowiada jeden rozdział. Pytania ogólne zadasz w każdej analizie ryzyka, a obok stoi to samo pytanie zadane w Bananpolu.",
       integracja_map_table,
       lc_h3("Co już umiemy"),
-      "Ten wykład nie wprowadza nowego rachunku. Wszystkie narzędzia są już w kursie: prawdopodobieństwo warunkowe z wykładu 02, Bayes z wykładu 03, schemat Bernoulliego z wykładu 04, funkcje czasu życia z wykładu 07, struktura systemu z wykładu 08 i drzewo błędów z wykładu 09. Nowe jest zadanie: złożyć je w jedną, spójną analizę, która kończy się decyzją. Czytaj ten wykład jak rozwiązane studium przypadku — każdy krok ma uzasadnienie, odwołanie do źródła, przeliczenie i interpretację."
+      "Wszystkie narzędzia są już w kursie: prawdopodobieństwo warunkowe z wykładu 02, Bayes z wykładu 03, schemat Bernoulliego z wykładu 04, funkcje czasu życia z wykładu 07, struktura systemu z wykładu 08 i drzewo błędów z wykładu 09. Do tej pory każde odpowiadało na osobne pytanie.",
+      lc_h3("Co jest nowe"),
+      "Nowe jest łączenie tych narzędzi: wynik jednego modelu staje się daną w następnym. Od jednego wentylatora przejdziemy w ten sposób do ryzyka w całym roku i do decyzji zarządu. Ten sam rysunek wróci po kolejnych rozdziałach, za każdym razem z większą liczbą wyników.",
+      i10p_get("i10p_chain0_ui"),
+      "Samo liczenie jest znane. Trudność leży w przekazywaniu wyników: liczba musi dotyczyć tego zdarzenia i tego czasu, których potrzebuje następny model."
     )
   ),
   list(
@@ -257,7 +261,10 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             correct = "same",
             explanation = "Ze wzoru (7.17): R(1000 | 2000) = R(3000)/R(2000) = e^(-2)/e^(-4/3) = e^(-2/3) ≈ 0.513. Stały hazard oznacza brak pamięci — dotychczasowa praca nie zmienia przyszłości.",
             hints = c(total = "R(3000) to szansa przetrwania całych 3000 h od nowości; tu 2000 h już minęło bez awarii.", less = "To prawda dla Weibulla β > 1, ale nie dla modelu wykładniczego.")
-          )
+          ),
+          lc_h3("Trzy wyniki, jeszcze bez odpowiedzi"),
+          "Mamy już trzy liczby: częstość przegrzań, szansę braku alarmu i niezawodność jednego wentylatora. Każda jest poprawna, ale żadna nie mówi, jak często Bananpol traci ochronę. W następnym rozdziale wynik dla wentylatora wejdzie do układu chłodzenia, a wynik dla układu do drzewa błędów.",
+          i10p_get("i10p_chain2_ui")
         )
       )
     )
@@ -377,6 +384,25 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           )
         ),
         pitfall = "Roczny horyzont wymaga jawnej polityki odnowy i niezależności okresów pracy. Potęgowanie R_sys bez warunku I zamienia pytanie o ryzyko w pytanie o niezawodność sprzętu."
+      ),
+      list(
+        id = "laczenie", title = "Łączenie modeli",
+        text = "Droga od wentylatora do ryzyka w roku jest już cała. Wentylator dał liczbę dla układu chłodzenia, układ dla drzewa błędów, a drzewo dla rachunku rocznego. Każda liczba była najpierw wynikiem, a potem daną.",
+        body = list(
+          i10p_get("i10p_chain3_ui"),
+          "Takie połączenie ma praktyczny skutek. Gdy zmieni się jedna informacja, nie trzeba zaczynać od początku, ale trzeba wiedzieć, dokąd ta zmiana dotrze.",
+          i10p_get("i10p_19_ui"),
+          "Najpierw szukamy więc pola, do którego wchodzi nowa informacja, a potem liczymy od nowa tylko to, do czego prowadzą od niego strzałki. Wiarygodność alarmu leży poza drogą do drzewa, dlatego fałszywe alarmy nie wpływają na ryzyko utraty ochrony.",
+          "Strzałka nie sprawdza jednak, czy liczba pasuje do następnego modelu. Musi to zrobić osoba, która je łączy.",
+          i10p_get("i10p_20_ui"),
+          "Zanim wynik jednego modelu stanie się daną następnego, odpowiedz na trzy pytania:",
+          lc_list(
+            "czy liczba dotyczy tego samego czasu, na przykład jednego okresu pracy, a nie całego roku;",
+            "czy warunek stoi po właściwej stronie: P(D | I) to co innego niż P(Iᶜ | alarm);",
+            "czy chodzi o awarię, czy o działanie: drzewo potrzebuje P(S | I), a nie R_sys."
+          )
+        ),
+        takeaway = "Wzór przyjmie każdą liczbę od 0 do 1. O tym, czy wynik ma sens, decyduje zgodność zdarzenia, warunku i czasu w łączonych modelach."
       )
     )
   ),
@@ -454,7 +480,9 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             correct = "conditional",
             explanation = "Scenariusze nie mają przypisanych prawdopodobieństw, więc nie wolno uznać bazowego za rozstrzygający. Zmiana rankingu wskazuje założenie, które trzeba zweryfikować przed wdrożeniem.",
             hints = c(base = "Czy scenariuszom przypisano prawdopodobieństwa?", drop = "Pominięcie niewygodnego scenariusza zaniża ryzyko i podważa całą notatkę.")
-          )
+          ),
+          "Łańcuch wyników pokazuje też, dlaczego ograniczenie źródła ciepła działa tak silnie. Zmienia jedną daną na samym początku, a reszta przelicza się tymi samymi wzorami:",
+          i10p_get("i10p_chain4_ui")
         ),
         takeaway = "Scenariusze pokazują, co wynika ze zmiany założeń. Nie są przedziałem ufności i nie dowodzą odporności na błędy modelu, których nie sprawdzono."
       )
