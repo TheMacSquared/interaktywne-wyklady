@@ -69,32 +69,23 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
     callout = list(label = "Dane fikcyjne", text = integracja_dane, color = "uwaga"),
     sections = list(
       list(
-        id = "audyt", title = "Zakres i założenia analizy",
+        id = "zakres-zalozenia", title = "Zakres i założenia analizy",
         body = list(
-          c(
-            "Zarząd Bananpolu pyta krótko: którą barierę poprawić najpierw i czy po tej zmianie ryzyko będzie akceptowalne. Kusi, żeby od razu otworzyć arkusz i wstawić liczby do wzoru. Tymczasem największe błędy analiz integracyjnych nie powstają w rachunkach, lecz w szwach między nimi: w niezgodnych jednostkach, pomieszanych horyzontach czasu i cichych założeniach, których nikt nie zapisał.",
-            "Dlatego zanim cokolwiek policzymy, zapisujemy zakres i założenia. Tak samo każą zacząć normy i podręczniki: w ISO 31000 ocenę ryzyka poprzedza ustalenie zakresu, kontekstu i kryteriów, a podręcznik drzew błędów NASA zaczyna od celu analizy, zdarzenia szczytowego, zakresu, poziomu szczegółowości i reguł. W Bananpolu spisujemy pięć rzeczy:"
-          ),
+          "Zarząd Bananpolu pyta krótko: którą barierę poprawić najpierw i czy po tej zmianie ryzyko będzie akceptowalne. Zanim zaczęliśmy własną analizę, na biurku leżały już cztery wyniki dotyczące tej samej komory.",
+          risk_try("zanim przejdziesz do kadru „Czego brakuje na kartkach”, dopisz do każdej kartki jedno zdanie, bez którego zarząd może ją źle zrozumieć."),
+          i10p_get("i10p_1_ui"),
+          "Żadna z czterech liczb nie zawiera błędu rachunkowego. Zabrakło informacji, które trzeba było zapisać, zanim ktokolwiek zaczął liczyć. Tak samo każą zacząć normy i podręczniki: w ISO 31000 ocenę ryzyka poprzedza ustalenie zakresu, kontekstu i kryteriów, a podręcznik drzew błędów NASA zaczyna od celu analizy, zdarzenia szczytowego, zakresu, poziomu szczegółowości i reguł. W Bananpolu spisujemy pięć rzeczy:",
           lc_anchor("zakres-analizy"),
           lc_list(
-            "definicje zdarzeń, których prawdopodobieństwa będziemy liczyć",
-            "jednostkę analizy i horyzont czasu",
-            "stan początkowy elementów",
-            "źródła danych razem z warunkami pomiaru",
-            "listę braków i niepewności"
+            tagList(tags$strong("Definicje zdarzeń:"), " co liczymy i wśród czego. Zdarzenie szczytowe to utrata wymaganej ochrony termicznej; jego składniki nazwiemy w następnej sekcji."),
+            tagList(tags$strong("Jednostka i horyzont czasu:"), " jeden okres pracy, 1000 h. Ryzyko roczne podamy osobno, dla trzech okresów pracy."),
+            tagList(tags$strong("Stan początkowy:"), " na początku każdego okresu wszystkie elementy są nowe i sprawne, a w trakcie nie ma napraw."),
+            tagList(tags$strong("Źródła danych i warunki pomiaru:"), " dane są fikcyjne i zebrane w tabeli na początku rozdziału. Czułość dotyczy tylko okresów, w których chłodzenie było potrzebne."),
+            tagList(tags$strong("Braki i niepewności:"), " nie wiemy, który z dwóch modeli opisuje czas życia wentylatora, a skuteczność działań (50%) jest hipotezą do sprawdzenia w pilotażu.")
           ),
-          "Wyników tu jeszcze nie ma. Chodzi o to, żeby każda liczba użyta później miała nazwę, jednostkę i pochodzenie.",
-          i10p_get("i10p_1_ui"),
-          "Wybór „od wzoru” wydaje się efektywny, ale wzór zakłada już odpowiedź na pytanie, co jest zdarzeniem i w jakim czasie je liczymy. Wybór „od najtańszego działania” odwraca kolejność całkiem: decyzję podejmuje się przed oceną, którą barierę warto wzmacniać. W obu przypadkach błąd definicji przechodzi niezauważony przez wszystkie kolejne kroki i wraca dopiero w pytaniu recenzenta.",
-          risk_try("zaznacz w audycie te elementy, które uważasz za kompletne na podstawie opisu powyżej i tabeli z danymi. Dla każdego pola spróbuj powiedzieć jednym zdaniem, gdzie w tekście jest jego uzasadnienie."),
-          figure_panel(label = "Audyt", title = "Audyt danych przypadku", checkboxGroupInput("i10_fields", "Elementy zakresu i założeń", c("Definicje zdarzeń" = "event", "Czas i stan początkowy" = "time", "Źródła i warunki pomiaru" = "source", "Niepewność i braki" = "missing")),
-            # Licznik zaznaczonych pól: wariant na każdą liczbę, widoczny wybiera przeglądarka.
-            lapply(0:4, function(n) conditionalPanel(sprintf("input.i10_fields.length == %d", n),
-              lc_caption(paste(n, "z 4 pól oznaczono jako sprawdzone. Samo zaznaczenie nie zastępuje uzasadnienia."), tone = "info"))),
-            full_width = TRUE),
           c(
-            "Licznik pokazuje tylko, ile pól zaznaczono — i celowo nic więcej. W analizie Bananpolu czas i stan początkowy są opisane dobrze: okres pracy 1000 h, elementy nowe, bez napraw. Definicje zdarzeń uporządkujemy w następnej sekcji. Najsłabiej wypadają źródła: dane są fikcyjne, a skuteczność działań (50%) jest w tabeli opisana jako hipoteza wymagająca pilotażu. Uczciwa analiza mówi to wprost.",
-            "Zaznaczenie pola nie jest dowodem. Dowodem jest zdanie, które da się wskazać recenzentowi: „czułość 0.95 zmierzono na 200 historycznych zapotrzebowaniach w tej samej komorze”. Tam, gdzie takiego zdania nie ma, pole powinno zostać puste, a brak — trafić na listę niepewności, którą wykorzystamy w rozdziale o odporności rekomendacji."
+            "Wyników tu jeszcze nie ma. Chodzi o to, żeby każda liczba użyta później miała nazwę, jednostkę i pochodzenie. W prawdziwej analizie przy źródle stałoby zdanie, które da się wskazać recenzentowi, na przykład: „czułość 0.95 zmierzono na 200 historycznych zapotrzebowaniach w tej samej komorze”. Jeśli takiego zdania nie ma, wpisujemy to do braków. Wrócimy do nich w rozdziale 4, przy odporności rekomendacji.",
+            "Kusi, żeby zacząć od wzoru albo od najtańszego działania. Wzór zakłada już jednak odpowiedź na pytanie, co jest zdarzeniem i w jakim czasie je liczymy, a wybór działania wymaga wiedzy, którą barierę warto wzmacniać. W obu przypadkach błąd definicji przechodzi niezauważony przez wszystkie kolejne kroki i wychodzi na jaw dopiero w pytaniu recenzenta."
           )
         )
       ),

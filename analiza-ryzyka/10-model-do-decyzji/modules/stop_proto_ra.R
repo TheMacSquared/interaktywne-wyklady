@@ -17,16 +17,17 @@ i10p1_post <- risk_bayes(i10p_cfg$init, i10p_cfg$sens, i10p_cfg$fpr)
 i10p1_year_sys <- 1 - i10p1_base$system_r^i10p_cfg$missions
 i10p1_pct <- function(p) paste0(round(100 * p), "%")
 
-# Kartki: kto pisze, liczba, zdanie z kartki, pytanie, warunek, gdzie wraca.
+# Kartki: kto pisze, liczba, zdanie z kartki, pytanie, czego na niej brakuje, gdzie wraca.
 i10p1_notes <- list(
   list(who = "OPERATOR", num = i10p1_pct(1 - i10p1_post), says = c("alarmów jest", "fałszywych"),
-    ask = c("Czy wierzyć", "alarmowi?"), cond = "wśród alarmów", back = "wraca: rozdz. 2"),
+    ask = c("Czy wierzyć", "alarmowi?"), miss = "że liczono wśród alarmów, a nie wśród okresów pracy", back = "wraca: rozdz. 2"),
   list(who = "SERWIS", num = i10p1_pct(i10p1_base$cooling_failure), says = c("okresów pracy kończy się", "awarią chłodzenia"),
-    ask = c("Czy układ wytrzyma", "okres pracy, gdy jest potrzebny?"), cond = "gdy jest zapotrzebowanie", back = "wraca: rozdz. 3"),
+    ask = c("Czy układ wytrzyma", "okres pracy, gdy jest potrzebny?"), miss = "że dotyczy okresów, w których chłodzenie jest potrzebne", back = "wraca: rozdz. 3"),
   list(who = "UTRZYMANIE", num = i10p1_pct(i10p1_year_sys), says = c("rocznie: ryzyko", "awarii chłodzenia"),
-    ask = c("Czy układ przepracuje", "trzy okresy pracy bez awarii?"), cond = "zapotrzebowanie pominięte", back = "pułapka: rozdz. 3"),
+    ask = c("Czy układ przepracuje", "trzy okresy pracy bez awarii?"), miss = sprintf("że rok to %s okresy po %s %s, każdy z nowymi elementami i stale potrzebnym chłodzeniem",
+      i10p_cfg$missions, i10p_cfg$time, i10p_cfg$unit), back = "pułapka: rozdz. 3"),
   list(who = "ANALITYK", num = as.character(round(1e4 * i10p1_base$top)), says = c("na 10 000 okresów pracy", "kończy się bez ochrony"),
-    ask = c("Jak często okres pracy", "zostaje bez ochrony?"), cond = "wśród wszystkich okresów pracy", back = "odpowiada zarządowi")
+    ask = c("Jak często okres pracy", "zostaje bez ochrony?"), miss = "skąd są dane i jak bardzo są pewne", back = "najbliżej pytania zarządu")
 )
 
 i10p1_frames <- list(
@@ -36,11 +37,11 @@ i10p1_frames <- list(
   list(name = "Pytania",
     text = "Każda liczba jest poprawnie policzona. Każda odpowiada jednak na inne pytanie.",
     read = NULL),
-  list(name = "Warunki",
-    text = "Liczby różni warunek: wśród których okresów pracy je liczono. Tego na kartkach nie było.",
+  list(name = "Czego brakuje na kartkach",
+    text = "Przy każdej liczbie zabrakło informacji, bez której łatwo ją źle zrozumieć: wśród czego liczono, za jaki czas, przy jakim stanie początkowym i na jakich danych.",
     read = NULL),
-  list(name = "Która liczba",
-    text = "Na pytanie zarządu odpowiada tylko ostatnia kartka. Pozostałe trzy wrócą jako składniki rachunku albo jako pułapki.",
+  list(name = "Kartka dla zarządu",
+    text = "Najbliżej pytania zarządu jest kartka analityka: mówi o utracie ochrony wśród wszystkich okresów pracy. Żeby ocenić, czy to ryzyko jest akceptowalne, potrzebny jest jeszcze limit. Ustalimy go w rozdziale 5.",
     read = sprintf("P(TOP) ≈ %s na okres pracy %s %s", i10p_p(i10p1_base$top), i10p_cfg$time, i10p_cfg$unit))
 )
 
@@ -92,17 +93,21 @@ i10p_1_ui <- i10p_panel("P1", "scena", "Cztery wyniki analizy i pytania, na któ
       n <- i10p1_notes[[j]]
       i10p1_card(j, tags$span(paste(n$says, collapse=" ")),
         tags$em(`data-from` = "2", paste(n$ask, collapse=" ")),
-        tags$strong(`data-from` = "3", n$cond),
+        tags$div(class = "case-missing", `data-from` = "3", tags$strong("Nie napisano:"), " ", n$miss),
         tags$span(`data-from` = "4", n$back))
     })),
     lapply(seq_along(i10p1_frames), function(i) tags$div(`data-desk` = c(0,2,3,4)[i],
       `data-name` = i10p1_frames[[i]]$name, i10p_frame_body(i10p1_frames[[i]]))),
     tags$div(`data-desk` = "1", `data-name` = "Głosowanie",
-      tags$h4("Od czego zacząć analizę przypadku?"),
-      tags$div(class = "lc-choices", `data-correct` = "audit", `data-reveal` = "i10_vote_check",
-        radioButtons("i10_vote", NULL, choices = c("Od definicji i audytu danych" = "audit", "Od wzoru" = "model", "Od najtańszego działania" = "cost"), selected = character(0))),
-      lc_check_button("i10_vote_check", "Sprawdź intuicję", "i10_vote"),
-      lc_choice_feedback("i10_vote", "i10_vote_feedback", list(".other" = lc_caption("Najpierw definicje, czas, warunki i źródła danych.")))),
+      tags$h4("Która kartka jest najbliżej pytania zarządu?"),
+      tags$div(class = "lc-choices", `data-correct` = "analyst", `data-reveal` = "i10_vote_check",
+        radioButtons("i10_vote", NULL, choices = c("Operator: 91% alarmów jest fałszywych" = "operator", "Serwis: 29% okresów pracy kończy się awarią chłodzenia" = "service", "Utrzymanie: 64% rocznie, ryzyko awarii chłodzenia" = "maintenance", "Analityk: 16 na 10 000 okresów pracy bez ochrony" = "analyst"), selected = character(0))),
+      lc_check_button("i10_vote_check", "Sprawdź odpowiedź", "i10_vote"),
+      lc_choice_feedback("i10_vote", "i10_vote_feedback", list(
+        operator = lc_caption("Ta liczba mówi, jak wierzyć alarmowi. Nie mówi, jak często komora zostaje bez ochrony."),
+        service = lc_caption("Ta liczba dotyczy tylko układu chłodzenia, i to wtedy, gdy jest potrzebny. Pomija, jak rzadko się to zdarza i czy detektor zadziałał."),
+        maintenance = lc_caption("Ta liczba zakłada, że chłodzenie jest potrzebne w każdym okresie pracy, a tak nie jest."),
+        analyst = lc_caption("Tylko ta kartka mówi o utracie ochrony wśród wszystkich okresów pracy.")))),
     tags$div(class="i10p-nav", i10p_prev_next())))
 
 

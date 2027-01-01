@@ -249,9 +249,11 @@ html[data-st] .lc-focus-btn {display:none}
 .case-value { font:700 2em/1.1 var(--upwr-mono) }
 .case-desk .case-slip { font-size:.9em; line-height:1.35 }
 .case-slip em { border-top:1px solid var(--upwr-rule); padding-top:.45em }
+.case-missing { border-top:1px solid var(--upwr-rule); padding-top:.45em }
 .case-slip [data-from="4"] { margin-top:auto; font-size:.9em }
 [data-scene="desk"] [hidden] { display:none !important }
 [data-scene="desk"] [data-desk="1"] { margin:.85em 0 }
+[data-scene="desk"] [data-desk="1"] .lc-choices { margin-top:.6em }
 @media(max-width:760px){.case-desk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .detector-pair { display:grid; grid-template-columns:1fr 3.4fr; gap:1em; align-items:center }
