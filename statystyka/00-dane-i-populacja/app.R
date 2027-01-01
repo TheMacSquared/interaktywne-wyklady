@@ -59,9 +59,11 @@ source(file.path(app_dir, "modules", "ch2_populacja.R"),      local = TRUE)
 source(file.path(app_dir, "modules", "ch3_parametr.R"),       local = TRUE)
 source(file.path(app_dir, "modules", "ch4_przypadek.R"),          local = TRUE)
 source(file.path(app_dir, "modules", "ch5_opis_wnioskowanie.R"), local = TRUE)
+source(file.path(app_dir, "modules", "ch6_formuly.R"), local = TRUE)
+source(file.path(app_dir, "modules", "ch7_warunki.R"), local = TRUE)
 source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
-.chapters <- list(ch0_ui, ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui)
+.chapters <- list(ch0_ui, ch1_ui, ch2_ui, ch3_ui, ch4_ui, ch5_ui, ch6_ui, ch7_ui)
 
 source(file.path(shared_root, "prototypy", "panels.R"), local = TRUE)
 
@@ -78,6 +80,7 @@ ui <- lecture_page(
     prototype_assets("00", shared_root),
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
     includeScript(file.path(project_root, "R", "story_art.js")),
-    includeScript(file.path(app_dir, "modules", "scenes.js"))
+    includeScript(file.path(app_dir, "modules", "scenes.js")),
+    includeScript(file.path(app_dir, "modules", "warunki.js"))
   )
 )

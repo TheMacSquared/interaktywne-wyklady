@@ -37,7 +37,15 @@ dane_terms <- list(
   lc_term("opis", "Statystyka opisowa", at = "ch5-dwa-zadania",
     def = "Streszcza zebrane dane liczbami i wykresami. Jej wyniki dotyczą tylko zbadanych obserwacji."),
   lc_term("wnioskowanie", "Wnioskowanie statystyczne", at = "ch5-dwa-zadania",
-    def = "Przenoszenie wyników z próby na populację. Zawsze niesie niepewność i zakłada, że próba nie faworyzuje żadnej grupy.")
+    def = "Przenoszenie wyników z próby na populację. Zawsze niesie niepewność i zakłada, że próba nie faworyzuje żadnej grupy."),
+  lc_term("wyliczona", "Zmienna wyliczona", at = "ch6-wyliczona",
+    def = HTML("Nowa kolumna obliczona formułą z innych kolumn, osobno w każdym wierszu, np. <code>students / teachers</code>.")),
+  lc_term("warunek", "Warunek", at = "ch7-warunki",
+    def = HTML("Zapis, który w każdym wierszu jest prawdziwy albo fałszywy, np. <code>dojazd &gt; 30</code>. Równość sprawdza <code>==</code>, tekst stoi w cudzysłowie, warunki łączą <code>and</code> i <code>or</code>.")),
+  lc_term("przeksztalcona", "Zmienna przekształcona", at = "ch7-przeksztalcona",
+    def = "Nowa kolumna, w której wartości zmiennej źródłowej zamieniono na kategorie według reguł sprawdzanych od góry."),
+  lc_term("filtr", "Filtr", at = "ch7-filtry",
+    def = "Warunek, który ogranicza wszystkie analizy w pliku do spełniających go obserwacji. Zmienia \\(n\\).")
 )
 
 dane_drawer <- lc_drawer(dane_terms)

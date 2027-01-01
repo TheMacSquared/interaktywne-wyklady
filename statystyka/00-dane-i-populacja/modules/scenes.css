@@ -77,3 +77,16 @@
 .lc-sc-sign-t { font: 700 16px var(--upwr-mono); fill: var(--upwr-surface); letter-spacing: .12em; }
 .lc-sc-door { fill: #a9784a; stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
 .lc-sc-room { fill: var(--upwr-surface-sunken); stroke: var(--upwr-ink-subtle); stroke-width: 1.5; }
+
+/* pole warunku (warunki.js) */
+.lc-cond-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4em .8em; margin-bottom: .7em; }
+.lc-cond-row label { margin: 0; font-weight: 600; }
+.lc-cond-input { flex: 1 1 14em; min-width: 0; padding: .5em .7em; font: 500 1em var(--upwr-mono); color: var(--upwr-ink); background: var(--upwr-surface); border: 1.5px solid var(--upwr-rule); border-radius: 6px; }
+.lc-cond-input:focus-visible { outline: 2px solid var(--upwr-accent); outline-offset: 1px; }
+.lc-cond.is-error .lc-cond-input { border-color: var(--upwr-accent); }
+.lc-cond .lc-action { font-family: var(--upwr-mono); font-size: .8em; }
+.lc-cond-status { min-height: 4em; }
+.lc-cond.is-error .lc-cond-status { color: var(--upwr-accent); }
+.lc-cond .lc-tbl td:last-child { min-width: 6em; font-family: var(--upwr-mono); font-size: .94em; }
+.lc-cond tr.is-out > * { color: var(--upwr-ink-subtle); background: color-mix(in srgb, var(--upwr-rule-soft) 35%, transparent); }
+:is(#ch-formuly, #ch-warunki) :is(p, li, .lc-tbl) code { white-space: nowrap; }

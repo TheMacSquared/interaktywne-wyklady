@@ -165,6 +165,13 @@ ch5_ui <- list(
        daje taki obraz, zależy od n.",
       "Opis dotyczy próby, wnioskowanie przenosi wynik na populację
        i zawsze niesie niepewność."
+    ),
+
+    lc_chapter_next(
+      num       = "06",
+      title     = "Zmienna wyliczona i zapis formuł",
+      lead      = "jak w LOS-stat dodać kolumnę, której brakuje w danych",
+      target_id = "ch-formuly"
     )
   )
 )

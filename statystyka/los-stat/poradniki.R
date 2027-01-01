@@ -71,6 +71,112 @@ addResourcePath("los-stat", file.path(.los_stat_dir, "img"))
     )
   ),
 
+  "zmienna-wyliczona" = list(
+    title   = "Zmienna wyliczona",
+    version = "1.6.0",
+    intro   = tagList("Ilu uczniów przypada w każdym okręgu na jednego nauczyciela? Otwórz
+      z Biblioteki zbiór ", .los_ui("Kalifornijskie szkoły (CASchools)"), ". Potrzebne są
+      kolumny ", .los_var("students"), " i ", .los_var("teachers"), "."),
+    steps = list(
+      .los_step("Oblicz",
+        .los_shot("wyliczona-oblicz.webp", 1236, 706,
+          "Karta Dane z zaznaczoną komórką w kolumnie teachers i przyciskiem Oblicz.",
+          .los_click(c(1043, 400), c(842, 309, 1043, 478)),
+          .los_click(c(760, 121), c(612, 118, 760, 185))),
+        "Na karcie ", .los_ui("Dane"), " kliknij komórkę w kolumnie ", .los_var("teachers"),
+        ", a potem ", .los_ui("Oblicz"), ". Nowa kolumna stanie obok zaznaczonej."),
+      .los_step("Formuła",
+        .los_shot("wyliczona-formula.webp", 1194, 682,
+          "Edytor zmiennej wyliczonej: nazwa student_teacher_ratio i formuła students / teachers.",
+          .los_click(c(700, 90), c(88, 60, 1081, 119)),
+          .los_click(c(700, 250), c(144, 202, 1081, 300)),
+          .los_click(c(1126, 128), c(1086, 24, 1165, 104))),
+        "Wpisz nazwę ", .los_var("student_teacher_ratio"), " i formułę ",
+        .los_var("students / teachers"), ". Zatwierdź ją klawiszem Enter i zamknij edytor strzałką."),
+      .los_step("Nowa kolumna",
+        .los_shot("wyliczona-kolumna.webp", 1194, 682,
+          "Arkusz z nową kolumną obok kolumn students i teachers."),
+        "W pierwszym okręgu 195 / 10.9 = 17.89 ucznia na nauczyciela. Kropka przy nazwie kolumny
+         oznacza zmienną wyliczoną. Formułę można później zmienić po kliknięciu ", .los_ui("Edytuj"), ".")
+    )
+  ),
+
+  "zmienna-przeksztalcona" = list(
+    title   = "Zmienna przekształcona",
+    version = "1.6.0",
+    intro   = tagList("Podzielimy okręgi na trzy kategorie według odsetka uczniów z dotacją do obiadów (",
+      .los_var("lunch"), "): powyżej 60%, powyżej 30% i pozostałe. Otwórz z Biblioteki zbiór ",
+      .los_ui("Kalifornijskie szkoły (CASchools)"), "."),
+    steps = list(
+      .los_step("Przekształcenie",
+        .los_shot("przeksztalcona-przycisk.webp", 1236, 706,
+          "Karta Dane z zaznaczoną komórką w kolumnie lunch i przyciskiem Przekształcenie.",
+          .los_click(c(660, 360), c(458, 309, 660, 437)),
+          .los_click(c(1060, 121), c(805, 118, 1060, 185))),
+        "Na karcie ", .los_ui("Dane"), " kliknij komórkę w kolumnie ", .los_var("lunch"),
+        ", a potem ", .los_ui("Przekształcenie"), "."),
+      .los_step("Reguły",
+        .los_shot("przeksztalcona-reguly.webp", 1454, 831,
+          "Edytor zmiennej przekształconej: dwie reguły dla zmiennej lunch i kategoria niski w pozostałych przypadkach.",
+          .los_click(c(700, 74), c(73, 49, 1320, 98)),
+          .los_click(c(626, 175), c(436, 157, 606, 194)),
+          .los_click(c(880, 244), c(73, 206, 1361, 283)),
+          .los_click(c(880, 330), c(73, 291, 1361, 368)),
+          .los_click(c(690, 402), c(73, 376, 1361, 428)),
+          .los_click(c(1402, 112), c(1368, 19, 1435, 86))),
+        "Wpisz nazwę i dodaj drugą regułę. Wypełnij obie reguły, zaczynając od progu 60,
+         a na końcu kategorię dla pozostałych. Cudzysłowu tu nie trzeba. Zamknij edytor strzałką."),
+      .los_step("Nowa kolumna",
+        .los_shot("przeksztalcona-kolumna.webp", 1194, 682,
+          "Arkusz z kolumną lunch i nową kolumną o wartościach niski, średni, wysoki."),
+        "Porównaj nową kolumnę z ", .los_var("lunch"), ": 2% to odsetek niski, 47.9% średni,
+         a 76.3% wysoki. Nowej zmiennej można używać jak każdej zmiennej jakościowej.")
+    )
+  ),
+
+  "filtr" = list(
+    title   = "Filtr obserwacji",
+    version = "1.6.0",
+    intro   = tagList("Jaki jest średni wynik z matematyki w okręgach typu KK-08, które mają
+      ponad 1000 uczniów? Otwórz z Biblioteki zbiór ",
+      .los_ui("Kalifornijskie szkoły (CASchools)"), "."),
+    steps = list(
+      .los_step("Filtry",
+        .los_shot("filtr-przycisk.webp", 1456, 832,
+          "Karta Dane z przyciskiem Filtry.",
+          .los_click(c(1345, 94), c(1240, 90, 1345, 154))),
+        "Na karcie ", .los_ui("Dane"), " kliknij ", .los_ui("Filtry"), "."),
+      .los_step("Warunek",
+        .los_shot("filtr-warunek.webp", 1454, 831,
+          "Edytor filtra z warunkiem grades == \"KK-08\" and students > 1000.",
+          .los_click(c(900, 140), c(205, 121, 1345, 160)),
+          .los_click(c(1402, 112), c(1368, 19, 1435, 86))),
+        "Wpisz warunek ", .los_var("grades == \"KK-08\" and students > 1000"),
+        " i zatwierdź klawiszem Enter. Zamknij edytor strzałką."),
+      .los_step("Odfiltrowane wiersze",
+        .los_shot("filtr-wiersze.webp", 1456, 832,
+          "Arkusz z kolumną filtra: pominięte wiersze są szare, na dole napis Odfiltrowano 251."),
+        "Szare wiersze nie wejdą do analiz. Pod tabelą widać, że z 420 okręgów odfiltrowano 251,
+         więc zostało 169."),
+      .los_step("Wynik",
+        .los_shot("filtr-wynik.webp", 1167, 667,
+          "Statystyki opisowe zmiennej math po włączeniu filtra: N = 169, średnia 652.5."),
+        "Statystyki opisowe zmiennej ", .los_var("math"), " dotyczą teraz tylko wybranych okręgów:
+         N = 169, średnia 652.5. Nad tabelą nie ma informacji o filtrze, dlatego sprawdzaj N."),
+      .los_step("Wyłączenie",
+        .los_shot("filtr-wylaczenie.webp", 1456, 832,
+          "Edytor filtra z przełącznikiem aktywny.",
+          .los_click(c(1345, 94), c(1240, 90, 1345, 154)),
+          .los_click(c(1122, 341), c(1136, 324, 1284, 358))),
+        "Ponownie kliknij ", .los_ui("Filtry"), " i przełącznikiem wyłącz filtr. Warunek zostanie
+         zapisany, więc można go później włączyć."),
+      .los_step("Bez filtra",
+        .los_shot("filtr-bez.webp", 1167, 667,
+          "Statystyki opisowe zmiennej math po wyłączeniu filtra: N = 420, średnia 653.3."),
+        "Ta sama tabela przeliczyła się sama: N = 420, średnia 653.3.")
+    )
+  ),
+
   "tabela-liczebnosci" = list(
     title   = "Tabela liczebności i dominanta",
     version = "1.6.0",

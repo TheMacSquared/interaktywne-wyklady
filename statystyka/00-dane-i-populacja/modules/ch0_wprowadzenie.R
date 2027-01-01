@@ -54,6 +54,10 @@ ch0_ui <- lecture_chapter(
       caption = "Pięć pytań o jeden egzamin"
     ),
 
+    lc_p("Dwa ostatnie rozdziały dotyczą programu LOS-stat, którego używamy na zajęciach.
+      Pokazują, jak dodać do danych nową zmienną, podzielić obserwacje na kategorie
+      i wybrać ich część. Przydadzą się przy pierwszych ćwiczeniach na danych."),
+
     lc_h2("ch0-start", "Od czego zaczynamy"),
 
     lc_p("To pierwszy wykład, więc nie zakładamy żadnej wiedzy ze statystyki.
