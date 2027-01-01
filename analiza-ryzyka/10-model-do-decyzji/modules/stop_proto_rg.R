@@ -81,8 +81,8 @@ i10p_8_ui <- i10p_panel("P8", "scena", "Wymiana wentylatorów w ciągu 3000 h pr
   i10p8_timeline,
   lc_caption("Jeden pasek to jeden wentylator. Im ciemniejszy, tym wentylator jest starszy."),
   lc_sf_figure("i10_odnowa",
-    control = lc_segmented("i10p8_model", "Jak psuje się wentylator",
-      c("Zużywa się (Weibull)" = "weibull", "Psuje się przypadkowo (wykładniczy)" = "exp")),
+    control = lc_segmented("i10p8_model", "Model wentylatora",
+      c("Weibull" = "weibull", "Wykładniczy" = "exp")),
     toolbar = lc_readouts(
       i10p_read("a", "Bez wymiany", "var(--upwr-ink)"),
       i10p_read("b", paste0("Wymiana co ", i10p_cfg$time, " ", i10p_cfg$unit), i10p8_cols[2]),
