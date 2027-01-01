@@ -1946,10 +1946,9 @@ section[data-lc-static-chapter][hidden] { display: none !important; }
 html[data-lc-theme="dark"] .lc-note-def>.lc-note-l{color:var(--upwr-bg)}
 .lc-note-def>.lc-note-b{color:var(--upwr-ink)}
 .lc-note-def .lc-note-t{margin-bottom:.6em;font-family:var(--upwr-serif);font-size:calc(19px*var(--lc-font-scale));font-weight:600;line-height:1.3}
-/* Zadanie przed widgetem: zabarwione tło, etykieta nad treścią */
-.lc-note-try{margin:1.7em 0;border-top:0;padding:1em 1.3em 1.1em;background:color-mix(in srgb,var(--upwr-cat-szalwia) 9%,var(--upwr-surface));border-radius:6px;--lc-im-bg:var(--upwr-surface)}
+/* Zadanie przed widgetem: układ notki, zielona kreska i etykieta */
+.lc-note-try{border-top-color:var(--upwr-cat-szalwia)}
 .lc-note-try>.lc-note-l{color:var(--upwr-cat-szalwia)}
-.lc-note-try>.lc-note-b{color:var(--upwr-ink)}
 
 /* Listy w tekście: punkty na tle (lc_list) albo pojęcia obok siebie (lc_columns) */
 .lc-chapter>.lc-list,.lc-list{margin:1.3em 0;padding:.9em 1.3em .9em 2.3em;background:var(--upwr-surface);border-radius:6px;--lc-im-bg:var(--upwr-bg)}
@@ -2044,7 +2043,6 @@ html[data-lc-theme="dark"] .lc-note-def>.lc-note-l{color:var(--upwr-bg)}
 .lc-chips-l{color:var(--upwr-ink-subtle);margin-right:.2em}
 
 @container (max-width:560px){
-  .lc-note-try{padding-right:.9em;padding-left:.9em}
   .lc-columns>li{display:block}
   .lc-chapter>.lc-columns,.lc-columns{grid-template-columns:minmax(0,1fr)}
   .lc-columns>li+li{margin-top:1em;padding-top:1em;border-top:1px solid var(--upwr-rule);border-left:0}

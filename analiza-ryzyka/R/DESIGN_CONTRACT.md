@@ -392,8 +392,7 @@ Tekst pomocniczy (`--upwr-ink-subtle`) ma w jasnym motywie kolor `#6e665c`
 Wykład ma formę skryptu: ciągły tekst w jednej kolumnie, bez marginesu bocznego.
 Hierarchię niesie typografia: etykiety, numeracja, odstępy, kreski. Ramkę albo
 tło dostają tylko elementy, które warto znaleźć wzrokiem: widgety
-(`figure_panel()`), definicje (`kind = "def"`), zadania przed widgetem
-(`kind = "try"`), pułapki (`lc_warn()`) i listy (`lc_list()`, `lc_columns()`).
+(`figure_panel()`), definicje (`kind = "def"`), pułapki (`lc_warn()`) i listy (`lc_list()`, `lc_columns()`).
 Akapitów, przykładów i zwykłych notek nie zamieniamy w kafelki.
 
 | Blok | Komponent |
@@ -401,7 +400,7 @@ Akapitów, przykładów i zwykłych notek nie zamieniamy w kafelki.
 | Akapit | `lc_p()` |
 | Notka z etykietą (Uwaga, Przykład, Jak czytać, Zasada…) | `lc_note(label, ...)`; „Zasada”: `rule = TRUE` |
 | Definicja | `lc_note(..., kind = "def")` (w analizie ryzyka `risk_definition()`): ramka, plakietka i tytuł jak w scenie |
-| Zadanie przed widgetem („Do zrobienia”) | `lc_note(..., kind = "try")` (w analizie ryzyka `risk_try()`): zabarwione tło |
+| Zadanie przed widgetem („Do zrobienia”) | `lc_note(..., kind = "try")` (w analizie ryzyka `risk_try()`): układ notki z zieloną kreską i etykietą, bez tła |
 | Lista w tekście | `lc_list()` albo `lc_columns()`; zob. „Listy w tekście” w `shared/DESIGN_CONTRACT.md` |
 | Wzór | `lc_formula_box()` (bez tła) |
 | Zapis w zdaniu | zwykły tekst, składany przy budowaniu; zob. „Zapis matematyczny w zdaniach” w `shared/DESIGN_CONTRACT.md` |

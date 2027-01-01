@@ -1878,7 +1878,7 @@ lc_crosstab <- function(tab, measure = c("n", "row", "col"), target = NULL,
 # rule = TRUE tylko dla „Zasady”: najwyżej jedna na sekcję.
 # title: pogrubiony tytuł nad treścią (np. termin definicji, tytuł przykładu).
 # kind: "def" — definicja w ramce z plakietką, jak scena; "try" — zadanie przed
-# widgetem, na zabarwionym tle; "note" — notka w tekście, pod cienką kreską.
+# widgetem, pod zieloną kreską; "note" — notka w tekście, pod cienką kreską.
 lc_note <- function(label, ..., rule = FALSE, title = NULL, kind = c("note", "def", "try")) {
   kind <- match.arg(kind)
   tags$div(class = .lc_classes("lc-note", if (isTRUE(rule)) "lc-note-rule",
