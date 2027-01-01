@@ -3,7 +3,7 @@
 #   i10p_9_ui — Scena „Redukcja układu chłodzenia do jednej liczby” (P9), pięć kroków:
 #               29 elementów, te same elementy w kolorowych grupach, cztery bloki, trzy bloki
 #               (wentylatory razem) i jeden blok. Obok stoją osoby zainteresowane wynikami
-#               grup, a na dole kierownik, który pyta o cały układ.
+#               grup; w ostatnim kroku zastępuje je kierownik, który pyta o cały układ.
 #
 # Całą rycinę rysuje R (jeden SVG z warstwami), krok i wybraną grupę przełącza scena
 # „szczegoly” w modules/proto_rh.js. Niezawodności grup są takie jak w i10p_mission();
@@ -49,11 +49,11 @@ i10rh_groups <- list(
   V = list(name = "Wentylatory razem", r = i10re_m_exp$parallel_r, fill = "#f6cdb8",
     calc = sprintf("1 − (1 − %s)²", i10rh_num(i10re_m_exp$fan_r))),
   K = list(name = "Cały układ", r = i10re_m_exp$system_r, fill = "#c9d3e6", who = "Kierownik utrzymania",
-    ask = "Czy chłodzenie przetrwa cały okres pracy, 1000 h?",
+    ask = c("Czy chłodzenie", "przetrwa cały okres", "pracy, 1000 h?"),
     calc = i10rh_mul(c(i10re_m_exp$power_r, i10re_m_exp$controller_r, i10re_m_exp$parallel_r))))
 
 # ---- Rysunek -----------------------------------------------------------------
-# viewBox 1000 × 690: schemat do x = 700, osoby od x = 726. Sześć kolumn elementów.
+# viewBox 1000 × 570: schemat do x = 700, osoby od x = 726. Sześć kolumn elementów.
 
 i10rh_col <- function(k) 30 + (k - 1) * 112   # lewy brzeg elementu w kolumnie k
 i10rh_w <- 98
@@ -131,18 +131,20 @@ i10rh_people <- local({
       rs_text(812, y - 20, g$ask[1], 15, weight = 400, anchor = "start"), rs_text(812, y, g$ask[2], 15, weight = 400, anchor = "start"),
       sprintf('<text class="i10p-mono i10rh-answer" x="812" y="%g" font-size="27" font-weight="700">%s</text>', y + 44, i10rh_num(g$r))))
   }, ""), collapse = ""),
-  sprintf('<g class="i10rh-person is-boss" data-i10p="group" data-value="K" role="button" tabindex="0" aria-label="%s: %s">', boss$who, boss$ask),
-  sprintf('<rect class="i10rh-card" x="18" y="576" width="976" height="108" rx="10" style="--tone:%s"/>', boss$fill),
-  rs_at(62, 678, rs_person(top = rs_col$night, shade = "#0e1d30", hair = "#6b6b70", arms = "hold", mood = "calm",
-    extra = '<rect x="-14" y="-104" width="28" height="20" rx="2" fill="#fffdf3" stroke="#365475"/>'), sx = .62),
-  rs_text(108, 622, boss$who, 17, weight = 700, anchor = "start"), rs_text(108, 648, boss$ask, 15, weight = 400, anchor = "start"),
-  sprintf('<text class="i10p-mono i10rh-answer" x="812" y="642" font-size="34" font-weight="700">%s</text></g>', i10rh_num(boss$r)))
+  sprintf('<g class="i10rh-person is-boss" data-i10p="group" data-value="K" role="button" tabindex="0" aria-label="%s: %s">', boss$who, paste(boss$ask, collapse = " ")),
+  sprintf('<rect class="i10rh-card" x="726" y="134" width="268" height="300" rx="10" style="--tone:%s"/>', boss$fill),
+  rs_at(778, 420, rs_person(top = rs_col$night, shade = "#0e1d30", hair = "#6b6b70", arms = "hold", mood = "pleased",
+    extra = '<rect x="-14" y="-104" width="28" height="20" rx="2" fill="#fffdf3" stroke="#365475"/>'), sx = 1.3),
+  rs_text(830, 186, "Kierownik", 19, weight = 700, anchor = "start"), rs_text(830, 208, "utrzymania", 19, weight = 700, anchor = "start"),
+  rs_text(830, 244, boss$ask[1], 15.5, weight = 400, anchor = "start"), rs_text(830, 265, boss$ask[2], 15.5, weight = 400, anchor = "start"),
+  rs_text(830, 286, boss$ask[3], 15.5, weight = 400, anchor = "start"),
+  sprintf('<text class="i10p-mono i10rh-answer" x="830" y="346" font-size="40" font-weight="700">%s</text></g>', i10rh_num(boss$r)))
 })
 
 i10rh_svg <- local({
   d <- i10rh_detail; y <- i10rh_y; yc <- 284
   part <- function(key, zone, body) sprintf('<g class="i10rh-part" data-i10p="group" data-value="%s">%s%s</g>', key, zone, body)
-  HTML(paste0('<svg class="i10p-svg i10rh" viewBox="0 0 1000 690" role="group" aria-label="Schemat układu chłodzenia z 29 elementów, podzielony na zasilanie, sterownik i dwa wentylatory.">',
+  HTML(paste0('<svg class="i10p-svg i10rh" viewBox="0 0 1000 570" role="group" aria-label="Schemat układu chłodzenia z 29 elementów, podzielony na zasilanie, sterownik i dwa wentylatory.">',
     '<g class="i10rh-fine"><g class="i10rh-wires">', d$wires, '</g>',
     part("Z", i10rh_zone("Z", y[["Z"]] - 82, 160, "Zasilanie"), d$Z),
     part("C", i10rh_zone("C", y[["C"]] - 82, 160, "Sterownik"), d$C),
@@ -177,10 +179,12 @@ i10rh_css <- tags$style(HTML("
   .i10rh-layer.is-on { opacity: 1; }
   .i10rh-block.is-on { opacity: 1; transform: none; pointer-events: auto; }
   [data-step='1'] .i10rh-zone { opacity: 1; }
-  .i10p-scene:not([data-step='0']) .i10rh-person:not(.is-boss) .i10rh-card, [data-step='4'] .i10rh-card { fill: var(--tone); }
+  .i10p-scene:not([data-step='0']) .i10rh-card { fill: var(--tone); }
+  .i10rh-person { transition: opacity .5s, visibility .5s; }
+  .i10p-scene:not([data-step='4']) .is-boss, [data-step='4'] .i10rh-person:not(.is-boss) { opacity: 0 !important; visibility: hidden; }
   .is-coarse .i10rh-fine { opacity: 0; pointer-events: none; }
   .is-coarse .i10rh-coarse { opacity: 1; }
-  .is-coarse .i10rh-person:not(.is-boss) .i10rh-answer, [data-step='4'] .i10rh-answer { opacity: 1; }
+  .is-coarse .i10rh-answer { opacity: 1; }
   [data-pick] .i10rh-part:not(.is-picked), [data-pick] .i10rh-block.is-on:not(.is-picked), [data-pick] .i10rh-person:not(.is-picked) { opacity: .18; }
   [data-pick]:not([data-pick='K']) .i10rh-wires { opacity: .18; }
   [data-pick] .is-picked .i10rh-answer { opacity: 1; }
@@ -191,10 +195,10 @@ i10rh_css <- tags$style(HTML("
 i10rh_steps <- list(
   list(name = "Wszystkie elementy", say = sprintf("Tak wygląda układ chłodzenia Bananpolu narysowany w szczegółach: %d elementów, każdy z niezawodnością na 1000 h. Rachunek jest możliwy, ale żadna z tych osób nie znajdzie tu szybko odpowiedzi na swoje pytanie.", i10rh_count)),
   list(name = "Grupy elementów", say = "Kolory pokazują, które elementy pracują na wspólny wynik. Elektryka interesuje tylko zasilanie, automatyka sterownik, a mechanika wentylatory. Kliknij osobę albo grupę, aby zobaczyć jej rachunek."),
-  list(name = "Cztery bloki", say = "Każda grupa jest teraz jednym blokiem z jedną liczbą. Każda osoba ma swoją odpowiedź, a schemat mieści się w czterech blokach. Kierownika nie interesują jednak części, tylko cały układ, więc zwijamy dalej."),
+  list(name = "Cztery bloki", say = "Każda grupa jest teraz jednym blokiem z jedną liczbą. Każda osoba ma swoją odpowiedź, a schemat mieści się w czterech blokach. Kierownik utrzymania pyta jednak o cały układ, więc zwijamy dalej."),
   list(name = "Trzy bloki", say = "Wystarcza jeden wentylator, więc para zawodzi tylko wtedy, gdy zawiodą oba. Mnożymy zawodności i wynik odejmujemy od jedynki.",
     read = paste(i10rh_groups$V$calc, "=", i10rh_num(i10rh_groups$V$r))),
-  list(name = "Jeden blok", say = "Każdy z trzech bloków jest konieczny, więc mnożymy niezawodności. Kierownik dostaje jedną liczbę.",
+  list(name = "Jeden blok", say = "Każdy z trzech bloków jest konieczny, więc mnożymy niezawodności. Trzy osobne odpowiedzi zastępuje jedna liczba dla kierownika.",
     read = sprintf("%s = %s, czyli P(S | I) = %s", i10rh_groups$K$calc, i10rh_num(i10rh_groups$K$r), i10rh_num(1 - i10rh_groups$K$r))))
 
 i10p_9_ui <- i10p_scene_ui("P9", "scena", "Redukcja układu chłodzenia do jednej liczby", "szczegoly", proto = FALSE,

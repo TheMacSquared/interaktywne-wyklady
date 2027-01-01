@@ -12,7 +12,7 @@
 //   i10m_inspection     — Dodatek: partia zaworów (same odczyty)
 //   i10m_life           — Karta 2: oba modele czasu życia wentylatora
 //   i10m_system         — Redukcja: elementy systemu w tym samym okresie pracy (schemat blokowy)
-//   i10m_fta            — Integracja: P(I), P(D | I), P(S | I) i P(TOP)
+//   i10m_fta            — Integracja: drzewo błędów z bieżącymi P(I), P(D | I), P(S | I) i P(TOP)
 //   i10m_interventions  — Opcje: P(TOP) po każdym działaniu, budżet
 //   i10m_scenarios      — Niepewność: opcje w trzech scenariuszach
 //   i10m_memo           — Notatka: wynik, działanie, kryterium (sam tekst)
@@ -99,25 +99,26 @@
       if (!fig.contains(e.target)) fig.dispatchEvent(new CustomEvent("lc:sf-redraw"));
     });
   }
-  // Panel układu powtarza dwie kontrolki karty 2; obie kopie mają zawsze tę samą wartość.
-  var TWINS = [["i10_time", "i10_sys_time"], ["i10_life_model", "i10_sys_model"]];
+  // Panele układu i drzewa powtarzają kontrolki kart 1 i 2; wszystkie kopie mają tę samą wartość.
+  var TWINS = [["i10_time", "i10_sys_time"], ["i10_life_model", "i10_sys_model", "i10_fta_model"], ["i10_sens", "i10_fta_sens"]];
   function mirror(e) {
     var key = e.target && (e.target.id || e.target.name);
-    TWINS.forEach(function (pair) {
-      var at = pair.indexOf(key);
-      if (at < 0) return;
-      var other = document.getElementById(pair[1 - at]);
-      if (!other) return;
-      if (other.classList.contains("lc-seg-input")) {
-        other = other.querySelector('input[value="' + e.target.value + '"]');
-        if (other.checked) return;
-        other.checked = true;
-      } else {
-        if (other.value === e.target.value) return;
-        other.value = e.target.value;
-      }
-      other.dispatchEvent(new Event(e.type, { bubbles: true }));
+    TWINS.forEach(function (ids) {
+      if (ids.indexOf(key) >= 0) ids.forEach(function (id) { if (id !== key) copyTo(id, e); });
     });
+  }
+  function copyTo(id, e) {
+    var other = document.getElementById(id);
+    if (!other) return;
+    if (other.classList.contains("lc-seg-input")) {
+      other = other.querySelector('input[value="' + e.target.value + '"]');
+      if (other.checked) return;
+      other.checked = true;
+    } else {
+      if (other.value === e.target.value) return;
+      other.value = e.target.value;
+    }
+    other.dispatchEvent(new Event(e.type, { bubbles: true }));
   }
   document.addEventListener("input", mirror);
   document.addEventListener("change", mirror);
@@ -205,23 +206,44 @@
     }
   };
 
+  // Drzewo błędów z bieżącymi liczbami; paski w zdarzeniach mają wspólną skalę 0–1.
+  function treeEvent(x, y, w, fill, name, p) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="88" rx="8" fill="' + fill + '" stroke="#365475" stroke-width="1.4"/>' +
+      '<text x="' + (x + w / 2) + '" y="' + (y + 23) + '" font-size="14.5" text-anchor="middle">' + name + "</text>" +
+      '<text class="i10p-mono" x="' + (x + w / 2) + '" y="' + (y + 53) + '" font-size="24" font-weight="700" text-anchor="middle">' + R.fmtP(p) + "</text>" +
+      '<rect x="' + (x + 14) + '" y="' + (y + 67) + '" width="' + (w - 28) + '" height="9" rx="4.5" fill="#ffffff"/>' +
+      '<rect x="' + (x + 14) + '" y="' + (y + 67) + '" width="' + ((w - 28) * p).toFixed(1) + '" height="9" fill="#d7633c"/>';
+  }
+  function treeGate(x, y, label) {
+    return '<rect x="' + (x - 34) + '" y="' + (y - 13) + '" width="68" height="26" rx="13" fill="#365475"/>' +
+      '<text class="i10p-mono" x="' + x + '" y="' + (y + 5) + '" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">' + label + "</text>";
+  }
+  function treeStage(b) {
+    var or = 1 - (1 - b.miss) * b.system_r;
+    return '<svg class="i10p-svg" style="max-width:800px" viewBox="0 0 800 404" role="img" aria-label="Drzewo błędów: utrata ochrony ' + R.fmtP(b.top) +
+      ", przegrzanie " + R.fmtP(b.initiation) + ", niewykrycie " + R.fmtP(b.miss) + ", awaria chłodzenia " + R.fmtP(b.cooling_failure) + '.">' +
+      '<path class="i10p-link" d="M330,80 V112 M150,166 V112 H540 V166 M540,248 V284 M420,308 V284 H665 V308"/>' +
+      '<rect x="190" y="6" width="280" height="76" rx="8" fill="#142842"/>' +
+      '<text x="330" y="30" font-size="14.5" text-anchor="middle" fill="#ffffff">TOP: utrata ochrony w okresie pracy</text>' +
+      '<text class="i10p-mono" x="330" y="64" font-size="27" font-weight="700" text-anchor="middle" fill="#ffffff">' + R.fmtP(b.top) + "</text>" +
+      treeGate(330, 112, "ORAZ") + treeGate(540, 281, "LUB") +
+      treeEvent(40, 160, 220, "#ffdfa8", "I: przegrzanie komory", b.initiation) +
+      treeEvent(405, 160, 270, "#eef2f5", "D ∪ S: brak detekcji lub chłodzenia", or) +
+      treeEvent(310, 308, 220, "#f6cdb8", "D: niewykrycie przegrzania", b.miss) +
+      treeEvent(555, 308, 230, "#c9d3e6", "S: chłodzenie nie wytrzyma", b.cooling_failure) + "</svg>";
+  }
   figures.i10m_fta = {
-    draw: function (v, P) {
-      var b = mission(settings(), "none"), cols = R.cat(4), layers = [], labels = {};
-      // Kolejność jak w drzewie (nie alfabetyczna), stała oś 0–1 i wartości nad słupkami.
-      var nodes = [["P(I)", b.initiation], ["P(D | I)", b.miss], ["P(S | I)", b.cooling_failure], ["P(TOP)", b.top]];
-      nodes.forEach(function (n, i) {
-        labels[i + 1] = n[0];
-        layers.push({ type: "bins", data: [[i + 0.55, i + 1.45, n[1]]], color: cols[i], stroke: P.surface });
-      });
-      nodes.forEach(function (n, i) { layers.push({ type: "text", x: i + 1, y: n[1], text: R.fmtP(n[1]), color: P.ink }); });
-      return { x: [0.4, 4.6], y: [0, 1], layers: layers, xLabels: labels, xName: "", yName: "Prawdopodobieństwo",
-        aria: "Prawdopodobieństwo przegrzania komory, warunkowe prawdopodobieństwa niepowodzeń oraz wynik na jeden okres pracy." };
-    },
     update: function (el) {
-      var s = settings(), top = mission(s, "none").top;
-      S.setValue(el, "fta_top", R.fmtP(top)); S.setValue(el, "fta_freq", R.naturalFrequency(top, 10000));
-      S.setValue(el, "fta_settings", settingsLabel(s));
+      var s = settings(), b = mission(s, "none");
+      var base = mission({ time: DEFAULTS.i10_time, model: DEFAULTS.i10_life_model, power: DEFAULTS.i10_power,
+        controller: DEFAULTS.i10_controller, init: DEFAULTS.i10_init, sens: DEFAULTS.i10_sens }, "none").top;
+      var change = Math.round(100 * (b.top / base - 1));
+      el.querySelector('[data-role="stage"]').innerHTML = treeStage(b);
+      S.setValue(el, "fta_top", R.fmtP(b.top)); S.setValue(el, "fta_freq", R.naturalFrequency(b.top, 10000));
+      S.setValue(el, "fta_line", "P(TOP) = " + R.fmtP(b.initiation) + " · [1 − " + R.fmtP(1 - b.miss) + " · " + R.fmtP(b.system_r) + "] = " + R.fmtP(b.top));
+      S.setValue(el, "fta_note", Math.abs(b.top - base) < 1e-12 ? "To wynik dla danych Bananpolu."
+        : "Dla danych Bananpolu P(TOP) wynosi " + R.fmtP(base) + "; przy tych ustawieniach jest " +
+          (change ? "o " + Math.abs(change) + "% " + (change < 0 ? "mniejsze" : "większe") : "prawie takie samo") + ".");
     }
   };
 

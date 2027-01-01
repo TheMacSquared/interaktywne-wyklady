@@ -1,7 +1,7 @@
 // Prototypy punktów stop wykładu 10: drzewo, interwencje, scenariusze, kryterium.
 // Parametry modelu przychodzą z R w data-config (i10p_cfg) — tu nie ma liczb modelu.
 //
-//   scena drzewo        — P11A i P13B: drzewo TOP = I ∩ (D ∪ S) z liczbami; warianty z config.variants.
+//   scena drzewo        — P13B: drzewo TOP = I ∩ (D ∪ S) z liczbami; warianty z config.variants.
 //   i10_opcje           — P13A: interwencje na stałej osi P(TOP), budżet z suwaka.
 //   i10_scen            — P14: przedział optymistyczny–ostrożny dla każdej opcji.
 //   i10_odwrocenie      — P15: P(TOP) w scenariuszu ostrożnym jako funkcja u.

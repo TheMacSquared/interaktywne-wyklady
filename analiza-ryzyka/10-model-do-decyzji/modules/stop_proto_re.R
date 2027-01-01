@@ -33,7 +33,7 @@ i10re_link <- function(x1, y1, x2, y2) sprintf('<line class="i10p-link" x1="%g" 
 
 i10p11_n <- 10000
 
-# Lejek: liczby okresów pracy na każdym poziomie (ten sam rachunek co w przykładzie 10.2).
+# Lejek: liczby okresów pracy na każdym poziomie (ten sam rachunek co we wzorze 9.4).
 i10re_11 <- local({
   m <- i10p_mission()
   dem <- i10p11_n * i10p_cfg$init
@@ -72,60 +72,47 @@ i10re_11_frames <- list(
 # Rysunek kadru k (1–5): paski na trzech poziomach, połączenia jak w lupie.
 i10re_11_svg <- function(k) {
   R <- i10re_11
-  W <- 720; x0 <- 40; h <- 34
-  y1 <- 30; y2 <- 110; y3 <- 190
+  W <- 740; x0 <- 30; h <- 44
+  y1 <- 20; y2 <- 116; y3 <- 212
   frag <- max(6, W * R$dem / i10p11_n)      # fragment poziomu 1 (min. 6 px)
-  miss_w <- max(36, W * R$miss / R$dem)     # przeoczone na poziomie 2 (min. 36 px)
+  miss_w <- W * R$miss / R$dem              # przeoczone na poziomie 2
   cool_w <- W * R$cool / R$det              # awarie chłodzenia na poziomie 3
+  col <- list(all = "#e3eaef", hot = "#ffce88", lost = "#d7633c", ok = "#b9dadd")
   p <- character(0)
   add <- function(...) p <<- c(p, ...)
+  bar <- function(x, y, w, fill) rs_box(x, y, w, h, fill)
+  lab <- function(x, y, text, anchor = "middle", fill = "#142842", weight = 600) rs_text(x, y, text, 15.5, fill, weight, anchor)
 
-  # Poziom 1: 10 000 okresów pracy z wyróżnionym fragmentem.
-  add(sprintf('<rect class="i10p-fill-idle" x="%g" y="%g" width="%g" height="%g"/>', x0, y1, W, h),
-    sprintf('<rect class="i10p-fill-warn" x="%g" y="%g" width="%g" height="%g"/>', x0, y1, frag, h),
-    i10re_txt(x0 + frag + 10, y1 + 22, "50 z przegrzaniem", anchor = "start"),
-    i10re_txt(x0 + W - 10, y1 + 22, "10 000 okresów pracy", anchor = "end"))
+  # Poziom 1: 10 000 okresów pracy, od kadru 2 z wyróżnionym fragmentem.
+  add(bar(x0, y1, W, col$all), lab(x0 + W / 2, y1 + 28, "10 000 okresów pracy"))
+  if (k >= 2) add(sprintf('<rect x="%g" y="%g" width="%g" height="%g" fill="%s" stroke="#142842" stroke-width="1"/>', x0, y1, frag, h, col$hot),
+    i10re_link(x0, y1 + h, x0, y2), i10re_link(x0 + frag, y1 + h, x0 + W, y2))
 
   # Poziom 2: 50 z przegrzaniem, od kadru 3 podzielone na przeoczone i wykryte.
-  if (k >= 2) {
-    add(i10re_link(x0, y1 + h, x0, y2), i10re_link(x0 + frag, y1 + h, x0 + W, y2))
-    if (k == 2) {
-      add(sprintf('<rect class="i10p-fill-warn" x="%g" y="%g" width="%g" height="%g"/>', x0, y2, W, h),
-        i10re_txt(x0 + W / 2, y2 + 22, "50 okresów pracy z przegrzaniem"))
-    } else {
-      add(sprintf('<rect class="i10p-fill-bad" x="%g" y="%g" width="%g" height="%g"/>', x0, y2, miss_w, h),
-        sprintf('<rect class="i10p-fill-warn" x="%g" y="%g" width="%g" height="%g"/>', x0 + miss_w, y2, W - miss_w, h),
-        i10re_txt(x0 + 8, y2 - 10, "2.5 przeoczone", anchor = "start"),
-        i10re_txt(x0 + miss_w + (W - miss_w) / 2, y2 + 22, "47.5 wykryte"))
-    }
-  }
+  if (k == 2) add(bar(x0, y2, W, col$hot), lab(x0 + W / 2, y2 + 28, sprintf("%s z przegrzaniem komory", i10re_fmt(R$dem))))
+  if (k >= 3) add(bar(x0, y2, miss_w, col$lost), bar(x0 + miss_w, y2, W - miss_w, col$hot),
+    lab(x0 + 8, y2 - 10, sprintf("%s przeoczone", i10re_fmt(R$miss)), "start"),
+    lab(x0 + miss_w + (W - miss_w) / 2, y2 + 28, sprintf("%s wykryte", i10re_fmt(R$det))))
 
   # Poziom 3: wykryte okresy pracy, od kadru 4 podzielone na awarie chłodzenia i utrzymaną ochronę.
-  if (k >= 4) {
-    add(i10re_link(x0 + miss_w, y2 + h, x0, y3), i10re_link(x0 + W, y2 + h, x0 + W, y3),
-      sprintf('<rect class="i10p-fill-bad" x="%g" y="%g" width="%g" height="%g"/>', x0, y3, cool_w, h),
-      sprintf('<rect class="i10p-fill-ok" x="%g" y="%g" width="%g" height="%g"/>', x0 + cool_w, y3, W - cool_w, h),
-      i10re_txt(x0 + cool_w / 2, y3 + 22, sprintf("%s chłodzenie zawiodło", i10re_fmt(R$cool)), cls = "i10p-inv"),
-      i10re_txt(x0 + cool_w + (W - cool_w) / 2, y3 + 22, sprintf("%s ochrona utrzymana", i10re_fmt(R$ok))),
-      i10re_txt(x0 + W, y3 - 10, sprintf("%s wykrytych", i10re_fmt(R$det)), anchor = "end"))
-  }
+  if (k >= 4) add(i10re_link(x0 + miss_w, y2 + h, x0, y3), i10re_link(x0 + W, y2 + h, x0 + W, y3),
+    bar(x0, y3, cool_w, col$lost), bar(x0 + cool_w, y3, W - cool_w, col$ok),
+    lab(x0 + cool_w / 2, y3 + 28, sprintf("%s bez chłodzenia", i10re_fmt(R$cool)), fill = "#ffffff", weight = 700),
+    lab(x0 + cool_w + (W - cool_w) / 2, y3 + 28, sprintf("%s z utrzymaną ochroną", i10re_fmt(R$ok))))
 
   # Kadr 5: wynik.
-  if (k == 5) {
-    add(sprintf('<rect class="i10p-box-hit" x="200" y="250" width="400" height="48" rx="6"/>'),
-      i10re_txt(400, 280, sprintf("%s + %s ≈ %d okresów pracy bez ochrony", i10re_fmt(R$miss), sprintf("%.1f", R$cool), round(R$loss)),
-        size = 18, extra = ' font-weight="700"'))
-  }
-  i10p_svg(800, 320, c(
-    sprintf("Lejek: z %s okresów pracy %s ma przegrzanie.", format(i10p11_n, big.mark = " ", scientific = FALSE), i10re_fmt(R$dem)),
+  if (k == 5) add('<rect x="170" y="282" width="460" height="52" rx="8" fill="#fbf1da" stroke="#d7633c" stroke-width="2"/>',
+    rs_text(400, 315, sprintf("%s + %s ≈ %d okresów pracy bez ochrony", i10re_fmt(R$miss), sprintf("%.1f", R$cool), round(R$loss)), 19, "#142842", 700))
+  i10p_svg(800, 346, c(
+    sprintf("Pasek: %s okresów pracy.", format(i10p11_n, big.mark = " ", scientific = FALSE)),
     sprintf("Poziom przegrzania: %s okresów pracy.", i10re_fmt(R$dem)),
     sprintf("Poziom przegrzania podzielony na przeoczone %s i wykryte %s.", i10re_fmt(R$miss), i10re_fmt(R$det)),
     sprintf("Poziom wykrytych okresów pracy podzielony na awarie chłodzenia %s i ochronę utrzymaną %s.", i10re_fmt(R$cool), i10re_fmt(R$ok)),
     sprintf("Wynik: około %d okresów pracy na %s bez ochrony.", round(R$loss), format(i10p11_n, big.mark = " ", scientific = FALSE)))[k], p)
 }
 
-i10p_11b_ui <- i10p_frames_ui("P11B", "pojęcie (kadry)", "Drzewo błędów na 10 000 okresach pracy: od zagrożenia do utraty ochrony", i10re_11_frames,
-  function(i) i10re_11_svg(i))
+i10p_11b_ui <- i10p_frames_ui("P11B", "scena", "Ile z 10 000 okresów pracy kończy się utratą ochrony?", i10re_11_frames,
+  function(i) i10re_11_svg(i), proto = FALSE)
 
 # ============================================================================
 # P12 — PRZYPADEK BRZEGOWY „TYSIĄC LAT PO TRZY OKRESY PRACY”

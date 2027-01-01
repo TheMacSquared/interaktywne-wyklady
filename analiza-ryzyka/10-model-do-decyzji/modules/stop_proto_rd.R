@@ -1,8 +1,6 @@
 # PROTOTYPY PUNKTÓW STOP (2026-11-14) — drzewo, interwencje, scenariusze, kryterium ----
 #
-#   i10p_11a_ui — Galeria „Drzewo z liczbami” (P11A): scena JS „drzewo”, warianty:
-#                 stan bazowy, idealny detektor, model Weibulla.
-#   i10p_13b_ui — Galeria „Który liść się zmienia” (P13B): ta sama scena „drzewo”,
+#   i10p_13b_ui — Galeria „Który liść się zmienia” (P13B): scena JS „drzewo”,
 #                 warianty: bez działania i cztery interwencje.
 #   i10p_13a_ui — Galeria „Cztery interwencje na jednej osi” (P13A): rycina lcSF i10_opcje.
 #   i10p_14_ui  — Piaskownica „Wynik to przedział” (P14): rycina lcSF i10_scen.
@@ -15,7 +13,7 @@ i10pd_model_seg <- function(id, selected = "exp") lc_segmented(id, "Model wentyl
   c("Wykładniczy" = "exp", "Weibull" = "weibull"), selected = selected)
 
 # ============================================================================
-# P11A i P13B — DRZEWO Z LICZBAMI (scena „drzewo”)
+# P13B — DRZEWO Z LICZBAMI (scena „drzewo”)
 # ============================================================================
 
 i10pd_tree_ui <- function(num, title, variants, seg_label, caption) {
@@ -24,13 +22,6 @@ i10pd_tree_ui <- function(num, title, variants, seg_label, caption) {
     tags$div(class = "i10p-nav", i10p_seg("variant", seg_label, choices)),
     i10p_out("stage"), i10p_out("read"), lc_caption(caption))
 }
-
-i10p_11a_ui <- i10pd_tree_ui("P11A", "Drzewo błędów utraty ochrony termicznej z prawdopodobieństwami", list(
-    list(label = "Stan bazowy"),
-    list(label = "Idealny detektor", sens = 1),
-    list(label = "Wentylator Weibulla", model = "weibull")),
-  "Wariant",
-  "Liść wyróżniony to ten, który zmienił się względem stanu bazowego. Idealny detektor usuwa mały składnik sumy; model czasu życia zmienia duży.")
 
 i10p_13b_ui <- i10pd_tree_ui("P13B", "Interwencje a zdarzenia bazowe drzewa błędów", c(
     list(list(label = "Bez działania")),
