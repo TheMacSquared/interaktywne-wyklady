@@ -675,15 +675,23 @@ i kolor tekstu, nie `opacity` na napisie.
 
 ## Bloki treści v2
 
-Hierarchię niesie typografia: etykiety, numeracja, odstępy, kreski. Tło mają
-tylko widgety (`figure_panel()`) i pułapki (`lc_warn()`). Marginesu bocznego
-nie ma; treść stoi w jednej kolumnie.
+Wykład ma formę skryptu: ciągły tekst w jednej kolumnie, bez marginesu bocznego.
+Hierarchię niesie typografia: etykiety, numeracja, odstępy, kreski. Ramkę albo
+tło dostają tylko elementy, które warto znaleźć wzrokiem: widgety
+(`figure_panel()`), definicje (`kind = "def"`), zadania przed widgetem
+(`kind = "try"`), pułapki (`lc_warn()`) i listy (`lc_list()`, `lc_columns()`).
+Akapitów, przykładów i zwykłych notek nie zamieniamy w kafelki. Plakietki paneli
+i definicji oraz przycisk powiększania mają narożniki 6 px, ramki 8 px.
 
 | Blok | Komponent |
 |---|---|
 | Akapit | `lc_p()` |
 | Notka z etykietą (Uwaga, Przykład, Jak czytać, Zasada…) | `lc_note(label, ...)`; „Zasada”: `rule = TRUE` |
+| Definicja | `lc_note(..., kind = "def")` (w analizie ryzyka `risk_definition()`): ramka, plakietka i tytuł jak w scenie |
+| Zadanie przed widgetem („Do zrobienia”) | `lc_note(..., kind = "try")` (w analizie ryzyka `risk_try()`): zabarwione tło |
+| Lista w tekście | `lc_list()` albo `lc_columns()`; zob. „Listy w tekście” |
 | Wzór | `lc_formula_box()` (bez tła) |
+| Zapis w zdaniu | zwykły tekst, składany przy budowaniu; zob. „Zapis matematyczny w zdaniach” |
 | Pułapka | `lc_warn(label, ...)` |
 | Podsumowanie sekcji | `lc_recap(...)` |
 | Widget | `figure_panel()` |
@@ -702,7 +710,8 @@ Zasady:
    `lc_more("Rozwiązanie", …)` z treścią złożoną przy budowaniu, bez przycisku „Pokaż rozwiązanie”;
    przycisk zostaje tylko wtedy, gdy odsłania coś w samym widgecie (np.
    odpowiedzi w tabeli).
-2. Etykieta stoi w wiszącej kolumnie notki, nie w ramce. Pogrubione wstępy typu
+2. Etykieta notki stoi w wiszącej kolumnie; w definicji jest plakietką na
+   ramce, w zadaniu stoi nad treścią. Pogrubione wstępy typu
    `tags$strong("Przykład:")` na początku akapitu zamieniamy na
    `lc_note("Przykład", ...)`.
 3. Najwyżej jedna `lc_note(rule = TRUE)` i jedna `lc_warn()` na sekcję `lc_h2()`.
@@ -731,6 +740,35 @@ Zakazane wzorce (uzupełnienie):
 - `lc_feedback()` w nowym kodzie: komunikat widgetu to `lc_status()` /
   `lc_caption()`, blok w toku tekstu to `lc_note()` / `lc_warn()`;
 - więcej niż jedna `lc_warn()` i jedna `lc_note(rule = TRUE)` na sekcję.
+
+## Listy w tekście
+
+Przy każdej liście rozpatrz osobno dwa warianty (decyzja z 1 stycznia 2027):
+
+| Wariant | Kiedy | Komponent |
+|---|---|---|
+| Lista na jasnym tle | punkty to zdania albo hasła czytane po kolei: podsumowanie, ściąga, lista kontrolna, kroki; także gdy punktów jest więcej niż cztery | `lc_list("…", "…")` |
+| Kolumny na wspólnym tle | od dwóch do czterech równorzędnych pojęć o tej samej budowie (symbol, nazwa, znaczenie, zapis), które czytelnik porównuje ze sobą | `lc_columns(list(symbol=, name=, text=, formula=, note=), …)` |
+
+- Pytanie rozstrzygające: czy punkty porównuje się ze sobą, czy czyta po kolei?
+  Zdarzenia I, D, S z wykładu 10 to kolumny, podsumowanie tego wykładu to lista.
+- Kolumny mają jedno tło i kreski między pojęciami. Nie robimy z nich osobnych
+  kafelków.
+- Gdy jeden punkt nie pasuje do budowy pozostałych (np. założenie obok
+  definicji zdarzeń), wychodzi z listy do zwykłego zdania.
+- Przy nowej liście w kodzie lub w propozycji zmian podaj, który wariant
+  wybrano i dlaczego. Gdy oba pasują, pokaż je do wyboru.
+
+## Zapis matematyczny w zdaniach
+
+Krótki zapis w akapicie, liście albo notce („P(D | I) = 0.05”, „I ∩ (D ∪ S)”)
+ma krój wzorów i jasne tło; pojedyncze litery mają sam krój. Piszemy go zwykłym
+tekstem Unicode, a składa go przy budowaniu `lc_inline_math_tags()`
+(`shared/lc_inline_math.R`). W analizie ryzyka włącza to pole
+`inline_math = TRUE` w bloku wykładu (`risk_block_chapters()`); na razie ma je
+wykład 10. Przed włączeniem w kolejnym wykładzie obejrzyj wszystkie wykryte
+miejsca. Ręcznie, np. w tabeli, wstawia go `lc_im("R_sys(t)")`; fragment
+wyłącza klasa `lc-no-math`. Widgety, pytania i nagłówki zostają bez zmian.
 
 ## Kolumna treści
 

@@ -127,11 +127,11 @@ build_one <- function(app_dir) {
   head <- gsub("<link[^>]*fonts\\.googleapis\\.com[^>]*>", "", head, perl = TRUE)
   head <- gsub("@import url\\(['\"]https://fonts\\.googleapis\\.com[^)]*\\);?", "", head, perl = TRUE)
   font_src <- file.path(repo_root, "shared", "fonts")
-  face <- function(family, file, weight, style) {
+  face <- function(family, file, weight, style, format = "truetype") {
     path <- file.path(font_src, file)
     sprintf(
-      "@font-face{font-family:'%s';src:url(data:font/ttf;base64,%s) format('truetype');font-weight:%s;font-style:%s;font-display:swap}",
-      family, base64_file(path), weight, style)
+      "@font-face{font-family:'%s';src:url(data:font/%s;base64,%s) format('%s');font-weight:%s;font-style:%s;font-display:swap}",
+      family, if (format == "woff") "woff" else "ttf", base64_file(path), format, weight, style)
   }
   fonts_css <- paste(c(
     face("IBM Plex Sans", "IBMPlexSans-Regular.ttf", 400, "normal"),
@@ -145,7 +145,11 @@ build_one <- function(app_dir) {
     face("IBM Plex Mono", "IBMPlexMono-Medium.ttf", 500, "normal"),
     face("IBM Plex Mono", "IBMPlexMono-SemiBold.ttf", 600, "normal"),
     face("IBM Plex Mono", "IBMPlexMono-Bold.ttf", 700, "normal"),
-    face("IBM Plex Mono", "IBMPlexMono-BoldItalic.ttf", 700, "italic")
+    face("IBM Plex Mono", "IBMPlexMono-BoldItalic.ttf", 700, "italic"),
+    # Kroje wzorów tylko na stronach, które składają zapis w zdaniach (lc_inline_math.R).
+    if (grepl("class=\"lc-im", rendered$html, fixed = TRUE)) c(
+      face("LC Math Main", "MathJax_Main-Regular.woff", 400, "normal", "woff"),
+      face("LC Math Italic", "MathJax_Math-Italic.woff", 400, "normal", "woff"))
   ), collapse = "\n")
 
   # Arkusze dołączane przez @import z sieci (np. ikony): pobrane raz i wbudowane,

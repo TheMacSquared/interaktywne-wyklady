@@ -389,15 +389,22 @@ Tekst pomocniczy (`--upwr-ink-subtle`) ma w jasnym motywie kolor `#6e665c`
 
 ## Bloki treści v2
 
-Hierarchię niesie typografia: etykiety, numeracja, odstępy, kreski. Tło mają
-tylko widgety (`figure_panel()`) i pułapki (`lc_warn()`). Marginesu bocznego
-nie ma; treść stoi w jednej kolumnie.
+Wykład ma formę skryptu: ciągły tekst w jednej kolumnie, bez marginesu bocznego.
+Hierarchię niesie typografia: etykiety, numeracja, odstępy, kreski. Ramkę albo
+tło dostają tylko elementy, które warto znaleźć wzrokiem: widgety
+(`figure_panel()`), definicje (`kind = "def"`), zadania przed widgetem
+(`kind = "try"`), pułapki (`lc_warn()`) i listy (`lc_list()`, `lc_columns()`).
+Akapitów, przykładów i zwykłych notek nie zamieniamy w kafelki.
 
 | Blok | Komponent |
 |---|---|
 | Akapit | `lc_p()` |
 | Notka z etykietą (Uwaga, Przykład, Jak czytać, Zasada…) | `lc_note(label, ...)`; „Zasada”: `rule = TRUE` |
+| Definicja | `lc_note(..., kind = "def")` (w analizie ryzyka `risk_definition()`): ramka, plakietka i tytuł jak w scenie |
+| Zadanie przed widgetem („Do zrobienia”) | `lc_note(..., kind = "try")` (w analizie ryzyka `risk_try()`): zabarwione tło |
+| Lista w tekście | `lc_list()` albo `lc_columns()`; zob. „Listy w tekście” w `shared/DESIGN_CONTRACT.md` |
 | Wzór | `lc_formula_box()` (bez tła) |
+| Zapis w zdaniu | zwykły tekst, składany przy budowaniu; zob. „Zapis matematyczny w zdaniach” w `shared/DESIGN_CONTRACT.md` |
 | Pułapka | `lc_warn(label, ...)` |
 | Podsumowanie sekcji | `lc_recap(...)` |
 | Widget | `figure_panel()` |
@@ -416,7 +423,8 @@ Zasady:
    `lc_more("Rozwiązanie", …)` z treścią złożoną przy budowaniu, bez przycisku „Pokaż rozwiązanie”;
    przycisk zostaje tylko wtedy, gdy odsłania coś w samym widgecie (np.
    odpowiedzi w tabeli).
-2. Etykieta stoi w wiszącej kolumnie notki, nie w ramce. Pogrubione wstępy typu
+2. Etykieta notki stoi w wiszącej kolumnie; w definicji jest plakietką na
+   ramce, w zadaniu stoi nad treścią. Pogrubione wstępy typu
    `tags$strong("Przykład:")` na początku akapitu zamieniamy na
    `lc_note("Przykład", ...)`.
 3. Najwyżej jedna `lc_note(rule = TRUE)` i jedna `lc_warn()` na sekcję `lc_h2()`.

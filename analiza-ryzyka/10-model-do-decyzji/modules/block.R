@@ -25,7 +25,25 @@ integracja_map_table <- lc_map_table(
   caption = "Pięć pytań na drodze do decyzji"
 )
 
-integracja_block <- list(id = "integracja", first_num = 0L, title = "Od modelu do decyzji", chapters = list(
+# Dane wejściowe przypadku: wielkość, zapis, wartość, źródło.
+integracja_dane <- local({
+  rows <- list(
+    c("Długość okresu pracy", "t", "1000 h", "założenie bazowe"),
+    c("Zapotrzebowanie na początku okresu pracy", "P(I)", "0.005", "dane fikcyjne"),
+    c("Czułość detektora", "P(alarm | I)", "0.95", "dane fikcyjne"),
+    c("Fałszywe alarmy (FPR)", "P(alarm | Iᶜ)", "0.05", "dane fikcyjne"),
+    c("Niezawodność zasilania", "R_P(1000)", "0.98", "model wykładniczy"),
+    c("Niezawodność sterownika", "R_C(1000)", "0.95", "model wykładniczy"),
+    c("Czas życia wentylatora", "R(t)", "dwa modele", "wykład 07"),
+    c("Skuteczność działań", "e", "50%", "hipoteza do sprawdzenia w pilotażu"))
+  tags$table(class = "lc-note-table",
+    tags$thead(tags$tr(lapply(c("Wielkość", "Zapis", "Wartość", "Skąd"), tags$th))),
+    tags$tbody(lapply(rows, function(r) {
+      tags$tr(tags$td(r[1]), tags$td(lc_im(r[2])), tags$td(r[3]), tags$td(r[4]))
+    })))
+})
+
+integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, title = "Od modelu do decyzji", chapters = list(
   list(
     id = "wprowadzenie", title = "Wprowadzenie",
     lead = "Wynik modelu pomaga w decyzji dopiero wtedy, gdy widać, na jakich danych stoi i co jeszcze mogłoby go zmienić.",
@@ -48,7 +66,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, title = "Od modelu d
       "Bananpol uruchamia partię w komorze. Na początku okresu pracy może wystąpić stan wymagający aktywnego chłodzenia przez cały zadany czas. Ochrona wymaga wykrycia tego stanu i ciągłej pracy układu chłodzenia. Analizujemy utratę wymaganej ochrony termicznej; nie utożsamiamy jej automatycznie z pożarem ani urazem.",
       "Wszystkie liczby są fikcyjne. W tym uproszczonym scenariuszu nie ma napraw w trakcie okresu pracy, a każdy element zaczyna sprawny i nowy. Jeden wentylator wystarcza do wymaganej wydajności; oba pracują, a awaria jednego nie zmienia charakterystyki drugiego."
     ),
-    callout = list(label = "Dane fikcyjne", text = "Bazowy okres pracy: 1000 h. P zapotrzebowania na początku okresu pracy: 0.005; czułość: 0.95; FPR: 0.05. Parametry czasu życia wentylatora pochodzą z wykładu 07. Zasilanie i sterownik mają wykładnicze czasy życia z R(1000 h)=0.98 i 0.95. Skuteczność działań: 50% — hipoteza do sprawdzenia w pilotażu.", color = "uwaga"),
+    callout = list(label = "Dane fikcyjne", text = integracja_dane, color = "uwaga"),
     sections = list(
       list(
         id = "audyt", title = "Od czego zacząć?",
@@ -63,14 +81,14 @@ integracja_block <- list(id = "integracja", first_num = 0L, title = "Od modelu d
           )),
           i10p_get("i10p_1_ui"),
           "Wybór „od wzoru” wydaje się efektywny, ale wzór zakłada już odpowiedź na pytanie, co jest zdarzeniem i w jakim czasie je liczymy. Wybór „od najtańszego działania” odwraca kolejność całkiem: decyzję podejmuje się przed oceną, którą barierę warto wzmacniać. W obu przypadkach błąd definicji przechodzi niezauważony przez wszystkie kolejne kroki i wraca dopiero w pytaniu recenzenta.",
-          risk_try("zaznacz w audycie te elementy teczki Bananpolu, które uważasz za kompletne na podstawie opisu powyżej i ramki z danymi. Dla każdego pola spróbuj powiedzieć jednym zdaniem, gdzie w tekście jest jego uzasadnienie."),
+          risk_try("zaznacz w audycie te elementy teczki Bananpolu, które uważasz za kompletne na podstawie opisu powyżej i tabeli z danymi. Dla każdego pola spróbuj powiedzieć jednym zdaniem, gdzie w tekście jest jego uzasadnienie."),
           figure_panel(label = "Audyt", title = "Audyt danych przypadku", checkboxGroupInput("i10_fields", "Elementy teczki", c("Definicje zdarzeń" = "event", "Czas i stan początkowy" = "time", "Źródła i warunki pomiaru" = "source", "Niepewność i braki" = "missing")),
             # Licznik zaznaczonych pól: wariant na każdą liczbę, widoczny wybiera przeglądarka.
             lapply(0:4, function(n) conditionalPanel(sprintf("input.i10_fields.length == %d", n),
               lc_caption(paste(n, "z 4 pól oznaczono jako sprawdzone. Samo zaznaczenie nie zastępuje uzasadnienia."), tone = "info"))),
             full_width = TRUE),
           c(
-            "Licznik pokazuje tylko, ile pól zaznaczono — i celowo nic więcej. W teczce Bananpolu czas i stan początkowy są opisane dobrze: okres pracy 1000 h, elementy nowe, bez napraw. Definicje zdarzeń uporządkujemy w następnej sekcji. Najsłabiej wypadają źródła: dane są fikcyjne, a skuteczność działań (50%) jest w ramce opisana jako hipoteza wymagająca pilotażu. Uczciwa teczka mówi to wprost.",
+            "Licznik pokazuje tylko, ile pól zaznaczono — i celowo nic więcej. W teczce Bananpolu czas i stan początkowy są opisane dobrze: okres pracy 1000 h, elementy nowe, bez napraw. Definicje zdarzeń uporządkujemy w następnej sekcji. Najsłabiej wypadają źródła: dane są fikcyjne, a skuteczność działań (50%) jest w tabeli opisana jako hipoteza wymagająca pilotażu. Uczciwa teczka mówi to wprost.",
             "Zaznaczenie pola nie jest dowodem. Dowodem jest zdanie, które da się wskazać recenzentowi: „czułość 0.95 zmierzono na 200 historycznych zapotrzebowaniach w tej samej komorze”. Tam, gdzie takiego zdania nie ma, pole powinno zostać puste, a brak — trafić na listę niepewności, którą wykorzystamy w rozdziale o odporności rekomendacji."
           )
         )
@@ -78,9 +96,17 @@ integracja_block <- list(id = "integracja", first_num = 0L, title = "Od modelu d
       list(
         id = "definicje", title = "Trzy litery, jedna umowa",
         text = "I oznacza potrzebę chłodzenia na początku okresu pracy. D to niewykrycie tej potrzeby, a S — niezdolność układu do utrzymania chłodzenia przez okres pracy. Definiujemy TOP jako I ∩ (D ∪ S). Obie funkcje są wymagane: skuteczna detekcja nie zastępuje chłodzenia, a układ nie zostanie uruchomiony bez sygnału. Roczne prawdopodobieństwo, wynik okresu pracy i odpowiedź na zapotrzebowanie nie są zamienne.",
-        bullets = c("P(I): udział porównywalnych okresów pracy z zapotrzebowaniem na początku", "P(D | I)=1-czułość: przeoczenia wśród rzeczywistych zapotrzebowań", "P(S | I)=1-R_sys(t): awaria układu podczas wymaganej pracy", "D i S są niezależne warunkowo przy I; pomiar detekcji ma osobne zasilanie", "Parametry czasu życia dotyczą właśnie pracy pod wymaganym obciążeniem"),
         body = list(
+          lc_columns(
+            list(symbol = "I", name = "Zapotrzebowanie", text = "Na początku okresu pracy potrzebne jest chłodzenie.",
+                 formula = "P(I)", note = "udział okresów pracy z zapotrzebowaniem"),
+            list(symbol = "D", name = "Niewykrycie", text = "Detektor nie wykrył tej potrzeby.",
+                 formula = "P(D | I) = 1 - czułość", note = "przeoczenia wśród rzeczywistych zapotrzebowań"),
+            list(symbol = "S", name = "Awaria chłodzenia", text = "Układ nie utrzymał chłodzenia przez cały okres pracy.",
+                 formula = "P(S | I) = 1 - R_sys(t)", note = "awaria układu podczas wymaganej pracy")
+          ),
           c(
+            "Założenia: D i S są niezależne warunkowo przy I, bo pomiar detekcji ma osobne zasilanie. Parametry czasu życia dotyczą pracy pod wymaganym obciążeniem.",
             "Te trzy litery są umową między wszystkimi osobami, które później będą liczyć, recenzować i decydować. Dlatego nazywamy ją kontraktem. Jego rdzeniem jest zdarzenie szczytowe, które w wykładzie 09 nazywaliśmy TOP. Zapis I ∩ (D ∪ S) czyta się jak zdanie: jest zapotrzebowanie i (nie wykryto go lub chłodzenie nie wytrzymało). Iloczyn i suma zdarzeń to te same operacje, które w wykładzie 01 rysowaliśmy na diagramach Venna, a w wykładzie 09 — jako bramki AND i OR."
           ),
           risk_definition("10.2", "Kontrakt zdarzeń", c(
@@ -660,7 +686,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, title = "Od modelu d
       list(
         id = "obrona", title = "Ściąga i obrona rekomendacji",
         text = "Zespół objaśnia każdy liść i każdą bramkę. Recenzent pyta o brakujący scenariusz, błąd człowieka, zależność i źródło skuteczności działania. Na koniec trzeba nazwać ryzyko pozostałe po interwencji oraz to, czego model nie obejmuje.",
-        bullets = c("Definicje i warunki poprzedzają rachunek", "Model czasu życia zasila system dla tego samego t", "Nie utożsamiamy posterioru z przeoczeniem ani awaryjności z brakiem gotowości", "Porównujemy opcje w każdym scenariuszu i w budżecie", "Notatka zawiera kryterium, ryzyko po działaniu, właściciela i termin przeglądu")
+        body = list(lc_list("Definicje i warunki poprzedzają rachunek", "Model czasu życia zasila system dla tego samego t", "Nie utożsamiamy posterioru z przeoczeniem ani awaryjności z brakiem gotowości", "Porównujemy opcje w każdym scenariuszu i w budżecie", "Notatka zawiera kryterium, ryzyko po działaniu, właściciela i termin przeglądu"))
       )
     )
   )

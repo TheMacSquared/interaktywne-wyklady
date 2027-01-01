@@ -20,6 +20,12 @@
   "shared_root", file.path(dirname(.LC_PROJ_ROOT), "shared")
 )
 
+# Zapis matematyczny w zdaniach: lc_im(), lc_inline_math_tags().
+# Testy komponentów wczytują ten plik bez shared_root; wtedy te funkcje są zbędne.
+if (file.exists(file.path(.LC_SHARED_ROOT, "lc_inline_math.R"))) {
+  source(file.path(.LC_SHARED_ROOT, "lc_inline_math.R"), local = TRUE)
+}
+
 # ============================================================================
 # KONFIGURACJA KURSU (moduły i wykłady — top nav): <przedmiot>/R/course.R
 # ============================================================================
@@ -1871,14 +1877,43 @@ lc_crosstab <- function(tab, measure = c("n", "row", "col"), target = NULL,
 # Notka z wiszącą etykietą (Zasada, Uwaga, Przykład, Jak czytać…).
 # rule = TRUE tylko dla „Zasady”: najwyżej jedna na sekcję.
 # title: pogrubiony tytuł nad treścią (np. termin definicji, tytuł przykładu).
-lc_note <- function(label, ..., rule = FALSE, title = NULL) {
-  tags$div(class = .lc_classes("lc-note", if (isTRUE(rule)) "lc-note-rule"),
+# kind: "def" — definicja w ramce z plakietką, jak scena; "try" — zadanie przed
+# widgetem, na zabarwionym tle; "note" — notka w tekście, z etykietą obok.
+lc_note <- function(label, ..., rule = FALSE, title = NULL, kind = c("note", "def", "try")) {
+  kind <- match.arg(kind)
+  tags$div(class = .lc_classes("lc-note", if (isTRUE(rule)) "lc-note-rule",
+                               if (kind != "note") paste0("lc-note-", kind)),
     tags$div(class = "lc-note-l", label),
     tags$div(class = "lc-note-b",
       if (!is.null(title)) tags$div(class = "lc-note-t", title),
       ...
     )
   )
+}
+
+# Lista w tekście ma dwa warianty; wybór przy każdej liście osobno
+# (shared/DESIGN_CONTRACT.md, „Listy w tekście”).
+# lc_list(): punkty na jasnym tle. Każdy argument to jeden punkt.
+lc_list <- function(...) {
+  tags$ul(class = "lc-list", lapply(list(...), tags$li))
+}
+
+# lc_columns(): od dwóch do czterech równorzędnych pojęć obok siebie, na jednym
+# tle, rozdzielone kreską. Każdy argument: list(symbol, name, text, formula, note);
+# wymagane jest tylko `name`. symbol i formula to zapis dla lc_im().
+lc_columns <- function(...) {
+  items <- list(...)
+  stopifnot(length(items) >= 2L, length(items) <= 4L,
+            all(vapply(items, function(x) !is.null(x$name), TRUE)))
+  tags$ul(class = "lc-columns", style = paste0("--n:", length(items)),
+    lapply(items, function(x) tags$li(class = "lc-no-math",
+      tags$div(class = "lc-columns-h",
+        if (!is.null(x$symbol)) tags$div(class = "lc-columns-s", lc_im(x$symbol)),
+        tags$div(class = "lc-columns-n", x$name)),
+      tags$div(class = "lc-columns-t", x$text),
+      tags$div(class = "lc-columns-f",
+        if (!is.null(x$formula)) tags$div(lc_im(x$formula)),
+        x$note))))
 }
 
 # ============================================================================

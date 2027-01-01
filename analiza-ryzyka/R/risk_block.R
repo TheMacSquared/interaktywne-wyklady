@@ -322,7 +322,7 @@ risk_definition <- function(num, term, text, practice = NULL) {
   # Elementy będące już tagami (np. lista pojęć) wchodzą bez opakowania w <p>.
   # data-lc-anchor: miejsce wprowadzenia pojęcia dla szuflady (lc_drawer()).
   tagAppendAttributes(
-    lc_note(paste0("Definicja ", num), title = term,
+    lc_note(paste0("Definicja ", num), title = term, kind = "def",
       lapply(text, function(x) if (inherits(x, "shiny.tag")) x else tags$p(x)),
       risk_practice(practice)),
     `data-lc-anchor` = paste0("def-", num))
@@ -543,7 +543,7 @@ risk_capitalize <- function(text) {
 }
 
 risk_try <- function(text) {
-  lc_note("Do zrobienia", tags$p(risk_capitalize(text)))
+  lc_note("Do zrobienia", tags$p(risk_capitalize(text)), kind = "try")
 }
 
 risk_prose <- function(text) {
@@ -645,6 +645,8 @@ risk_block_chapters <- function(block) {
     ch <- risk_chapter_from_config(block, block$chapters[[index]], index + offset, next_chapter)
     # Indeksy dolne w tekście („R_sys” → R<sub>sys</sub>), poza wzorami TeX.
     ch$content <- risk_subscripts(ch$content)
+    # `inline_math = TRUE` w bloku: zapis w zdaniach krojem wzorów (shared/lc_inline_math.R).
+    if (isTRUE(block$inline_math)) ch$content <- lc_inline_math_tags(ch$content)
     ch
   })
 }
