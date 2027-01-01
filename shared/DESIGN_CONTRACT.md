@@ -224,7 +224,9 @@ oraz przycisk w prawym górnym rogu panelu (`figure_panel()`, także sceny
 i punkty stop) albo widgetu krokowego poza panelem. Esc, kliknięcie tła albo
 przycisk „Zamknij” wraca do tekstu. Na telefonie i tablecie nie ma przycisków
 ani wskazówek. Element zostaje w dokumencie i działa dalej (kroki, suwaki,
-wykresy); powiększa go `zoom`, więc układ jest ten sam co w tekście. Inny
+wykresy); powiększa go `zoom`, więc układ jest ten sam co w tekście. Gdy kolejny
+kadr jest wyższy, skala maleje tak, żeby zmieścił się na ekranie, i nie wraca do
+większej do zamknięcia powiększenia (litery nie skaczą między kadrami). Inny
 element można dołączyć atrybutem `data-lc-focus`. Kod: `shared/lc_focus.js`,
 style: sekcja „Tryb focus” w `shared_styles.css`. Wykład niczego nie musi
 deklarować.

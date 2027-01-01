@@ -107,9 +107,15 @@
     return Math.min(box.w / w, box.h / h, MAX_ZOOM);
   }
 
-  function fit() {
+  //
+  // keep = true: treść zmieniła wysokość w trakcie powiększenia (kolejny kadr,
+  // odsłonięta odpowiedź). Skala może wtedy tylko zmaleć: wyższy kadr mieści się
+  // na ekranie, a wielkość liter nie skacze przy każdym kroku.
+  function fit(keep) {
     if (!active) return;
     var el = active.el, box = availableBox();
+    var limit = keep === true ? active.zoom : MAX_ZOOM, before = active.zoom;
+    var scrollTop = el.scrollTop;
     el.style.setProperty("--lc-focus-zoom", "1");
     el.style.removeProperty("--lc-focus-max-h");
     el.classList.remove("lc-focus-scroll");
@@ -128,15 +134,25 @@
       if (z > best.zoom + 0.02) best = { zoom: z, width: w };
     });
     el.style.setProperty("--lc-focus-w", best.width + "px");
-    var zoom = best.zoom;
+    var zoom = Math.min(best.zoom, limit);
     if (!(zoom > 1)) {
       zoom = Math.min(1, box.w / el.offsetWidth);
       el.style.setProperty("--lc-focus-max-h", Math.floor(box.h / zoom) + "px");
       el.classList.add("lc-focus-scroll");
     }
     el.style.setProperty("--lc-focus-zoom", String(Math.round(zoom * 1000) / 1000));
-    notify(el);
+    active.zoom = zoom;
+    if (keep === true && scrollTop) el.scrollTop = scrollTop;
+    if (keep !== true || zoom !== before) notify(el);
   }
+
+  // Zmiana wysokości elementu w trakcie powiększenia. Pomiar w następnej
+  // klatce, żeby nie zmieniać rozmiaru w środku obsługi obserwatora.
+  var contentFrame = null;
+  var contentObserver = window.ResizeObserver ? new ResizeObserver(function () {
+    if (!active || contentFrame !== null) return;
+    contentFrame = requestAnimationFrame(function () { contentFrame = null; fit(true); });
+  }) : null;
 
   function open(el) {
     if (active) close();
@@ -171,6 +187,11 @@
     document.documentElement.classList.add("lc-focus-open");
     if (active.button) setButtonState(active.button, true);
     fit();
+    if (contentObserver) {
+      // W trybie przewijania wysokość elementu stoi w miejscu, więc patrzymy też na dzieci.
+      contentObserver.observe(el);
+      Array.prototype.forEach.call(el.children, function (c) { contentObserver.observe(c); });
+    }
     el.focus({ preventScroll: true });
   }
 
@@ -178,6 +199,7 @@
     if (!active) return;
     var a = active;
     active = null;
+    if (contentObserver) contentObserver.disconnect();
     var el = a.el;
     if (el.hasAttribute("popover")) {
       try { el.hidePopover(); } catch (e) { /* już ukryty */ }
