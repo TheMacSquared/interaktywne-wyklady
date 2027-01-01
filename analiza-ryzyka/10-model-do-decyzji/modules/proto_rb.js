@@ -3,7 +3,7 @@
 // wentylatorów (i10p3_cfg w stop_proto_rb.R); w tym pliku nie ma liczb modelu.
 //
 //   rok — Scena „Awaria to nie brak gotowości” (P3): oś roku, paski wentylatorów A i B
-//         oraz układu chłodzenia; suwak wybiera chwilę zapotrzebowania.
+//         oraz układu chłodzenia; suwak wybiera chwilę przegrzania.
 //         Układ jest niedostępny, gdy niesprawne są oba wentylatory naraz
 //         (części wspólne okien A i B).
 (function () {
@@ -78,9 +78,9 @@
             label(ROW_S, "Układ chłodzenia") + row(ROW_S, sys, "i10p-fill-bad") +
             U.axis(xOf, AXIS_Y, ticks, "dzień", ticks.map(String)) +
             '<line class="i10p-limit" x1="' + U.g(limitX) + '" x2="' + U.g(limitX) + '" y1="32" y2="' + AXIS_Y + '"/>' +
-            '<text class="i10p-subtle" x="' + U.g(limitX) + '" y="24" font-size="12" text-anchor="' + anchor + '">zapotrzebowanie</text>';
+            '<text class="i10p-subtle" x="' + U.g(limitX) + '" y="24" font-size="12" text-anchor="' + anchor + '">przegrzanie</text>';
           ui.set("stage", U.svgWrap(800, H,
-            "Okna niesprawności wentylatorów A i B oraz braku gotowości układu w roku; zapotrzebowanie w dniu " + d + ".",
+            "Okna niesprawności wentylatorów A i B oraz braku gotowości układu w roku; przegrzanie w dniu " + d + ".",
             body));
           ui.set("status",
             '<p class="i10p-read">' + U.esc(sentence(d)) + "</p>" +

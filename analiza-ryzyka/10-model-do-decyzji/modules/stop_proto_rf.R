@@ -85,7 +85,7 @@ i10p17_rows <- list(
       i10p_num(100 * i10p_cfg$efficacy, 0)),
     src = "wzór 10.1, definicja 10.1"),
   list(lbl = "Właściciel i kontrola",
-    text = "Kierownik utrzymania; pomiar częstości zapotrzebowania po pierwszych okresach pracy, przegląd po każdej zmianie instalacji.",
+    text = "Kierownik utrzymania; pomiar częstości przegrzań po pierwszych okresach pracy, przegląd po każdej zmianie instalacji.",
     src = "elementy notatki")
 )
 
@@ -157,7 +157,7 @@ i10p18a_res <- list(
 
 i10p18a_frames <- list(
   list(name = "Założenia",
-    text = "Założenia ustalają jednostkę i warunki: jeden okres pracy, zapotrzebowanie na początku, elementy nowe.",
+    text = "Założenia ustalają jednostkę i warunki: jeden okres pracy, przegrzanie na początku, elementy nowe.",
     read = NULL),
   list(name = "Karty",
     text = "Karty dają liczby cząstkowe: przeoczenia detektora i niezawodność wentylatora.",
@@ -166,7 +166,7 @@ i10p18a_frames <- list(
     text = "Schemat układu sprowadza cztery elementy do jednej liczby dla wspólnego czasu pracy.",
     read = NULL),
   list(name = "Drzewo",
-    text = sprintf("Drzewo łączy zapotrzebowanie, detekcję i chłodzenie: około %s okresów pracy na 10 000 bez ochrony.",
+    text = sprintf("Drzewo łączy przegrzanie, detekcję i chłodzenie: około %s okresów pracy na 10 000 bez ochrony.",
       i10p_num(1e4 * i10pf_top, 0)),
     read = NULL),
   list(name = "Scenariusze",
@@ -256,7 +256,7 @@ i10p18b_css <- tags$style(HTML("
 i10p18b_say <- c(
   sprintf("Wśród alarmów %s jest fałszywych: <span class='i10p18b-f'>P(I | alarm) = %s</span>. To miara zaufania do alarmu; do drzewa idzie <span class='i10p18b-f'>1 − czułość = %s</span>.",
     i10p1_notes[[1]]$num, i10p_p(i10p1_post), i10p_p(1 - i10p_cfg$sens)),
-  sprintf("Gdy jest zapotrzebowanie, układ nie wytrzymuje okresu pracy w %s przypadków: <span class='i10p18b-f'>P(S | I) = %s</span>.",
+  sprintf("Gdy komora się przegrzeje, układ nie wytrzymuje okresu pracy w %s przypadków: <span class='i10p18b-f'>P(S | I) = %s</span>.",
     i10p1_notes[[2]]$num, i10p_p(i10pf_base$cooling_failure)),
   sprintf("Gdyby układ musiał pracować w każdym z %s okresów pracy, zawiódłby w %s lat. Roczne ryzyko utraty ochrony to %s.",
     i10pf_word(i10p_cfg$missions), i10p1_notes[[3]]$num, i10p_p(i10pf_year)),

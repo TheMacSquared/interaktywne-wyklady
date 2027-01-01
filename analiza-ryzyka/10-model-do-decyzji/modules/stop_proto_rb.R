@@ -4,7 +4,7 @@
 #               cztery okresy pracy na osi czasu i zestawienie. Zdarzenia (I, D, S) i werdykt
 #               TOP = I ∩ (D ∪ S) wynikają z flag okresów pracy; liczby z i10p_cfg.
 #   i10p_3_ui — Scena „Awaria to nie brak gotowości” (P3), scena JS „rok”
-#               (modules/proto_rb.js): suwak dnia zapotrzebowania na osi roku,
+#               (modules/proto_rb.js): suwak dnia przegrzania na osi roku,
 #               okna niesprawności z i10p3_cfg (dane scenariusza, nie model).
 #   i10p_4_ui — Scena „Osiem pytań, osiem modeli” (P4), 2 kadry policzone w R:
 #               mapa kursu i drzewo Bananpolu z trzema wynikami; liczby z i10p_mission().
@@ -22,19 +22,19 @@ i10p2_stop_c <- 0.2   # wentylator A w okresie pracy c
 i10p2_T <- function() i10p_cfg$time
 i10p2_h <- function(frac) i10p_num(frac * i10p2_T(), 0)
 
-# Zdarzenia: I zapotrzebowanie; D detektor milczy; S = sterownik zatrzymany
+# Zdarzenia: I przegrzanie; D detektor milczy; S = sterownik zatrzymany
 # albo oba wentylatory zatrzymane; TOP = I ∩ (D ∪ S).
 i10p2_missions <- list(
   list(name = "Okres a", demand = TRUE, detector = "alarm", ctrl_stop = i10p2_stop_a,
     fan_a_stop = NA, fan_b_stop = NA, dim = FALSE, expect = TRUE,
     zapis = "I ∩ Dᶜ ∩ S", short = "padł sterownik",
-    text = paste0("Zapotrzebowanie wykryto, ale po ", i10p2_h(i10p2_stop_a), " ", i10p_cfg$unit,
+    text = paste0("Przegrzanie wykryto, ale po ", i10p2_h(i10p2_stop_a), " ", i10p_cfg$unit,
       " zatrzymał się sterownik. Sterownik jest szeregowy, więc chłodzenia zabrakło. ",
       "Wentylatory A i B pracują do końca, lecz bez sterownika nie dają chłodzenia.")),
   list(name = "Okres b", demand = FALSE, detector = "fałszywy", ctrl_stop = NA,
     fan_a_stop = NA, fan_b_stop = NA, dim = FALSE, expect = FALSE,
     zapis = "Iᶜ", short = "fałszywy alarm",
-    text = "Alarm był fałszywy. Bez zapotrzebowania ochrony nie da się utracić; zbędne uruchomienie ma koszt, ale leży poza TOP."),
+    text = "Alarm był fałszywy. Bez przegrzania ochrony nie da się utracić; zbędne uruchomienie ma koszt, ale leży poza TOP."),
   list(name = "Okres c", demand = TRUE, detector = "alarm", ctrl_stop = NA,
     fan_a_stop = i10p2_stop_c, fan_b_stop = NA, dim = FALSE, expect = FALSE,
     zapis = "I ∩ Dᶜ ∩ Sᶜ", short = "padł tylko A",
@@ -70,11 +70,11 @@ i10p2_mission_svg <- function(m) {
   xo <- function(t) X0 + t / T * W
   yo <- function(i) 40 + (i - 1) * 46          # górna krawędź wiersza i (1–5)
   mid <- function(i) yo(i) + BH / 2
-  labels <- c("Zapotrzebowanie I", "Detektor", "Sterownik C", "Wentylator A", "Wentylator B")
+  labels <- c("Przegrzanie I", "Detektor", "Sterownik C", "Wentylator A", "Wentylator B")
   rows <- vapply(seq_along(labels), function(i)
     sprintf('<text x="0" y="%g" font-size="14">%s</text>', mid(i) + 5, labels[i]), character(1))
 
-  # Wiersz 1: zapotrzebowanie.
+  # Wiersz 1: przegrzanie.
   demand <- if (m$demand)
     paste0(sprintf('<rect class="i10p-fill-warn" x="%g" y="%g" width="%g" height="%g" rx="3"/>', X0, yo(1), W, BH),
       sprintf('<text x="%g" y="%g" font-size="13">jest od początku okresu pracy</text>', X0 + 10, mid(1) + 5))
@@ -153,7 +153,7 @@ i10p3_cfg <- list(days = 365, day = 68, a = list(c(60, 75), c(200, 230)), b = li
 
 i10p_3_ui <- i10p_scene_ui("P3", "przypadek brzegowy", "Awaria a brak gotowości: definicja zdarzenia", "rok", i10p3_cfg,
   tags$div(class = "i10p-nav",
-    i10p_slider("i10p3_day", "Chwila zapotrzebowania: dzień", 1, i10p3_cfg$days, i10p3_cfg$day, 1)),
+    i10p_slider("i10p3_day", "Chwila przegrzania: dzień", 1, i10p3_cfg$days, i10p3_cfg$day, 1)),
   i10p_out("stage"), i10p_out("status"),
   lc_caption("Oś roku jest ilustracją, nie danymi Bananpolu."))
 

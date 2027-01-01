@@ -2,7 +2,7 @@
 #
 #   i10p_5a_ui — Scena „10 000 okresów pracy, dwa pytania” (P5A, kadry policzone w R): ta sama
 #                tabela 2 × 2 czytana dwa razy. Operator czyta kolumnę alarmów
-#                (P(I | alarm)), analityk wiersz zapotrzebowań (P(D | I) = liść drzewa).
+#                (P(I | alarm)), analityk wiersz przegrzań (P(D | I) = liść drzewa).
 #   i10p_5b_ui — Piaskownica „Co zmienia FPR, a co czułość” (P5B): scena JS „detektor”
 #                (modules/proto_rc.js). Dwa paski 100%: P(D | I) do drzewa i P(I | alarm)
 #                dla operatora; suwaki FPR i czułości.
@@ -14,8 +14,8 @@ i10p5_n <- 10000
 
 # Liczebności tabeli 2 × 2 na i10p5_n okresów pracy (wszystkie liczone z i10p_cfg).
 i10p5_t <- list(
-  need     = i10p5_n * i10p_cfg$init,                          # zapotrzebowanie
-  no_need  = i10p5_n * (1 - i10p_cfg$init),                    # brak zapotrzebowania
+  need     = i10p5_n * i10p_cfg$init,                          # przegrzanie
+  no_need  = i10p5_n * (1 - i10p_cfg$init),                    # brak przegrzania
   true_al  = i10p5_n * i10p_cfg$init * i10p_cfg$sens,          # alarm prawdziwy
   miss     = i10p5_n * i10p_cfg$init * (1 - i10p_cfg$sens),    # przeoczenie
   false_al = i10p5_n * (1 - i10p_cfg$init) * i10p_cfg$fpr,     # alarm fałszywy
@@ -35,7 +35,7 @@ i10p5_thou <- function(x) format(x, big.mark = " ", scientific = FALSE, trim = T
 # P5A — SCENA „10 000 OKRESÓW PRACY, DWA PYTANIA”
 # ============================================================================
 
-# Geometria tabeli: kolumny (alarm, brak alarmu), wiersze (zapotrzebowanie, brak).
+# Geometria tabeli: kolumny (alarm, brak alarmu), wiersze (przegrzanie, brak).
 i10p5_col_x <- c(196, 424)
 i10p5_col_w <- 220
 i10p5_row_y <- c(50, 168)
@@ -98,7 +98,7 @@ i10p5a_svg <- function(step) {
     }
   }
   # Etykiety wierszy i sumy wierszy (od kadru 1).
-  row_names <- c("zapotrzebowanie", "brak zapotrzebowania")
+  row_names <- c("przegrzanie", "brak przegrzania")
   row_sums <- c(num(t$need), num(t$no_need))
   row_part <- function(row) {
     cy <- i10p5_row_y[row] + i10p5_row_h / 2
@@ -117,12 +117,12 @@ i10p5a_svg <- function(step) {
   )
   # Kolejność: najpierw tło i sumy, potem komórki (komórki nie nachodzą na napisy).
   aria <- c(
-    "Tabela z sumami: zapotrzebowanie 50 i brak zapotrzebowania 9950 okresów pracy.",
+    "Tabela z sumami: przegrzanie 50 i brak przegrzania 9950 okresów pracy.",
     sprintf("Tabela 2 na 2 z liczbami: alarm prawdziwy %s, przeoczenie %s, alarm fałszywy %s, spokój %s.",
       num(t$true_al), num(t$miss), num(t$false_al), num(t$calm)),
     sprintf("Tabela z kolumną alarmów wyróżnioną: %s alarmów prawdziwych i %s fałszywych z %s alarmów.",
       num(t$true_al), num(t$false_al), num(t$true_al + t$false_al)),
-    sprintf("Tabela z wierszem zapotrzebowań wyróżnionym: %s alarmów i %s przeoczeń z %s okresów pracy.",
+    sprintf("Tabela z wierszem przegrzań wyróżnionym: %s alarmów i %s przeoczeń z %s okresów pracy.",
       num(t$true_al), num(t$miss), num(t$need))
   )[step]
   i10p_svg(750, 312, aria, paste(unlist(body), collapse = ""))
@@ -130,11 +130,11 @@ i10p5a_svg <- function(step) {
 
 i10p5a_frames <- list(
   list(name = "Okresy pracy",
-    text = sprintf("Na %s porównywalnych okresów pracy zapotrzebowanie na chłodzenie pojawia się w %s.",
+    text = sprintf("Na %s porównywalnych okresów pracy komora przegrzewa się w %s.",
       i10p5_thou(i10p5_n), i10p_num(i10p5_t$need)),
     read = NULL),
   list(name = "Alarmy",
-    text = sprintf("Detektor alarmuje w %s z %s okresów pracy z zapotrzebowaniem i w %s z %s pozostałych.",
+    text = sprintf("Detektor alarmuje w %s z %s okresów pracy z przegrzaniem i w %s z %s pozostałych.",
       i10p_num(i10p5_t$true_al), i10p_num(i10p5_t$need), i10p_num(i10p5_t$false_al), i10p_num(i10p5_t$no_need)),
     read = NULL),
   list(name = "Pytanie operatora",
@@ -142,12 +142,12 @@ i10p5a_frames <- list(
     read = sprintf("P(I | alarm) = %s / %s ≈ %s",
       i10p_num(i10p5_t$true_al), i10p_num(i10p5_t$true_al + i10p5_t$false_al), i10p_p(i10p5_post))),
   list(name = "Pytanie analityka",
-    text = "Analityk pyta, jak często detektor milczy, gdy powinien alarmować. Czyta wiersz zapotrzebowań.",
+    text = "Analityk pyta, jak często detektor milczy, gdy powinien alarmować. Czyta wiersz przegrzań.",
     read = sprintf("P(D | I) = %s / %s = %s → liść drzewa",
       i10p_num(i10p5_t$miss), i10p_num(i10p5_t$need), i10p_p(i10p5_dI)))
 )
 
-i10p_5a_ui <- i10p_frames_ui("P5A", "pojęcie", "Detektor potrzeby chłodzenia: czułość a wartość predykcyjna",
+i10p_5a_ui <- i10p_frames_ui("P5A", "pojęcie", "Detektor przegrzania komory: czułość a wartość predykcyjna",
   i10p5a_frames, i10p5a_svg, proto = FALSE)
 
 # ============================================================================
@@ -158,7 +158,7 @@ i10p_5a_ui <- i10p_frames_ui("P5A", "pojęcie", "Detektor potrzeby chłodzenia: 
 i10p_5b_ui <- i10p_scene_ui("P5B", "piaskownica", "Co wpływa na wiarygodność alarmu i ryzyko przeoczenia?", "detektor", proto = FALSE,
   c(i10p_cfg, list(n = i10p5_n)),
   tags$div(class = "i10p-nav detector-controls",
-    i10p_slider("i10_init", "Zapotrzebowanie P(I)", 0.001, 0.03, i10p_cfg$init, 0.001),
+    i10p_slider("i10_init", "Przegrzanie P(I)", 0.001, 0.03, i10p_cfg$init, 0.001),
     i10p_slider("i10_fpr", "FPR: P(alarm | brak I)", 0, 0.2, i10p_cfg$fpr, 0.005),
     i10p_slider("i10_sens", "Czułość: P(alarm | I)", 0.5, 1, i10p_cfg$sens, 0.01)),
   i10p_out("stage"),

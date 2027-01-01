@@ -29,7 +29,7 @@ integracja_map_table <- lc_map_table(
 integracja_dane <- local({
   rows <- list(
     c("Długość okresu pracy", "t", "1000 h", "założenie bazowe"),
-    c("Zapotrzebowanie na początku okresu pracy", "P(I)", "0.005", "dane fikcyjne"),
+    c("Przegrzanie komory na początku okresu pracy", "P(I)", "0.005", "dane fikcyjne"),
     c("Czułość detektora", "P(alarm | I)", "0.95", "dane fikcyjne"),
     c("Fałszywe alarmy (FPR)", "P(alarm | Iᶜ)", "0.05", "dane fikcyjne"),
     c("Niezawodność zasilania", "R_P(1000)", "0.98", "model wykładniczy"),
@@ -63,7 +63,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
     id = "zakres", title = "Zakres analizy i definicje zdarzeń",
     lead = "Zanim wybierzesz wzór, spisz, co wiesz. Najpierw opisujemy okres pracy i dostępne dane, potem nazywamy zdarzenia i dopiero wtedy wybieramy model.",
     intro = c(
-      "Bananpol uruchamia partię w komorze. Na początku okresu pracy może wystąpić stan wymagający aktywnego chłodzenia przez cały zadany czas. Ochrona wymaga wykrycia tego stanu i ciągłej pracy układu chłodzenia. Analizujemy utratę wymaganej ochrony termicznej; nie utożsamiamy jej automatycznie z pożarem ani urazem.",
+      "Bananpol uruchamia partię w komorze. Na początku okresu pracy temperatura w komorze może przekroczyć 14.5 °C. Wtedy potrzebne jest aktywne chłodzenie przez cały zadany czas, więc ochrona wymaga wykrycia przekroczenia i ciągłej pracy układu chłodzenia. Analizujemy utratę wymaganej ochrony termicznej; nie utożsamiamy jej automatycznie z pożarem ani urazem.",
       "Wszystkie liczby są fikcyjne. W tym uproszczonym scenariuszu nie ma napraw w trakcie okresu pracy, a każdy element zaczyna sprawny i nowy. Jeden wentylator wystarcza do wymaganej wydajności; oba pracują, a awaria jednego nie zmienia charakterystyki drugiego."
     ),
     callout = list(label = "Dane fikcyjne", text = integracja_dane, color = "uwaga"),
@@ -84,45 +84,46 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             tagList(tags$strong("Braki i niepewności:"), " nie wiemy, który z dwóch modeli opisuje czas życia wentylatora, a skuteczność działań (50%) jest hipotezą do sprawdzenia w pilotażu.")
           ),
           c(
-            "Wyników tu jeszcze nie ma. Chodzi o to, żeby każda liczba użyta później miała nazwę, jednostkę i pochodzenie. W prawdziwej analizie przy źródle stałoby zdanie, które da się wskazać recenzentowi, na przykład: „czułość 0.95 zmierzono na 200 historycznych zapotrzebowaniach w tej samej komorze”. Jeśli takiego zdania nie ma, wpisujemy to do braków. Wrócimy do nich w rozdziale 4, przy odporności rekomendacji.",
+            "Wyników tu jeszcze nie ma. Chodzi o to, żeby każda liczba użyta później miała nazwę, jednostkę i pochodzenie. W prawdziwej analizie przy źródle stałoby zdanie, które da się wskazać recenzentowi, na przykład: „czułość 0.95 zmierzono przy 200 wcześniejszych przegrzaniach tej samej komory”. Jeśli takiego zdania nie ma, wpisujemy to do braków. Wrócimy do nich w rozdziale 4, przy odporności rekomendacji.",
             "Kusi, żeby zacząć od wzoru albo od najtańszego działania. Wzór zakłada już jednak odpowiedź na pytanie, co jest zdarzeniem i w jakim czasie je liczymy, a wybór działania wymaga wiedzy, którą barierę warto wzmacniać. W obu przypadkach błąd definicji przechodzi niezauważony przez wszystkie kolejne kroki i wychodzi na jaw dopiero w pytaniu recenzenta."
           )
         )
       ),
       list(
         id = "definicje", title = "Zdarzenia I, D, S i zdarzenie szczytowe",
-        text = "I oznacza potrzebę chłodzenia na początku okresu pracy. D to niewykrycie tej potrzeby, a S — niezdolność układu do utrzymania chłodzenia przez okres pracy. Definiujemy TOP jako I ∩ (D ∪ S). Obie funkcje są wymagane: skuteczna detekcja nie zastępuje chłodzenia, a układ nie zostanie uruchomiony bez sygnału. Roczne prawdopodobieństwo, wynik okresu pracy i odpowiedź na zapotrzebowanie nie są zamienne.",
+        text = "I oznacza przegrzanie komory: na początku okresu pracy temperatura przekroczyła 14.5 °C (próg z wykładów 08 i 09). D to niewykrycie przegrzania, a S — niezdolność układu do utrzymania chłodzenia przez okres pracy. Definiujemy TOP jako I ∩ (D ∪ S). Obie funkcje są wymagane: skuteczna detekcja nie zastępuje chłodzenia, a układ nie zostanie uruchomiony bez sygnału. Roczne prawdopodobieństwo, wynik okresu pracy i reakcja na przegrzanie nie są zamienne.",
         body = list(
           lc_columns(
-            list(symbol = "I", name = "Zapotrzebowanie", text = "Na początku okresu pracy potrzebne jest chłodzenie.",
-                 formula = "P(I)", note = "udział okresów pracy z zapotrzebowaniem"),
-            list(symbol = "D", name = "Niewykrycie", text = "Detektor nie wykrył tej potrzeby.",
-                 formula = "P(D | I) = 1 - czułość", note = "przeoczenia wśród rzeczywistych zapotrzebowań"),
+            list(symbol = "I", name = "Przegrzanie komory", text = "Na początku okresu pracy temperatura w komorze przekroczyła 14.5 °C.",
+                 formula = "P(I)", note = "udział okresów pracy z przegrzaniem"),
+            list(symbol = "D", name = "Niewykrycie", text = "Detektor nie wykrył przegrzania.",
+                 formula = "P(D | I) = 1 - czułość", note = "przeoczenia wśród rzeczywistych przegrzań"),
             list(symbol = "S", name = "Awaria chłodzenia", text = "Układ nie utrzymał chłodzenia przez cały okres pracy.",
                  formula = "P(S | I) = 1 - R_sys(t)", note = "awaria układu podczas wymaganej pracy")
           ),
+          "Definicja I podaje próg, który można zmierzyć, a nie przyczynę. Komora może się przegrzać z powodu upału, ciepłego ładunku albo źródła ciepła w hali. Dla dalszego rachunku to bez znaczenia: w każdym przypadku detektor musi przegrzanie wykryć, a układ musi chłodzić. Przyczyny wrócą w rozdziale 4, gdy będziemy szukać sposobu na zmniejszenie P(I).",
           c(
             "Założenia: D i S są niezależne warunkowo przy I, bo pomiar detekcji ma osobne zasilanie. Parametry czasu życia dotyczą pracy pod wymaganym obciążeniem.",
-            "Te definicje muszą być wspólne dla wszystkich osób, które później będą liczyć, recenzować i decydować. Składa się z nich zdarzenie szczytowe, które w wykładzie 09 nazywaliśmy TOP. Zapis I ∩ (D ∪ S) czyta się jak zdanie: jest zapotrzebowanie i (nie wykryto go lub chłodzenie nie wytrzymało). Iloczyn i suma zdarzeń to te same operacje, które w wykładzie 01 rysowaliśmy na diagramach Venna, a w wykładzie 09 — jako bramki AND i OR."
+            "Te definicje muszą być wspólne dla wszystkich osób, które później będą liczyć, recenzować i decydować. Składa się z nich zdarzenie szczytowe, które w wykładzie 09 nazywaliśmy TOP. Zapis I ∩ (D ∪ S) czyta się jak zdanie: komora się przegrzała i (nie wykryto tego lub chłodzenie nie wytrzymało). Iloczyn i suma zdarzeń to te same operacje, które w wykładzie 01 rysowaliśmy na diagramach Venna, a w wykładzie 09 — jako bramki AND i OR."
           ),
           lc_anchor("definicje-zdarzen"),
           "Definicja zdarzenia w analizie ryzyka zawiera trzy rzeczy: jednoznaczny opis, jednostkę (tu: jeden okres pracy) i warunek, w którym mierzymy prawdopodobieństwo. Każde prawdopodobieństwo musi być albo bezwarunkowe względem jednostki (jak P(I)), albo jawnie warunkowe (jak P(D | I)).",
           risk_formula("\\mathrm{TOP}=I\\cap(D\\cup S)", num = "10.1",
-            legend = c("I" = "zapotrzebowanie na chłodzenie na początku okresu pracy", "D" = "niewykrycie zapotrzebowania przez detektor", "S" = "niezdolność układu chłodzenia do pracy przez cały wymagany czas pracy", "\\mathrm{TOP}" = "utrata wymaganej ochrony termicznej w okresie pracy")),
-          "Warunek w definicji nie jest ozdobą. Czułość detektora zmierzono w sytuacjach, w których zapotrzebowanie rzeczywiście wystąpiło — to jest P(alarm | I), a nie odsetek wszystkich alarmów. Niezawodność układu liczymy dla pracy pod wymaganym obciążeniem, bo właśnie wtedy jego awaria ma znaczenie. Pomylenie warunku zmienia liczbę nawet wtedy, gdy nazwa wielkości brzmi tak samo.",
+            legend = c("I" = "przegrzanie komory: temperatura powyżej 14.5 °C na początku okresu pracy", "D" = "niewykrycie przegrzania przez detektor", "S" = "niezdolność układu chłodzenia do pracy przez cały wymagany czas pracy", "\\mathrm{TOP}" = "utrata wymaganej ochrony termicznej w okresie pracy")),
+          "Warunek w definicji nie jest ozdobą. Czułość detektora zmierzono w sytuacjach, w których przegrzanie rzeczywiście wystąpiło — to jest P(alarm | I), a nie odsetek wszystkich alarmów. Niezawodność układu liczymy dla pracy pod wymaganym obciążeniem, bo właśnie wtedy jego awaria ma znaczenie. Pomylenie warunku zmienia liczbę nawet wtedy, gdy nazwa wielkości brzmi tak samo.",
           risk_example("10.1", "Zapisz zdanie z raportu jako zdarzenie",
             problem = list(
               "Poniższe zdania pochodzą z protokołów czterech okresów pracy. Zapisz każde za pomocą zdarzeń I, D, S i rozstrzygnij, czy zaszło zdarzenie TOP.",
               risk_parts(
-                "Wystąpiło zapotrzebowanie, detektor dał alarm, ale po 400 h zatrzymał się sterownik.",
-                "Detektor dał alarm, choć zapotrzebowania nie było; wentylatory pracowały przez cały okres pracy.",
-                "Wystąpiło zapotrzebowanie, wykryto je, wentylator A zatrzymał się po 200 h, a B pracował do końca.",
-                "Wystąpiło zapotrzebowanie, detektor milczał; układ chłodzenia był sprawny."
+                "Wystąpiło przegrzanie, detektor dał alarm, ale po 400 h zatrzymał się sterownik.",
+                "Detektor dał alarm, choć przegrzania nie było; wentylatory pracowały przez cały okres pracy.",
+                "Wystąpiło przegrzanie, wykryto je, wentylator A zatrzymał się po 200 h, a B pracował do końca.",
+                "Wystąpiło przegrzanie, detektor milczał; układ chłodzenia był sprawny."
               )
             ),
             steps = c(
               "I ∩ Dᶜ ∩ S. Awaria sterownika wyłącza cały układ (sterownik jest połączony szeregowo), więc zaszło S, a zatem D ∪ S. TOP zaszło.",
-              "Iᶜ z fałszywym alarmem. Bez zapotrzebowania TOP nie może zajść — iloczyn z I jest pusty. Zbędne uruchomienie ma swój koszt, ale leży poza analizowanym TOP.",
+              "Iᶜ z fałszywym alarmem. Bez przegrzania TOP nie może zajść — iloczyn z I jest pusty. Zbędne uruchomienie ma swój koszt, ale leży poza analizowanym TOP.",
               "I ∩ Dᶜ ∩ Sᶜ. Jeden wentylator wystarcza, więc awaria A przy sprawnym B nie jest zdarzeniem S. TOP nie zaszło.",
               "I ∩ D. Sprawny układ nie pomoże, jeśli nie dostanie sygnału. TOP zaszło, choć żaden element chłodzenia nie zawiódł."
             ),
@@ -133,29 +134,29 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           i10p_get("i10p_2_ui"),
           risk_check("i10_chk_warunek",
             "Inspektor zapisał w raporcie: „czułość 0.95, więc 5% okresów pracy kończy się przeoczeniem”. Co jest nie tak?",
-            c("Nic, to poprawny wniosek" = "ok", "5% to P(D | I): dotyczy tylko okresów pracy z zapotrzebowaniem" = "cond", "Przeoczeń jest 95%" = "inverse"),
+            c("Nic, to poprawny wniosek" = "ok", "5% to P(D | I): dotyczy tylko okresów pracy z przegrzaniem" = "cond", "Przeoczeń jest 95%" = "inverse"),
             correct = "cond",
-            explanation = "1 - czułość = P(D | I) = 0.05 to odsetek przeoczeń wśród okresów pracy z zapotrzebowaniem. Wśród wszystkich okresów pracy przeoczenie zdarza się z prawdopodobieństwem P(I) · P(D | I) = 0.005 · 0.05 = 0.00025, czyli 200 razy rzadziej.",
-            hints = c(ok = "Zapytaj, w których okresach pracy w ogóle można coś przeoczyć.", inverse = "Czułość to prawdopodobieństwo alarmu przy zapotrzebowaniu, a nie przeoczenia.")
+            explanation = "1 - czułość = P(D | I) = 0.05 to odsetek przeoczeń wśród okresów pracy z przegrzaniem. Wśród wszystkich okresów pracy przeoczenie zdarza się z prawdopodobieństwem P(I) · P(D | I) = 0.005 · 0.05 = 0.00025, czyli 200 razy rzadziej.",
+            hints = c(ok = "Zapytaj, w których okresach pracy w ogóle można coś przeoczyć.", inverse = "Czułość to prawdopodobieństwo alarmu przy przegrzaniu, a nie przeoczenia.")
           )
         )
       ),
       list(
         id = "granica", title = "Granica modelu",
-        text = "Awaria naprawiona przed zapotrzebowaniem nie oznacza braku gotowości (niedostępności) podczas zapotrzebowania. Gdy potrzeba chłodzenia pojawia się w losowej chwili, trzeba modelować stan systemu w tej chwili oraz dalszą pracę. Nasz okres pracy zaczyna się od ewentualnego zapotrzebowania i nie obejmuje napraw.",
+        text = "Awaria naprawiona przed przegrzaniem nie oznacza braku gotowości (niedostępności) podczas przegrzania. Gdy komora może się przegrzać w losowej chwili, trzeba modelować stan systemu w tej chwili oraz dalszą pracę. Nasz okres pracy zaczyna się od ewentualnego przegrzania i nie obejmuje napraw.",
         body = list(
           c(
-            "Granica modelu to lista pytań, na które model celowo nie odpowiada. W Bananpolu są trzy takie granice. Po pierwsze, zapotrzebowanie pojawia się tylko na początku okresu pracy, więc wystarcza nam niezawodność R(t) z wykładów 07–08, a nie gotowość układu w losowej chwili, czyli wielkość A = MTTF/(MTTF + MTTR) z wykładu 07. Po drugie, w okresie pracy nie ma napraw, więc awaria jest ostateczna aż do końca okresu pracy. Po trzecie, TOP kończy się na utracie ochrony — dalsze skutki, jak zniszczenie partii czy uraz, wymagają osobnego modelu.",
-            "Każda z tych granic ma konsekwencję liczbową. Gdyby zapotrzebowanie mogło pojawić się w połowie okresu pracy, układ musiałby przetrwać pierwszą połowę bez obciążenia i drugą pod obciążeniem — rachunek wymagałby prawdopodobieństw warunkowych z wykładu 07. Gdyby dopuszczono naprawy, awaria wentylatora A w 200. godzinie mogłaby zostać usunięta przed awarią B. Model bez tych elementów nie jest błędny, ale jego wynik dotyczy tylko sytuacji, którą opisuje."
+            "Granica modelu to lista pytań, na które model celowo nie odpowiada. W Bananpolu są trzy takie granice. Po pierwsze, komora przegrzewa się tylko na początku okresu pracy, więc wystarcza nam niezawodność R(t) z wykładów 07–08, a nie gotowość układu w losowej chwili, czyli wielkość A = MTTF/(MTTF + MTTR) z wykładu 07. Po drugie, w okresie pracy nie ma napraw, więc awaria jest ostateczna aż do końca okresu pracy. Po trzecie, TOP kończy się na utracie ochrony — dalsze skutki, jak zniszczenie partii czy uraz, wymagają osobnego modelu.",
+            "Każda z tych granic ma konsekwencję liczbową. Gdyby komora mogła przegrzać się w połowie okresu pracy, układ musiałby przetrwać pierwszą połowę bez obciążenia i drugą pod obciążeniem — rachunek wymagałby prawdopodobieństw warunkowych z wykładu 07. Gdyby dopuszczono naprawy, awaria wentylatora A w 200. godzinie mogłaby zostać usunięta przed awarią B. Model bez tych elementów nie jest błędny, ale jego wynik dotyczy tylko sytuacji, którą opisuje."
           ),
           # PROTOTYP P3: awaria to nie brak gotowości
           i10p_get("i10p_3_ui"),
           risk_check("i10_chk_granica",
             "Serwisant twierdzi: „w zeszłym roku wentylator A padał dwa razy, więc ochrona była niedostępna”. Czego brakuje, żeby to rozstrzygnąć?",
-            c("Informacji, czy w chwili awarii było zapotrzebowanie i czy przed nim usunięto usterkę" = "state", "Niczego — awaria oznacza brak gotowości" = "none", "Liczby awarii wentylatora B" = "b_only"),
+            c("Informacji, czy w chwili awarii komora była przegrzana i czy wcześniej usunięto usterkę" = "state", "Niczego — awaria oznacza brak gotowości" = "none", "Liczby awarii wentylatora B" = "b_only"),
             correct = "state",
-            explanation = "Brak gotowości dotyczy stanu systemu w chwili, gdy ochrona jest potrzebna. Awaria naprawiona przed zapotrzebowaniem nie odbiera ochrony, a awaria A przy sprawnym B nie wyłącza chłodzenia.",
-            hints = c(none = "Czy awaria usunięta przed zapotrzebowaniem odbiera ochronę?", b_only = "Stan B jest ważny, ale nie wystarcza: potrzebny jest też moment zapotrzebowania i historia napraw.")
+            explanation = "Brak gotowości dotyczy stanu systemu w chwili, gdy ochrona jest potrzebna. Awaria naprawiona przed przegrzaniem nie odbiera ochrony, a awaria A przy sprawnym B nie wyłącza chłodzenia.",
+            hints = c(none = "Czy awaria usunięta przed przegrzaniem odbiera ochronę?", b_only = "Stan B jest ważny, ale nie wystarcza: potrzebny jest też moment przegrzania i historia napraw.")
           )
         ),
         pitfall = "Ujednolicenie etykiety czasu nie naprawia pomieszania zdarzeń. Najpierw nazwij warunki, potem łącz liczby."
@@ -179,7 +180,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             problem = list(
               "Przypisz model i wykład źródłowy do każdego pytania zarządu.",
               risk_parts(
-                "Jak często alarm detektora oznacza rzeczywistą potrzebę chłodzenia?",
+                "Jak często alarm detektora oznacza rzeczywiste przegrzanie komory?",
                 "Czy wentylator dotrwa do końca okresu pracy 1000 h?",
                 "Czy w partii 100 zaworów będzie co najmniej jedna wada?",
                 "Czy układ chłodzenia jako całość utrzyma pracę?",
@@ -217,21 +218,21 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
     sections = list(
       list(
         id = "karta-alarm", title = "Karta 1: detekcja",
-        text = "Detektor ocenia stan na początku okresu pracy. Bayes odpowiada, czy za alarmem stoi rzeczywista potrzeba chłodzenia. Do FTA trafi inna liczba z tej samej karty: 1-czułość. Zmiana FPR zmienia wiarygodność alarmu i koszt zbędnych reakcji, lecz w naszym modelu nie zmienia ryzyka przeoczenia. Skutki zbędnego uruchomienia są poza analizowanym TOP.",
+        text = "Detektor ocenia stan na początku okresu pracy. Bayes odpowiada, czy za alarmem stoi rzeczywiste przegrzanie komory. Do FTA trafi inna liczba z tej samej karty: 1-czułość. Zmiana FPR zmienia wiarygodność alarmu i koszt zbędnych reakcji, lecz w naszym modelu nie zmienia ryzyka przeoczenia. Skutki zbędnego uruchomienia są poza analizowanym TOP.",
         body = list(
           "Karta detekcji odpowiada na dwa różne pytania i dlatego jest najczęstszym źródłem pomyłek. Operator, który widzi alarm, pyta: jak bardzo mam mu wierzyć? To pytanie o prawdopodobieństwo a posteriori z wykładu 03. Analityk ryzyka pyta natomiast: jak często detektor milczy, gdy powinien alarmować? To pytanie o 1 - czułość. Obie liczby opisują ten sam detektor, ale warunkują na różnych zdarzeniach.",
           risk_formula("P(I\\mid A)=\\frac{P(A\\mid I)\\,P(I)}{P(A\\mid I)\\,P(I)+P(A\\mid I^{c})\\,(1-P(I))}", num = "10.2",
-            legend = c("A" = "alarm detektora", "P(A\\mid I)" = "czułość (0.95)", "P(A\\mid I^{c})" = "odsetek fałszywych alarmów FPR (0.05)", "P(I)" = "udział okresów pracy z zapotrzebowaniem (0.005)")),
+            legend = c("A" = "alarm detektora", "P(A\\mid I)" = "czułość (0.95)", "P(A\\mid I^{c})" = "odsetek fałszywych alarmów FPR (0.05)", "P(I)" = "udział okresów pracy z przegrzaniem (0.005)")),
           risk_example("10.3", "Karta detekcji w liczbach naturalnych",
             problem = "Przedstaw kartę detekcji Bananpolu na 10 000 porównywalnych okresach pracy. Ile jest alarmów prawdziwych i fałszywych? Jakie jest P(I | alarm), a jakie P(D | I)?",
             steps = c(
-              "Okresów pracy z zapotrzebowaniem: 10 000 · 0.005 = 50; bez zapotrzebowania: 9950.",
+              "Okresów pracy z przegrzaniem: 10 000 · 0.005 = 50; bez przegrzania: 9950.",
               "Alarmy prawdziwe: 50 · 0.95 = 47.5; przeoczenia: 50 · 0.05 = 2.5.",
               "Alarmy fałszywe: 9950 · 0.05 = 497.5.",
               "P(I | alarm) = 47.5 / (47.5 + 497.5) = 47.5 / 545 ≈ 0.087 — tak samo ze wzoru (10.2).",
               "P(D | I) = 2.5 / 50 = 0.05 = 1 - czułość."
             ),
-            answer = "Tylko około 9% alarmów oznacza rzeczywistą potrzebę chłodzenia, a mimo to detektor przeocza zaledwie 5% zapotrzebowań. Do drzewa trafia 0.05; liczba 0.087 opisuje wiarygodność alarmu dla operatora."
+            answer = "Tylko około 9% alarmów oznacza rzeczywiste przegrzanie komory, a mimo to detektor przeocza zaledwie 5% przegrzań. Do drzewa trafia 0.05; liczba 0.087 opisuje wiarygodność alarmu dla operatora."
           ),
           i10p_get("i10p_5a_ui"),
           risk_try("zmień FPR z 0.05 na 0.02, a potem na 0.20, obserwując obie liczby w panelu. Następnie przywróć FPR = 0.05 i zmień czułość na 0.90."),
@@ -366,7 +367,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
   ),
   list(
     id = "system", title = "Redukcja układu i drzewo błędów",
-    lead = "Wszystko składa się w jedno drzewo. Zasilanie i sterownik są wymagane zawsze, wystarcza jeden z dwóch wentylatorów; inicjacja i niepowodzenie wymaganej ochrony tworzą wspólny scenariusz.",
+    lead = "Wszystko składa się w jedno drzewo. Zasilanie i sterownik są wymagane zawsze, wystarcza jeden z dwóch wentylatorów; przegrzanie komory i niepowodzenie wymaganej ochrony tworzą wspólny scenariusz.",
     intro = "Wentylatory mają R(t) z karty czasu życia. Dla zasilania i sterownika zakładamy wykładniczy czas życia, więc R(t)=R(1000)^(t/1000). Wszystkie elementy liczymy dla wspólnego czasu pracy. Zasilanie jest jawnym wspólnym zasobem obu wentylatorów; poza nim zakładamy niezależność elementów.",
     sections = list(
       list(
@@ -418,11 +419,11 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
       ),
       list(
         id = "fta", title = "Końcowe FTA",
-        text = "TOP wystąpi, gdy jest zapotrzebowanie i zabraknie detekcji lub ciągłego chłodzenia. Iloczyn P(I) i prawdopodobieństwa warunkowego nie wymaga niezależności od I. Dopełnienie iloczynu wewnątrz nawiasu wymaga natomiast niezależności D i S przy ustalonym I. Zależność detektora od wspólnego zasilania wymagałaby przebudowy drzewa.",
+        text = "TOP wystąpi, gdy komora się przegrzeje i zabraknie detekcji lub ciągłego chłodzenia. Iloczyn P(I) i prawdopodobieństwa warunkowego nie wymaga niezależności od I. Dopełnienie iloczynu wewnątrz nawiasu wymaga natomiast niezależności D i S przy ustalonym I. Zależność detektora od wspólnego zasilania wymagałaby przebudowy drzewa.",
         body = list(
           "Mamy teraz wszystkie trzy liście drzewa: P(I) z danych wejściowych, P(D | I) z karty detekcji i P(S | I) = 1 - R_sys z redukcji układu. Drzewo z wykładu 09 ma bramkę OR nad D i S oraz bramkę AND łączącą ją z I. Wzór końcowy jest przekładem zdarzenia (10.1) na prawdopodobieństwa.",
           risk_formula("P(TOP)=P(I)\\,[1-(1-P(D\\mid I))(1-P(S\\mid I))]", num = "10.8",
-            legend = c("P(I)" = "prawdopodobieństwo zapotrzebowania w okresie pracy", "P(D\\mid I)" = "1 - czułość", "P(S\\mid I)" = "1 - R_sys(t) ze wzoru (10.7)")),
+            legend = c("P(I)" = "prawdopodobieństwo przegrzania w okresie pracy", "P(D\\mid I)" = "1 - czułość", "P(S\\mid I)" = "1 - R_sys(t) ze wzoru (10.7)")),
           risk_derivation("wzór (10.8)", c(
             "Z definicji prawdopodobieństwa warunkowego: P(I ∩ (D ∪ S)) = P(I) · P(D ∪ S | I). Ten krok nie wymaga żadnej niezależności.",
             "Zdarzenie przeciwne do D ∪ S to Dᶜ ∩ Sᶜ (prawo de Morgana). Jeśli D i S są niezależne warunkowo przy I, to P(Dᶜ ∩ Sᶜ | I) = (1 - P(D | I)) · (1 - P(S | I)). Stąd nawias we wzorze (10.8)."
@@ -450,7 +451,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           i10p_get("i10p_11a_ui"),
           c(
             "W wersji bazowej słupek P(S | I) ≈ 0.289 dominuje nad P(D | I) = 0.050, a słupek P(TOP) jest ledwo widoczny, bo wszystko mnoży się przez P(I) = 0.005. Przy czułości 1.00 przeoczenia znikają, ale P(TOP) spada tylko do około 0.00145 — o jedną dziesiątą. Przełączenie na Weibulla obniża słupek S i P(TOP) bardziej niż idealny detektor.",
-            "Ta proporcja jest najważniejszym wynikiem diagnostycznym studium: w Bananpolu ryzyko utraty ochrony tworzy przede wszystkim układ chłodzenia i częstość zapotrzebowania, a nie detekcja. Działania, które nie dotykają tych dwóch składników, mają małą dźwignię."
+            "Ta proporcja jest najważniejszym wynikiem diagnostycznym studium: w Bananpolu ryzyko utraty ochrony tworzy przede wszystkim układ chłodzenia i częstość przegrzań, a nie detekcja. Działania, które nie dotykają tych dwóch składników, mają małą dźwignię."
           ),
           risk_check("i10_chk_fta",
             "Detektor ma zasilanie wspólne z wentylatorami. Który krok wyprowadzenia (10.8) przestaje być prawdziwy?",
@@ -477,13 +478,13 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
               risk_parts(
                 "Roczne prawdopodobieństwo co najmniej jednej utraty ochrony.",
                 "Wielkość 1 - R_sys³.",
-                "Prawdopodobieństwo co najmniej jednego zapotrzebowania w roku."
+                "Prawdopodobieństwo co najmniej jednego przegrzania w roku."
               ),
               "Zinterpretuj różnicę między a) i b)."
             ),
             steps = c(
               "Ze wzoru (10.9): 1 - (1 - 0.00162)³ ≈ 0.0049; przybliżenie 3 · 0.00162 ≈ 0.0049 jest tu praktycznie dokładne. Dla Weibulla ≈ 0.0029.",
-              "1 - 0.711³ ≈ 1 - 0.359 = 0.641; dla Weibulla ≈ 0.385. Ta liczba to szansa, że układ zawiódłby w co najmniej jednym z trzech okresów pracy, gdyby w każdym musiał pracować pod wymaganym obciążeniem. Tymczasem jest potrzebny tylko w okresach pracy z zapotrzebowaniem, a rok z co najmniej jednym zapotrzebowaniem zdarza się średnio raz na około 67 lat (patrz c).",
+              "1 - 0.711³ ≈ 1 - 0.359 = 0.641; dla Weibulla ≈ 0.385. Ta liczba to szansa, że układ zawiódłby w co najmniej jednym z trzech okresów pracy, gdyby w każdym musiał pracować pod wymaganym obciążeniem. Tymczasem jest potrzebny tylko w okresach pracy z przegrzaniem, a rok z co najmniej jednym przegrzaniem zdarza się średnio raz na około 67 lat (patrz c).",
               "1 - 0.995³ ≈ 0.015."
             ),
             steps_type = "a",
@@ -494,9 +495,9 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           "Wzór (10.9) opiera się na dwóch założeniach, które trzeba wpisać do notatki. Pierwsze to odnowa przed każdym okresem pracy; bez niej prawdopodobieństwa w kolejnych okresach pracy byłyby warunkowe, jak we wzorze (10.5), i dla wentylatora zużywającego się rosłyby z okresu na okres. Drugie to niezależność okresów pracy: jeśli jedna przyczyna, np. wadliwa partia wentylatorów, dotyka wszystkich trzech okresów pracy naraz, mnożenie prawdopodobieństw zaniża ryzyko roczne.",
           risk_check("i10_chk_rok",
             "Kierownik pisze w raporcie: „roczne ryzyko awarii chłodzenia wynosi 64%, więc ochrona termiczna jest nieakceptowalna”. Co jest błędne?",
-            c("Liczba 0.64 pomija warunek I: chłodzenie jest potrzebne tylko w okresach pracy z zapotrzebowaniem" = "missing_i", "Liczba jest poprawna, ale wniosek zbyt ostry" = "tone", "Należało policzyć R_sys³ zamiast 1 - R_sys³" = "complement"),
+            c("Liczba 0.64 pomija warunek I: chłodzenie jest potrzebne tylko w okresach pracy z przegrzaniem" = "missing_i", "Liczba jest poprawna, ale wniosek zbyt ostry" = "tone", "Należało policzyć R_sys³ zamiast 1 - R_sys³" = "complement"),
             correct = "missing_i",
-            explanation = "1 - R_sys³ dotyczy pracy przez wszystkie trzy okresy pracy bez warunku zapotrzebowania. Ryzyko utraty ochrony w roku wynosi ze wzoru (10.9) około 0.005.",
+            explanation = "1 - R_sys³ dotyczy pracy przez wszystkie trzy okresy pracy bez warunku przegrzania. Ryzyko utraty ochrony w roku wynosi ze wzoru (10.9) około 0.005.",
             hints = c(tone = "Sprawdź, jakie zdarzenie opisuje 1 - R_sys³ — czy jest w nim I?", complement = "R_sys³ to szansa przetrwania wszystkich trzech okresów pracy; nie o to chodzi w pytaniu o ryzyko.")
           )
         ),
@@ -507,7 +508,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
   list(
     id = "interwencje", title = "Ryzyko po działaniu i odporność rekomendacji",
     lead = "Dobra rekomendacja przetrwa zmianę założeń. Porównujemy efekt, budżet i wykonalność przy tym samym okresie pracy, a każdą interwencję przeliczamy w każdym scenariuszu.",
-    intro = "Lepszy czujnik zmniejsza przeoczenia, ograniczenie źródła ciepła zmniejsza częstość zapotrzebowania, niezależne zasilanie dodaje drugą gałąź zasilania, a dodatkowy wentylator trzecią gałąź chłodzenia. Bazowa redukcja przeoczeń lub inicjacji o 50% jest fikcyjną hipotezą skuteczności działania, wymagającą danych z pilotażu. Nie wynika z samego częstszego przeglądu.",
+    intro = "Lepszy czujnik zmniejsza przeoczenia, ograniczenie źródła ciepła zmniejsza częstość przegrzań, niezależne zasilanie dodaje drugą gałąź zasilania, a dodatkowy wentylator trzecią gałąź chłodzenia. Bazowa redukcja przeoczeń lub przegrzań o 50% jest fikcyjną hipotezą skuteczności działania, wymagającą danych z pilotażu. Nie wynika z samego częstszego przeglądu.",
     sections = list(
       list(
         id = "opcje", title = "Cztery interwencje",
@@ -648,11 +649,11 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
               "Rozwiązanie jest wzorem formy: tak powinna wyglądać notatka oddawana po każdym studium przypadku."
             ),
             steps = c(
-              "Wynik. Prawdopodobieństwo utraty wymaganej ochrony termicznej w jednym okresie pracy 1000 h wynosi bazowo około 0.0016, czyli około 16 na 10 000 porównywalnych okresów pracy; przy trzech okresach pracy rocznie i odnowie przed każdym z nich — około 0.005 rocznie. Ryzyko tworzy głównie układ chłodzenia (P(S | I) ≈ 0.29) i częstość zapotrzebowania (0.005); przeoczenia detektora (0.05) mają mały udział.",
+              "Wynik. Prawdopodobieństwo utraty wymaganej ochrony termicznej w jednym okresie pracy 1000 h wynosi bazowo około 0.0016, czyli około 16 na 10 000 porównywalnych okresów pracy; przy trzech okresach pracy rocznie i odnowie przed każdym z nich — około 0.005 rocznie. Ryzyko tworzy głównie układ chłodzenia (P(S | I) ≈ 0.29) i częstość przegrzań (0.005); przeoczenia detektora (0.05) mają mały udział.",
               "Rekomendacja. Rekomendujemy ograniczenie źródła ciepła (koszt 1 jednostka, w budżecie). Ryzyko po działaniu wynosi około 0.0004 w scenariuszu optymistycznym, 0.0008 w bazowym i 0.0014 w ostrożnym. Działanie jest najlepsze wśród opcji dopuszczalnych w budżecie we wszystkich trzech scenariuszach. Lepszy czujnik (koszt 2) daje bazowo tylko około 5% redukcji.",
               "Kryterium. Demonstracyjny limit 0.002 na okres pracy jest spełniony we wszystkich rozpatrzonych scenariuszach; najgorszy wynik (0.0014) leży o około 30% poniżej limitu. Limit ma charakter ćwiczeniowy i nie zastępuje uzgodnionego kryterium akceptowalności.",
-              "Założenia i granice. Brak napraw w okresie pracy; elementy nowe na początku okresu pracy; D i S niezależne przy I (detektor ma osobne zasilanie); skuteczność działania 50% jest hipotezą bez danych z pilotażu. Przy bardzo dużej niepewności (u = 0.5) i modelu Weibulla ranking może się odwrócić na korzyść dodatkowego wentylatora. Model nie obejmuje skutków utraty ochrony ani zapotrzebowań pojawiających się w trakcie okresu pracy.",
-              "Właściciel i kontrola. Właściciel: kierownik utrzymania. Kontrola: pomiar częstości zapotrzebowania po pierwszych okresach pracy po wdrożeniu; jeżeli spadek jest mniejszy niż 25%, notatka wraca do przeglądu z wariantem dodatkowego wentylatora. Przegląd także po każdej zmianie instalacji."
+              "Założenia i granice. Brak napraw w okresie pracy; elementy nowe na początku okresu pracy; D i S niezależne przy I (detektor ma osobne zasilanie); skuteczność działania 50% jest hipotezą bez danych z pilotażu. Przy bardzo dużej niepewności (u = 0.5) i modelu Weibulla ranking może się odwrócić na korzyść dodatkowego wentylatora. Model nie obejmuje skutków utraty ochrony ani przegrzań w trakcie okresu pracy.",
+              "Właściciel i kontrola. Właściciel: kierownik utrzymania. Kontrola: pomiar częstości przegrzań po pierwszych okresach pracy po wdrożeniu; jeżeli spadek jest mniejszy niż 25%, notatka wraca do przeglądu z wariantem dodatkowego wentylatora. Przegląd także po każdej zmianie instalacji."
             ),
             answer = "Notatka zawiera wszystkie pięć elementów, a każda liczba w niej pochodzi z jednego z wzorów (10.8)–(10.11). Czytelnik może się nie zgodzić z założeniami, ale wie dokładnie, z którymi — i to jest cel notatki."
           ),

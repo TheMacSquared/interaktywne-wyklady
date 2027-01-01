@@ -195,12 +195,12 @@ i10re_11_frames <- list(
   list(name = "10 000 okresów pracy",
     text = "Jednostką rachunku jest okres pracy. Zaczynamy od 10 000 porównywalnych okresów pracy.",
     read = NULL),
-  list(name = "Zapotrzebowanie",
-    text = sprintf("Zapotrzebowanie na chłodzenie pojawia się w %s z nich. Tylko w tych okresach pracy można utracić ochronę.",
+  list(name = "Przegrzanie",
+    text = sprintf("Komora przegrzewa się w %s z nich. Tylko w tych okresach pracy można utracić ochronę.",
       i10re_fmt(i10re_11$dem)),
     read = NULL),
   list(name = "Przeoczenia",
-    text = sprintf("Detektor przeocza %s zapotrzebowań, czyli %s okresów pracy.",
+    text = sprintf("Detektor przeocza %s przegrzań, czyli %s okresów pracy.",
       sprintf("%g%%", round(100 * i10re_11$miss_p, 6)), i10re_fmt(i10re_11$miss)),
     read = NULL),
   list(name = "Chłodzenie",
@@ -228,15 +228,15 @@ i10re_11_svg <- function(k) {
   # Poziom 1: 10 000 okresów pracy z wyróżnionym fragmentem.
   add(sprintf('<rect class="i10p-fill-idle" x="%g" y="%g" width="%g" height="%g"/>', x0, y1, W, h),
     sprintf('<rect class="i10p-fill-warn" x="%g" y="%g" width="%g" height="%g"/>', x0, y1, frag, h),
-    i10re_txt(x0 + frag + 10, y1 + 22, "50 z zapotrzebowaniem", anchor = "start"),
+    i10re_txt(x0 + frag + 10, y1 + 22, "50 z przegrzaniem", anchor = "start"),
     i10re_txt(x0 + W - 10, y1 + 22, "10 000 okresów pracy", anchor = "end"))
 
-  # Poziom 2: 50 z zapotrzebowaniem, od kadru 3 podzielone na przeoczone i wykryte.
+  # Poziom 2: 50 z przegrzaniem, od kadru 3 podzielone na przeoczone i wykryte.
   if (k >= 2) {
     add(i10re_link(x0, y1 + h, x0, y2), i10re_link(x0 + frag, y1 + h, x0 + W, y2))
     if (k == 2) {
       add(sprintf('<rect class="i10p-fill-warn" x="%g" y="%g" width="%g" height="%g"/>', x0, y2, W, h),
-        i10re_txt(x0 + W / 2, y2 + 22, "50 okresów pracy z zapotrzebowaniem"))
+        i10re_txt(x0 + W / 2, y2 + 22, "50 okresów pracy z przegrzaniem"))
     } else {
       add(sprintf('<rect class="i10p-fill-bad" x="%g" y="%g" width="%g" height="%g"/>', x0, y2, miss_w, h),
         sprintf('<rect class="i10p-fill-warn" x="%g" y="%g" width="%g" height="%g"/>', x0 + miss_w, y2, W - miss_w, h),
@@ -262,9 +262,9 @@ i10re_11_svg <- function(k) {
         size = 18, extra = ' font-weight="700"'))
   }
   i10p_svg(800, 320, c(
-    sprintf("Lejek: z %s okresów pracy %s ma zapotrzebowanie.", format(i10p11_n, big.mark = " ", scientific = FALSE), i10re_fmt(R$dem)),
-    sprintf("Poziom zapotrzebowania: %s okresów pracy.", i10re_fmt(R$dem)),
-    sprintf("Poziom zapotrzebowania podzielony na przeoczone %s i wykryte %s.", i10re_fmt(R$miss), i10re_fmt(R$det)),
+    sprintf("Lejek: z %s okresów pracy %s ma przegrzanie.", format(i10p11_n, big.mark = " ", scientific = FALSE), i10re_fmt(R$dem)),
+    sprintf("Poziom przegrzania: %s okresów pracy.", i10re_fmt(R$dem)),
+    sprintf("Poziom przegrzania podzielony na przeoczone %s i wykryte %s.", i10re_fmt(R$miss), i10re_fmt(R$det)),
     sprintf("Poziom wykrytych okresów pracy podzielony na awarie chłodzenia %s i ochronę utrzymaną %s.", i10re_fmt(R$cool), i10re_fmt(R$ok)),
     sprintf("Wynik: około %d okresów pracy na %s bez ochrony.", round(R$loss), format(i10p11_n, big.mark = " ", scientific = FALSE)))[k], p)
 }
@@ -280,7 +280,7 @@ i10re_12_m <- i10p_mission()
 i10re_12_k <- i10p_cfg$missions
 i10re_12_p <- list(
   sys = 1 - i10re_12_m$system_r^i10re_12_k,            # układ by zawiódł w co najmniej jednym okresie pracy
-  dem = 1 - (1 - i10p_cfg$init)^i10re_12_k,            # zapotrzebowanie w co najmniej jednym okresie pracy
+  dem = 1 - (1 - i10p_cfg$init)^i10re_12_k,            # przegrzanie w co najmniej jednym okresie pracy
   year = 1 - (1 - i10re_12_m$top)^i10re_12_k)          # utrata ochrony w roku
 i10re_12_n <- lapply(i10re_12_p, function(p) round(1000 * p))   # liczba lat na 1000
 
@@ -309,7 +309,7 @@ i10re_12_legend <- function(k) {
     i10re_txt(x + 22, 353, text, anchor = "start"))
   paste0(
     if (k >= 2) item(200, "i10p-fill-warn", "układ by zawiódł") else "",
-    if (k >= 3) item(390, "i10p-fill-idle i10re-dem", "było zapotrzebowanie") else "",
+    if (k >= 3) item(390, "i10p-fill-idle i10re-dem", "było przegrzanie") else "",
     if (k >= 4) item(580, "i10p-fill-bad i10re-dem", "utrata ochrony") else "")
 }
 
@@ -334,7 +334,7 @@ i10re_12_svg <- function(k) {
   }
   i10p_svg(800, 380, c("Siatka 1000 kratek: każda to jeden rok.",
     sprintf("Kratki, w których układ by zawiódł: %d z 1000.", i10re_12_n$sys),
-    sprintf("Kratki z zapotrzebowaniem: %d z 1000, obwiedzione.", i10re_12_n$dem),
+    sprintf("Kratki z przegrzaniem: %d z 1000, obwiedzione.", i10re_12_n$dem),
     sprintf("Kratki z utratą ochrony: %d z 1000, wypełnione.", i10re_12_n$year))[k],
     body, i10re_12_legend(k))
 }
@@ -347,12 +347,12 @@ i10re_12_frames <- list(
     text = sprintf("Gdyby układ chłodzenia musiał pracować w każdym okresie pracy, zawiódłby w co najmniej jednym z trzech okresów pracy w %d latach na 1000.",
       i10re_12_n$sys),
     read = sprintf("1 − %s³ = %s", i10p_num(i10re_12_m$system_r, 3), i10p_p(i10re_12_p$sys))),
-  list(name = "Zapotrzebowanie",
-    text = sprintf("Układ jest potrzebny tylko wtedy, gdy pojawi się zapotrzebowanie. Zdarza się to w %d latach na 1000.",
+  list(name = "Przegrzanie",
+    text = sprintf("Układ jest potrzebny tylko wtedy, gdy komora się przegrzeje. Zdarza się to w %d latach na 1000.",
       i10re_12_n$dem),
     read = sprintf("1 − %s³ = %s", i10p_num(1 - i10p_cfg$init, 3), i10p_p(i10re_12_p$dem))),
   list(name = "Utrata ochrony",
-    text = sprintf("Ochronę tracimy w %d latach na 1000, nie w %d. Liczba %.2f opisuje niezawodność sprzętu i gubi warunek zapotrzebowania.",
+    text = sprintf("Ochronę tracimy w %d latach na 1000, nie w %d. Liczba %.2f opisuje niezawodność sprzętu i gubi warunek przegrzania.",
       i10re_12_n$year, i10re_12_n$sys, i10re_12_p$sys),
     read = sprintf("P_rok = 1 − (1 − %s)³ = %s", i10p_p(i10re_12_m$top), i10p_p(i10re_12_p$year)))
 )

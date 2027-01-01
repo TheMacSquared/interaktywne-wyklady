@@ -155,7 +155,7 @@
       });
       nodes.forEach(function (n, i) { layers.push({ type: "text", x: i + 1, y: n[1], text: R.fmtP(n[1]), color: P.ink }); });
       return { x: [0.4, 4.6], y: [0, 1], layers: layers, xLabels: labels, xName: "", yName: "Prawdopodobieństwo",
-        aria: "Prawdopodobieństwo inicjacji, warunkowe prawdopodobieństwa niepowodzeń oraz wynik na jeden okres pracy." };
+        aria: "Prawdopodobieństwo przegrzania komory, warunkowe prawdopodobieństwa niepowodzeń oraz wynik na jeden okres pracy." };
     },
     update: function (el) {
       var s = settings(), top = mission(s, "none").top;

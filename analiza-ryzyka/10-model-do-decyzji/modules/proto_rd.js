@@ -49,12 +49,12 @@
             node(280, 10, 240, 76, ch(m.top, base.top) ? "i10p-box-ok" : "i10p-box", "TOP: utrata ochrony w okresie pracy", U.fmtP(m.top),
               ch(m.top, base.top) ? "było " + U.fmtP(base.top) + " (" + pct(m.top, base.top) + ")" : U.per10000(m.top) + " okresów pracy") +
             gate(400, 118, "ORAZ") +
-            node(60, 150, 200, 72, cls(m.initiation, base.initiation), "I: zapotrzebowanie", U.fmtP(m.initiation), was(m.initiation, base.initiation), "i10p-bad") +
+            node(60, 150, 200, 72, cls(m.initiation, base.initiation), "I: przegrzanie", U.fmtP(m.initiation), was(m.initiation, base.initiation), "i10p-bad") +
             node(480, 150, 220, 72, "i10p-box-dim", "D ∪ S: brak detekcji lub chłodzenia", U.fmtP(or), was(or, orBase)) +
             gate(590, 246, "LUB") +
             node(380, 270, 200, 72, cls(m.miss, base.miss), "D: przeoczenie", U.fmtP(m.miss), was(m.miss, base.miss), "i10p-bad") +
             node(600, 270, 200, 72, cls(m.system_r, base.system_r), "S: chłodzenie nie wytrzyma", U.fmtP(m.cooling_failure), was(m.cooling_failure, base.cooling_failure), "i10p-bad");
-          ui.set("stage", U.svgWrap(820, 352, "Drzewo błędów: TOP " + U.fmtP(m.top) + ", zapotrzebowanie " + U.fmtP(m.initiation) +
+          ui.set("stage", U.svgWrap(820, 352, "Drzewo błędów: TOP " + U.fmtP(m.top) + ", przegrzanie " + U.fmtP(m.initiation) +
             ", przeoczenie " + U.fmtP(m.miss) + ", awaria chłodzenia " + U.fmtP(m.cooling_failure) + ".", svg));
           var cost = cfg.variants[k].cost;
           ui.set("read", '<p class="i10p-read">P(TOP) = ' + U.fmtP(m.initiation) + " · [1 − " + U.fmtP(1 - m.miss) + " · " + U.fmtP(m.system_r) +

@@ -56,18 +56,18 @@
           var miss = 1 - sens;
           var postOk = isFinite(post) ? post : 0;
 
-          var body = bar(52, "Wśród okresów pracy z zapotrzebowaniem", [
+          var body = bar(52, "Wśród okresów pracy z przegrzaniem", [
               { name: "alarm", share: sens, cls: "i10p-fill-ok", inv: false },
               { name: "przeoczenie", share: miss, cls: "i10p-fill-bad", inv: true }
             ], "P(D | I) = " + U.fmtP(miss), "do drzewa") +
             bar(162, "Wśród alarmów", [
-              { name: "zapotrzebowanie", share: postOk, cls: "i10p-fill-ok", inv: false },
+              { name: "przegrzanie", share: postOk, cls: "i10p-fill-ok", inv: false },
               { name: "alarm fałszywy", share: 1 - postOk, cls: "i10p-fill-warn", inv: false }
             ], "P(I | alarm) = " + U.fmtP(post), "dla operatora");
 
           ui.set("stage", U.svgWrap(800, 230,
-            "Dwa paski: wśród okresów pracy z zapotrzebowaniem przeoczenia " + U.fmtP(miss) +
-            "; wśród alarmów zapotrzebowania " + U.fmtP(post) + ".", body));
+            "Dwa paski: wśród okresów pracy z przegrzaniem przeoczenia " + U.fmtP(miss) +
+            "; wśród alarmów przegrzania " + U.fmtP(post) + ".", body));
 
           // Częstości naturalne na n okresów pracy (bez zaokrągleń w modelu, tylko w druku).
           var I = prev * n;
