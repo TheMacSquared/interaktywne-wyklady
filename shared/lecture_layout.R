@@ -1200,8 +1200,10 @@ lc_group <- function(label = NULL, ..., grow = FALSE) {
 # Radio z ≤ 4 krótkimi opcjami jako segment. Wartość w input$<id>.
 # exclusive_with: id drugiego segmentu, w którym nie można wybrać tej samej
 # wartości (np. zmienna w wierszach i kolumnach tabeli krzyżowej).
+# toggle = TRUE: wszystkie opcje we wspólnej ramce, wybrana na pełnym tle
+# (wybór jednego z 2–4 stanów zamiast listy rozwijanej).
 lc_segmented <- function(input_id, label = NULL, choices, selected = NULL,
-                         exclusive_with = NULL) {
+                         exclusive_with = NULL, toggle = FALSE) {
   ch <- .lc_choices(choices)
   selected <- if (is.null(selected)) ch$values[[1]] else as.character(selected)
   label_id <- paste0(input_id, "-label")
@@ -1209,7 +1211,7 @@ lc_segmented <- function(input_id, label = NULL, choices, selected = NULL,
     id = input_id, class = "lc-grp shiny-input-radiogroup lc-seg-input",
     `data-lc-exclusive` = exclusive_with,
     if (!is.null(label)) tags$span(class = "lc-grp-l", id = label_id, label),
-    tags$div(class = "lc-seg", role = "radiogroup",
+    tags$div(class = if (toggle) "lc-seg lc-seg-toggle" else "lc-seg", role = "radiogroup",
       `aria-labelledby` = if (!is.null(label)) label_id,
       lapply(seq_along(ch$values), function(i) {
         tags$label(

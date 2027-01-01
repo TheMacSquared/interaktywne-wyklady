@@ -1,4 +1,4 @@
-// Prototypy punktów stop wykładu 10, grupa rg (karta 2 i odnowa). Ryciny lcSF liczone
+// Prototypy punktów stop wykładu 10, grupa rg (dodatek i odnowa). Ryciny lcSF liczone
 // w przeglądarce; kontenery w R: stop_proto_rg.R. Parametry przychodzą z R w data-config
 // (i10p_cfg i pola podane w R); w tym pliku nie ma liczb modelu.
 //
@@ -6,7 +6,7 @@
 //                górna granica p przy zerze wad.
 //   i10_zero_n — Pojęcie „Dziesięć razy niżej, dziesięć razy więcej” (P6B): granica
 //                jako funkcja n na osiach logarytmicznych (x = log10 n, y = log10 p + const).
-//   i10_odnowa — Galeria „Trzy polityki odnowy” (P8): G(t) = R(T)^⌊t/T⌋ · R(t − T⌊t/T⌋).
+//   i10_odnowa — Krzywe sceny „Wymiana wentylatorów w ciągu 3000 h” (P8): G(t) = R(T)^⌊t/T⌋ · R(t − T⌊t/T⌋).
 (function () {
   "use strict";
   var C = window.lcCharts, S = window.lcSF, Z = window.lcI10;
@@ -129,7 +129,7 @@
           return pts;
         }
         var ends = [G(T, null), G(T, ps[0]), G(T, ps[1])];
-        var cols = [P.secondary, P.niebo, P.szalwia];
+        var cols = [P.ink, "#d7633c", "#347789"];  // jak i10p8_cols w stop_proto_rg.R
         var layers = [], x;
         // Pionowe kreski przy wymianach co ps[1].
         for (x = ps[1]; x < T; x += ps[1]) layers.push({ type: "vline", x: x, color: P.subtle, width: 1, dash: [2, 3] });
@@ -137,12 +137,6 @@
           { type: "line", data: curve(null), color: cols[0], width: 2.4 },
           { type: "line", data: curve(ps[0]), color: cols[1], width: 2.4 },
           { type: "line", data: curve(ps[1]), color: cols[2], width: 2.4 });
-        // Napisy na prawym końcu; dla modelu wykładniczego krzywe się pokrywają: jeden napis.
-        var endIdx = model === "exp" ? [2] : [0, 1, 2];
-        endIdx.forEach(function (i) {
-          layers.push({ type: "text", x: T, y: ends[i], text: U.fmtP(ends[i]), color: cols[i],
-            align: "right", mono: true, bold: true, halo: true });
-        });
         state.ends = ends;
         return {
           x: [0, T], y: [0, 1], xLabelEvery: ps[1],

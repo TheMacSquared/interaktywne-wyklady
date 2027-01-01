@@ -32,7 +32,7 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
 
   # Sceny: kadry (P5A, P9, P11B, P12, P18A) i interaktywne.
   testthat::expect_equal(sort(res$scenes),
-    sort(c(rep("kadry", 5), "desk", "diagram", "granica", "wybor", "detektor", "uklad", "drzewo", "drzewo")))
+    sort(c(rep("kadry", 5), "desk", "diagram", "granica", "wybor", "zywotnosc", "detektor", "uklad", "drzewo", "drzewo")))
   for (cfg in res$configs[res$scenes == "kadry"]) {
     testthat::expect_gte(length(cfg$frames), 2L)
     for (fr in cfg$frames) testthat::expect_true(grepl("^<svg", fr$svg))
@@ -43,7 +43,7 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
       testthat::expect_equal(cfg[[k]], res$cfg[[k]], info = k)
     }
   }
-  testthat::expect_setequal(res$figs, c("i10_modele", "i10_zero", "i10_zero_n", "i10_odnowa",
+  testthat::expect_setequal(res$figs, c("i10_zero", "i10_zero_n", "i10_odnowa",
     "i10_opcje", "i10_scen", "i10_odwrocenie", "i10_kryterium",
     # Siedem głównych rycin wykładu (dawniej wykresy i odczyty z serwera): modules/wykresy.js.
     "i10m_inspection", "i10m_life", "i10m_system", "i10m_fta", "i10m_interventions",
@@ -58,7 +58,7 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
   testthat::expect_equal(round(res$base$top, 5), 0.00162)
   testthat::expect_equal(round(res$base$system_r, 3), 0.711)
 
-  for (s in c("lcI10", "window.lcSF", "echarts/6.1.0/echarts.min.js", "i10_modele", "i10_kryterium", "drzewo", "uklad")) {
+  for (s in c("lcI10", "window.lcSF", "echarts/6.1.0/echarts.min.js", "i10m_life", "i10_kryterium", "drzewo", "uklad")) {
     testthat::expect_true(grepl(s, res$head, fixed = TRUE), info = s)
   }
 })

@@ -9,8 +9,8 @@
 // rozdziałach; settings() czyta je z całego dokumentu, a zmiana dowolnego z nich
 // odświeża wszystkie ryciny (zdarzenie lc:sf-redraw).
 //
-//   i10m_inspection     — Karta 2: partia zaworów (same odczyty)
-//   i10m_life           — Karta 3: oba modele czasu życia wentylatora
+//   i10m_inspection     — Dodatek: partia zaworów (same odczyty)
+//   i10m_life           — Karta 2: oba modele czasu życia wentylatora
 //   i10m_system         — Redukcja: elementy systemu w tym samym okresie pracy (same odczyty)
 //   i10m_fta            — Integracja: P(I), P(D | I), P(S | I) i P(TOP)
 //   i10m_interventions  — Opcje: P(TOP) po każdym działaniu, budżet
@@ -83,6 +83,7 @@
   function control(id) {
     var el = document.getElementById(id);
     if (!el) return DEFAULTS[id];
+    if (el.classList.contains("lc-seg-input")) return el.querySelector("input:checked").value;  // lc_segmented()
     return el.tagName === "SELECT" ? el.value : Number(el.value);
   }
   // Ustawienia kart z całego dokumentu.
@@ -92,7 +93,8 @@
   }
   // Zmiana ustawienia na dowolnej karcie odświeża wszystkie ryciny wykładu.
   function refresh(e) {
-    if (!e.target || !Object.prototype.hasOwnProperty.call(DEFAULTS, e.target.id)) return;
+    // Opcje lc_segmented() nie mają id, tylko wspólną nazwę.
+    if (!e.target || !Object.prototype.hasOwnProperty.call(DEFAULTS, e.target.id || e.target.name)) return;
     document.querySelectorAll('.lc-sf[data-fig^="i10m_"]').forEach(function (fig) {
       if (!fig.contains(e.target)) fig.dispatchEvent(new CustomEvent("lc:sf-redraw"));
     });
@@ -113,25 +115,33 @@
     }
   };
 
-  // Oba modele na stałych osiach (0–3000 h, 0–1): wybrany linią ciągłą, drugi
-  // przerywaną, żeby było widać przecięcie krzywych z przykładu 10.2.
+  // Oba modele na stałych osiach (0–3000 h, 0–1) i w stałych kolorach; model przekazany
+  // dalej ma grubszą linię. Kreska pionowa: przecięcie krzywych (config.cross).
   figures.i10m_life = {
-    draw: function (v, P) {
-      var s = settings(), other = s.model === "exp" ? "weibull" : "exp";
+    draw: function (v, P, k, state) {
+      var s = settings(), cross = state.config.cross, left = s.time > 2400;
+      var M = [{ id: "exp", name: "wykładniczy", color: "#d7633c" }, { id: "weibull", name: "Weibull", color: P.ink }];
+      var layers = [{ type: "vline", x: cross, color: P.ref, width: 1.2, dash: [3, 3] },
+                    { type: "text", x: cross, y: "top", text: "przecięcie " + Math.round(cross) + " h", color: P.subtle, align: "left", mono: true }];
+      M.forEach(function (m) {
+        layers.push({ type: "line", data: R.curve(function (t) { return lifeCurve(m.id, t); }, 0, 3000, 400), color: m.color, width: m.id === s.model ? 3.6 : 1.8 });
+      });
+      layers.push({ type: "vline", x: s.time, color: P.ref, width: 1.4, dash: DASH });
+      M.forEach(function (m) {
+        var y = lifeCurve(m.id, s.time), top = y >= lifeCurve(m.id === "exp" ? "weibull" : "exp", s.time);
+        layers.push({ type: "point", x: s.time, y: y, color: m.color, size: 11 });
+        layers.push({ type: "text", x: s.time, y: y, text: R.fmtP(y), color: m.color, align: left ? "right" : "left", valign: top ? "bottom" : "top", mono: true, bold: true, halo: true });
+      });
       return { x: [0, 3000], y: [0, 1], xTicks: [0, 500, 1000, 1500, 2000, 2500, 3000],
-        handles: [{id:"i10_time",x:s.time,y:lifeCurve(s.model,s.time)}],
-        layers: [{ type: "line", data: R.curve(function (t) { return lifeCurve(other, t); }, 0, 3000, 400), color: P.ref, width: 1.8, dash: DASH },
-                 { type: "line", data: R.curve(function (t) { return lifeCurve(s.model, t); }, 0, 3000, 400), color: P.accent, width: 2.2 },
-                 { type: "vline", x: s.time, color: P.ref, width: 1.4, dash: DASH },
-                 { type: "point", x: s.time, y: lifeCurve(s.model, s.time), color: P.accent, size: 11 }],
+        handles: [{ id: "i10_time", x: s.time, y: lifeCurve(s.model, s.time) }], layers: layers,
+        legend: M.map(function (m) { return { color: m.color, text: m.name + (m.id === s.model ? " (przekazany dalej)" : "") }; }),
         xName: "Czas (h)", yName: "R(t)",
-        aria: "Krzywe obu modeli czasu życia wentylatora; wybrany model linią ciągłą, z zaznaczonym wymaganym czasem pracy." };
+        aria: "Krzywe obu modeli czasu życia wentylatora; model przekazany dalej grubszą linią, z zaznaczonym wymaganym czasem pracy." };
     },
     update: function (el) {
-      var s = settings(), other = s.model === "exp" ? "weibull" : "exp";
+      var s = settings(), d = lifeCurve("weibull", s.time) - lifeCurve("exp", s.time);
       S.setValue(el, "life_r", R.fmtP(mission(s, "none").fan_r));
-      S.setValue(el, "life_other_name", MODEL_NAMES[other]);
-      S.setValue(el, "life_other", R.fmtP(lifeCurve(other, s.time)));
+      S.setValue(el, "life_diff", (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(3));
     }
   };
 
