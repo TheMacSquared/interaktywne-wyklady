@@ -482,6 +482,14 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     999 wpisanym zamiast pustej komórki. Taki przypadek zobaczymy
     w rozdziale 8."),
 
+  los_stat_guide("braki-skrajne"),
+
+  lc_p("Wieku 5555 lat nie umiemy poprawić, bo nie znamy prawdziwej
+    wartości. Zgodnie z zasadą opisaną przy błędach w danych oznaczamy
+    ją jako brak."),
+
+  los_stat_guide("blad-jako-brak"),
+
   # --- Problem 6: Brak niezależności ---
   lc_h2("ch1-sec-p6", "6", "Brak niezależności obserwacji"),
 

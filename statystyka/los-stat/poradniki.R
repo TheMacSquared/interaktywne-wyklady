@@ -1731,6 +1731,134 @@ addResourcePath("los-stat", file.path(.los_stat_dir, "img"))
          godzin rośnie ono z 0.59 do 0.72, a od 2 do 3 godzin do 0.82. Karta ", .los_ui("Wykresy"),
         " nie ma krzywej logistycznej, dlatego tu wyjątkowo korzystamy z wykresu analizy.")
     )
+  ),
+
+  "braki-skrajne" = list(
+    title   = "Braki danych i wartości skrajne",
+    version = "1.6.0",
+    intro   = tagList("Czy w ankiecie osobowości brakuje odpowiedzi i czy są w niej wartości niemożliwe? Sprawdzimy
+      wiek (", .los_var("age"), ") i sumienność w skali od 1 do 7 (", .los_var("Conscientiousness"),
+      "). Otwórz z Biblioteki zbiór ", .los_ui("Ankieta TIPI — Wielka Piątka (heplots)"), "."),
+    steps = list(
+      .los_step("Menu",
+        .los_shot("braki-menu.webp", 1456, 831,
+          "Karta Analizy z rozwiniętym menu Eksploracja i pozycją Zmienne ilościowe.",
+          .los_click(c(250, 114), c(16, 112, 250, 173)),
+          .los_click(c(480, 222), c(30, 200, 540, 268))),
+        "Na karcie ", .los_ui("Analizy"), " otwórz menu ", .los_ui("Eksploracja"), " i wybierz ",
+        .los_ui("Zmienne ilościowe"), "."),
+      .los_step("Zmienne",
+        .los_shot("braki-zmienne.webp", 1204, 688,
+          "Panel Zmienne ilościowe: Conscientiousness i age na liście, strzałka do pola Zmienne.",
+          .los_click(c(470, 532), c(53, 508, 551, 556)),
+          .los_click(c(584, 200), c(572, 184, 639, 239)),
+          .los_click(c(430, 197), c(53, 173, 500, 221))),
+        "Przewiń listę, zaznacz ", .los_var("age"), " i strzałką przenieś do pola ", .los_ui("Zmienne"),
+        ". Tak samo dodaj ", .los_var("Conscientiousness"), "."),
+      .los_step("Statystyki",
+        .los_shot("braki-opcje.webp", 1204, 688,
+          "Opcje: zaznaczone Braki, Minimum i Maksimum, układ tabeli Zmienne w kolumnach.",
+          .los_click(c(232, 141), c(82, 122, 190, 160)),
+          .los_click(c(282, 380), c(82, 361, 238, 399)),
+          .los_click(c(385, 428), c(82, 409, 258, 447)),
+          .los_click(c(1100, 268), c(808, 287, 1152, 338))),
+        "Zaznacz ", .los_ui("Braki"), ", ", .los_ui("Minimum"), " i ", .los_ui("Maksimum"),
+        ". Przy wielu statystykach wygodniejszy jest układ ", .los_ui("Zmienne w kolumnach"), "."),
+      .los_step("Odczyt",
+        .los_shot("braki-wynik.webp", 1000, 571,
+          "Statystyki opisowe: age ma 0 braków i maksimum 5555, Conscientiousness 13 braków, minimum 1 i maksimum 7."),
+        "W sumienności brakuje 13 z 1799 odpowiedzi, a wartości mieszczą się w skali od 1 do 7. W wieku nie ma
+         braków, ale maksimum 5555 lat jest niemożliwe. To ono daje odchylenie standardowe 131 lat.")
+    )
+  ),
+
+  "blad-jako-brak" = list(
+    title   = "Błędna wartość jako brak danych",
+    version = "1.6.0",
+    intro   = tagList("W tej samej ankiecie jedna osoba ma wpisany wiek 5555 lat. Prawdziwej wartości nie znamy,
+      więc oznaczymy ją jako brak danych."),
+    steps = list(
+      .los_step("Edycja zmiennej",
+        .los_shot("brak-edytuj.webp", 1456, 831,
+          "Karta Dane z zaznaczoną kolumną age i przyciskiem Edytuj.",
+          .los_click(c(672, 47), c(550, 0, 672, 95)),
+          .los_click(c(1020, 318), c(862, 299, 1052, 337)),
+          .los_click(c(538, 108), c(376, 120, 524, 180))),
+        "Na karcie ", .los_ui("Dane"), " kliknij nagłówek kolumny ", .los_var("age"), ", a potem ",
+        .los_ui("Edytuj"), "."),
+      .los_step("Braki danych",
+        .los_shot("brak-zmienna.webp", 1204, 688,
+          "Edytor zmiennej age z pustym polem Braki danych.",
+          .los_click(c(470, 426), c(260, 405, 518, 447))),
+        "W edytorze zmiennej kliknij pole ", .los_ui("Braki danych"), "."),
+      .los_step("Nowa reguła",
+        .los_shot("brak-dodaj.webp", 1204, 688,
+          "Pusta lista reguł z przyciskiem Zdefiniuj braki danych.",
+          .los_click(c(800, 568), c(412, 544, 1000, 592))),
+        "Kliknij ", .los_ui("Zdefiniuj braki danych"), ". Jeśli wiersz reguły się nie pojawi, naciśnij
+         dwa razy Enter."),
+      .los_step("Warunek",
+        .los_shot("brak-warunek.webp", 1204, 688,
+          "Reguła: gdy $source == 5555.",
+          .los_click(c(800, 245), c(412, 217, 1000, 274)),
+          .los_click(c(200, 400), c(30, 210, 380, 600))),
+        "Wpisz ", .los_var("== 5555"), " i kliknij poza okienkiem, żeby zatwierdzić. Słowo ",
+        .los_var("$source"), " oznacza wartość edytowanej zmiennej, a ", .los_var("=="), " znaczy „równa się”."),
+      .los_step("Odczyt",
+        .los_shot("brak-wynik.webp", 1000, 571,
+          "Statystyki opisowe po zmianie: age ma 1 brak, średnią 28.4, odchylenie standardowe 13.8 i maksimum 75."),
+        "Tabela przeliczyła się sama. Przybył jeden brak, maksimum to 75 lat, średnia spadła z 31.5 do 28.4,
+         a odchylenie standardowe ze 131.0 do 13.8. Mediana nadal wynosi 23. Wiersz tej osoby zostaje
+         w zbiorze, więc jej pozostałe odpowiedzi wchodzą do analiz.")
+    )
+  ),
+
+  "opis-metod" = list(
+    title   = "Opis metod do raportu",
+    version = "1.6.0",
+    intro   = tagList("Jak zapisać w raporcie, którym testem porównano oceny kursów (", .los_var("eval"),
+      ") według statusu native speaker (", .los_var("native"), ")? Otwórz z Biblioteki zbiór ",
+      .los_ui("Uroda wykładowcy a ocena zajęć (TeachingRatings)"), "."),
+    steps = list(
+      .los_step("Menu",
+        .los_shot("opis-menu.webp", 1456, 831,
+          "Karta Analizy z rozwiniętym menu Testy t i pozycją Dwie grupy.",
+          .los_click(c(957, 114), c(779, 112, 957, 173)),
+          .los_click(c(1020, 314), c(790, 290, 1155, 358))),
+        "Na karcie ", .los_ui("Analizy"), " otwórz menu ", .los_ui("Testy t"), " i wybierz ",
+        .los_ui("Dwie grupy"), "."),
+      .los_step("Zmienne",
+        .los_shot("opis-zmienne.webp", 1204, 688,
+          "Panel Test t dla dwóch grup: eval i native na liście, strzałki do obu pól.",
+          .los_click(c(470, 420), c(53, 396, 551, 444)),
+          .los_click(c(584, 200), c(572, 184, 639, 239)),
+          .los_click(c(470, 516), c(53, 492, 551, 540)),
+          .los_click(c(584, 468), c(572, 452, 639, 507))),
+        "Przenieś ", .los_var("eval"), " do pola ", .los_ui("Zmienne zależne"), ", a ",
+        .los_var("native"), " do pola ", .los_ui("Zmienna grupująca"), "."),
+      .los_step("Opcje",
+        .los_shot("opis-opcje.webp", 1204, 688,
+          "Zaznaczone Manna-Whitneya U, Statystyki opisowe i Opis zastosowanych metod; t Studenta i wykres wyłączone.",
+          .los_click(c(295, 254), c(82, 235, 250, 273)),
+          .los_click(c(403, 350), c(82, 331, 355, 369)),
+          .los_click(c(995, 254), c(680, 235, 948, 273)),
+          .los_click(c(1135, 371), c(680, 352, 1088, 390)),
+          .los_click(c(1100, 486), c(680, 467, 1052, 505))),
+        "Odznacz ", .los_ui("t Studenta"), ", zaznacz ", .los_ui("Manna-Whitneya U"), " i ",
+        .los_ui("Statystyki opisowe"), ", odznacz ", .los_ui("Wykres pudełkowy z punktami"),
+        " i zaznacz ", .los_ui("Opis zastosowanych metod"), "."),
+      .los_step("Odczyt wyniku",
+        .los_shot("opis-wynik.webp", 1278, 730,
+          "Wynik testu Manna-Whitneya i statystyki opisowe ocen w dwóch grupach."),
+        "U = 3843, p = 0.001. Mediana oceny to 3.6 w 28 kursach osób, dla których angielski nie jest językiem
+         ojczystym, i 4.0 w pozostałych 435. Liczby bierz z tabel, a sposób ich obliczenia z opisu pod nimi."),
+      .los_step("Odczyt opisu",
+        .los_shot("opis-metod.webp", 1022, 584,
+          "Opis zastosowanych metod: dane, testy, wielkość efektu i statystyki opisowe."),
+        "Do raportu przenieś własnymi słowami to, co dotyczy użytego testu: „Oceny kursów porównano dwustronnym
+         testem Manna-Whitneya z poprawką ciągłości, a wielkość efektu opisano współczynnikiem r
+         rangowo-dwuseryjnym (r = −0.37)”. Zdanie o d Cohena pomiń, bo odnosi się do testu t.")
+    )
   )
 )
 

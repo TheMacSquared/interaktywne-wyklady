@@ -116,6 +116,8 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Istotność statystycz
     że grupa jest za mała albo że prosty test pomija coś, co różnicuje
     porównywane kursy."),
 
+  los_stat_guide("opis-metod"),
+
   lc_h2("ch5-sec-02", "Zestawienie wyników po pierwszych testach"),
 
   lc_p("Wyniki pięciu testów trafiają do zestawienia, które w rozdziale 1
