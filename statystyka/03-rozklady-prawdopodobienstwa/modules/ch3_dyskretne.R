@@ -535,6 +535,8 @@ ch3_ui <- list(
        geometryczny. „Każdy wynik tak samo prawdopodobny?” — jednostajny."
     ),
 
+    los_stat_guide("rozklad-dwumianowy"),
+
     lc_p("Wszystkie cztery rozkłady opisują zliczenia, więc ich wartości są
       liczbami całkowitymi. Czas oczekiwania, wzrost czy temperatura mogą
       jednak przyjąć dowolną wartość z przedziału i do nich potrzebujemy

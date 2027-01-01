@@ -48,6 +48,7 @@ source(file.path(shared_root, "theme_upwr.R"),     local = TRUE)
 source(file.path(shared_root, "shared.R"),         local = TRUE)
 source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
 source(file.path(shared_root, "lc_story.R"), local = TRUE)
+source(file.path(project_root, "los-stat", "poradniki.R"), local = TRUE)
 
 # Globalne defaulty ggplot2 — motyw upwr + IBM Plex Sans + kolory geom-ów
 lc_apply_ggplot_defaults()

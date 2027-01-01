@@ -552,6 +552,8 @@ ch3_ui <- list(
       \\(s\\) i inny przedział. Tak jak w scenie z siatkami z poprzedniego rozdziału,
       mniej więcej co dwudziesty z nich ominie μ = 170 cm."),
 
+    los_stat_guide("przedzial-srednia"),
+
     lc_h2("ch3-roznica", "Budowa przedziału dla różnicy średnich"),
 
     lc_p("Pojedyncza średnia rzadko jest celem badania. Częściej porównujemy
@@ -607,6 +609,8 @@ ch3_ui <- list(
       w trójkącie prostokątnym: przeciwprostokątna jest krótsza niż suma
       przyprostokątnych. Ta własność ma praktyczne
       skutki przy porównywaniu przedziałów dwóch grup na wykresie."),
+
+    los_stat_guide("przedzial-roznica-srednich"),
 
     lc_h2("ch3-scenariusze", "Dwa CI grup czy CI różnicy? — trzy scenariusze"),
 

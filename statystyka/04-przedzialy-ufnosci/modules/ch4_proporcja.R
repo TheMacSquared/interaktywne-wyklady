@@ -388,6 +388,8 @@ ch4_ui <- list(
       małych próbach. Jego granice mogą się więc nieco różnić od przedziałów
       Walda liczonych w tym rozdziale."),
 
+    los_stat_guide("przedzial-proporcja"),
+
     lc_h2("ch4-roznica", "Budowa przedziału dla różnicy proporcji"),
 
     lc_p("Częściej niż jeden odsetek porównujemy dwa: zdawalność w dwóch grupach,
@@ -437,6 +439,8 @@ ch4_ui <- list(
       obejmuje zero i nie pozwala rozstrzygnąć, która grupa jest bardziej
       zadowolona. Dwie próby po 60 osób to za mało, żeby tak dużą różnicę
       wykrywać niezawodnie."),
+
+    los_stat_guide("przedzial-roznica-proporcji"),
 
     lc_h2("ch4-case-studies", "Case studies — jak interpretować CI w praktyce"),
 
