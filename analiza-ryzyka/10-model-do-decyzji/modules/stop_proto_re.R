@@ -1,10 +1,7 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa re: P9, P10, P11B, P12 (wykład 10) -----
+# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa re: P9, P11B, P12 (wykład 10) -----
 #
 #   i10p_9_ui   — Pojęcie (kadry) „Redukcja schematu” (P9): schemat Z – C – (W₁ ∥ W₂) redukowany
-#                 krok po kroku, 5 kadrów; liczby z i10p_mission() dla modelu wykładniczego
-#                 i Weibulla. Bloki i schemat rysuje R (i10re_block, i10re_scheme).
-#   i10p_10_ui  — Piaskownica „Wspólny czas pracy” (P10): suwak czasu i przełącznik modelu
-#                 przeliczają wszystkie elementy naraz. Scena „uklad” w modules/proto_re.js.
+#                 krok po kroku, 4 kadry; liczby z i10p_mission() dla modelu wykładniczego. Bloki i schemat rysuje R (i10re_block, i10re_scheme).
 #   i10p_11b_ui — Pojęcie (kadry) „Lejek 10 000 okresów pracy” (P11B): 5 kadrów, trzy poziomy pasków,
 #                 każdy niższy jest powiększeniem fragmentu wyższego.
 #   i10p_12_ui  — Przypadek brzegowy (kadry) „Tysiąc lat po trzy okresy pracy” (P12): siatka 1000 lat,
@@ -19,7 +16,6 @@
 # ============================================================================
 
 i10re_m_exp <- i10p_mission()
-i10re_m_wei <- i10p_mission(model = "weibull")
 
 # Liczba z kropką, bez końcowych zer (do tekstów); całe liczby bez części dziesiętnej.
 i10re_fmt <- function(x) if (abs(x - round(x)) < 1e-9) sprintf("%d", round(x)) else sprintf("%.1f", x)
@@ -52,7 +48,7 @@ i10re_scheme <- function(v, mode = "full") {
   dot_out <- i10re_dot(770, yc)
   if (mode == "sys") return(paste0(
     i10re_link(36, yc, 335, yc), dot_in,
-    i10re_block(335, 88, "Układ chłodzenia", v$sys, "i10p-box-ok"),
+    i10re_block(335, 88, "Układ chłodzenia", v$sys, "i10re-new"),
     i10re_link(465, yc, 764, yc), dot_out))
   if (mode == "par") return(paste0(
     i10re_link(36, yc, 70, yc), dot_in,
@@ -60,7 +56,7 @@ i10re_scheme <- function(v, mode = "full") {
     i10re_link(200, yc, 240, yc),
     i10re_block(240, 88, "Sterownik C", v$C),
     i10re_link(370, yc, 450, yc),
-    i10re_block(450, 88, "Wentylatory 1, 2", v$par, "i10p-box-ok"),
+    i10re_block(450, 88, "Wentylatory 1, 2", v$par, "i10re-new"),
     i10re_link(580, yc, 764, yc), dot_out))
   if (mode == "one") return(paste0(
     i10re_link(46, yc, 90, yc), i10re_dot(40, yc),
@@ -98,36 +94,31 @@ i10re_9_vals <- function(m) list(
   par = i10p_p(m$parallel_r), sys = i10p_p(m$system_r),
   one = i10p_p(m$power_r * m$controller_r * m$fan_r))
 i10re_9_x <- i10re_9_vals(i10re_m_exp)
-i10re_9_w <- i10re_9_vals(i10re_m_wei)
 
 # Wartości liczbowe do tekstów kadrów (ten sam rachunek, co w schemacie).
 i10re_9_num <- list(
   fan = i10re_m_exp$fan_r, par = i10re_m_exp$parallel_r, sys = i10re_m_exp$system_r,
-  one = i10re_m_exp$power_r * i10re_m_exp$controller_r * i10re_m_exp$fan_r,
-  wpar = i10re_m_wei$parallel_r, wsys = i10re_m_wei$system_r)
+  one = i10re_m_exp$power_r * i10re_m_exp$controller_r * i10re_m_exp$fan_r)
 
 i10re_9_frames <- list(
   list(name = "Schemat",
     text = sprintf("Wszystkie cztery elementy liczymy dla tego samego okresu pracy %s %s. Zasilanie i sterownik są konieczne, z dwóch wentylatorów wystarcza jeden.",
       i10p_cfg$time, i10p_cfg$unit),
     read = NULL),
-  list(name = "Gałąź równoległa",
-    text = "Gałąź równoległa zawodzi tylko wtedy, gdy zawiodą oba wentylatory.",
+  list(name = "Wentylatory: równolegle",
+    text = "Wystarcza jeden wentylator, więc gałąź zawodzi tylko wtedy, gdy zawiodą oba. Mnożymy zawodności i wynik odejmujemy od jedynki.",
     read = sprintf("1 − (1 − %s)² = %s", i10p_p(i10re_9_num$fan), i10p_p(i10re_9_num$par))),
-  list(name = "Szereg",
-    text = "Elementy szeregowe mnożymy.",
+  list(name = "Całość: szeregowo",
+    text = "Każdy z trzech pozostałych bloków jest konieczny, więc mnożymy niezawodności. Zostaje jeden blok.",
     read = sprintf("R_sys = %s · %s · %s = %s, czyli P(S | I) = %s",
       i10p_p(i10re_m_exp$power_r), i10p_p(i10re_m_exp$controller_r), i10p_p(i10re_m_exp$parallel_r),
       i10p_p(i10re_m_exp$system_r), i10p_p(1 - i10re_m_exp$system_r))),
-  list(name = "Jeden wentylator",
+  list(name = "Porównanie: jeden wentylator",
     text = sprintf("Bez redundancji ten sam układ miałby niezawodność %s. Drugi wentylator podnosi ją o ponad %s.",
       i10p_p(i10re_9_num$one), i10p_num(i10re_m_exp$system_r - i10re_9_num$one, 2)),
     read = sprintf("%s · %s · %s = %s",
       i10p_p(i10re_m_exp$power_r), i10p_p(i10re_m_exp$controller_r), i10p_p(i10re_m_exp$fan_r),
-      i10p_p(i10re_9_num$one))),
-  list(name = "Weibull",
-    text = sprintf("Przy drugiej hipotezie o czasie życia wentylatora te same kroki dają %s.", i10p_p(i10re_9_num$wsys)),
-    read = sprintf("gałąź %s;  R_sys = %s", i10p_p(i10re_9_num$wpar), i10p_p(i10re_9_num$wsys)))
+      i10p_p(i10re_9_num$one)))
 )
 
 i10re_9_svg <- function(i) {
@@ -135,42 +126,17 @@ i10re_9_svg <- function(i) {
     i10re_scheme(i10re_9_x, "full"),
     i10re_scheme(i10re_9_x, "par"),
     i10re_scheme(i10re_9_x, "sys"),
-    i10re_scheme(i10re_9_x, "one"),
-    i10re_scheme(i10re_9_w, "full"))
+    i10re_scheme(i10re_9_x, "one"))
   aria <- c(
     sprintf("Cztery bloki: zasilanie %s, sterownik %s, wentylatory 1 i 2 po %s.",
       i10re_9_x$P, i10re_9_x$C, i10re_9_x$A),
     sprintf("Gałąź równoległa zastąpiona jednym blokiem wentylatorów o wartości %s.", i10re_9_x$par),
     sprintf("Cały układ chłodzenia jako jeden blok o wartości %s.", i10re_9_x$sys),
-    sprintf("Schemat bez wentylatora 2: Z, C, wentylator 1 i wynik %s.", i10re_9_x$one),
-    sprintf("Schemat dla Weibulla: wentylatory %s, gałąź %s, układ %s.",
-      i10re_9_w$A, i10p_p(i10re_9_num$wpar), i10re_9_w$sys))[i]
+    sprintf("Schemat bez wentylatora 2: Z, C, wentylator 1 i wynik %s.", i10re_9_x$one))[i]
   i10p_svg(800, 260, aria, svg)
 }
 
-i10p_9_ui <- i10p_frames_ui("P9", "pojęcie (kadry)", "Redukcja schematu blokowego", i10re_9_frames, i10re_9_svg)
-
-# ============================================================================
-# P10 — PIASKOWNICA „WSPÓLNY CZAS PRACY”
-# ============================================================================
-# Scena „uklad” (modules/proto_re.js) czyta suwak i10p10_t i przełącznik model
-# z kontenera i przelicza U.mission() w przeglądarce; R podaje tylko config i sloty.
-
-# Suwak jak i10p_slider(): etykieta, wartość i jednostka w jednym wierszu (output ma globalnie display: block).
-i10re_slider <- function(id, label, min, max, value, step, suffix = NULL) {
-  tags$div(class = "lc-grp i10p-slider",
-    tags$label(`for` = id, class = "lc-grp-l",
-      tags$span(label, " ", tags$output(`data-value` = id, style = "display: inline;", value), suffix)),
-    tags$input(id = id, type = "range", min = min, max = max, value = value, step = step))
-}
-
-i10p_10_ui <- i10p_scene_ui("P10", "piaskownica", "Wspólny czas pracy", "uklad", i10p_cfg,
-  tags$div(class = "i10p-nav",
-    i10re_slider("i10p10_t", "Wymagany czas pracy", 100, i10p_cfg$time_max, i10p_cfg$time, 50,
-      suffix = paste0(" ", i10p_cfg$unit)),
-    i10p_seg("model", "Model wentylatora", c("Wykładniczy" = "exp", "Weibull" = "weibull"))),
-  i10p_out("stage"),
-  i10p_out("read"))
+i10p_9_ui <- i10p_frames_ui("P9", "pojęcie", "Redukcja schematu blokowego", i10re_9_frames, i10re_9_svg, proto = FALSE)
 
 # ============================================================================
 # P11B — POJĘCIE (KADRY) „LEJEK 10 000 OKRESÓW PRACY”
@@ -178,7 +144,7 @@ i10p_10_ui <- i10p_scene_ui("P10", "piaskownica", "Wspólny czas pracy", "uklad"
 
 i10p11_n <- 10000
 
-# Lejek: liczby okresów pracy na każdym poziomie (ten sam rachunek co w przykładzie 10.3).
+# Lejek: liczby okresów pracy na każdym poziomie (ten sam rachunek co w przykładzie 10.2).
 i10re_11 <- local({
   m <- i10p_mission()
   dem <- i10p11_n * i10p_cfg$init

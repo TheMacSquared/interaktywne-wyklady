@@ -101,6 +101,12 @@ i10p_css <- tags$style(HTML("
   .i10p-box { fill: var(--upwr-surface); stroke: var(--upwr-ink-subtle); stroke-width: 1.4; }
   .i10p-box-hit { fill: color-mix(in srgb, var(--upwr-accent) 14%, var(--upwr-surface)); stroke: var(--upwr-accent); stroke-width: 2.2; }
   .i10p-box-ok { fill: color-mix(in srgb, var(--upwr-sage) 18%, var(--upwr-surface)); stroke: var(--upwr-sage); stroke-width: 1.8; }
+  .i10re-new { fill: #ffdfa8; stroke: #d7633c; stroke-width: 2; }
+  .i10re-track { fill: #e3eaef; }
+  .i10re-bar { fill: #365475; }
+  .i10re-bar.is-sys { fill: #d7633c; }
+  .i10re-group { fill: #fbf1da; stroke: none; }
+  .i10-sys-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); gap: .8em 2em; }
   .i10p-box-dim { fill: var(--upwr-surface-sunken); stroke: var(--upwr-rule); stroke-width: 1.2; }
   .i10p-fill-bad { fill: var(--upwr-accent); stroke: none; }
   .i10p-fill-ok { fill: var(--upwr-sage); stroke: none; }

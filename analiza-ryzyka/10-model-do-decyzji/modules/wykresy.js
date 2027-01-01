@@ -11,7 +11,7 @@
 //
 //   i10m_inspection     — Dodatek: partia zaworów (same odczyty)
 //   i10m_life           — Karta 2: oba modele czasu życia wentylatora
-//   i10m_system         — Redukcja: elementy systemu w tym samym okresie pracy (same odczyty)
+//   i10m_system         — Redukcja: elementy systemu w tym samym okresie pracy (schemat blokowy)
 //   i10m_fta            — Integracja: P(I), P(D | I), P(S | I) i P(TOP)
 //   i10m_interventions  — Opcje: P(TOP) po każdym działaniu, budżet
 //   i10m_scenarios      — Niepewność: opcje w trzech scenariuszach
@@ -99,10 +99,31 @@
       if (!fig.contains(e.target)) fig.dispatchEvent(new CustomEvent("lc:sf-redraw"));
     });
   }
+  // Panel układu powtarza dwie kontrolki karty 2; obie kopie mają zawsze tę samą wartość.
+  var TWINS = [["i10_time", "i10_sys_time"], ["i10_life_model", "i10_sys_model"]];
+  function mirror(e) {
+    var key = e.target && (e.target.id || e.target.name);
+    TWINS.forEach(function (pair) {
+      var at = pair.indexOf(key);
+      if (at < 0) return;
+      var other = document.getElementById(pair[1 - at]);
+      if (!other) return;
+      if (other.classList.contains("lc-seg-input")) {
+        other = other.querySelector('input[value="' + e.target.value + '"]');
+        if (other.checked) return;
+        other.checked = true;
+      } else {
+        if (other.value === e.target.value) return;
+        other.value = e.target.value;
+      }
+      other.dispatchEvent(new Event(e.type, { bubbles: true }));
+    });
+  }
+  document.addEventListener("input", mirror);
+  document.addEventListener("change", mirror);
   document.addEventListener("input", refresh);
   document.addEventListener("change", refresh);
 
-  var MODEL_NAMES = { exp: "Wykładniczy", weibull: "Weibull" };
   function byId(options, id) { return options.filter(function (o) { return o.id === id; })[0]; }
   function ids(options) { return options.map(function (o) { return o.id; }); }
 
@@ -145,12 +166,42 @@
     }
   };
 
+  // Schemat blokowy z bieżącymi niezawodnościami. Paski w blokach mają stałą skalę 0–1.
+  function sysBlock(x, y, name, r) {
+    return '<rect class="i10p-box" x="' + x + '" y="' + y + '" width="170" height="80" rx="8"/>' +
+      '<text x="' + (x + 85) + '" y="' + (y + 21) + '" font-size="14" text-anchor="middle">' + name + "</text>" +
+      '<text class="i10p-mono" x="' + (x + 85) + '" y="' + (y + 48) + '" font-size="21" font-weight="700" text-anchor="middle">' + R.fmtP(r) + "</text>" +
+      '<rect class="i10re-track" x="' + (x + 12) + '" y="' + (y + 60) + '" width="146" height="9" rx="4.5"/>' +
+      '<rect class="i10re-bar" x="' + (x + 12) + '" y="' + (y + 60) + '" width="' + (146 * r).toFixed(1) + '" height="9" rx="4.5"/>';
+  }
+  function sysStage(b, time) {
+    var link = function (d) { return '<path class="i10p-link" d="' + d + '"/>'; };
+    return '<svg class="i10p-svg" style="max-width:800px" viewBox="0 0 800 320" role="img" aria-label="Schemat układu przy czasie pracy ' + time +
+      " h: zasilanie " + R.fmtP(b.power_r) + ", sterownik " + R.fmtP(b.controller_r) + ", wentylatory po " + R.fmtP(b.fan_r) +
+      ", oba razem " + R.fmtP(b.parallel_r) + ", układ " + R.fmtP(b.system_r) + '.">' +
+      '<rect class="i10re-group" x="474" y="6" width="260" height="226" rx="10"/>' +
+      '<text x="604" y="26" font-size="13" text-anchor="middle">oba wentylatory razem: <tspan class="i10p-mono" font-size="16" font-weight="700">' + R.fmtP(b.parallel_r) + "</tspan></text>" +
+      link("M24,130 H52 M222,130 H258 M428,130 H492 M492,82 V178 M492,82 H519 M492,178 H519 M689,82 H716 M689,178 H716 M716,82 V178 M716,130 H776") +
+      '<circle class="i10p-ink" cx="18" cy="130" r="6"/><circle class="i10p-ink" cx="782" cy="130" r="6"/>' +
+      sysBlock(52, 90, "Zasilanie Z", b.power_r) + sysBlock(258, 90, "Sterownik C", b.controller_r) +
+      sysBlock(519, 42, "Wentylator 1", b.fan_r) + sysBlock(519, 138, "Wentylator 2", b.fan_r) +
+      '<text x="52" y="276" font-size="15" font-weight="600">Cały układ</text>' +
+      '<rect class="i10re-track" x="150" y="260" width="500" height="20" rx="10"/>' +
+      '<rect class="i10re-bar is-sys" x="150" y="260" width="' + (500 * b.system_r).toFixed(1) + '" height="20" rx="10"/>' +
+      '<text class="i10p-mono" x="668" y="277" font-size="21" font-weight="700">' + R.fmtP(b.system_r) + "</text>" +
+      [0, 0.5, 1].map(function (v) { return '<text class="i10p-subtle" x="' + (150 + 500 * v) + '" y="300" font-size="12" text-anchor="middle">' + v + "</text>"; }).join("") +
+      "</svg>";
+  }
   figures.i10m_system = {
     update: function (el) {
       var s = settings(), b = mission(s, "none");
-      S.setValue(el, "sys_model", MODEL_NAMES[s.model]); S.setValue(el, "sys_time", s.time + " h");
-      S.setValue(el, "sys_power", R.fmtP(b.power_r)); S.setValue(el, "sys_controller", R.fmtP(b.controller_r));
-      S.setValue(el, "sys_parallel", R.fmtP(b.parallel_r)); S.setValue(el, "sys_system", R.fmtP(b.system_r));
+      el.querySelector('[data-role="stage"]').innerHTML = sysStage(b, s.time);
+      S.setValue(el, "sys_line", "R układu = " + [b.power_r, b.controller_r, b.parallel_r].map(R.fmtP).join(" · ") + " = " + R.fmtP(b.system_r) +
+        ", czyli P(S | I) = " + R.fmtP(b.cooling_failure));
+      S.setValue(el, "sys_note", s.time === 1000
+        ? "Przy 1000 h niezawodności zasilania i sterownika są takie jak w danych."
+        : "Gdyby zasilanie i sterownik zostały przy danych dla 1000 h, wyszłoby " + R.fmtP(s.power * s.controller * b.parallel_r) +
+          (s.time > 1000 ? ", czyli za dużo." : ", czyli za mało."));
     }
   };
 

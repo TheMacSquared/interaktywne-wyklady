@@ -86,7 +86,7 @@ ui <- lecture_page(
     includeScript(file.path(project_root, "R", "risk_figures.js")),
     includeScript(file.path(app_dir, "modules", "wykresy.js")),
     # Grupa rf to same karty i kadry z R, bez własnego pliku JS.
-    lapply(c("ra", "rb", "rc", "rd", "re", "rg"), function(f)
+    lapply(c("ra", "rb", "rc", "rd", "rg"), function(f)
       includeScript(file.path(app_dir, "modules", paste0("proto_", f, ".js"))))
   )
 )

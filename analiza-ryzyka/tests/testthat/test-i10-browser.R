@@ -25,20 +25,20 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
   }, args = list(path = file.path(risk_root, "10-model-do-decyzji")), show = FALSE)
 
   # P1 obejmuje głosowanie, P5B przejmuje kontrolki detektora.
-  expected <- c("P1", "P2", "P3", "P4", "P5A", "P5B", "P6A", "P6B", "P7", "P8", "P9", "P10",
+  expected <- c("P1", "P2", "P3", "P4", "P5A", "P5B", "P6A", "P6B", "P7", "P8", "P9",
     "P11A", "P11B", "P12", "P13A", "P13B", "P14", "P15", "P16", "P17", "P18A", "P18B")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
 
   # Sceny: kadry (P5A, P9, P11B, P12, P18A) i interaktywne.
   testthat::expect_equal(sort(res$scenes),
-    sort(c(rep("kadry", 5), "desk", "diagram", "granica", "wybor", "zywotnosc", "detektor", "uklad", "drzewo", "drzewo")))
+    sort(c(rep("kadry", 5), "desk", "diagram", "granica", "wybor", "zywotnosc", "detektor", "drzewo", "drzewo")))
   for (cfg in res$configs[res$scenes == "kadry"]) {
     testthat::expect_gte(length(cfg$frames), 2L)
     for (fr in cfg$frames) testthat::expect_true(grepl("^<svg", fr$svg))
   }
   # Sceny liczące okres pracy dostają parametry z R (nic nie jest wpisane w JS).
-  for (cfg in res$configs[res$scenes %in% c("uklad", "drzewo")]) {
+  for (cfg in res$configs[res$scenes %in% "drzewo"]) {
     for (k in c("time", "base_time", "mttf", "beta", "eta", "power_r", "controller_r", "init", "sens", "efficacy")) {
       testthat::expect_equal(cfg[[k]], res$cfg[[k]], info = k)
     }
@@ -58,7 +58,7 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
   testthat::expect_equal(round(res$base$top, 5), 0.00162)
   testthat::expect_equal(round(res$base$system_r, 3), 0.711)
 
-  for (s in c("lcI10", "window.lcSF", "echarts/6.1.0/echarts.min.js", "i10m_life", "i10_kryterium", "drzewo", "uklad")) {
+  for (s in c("lcI10", "window.lcSF", "echarts/6.1.0/echarts.min.js", "i10m_life", "i10_kryterium", "drzewo")) {
     testthat::expect_true(grepl(s, res$head, fixed = TRUE), info = s)
   }
 })

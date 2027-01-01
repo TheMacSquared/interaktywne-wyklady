@@ -265,45 +265,43 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
   list(
     id = "system", title = "Redukcja układu i drzewo błędów",
     lead = "Wszystko składa się w jedno drzewo. Zasilanie i sterownik są wymagane zawsze, wystarcza jeden z dwóch wentylatorów; przegrzanie komory i niepowodzenie wymaganej ochrony tworzą wspólny scenariusz.",
-    intro = "Wentylatory mają R(t) z karty czasu życia. Dla zasilania i sterownika zakładamy wykładniczy czas życia, więc R(t)=R(1000)^(t/1000). Wszystkie elementy liczymy dla wspólnego czasu pracy. Zasilanie jest jawnym wspólnym zasobem obu wentylatorów; poza nim zakładamy niezależność elementów.",
+    intro = "Wentylatory mają R(t) z karty czasu życia, a o zasilaniu i sterowniku wiemy, z jaką szansą przetrwają 1000 h. Zasilanie jest jednym wspólnym zasobem obu wentylatorów; poza nim zakładamy niezależność elementów.",
     sections = list(
       list(
         id = "redukcja", title = "Redukcja układu",
         body = list(
           c(
-            "Dane o zasilaniu i sterowniku podano dla 1000 h, a okres pracy może trwać inaczej. Wykład 08 ostrzegał, że niezawodności dla różnych horyzontów nie wolno mnożyć. Przeliczenie wynika wprost z modelu wykładniczego: R(t) = e^(-λt) = (e^(-1000λ))^(t/1000), a e^(-1000λ) to właśnie podane R(1000)."
+            "Drzewo błędów z następnej sekcji potrzebuje jednej liczby: prawdopodobieństwa, że układ chłodzenia nie przetrwa okresu pracy, czyli P(S | I) = 1 - R_sys. Na razie mamy niezawodności czterech osobnych elementów. Redukcja układu polega na zwijaniu schematu blokowego krok po kroku, aż z czterech bloków zostanie jeden. Wystarczą do tego dwie reguły z wykładu 08, obie dla niezależnych awarii:"
+          ),
+          lc_list(
+            "elementy szeregowe, z których każdy jest konieczny: mnożymy niezawodności, R = R_1 · R_2;",
+            tagList("elementy równoległe, z których wystarcza jeden: mnożymy zawodności, a wynik odejmujemy od jedynki, ", lc_im("R = 1 - (1 - R_1)(1 - R_2)", followed = TRUE), ".")
+          ),
+          i10p_get("i10p_9_ui"),
+          "Te same kroki w jednym wierszu to wzór (8.4) z dopisanym zasilaniem R_Z:",
+          risk_formula_known("R_{sys}(t)=R_Z(t)\\,R_C(t)\\,[1-(1-R_1(t))(1-R_2(t))]", "8.4", "08-niezawodnosc-systemu"),
+          c(
+            "Nawias kwadratowy to zwinięte wentylatory. Zasilanie jest wspólne dla obu, więc R_Z stoi przed nawiasem i mnoży całą gałąź chłodzenia.",
+            "W scenie wszystkie niezawodności dotyczyły 1000 h. Jeśli okres pracy trwa inaczej, trzeba je najpierw sprowadzić do wspólnego czasu, bo niezawodności dla różnych horyzontów nie wolno mnożyć. Dla zasilania i sterownika zakładamy wykładniczy czas życia, a wtedy R(t) = e^(-λt) = (e^(-1000λ))^(t/1000), gdzie e^(-1000λ) to właśnie podane R(1000):"
           ),
           risk_formula("R(t)=R(1000)^{t/1000}", num = "10.1",
             legend = c("R(1000)" = "niezawodność elementu na 1000 h (0.98 dla zasilania, 0.95 dla sterownika)", "t" = "wymagany czas pracy w godzinach")),
-          "Mając wszystkie R(t) dla tego samego czasu, redukujemy schemat blokowy tak jak w wykładzie 08. Zasilanie Z i sterownik C są połączone szeregowo z resztą — każdy z nich jest konieczny. Wentylatory 1 i 2 tworzą układ równoległy — wystarcza jeden. Ponieważ zasilanie jest wspólne, jego R stoi przed nawiasem i mnoży całą gałąź chłodzenia.",
-          "To wzór (8.4) z dopisanym zasilaniem R_Z:",
-          risk_formula_known("R_{sys}(t)=R_Z(t)\\,R_C(t)\\,[1-(1-R_1(t))(1-R_2(t))]", "8.4", "08-niezawodnosc-systemu"),
-          risk_example("10.2", "Redukcja układu dla okresu pracy 1000 h",
-            problem = "Oblicz R_sys(1000) dla modelu wykładniczego wentylatorów. Porównaj z wariantem, w którym jest tylko jeden wentylator, i z modelem Weibulla.",
-            steps = c(
-              "Przy t = 1000 h wzór (10.1) daje R_Z = 0.98 i R_C = 0.95 bez zmian.",
-              "Gałąź równoległa: 1 - (1 - 0.513)² = 1 - 0.487² ≈ 0.763.",
-              "Ze wzoru (8.4) z zasilaniem: R_sys = 0.98 · 0.95 · 0.763 ≈ 0.711, więc P(S | I) ≈ 0.289.",
-              "Z jednym wentylatorem: 0.98 · 0.95 · 0.513 ≈ 0.478 — redundancja podnosi R_sys o ponad 0.23.",
-              "Dla Weibulla: gałąź równoległa 1 - 0.295² ≈ 0.913, R_sys ≈ 0.850."
-            ),
-            answer = "R_sys ≈ 0.711 (wykładniczy) lub 0.850 (Weibull). Najsłabszym ogniwem jest gałąź wentylatorów, a nie sterownik, choć pojedynczy wentylator jest dużo mniej niezawodny niż sterownik."
-          ),
-          # PROTOTYP P9: redukcja schematu krok po kroku
-          i10p_get("i10p_9_ui"),
-          risk_try("przy wymaganym czasie pracy 1000 h zmniejsz R sterownika do 0.85 i obserwuj R systemu. Wróć do 0.95 i zmień wymagany czas pracy na karcie 2 na 2000 h — patrz, jak zmieniają się wszystkie cztery składniki naraz."),
-          figure_panel(label = "Redukcja", title = "Elementy w tym samym okresie pracy", i10_reads_figure("i10m_system", lc_toolbar(
-              lc_sf_slider("i10_power", "R zasilania na 1000 h", .7, 1, bananpol$integration$power_r1000, .01),
-              lc_sf_slider("i10_controller", "R sterownika na 1000 h", .7, 1, bananpol$integration$controller_r1000, .01),
-              lc_readouts(risk_sf_read("sys_model", "Model wentylatora (karta 2)"), risk_sf_read("sys_time", "Wymagany czas pracy"),
-                          risk_sf_read("sys_power", "R zasilania w okresie pracy"), risk_sf_read("sys_controller", "R sterownika w okresie pracy"),
-                          risk_sf_read("sys_parallel", "R gałęzi równoległych"), risk_sf_read("sys_system", "R systemu | I"))
-            )), full_width = TRUE),
-          # PROTOTYP P10: schemat z suwakiem wymaganego czasu pracy
-          i10p_get("i10p_10_ui"),
+          risk_try("wydłuż wymagany czas pracy do 2000 h i zobacz, jak spadają wszystkie niezawodności naraz. Wróć do 1000 h, zmniejsz R sterownika z 0.95 do 0.85 i porównaj, o jaką część spada R_sys. Na koniec przełącz model wentylatora na Weibulla."),
+          figure_panel(label = "Układ", title = "Niezawodność układu przy wspólnym czasie pracy", i10_reads_figure("i10m_system",
+            lc_toolbar(
+              lc_segmented("i10_sys_model", "Model wentylatora", c("Wykładniczy" = "exp", "Weibull" = "weibull"), toggle = "vertical"),
+              lc_sf_slider("i10_sys_time", "Wymagany czas pracy (h)", 100, 3000, 1000, 50),
+              tags$div(class = "i10-sys-pair",
+                lc_sf_slider("i10_power", "R zasilania na 1000 h", .7, 1, bananpol$integration$power_r1000, .01),
+                lc_sf_slider("i10_controller", "R sterownika na 1000 h", .7, 1, bananpol$integration$controller_r1000, .01))),
+            tags$div(`data-role` = "stage"),
+            tags$p(class = "i10p-read", lc_sf_value("sys_line")),
+            lc_caption(lc_sf_value("sys_note"))),
+            full_width = TRUE),
           c(
-            "Przy okresie pracy 2000 h panel pokazuje R zasilania 0.960 (= 0.98²), sterownika 0.902 (= 0.95²), gałęzi równoległej 0.458 i systemu 0.397. Wydłużenie okresu pracy uderza we wszystkie elementy naraz — dlatego etykieta czasu musi być wspólna. Gdyby ktoś przeliczył tylko wentylatory, a zasilanie i sterownik zostawił „na 1000 h”, zawyżyłby R_sys o około 7% (0.426 zamiast 0.397).",
-            "Zmiana R sterownika przenosi się na R_sys proporcjonalnie, bo sterownik jest elementem szeregowym. Poprawa wentylatorów działa słabiej, niż sugerowałaby ich niska niezawodność, bo redundancja już część ryzyka wchłania. Tę asymetrię wykorzystamy przy wyborze interwencji."
+            "Czas pracy i model wentylatora są tu te same co na karcie 2, a wynik przechodzi dalej do drzewa błędów.",
+            "Przy okresie pracy 2000 h panel pokazuje R zasilania 0.960 (= 0.98²), sterownika 0.902 (= 0.95²), gałęzi równoległej 0.458 i systemu 0.397. Wydłużenie okresu pracy uderza we wszystkie elementy naraz, dlatego czas musi być wspólny. Gdyby ktoś przeliczył tylko wentylatory, a zasilanie i sterownik zostawił „na 1000 h”, zawyżyłby R_sys o około 7% (0.426 zamiast 0.397).",
+            "Przy 1000 h najsłabszym ogniwem są wentylatory: nawet dwa razem mają 0.763, a dla Weibulla 0.913 i cały układ 0.850. Zmiana R sterownika przenosi się na R_sys proporcjonalnie, bo sterownik jest elementem szeregowym. Poprawa pojedynczego wentylatora działa słabiej, bo drugi wentylator już część ryzyka przejmuje. Tę różnicę wykorzystamy przy wyborze interwencji."
           ),
           risk_check("i10_chk_system",
             "Gdzie we wzorze na R_sys widać, że zasilanie jest wspólną przyczyną dla obu wentylatorów?",
@@ -320,7 +318,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         body = list(
           "Mamy teraz wszystkie trzy liście drzewa: P(I) z danych wejściowych, P(D | I) z karty detekcji i P(S | I) = 1 - R_sys z redukcji układu. Drzewo z wykładu 09 ma bramkę OR nad D i S oraz bramkę AND łączącą ją z I. Dlatego P(TOP) liczymy wzorem z wykładu 09, bez żadnych zmian:",
           risk_formula_known("P(\\mathrm{TOP})=P(I)\\,[1-(1-P(D\\mid I))(1-P(S\\mid I))]", "9.4", "09-drzewo-bledow"),
-          risk_example("10.3", "P(TOP) dla bazowego okresu pracy",
+          risk_example("10.2", "P(TOP) dla bazowego okresu pracy",
             problem = "Oblicz P(TOP) dla okresu pracy 1000 h w obu modelach wentylatora i przedstaw wynik jako częstość naturalną. Sprawdź, ile wyniósłby rachunek przybliżony P(I) · [P(D | I) + P(S | I)].",
             steps = c(
               "Model wykładniczy: nawias = 1 - 0.95 · 0.711 ≈ 1 - 0.675 = 0.325.",
@@ -331,7 +329,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             answer = "P(TOP) ≈ 0.0016 (wykładniczy) lub ≈ 0.0010 (Weibull). Wybór hipotezy o czasie życia zmienia wynik około 1.7 raza."
           ),
           # PROTOTYP P11B: lejek 10 000 okresów pracy
-          i10p_variant("P11B — kadry przy przykładzie 10.3. Może zostać razem z P11A."),
+          i10p_variant("P11B — kadry przy przykładzie 10.2. Może zostać razem z P11A."),
           i10p_get("i10p_11b_ui"),
           risk_try("najpierw odczytaj wysokości czterech słupków dla ustawień bazowych. Potem wróć do karty 2 i przełącz model na Weibulla, a na karcie 1 ustaw czułość 1.00. Sprawdź, który słupek reaguje."),
           risk_sf_panel("Integracja", "Utrata ochrony termicznej w okresie pracy", "i10m_fta",
@@ -364,7 +362,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           ),
           "Wzór na co najmniej jedno zdarzenie też już znamy. Tutaj n = 3, a p = P(TOP):",
           risk_formula_known("P_{rok}=1-\\bigl(1-P(\\mathrm{TOP})\\bigr)^{3}\\approx 3\\,P(\\mathrm{TOP})", "4.6", "04-wiele-prob"),
-          risk_example("10.4", "Rok z trzema okresami pracy",
+          risk_example("10.3", "Rok z trzema okresami pracy",
             problem = list(
               "Dla modelu wykładniczego i okresu pracy 1000 h oblicz:",
               risk_parts(
@@ -413,7 +411,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           risk_definition("10.2", "Ryzyko rezydualne", c(
             "Ryzyko rezydualne to ryzyko, które pozostaje po wdrożeniu działań. W tym wykładzie mierzymy je jako ryzyko po działaniu: prawdopodobieństwo zdarzenia TOP policzone dla systemu po wdrożeniu interwencji, przy tych samych definicjach, jednostce i horyzoncie co ryzyko bazowe. Dopiero ono jest porównywane z kryterium akceptowalności; sama redukcja względem stanu bazowego nie wystarcza."
           )),
-          risk_example("10.5", "Cztery interwencje dla bazowego okresu pracy",
+          risk_example("10.4", "Cztery interwencje dla bazowego okresu pracy",
             problem = "Dla modelu wykładniczego i okresu pracy 1000 h oblicz P(TOP) po każdej interwencji (bazowo 0.00162) oraz redukcję ryzyka na jednostkę kosztu. Koszty umowne: czujnik 2, ograniczenie źródła ciepła 1, zasilanie 4, wentylator 3.",
             steps = c(
               "Lepszy czujnik: P(D | I) = 0.025; nawias = 1 - 0.975 · 0.711 ≈ 0.307; P(TOP) ≈ 0.00154. Redukcja ≈ 0.00009, czyli około 5%.",
@@ -424,7 +422,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             ),
             answer = "Najwięcej daje ograniczenie źródła ciepła, które jest też najtańsze. Czujnik i zasilanie poprawiają elementy, które i tak są mocne (P(D | I) = 0.05, R_Z = 0.98), więc mają małą dźwignię."
           ),
-          risk_try("przejrzyj kolejno cztery interwencje przy budżecie 2, a potem zwiększ budżet do 4. Porównaj długości słupków z wynikami Przykładu 10.5 i zwróć uwagę, które opcje zmieniają kolor."),
+          risk_try("przejrzyj kolejno cztery interwencje przy budżecie 2, a potem zwiększ budżet do 4. Porównaj długości słupków z wynikami Przykładu 10.4 i zwróć uwagę, które opcje zmieniają kolor."),
           risk_sf_panel("Opcje", "Ryzyko po działaniu", "i10m_interventions", legend = TRUE, config = i10_config,
             controls = list(selectInput("i10_intervention", "Interwencja", selectize = FALSE, setNames(bananpol$interventions$id, bananpol$interventions$label)),
                             lc_sf_slider("i10_budget", "Budżet w jednostkach demonstracyjnych", 1, 4, 2, 1)),
@@ -458,7 +456,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             legend = c("u" = "zakres niepewności ustawiany suwakiem", "m" = "mnożnik scenariusza: optymistyczny, bazowy, ostrożny", "P(D\\mid I)" = "prawdopodobieństwo przeoczenia, 1 - czułość", "r_m" = "skuteczność czujnika i ograniczenia źródła ciepła w scenariuszu")),
           lc_anchor("odpornosc-rekomendacji"),
           "Powtarzanie rachunku przy zmienionych założeniach to analiza wrażliwości. Rekomendację nazwiemy odporną w badanym zakresie, jeśli to samo działanie jest najlepsze wśród dopuszczalnych opcji i spełnia kryterium w każdym rozpatrzonym scenariuszu. Odporność dotyczy zawsze konkretnego zestawu scenariuszy; nie jest gwarancją wobec założeń, których nie zmieniano.",
-          risk_example("10.6", "Czy ranking się odwraca?",
+          risk_example("10.5", "Czy ranking się odwraca?",
             problem = list(
               risk_parts(
                 "Dla modelu wykładniczego, u = 0.2 i budżetu 2 policz P(TOP) po obu dopuszczalnych działaniach w trzech scenariuszach.",
@@ -472,7 +470,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             steps_type = "a",
             answer = "W (a) rekomendacja jest odporna. W (b) ranking odwraca się przy największej niepewności, bo scenariusz osłabia tylko działania z założoną skutecznością. To nie jest błąd rachunku, lecz informacja: wynik zależy od hipotezy o skuteczności, więc pilotaż ograniczenia źródła ciepła jest warunkiem rekomendacji."
           ),
-          # PROTOTYP P15: ranking, który się odwraca (przykład 10.6 b)
+          # PROTOTYP P15: ranking, który się odwraca (przykład 10.5 b)
           i10p_get("i10p_15_ui"),
           risk_try("przy ustawieniach bazowych przesuń u od 0 do 0.5 i śledź tekst pod wykresem. Potem przełącz model na Weibulla na karcie 2, ustaw budżet 3 i powtórz."),
           risk_sf_panel("Niepewność", "Opcje w trzech scenariuszach", "i10m_scenarios", legend = TRUE, config = i10_config,
@@ -535,7 +533,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             "Przy ustawieniach bazowych (model wykładniczy, 1000 h, budżet 2, u = 0.2) lepszy czujnik jest w budżecie, ale w najgorszym scenariuszu daje 0.00230 i przekracza limit 0.002. Ograniczenie źródła ciepła daje w najgorszym scenariuszu 0.00144 i limit spełnia. Niezależne zasilanie notatka oznacza jako będące poza budżetem.",
             "Po obniżeniu limitu do 0.001 ograniczenie źródła ciepła nadal jest najlepsze i bazowo spełnia limit (0.00081), ale w scenariuszu ostrożnym już nie (0.00144). Notatka pisze wtedy „nie jest spełniony” — i to jest poprawny wynik, a nie usterka. Zgodnie z decyzją poniżej wracamy do zakresu okresu pracy, budżetu lub projektu barier, zamiast łagodzić kryterium."
           ),
-          risk_example("10.7", "Wzorcowa notatka decyzyjna",
+          risk_example("10.6", "Wzorcowa notatka decyzyjna",
             problem = c(
               "Napisz pełną notatkę decyzyjną dla zarządu Bananpolu przy ustawieniach bazowych: model wykładniczy wentylatorów, okres pracy 1000 h, budżet 2 jednostki, zakres niepewności u = 0.2, demonstracyjny limit P(TOP) = 0.002 na okres pracy.",
               "Rozwiązanie jest wzorem formy: tak powinna wyglądać notatka oddawana po każdym studium przypadku."
@@ -601,7 +599,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           i10p_get("i10p_6a_ui"),
           i10p_variant("P6B — granica jako funkcja n na osiach logarytmicznych."),
           i10p_get("i10p_6b_ui"),
-          risk_example("10.8", "Sto kontroli bez wady",
+          risk_example("10.7", "Sto kontroli bez wady",
             problem = "Kontrola odbiorcza 100 zaworów nie wykazała żadnej wady. Podaj górną granicę 95% dla p i porównaj ją z regułą trzech. Ile kontroli bez wady potrzeba, żeby granica spadła poniżej 0.003?",
             steps = c(
               "Ze wzoru (4.8): p_U = 1 - 0.05^(1/100) ≈ 0.0295. Reguła trzech daje 3/100 = 0.030 — różnica na trzecim miejscu po przecinku.",
@@ -617,7 +615,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
               lc_readouts(risk_sf_read("insp_mean", "E(X) przy zadanym p"), risk_sf_read("insp_any", "P(co najmniej jednej wady)"),
                           risk_sf_read("insp_upper", "Granica 95% dla p przy zerze awarii"))
             )), full_width = TRUE),
-          "Przy n = 100 i p = 0.02 panel pokazuje średnio 2 wady i prawdopodobieństwo co najmniej jednej wady około 0.867. Granica przy zerze zdarzeń wynosi 0.030 i nie reaguje na suwak p — bo odpowiada na inne pytanie: nie „co zobaczymy przy znanym p”, lecz „jakie p jest zgodne z tym, co zobaczyliśmy”. Po przesunięciu n do 1000 granica spada do około 0.003, co potwierdza Przykład 10.8."
+          "Przy n = 100 i p = 0.02 panel pokazuje średnio 2 wady i prawdopodobieństwo co najmniej jednej wady około 0.867. Granica przy zerze zdarzeń wynosi 0.030 i nie reaguje na suwak p — bo odpowiada na inne pytanie: nie „co zobaczymy przy znanym p”, lecz „jakie p jest zgodne z tym, co zobaczyliśmy”. Po przesunięciu n do 1000 granica spada do około 0.003, co potwierdza Przykład 10.7."
         ),
         pitfall = "Granica ufności opisuje procedurę wnioskowania przy ustalonym n. Nie jest stwierdzeniem, że po obejrzeniu próby stały parametr ma 95% szans leżeć w przedziale."
       )
