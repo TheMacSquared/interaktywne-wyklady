@@ -1,4 +1,4 @@
-// Prototypy punktów stop wykładu 10, grupa rg (karta 2 i odnowa). Ryciny lcSF liczone
+// Prototypy punktów stop wykładu 10, grupa rg (dodatek i odnowa). Ryciny lcSF liczone
 // w przeglądarce; kontenery w R: stop_proto_rg.R. Parametry przychodzą z R w data-config
 // (i10p_cfg i pola podane w R); w tym pliku nie ma liczb modelu.
 //

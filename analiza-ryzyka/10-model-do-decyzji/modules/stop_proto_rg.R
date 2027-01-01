@@ -1,4 +1,4 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa rg: karta 2 (kontrola partii) i odnowa ----
+# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa rg: dodatek (kontrola partii) i odnowa ----
 #
 #   i10p_6a_ui — Piaskownica „Zero wad w n kontrolach” (P6A): krzywa (1 − p)ⁿ, poziom
 #                1 − conf i górna granica p przy zerze wad (wzór 4.8).

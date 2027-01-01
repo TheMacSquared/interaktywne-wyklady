@@ -13,5 +13,5 @@ risk_course_catalog <- list(
   "czas-zycia" = list(folder = "07-czas-zycia", lecture_id = "czas-zycia", num = "07", title = "Czas życia elementu", meetings = 2L, chapter_count = 9L, segment_break = 6L),
   "niezawodnosc-systemu" = list(folder = "08-niezawodnosc-systemu", lecture_id = "niezawodnosc-systemu", num = "08", title = "Niezawodność systemu", meetings = 1L, chapter_count = 9L, segment_break = NA_integer_),
   "drzewo-bledow" = list(folder = "09-drzewo-bledow", lecture_id = "drzewo-bledow", num = "09", title = "Analiza drzewa błędów", meetings = 1L, chapter_count = 10L, segment_break = NA_integer_),
-  "model-do-decyzji" = list(folder = "10-model-do-decyzji", lecture_id = "model-do-decyzji", num = "10", title = "Od modelu do decyzji", meetings = 1L, chapter_count = 6L, segment_break = NA_integer_)
+  "model-do-decyzji" = list(folder = "10-model-do-decyzji", lecture_id = "model-do-decyzji", num = "10", title = "Od modelu do decyzji", meetings = 1L, chapter_count = 7L, segment_break = NA_integer_)
 )

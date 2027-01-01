@@ -9,8 +9,8 @@
 // rozdziałach; settings() czyta je z całego dokumentu, a zmiana dowolnego z nich
 // odświeża wszystkie ryciny (zdarzenie lc:sf-redraw).
 //
-//   i10m_inspection     — Karta 2: partia zaworów (same odczyty)
-//   i10m_life           — Karta 3: oba modele czasu życia wentylatora
+//   i10m_inspection     — Dodatek: partia zaworów (same odczyty)
+//   i10m_life           — Karta 2: oba modele czasu życia wentylatora
 //   i10m_system         — Redukcja: elementy systemu w tym samym okresie pracy (same odczyty)
 //   i10m_fta            — Integracja: P(I), P(D | I), P(S | I) i P(TOP)
 //   i10m_interventions  — Opcje: P(TOP) po każdym działaniu, budżet
@@ -114,7 +114,7 @@
   };
 
   // Oba modele na stałych osiach (0–3000 h, 0–1): wybrany linią ciągłą, drugi
-  // przerywaną, żeby było widać przecięcie krzywych z przykładu 10.2.
+  // przerywaną, żeby było widać przecięcie krzywych z przykładu 10.1.
   figures.i10m_life = {
     draw: function (v, P) {
       var s = settings(), other = s.model === "exp" ? "weibull" : "exp";
