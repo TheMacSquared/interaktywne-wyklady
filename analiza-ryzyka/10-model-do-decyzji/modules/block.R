@@ -271,7 +271,11 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         id = "redukcja", title = "Redukcja układu",
         body = list(
           c(
-            "Drzewo błędów z następnej sekcji potrzebuje jednej liczby: prawdopodobieństwa, że układ chłodzenia nie przetrwa okresu pracy, czyli P(S | I) = 1 - R_sys. Na razie mamy niezawodności czterech osobnych elementów. Redukcja układu polega na zwijaniu schematu blokowego krok po kroku, aż z czterech bloków zostanie jeden. Wystarczą do tego dwie reguły z wykładu 08, obie dla niezależnych awarii:"
+            "Drzewo błędów z następnej sekcji potrzebuje jednej liczby: prawdopodobieństwa, że układ chłodzenia nie przetrwa okresu pracy, czyli P(S | I) = 1 - R_sys. Prawdziwy układ składa się jednak z dziesiątek elementów, a każdy, kto za niego odpowiada, pyta o inną jego część. Redukcja układu polega na zastępowaniu grup elementów pojedynczymi blokami. Każdy blok ma jedną liczbę, którą można przekazać dalej bez wszystkich szczegółów."
+          ),
+          i10p_get("i10p_9a_ui"),
+          c(
+            "Cztery bloki z ostatniego kroku to nasze dane wejściowe. Teraz zwijamy je dalej, aż zostanie jeden blok dla całego układu, bo o niego pyta kierownik utrzymania. Na każdym poziomie szczegółowości wystarczają te same dwie reguły z wykładu 08, obie dla niezależnych awarii:"
           ),
           lc_list(
             "elementy szeregowe, z których każdy jest konieczny: mnożymy niezawodności, R = R_1 · R_2;",
