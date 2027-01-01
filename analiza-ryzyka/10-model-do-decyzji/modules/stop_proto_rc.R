@@ -158,7 +158,7 @@ i10p_5a_ui <- i10p_frames_ui("P5A", "pojęcie", "Detektor przegrzania komory: cz
 # niewiele pokazują. Ma własne id, więc nie zmienia dalszych rozdziałów; czułość jest wspólna.
 i10p5_start <- 0.05
 i10p5_slider <- function(id, label, symbol, key, min, max, value, step) tags$div(class = "i10p5-ctl",
-  tags$label(`for` = id, label, " (", symbol, ")"),
+  tags$label(`for` = id, paste0(label, " (", symbol, ")")),
   tags$div(class = "i10p5-n", `data-i10p-out` = paste0("n_", key)),
   tags$input(id = id, type = "range", min = min, max = max, value = value, step = step))
 
