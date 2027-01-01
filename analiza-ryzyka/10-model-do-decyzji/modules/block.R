@@ -273,19 +273,18 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           c(
             "Drzewo błędów z następnej sekcji potrzebuje jednej liczby: prawdopodobieństwa, że układ chłodzenia nie przetrwa okresu pracy, czyli P(S | I) = 1 - R_sys. Prawdziwy układ składa się jednak z dziesiątek elementów, a każdy, kto za niego odpowiada, pyta o inną jego część. Redukcja układu polega na zastępowaniu grup elementów pojedynczymi blokami. Każdy blok ma jedną liczbę, którą można przekazać dalej bez wszystkich szczegółów."
           ),
-          i10p_get("i10p_9a_ui"),
+          i10p_get("i10p_9_ui"),
           c(
-            "Cztery bloki z ostatniego kroku to nasze dane wejściowe. Teraz zwijamy je dalej, aż zostanie jeden blok dla całego układu, bo o niego pyta kierownik utrzymania. Na każdym poziomie szczegółowości wystarczają te same dwie reguły z wykładu 08, obie dla niezależnych awarii:"
+            "Na każdym poziomie szczegółowości wystarczyły te same dwie reguły z wykładu 08, obie dla niezależnych awarii:"
           ),
           lc_list(
             "elementy szeregowe, z których każdy jest konieczny: mnożymy niezawodności, R = R_1 · R_2;",
             tagList("elementy równoległe, z których wystarcza jeden: mnożymy zawodności, a wynik odejmujemy od jedynki, ", lc_im("R = 1 - (1 - R_1)(1 - R_2)", followed = TRUE), ".")
           ),
-          i10p_get("i10p_9_ui"),
-          "Te same kroki w jednym wierszu to wzór (8.4) z dopisanym zasilaniem R_Z:",
+          "Dwa ostatnie kroki sceny zapisane w jednym wierszu to wzór (8.4) z dopisanym zasilaniem R_Z:",
           risk_formula_known("R_{sys}(t)=R_Z(t)\\,R_C(t)\\,[1-(1-R_1(t))(1-R_2(t))]", "8.4", "08-niezawodnosc-systemu"),
           c(
-            "Nawias kwadratowy to zwinięte wentylatory. Zasilanie jest wspólne dla obu, więc R_Z stoi przed nawiasem i mnoży całą gałąź chłodzenia.",
+            "Nawias kwadratowy to zwinięte wentylatory. Zasilanie jest wspólne dla obu, więc R_Z stoi przed nawiasem i mnoży całą gałąź chłodzenia. Z jednym wentylatorem układ miałby niezawodność 0.98 · 0.95 · 0.513 ≈ 0.478 zamiast 0.711, więc drugi wentylator podnosi ją o ponad 0.23.",
             "W scenie wszystkie niezawodności dotyczyły 1000 h. Jeśli okres pracy trwa inaczej, trzeba je najpierw sprowadzić do wspólnego czasu, bo niezawodności dla różnych horyzontów nie wolno mnożyć. Dla zasilania i sterownika zakładamy wykładniczy czas życia, a wtedy R(t) = e^(-λt) = (e^(-1000λ))^(t/1000), gdzie e^(-1000λ) to właśnie podane R(1000):"
           ),
           risk_formula("R(t)=R(1000)^{t/1000}", num = "10.1",

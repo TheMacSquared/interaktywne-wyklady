@@ -25,14 +25,14 @@ testthat::test_that("wykład 10: prototypy punktów stop są wpięte i działaj�
   }, args = list(path = file.path(risk_root, "10-model-do-decyzji")), show = FALSE)
 
   # P1 obejmuje głosowanie, P5B przejmuje kontrolki detektora.
-  expected <- c("P1", "P2", "P3", "P4", "P5A", "P5B", "P6A", "P6B", "P7", "P8", "P9", "P9A",
+  expected <- c("P1", "P2", "P3", "P4", "P5A", "P5B", "P6A", "P6B", "P7", "P8", "P9",
     "P11A", "P11B", "P12", "P13A", "P13B", "P14", "P15", "P16", "P17", "P18A", "P18B")
   testthat::expect_equal(sort(res$protos), sort(expected))
   testthat::expect_false(res$pending)
 
-  # Sceny: kadry (P5A, P9, P11B, P12, P18A) i interaktywne.
+  # Sceny: kadry (P5A, P11B, P12, P18A) i interaktywne.
   testthat::expect_equal(sort(res$scenes),
-    sort(c(rep("kadry", 5), "desk", "diagram", "granica", "wybor", "zywotnosc", "detektor", "szczegoly", "drzewo", "drzewo")))
+    sort(c(rep("kadry", 4), "desk", "diagram", "granica", "wybor", "zywotnosc", "detektor", "szczegoly", "drzewo", "drzewo")))
   for (cfg in res$configs[res$scenes == "kadry"]) {
     testthat::expect_gte(length(cfg$frames), 2L)
     for (fr in cfg$frames) testthat::expect_true(grepl("^<svg", fr$svg))

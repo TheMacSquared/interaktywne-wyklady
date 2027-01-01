@@ -1,7 +1,5 @@
-# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa re: P9, P11B, P12 (wykład 10) -----
+# PROTOTYPY PUNKTÓW STOP (2026-11-14) — grupa re: P11B, P12 (wykład 10) -----
 #
-#   i10p_9_ui   — Pojęcie (kadry) „Redukcja schematu” (P9): schemat Z – C – (W₁ ∥ W₂) redukowany
-#                 krok po kroku, 4 kadry; liczby z i10p_mission() dla modelu wykładniczego. Bloki i schemat rysuje R (i10re_block, i10re_scheme).
 #   i10p_11b_ui — Pojęcie (kadry) „Lejek 10 000 okresów pracy” (P11B): 5 kadrów, trzy poziomy pasków,
 #                 każdy niższy jest powiększeniem fragmentu wyższego.
 #   i10p_12_ui  — Przypadek brzegowy (kadry) „Tysiąc lat po trzy okresy pracy” (P12): siatka 1000 lat,
@@ -26,117 +24,8 @@ i10re_txt <- function(x, y, text, anchor = "middle", cls = NULL, size = 14, extr
     if (is.null(cls)) "" else sprintf(' class="%s"', cls), x, y, size, anchor, extra, text)
 }
 
-# Połączenie schematu (klasa i10p-link) i kropka wejścia/wyjścia.
+# Połączenie schematu (klasa i10p-link).
 i10re_link <- function(x1, y1, x2, y2) sprintf('<line class="i10p-link" x1="%g" y1="%g" x2="%g" y2="%g"/>', x1, y1, x2, y2)
-i10re_dot <- function(x, y) sprintf('<circle class="i10p-ink" cx="%g" cy="%g" r="6"/>', x, y)
-
-# Blok schematu 130 × 64: nazwa 13 px, wartość R mono pogrubiona 20 px.
-i10re_block <- function(x, y, name, value, cls = "i10p-box") {
-  cx <- x + 65
-  paste0(
-    sprintf('<rect class="%s" x="%g" y="%g" width="130" height="64" rx="6"/>', cls, x, y),
-    i10re_txt(cx, y + 22, name, size = 13),
-    i10re_txt(cx, y + 50, value, size = 20, cls = "i10p-mono", extra = ' font-weight="700"'))
-}
-
-# Schemat z listy wartości v (Z, C, A, B, par, sys, one — napisy liczb).
-# mode: „full” — Z, C, rozgałęzienie na wentylatory 1 i 2; „par” — Z, C, blok wentylatorów;
-# „sys” — jeden blok układu chłodzenia; „one” — Z, C, wentylator 1 bez 2 i wynik pod spodem.
-i10re_scheme <- function(v, mode = "full") {
-  yc <- 120
-  dot_in <- i10re_dot(30, yc)
-  dot_out <- i10re_dot(770, yc)
-  if (mode == "sys") return(paste0(
-    i10re_link(36, yc, 335, yc), dot_in,
-    i10re_block(335, 88, "Układ chłodzenia", v$sys, "i10re-new"),
-    i10re_link(465, yc, 764, yc), dot_out))
-  if (mode == "par") return(paste0(
-    i10re_link(36, yc, 70, yc), dot_in,
-    i10re_block(70, 88, "Zasilanie Z", v$P),
-    i10re_link(200, yc, 240, yc),
-    i10re_block(240, 88, "Sterownik C", v$C),
-    i10re_link(370, yc, 450, yc),
-    i10re_block(450, 88, "Wentylatory 1, 2", v$par, "i10re-new"),
-    i10re_link(580, yc, 764, yc), dot_out))
-  if (mode == "one") return(paste0(
-    i10re_link(46, yc, 90, yc), i10re_dot(40, yc),
-    i10re_block(90, 88, "Zasilanie Z", v$P),
-    i10re_link(220, yc, 270, yc),
-    i10re_block(270, 88, "Sterownik C", v$C),
-    i10re_link(400, yc, 450, yc),
-    i10re_block(450, 88, "Wentylator 1", v$A),
-    i10re_link(580, yc, 714, yc), i10re_dot(720, yc),
-    sprintf('<rect class="i10p-box-dim" x="270" y="186" width="260" height="44" rx="6"/>'),
-    i10re_txt(400, 214, sprintf("R_sys = %s", v$one), size = 18, cls = "i10p-mono", extra = ' font-weight="700"')))
-  # mode „full”
-  paste0(
-    i10re_link(36, yc, 70, yc), dot_in,
-    i10re_block(70, 88, "Zasilanie Z", v$P),
-    i10re_link(200, yc, 240, yc),
-    i10re_block(240, 88, "Sterownik C", v$C),
-    i10re_link(370, yc, 410, yc),
-    i10re_link(410, 56, 410, 184),
-    i10re_link(410, 56, 450, 56), i10re_link(410, 184, 450, 184),
-    i10re_block(450, 24, "Wentylator 1", v$A),
-    i10re_block(450, 152, "Wentylator 2", v$B),
-    i10re_link(580, 56, 620, 56), i10re_link(580, 184, 620, 184),
-    i10re_link(620, 56, 620, 184),
-    i10re_link(620, yc, 764, yc), dot_out)
-}
-
-# ============================================================================
-# P9 — POJĘCIE (KADRY) „REDUKCJA SCHEMATU”
-# ============================================================================
-
-i10re_9_vals <- function(m) list(
-  P = i10p_p(m$power_r), C = i10p_p(m$controller_r),
-  A = i10p_p(m$fan_r), B = i10p_p(m$fan_r),
-  par = i10p_p(m$parallel_r), sys = i10p_p(m$system_r),
-  one = i10p_p(m$power_r * m$controller_r * m$fan_r))
-i10re_9_x <- i10re_9_vals(i10re_m_exp)
-
-# Wartości liczbowe do tekstów kadrów (ten sam rachunek, co w schemacie).
-i10re_9_num <- list(
-  fan = i10re_m_exp$fan_r, par = i10re_m_exp$parallel_r, sys = i10re_m_exp$system_r,
-  one = i10re_m_exp$power_r * i10re_m_exp$controller_r * i10re_m_exp$fan_r)
-
-i10re_9_frames <- list(
-  list(name = "Schemat",
-    text = sprintf("Wszystkie cztery elementy liczymy dla tego samego okresu pracy %s %s. Zasilanie i sterownik są konieczne, z dwóch wentylatorów wystarcza jeden.",
-      i10p_cfg$time, i10p_cfg$unit),
-    read = NULL),
-  list(name = "Wentylatory: równolegle",
-    text = "Wystarcza jeden wentylator, więc gałąź zawodzi tylko wtedy, gdy zawiodą oba. Mnożymy zawodności i wynik odejmujemy od jedynki.",
-    read = sprintf("1 − (1 − %s)² = %s", i10p_p(i10re_9_num$fan), i10p_p(i10re_9_num$par))),
-  list(name = "Całość: szeregowo",
-    text = "Każdy z trzech pozostałych bloków jest konieczny, więc mnożymy niezawodności. Zostaje jeden blok.",
-    read = sprintf("R_sys = %s · %s · %s = %s, czyli P(S | I) = %s",
-      i10p_p(i10re_m_exp$power_r), i10p_p(i10re_m_exp$controller_r), i10p_p(i10re_m_exp$parallel_r),
-      i10p_p(i10re_m_exp$system_r), i10p_p(1 - i10re_m_exp$system_r))),
-  list(name = "Porównanie: jeden wentylator",
-    text = sprintf("Bez redundancji ten sam układ miałby niezawodność %s. Drugi wentylator podnosi ją o ponad %s.",
-      i10p_p(i10re_9_num$one), i10p_num(i10re_m_exp$system_r - i10re_9_num$one, 2)),
-    read = sprintf("%s · %s · %s = %s",
-      i10p_p(i10re_m_exp$power_r), i10p_p(i10re_m_exp$controller_r), i10p_p(i10re_m_exp$fan_r),
-      i10p_p(i10re_9_num$one)))
-)
-
-i10re_9_svg <- function(i) {
-  svg <- switch(i,
-    i10re_scheme(i10re_9_x, "full"),
-    i10re_scheme(i10re_9_x, "par"),
-    i10re_scheme(i10re_9_x, "sys"),
-    i10re_scheme(i10re_9_x, "one"))
-  aria <- c(
-    sprintf("Cztery bloki: zasilanie %s, sterownik %s, wentylatory 1 i 2 po %s.",
-      i10re_9_x$P, i10re_9_x$C, i10re_9_x$A),
-    sprintf("Gałąź równoległa zastąpiona jednym blokiem wentylatorów o wartości %s.", i10re_9_x$par),
-    sprintf("Cały układ chłodzenia jako jeden blok o wartości %s.", i10re_9_x$sys),
-    sprintf("Schemat bez wentylatora 2: Z, C, wentylator 1 i wynik %s.", i10re_9_x$one))[i]
-  i10p_svg(800, 260, aria, svg)
-}
-
-i10p_9_ui <- i10p_frames_ui("P9", "pojęcie", "Redukcja schematu blokowego", i10re_9_frames, i10re_9_svg, proto = FALSE)
 
 # ============================================================================
 # P11B — POJĘCIE (KADRY) „LEJEK 10 000 OKRESÓW PRACY”
