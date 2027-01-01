@@ -180,9 +180,12 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
     sections = list(
       list(
         id = "karta-alarm", title = "Karta 1: detekcja",
-        text = "Detektor ocenia stan na początku okresu pracy. Bayes odpowiada, czy za alarmem stoi rzeczywiste przegrzanie komory. Do FTA trafi inna liczba z tej samej karty: 1-czułość. Zmiana FPR zmienia wiarygodność alarmu i koszt zbędnych reakcji, lecz w naszym modelu nie zmienia ryzyka przeoczenia. Skutki zbędnego uruchomienia są poza analizowanym TOP.",
+        text = "Detektor ocenia temperaturę na początku okresu pracy i albo daje alarm, albo milczy. W obu przypadkach może się pomylić. Sprawdzimy, jak często to robi i która z tych pomyłek ma znaczenie dla ryzyka utraty ochrony.",
         body = list(
-          "Karta detekcji odpowiada na dwa różne pytania i dlatego jest najczęstszym źródłem pomyłek. Operator, który widzi alarm, pyta: jak bardzo mam mu wierzyć? To pytanie o prawdopodobieństwo a posteriori z wykładu 03. Analityk ryzyka pyta natomiast: jak często detektor milczy, gdy powinien alarmować? To pytanie o 1 - czułość. Obie liczby opisują ten sam detektor, ale warunkują na różnych zdarzeniach.",
+          "Karta detekcji odpowiada na dwa różne pytania i dlatego jest najczęstszym źródłem pomyłek. Operator, który widzi alarm, pyta: jak bardzo mam mu wierzyć? Analityk ryzyka pyta natomiast: jak często detektor milczy, gdy powinien alarmować?",
+          risk_try("zanim przejdziesz do kadru „Pytanie operatora”, oszacuj, ile alarmów na 100 oznacza rzeczywiste przegrzanie. Czułość detektora wynosi 0.95."),
+          i10p_get("i10p_5a_ui"),
+          "Obie liczby pochodzą z tej samej tabeli i opisują ten sam detektor, ale dzielimy w nich przez co innego: przez liczbę alarmów albo przez liczbę przegrzań. Przegrzania są rzadkie, więc nawet niewielki odsetek fałszywych alarmów daje ich więcej niż alarmów prawdziwych. Odpowiedź dla operatora to prawdopodobieństwo a posteriori z wykładu 03, czyli wzór Bayesa:",
           risk_formula("P(I\\mid A)=\\frac{P(A\\mid I)\\,P(I)}{P(A\\mid I)\\,P(I)+P(A\\mid I^{c})\\,(1-P(I))}", num = "10.2",
             legend = c("A" = "alarm detektora", "P(A\\mid I)" = "czułość (0.95)", "P(A\\mid I^{c})" = "odsetek fałszywych alarmów FPR (0.05)", "P(I)" = "udział okresów pracy z przegrzaniem (0.005)")),
           risk_example("10.1", "Karta detekcji w liczbach naturalnych",
@@ -196,12 +199,11 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
             ),
             answer = "Tylko około 9% alarmów oznacza rzeczywiste przegrzanie komory, a mimo to detektor przeocza zaledwie 5% przegrzań. Do drzewa trafia 0.05; liczba 0.087 opisuje wiarygodność alarmu dla operatora."
           ),
-          i10p_get("i10p_5a_ui"),
           risk_try("zmień FPR z 0.05 na 0.02, a potem na 0.20, obserwując obie liczby w panelu. Następnie przywróć FPR = 0.05 i zmień czułość na 0.90."),
           i10p_get("i10p_5b_ui"),
           c(
             "Przy FPR = 0.02 prawdopodobieństwo a posteriori rośnie do około 0.193, a przy FPR = 0.20 spada do około 0.023. Wejście do drzewa, P(D | I) = 0.050, nie drgnie ani razu. Dopiero zmiana czułości na 0.90 podwaja przeoczenia do 0.100. Suwaki P(I) i czułości są jednak wspólne dla całego wykładu: zmiana tutaj przenosi się do końcowego drzewa w następnym rozdziale.",
-            "Wniosek dla notatki decyzyjnej jest praktyczny. Jeśli operatorzy skarżą się na fałszywe alarmy, poprawa FPR podniesie zaufanie do alarmu i zmniejszy koszt zbędnych reakcji — ale nie zmniejszy ryzyka utraty ochrony w naszym modelu. Te dwa cele trzeba nazywać osobno."
+            "Wniosek dla notatki decyzyjnej jest praktyczny. Jeśli operatorzy skarżą się na fałszywe alarmy, poprawa FPR podniesie zaufanie do alarmu i zmniejszy koszt zbędnych reakcji — ale nie zmniejszy ryzyka utraty ochrony w naszym modelu. Skutki zbędnego uruchomienia leżą poza jego granicą. Te dwa cele trzeba nazywać osobno."
           ),
           risk_check("i10_chk_alarm",
             "Dostawca oferuje detektor o tej samej czułości 0.95, ale FPR 0.01. Jak zmieni się P(TOP) w naszym drzewie?",
