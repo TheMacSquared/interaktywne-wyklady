@@ -28,7 +28,7 @@ integracja_terms <- list(
     def = "Szansa przetrwania kolejnych \\(t\\) godzin przez element, który przepracował już \\(s\\) godzin bez awarii.",
     tex = "R(t\\mid s)=\\frac{R(s+t)}{R(s)}"),
   lc_term("rsys", "Niezawodność układu chłodzenia", at = "wzor-8.4", symbol = "R_{sys}(t)",
-    def = "Zasilanie \\(P\\) i sterownik \\(C\\) szeregowo, wentylatory \\(A\\) i \\(B\\) równolegle, wszystko na wspólny czas pracy. Daje liść drzewa \\(P(S \\mid I) = 1 - R_{sys}(t)\\)."),
+    def = "Zasilanie \\(P\\) i sterownik \\(C\\) szeregowo, wentylatory 1 i 2 równolegle, wszystko na wspólny czas pracy. Daje liść drzewa \\(P(S \\mid I) = 1 - R_{sys}(t)\\)."),
   lc_term("prok", "Ryzyko roczne", at = "wzor-4.6", symbol = "P_{rok}",
     def = "Szansa co najmniej jednej utraty ochrony w trzech odnawianych okresach pracy. To nie jest \\(1 - R_{sys}^3\\), które odpowiada na inne pytanie.",
     tex = "P_{rok}=1-\\bigl(1-P(TOP)\\bigr)^{3}"),

@@ -326,9 +326,9 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           ),
           risk_formula("R(t)=R(1000)^{t/1000}", num = "10.1",
             legend = c("R(1000)" = "niezawodność elementu na 1000 h (0.98 dla zasilania, 0.95 dla sterownika)", "t" = "wymagany czas pracy w godzinach")),
-          "Mając wszystkie R(t) dla tego samego czasu, redukujemy schemat blokowy tak jak w wykładzie 08. Zasilanie P i sterownik C są połączone szeregowo z resztą — każdy z nich jest konieczny. Wentylatory A i B tworzą układ równoległy — wystarcza jeden. Ponieważ zasilanie jest wspólne, jego R stoi przed nawiasem i mnoży całą gałąź chłodzenia.",
+          "Mając wszystkie R(t) dla tego samego czasu, redukujemy schemat blokowy tak jak w wykładzie 08. Zasilanie P i sterownik C są połączone szeregowo z resztą — każdy z nich jest konieczny. Wentylatory 1 i 2 tworzą układ równoległy — wystarcza jeden. Ponieważ zasilanie jest wspólne, jego R stoi przed nawiasem i mnoży całą gałąź chłodzenia.",
           "To wzór (8.4) z dopisanym zasilaniem R_P:",
-          risk_formula_known("R_{sys}(t)=R_P(t)\\,R_C(t)\\,[1-(1-R_A(t))(1-R_B(t))]", "8.4", "08-niezawodnosc-systemu"),
+          risk_formula_known("R_{sys}(t)=R_P(t)\\,R_C(t)\\,[1-(1-R_1(t))(1-R_2(t))]", "8.4", "08-niezawodnosc-systemu"),
           risk_example("10.4", "Redukcja układu dla okresu pracy 1000 h",
             problem = "Oblicz R_sys(1000) dla modelu wykładniczego wentylatorów. Porównaj z wariantem, w którym jest tylko jeden wentylator, i z modelem Weibulla.",
             steps = c(
@@ -459,8 +459,8 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           c(
             "Każda interwencja zmienia dokładnie jeden liść lub jeden element układu, więc jej efekt policzymy tym samym wzorem (9.4), podstawiając zmieniony składnik. Dwie pierwsze działają przez założoną skuteczność e — bazowo 0.5. Dwie pozostałe zmieniają strukturę układu: niezależne zasilanie zamienia element szeregowy P na dwa równoległe, a dodatkowy wentylator dokłada trzeci element do gałęzi równoległej."
           ),
-          risk_formula("P(D\\mid I)'=(1-e)P(D\\mid I),\\quad P(I)'=(1-e)P(I),\\quad R_P'=1-(1-R_P)^{2},\\quad R_{AB}'=1-(1-R_A)^{3}", num = "10.2",
-            legend = c("e" = "założona skuteczność działania (bazowo 0.5)", "R_P'" = "niezawodność zdublowanego, niezależnego zasilania", "R_{AB}'" = "niezawodność gałęzi z trzema wentylatorami", "'" = "wielkość po interwencji")),
+          risk_formula("P(D\\mid I)'=(1-e)P(D\\mid I),\\quad P(I)'=(1-e)P(I),\\quad R_P'=1-(1-R_P)^{2},\\quad R_{\\text{rów}}'=1-(1-R_1)^{3}", num = "10.2",
+            legend = c("e" = "założona skuteczność działania (bazowo 0.5)", "R_P'" = "niezawodność zdublowanego, niezależnego zasilania", "R_{\\text{rów}}'" = "niezawodność gałęzi z trzema wentylatorami", "'" = "wielkość po interwencji")),
           risk_definition("10.2", "Ryzyko rezydualne", c(
             "Ryzyko rezydualne to ryzyko, które pozostaje po wdrożeniu działań. W tym wykładzie mierzymy je jako ryzyko po działaniu: prawdopodobieństwo zdarzenia TOP policzone dla systemu po wdrożeniu interwencji, przy tych samych definicjach, jednostce i horyzoncie co ryzyko bazowe. Dopiero ono jest porównywane z kryterium akceptowalności; sama redukcja względem stanu bazowego nie wystarcza."
           )),

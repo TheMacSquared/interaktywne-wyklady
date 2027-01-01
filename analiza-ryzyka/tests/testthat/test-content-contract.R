@@ -13,12 +13,14 @@ testthat::test_that("bloki 01–10 realizują stały rytm dydaktyczny", {
   no_decision <- c("01-jezyk-ryzyka")
   for (app in apps) {
     text <- module_text[[app]]
-    if (!app %in% no_vote) testthat::expect_true(grepl("risk_vote_panel", text, fixed = TRUE))
     # Kontrolki Shiny albo przyciski widgetów działających w przeglądarce (klasa lc-action).
     # Liczone we wszystkich plikach modules/*.R: przyjęte punkty stop mają kontrolki
     # we własnych plikach (stop_proto_*.R), nie w block.R.
     controls <- paste(unlist(lapply(Sys.glob(file.path(risk_root, app, "modules", "*.R")),
       readLines, warn = FALSE, encoding = "UTF-8")), collapse = "\n")
+    # Głosowanie: panel w tekście albo klikane kafelki w scenie (data-vote, 10 P1).
+    if (!app %in% no_vote) testthat::expect_true(grepl("risk_vote_panel", text, fixed = TRUE) ||
+      grepl("`data-vote`", controls, fixed = TRUE), info = app)
     testthat::expect_gte(lengths(regmatches(controls, gregexpr("sliderInput|selectInput|checkboxGroupInput|actionButton|lc_slider|lc_sf_slider|lc_segmented|lc_action|lc-action|lc_sf_action|_seg\\(|_button\\(", controls, perl = TRUE))), 2, label = app)
     if (!app %in% no_decision) testthat::expect_true(grepl("decision", text, fixed = TRUE))
     testthat::expect_true(grepl("Ściąga", text, fixed = TRUE))
