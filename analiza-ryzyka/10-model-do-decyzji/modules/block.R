@@ -1,19 +1,21 @@
 # Blok 10: Od modelu do decyzji -----------------------------------------
 
-# Mapa wykładu: pytania zarządu i rozdziały, które na nie odpowiadają.
+# Mapa wykładu: pytanie ogólne, to samo pytanie w Bananpolu, numer rozdziału.
 integracja_map_table <- lc_map_table(
   questions = c(
-    "Co dokładnie analizujemy, w jakim czasie i na jakich danych?",
+    "Co analizujemy, w jakim czasie i na jakich danych?",
+    "Co wiemy o poszczególnych elementach?",
+    "Jakie jest ryzyko całego zdarzenia?",
+    "Które działanie wybrać i czy wybór przetrwa zmianę założeń?",
+    "Jak przekazać wniosek, żeby dało się go sprawdzić?"),
+  case_questions = c(
+    "Kiedy komora traci ochronę termiczną w okresie pracy 1000 h i skąd mamy liczby?",
     "Co wiemy o czujniku, o partii części i o wentylatorach?",
     "Jakie jest ryzyko utraty ochrony termicznej?",
-    "Które działanie wybrać i czy ten wybór przetrwa zmianę założeń?",
-    "Jak przekazać wniosek, żeby dało się go sprawdzić?"),
-  chapters = c(
-    "Teczka przypadku i kontrakt zdarzeń",
-    "Detekcja, kontrola partii i czas życia",
-    "Redukcja układu i drzewo błędów",
-    "Ryzyko po działaniu i odporność rekomendacji",
-    "Notatka decyzyjna"),
+    "Lepszy czujnik, ograniczenie źródła ciepła, niezależne zasilanie czy dodatkowy wentylator?",
+    "Co zarząd ma przeczytać na jednej stronie, zanim wyda pieniądze?"),
+  case_label = "W Bananpolu",
+  chapters = c("1", "2", "3", "4", "5"),
   tools = c(
     "definicje zdarzeń, jednostka, horyzont czasu",
     "wzór Bayesa, rozkład dwumianowy, niezawodność R(t)",
@@ -33,7 +35,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, title = "Od modelu d
       h10_story,
       "Zarząd Bananpolu też musi podjąć decyzję na podstawie niepełnych danych, na szczęście o mniejszej stawce. Pyta, które zabezpieczenie chłodzenia dojrzewalni poprawić najpierw. Do wyboru są lepsze wykrywanie i lepszy układ chłodzenia. Jeśli rekomendacja pozostaje taka sama przy innych rozsądnych założeniach, można ją przedstawić razem z tymi założeniami. Jeśli zmienia się po niewielkiej poprawce jednej liczby, trzeba najpierw zebrać lepsze dane albo powiedzieć o tym wprost.",
       lc_h3("Mapa wykładu"),
-      "Droga od danych do rekomendacji ma pięć pytań. Każdemu odpowiada jeden rozdział.",
+      "Droga od danych do rekomendacji ma pięć pytań. Każdemu odpowiada jeden rozdział. Pytania ogólne zadasz w każdej analizie ryzyka, a obok stoi to samo pytanie zadane w Bananpolu.",
       integracja_map_table,
       lc_h3("Co już umiemy"),
       "Ten wykład nie wprowadza nowego rachunku. Wszystkie narzędzia są już w kursie: prawdopodobieństwo warunkowe z wykładu 02, Bayes z wykładu 03, rozkład dwumianowy i granica przy zerze zdarzeń z wykładu 04, funkcje czasu życia z wykładu 07, struktura systemu z wykładu 08 i drzewo błędów z wykładu 09. Nowe jest zadanie: złożyć je w jedną, spójną analizę, która kończy się decyzją. Czytaj ten wykład jak rozwiązane studium przypadku — każdy krok ma uzasadnienie, odwołanie do źródła, przeliczenie i interpretację."

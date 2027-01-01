@@ -50,17 +50,26 @@ lc_story <- function(title, frames) {
 }
 
 # Mapa wykładu: pytanie → rozdział → narzędzie. Nazwy rozdziałów jak w `title`.
-lc_map_table <- function(questions, chapters, tools, caption, tool_label = "Narzędzie") {
-  lc_table(
-    data.frame(question = paste0(seq_along(questions), ". ", questions),
-      chapter = chapters, tool = tools),
-    cols = list(
-      lc_col("question", "Pytanie", "row"),
-      lc_col("chapter", "Rozdział", "text"),
-      lc_col("tool", tool_label, "text")
-    ),
-    caption = caption, narrow = "cards", prose = TRUE
+# case_questions: te same pytania zadane w przykładzie przewodnim. Dochodzi wtedy
+# czwarta kolumna, a `chapters` to same numery rozdziałów w pierwszej kolumnie.
+lc_map_table <- function(questions, chapters, tools, caption, tool_label = "Narzędzie",
+                         case_questions = NULL, case_label = "W przykładzie") {
+  with_case <- !is.null(case_questions)
+  rows <- data.frame(
+    question = if (with_case) questions else paste0(seq_along(questions), ". ", questions),
+    chapter = chapters, tool = tools)
+  if (with_case) rows$case <- case_questions
+  cols <- if (with_case) list(
+    lc_col("chapter", "Rozdział", "text"),
+    lc_col("question", "Pytanie ogólne", "row"),
+    lc_col("case", case_label, "text"),
+    lc_col("tool", tool_label, "text")
+  ) else list(
+    lc_col("question", "Pytanie", "row"),
+    lc_col("chapter", "Rozdział", "text"),
+    lc_col("tool", tool_label, "text")
   )
+  lc_table(rows, cols = cols, caption = caption, narrow = "cards", prose = TRUE)
 }
 
 # --------------------------------------------------------------------------

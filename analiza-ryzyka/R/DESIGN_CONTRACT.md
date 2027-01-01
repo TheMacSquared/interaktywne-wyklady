@@ -120,6 +120,8 @@ i „Co już umiemy”. We wszystkich wykładach jest to osobny rozdział 00
 - **Pytanie z Bananpolu:** jeden akapit z rozwidleniem „jeśli…, to…”.
 - **Mapa wykładu:** `lc_map_table()`: pytanie, rozdział, narzędzie. Nazwy
   rozdziałów są takie same jak `title`; po zmianie tytułu popraw mapę.
+  Z `case_questions` mapa ma obok pytania ogólnego jego wersję z Bananpolu,
+  a rozdział podaje tylko numer (wzór: wykład 10).
 - **Co już umiemy:** co wraca z wcześniejszych wykładów i co jest nowe.
 
 Po dodaniu rozdziału popraw `chapter_count` w `R/course_catalog.R`
