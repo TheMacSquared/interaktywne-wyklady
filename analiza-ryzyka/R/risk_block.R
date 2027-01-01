@@ -526,7 +526,8 @@ risk_check <- function(id, question, choices, correct, explanation, hints = NULL
               if (inherits(h, "html")) as.character(h) else htmltools::htmlEscape(hints[[value]])
             }
           ),
-          " ", names(choices)[i]
+          # span: etykieta jest kontenerem flex i rozsuwałaby indeksy („R_P”).
+          tags$span(names(choices)[i])
         )
       })
     ),

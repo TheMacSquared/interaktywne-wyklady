@@ -1874,11 +1874,11 @@ lc_crosstab <- function(tab, measure = c("n", "row", "col"), target = NULL,
 # widgety (figure_panel) i pułapki (lc_warn). Margines boczny nie istnieje;
 # dawne margin_callout() / inline_callout() renderują się jako lc_note().
 
-# Notka z wiszącą etykietą (Zasada, Uwaga, Przykład, Jak czytać…).
+# Notka z etykietą nad treścią (Zasada, Uwaga, Przykład, Jak czytać…).
 # rule = TRUE tylko dla „Zasady”: najwyżej jedna na sekcję.
 # title: pogrubiony tytuł nad treścią (np. termin definicji, tytuł przykładu).
 # kind: "def" — definicja w ramce z plakietką, jak scena; "try" — zadanie przed
-# widgetem, na zabarwionym tle; "note" — notka w tekście, z etykietą obok.
+# widgetem, na zabarwionym tle; "note" — notka w tekście, pod cienką kreską.
 lc_note <- function(label, ..., rule = FALSE, title = NULL, kind = c("note", "def", "try")) {
   kind <- match.arg(kind)
   tags$div(class = .lc_classes("lc-note", if (isTRUE(rule)) "lc-note-rule",

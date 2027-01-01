@@ -710,8 +710,9 @@ Zasady:
    `lc_more("Rozwiązanie", …)` z treścią złożoną przy budowaniu, bez przycisku „Pokaż rozwiązanie”;
    przycisk zostaje tylko wtedy, gdy odsłania coś w samym widgecie (np.
    odpowiedzi w tabeli).
-2. Etykieta notki stoi w wiszącej kolumnie; w definicji jest plakietką na
-   ramce, w zadaniu stoi nad treścią. Pogrubione wstępy typu
+2. Etykieta i tytuł notki stoją nad treścią, pod cienką kreską. Notki, przykłady
+   i rozwiązania zajmują całą szerokość tekstu: bez wciętej kolumny i bez
+   etykiety z boku. W definicji etykieta jest plakietką na ramce. Pogrubione wstępy typu
    `tags$strong("Przykład:")` na początku akapitu zamieniamy na
    `lc_note("Przykład", ...)`.
 3. Najwyżej jedna `lc_note(rule = TRUE)` i jedna `lc_warn()` na sekcję `lc_h2()`.
