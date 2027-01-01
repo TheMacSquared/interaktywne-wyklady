@@ -104,7 +104,7 @@ testthat::test_that("tryb statyczny: wykład 01 ma wszystkie widoki w dokumencie
     boxes <- function(id) xml2::xml_find_all(doc, sprintf("//*[@data-lc-variants='%s']", id))
     values <- function(box) xml2::xml_attr(xml2::xml_find_all(box, "./*[@data-lc-variant]"), "data-lc-variant")
     radio <- function(name) xml2::xml_attr(xml2::xml_find_all(doc, sprintf("//input[@name='%s']", name)), "value")
-    options_of <- function(id) xml2::xml_attr(xml2::xml_find_all(doc, sprintf("//select[@id='%s']/option", id)), "value")
+    options_of <- function(id) xml2::xml_attr(xml2::xml_find_all(doc, sprintf("//select[@id='%s']/option | //input[@name='%s']", id, id)), "value")
     scenario <- jsonlite::fromJSON(xml2::xml_attr(xml2::xml_find_first(doc, "//div[contains(@class, 'lc-scenario')]"), "data-config"),
                                    simplifyVector = FALSE)
     quiz <- jsonlite::fromJSON(xml2::xml_text(xml2::xml_find_first(doc, "//script[@data-lc-tile-quiz='ch7']")),

@@ -237,14 +237,11 @@ ch10_ui <- list(
       # Wykres i statystyki liczy przeglądarka (modules/figures.js, rycina s05_dist).
       lc_sf_figure("s05_dist",
         control = list(
-          selectInput("ch10_dist_scenario", "Przykład", selectize = FALSE,
-            choices = c(
+          lc_segmented("ch10_dist_scenario", "Przykład", choices = c(
               "Enzym (TŻ)"   = "TZ",
               "Ziarno (ROL)" = "ROL",
               "Reakcja (IB)" = "IB"
-            ),
-            selected = "TZ"
-          ),
+            ), selected = "TZ", toggle = TRUE),
           lc_sf_slider("ch10_d", "Cohen's d (wielkość efektu)", 0.1, 1.5, 0.3, 0.05),
           lc_sf_slider("ch10_n", "n na grupę", 20, 300, 50, 10)
         ),

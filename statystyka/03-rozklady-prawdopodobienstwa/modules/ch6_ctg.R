@@ -250,15 +250,13 @@ ch6_ui <- list(
       full_width = TRUE,
       lc_sf_figure("d03-ctg",
         control = list(
-          lc_group("Rozkład populacji", lc_select("ch6_pop_dist",
-            choices = c(
+          lc_segmented("ch6_pop_dist", "Rozkład populacji", choices = c(
               "Jednostajny"         = "uniform",
               "Wykładniczy (skośny)" = "exponential",
               "Dwumodalny"          = "bimodal",
               "U-kształtny"          = "u_shape",
               "Kostka (dyskretny)"  = "die"
-            ),
-            selected = "exponential", aria_label = "Rozkład populacji")),
+            ), selected = "exponential", toggle = TRUE),
           lc_sf_slider("ch6_sample_size", "Wielkość próby (n)", 1, 100, 5, 1)),
         toolbar = tagList(
           lc_sf_action_group("Pobierz próby", take1 = "1", take100 = "100", take1000 = "1000"),

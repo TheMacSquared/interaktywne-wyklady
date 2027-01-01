@@ -879,7 +879,7 @@
       up: "wzrosła", down: "spadła", same: "nie zmieniła się", changed: "zieleń pól istotnie się zmieniła", nochange: "zieleń pól się zmieniła",
       aria: "Wskaźnik zieleni tych samych pól w czerwcu i w sierpniu, połączony liniami." }
   };
-  function pairedScenario(el) { var sc = el.querySelector("#ch6_paired_scenario"); return sc ? sc.value : "tutoring"; }
+  function pairedScenario(el) { var sc = el.querySelector('input[name="ch6_paired_scenario"]:checked'); return sc ? sc.value : "tutoring"; }
   figures.s05_paired = {
     act: function (state, action, el) {
       var n = Number(el.querySelector("#ch6_paired_n").value), effect = Number(el.querySelector("#ch6_paired_effect").value);

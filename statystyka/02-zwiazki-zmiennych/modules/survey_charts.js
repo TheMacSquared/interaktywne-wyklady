@@ -351,7 +351,9 @@
       update: function (root, state) {
         var vals = {};
         ["ch3_num", "ch3_grp"].forEach(function (id) {
-          var sel = root.querySelector("#" + id); vals[id] = sel ? sel.value : null;
+          // Lista rozwijana albo przełącznik lc_segmented() (pola radio ze wspólną nazwą).
+          var sel = root.querySelector('input[name="' + id + '"]:checked') || root.querySelector("#" + id);
+          vals[id] = sel ? sel.value : null;
         });
         var m = this.model(state, vals);
         var tbl = root.querySelector('[data-role="table"]'), cap = root.querySelector('[data-role="caption"]');

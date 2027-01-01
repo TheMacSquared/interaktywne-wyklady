@@ -241,8 +241,7 @@ ch5_ui <- list(
       label = "Ryc. 5.3",
       title = "Sprawdź skośność w naszych danych",
       lc_sf_figure("skew", ratio = "1.8/1", max_height = "350px", legend = TRUE,
-        control = lc_group("Zmienna", lc_select("ch5_skew_var", ch5_skew_choices,
-                                                selected = "czas_dojazdu", aria_label = "Zmienna")),
+        control = lc_segmented("ch5_skew_var", "Zmienna", ch5_skew_choices, selected = "czas_dojazdu", toggle = TRUE),
         selected = "czas_dojazdu", notes = ch5_skew_notes())
     ),
 

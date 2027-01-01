@@ -122,7 +122,7 @@
       var table = el.querySelector("table"), body = table && table.querySelector("tbody");
       if (!body) return;
       if (!state.rows) state.rows = Array.prototype.slice.call(body.children);
-      var sort = el.querySelector("#ch1_sort_var").value, view = el.querySelector("#ch1_col_view").value;
+      var sort = el.querySelector("#ch1_sort_var").value, view = el.querySelector('input[name="ch1_col_view"]:checked').value;
       var w = dataWindow(sort === "none" ? null : state.config.sort[sort], state.rows.length, Number(el.querySelector("#ch1_row_from").value));
       w.order.forEach(function (idx, pos) {
         var tr = state.rows[idx];

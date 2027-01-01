@@ -276,7 +276,7 @@ proby_block <- list(id = "proby", first_num = 0L, title = "Wiele prób", chapter
           figure_panel(
             label = "Diagnoza", title = "Założenia schematu Bernoulliego: trzy sytuacje partii",
             lc_toolbar(
-              lc_group("Sytuacja", lc_select("p4_scenario", c("Zwykły dzień na linii" = "stable", "Paleta z dwóch magazynów" = "mixture", "Ciasna skrzynia" = "dependent"), aria_label = "Sytuacja")),
+              lc_segmented("p4_scenario", "Sytuacja", c("Zwykły dzień na linii" = "stable", "Paleta z dwóch magazynów" = "mixture", "Ciasna skrzynia" = "dependent"), toggle = TRUE),
               lc_action("p4_scenario_show", "Pokaż diagnozę", variant = "solid")
             ),
             lc_variants("p4_scenario", list(

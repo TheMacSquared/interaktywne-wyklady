@@ -83,7 +83,7 @@ testthat::test_that("wykład 04: scenariusze, przykłady i seria kontroli są w 
       scenario_boxes = length(variants("p4_scenario")),
       scenario_values = values(variants("p4_scenario")[[1]]),
       scenario_reveal = xml2::xml_attr(variants("p4_scenario"), "data-lc-variants-reveal"),
-      scenario_options = xml2::xml_attr(xml2::xml_find_all(doc, "//select[@id='p4_scenario']/option"), "value"),
+      scenario_options = xml2::xml_attr(xml2::xml_find_all(doc, "//input[@name='p4_scenario']"), "value"),
       example_values = values(variants("p4p_ex")[[1]]),
       example_choices = xml2::xml_attr(xml2::xml_find_all(doc, "//input[@name='p4p_ex']"), "value"),
       example_cards = length(xml2::xml_find_all(doc, "//div[@data-lc-variants='p4p_ex']//div[@class='p4p-card']")),
