@@ -60,7 +60,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
     )
   ),
   list(
-    id = "teczka", title = "Teczka przypadku i kontrakt zdarzeń",
+    id = "zakres", title = "Zakres analizy i definicje zdarzeń",
     lead = "Zanim wybierzesz wzór, spisz, co wiesz. Najpierw opisujemy okres pracy i dostępne dane, potem nazywamy zdarzenia i dopiero wtedy wybieramy model.",
     intro = c(
       "Bananpol uruchamia partię w komorze. Na początku okresu pracy może wystąpić stan wymagający aktywnego chłodzenia przez cały zadany czas. Ochrona wymaga wykrycia tego stanu i ciągłej pracy układu chłodzenia. Analizujemy utratę wymaganej ochrony termicznej; nie utożsamiamy jej automatycznie z pożarem ani urazem.",
@@ -69,32 +69,37 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
     callout = list(label = "Dane fikcyjne", text = integracja_dane, color = "uwaga"),
     sections = list(
       list(
-        id = "audyt", title = "Od czego zacząć?",
+        id = "audyt", title = "Zakres i założenia analizy",
         body = list(
           c(
             "Zarząd Bananpolu pyta krótko: którą barierę poprawić najpierw i czy po tej zmianie ryzyko będzie akceptowalne. Kusi, żeby od razu otworzyć arkusz i wstawić liczby do wzoru. Tymczasem największe błędy analiz integracyjnych nie powstają w rachunkach, lecz w szwach między nimi: w niezgodnych jednostkach, pomieszanych horyzontach czasu i cichych założeniach, których nikt nie zapisał.",
-            "Dlatego studium przypadku zaczyna się od teczki. Zanim cokolwiek policzymy, zapisujemy, co analizujemy, w jakim horyzoncie, skąd pochodzą liczby i czego nie wiemy."
+            "Dlatego zanim cokolwiek policzymy, zapisujemy zakres i założenia. Tak samo każą zacząć normy i podręczniki: w ISO 31000 ocenę ryzyka poprzedza ustalenie zakresu, kontekstu i kryteriów, a podręcznik drzew błędów NASA zaczyna od celu analizy, zdarzenia szczytowego, zakresu, poziomu szczegółowości i reguł. W Bananpolu spisujemy pięć rzeczy:"
           ),
-          risk_definition("10.1", "Teczka przypadku", c(
-            "Teczka przypadku to zestawienie wszystkich wejść analizy przed rachunkiem: definicji zdarzeń, jednostki analizy i horyzontu czasu, stanu początkowego elementów, źródeł danych z warunkami pomiaru oraz jawnej listy braków i niepewności.",
-            "Teczka nie zawiera jeszcze wyników. Jej zadaniem jest sprawić, żeby każda liczba użyta później miała nazwę, jednostkę i pochodzenie."
-          )),
+          lc_anchor("zakres-analizy"),
+          lc_list(
+            "definicje zdarzeń, których prawdopodobieństwa będziemy liczyć",
+            "jednostkę analizy i horyzont czasu",
+            "stan początkowy elementów",
+            "źródła danych razem z warunkami pomiaru",
+            "listę braków i niepewności"
+          ),
+          "Wyników tu jeszcze nie ma. Chodzi o to, żeby każda liczba użyta później miała nazwę, jednostkę i pochodzenie.",
           i10p_get("i10p_1_ui"),
           "Wybór „od wzoru” wydaje się efektywny, ale wzór zakłada już odpowiedź na pytanie, co jest zdarzeniem i w jakim czasie je liczymy. Wybór „od najtańszego działania” odwraca kolejność całkiem: decyzję podejmuje się przed oceną, którą barierę warto wzmacniać. W obu przypadkach błąd definicji przechodzi niezauważony przez wszystkie kolejne kroki i wraca dopiero w pytaniu recenzenta.",
-          risk_try("zaznacz w audycie te elementy teczki Bananpolu, które uważasz za kompletne na podstawie opisu powyżej i tabeli z danymi. Dla każdego pola spróbuj powiedzieć jednym zdaniem, gdzie w tekście jest jego uzasadnienie."),
-          figure_panel(label = "Audyt", title = "Audyt danych przypadku", checkboxGroupInput("i10_fields", "Elementy teczki", c("Definicje zdarzeń" = "event", "Czas i stan początkowy" = "time", "Źródła i warunki pomiaru" = "source", "Niepewność i braki" = "missing")),
+          risk_try("zaznacz w audycie te elementy, które uważasz za kompletne na podstawie opisu powyżej i tabeli z danymi. Dla każdego pola spróbuj powiedzieć jednym zdaniem, gdzie w tekście jest jego uzasadnienie."),
+          figure_panel(label = "Audyt", title = "Audyt danych przypadku", checkboxGroupInput("i10_fields", "Elementy zakresu i założeń", c("Definicje zdarzeń" = "event", "Czas i stan początkowy" = "time", "Źródła i warunki pomiaru" = "source", "Niepewność i braki" = "missing")),
             # Licznik zaznaczonych pól: wariant na każdą liczbę, widoczny wybiera przeglądarka.
             lapply(0:4, function(n) conditionalPanel(sprintf("input.i10_fields.length == %d", n),
               lc_caption(paste(n, "z 4 pól oznaczono jako sprawdzone. Samo zaznaczenie nie zastępuje uzasadnienia."), tone = "info"))),
             full_width = TRUE),
           c(
-            "Licznik pokazuje tylko, ile pól zaznaczono — i celowo nic więcej. W teczce Bananpolu czas i stan początkowy są opisane dobrze: okres pracy 1000 h, elementy nowe, bez napraw. Definicje zdarzeń uporządkujemy w następnej sekcji. Najsłabiej wypadają źródła: dane są fikcyjne, a skuteczność działań (50%) jest w tabeli opisana jako hipoteza wymagająca pilotażu. Uczciwa teczka mówi to wprost.",
+            "Licznik pokazuje tylko, ile pól zaznaczono — i celowo nic więcej. W analizie Bananpolu czas i stan początkowy są opisane dobrze: okres pracy 1000 h, elementy nowe, bez napraw. Definicje zdarzeń uporządkujemy w następnej sekcji. Najsłabiej wypadają źródła: dane są fikcyjne, a skuteczność działań (50%) jest w tabeli opisana jako hipoteza wymagająca pilotażu. Uczciwa analiza mówi to wprost.",
             "Zaznaczenie pola nie jest dowodem. Dowodem jest zdanie, które da się wskazać recenzentowi: „czułość 0.95 zmierzono na 200 historycznych zapotrzebowaniach w tej samej komorze”. Tam, gdzie takiego zdania nie ma, pole powinno zostać puste, a brak — trafić na listę niepewności, którą wykorzystamy w rozdziale o odporności rekomendacji."
           )
         )
       ),
       list(
-        id = "definicje", title = "Trzy litery, jedna umowa",
+        id = "definicje", title = "Zdarzenia I, D, S i zdarzenie szczytowe",
         text = "I oznacza potrzebę chłodzenia na początku okresu pracy. D to niewykrycie tej potrzeby, a S — niezdolność układu do utrzymania chłodzenia przez okres pracy. Definiujemy TOP jako I ∩ (D ∪ S). Obie funkcje są wymagane: skuteczna detekcja nie zastępuje chłodzenia, a układ nie zostanie uruchomiony bez sygnału. Roczne prawdopodobieństwo, wynik okresu pracy i odpowiedź na zapotrzebowanie nie są zamienne.",
         body = list(
           lc_columns(
@@ -107,17 +112,16 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           ),
           c(
             "Założenia: D i S są niezależne warunkowo przy I, bo pomiar detekcji ma osobne zasilanie. Parametry czasu życia dotyczą pracy pod wymaganym obciążeniem.",
-            "Te trzy litery są umową między wszystkimi osobami, które później będą liczyć, recenzować i decydować. Dlatego nazywamy ją kontraktem. Jego rdzeniem jest zdarzenie szczytowe, które w wykładzie 09 nazywaliśmy TOP. Zapis I ∩ (D ∪ S) czyta się jak zdanie: jest zapotrzebowanie i (nie wykryto go lub chłodzenie nie wytrzymało). Iloczyn i suma zdarzeń to te same operacje, które w wykładzie 01 rysowaliśmy na diagramach Venna, a w wykładzie 09 — jako bramki AND i OR."
+            "Te definicje muszą być wspólne dla wszystkich osób, które później będą liczyć, recenzować i decydować. Składa się z nich zdarzenie szczytowe, które w wykładzie 09 nazywaliśmy TOP. Zapis I ∩ (D ∪ S) czyta się jak zdanie: jest zapotrzebowanie i (nie wykryto go lub chłodzenie nie wytrzymało). Iloczyn i suma zdarzeń to te same operacje, które w wykładzie 01 rysowaliśmy na diagramach Venna, a w wykładzie 09 — jako bramki AND i OR."
           ),
-          risk_definition("10.2", "Kontrakt zdarzeń", c(
-            "Kontrakt zdarzeń to zestaw nazwanych zdarzeń z jednoznacznym opisem, jednostką (tu: jeden okres pracy) i warunkiem, w którym każde prawdopodobieństwo jest mierzone. Każde prawdopodobieństwo w analizie musi być albo bezwarunkowe względem jednostki (jak P(I)), albo jawnie warunkowe (jak P(D | I))."
-          )),
+          lc_anchor("definicje-zdarzen"),
+          "Definicja zdarzenia w analizie ryzyka zawiera trzy rzeczy: jednoznaczny opis, jednostkę (tu: jeden okres pracy) i warunek, w którym mierzymy prawdopodobieństwo. Każde prawdopodobieństwo musi być albo bezwarunkowe względem jednostki (jak P(I)), albo jawnie warunkowe (jak P(D | I)).",
           risk_formula("\\mathrm{TOP}=I\\cap(D\\cup S)", num = "10.1",
             legend = c("I" = "zapotrzebowanie na chłodzenie na początku okresu pracy", "D" = "niewykrycie zapotrzebowania przez detektor", "S" = "niezdolność układu chłodzenia do pracy przez cały wymagany czas pracy", "\\mathrm{TOP}" = "utrata wymaganej ochrony termicznej w okresie pracy")),
-          "Warunkowość w kontrakcie nie jest ozdobą. Czułość detektora zmierzono w sytuacjach, w których zapotrzebowanie rzeczywiście wystąpiło — to jest P(alarm | I), a nie odsetek wszystkich alarmów. Niezawodność układu liczymy dla pracy pod wymaganym obciążeniem, bo właśnie wtedy jego awaria ma znaczenie. Pomylenie warunku zmienia liczbę nawet wtedy, gdy nazwa wielkości brzmi tak samo.",
+          "Warunek w definicji nie jest ozdobą. Czułość detektora zmierzono w sytuacjach, w których zapotrzebowanie rzeczywiście wystąpiło — to jest P(alarm | I), a nie odsetek wszystkich alarmów. Niezawodność układu liczymy dla pracy pod wymaganym obciążeniem, bo właśnie wtedy jego awaria ma znaczenie. Pomylenie warunku zmienia liczbę nawet wtedy, gdy nazwa wielkości brzmi tak samo.",
           risk_example("10.1", "Zapisz zdanie z raportu jako zdarzenie",
             problem = list(
-              "Poniższe zdania pochodzą z protokołów czterech okresów pracy. Zapisz każde w języku kontraktu i rozstrzygnij, czy zaszło zdarzenie TOP.",
+              "Poniższe zdania pochodzą z protokołów czterech okresów pracy. Zapisz każde za pomocą zdarzeń I, D, S i rozstrzygnij, czy zaszło zdarzenie TOP.",
               risk_parts(
                 "Wystąpiło zapotrzebowanie, detektor dał alarm, ale po 400 h zatrzymał się sterownik.",
                 "Detektor dał alarm, choć zapotrzebowania nie było; wentylatory pracowały przez cały okres pracy.",
@@ -136,11 +140,11 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           ),
           # PROTOTYP P2: cztery protokoły okresów pracy na osi czasu (przykład 10.1)
           i10p_get("i10p_2_ui"),
-          risk_check("i10_chk_kontrakt",
+          risk_check("i10_chk_warunek",
             "Inspektor zapisał w raporcie: „czułość 0.95, więc 5% okresów pracy kończy się przeoczeniem”. Co jest nie tak?",
             c("Nic, to poprawny wniosek" = "ok", "5% to P(D | I): dotyczy tylko okresów pracy z zapotrzebowaniem" = "cond", "Przeoczeń jest 95%" = "inverse"),
             correct = "cond",
-            explanation = "1 - czułość = P(D | I) = 0.05 to odsetek przeoczeń wśród okresów pracy z zapotrzebowaniem. Wśród wszystkich okresów pracy przeoczenie zdarza się z prawdopodobieństwem P(I) · P(D | I) = 0.005 · 0.05 = 0.00025, czyli dwadzieścia razy rzadziej.",
+            explanation = "1 - czułość = P(D | I) = 0.05 to odsetek przeoczeń wśród okresów pracy z zapotrzebowaniem. Wśród wszystkich okresów pracy przeoczenie zdarza się z prawdopodobieństwem P(I) · P(D | I) = 0.005 · 0.05 = 0.00025, czyli 200 razy rzadziej.",
             hints = c(ok = "Zapytaj, w których okresach pracy w ogóle można coś przeoczyć.", inverse = "Czułość to prawdopodobieństwo alarmu przy zapotrzebowaniu, a nie przeoczenia.")
           )
         )
@@ -170,7 +174,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         text = "Prześledź drogę od rejestru do decyzji. Losowość wyników przy znanym p różni się od niewiedzy o p, a obie różnią się od niepewności, czy wybrano właściwą logikę barier.",
         body = list(
           c(
-            "Dobór modelu zaczyna się od pytania, a nie od danych. To samo zdanie z teczki — na przykład „w stu kontrolach zaworów nie było wady” — prowadzi do różnych modeli zależnie od tego, czy pytamy o liczbę wad w następnej partii, o czas do pierwszej wady, czy o to, jak duże może być nieznane p. Mapa poniżej zestawia pytania, które padały w kursie, z modelami, które na nie odpowiadają.",
+            "Dobór modelu zaczyna się od pytania, a nie od danych. To samo zdanie z raportu — na przykład „w stu kontrolach zaworów nie było wady” — prowadzi do różnych modeli zależnie od tego, czy pytamy o liczbę wad w następnej partii, o czas do pierwszej wady, czy o to, jak duże może być nieznane p. Mapa poniżej zestawia pytania, które padały w kursie, z modelami, które na nie odpowiadają.",
             "Trzy rodzaje niepewności z akapitu wyżej odpowiadają trzem różnym narzędziom. Losowość przy znanym p opisuje rozkład, na przykład dwumianowy. Niewiedzę o p opisuje granica ufności, na przykład przy zerze zdarzeń. Niepewność co do logiki barier nie ma wzoru — ujawniają ją dopiero scenariusze i recenzja drzewa."
           ),
           risk_try("wybieraj kolejno pytania z listy i przy każdym przypomnij sobie wykład, w którym ten model się pojawił, oraz jedno założenie, bez którego przestaje działać."),
@@ -180,7 +184,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           # PROTOTYP P4: mapa kursu — pytanie, model, wykład
           i10p_get("i10p_4_ui"),
           "Mapa podaje tylko nazwę modelu, bo reszta należy do analityka. Warunek zmieniający ocenę to wykład 02, alarm — 03, liczba zdarzeń w n próbach — 04, próby do pierwszego lub r-tego zdarzenia — 05, przekroczenie progu — 06, dotrwanie do czasu t — 07, a funkcja systemu — 08 i 09. W studium Bananpolu do końcowego drzewa trafią wyniki tylko trzech z nich: Bayesa w postaci 1 - czułość, czasu życia i struktury systemu.",
-          risk_example("10.2", "Pytania z teczki a modele",
+          risk_example("10.2", "Pytania zarządu a modele",
             problem = list(
               "Przypisz model i wykład źródłowy do każdego pytania zarządu.",
               risk_parts(
@@ -330,7 +334,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
       ),
       list(id = "odnowa", title = "Podział czasu nie odmładza", text = "Dla jednego urządzenia bez wymiany przetrwanie 3000 h to R(3000). Trzy okresy pracy nowych urządzeń po 1000 h dają R(1000)³; sześć po 500 h — R(500)⁶. To różne polityki odnowy. Przy kontynuacji pracy kolejne prawdopodobieństwa są warunkowe: R(2000)/R(1000), a nie ponownie R(1000).",
         body = list(
-          risk_definition("10.3", "Polityka odnowy", c(
+          risk_definition("10.1", "Polityka odnowy", c(
             "Polityka odnowy to zasada określająca stan elementu na początku każdego okresu pracy: nowy (wymiana lub naprawa do stanu „jak nowy”) albo używany, z historią dotychczasowej pracy. Rachunek dla kolejnych okresów pracy zależy od tej zasady, a nie tylko od łącznego czasu pracy."
           )),
           "Dla elementu używanego pytamy o przetrwanie kolejnych s godzin pod warunkiem, że przetrwał już t godzin. To zwykłe prawdopodobieństwo warunkowe z wykładu 02: zdarzenie „przetrwa t + s” zawiera się w „przetrwa t”, więc iloraz upraszcza się do ilorazu funkcji niezawodności.",
@@ -357,7 +361,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           ),
           # PROTOTYP P8: trzy polityki odnowy
           i10p_get("i10p_8_ui"),
-          "Studium Bananpolu przyjmuje w teczce, że każdy element zaczyna okres pracy nowy. To właśnie polityka (b) i warunek, dzięki któremu możemy liczyć każdy okres pracy osobno tym samym R(t). Jeśli w praktyce wentylatory pracują bez wymiany przez wiele okresów pracy, R dla kolejnego okresu pracy trzeba liczyć ze wzoru (10.5), a założenie z teczki staje się pozycją na liście niepewności.",
+          "Studium Bananpolu zakłada, że każdy element zaczyna okres pracy nowy. To właśnie polityka (b) i warunek, dzięki któremu możemy liczyć każdy okres pracy osobno tym samym R(t). Jeśli w praktyce wentylatory pracują bez wymiany przez wiele okresów pracy, R dla kolejnego okresu pracy trzeba liczyć ze wzoru (10.5), a to założenie staje się pozycją na liście niepewności.",
           risk_check("i10_chk_odnowa",
             "Wentylator wykładniczy przepracował już 2000 h bez awarii. Ile wynosi szansa, że przetrwa kolejne 1000 h?",
             c("R(1000) ≈ 0.513, tyle co nowy" = "same", "R(3000) ≈ 0.135" = "total", "Mniej niż dla nowego, bo jest zużyty" = "less"),
@@ -425,7 +429,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         id = "fta", title = "Końcowe FTA",
         text = "TOP wystąpi, gdy jest zapotrzebowanie i zabraknie detekcji lub ciągłego chłodzenia. Iloczyn P(I) i prawdopodobieństwa warunkowego nie wymaga niezależności od I. Dopełnienie iloczynu wewnątrz nawiasu wymaga natomiast niezależności D i S przy ustalonym I. Zależność detektora od wspólnego zasilania wymagałaby przebudowy drzewa.",
         body = list(
-          "Mamy teraz wszystkie trzy liście drzewa: P(I) z teczki, P(D | I) z karty detekcji i P(S | I) = 1 - R_sys z redukcji układu. Drzewo z wykładu 09 ma bramkę OR nad D i S oraz bramkę AND łączącą ją z I. Wzór końcowy jest przekładem kontraktu (10.1) na prawdopodobieństwa.",
+          "Mamy teraz wszystkie trzy liście drzewa: P(I) z danych wejściowych, P(D | I) z karty detekcji i P(S | I) = 1 - R_sys z redukcji układu. Drzewo z wykładu 09 ma bramkę OR nad D i S oraz bramkę AND łączącą ją z I. Wzór końcowy jest przekładem zdarzenia (10.1) na prawdopodobieństwa.",
           risk_formula("P(TOP)=P(I)\\,[1-(1-P(D\\mid I))(1-P(S\\mid I))]", num = "10.8",
             legend = c("P(I)" = "prawdopodobieństwo zapotrzebowania w okresie pracy", "P(D\\mid I)" = "1 - czułość", "P(S\\mid I)" = "1 - R_sys(t) ze wzoru (10.7)")),
           risk_derivation("wzór (10.8)", c(
@@ -471,7 +475,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
         id = "rok", title = "Horyzont roczny",
         body = list(
           c(
-            "Zarząd myśli w latach, nie w okresach pracy. Bananpol wykonuje trzy okresy pracy po 1000 h rocznie. Jeśli przed każdym okresem pracy elementy są odnawiane (Definicja 10.3), a okresy pracy nie wpływają na siebie nawzajem, roczny wynik to schemat Bernoulliego z wykładu 04: trzy niezależne próby, każda z prawdopodobieństwem P(TOP). Pytamy o co najmniej jedno zdarzenie w roku.",
+            "Zarząd myśli w latach, nie w okresach pracy. Bananpol wykonuje trzy okresy pracy po 1000 h rocznie. Jeśli przed każdym okresem pracy elementy są odnawiane (Definicja 10.1), a okresy pracy nie wpływają na siebie nawzajem, roczny wynik to schemat Bernoulliego z wykładu 04: trzy niezależne próby, każda z prawdopodobieństwem P(TOP). Pytamy o co najmniej jedno zdarzenie w roku.",
             "Kusi też inny rachunek: skoro układ ma R_sys na okres pracy, to w roku ma R_sys³, więc „roczne ryzyko” wynosi 1 - R_sys³. Ta liczba istnieje, ale odpowiada na inne pytanie — i jest pułapką, przed którą ostrzega pytanie quizu o rocznej awarii i braku gotowości."
           ),
           risk_formula("P_{rok}=1-\\bigl(1-P(TOP)\\bigr)^{3}\\approx 3\\,P(TOP)", num = "10.9",
@@ -522,8 +526,8 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           ),
           risk_formula("P(D\\mid I)'=(1-e)P(D\\mid I),\\quad P(I)'=(1-e)P(I),\\quad R_P'=1-(1-R_P)^{2},\\quad R_{AB}'=1-(1-R_A)^{3}", num = "10.10",
             legend = c("e" = "założona skuteczność działania (bazowo 0.5)", "R_P'" = "niezawodność zdublowanego, niezależnego zasilania", "R_{AB}'" = "niezawodność gałęzi z trzema wentylatorami", "'" = "wielkość po interwencji")),
-          risk_definition("10.4", "Ryzyko po działaniu", c(
-            "Ryzyko po działaniu (ryzyko rezydualne) to prawdopodobieństwo zdarzenia TOP policzone dla systemu po wdrożeniu interwencji, przy tych samych definicjach, jednostce i horyzoncie co ryzyko bazowe. Dopiero ono jest porównywane z kryterium akceptowalności; sama redukcja względem stanu bazowego nie wystarcza."
+          risk_definition("10.2", "Ryzyko rezydualne", c(
+            "Ryzyko rezydualne to ryzyko, które pozostaje po wdrożeniu działań. W tym wykładzie mierzymy je jako ryzyko po działaniu: prawdopodobieństwo zdarzenia TOP policzone dla systemu po wdrożeniu interwencji, przy tych samych definicjach, jednostce i horyzoncie co ryzyko bazowe. Dopiero ono jest porównywane z kryterium akceptowalności; sama redukcja względem stanu bazowego nie wystarcza."
           )),
           risk_example("10.10", "Cztery interwencje dla bazowego okresu pracy",
             problem = "Dla modelu wykładniczego i okresu pracy 1000 h oblicz P(TOP) po każdej interwencji (bazowo 0.00162) oraz redukcję ryzyka na jednostkę kosztu. Koszty umowne: czujnik 2, ograniczenie źródła ciepła 1, zasilanie 4, wentylator 3.",
@@ -549,7 +553,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           i10p_get("i10p_13b_ui"),
           c(
             "Wykres porządkuje interwencje od najlepszej: ograniczenie źródła ciepła (0.00081) i dodatkowy wentylator (0.00109) wyraźnie odstają, a lepszy czujnik (0.00154) i niezależne zasilanie (0.00156) mają słupki bliskie sobie i bliskie stanowi bazowemu 0.00162. Przy budżecie 2 w zasięgu są tylko czujnik i ograniczenie źródła ciepła; przy budżecie 4 wszystkie opcje zmieniają kolor, ale ranking pozostaje ten sam.",
-            "Wynik ma mocne uzasadnienie strukturalne, a słabe empiryczne. Strukturalne, bo P(I) jest czynnikiem całego wzoru (10.8). Empiryczne — słabe, bo skuteczność 50% jest hipotezą z teczki. Właśnie dlatego kolejna sekcja sprawdza, czy ranking przetrwa, gdy tę skuteczność osłabimy."
+            "Wynik ma mocne uzasadnienie strukturalne, a słabe empiryczne. Strukturalne, bo P(I) jest czynnikiem całego wzoru (10.8). Empiryczne — słabe, bo skuteczność 50% jest tylko przyjętą hipotezą. Właśnie dlatego kolejna sekcja sprawdza, czy ranking przetrwa, gdy tę skuteczność osłabimy."
           ),
           risk_check("i10_chk_czujnik",
             "Dlaczego czujnik, który zmniejsza przeoczenia o połowę, obniża P(TOP) tylko o około 5%?",
@@ -568,9 +572,8 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           "Skalowanie skumulowanego hazardu ma prostą postać. Dla każdego elementu R(t) = e^(-H(t)), gdzie H(t) to skumulowany hazard z wykładu 07. Zwiększenie H o czynnik m daje e^(-mH(t)) = R(t)^m. Dlatego scenariusz ostrożny nie „odejmuje” stałej od niezawodności, tylko podnosi ją do potęgi większej od 1 — tak samo dla każdego elementu i w każdej opcji.",
           risk_formula("m\\in\\{1-u,\\;1,\\;1+u\\},\\quad P(I)_m=\\min(1,\\,m\\,P(I)),\\quad P(D\\mid I)_m=\\min(1,\\,m\\,P(D\\mid I)),\\quad R_m(t)=R(t)^{m},\\quad e_m=0.5\\,(2-m)", num = "10.11",
             legend = c("u" = "zakres niepewności ustawiany suwakiem", "m" = "mnożnik scenariusza: optymistyczny, bazowy, ostrożny", "P(D\\mid I)" = "prawdopodobieństwo przeoczenia, 1 - czułość", "e_m" = "skuteczność czujnika i ograniczenia źródła ciepła w scenariuszu")),
-          risk_definition("10.5", "Odporność rekomendacji", c(
-            "Rekomendacja jest odporna w badanym zakresie, jeśli to samo działanie jest najlepsze wśród dopuszczalnych opcji i spełnia kryterium w każdym rozpatrzonym scenariuszu. Odporność dotyczy zawsze konkretnego zestawu scenariuszy; nie jest gwarancją wobec założeń, których nie zmieniano."
-          )),
+          lc_anchor("odpornosc-rekomendacji"),
+          "Powtarzanie rachunku przy zmienionych założeniach to analiza wrażliwości. Rekomendację nazwiemy odporną w badanym zakresie, jeśli to samo działanie jest najlepsze wśród dopuszczalnych opcji i spełnia kryterium w każdym rozpatrzonym scenariuszu. Odporność dotyczy zawsze konkretnego zestawu scenariuszy; nie jest gwarancją wobec założeń, których nie zmieniano.",
           risk_example("10.11", "Czy ranking się odwraca?",
             problem = list(
               risk_parts(
@@ -620,9 +623,15 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
           c(
             "Cały dotychczasowy rachunek istnieje po to, żeby ktoś mógł podjąć decyzję. Decydent nie przeczyta kart obliczeniowych; przeczyta jedną stronę. Ta strona musi jednak dać się obronić przed recenzentem, który zna wszystkie karty. Dlatego notatka ma stałą strukturę, w której każda liczba ma swoje miejsce i swoje źródło."
           ),
-          risk_definition("10.6", "Notatka decyzyjna", c(
-            "Notatka decyzyjna to krótki dokument zawierający: (1) wynik bazowy z jednostką i częstością naturalną, (2) rekomendowane działanie z kosztem i ryzykiem po działaniu w każdym scenariuszu, (3) jawne kryterium i rozstrzygnięcie, czy jest spełnione, (4) kluczowe założenia i granice modelu, (5) właściciela działania i termin kontroli jego skuteczności."
-          )),
+          lc_anchor("notatka-decyzyjna"),
+          "Notatka decyzyjna zawiera pięć elementów:",
+          lc_list(ordered = TRUE,
+            "wynik bazowy z jednostką i częstością naturalną",
+            "rekomendowane działanie z kosztem i ryzykiem po działaniu w każdym scenariuszu",
+            "jawne kryterium i rozstrzygnięcie, czy jest spełnione",
+            "kluczowe założenia i granice modelu",
+            "właściciela działania i termin kontroli jego skuteczności"
+          ),
           "Najważniejsze rozróżnienie dotyczy punktów (2) i (3). Ranking mówi, które działanie jest najlepsze wśród dostępnych. Kryterium mówi, czy najlepsze jest wystarczająco dobre. Te dwa sprawdzenia są niezależne: można mieć jasnego zwycięzcę rankingu, który nie spełnia kryterium, i wtedy notatka musi to powiedzieć wprost.",
           # PROTOTYP P16: ranking to nie kryterium
           i10p_get("i10p_16_ui"),
@@ -654,7 +663,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
               "Założenia i granice. Brak napraw w okresie pracy; elementy nowe na początku okresu pracy; D i S niezależne przy I (detektor ma osobne zasilanie); skuteczność działania 50% jest hipotezą bez danych z pilotażu. Przy bardzo dużej niepewności (u = 0.5) i modelu Weibulla ranking może się odwrócić na korzyść dodatkowego wentylatora. Model nie obejmuje skutków utraty ochrony ani zapotrzebowań pojawiających się w trakcie okresu pracy.",
               "Właściciel i kontrola. Właściciel: kierownik utrzymania. Kontrola: pomiar częstości zapotrzebowania po pierwszych okresach pracy po wdrożeniu; jeżeli spadek jest mniejszy niż 25%, notatka wraca do przeglądu z wariantem dodatkowego wentylatora. Przegląd także po każdej zmianie instalacji."
             ),
-            answer = "Notatka zawiera pięć elementów z Definicji 10.6, a każda liczba w niej pochodzi z jednego z wzorów (10.8)–(10.11). Czytelnik może się nie zgodzić z założeniami, ale wie dokładnie, z którymi — i to jest cel notatki."
+            answer = "Notatka zawiera wszystkie pięć elementów, a każda liczba w niej pochodzi z jednego z wzorów (10.8)–(10.11). Czytelnik może się nie zgodzić z założeniami, ale wie dokładnie, z którymi — i to jest cel notatki."
           ),
           # PROTOTYP P17: notatka na jednej stronie z odsyłaczami
           i10p_get("i10p_17_ui"),
@@ -671,7 +680,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
       list(
         id = "podsumowanie", title = "Podsumowanie",
         text = c(
-          "Studium Bananpolu przeszło całą drogę od teczki do decyzji. Zaczęło się od kontraktu zdarzeń (10.1), który ustalił jednostkę — jeden okres pracy — i rozdzielił prawdopodobieństwa bezwarunkowe od warunkowych. Trzy karty obliczeniowe dostarczyły liczb cząstkowych: Bayes (10.2) wyjaśnił, dlaczego do drzewa trafia 1 - czułość, a nie wiarygodność alarmu; granica przy zerze zdarzeń (10.3) pokazała, jak wnioskować o nieznanym p; funkcje czasu życia (10.4) i warunkowe przetrwanie (10.5) ujawniły, że sama średnia i sam podział czasu nie wystarczą bez polityki odnowy.",
+          "Studium Bananpolu przeszło całą drogę od danych do decyzji. Zaczęło się od definicji zdarzeń (10.1), które ustaliły jednostkę — jeden okres pracy — i rozdzieliły prawdopodobieństwa bezwarunkowe od warunkowych. Trzy karty obliczeniowe dostarczyły liczb cząstkowych: Bayes (10.2) wyjaśnił, dlaczego do drzewa trafia 1 - czułość, a nie wiarygodność alarmu; granica przy zerze zdarzeń (10.3) pokazała, jak wnioskować o nieznanym p; funkcje czasu życia (10.4) i warunkowe przetrwanie (10.5) ujawniły, że sama średnia i sam podział czasu nie wystarczą bez polityki odnowy.",
           "Redukcja układu (10.6)–(10.7) sprowadziła wszystkie elementy do wspólnego czasu pracy, a końcowe drzewo (10.8) połączyło je w P(TOP) ≈ 0.0016 na okres pracy. Horyzont roczny (10.9) wymagał jawnej odnowy i niezależności okresów pracy i dał około 0.005 rocznie — a nie 0.64, które powstaje po zgubieniu warunku I. Interwencje (10.10) i scenariusze (10.11) pokazały, że najtańsze działanie może być najskuteczniejsze, jeśli zmienia czynnik mnożący cały wzór, i że odporność rekomendacji trzeba sprawdzać wobec konkretnych, nazwanych założeń.",
           "Wspólna lekcja całego kursu jest prosta: liczba jest tak wiarygodna jak zdanie, które ją opisuje. Każde przejście w tym wykładzie — od alarmu do przeoczenia, od R(1000) do R(t), od okresu pracy do roku, od rankingu do kryterium — wymagało nazwania warunku. Notatka decyzyjna jest miejscem, w którym te warunki zostają zapisane dla kogoś, kto nie widział rachunku."
         ),

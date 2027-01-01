@@ -140,7 +140,7 @@ i10p2_frames <- c(
     read = "TOP = I ∩ (D ∪ S)"))
 )
 
-i10p_2_ui <- i10p_frames_ui("P2", "przykłady", "Kontrakt zdarzeń: cztery protokoły okresu pracy", i10p2_frames,
+i10p_2_ui <- i10p_frames_ui("P2", "przykłady", "Zdarzenia I, D, S w czterech protokołach okresu pracy", i10p2_frames,
   function(i) if (i <= length(i10p2_missions)) i10p2_mission_svg(i10p2_missions[[i]]) else i10p2_table_svg())
 
 # ============================================================================

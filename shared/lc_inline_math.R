@@ -22,8 +22,10 @@
                 "|λt|[αβγηλμσφΩ]", sub, ")(?![", word, "])", post)
   num <- paste0("[0-9](?:[0-9 ]*[0-9])?(?:\\.[0-9]+)?%?(?![", word, ".]?[0-9])", post)
   grp <- paste0("[(\\[][^()\\[\\]]*(?:\\([^()]*(?:\\([^()]*\\)[^()]*)*\\)[^()\\[\\]]*)*[)\\]]", post)
-  op <- "(?:=|≈|<|>|≤|≥|·|\\+|−|-|/|∩|∪)"
-  term <- paste0("(?:", paste(c(fn, name, var, num, grp), collapse = "|"), ")")
+  # Liczba tuż przed nawiasem to iloczyn: „0.5(2 - m)”.
+  prod <- "[0-9]+(?:\\.[0-9]+)?\\([^()]*[A-Za-zα-ω][^()]*\\)"
+  op <- "(?:=|≈|<|>|≤|≥|·|±|\\+|−|-|/|∩|∪)"
+  term <- paste0("(?:", paste(c(fn, name, var, prod, num, grp), collapse = "|"), ")")
   chain <- paste0("((?:[-−]", ")?", term, "(?:", sp, op, sp, "[-−]?", term, ")*)")
   list(start = paste0("(^|[\\s(„–—])", chain), next_ = paste0("([\\s(„–—])", chain),
        group = paste0("^", grp, "$"))
@@ -57,7 +59,7 @@
     } else if (!is.null(m <- hit("^[ᶜⁿ²³⁶]", rest))) {
       add <- c("ᶜ" = "<sup><i>c</i></sup>", "ⁿ" = "<sup><i>n</i></sup>", "²" = "<sup>2</sup>",
                "³" = "<sup>3</sup>", "⁶" = "<sup>6</sup>")[[m[1]]]
-    } else if (!is.null(m <- hit("^\\s*(=|≈|<|>|≤|≥|·|\\+|−|-|/|∩|∪)\\s*", rest))) {
+    } else if (!is.null(m <- hit("^\\s*(=|≈|<|>|≤|≥|·|±|\\+|−|-|/|∩|∪)\\s*", rest))) {
       op <- if (m[2] == "-") "−" else m[2]
       unary <- op == "−" && (!nzchar(prev) || grepl("[(\\[]$", prev))
       tight <- op == "/" && !grepl("\\s", m[1])

@@ -741,6 +741,20 @@ Zakazane wzorce (uzupełnienie):
   `lc_caption()`, blok w toku tekstu to `lc_note()` / `lc_warn()`;
 - więcej niż jedna `lc_warn()` i jedna `lc_note(rule = TRUE)` na sekcję.
 
+## Kiedy ramka definicji
+
+Ramkę i numer definicji dostają tylko pojęcia, które student znajdzie
+w podręczniku, normie albo literaturze (decyzja z 1 stycznia 2027). Przed
+dodaniem definicji sprawdź, czy termin istnieje i jak brzmi jego przyjęta nazwa.
+
+- Nazwy własne kursu, metafory („teczka”, „kontrakt”) i opisy dokumentów nie są
+  definicjami. Opisujemy je w akapicie albo w liście, a zamiast metafory używamy
+  nazwy fachowej.
+- Definicja zawężona do przykładu podaje najpierw znaczenie ogólne, a potem to,
+  co mierzymy w wykładzie (np. ryzyko rezydualne i P(TOP) po działaniu).
+- Pojęcie opisane w tekście może trafić do szuflady pojęć: miejsce wskazuje
+  `lc_anchor("…")` przed akapitem.
+
 ## Listy w tekście
 
 Przy każdej liście rozpatrz osobno dwa warianty (decyzja z 1 stycznia 2027):

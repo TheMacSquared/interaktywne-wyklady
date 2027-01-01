@@ -79,14 +79,14 @@ i10p17_rows <- list(
       else
         sprintf("Limit demonstracyjny %s na okres pracy nie jest spełniony we wszystkich scenariuszach; najgorszy wynik %s.",
           i10p_p(i10p_cfg$limit), i10p_p(i10pf_worst)),
-    src = "definicja 10.4"),
+    src = "definicja 10.2"),
   list(lbl = "Założenia i granice",
     text = sprintf("Brak napraw w okresie pracy, elementy nowe, D i S niezależne przy I; skuteczność działania %s%% to hipoteza bez pilotażu.",
       i10p_num(100 * i10p_cfg$efficacy, 0)),
-    src = "definicje 10.2, 10.3"),
+    src = "wzór 10.1, definicja 10.1"),
   list(lbl = "Właściciel i kontrola",
     text = "Kierownik utrzymania; pomiar częstości zapotrzebowania po pierwszych okresach pracy, przegląd po każdej zmianie instalacji.",
-    src = "definicja 10.6")
+    src = "elementy notatki")
 )
 
 # Oś stała: 0 do 5 działek; działka = limit / 4, więc limit leży na czwartej kresce.
@@ -135,8 +135,8 @@ i10p_17_ui <- i10p_panel("P17", "domknięcie", "Notatka decyzyjna na jednej stro
 # P18A — SCENA „OD DANYCH DO DECYZJI” (KADRY)
 # ============================================================================
 
-i10p18a_names <- c("Teczka", "Karty", "Układ", "Drzewo", "Scenariusze", "Notatka")
-i10p18a_src <- c("wykłady 01–02", "wykłady 03, 07", "wykład 08", "wykład 09", "wzory 10.10–10.11", "definicja 10.6")
+i10p18a_names <- c("Założenia", "Karty", "Układ", "Drzewo", "Scenariusze", "Notatka")
+i10p18a_src <- c("wykłady 01–02", "wykłady 03, 07", "wykład 08", "wykład 09", "wzory 10.10–10.11", "rozdział 5")
 i10p18a_stage <- c("dane", "parametr", "model", "model", "decyzja", "decyzja")
 
 # Wyniki ogniw: wiersze tekstu w ogniwie i klasa każdego wiersza.
@@ -156,8 +156,8 @@ i10p18a_res <- list(
 )
 
 i10p18a_frames <- list(
-  list(name = "Teczka",
-    text = "Teczka ustala jednostkę i warunki: jeden okres pracy, zapotrzebowanie na początku, elementy nowe.",
+  list(name = "Założenia",
+    text = "Założenia ustalają jednostkę i warunki: jeden okres pracy, zapotrzebowanie na początku, elementy nowe.",
     read = NULL),
   list(name = "Karty",
     text = "Karty dają liczby cząstkowe: przeoczenia detektora i niezawodność wentylatora.",
@@ -265,7 +265,7 @@ i10p18b_say <- c(
 )
 i10p18b_pills <- c("karta 1: poza drzewem", "liść drzewa", "pułapka: zgubiony warunek I", "punkt 1 notatki")
 
-i10p_18b_ui <- i10p_panel("P18B", "domknięcie kursu", "Domknięcie kursu: cztery wyniki z teczki przypadku", i10p_css, i10p18b_css,
+i10p_18b_ui <- i10p_panel("P18B", "domknięcie kursu", "Domknięcie kursu: cztery wyniki z biurka zarządu", i10p_css, i10p18b_css,
   tags$div(class = "i10p18b-grid",
     lapply(seq_along(i10p1_notes), function(j) {
       i10p1_card(j, highlight = j == length(i10p1_notes),

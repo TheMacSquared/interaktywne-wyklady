@@ -1894,8 +1894,10 @@ lc_note <- function(label, ..., rule = FALSE, title = NULL, kind = c("note", "de
 # Lista w tekście ma dwa warianty; wybór przy każdej liście osobno
 # (shared/DESIGN_CONTRACT.md, „Listy w tekście”).
 # lc_list(): punkty na jasnym tle. Każdy argument to jeden punkt.
-lc_list <- function(...) {
-  tags$ul(class = "lc-list", lapply(list(...), tags$li))
+# ordered = TRUE: numery, gdy tekst się do nich odwołuje.
+lc_list <- function(..., ordered = FALSE) {
+  tag <- if (isTRUE(ordered)) tags$ol else tags$ul
+  tag(class = "lc-list", lapply(list(...), tags$li))
 }
 
 # lc_columns(): od dwóch do czterech równorzędnych pojęć obok siebie, na jednym

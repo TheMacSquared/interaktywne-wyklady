@@ -16,6 +16,7 @@ testthat::test_that("zapis matematyczny w zdaniu jest wykrywany, a zwykły tekst
   testthat::expect_identical(
     inline_math_found("Definiujemy TOP jako I ∩ (D ∪ S). Obie funkcje są wymagane."), "I∩(D∪S)")
   testthat::expect_identical(inline_math_found("Przywróć FPR = 0.05 i zmień czułość."), "FPR=0.05")
+  testthat::expect_identical(inline_math_found("Mnożnik m=1±u skaluje; wynosi 0.5(2-m): mniej."), c("m=1±u", "0.5(2−m)"))
   for (plain in c("Wentylator A pracuje 1000 h (Weibull), patrz c).", "Skuteczność działań (50%) to hipoteza.",
                   "Wynosi 0.0049, czyli 16 na 10 000.", "TOP zaszło w (a) i (d).")) {
     testthat::expect_identical(inline_math_env$lc_inline_math(plain), plain)

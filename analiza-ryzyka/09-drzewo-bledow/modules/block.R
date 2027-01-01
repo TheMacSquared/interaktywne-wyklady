@@ -725,7 +725,7 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
             c("Kompletność", "Brakujący liść ma zero", "niekompletne drzewo zaniża ryzyko")))
         )
       ),
-      list(id = "most", title = "Co dalej", text = "Masz komplet narzędzi: od definicji zdarzenia po drzewo błędów. Ostatni wykład połączy je w jedno studium — z teczki danych Bananpolu, przez karty obliczeniowe, do czterozdaniowej rekomendacji dla zarządu.")
+      list(id = "most", title = "Co dalej", text = "Masz komplet narzędzi: od definicji zdarzenia po drzewo błędów. Ostatni wykład połączy je w jedno studium — od danych Bananpolu, przez karty obliczeniowe, do czterozdaniowej rekomendacji dla zarządu.")
     )
   )
 ))
