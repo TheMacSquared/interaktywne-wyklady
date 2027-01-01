@@ -497,15 +497,23 @@ ch7_ui <- list(
         tags$code("dane/caschools.csv"), "."),
       p("Zmienne w zadaniu: ", tags$code("read"),
         " (wyniki z czytania), ", tags$code("income"),
-        " (dochód okręgu, tys. USD).")
+        " (dochód okręgu, tys. USD)."),
+      los_stat_exercise_hint(
+        "Progi grup odczytasz w ", .los_ui("Eksploracja"), " → ",
+        .los_ui("Zmienne ilościowe"), ": rozwiń ", .los_ui("Zaawansowane"), " i w części ",
+        .los_ui("Kwantyle"), " zaznacz ",
+        .los_ui("Punkty podziału na równe grupy"), " i podaj liczbę grup 3. Grupy utwórz przez ",
+        .los_ui("Dane"), " → ", .los_ui("Przekształcenie"), ", jak w wykładzie „Dane i populacja”.
+        Progi wpisz co najmniej z dwoma miejscami po kropce, bo po mocniejszym zaokrągleniu
+        kilka okręgów trafi do sąsiedniej grupy. Jeśli tabela pokazuje mniej miejsc,
+        zmień ", .los_ui("Format liczb"), " w ustawieniach programu. Kroki testu pokazuje poradnik ",
+        los_stat_link("anova"), ".")
     ),
 
     figure_panel(label = "Ćwiczenie",
       h4("Zadanie 10 — Czy wyniki czytania różnią się między tercylami dochodu?"),
       p("Podziel okręgi na trzy równe grupy dochodowe (tercyle):
-        niski / średni / wysoki",
-        " (użyj ", tags$em("split into groups"), " w jamovi lub utwórz zmienną
-        ręcznie na podstawie kwantyli 0, 1/3, 2/3, 1).
+        niski / średni / wysoki.
         Wykonaj jednoczynnikową ANOVA dla zmiennej ", tags$code("read"),
         " między grupami. Zapisz: F, df, p.
         Wykonaj test post hoc Games-Howella i wskaż, które pary różnią się istotnie."),

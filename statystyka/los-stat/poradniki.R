@@ -640,6 +640,27 @@ addResourcePath("los-stat", file.path(.los_stat_dir, "img"))
   )
 }
 
+# Odsyłacz do poradnika w tym samym rozdziale; tytuł bierze z definicji poradnika.
+los_stat_link <- function(id) {
+  g <- .los_stat_guides[[id]]
+  if (is.null(g)) stop("los_stat_link: brak poradnika ", id, call. = FALSE)
+  tags$a(href = paste0("#los-stat-", id), paste0("„", g$title, "”"), .noWS = "outside")
+}
+
+# Wskazówka do ćwiczeń: nazwa zbioru w Bibliotece i to, co trzeba w nim
+# przygotować. `...` to dalsze zdania; dataset to nazwa zbioru z programu.
+los_stat_exercise_hint <- function(..., dataset = "Kalifornijskie szkoły (CASchools)") {
+  p(strong("W LOS-stat:"), " otwórz z Biblioteki zbiór ", .los_ui(dataset), ". ", ...)
+}
+
+# Zdania o kolumnie student_teacher_ratio, której zbiór z Biblioteki nie ma.
+los_stat_str_hint <- function() {
+  tagList("Nie ma w nim kolumny ", .los_var("student_teacher_ratio"),
+    ": oblicz ją przez ", .los_ui("Dane"), " → ", .los_ui("Oblicz"), " wzorem ",
+    .los_var("students / teachers"), ". Zmienną wyliczoną opisuje wykład
+    „Dane i populacja”. ")
+}
+
 los_stat_guide <- function(id) {
   g <- .los_stat_guides[[id]]
   if (is.null(g)) stop("los_stat_guide: brak poradnika ", id, call. = FALSE)

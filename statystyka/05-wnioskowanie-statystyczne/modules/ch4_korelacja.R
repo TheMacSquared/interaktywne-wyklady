@@ -438,7 +438,11 @@ ch4_ui <- list(
       p("Zmienne w zadaniach: ", tags$code("read"), " i ", tags$code("math"),
         " (wyniki testów), ", tags$code("income"),
         " (dochód okręgu, tys. USD), ", tags$code("student_teacher_ratio"),
-        " (liczba uczniów na nauczyciela).")
+        " (liczba uczniów na nauczyciela)."),
+      los_stat_exercise_hint(
+        los_stat_str_hint(),
+        "Kroki testu pokazuje poradnik ",
+        los_stat_link("test-korelacji"), ".")
     ),
 
     figure_panel(label = "Ćwiczenie",

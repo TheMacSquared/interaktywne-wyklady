@@ -577,7 +577,12 @@ ch5_ui <- list(
         " (typ szkoły: KK-06/KK-08), ",
         tags$code("english"), " (% uczniów ELL), ",
         tags$code("student_teacher_ratio"), " (STR), ",
-        tags$code("lunch"), " (% uczniów z dotacją — wskaźnik ubóstwa).")
+        tags$code("lunch"), " (% uczniów z dotacją — wskaźnik ubóstwa)."),
+      los_stat_exercise_hint(
+        los_stat_str_hint(),
+        "Zmienne binarne utworzysz tak jak w poradniku „Nowa zmienna z warunku”
+        w rozdziale „Test dwumianowy”. Kroki testu pokazuje poradnik ",
+        los_stat_link("test-chi-kwadrat"), ".")
     ),
 
     figure_panel(label = "Ćwiczenie",

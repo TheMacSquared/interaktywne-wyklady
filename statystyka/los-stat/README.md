@@ -22,3 +22,10 @@ Widgety krokowe „Jak to zrobić w LOS-stat” ze zrzutami ekranu, wstawiane do
 1. Zrób zrzuty przy oknie programu około 1030 × 640 punktów, przytnij do 7:4 (szerokość 1100–1500 px) i zapisz je w `img/` jako WebP.
 2. Dodaj wpis w `.los_stat_guides` z wymiarami plików i kliknięciami `.los_click()`.
 3. Wstaw `los_stat_guide("id")` w module i zbuduj wykład.
+
+## Wskazówki przy ćwiczeniach
+
+`los_stat_exercise_hint()` dodaje do notki „Dane” akapit „W LOS-stat”: nazwę zbioru
+w Bibliotece i to, co trzeba w nim przygotować. `los_stat_str_hint()` mówi, jak obliczyć
+`student_teacher_ratio`, bo zbiór z Biblioteki nie ma tej kolumny (plik
+`dane/caschools.csv` ją ma). `los_stat_link("<id>")` odsyła do poradnika w tym samym rozdziale.
