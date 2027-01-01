@@ -51,7 +51,7 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
     body = list(
       # Historia: decyzja o starcie Challengera (modules/historia.R).
       h10_story,
-      "Zarząd Bananpolu też musi podjąć decyzję na podstawie niepełnych danych, na szczęście o mniejszej stawce. Pyta, które zabezpieczenie chłodzenia dojrzewalni poprawić najpierw. Do wyboru są lepsze wykrywanie i lepszy układ chłodzenia. Jeśli rekomendacja pozostaje taka sama przy innych rozsądnych założeniach, można ją przedstawić razem z tymi założeniami. Jeśli zmienia się po niewielkiej poprawce jednej liczby, trzeba najpierw zebrać lepsze dane albo powiedzieć o tym wprost.",
+      "Zarząd Bananpolu też musi podjąć decyzję na podstawie niepełnych danych, na szczęście o mniejszej stawce. Pyta, czy ryzyko w dojrzewalni jest akceptowalne i które z czterech działań wybrać: lepszy czujnik, ograniczenie źródła ciepła, niezależne zasilanie czy dodatkowy wentylator. Jeśli rekomendacja pozostaje taka sama przy innych rozsądnych założeniach, można ją przedstawić razem z tymi założeniami. Jeśli zmienia się po niewielkiej poprawce jednej liczby, trzeba najpierw zebrać lepsze dane albo powiedzieć o tym wprost.",
       lc_h3("Mapa wykładu"),
       "Droga od danych do rekomendacji ma pięć pytań. Każdemu odpowiada jeden rozdział. Pytania ogólne zadasz w każdej analizie ryzyka, a obok stoi to samo pytanie zadane w Bananpolu.",
       integracja_map_table,
