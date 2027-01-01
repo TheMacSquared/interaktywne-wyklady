@@ -19,7 +19,7 @@ w którym miałby zostać. Tam, gdzie są warianty, nad panelem jest notka
 |---|---|---|---|---|
 | 1 | P1 „Cztery liczby na biurku” | scena | ra | miejsce: przed głosowaniem (B) czy po nim (A); stoi w obu |
 | 1 | P2 „Cztery okresy pracy na diagramie zdarzeń” | przykłady | rb | przyjęty 2027-01-01 (zastąpił oś czasu i dawny przykład 10.1; przykłady przenumerowane) |
-| 1 | P3 „Awaria to nie niedostępność” | przypadek brzegowy | rb | przyjąć / odrzucić; oś roku jest wymyślona |
+| 1 | P3 „Co model liczy, a co pomija” | scena | rb | przyjąć / odrzucić; zastąpiła „Awaria to nie niedostępność” |
 | 1 | P4 „Osiem pytań, osiem modeli” | domknięcie (mapa kursu) | rb | zastępuje listę „Wybierz pytanie” albo stoi obok |
 | 2 | P5A „10 000 okresów pracy, dwa pytania” | pojęcie (kadry) | rc | P5A, P5B albo oba (różne miejsca) |
 | 2 | P5B „Co zmienia FPR, a co czułość” | piaskownica | rc | zastępuje panel „Karta 1”? (jej suwaki zasilają dziś dalsze rozdziały) |
@@ -66,7 +66,7 @@ JS nie ma liczb modelu. Po unifikacji wystarczy zmienić `i10p_cfg` (w tym
 - przeczytać zdania kadrów pisane w R (P1, P2, P9, P11B, P12, P17, P18A,
   P18B): liczby wstawia `sprintf`, ale słowa („trzy okresy pracy”, „1000 h”
   w podpisach przykładu 10.1: zatrzymania po 0.4 i 0.2 okresu pracy) są pisane ręcznie;
-- zakresy suwaków P6A/P6B (n), P16 (limit 0.0005–0.003) i P3 (dni roku) są
+- zakresy suwaków P6A/P6B (n), P16 (limit 0.0005–0.003) są
   ustawione w R obok obiektów; oś P13A to `top_axis / 2`, oś P15 `0.75 · top_axis`;
 - test `tests/js/i10_sceny.test.js` ma liczby kontrolne obecnego modelu.
 
@@ -95,8 +95,6 @@ zachowanie i wymaga poprawki przy redakcji (tekstu nie ruszano).
 - Format liczb: prototypy używają formatu odczytów wykładu (`risk_fmt_p`,
   trzy cyfry znaczące: 0.000397, 0.00487, 0.00200), a proza wykładu zaokrągla
   inaczej (0.00040, 0.0049, 0.002). Do ujednolicenia w jedną stronę.
-- P3: okna awarii są ilustracją (podpis to mówi); układ jest niedostępny
-  tylko 7 dni, więc czerwony pasek jest wąski.
 - P5B: wiersz częstości pod paskami łamie się na dwie linie.
 - P6B: podpis 0.00299 przy prawym krańcu nachodzi na linię (ma tło).
 - P8: dla modelu wykładniczego trzy krzywe pokrywają się i widać jedną

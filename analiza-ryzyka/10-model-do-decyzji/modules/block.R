@@ -125,23 +125,28 @@ integracja_block <- list(id = "integracja", first_num = 0L, inline_math = TRUE, 
       ),
       list(
         id = "granica", title = "Granica modelu",
-        text = "Awaria naprawiona przed przegrzaniem nie oznacza braku gotowości (niedostępności) podczas przegrzania. Gdy komora może się przegrzać w losowej chwili, trzeba modelować stan systemu w tej chwili oraz dalszą pracę. Nasz okres pracy zaczyna się od ewentualnego przegrzania i nie obejmuje napraw.",
+        text = "Granica modelu oddziela to, co model liczy, od tego, co świadomie pomija. Nie pokrywa się ze ścianami komory: coś może leżeć w środku dojrzewalni i nie wchodzić do rachunku.",
         body = list(
-          c(
-            "Granica modelu to lista pytań, na które model celowo nie odpowiada. W Bananpolu są trzy takie granice. Po pierwsze, komora przegrzewa się tylko na początku okresu pracy, więc wystarcza nam niezawodność R(t) z wykładów 07–08, a nie gotowość układu w losowej chwili, czyli wielkość A = MTTF/(MTTF + MTTR) z wykładu 07. Po drugie, w okresie pracy nie ma napraw, więc awaria jest ostateczna aż do końca okresu pracy. Po trzecie, TOP kończy się na utracie ochrony — dalsze skutki, jak zniszczenie partii czy uraz, wymagają osobnego modelu.",
-            "Każda z tych granic ma konsekwencję liczbową. Gdyby komora mogła przegrzać się w połowie okresu pracy, układ musiałby przetrwać pierwszą połowę bez obciążenia i drugą pod obciążeniem — rachunek wymagałby prawdopodobieństw warunkowych z wykładu 07. Gdyby dopuszczono naprawy, awaria wentylatora A w 200. godzinie mogłaby zostać usunięta przed awarią B. Model bez tych elementów nie jest błędny, ale jego wynik dotyczy tylko sytuacji, którą opisuje."
-          ),
-          # PROTOTYP P3: awaria to nie brak gotowości
+          "W poprzedniej sekcji zdefiniowaliśmy zdarzenia I, D i S. Tylko z nich składa się TOP, więc do modelu należy to, co wpływa na któreś z nich w okresie pracy. Reszta dojrzewalni istnieje i bywa ważna, ale nasz wynik nic o niej nie mówi.",
+          risk_try("kliknij elementy, które model uwzględnia. Przed kliknięciem powiedz, do którego zdarzenia należą: I, D czy S."),
+          # PROTOTYP P3: granica modelu na rysunku dojrzewalni
           i10p_get("i10p_3_ui"),
+          "To, co zostało na zewnątrz, dzieli się na trzy grupy:",
+          lc_list(
+            tagList(tags$strong("Przyczyny:"), " dlaczego komora się przegrzała. Model zaczyna się od faktu przegrzania i zna tylko jego prawdopodobieństwo."),
+            tagList(tags$strong("Inny przebieg okresu pracy:"), " naprawy w trakcie okresu i przegrzanie później niż na początku. Model zakłada, że elementy startują jako nowe, a awaria trwa do końca okresu."),
+            tagList(tags$strong("Dalsze skutki:"), " zepsuta partia, koszty, uraz. Model kończy się na utracie ochrony.")
+          ),
+          "Model bez tych elementów nie jest błędny, ale jego wynik dotyczy tylko sytuacji, którą opisuje. Dlatego granicę podajemy razem z wynikiem. Gdy zarząd zapyta o coś spoza niej, na przykład o koszt zepsutej partii, trzeba rozszerzyć model albo powiedzieć wprost, że na to pytanie nie odpowiada.",
           risk_check("i10_chk_granica",
-            "Serwisant twierdzi: „w zeszłym roku wentylator A padał dwa razy, więc ochrona była niedostępna”. Czego brakuje, żeby to rozstrzygnąć?",
-            c("Informacji, czy w chwili awarii komora była przegrzana i czy wcześniej usunięto usterkę" = "state", "Niczego — awaria oznacza brak gotowości" = "none", "Liczby awarii wentylatora B" = "b_only"),
-            correct = "state",
-            explanation = "Brak gotowości dotyczy stanu systemu w chwili, gdy ochrona jest potrzebna. Awaria naprawiona przed przegrzaniem nie odbiera ochrony, a awaria A przy sprawnym B nie wyłącza chłodzenia.",
-            hints = c(none = "Czy awaria usunięta przed przegrzaniem odbiera ochronę?", b_only = "Stan B jest ważny, ale nie wystarcza: potrzebny jest też moment przegrzania i historia napraw.")
+            "Bananpol podpisał umowę z serwisem, który wymienia zepsuty wentylator w ciągu doby, także w trakcie okresu pracy. Co to zmienia w naszej analizie?",
+            c("Nic, wentylatory już są w modelu" = "none", "Nasz model nie opisuje już tej komory, bo zakłada brak napraw" = "repair", "Trzeba zmienić P(I)" = "init"),
+            correct = "repair",
+            explanation = "Wentylatory są w modelu, ale ich naprawy nie. Po podpisaniu umowy awaria nie musi trwać do końca okresu, więc model bez napraw zawyża ryzyko. Trzeba go rozszerzyć o czas naprawy.",
+            hints = c(none = "Są w modelu, ale przy jakim założeniu o tym, co dzieje się po awarii?", init = "Czy szybki serwis wpływa na to, jak często komora się przegrzewa?")
           )
         ),
-        pitfall = "Ujednolicenie etykiety czasu nie naprawia pomieszania zdarzeń. Najpierw nazwij warunki, potem łącz liczby."
+        pitfall = "Brak zjawiska w modelu nie znaczy, że ono nie występuje. Znaczy tylko, że wynik go nie obejmuje."
       ),
       list(
         id = "mapa", title = "Mapa wyboru modelu",
