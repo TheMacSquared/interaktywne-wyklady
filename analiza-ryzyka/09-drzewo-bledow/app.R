@@ -46,6 +46,7 @@ source(file.path(project_root, "R", "risk_math.R"), local = TRUE)
 source(file.path(project_root, "R", "risk_block.R"), local = TRUE)
 source(file.path(shared_root, "lc_story.R"), local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
+source(file.path(project_root, "los-stat", "poradniki.R"), local = TRUE)
 # Prototypy punktów stop (PUNKTY-STOP-PROPOZYCJA.md): wspólne narzędzia, potem
 # pliki grup; block.R wpina obiekty przez f9p_get().
 #   dr — kadry i widoki drzewa, sc — sceny i piaskownice, wy — wykresy lcSF,

@@ -858,6 +858,7 @@ warunki_block <- list(
               ),
               answer = "Wariant 1 zostawia 11 incydentów na 1000 zmian, wariant 2 — 14.5. Kontrola ukierunkowana warunkiem zapobiega większej liczbie incydentów przy dziewięciokrotnie mniejszym nakładzie. Rachunek zakłada jednak, że kontrola rzeczywiście działa na mechanizm incydentu — o tym mówi sekcja o przyczynowości."
             ),
+            los_stat_guide("porownanie-ryzyk"),
             "Zależność działa w obie strony. Sprawdź to na rejestrze z kalendarza hali: posortuj zmiany najpierw według przegrzania, a potem według incydentu.",
             risk_try("porównaj incydent przy przegrzaniu (12 / 100) z incydentem w ogóle (17 / 1000), a potem przegrzanie przy incydencie (12 / 17) z przegrzaniem w ogóle (100 / 1000). W którą stronę idą obie nierówności?"),
             warunki_calendar_both_widget,

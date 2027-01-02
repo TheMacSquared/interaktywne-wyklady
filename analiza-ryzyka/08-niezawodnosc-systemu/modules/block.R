@@ -332,7 +332,8 @@ system_block <- list(id = "system", first_num = 0L, title = "Niezawodność syst
               "Ryzyko: 1 - 0.97608 ≈ 0.024 wobec 1 - 0.98 = 0.020 dla samego sterownika."
             ),
             answer = "R_sys ≈ 0.976. Redundancja wentylatorów obniża ryzyko z około 0.098 do 0.024, ale ponad 80% pozostałego ryzyka (0.020 z 0.024) to sterownik — wąskie gardło, którego redundancja nie dotyczy."
-          )
+          ),
+          los_stat_guide("uklad-mieszany")
         )
       ),
       list(

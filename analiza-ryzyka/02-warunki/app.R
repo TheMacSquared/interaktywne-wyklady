@@ -46,6 +46,7 @@ source(file.path(project_root, "R", "risk_math.R"), local = TRUE)
 source(file.path(project_root, "R", "risk_block.R"), local = TRUE)
 source(file.path(shared_root, "lc_story.R"), local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
+source(file.path(project_root, "los-stat", "poradniki.R"), local = TRUE)
 source(file.path(app_dir, "modules", "block.R"), local = TRUE)
 source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 
