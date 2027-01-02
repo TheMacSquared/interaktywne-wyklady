@@ -37,6 +37,8 @@ zycie_terms <- list(
   lc_term("weibull", "Rozkład Weibulla", at = "def-7.9", symbol = "\\beta,\\ \\eta",
     def = "\\(\\beta > 1\\): hazard rośnie (zużycie); \\(\\beta = 1\\): stały (wykładniczy, \\(MTTF = \\eta\\)); \\(\\beta < 1\\): maleje (wczesne defekty). \\(\\eta\\) to skala czasu w godzinach.",
     tex = "R(t)=e^{-(t/\\eta)^\\beta}"),
+  lc_term("aic", "AIC", at = "zycie-weibull-aic",
+    def = "Liczba do porównywania modeli dopasowanych do tych samych danych: łączy dopasowanie i karę za liczbę parametrów. Mniejsze jest lepsze; różnica poniżej 2 nie ma znaczenia."),
   lc_term("bq", "Czas życia Bq", at = "def-7.10", symbol = "B_{10}",
     def = "Chwila, do której zawodzi \\(q\\)% elementów: \\(F(t) = q/100\\). \\(B_{10}\\) to czas, który przetrwa 90% egzemplarzy."),
   lc_term("cond", "Niezawodność warunkowa", at = "wzor-7.17", symbol = "R(t\\mid s)",

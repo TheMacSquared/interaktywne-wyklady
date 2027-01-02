@@ -83,8 +83,8 @@ i piaskownica P28 „Czy β różni się od 1?” (grupa rk, rycina c7_beta_ci, 
 survreg przy budowaniu). Uzasadnienie: AIC i przedział dla β prowadzący pokaże narzędziowo
 na ćwiczeniach w jRISK (Modele czasu życia, tryb danych; zadania 8.2, 8.4, 8.10).
 
-Zmiana, 2 stycznia 2027: AIC usunięto także z list zadań, quizu 7.5 i kolokwium II. Wybór między
-modelem wykładniczym a Weibulla opiera się wszędzie na przedziale ufności β (czy obejmuje 1).
+Zmiana, 2 stycznia 2027: AIC wraca do wykładu jako krótki punkt „Wybór modelu na podstawie
+danych: AIC” (rozdz. 5), tylko odczyt, bez matematyki. Przedział dla β i P28 pozostają odrzucone.
 
 ## Decyzje: cztery sprawy na biurku, 2 grudnia 2026
 

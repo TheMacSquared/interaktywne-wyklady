@@ -494,8 +494,13 @@ source(file.path(shared_root, "los_stat.R"), local = TRUE)
           .los_click(c(1136, 49), c(395, 25, 1094, 73)),
           .los_click(c(340, 602), c(78, 578, 298, 626))),
         "Zmień ", .los_ui("Poziom oznaczający awarię"), " z ", .los_ui("nie"), " na ", .los_ui("tak"),
-        " i wpisz ", .los_ui("Czas t = 1000"), ". W pierwszej tabeli wyników sprawdź, czy program widzi
-         4 awarie i 4 obserwacje cenzurowane."),
+        " i wpisz ", .los_ui("Czas t = 1000"), "."),
+      .los_step("Dopasowanie",
+        .los_shot("cenzorowane-dopasowanie.webp", 1029, 588,
+          "Dane: 8 obserwacji, 4 awarie, 4 cenzurowane. AIC: wykładniczy 70.02, gamma 71.31, Weibulla 71.41."),
+        "Sprawdź najpierw liczbę awarii: 4 z 8. Potem odczytaj AIC. Najmniejsze ma
+         model wykładniczy, ale różnice są mniejsze niż 2, więc cztery awarie nie rozstrzygają, który
+         model jest lepszy."),
       .los_step("Odczyt",
         .los_shot("cenzorowane-wynik.webp", 1186, 678,
           "Parametry modeli i charakterystyki: R(1000) 0.576, 0.575, 0.579; MTTF 1812.5, 1427.9, 1366.8."),
