@@ -853,10 +853,11 @@ addResourcePath("los-stat", file.path(.los_stat_dir, "img"))
         .los_shot("ci-roznica-opcje.webp", 1204, 688,
           "Opcje: odznaczony Wykres, metoda Welcha, Grupa 1 = Yes, Grupa 2 = No.",
           .los_click(c(1005, 87), c(828, 69, 962, 105)),
-          .los_click(c(480, 402), c(82, 377, 436, 427))),
+          .los_click(c(480, 402), c(82, 377, 436, 427)),
+          .los_click(c(560, 467), c(82, 441, 436, 491))),
         "Odznacz ", .los_ui("Wykres"), ". W polu ", .los_ui("Grupa 1"), " wybierz ",
-        .los_ui("Yes"), ", a w polu ", .los_ui("Grupa 2"), " zostaw ", .los_ui("No"),
-        ". Na początku w obu polach jest ta sama grupa i program nie liczy przedziału."),
+        .los_ui("Yes"), ", a w polu ", .los_ui("Grupa 2"), " wybierz ", .los_ui("No"),
+        ". Na początku jest odwrotnie, bo program ustawia kategorie w kolejności z listy."),
       .los_step("Odczyt",
         .los_shot("ci-roznica-wynik.webp", 1231, 703,
           "Tabela: różnica średnich 0.94879, SE 0.23199, granice przedziału 0.49284 i 1.40474."),
@@ -937,10 +938,11 @@ addResourcePath("los-stat", file.path(.los_stat_dir, "img"))
           "Opcje: odznaczony Wykres, kategoria sukces Yes, Grupa 1 = Yes, Grupa 2 = No.",
           .los_click(c(915, 87), c(736, 69, 870, 105)),
           .los_click(c(612, 286), c(82, 262, 568, 311)),
-          .los_click(c(690, 350), c(82, 325, 568, 375))),
+          .los_click(c(690, 350), c(82, 325, 568, 375)),
+          .los_click(c(612, 414), c(82, 389, 568, 439))),
         "Odznacz ", .los_ui("Wykres"), ". W polach ", .los_ui("Kategoria „sukces”"), " i ",
         .los_ui("Grupa 1"), " wybierz ", .los_ui("Yes"), ", a w polu ", .los_ui("Grupa 2"),
-        " zostaw ", .los_ui("No"), ". Sukcesem jest komponowanie, a grupą 1 osoby grające."),
+        " wybierz ", .los_ui("No"), ". Sukcesem jest komponowanie, a grupą 1 osoby grające."),
       .los_step("Odczyt",
         .los_shot("ci-proporcje-wynik.webp", 1231, 703,
           "Tabela: proporcje 0.39149 i 0.06640, różnica 0.32509, granice przedziału 0.25978 i 0.39146."),
@@ -1476,7 +1478,7 @@ addResourcePath("los-stat", file.path(.los_stat_dir, "img"))
           "Tabela kontyngencji z liczebnościami oczekiwanymi oraz wyniki testu χ² i dokładnego testu Fishera."),
         "W komórce yes/yes jest 0 kobiet, a oczekiwalibyśmy 1.8. Odczytujemy test Fishera: p = 0.219 (χ² dałby
          0.135). Przy α = 0.05 nie odrzucamy H₀. O wyborze testu decyduje liczebność oczekiwana, nie samo
-         zero w tabeli. Ostrzeżenie zostaje na ekranie także po włączeniu testu Fishera.")
+         zero w tabeli. Gdy test Fishera jest włączony, ostrzeżenie odsyła do jego wyniku.")
     )
   ),
 
@@ -1772,7 +1774,8 @@ addResourcePath("los-stat", file.path(.los_stat_dir, "img"))
       .los_step("Odczyt",
         .los_shot("gatunek-wynik.webp", 1261, 721,
           "Dopasowanie modelu i współczynniki: flipper_length_mm, species Chinstrap (vs Adelie), species Gentoo (vs Adelie)."),
-        "Dopisek vs Adelie wskazuje poziom odniesienia. Przy tej samej płetwie dziób Chinstrap jest średnio o
+        "Dopisek vs Adelie wskazuje poziom odniesienia. Inny ustawisz w tabeli ",
+        .los_ui("Poziomy odniesienia predyktorów jakościowych"), ". Przy tej samej płetwie dziób Chinstrap jest średnio o
          8.8 mm dłuższy niż u Adelie, a Gentoo o 2.9 mm. Różnicę Chinstrap i Gentoo dostaniesz przez
          odejmowanie: 8.8 − 2.9 = 5.9 mm. R² = 0.776.")
     )
@@ -1889,8 +1892,7 @@ addResourcePath("los-stat", file.path(.los_stat_dir, "img"))
         .los_shot("brak-dodaj.webp", 1204, 688,
           "Pusta lista reguł z przyciskiem Zdefiniuj braki danych.",
           .los_click(c(800, 568), c(412, 544, 1000, 592))),
-        "Kliknij ", .los_ui("Zdefiniuj braki danych"), ". Jeśli wiersz reguły się nie pojawi, naciśnij
-         dwa razy Enter."),
+        "Kliknij ", .los_ui("Zdefiniuj braki danych"), ". Na liście pojawi się pusta reguła."),
       .los_step("Warunek",
         .los_shot("brak-warunek.webp", 1204, 688,
           "Reguła: gdy $source == 5555.",
