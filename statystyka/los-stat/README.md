@@ -1,10 +1,10 @@
 # Poradniki LOS-stat
 
-Widgety krokowe „Jak to zrobić w LOS-stat” ze zrzutami ekranu, wstawiane do wykładów ze statystyki.
+Widgety krokowe „Jak to zrobić w LOS-stat” ze zrzutami ekranu, wstawiane do wykładów ze statystyki. Wspólny mechanizm jest w `shared/los_stat.R`; analiza ryzyka ma własną treść i zrzuty w `analiza-ryzyka/los-stat/`, według tych samych zasad.
 
-- `poradniki.R`: treść poradników i funkcja `los_stat_guide(id)`. W `app.R` plik ładuje się po `lecture_layout.R`, a przed modułami.
+- `poradniki.R`: treść poradników; `los_stat_guide(id)` pochodzi z `shared/los_stat.R`. W `app.R` plik ładuje się po `lecture_layout.R`, a przed modułami.
 - `img/`: czyste zrzuty (bez numerów). Kliknięcia (`.los_click(at, hit)`: środek numeru i klikany element programu) są w `poradniki.R`, we współrzędnych pliku.
-- `../R/los_stat.css`: wygląd.
+- `shared/shared_styles.css` (`.lc-los`): wygląd.
 
 ## Zasady
 
@@ -14,6 +14,7 @@ Widgety krokowe „Jak to zrobić w LOS-stat” ze zrzutami ekranu, wstawiane do
 - Wykresy powstają na karcie „Wykresy”. Opcji wykresu w analizach nie pokazujemy, bo takich wykresów nie da się potem edytować.
 - Nazwa kadru ma najwyżej 3 słowa, a ostatni kadr to odczyt wyniku.
 - Każdy kadr ma proporcje 7:4 i wypełnia całą szerokość panelu. Pokazuje klikane miejsce razem z otoczeniem okna (wąski pasek albo samo menu zostawia puste miejsce na stronie), a stan okna jest taki jak tuż przed kliknięciem (pola wyboru: tuż po zaznaczeniu).
+- LOS-stat nie odświeża okna zasłoniętego przez inne programy, więc przy robieniu zrzutów okno musi być widoczne.
 - Na zrzutach nie może być listy ostatnio używanych plików, nazw dokumentów ani innych danych prywatnych.
 - Pole `version` zapisuje wersję programu, z której pochodzą zrzuty. Po zmianie wyglądu programu trzeba je sprawdzić.
 

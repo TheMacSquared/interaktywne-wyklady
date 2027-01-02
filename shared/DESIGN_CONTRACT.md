@@ -742,7 +742,7 @@ i definicji oraz przycisk powiększania mają narożniki 6 px, ramki 8 px.
 | Podsumowanie sekcji | `lc_recap(...)` |
 | Widget | `figure_panel()` |
 | Treść zwinięta: rozwiązanie, odpowiedź, rozwinięcie opcjonalne | `lc_more(label, ...)` |
-| Poradnik obsługi LOS-stat ze zrzutami (statystyka) | `los_stat_guide(id)`; zob. `statystyka/los-stat/README.md` |
+| Poradnik obsługi LOS-stat ze zrzutami | `los_stat_guide(id)` (`shared/los_stat.R`, treść w `<kurs>/los-stat/`); zob. `statystyka/los-stat/README.md` |
 | Podsekcja z numerem | `lc_h3(title, num = "1")` |
 | Śledzona zmienna | `lc_tracker(label, stats)` |
 | Spis przykładów | `lc_index(items)` |

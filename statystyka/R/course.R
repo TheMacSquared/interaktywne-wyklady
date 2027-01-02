@@ -50,8 +50,5 @@
   # plot_scaling FALSE: wykresy R w rozmiarze z theme_upwr(), bez skalowania
   # czcionek w zoom_plot_server().
   chapter_mode = "single",
-  plot_scaling = FALSE,
-
-  # Arkusze kursu z <kurs>/R/, ładowane po shared/shared_styles.css.
-  styles = "los_stat.css"
+  plot_scaling = FALSE
 )
