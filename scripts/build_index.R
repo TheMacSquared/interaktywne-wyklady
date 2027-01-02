@@ -181,7 +181,6 @@ html[data-theme="dark"] .home{
 .h-kick{font:700 .7em var(--upwr-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--upwr-accent);margin:0 0 14px}
 .h-title{font-size:clamp(2.3em,7cqi,4.2em);line-height:1;letter-spacing:-.02em;margin:0 0 .35em;font-weight:700;text-wrap:balance}
 .h-title span{color:var(--upwr-accent)}
-.h-lead{font-size:1.15em;line-height:1.55;color:var(--upwr-ink-soft);max-width:30em;margin:0;text-wrap:pretty}
 
 /* Kursy */
 .h-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4cqi,48px);padding-bottom:clamp(48px,7cqi,88px)}
@@ -307,7 +306,6 @@ page <- function(title, root, nav, hero_kick, hero_title, cards, one = FALSE) {
     '<section class="h-in h-hero"><div>',
     '<p class="h-kick">', esc(hero_kick), "</p>",
     '<h1 class="h-title">', esc(hero_title), "</h1>",
-    '<p class="h-lead">Każdy wykład to jeden plik HTML: działa bez serwera, także z dysku.</p>',
     "</div></section>\n",
     '<main class="h-in h-courses', if (one) " one", '">', cards, "</main>\n",
     '<section class="h-in" aria-labelledby="how"><div class="h-how">',
