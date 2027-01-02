@@ -50,7 +50,7 @@ source(file.path(project_root, "los-stat", "poradniki.R"), local = TRUE)
 # Prototypy punktów stop (PUNKTY-STOP-PROPOZYCJA.md): wspólne narzędzia, potem
 # pliki grup; block.R wpina obiekty przez c7p_get().
 source(file.path(app_dir, "modules", "stop_proto_common.R"), local = TRUE)
-.proto_groups <- c("ra", "rb", "rc", "rd", "re", "rf", "rg", "rh", "ri", "rj", "rk", "rl", "rm", "rn", "ro")
+.proto_groups <- c("ra", "rb", "rc", "rd", "re", "rf", "rg", "rh", "ri", "rj", "rk", "rl", "rm", "rn", "ro", "rp")
 for (.f in .proto_groups) {
   source(file.path(app_dir, "modules", paste0("stop_proto_", .f, ".R")), local = TRUE)
 }

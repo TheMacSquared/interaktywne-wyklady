@@ -295,7 +295,7 @@ zycie_block <- list(id = "zycie", first_num = 0L, title = "Czas życia elementu"
             "Przy stałym ryzyku \\(1/\\hat\\lambda\\) wychodzi około 1500 h, czyli trafia. Przy zużyciu wychodzi około 2570 h, a przy wczesnych wadach około 1100 h, choć we wszystkich trzech halach prawdziwa średnia jest ta sama.",
             "Wzór mierzy tempo awarii w oknie badania i zakłada, że potem będzie takie samo. Przy zużyciu badanie widzi tylko spokojny początek życia (16 awarii z 40) i przedłuża go w nieskończoność, więc zawyża. Przy wczesnych wadach widzi najgorszy okres (25 awarii z 40), więc zaniża. Szacunek \\(1/\\hat\\lambda\\) jest dobry dokładnie wtedy, gdy jego założenie jest prawdziwe; jak to sprawdzić i czym go zastąpić, pokażą rozdziały o rozkładzie Weibulla i krzywej wannowej."
           )),
-          "Wzór (7.2) jest najprostszym przykładem ogólnej zasady: obserwacja cenzorowana wchodzi do analizy z informacją, którą rzeczywiście niesie. Bez założenia o ryzyku niezależnym od wieku robi się to przez funkcję wiarygodności albo estymator Kaplana–Meiera; na tym kursie nie estymujemy parametrów, ale musimy umieć rozpoznać, kiedy ktoś zrobił to źle.",
+          "Wzór (7.2) jest najprostszym przykładem ogólnej zasady: obserwacja cenzorowana wchodzi do analizy z informacją, którą rzeczywiście niesie. Bez założenia o ryzyku niezależnym od wieku robi się to przez funkcję wiarygodności albo estymator Kaplana–Meiera; na tym kursie nie liczymy takich oszacowań ręcznie, zostawiamy to programowi. Musimy za to umieć rozpoznać, kiedy ktoś zrobił to źle.",
           risk_check("c7_chk_cenzor",
             "Dlaczego średnia z samych zakończonych awarii rośnie, gdy przedłużamy badanie tych samych wentylatorów?",
             c("Bo wentylatory z czasem pracują coraz lepiej" = "better", "Bo do zbioru awarii dochodzą dłuższe czasy życia, wcześniej ucięte" = "longer", "To efekt przypadku, który zniknie przy większej próbie" = "chance"),
@@ -691,7 +691,6 @@ zycie_block <- list(id = "zycie", first_num = 0L, title = "Czas życia elementu"
             "Dla okresu pracy 1000 h pionowa linia przecina krzywe przy wartościach 0.41 (β = 0.7), 0.51 (β = 1) i 0.76 (β = 2.5), zgodnie z przykładem 7.8. Model zużyciowy przestaje być najlepszy około 1830 h, kiedy jego krzywa przecina krzywą wykładniczą, a około 1940 h spada także poniżej krzywej β = 0.7. Około 2600 h krzywa wykładnicza przecina krzywą β = 0.7 i od tej chwili model z malejącym hazardem jest najlepszy. Przy 3000 h wartości R wynoszą 0.147, 0.135 i zaledwie 0.015.",
             "Mechanizm jest ten sam co w przykładzie 7.1. Model β = 0.7 traci wiele egzemplarzy wcześnie, ale te, które przetrwały, żyją bardzo długo. Model β = 2.5 prawie nie traci egzemplarzy na początku, ale później zużycie dopada wszystkie niemal jednocześnie. Średnie się wyrównują, a niezawodności w wymaganym czasie pracy — nie."
           )),
-          los_stat_guide("czas-zycia-dane"),
           risk_check("c7_chk_misja",
             "Wentylator ma pracować bez przeglądu przez 3000 h. Który z trzech modeli o MTTF = 1500 h daje najwyższą niezawodność w wymaganym czasie pracy?",
             c("β = 2.5, bo nie ma wczesnych awarii" = "wear", "β = 0.7" = "early", "Wszystkie jednakowo, bo mają ten sam MTTF" = "equal"),
@@ -701,6 +700,37 @@ zycie_block <- list(id = "zycie", first_num = 0L, title = "Czas życia elementu"
           )
         ),
         decision = "Wybieraj urządzenie pod konkretny wymagany czas pracy: porównuj R(t) w horyzoncie eksploatacji, nie sam MTTF z katalogu."
+      ),
+      list(
+        id = "aic", title = "Wybór modelu na podstawie danych: AIC",
+        body = list(
+          c(
+            "Wykładniczy, gamma czy Weibulla: skąd wiadomo, który model wybrać? Zaczynamy od mechanizmu awarii, a gdy mamy dane, możemy też zapytać, który model lepiej do nich pasuje. Programy statystyczne podają w tym celu liczbę AIC (kryterium informacyjne Akaikego). Nie musimy umieć jej policzyć, wystarczy umieć ją odczytać.",
+            "AIC łączy dwie rzeczy: jak dobrze model pasuje do danych i ile ma parametrów. Za każdy dodatkowy parametr dolicza karę, bo bardziej złożony model łatwiej dopasować, nawet gdy niczego nowego nie mówi. Model wykładniczy ma jeden parametr, gamma i Weibulla po dwa."
+          ),
+          lc_note("Jak czytać AIC", lc_list(
+            "Mniejsze AIC oznacza lepszy model. Sama wartość nic nie mówi, liczą się tylko różnice między modelami.",
+            "Porównujemy wyłącznie modele dopasowane do tych samych danych.",
+            "Różnica poniżej 2 jest bez znaczenia, od 2 do 10 umiarkowana, powyżej 10 wyraźna. To umowna skala, nie ścisła granica.",
+            "Gdy różnica jest bez znaczenia, wybieramy model prostszy albo ten, który pasuje do mechanizmu awarii."
+          )),
+          "Wróćmy do trzech hal z rozdziału o obserwacjach cenzorowanych. W każdej było 40 wentylatorów i badanie przerwane po 1200 h. Wtedy wiedzieliśmy z góry, jak zmienia się ryzyko. Teraz udajemy, że tego nie wiemy, i dajemy programowi same dane.",
+          c7p_aic_table,
+          "W pierwszej hali najmniejsze AIC ma model wykładniczy: drugi parametr nie poprawił dopasowania, więc została sama kara. W drugiej model wykładniczy jest gorszy o ponad 5, a gamma i Weibulla wypadają tak samo. W trzeciej różnica jest mniejsza, około 2.7, więc dane tylko skłaniają do hazardu malejącego.",
+          # Rycina: dane i dwa dopasowane modele w hali ze zużyciem
+          c7p_get("c7p_aic_ui"),
+          "Za końcem badania krzywe się rozchodzą: model wykładniczy daje MTTF około 2570 h, model Weibulla około 1470 h, a prawdziwa średnia to 1500 h. Model gamma ma takie samo AIC jak Weibulla, ale MTTF około 1620 h. AIC ocenia tylko to, co widziało badanie, dlatego nie rozstrzygnie, który z nich lepiej opisuje późniejsze życie.",
+          "W LOS-stat wszystkie trzy modele dopasowuje jedna analiza. Poradnik prowadzi przez nią na danych z przykładu 7.2.",
+          los_stat_guide("czas-zycia-dane"),
+          risk_check("c7_chk_aic",
+            "Dla tych samych danych program podał AIC: wykładniczy 212.4, gamma 198.1, Weibulla 197.6. Co z tego wynika?",
+            c("Czas życia na pewno ma rozkład Weibulla" = "sure", "Model wykładniczy odpada, a wybór między gamma i Weibulla trzeba oprzeć na czymś innym" = "drop", "Najlepszy jest wykładniczy, bo ma największe AIC" = "largest"),
+            correct = "drop",
+            explanation = "Model wykładniczy ma AIC większe o prawie 15, to wyraźna różnica. Gamma i Weibulla różnią się o 0.5, czyli tyle co nic, więc decyduje mechanizm awarii albo wygoda.",
+            hints = c(sure = "AIC porównuje tylko modele, które mu podaliśmy. Czy różnica 0.5 o czymś rozstrzyga?", largest = "Im mniejsze AIC, tym lepszy model.")
+          )
+        ),
+        pitfall = "Najmniejsze AIC wskazuje najlepszy z porównywanych modeli, a nie model prawdziwy. Gdy wszystkie pasują źle, któryś i tak będzie miał najmniejsze."
       )
     )
   ),
@@ -846,7 +876,7 @@ zycie_block <- list(id = "zycie", first_num = 0L, title = "Czas życia elementu"
   ),
   list(
     id = "sciaga", title = "Podsumowanie i ściąga",
-    lead = "Najpierw mechanizm, potem termin. Czas → cenzorowanie → R(t) i h(t) → mechanizm → plan; interpretuj funkcje czasu życia; jedyną estymacją w wykładzie jest λ̂ z danych cenzorowanych (7.2).",
+    lead = "Najpierw mechanizm, potem termin. Czas → cenzorowanie → R(t) i h(t) → mechanizm → plan; interpretuj funkcje czasu życia; jedyne oszacowanie, które liczymy ręcznie, to λ̂ z danych cenzorowanych (7.2).",
     intro = c(
       "Sprawdź, czy umiesz odpowiedzieć na pięć pytań poniżej dla dowolnego elementu ze swojego otoczenia — od baterii w laptopie po pasek rozrządu. To one, a nie wzory, są szkieletem analizy czasu życia."
     ),
@@ -859,7 +889,7 @@ zycie_block <- list(id = "zycie", first_num = 0L, title = "Czas życia elementu"
           lc_h3("Stały hazard i czas oczekiwania"),
           "Stały hazard wyznacza rozkład wykładniczy (7.8) — ciągłą wersję geometrycznego z wykładu 05 — i jego brak pamięci (7.9), odpowiednik wzoru (5.4). Suma α wykładniczych etapów daje rozkład gamma i Erlanga (7.10), a tożsamość (7.11) łączy czas do zdarzenia numer α z liczbą zdarzeń Poissona, tak jak wzór (5.7) łączył ujemny dwumianowy z dwumianowym.",
           lc_h3("Starzenie i decyzja o wymianie"),
-          "Model Weibulla dodaje parametr kształtu. W tym modelu (7.12) kierunek zmiany hazardu (7.13) wyznacza β, a MTTF (7.14) zależy od obu parametrów — dlatego modele o tej samej średniej różnią się niezawodnością w wymaganym czasie pracy. Pełna krzywa wannowa wymaga sumy hazardów kilku mechanizmów (7.15). Plan przeglądu wynika z wymaganej niezawodności (7.16), a o sensie wymiany decyduje niezawodność warunkowa (7.17): przy zużyciu wymiana pomaga, przy stałym hazardzie nic nie zmienia."
+          "Model Weibulla dodaje parametr kształtu. W tym modelu (7.12) kierunek zmiany hazardu (7.13) wyznacza β, a MTTF (7.14) zależy od obu parametrów — dlatego modele o tej samej średniej różnią się niezawodnością w wymaganym czasie pracy. Gdy mamy dane, modele porównujemy przez AIC: mniejsze jest lepsze, a różnice poniżej 2 nie mają znaczenia. Pełna krzywa wannowa wymaga sumy hazardów kilku mechanizmów (7.15). Plan przeglądu wynika z wymaganej niezawodności (7.16), a o sensie wymiany decyduje niezawodność warunkowa (7.17): przy zużyciu wymiana pomaga, przy stałym hazardzie nic nie zmienia."
         )
       ),
       list(
