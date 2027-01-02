@@ -4190,7 +4190,7 @@ html[data-st] .lc-focus-btn {display:none}
 #MathJax_ZoomEventTrap {position: absolute; left: 0; top: 0; z-index: 302; display: inline-block; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
 
 .MathJax_Preview {color: #888; display: contents}
-#MathJax_Message {position: fixed; left: 1px; bottom: 2px; background-color: #E6E6E6; border: 1px solid #959595; margin: 0px; padding: 2px 8px; z-index: 102; color: black; font-size: 80%; width: auto; white-space: nowrap}
+#MathJax_Message {position: fixed; left: 1em; bottom: 1.5em; background-color: #E6E6E6; border: 1px solid #959595; margin: 0px; padding: 2px 8px; z-index: 102; color: black; font-size: 80%; width: auto; white-space: nowrap}
 #MathJax_MSIE_Frame {position: absolute; top: 0; left: 0; width: 0px; z-index: 101; border: 0px; margin: 0px; padding: 0px}
 .MathJax_Error {color: #CC0000; font-style: italic}
 
@@ -11159,12 +11159,13 @@ else startArt();
     var tabs = root.querySelectorAll('.lc-step-tab'), n = tabs.length;
     k = Math.max(1, Math.min(n, k | 0 || 1));
     root.setAttribute('data-lc-step', k);
+    root.querySelectorAll('.is-ticked').forEach(function(b) { b.classList.remove('is-ticked'); });
     tabs.forEach(function(b, i) {
       if (i + 1 === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       b.classList.toggle('is-done', i + 1 < k);
     });
     var kick = root.querySelector('.lc-stepper-kicker'), cur = tabs[k - 1];
-    if (kick && cur) kick.textContent = 'Krok ' + k + ' z ' + n + ' · ' + (cur.querySelector('span') || cur).textContent;
+    if (kick && cur) kick.textContent = cur.getAttribute('data-lc-kicker') || 'Krok ' + k + ' z ' + n + ' · ' + (cur.querySelector('span') || cur).textContent;
     var nav = function(a) { return root.querySelector('[data-lc-nav="' + a + '"]'); };
     if (nav('prev')) nav('prev').disabled = k === 1;
     if (nav('next')) nav('next').disabled = k === n;
@@ -11183,7 +11184,20 @@ else startArt();
     if (!root) return;
     var cur = Number(root.getAttribute('data-lc-step')) || 1;
     var go = e.target.closest('[data-lc-go]'), nav = e.target.closest('[data-lc-nav]');
-    if (go) stepperSync(root, Number(go.getAttribute('data-lc-go')));
+    // Kilka kliknięć na jednym kadrze: dalej dopiero po odhaczeniu wszystkich.
+    if (go && go.hasAttribute('data-lc-tick')) {
+      var frame = go.parentNode, nr = go.getAttribute('data-lc-tick');
+      frame.querySelectorAll('[data-lc-tick="' + nr + '"]').forEach(function(b) { b.classList.add('is-ticked'); });
+      if (frame.querySelector('[data-lc-tick]:not(.is-ticked)')) return;
+    }
+    if (go) {
+      stepperSync(root, Number(go.getAttribute('data-lc-go')));
+      // Przycisk na obrazie znika razem z kadrem: fokus przechodzi na nawigację.
+      if (getComputedStyle(go).visibility === 'hidden') {
+        var to = root.querySelector('[data-lc-nav="next"]:not(:disabled)') || root.querySelector('[data-lc-nav="prev"]');
+        if (to) to.focus({ preventScroll: true });
+      }
+    }
     else if (nav) {
       var a = nav.getAttribute('data-lc-nav');
       stepperSync(root, a === 'next' ? cur + 1 : a === 'prev' ? cur - 1 : 1);
