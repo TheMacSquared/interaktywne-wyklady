@@ -160,7 +160,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     nazw testów: metody dobierzemy w kolejnych krokach, gdy poznamy dane."),
 
   figure_panel(
-    label = "Karta projektu",
+    label = "Karta projektu", art = "project-card",
     title = "Mniejsze klasy w Kalifornii",
     case_karta(c(
       temat        = "Czy okręgi szkolne, w których na jednego nauczyciela przypada mniej uczniów, mają lepsze wyniki egzaminacyjne, i czy ta różnica wynika z liczby uczniów, czy z innych cech takich okręgów.",
@@ -179,7 +179,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
   # Mapa sześciu kroków zamiast listy numerowanej
   # (dawna lista tags$ol z odwołaniami do wykładów — w historii gita).
   figure_panel(
-    label = "Ryc. 1.1",
+    label = "Rycina",
     title = "Przebieg analizy",
     case_pipeline(case_steps_ch1)
   ),
@@ -201,7 +201,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     podstawowe ", gloss("statystyka opisowa", "statystyki opisowe"), " wybranej zmiennej."),
 
   figure_panel(
-    label = "Ryc. 1.2",
+    label = "Rycina",
     title = "Przegląd zmiennych",
     ch1_eda_fig()
   ),
@@ -225,7 +225,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     Żeby to ocenić, potrzebujemy korelacji wszystkich par zmiennych."),
 
   figure_panel(
-    label = "Ryc. 1.3",
+    label = "Rycina",
     title = "Macierz korelacji",
     ch1_corr_fig()
   ),
@@ -274,7 +274,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     prostej."),
 
   figure_panel(
-    label = "Ryc. 1.4",
+    label = "Rycina",
     title = "Wynik a liczba uczniów na nauczyciela",
     ch1_str_fig(),
     ch1_str_test_ui()
@@ -284,7 +284,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     do -0.13, p < 0.001), więc ", gloss("hipoteza zerowa", "hipotezę zerową"), " odrzucamy. Prosta regresji
     ma nachylenie -2.28: okręg, w którym na nauczyciela przypada o jednego
     ucznia więcej, ma średnio wynik niższy o 2.28 pkt. To ta sama
-    zależność, którą w zadaniu 5 z wykładu 05 i w rozdziale 03 wykładu 07
+    zależność, którą w ćwiczeniu o przeładowanych klasach z wykładu 05 i w rozdziale 03 wykładu 07
     widzieliśmy dla samego czytania (\\(r = -0.25\\), nachylenie -2.62).
     Dla matematyki nachylenie jest łagodniejsze (-1.94), więc dla średniej
     z obu testów wychodzi wartość pośrednia."),
@@ -342,7 +342,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     potrzebne związki: odsetka dotacji z wynikiem i odsetka dotacji ze STR."),
 
   figure_panel(
-    label = "Ryc. 1.5",
+    label = "Rycina",
     title = "Dotacje do obiadów, wyniki i liczba uczniów na nauczyciela",
     lc_readouts(ch1_conf_stats_ui()),
     lc_plots(
@@ -356,7 +356,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     Drugi jest słaby (\\(r = 0.14\\)): okręgi biedniejsze mają tylko trochę
     więcej uczniów na nauczyciela. Ubóstwo spełnia więc oba warunki
     zmiennej zakłócającej, ale drugi w niewielkim stopniu. Podobnie
-    wyszło w zadaniu 9 z rozdziału 07 wykładu 05: po podziale obu zmiennych
+    wyszło w ćwiczeniu o klasach i ubóstwie z rozdziału 07 wykładu 05: po podziale obu zmiennych
     na dwie kategorie test χ² nie wykazał istotnego związku STR
     z ubóstwem.
     Ubóstwo może zatem tłumaczyć część korelacji STR z wynikami, ale
@@ -364,7 +364,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
 
   # Schemat zmiennej zakłócającej z siłą obu związków
   figure_panel(
-    label = "Ryc. 1.6",
+    label = "Rycina",
     title = "Ubóstwo jako wspólne tło",
     width_mode = "text",
     case_confounder(
@@ -383,7 +383,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     grup się różnią."),
 
   figure_panel(
-    label = "Ryc. 1.7",
+    label = "Rycina",
     title = "Wyniki w grupach ubóstwa",
     ch1_anova_fig(),
     ch1_anova_result_ui()
@@ -446,7 +446,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     pokazuje współczynnik STR w kolejnych modelach."),
 
   figure_panel(
-    label = "Ryc. 1.8",
+    label = "Rycina",
     title = "Seria modeli i współczynnik przy STR",
     lc_linked_views(ch1_model_comparison_ui(), ch1_beta_str_fig(),
       seq_len(nrow(ch1_models_data())))
@@ -527,8 +527,8 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     modelu."),
 
   figure_panel(
-    label = "Ryc. 1.9",
-    title = "Model wieloraki — wybór predyktorów",
+    label = "Piaskownica",
+    title = "Model wieloraki — wybór predyktorów", ref = "wlasny-model",
     # Model każdego podzbioru predyktorów jest policzony w R; pola wyboru przełączają wariant.
     ch1_reg_fig()
   ),
@@ -592,7 +592,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Zmienna zakłócająca
     standardowego wyniku i ułamek różnicy między okręgami o niskim
     i wysokim ubóstwie (36.1 pkt). Ponadto sama wartość współczynnika
     zależy od wyboru zmiennych kontrolnych. W modelach, które można zbudować
-    w panelu Ryc. 1.9 i które uwzględniają dochód albo odsetek dotacji,
+    w piaskownicy {@wlasny-model} i które uwzględniają dochód albo odsetek dotacji,
     a pomijają wydatki, współczynnik przy STR leży między -0.07 a -1.12."),
 
   lc_p("Decydentowi można więc uczciwie powiedzieć tyle: pierwszy wykres

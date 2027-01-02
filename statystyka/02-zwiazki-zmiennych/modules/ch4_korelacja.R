@@ -35,7 +35,7 @@ ch4_ui <- list(
     lc_h2("ch4-staz", "Staż i pensja"),
 
     figure_panel(
-      label = "Ryc. 4.1",
+      label = "Scena",
       width_mode = "text",
       frames_widget("ch4_tenure", "Czy pensja rośnie ze stażem?",
         steps = c("Jedna osoba", "Punkt", "Cała firma", "Krzyż średnich"),
@@ -90,7 +90,7 @@ ch4_ui <- list(
       po 90 punktów o korelacji -0.6, 0 i +0.6."),
 
     figure_panel(
-      label = "Ryc. 4.2",
+      label = "Rycina", art = "direction",
       title = "Kierunek korelacji",
       tags$img(src = "assets/correlation-direction.png",
                alt = "Trzy wykresy punktowe pokazujące korelację dodatnią, brak korelacji liniowej i korelację ujemną.",
@@ -108,7 +108,7 @@ ch4_ui <- list(
       trend jest stały, a zmienia się tylko rozrzut punktów."),
 
     figure_panel(
-      label = "Ryc. 4.3",
+      label = "Piaskownica",
       title = "Siła korelacji",
       tags$div(class = "lc-scat lc-strength", `data-config` = scatter_config(corr_strength),
         lc_toolbar(
@@ -144,7 +144,7 @@ ch4_ui <- list(
       więc punkty przy każdym nachyleniu równie ciasno trzymają się prostej."),
 
     figure_panel(
-      label = "Ryc. 4.4",
+      label = "Piaskownica",
       title = "r nie zależy od nachylenia",
       tags$div(class = "lc-scat lc-slope", `data-config` = scatter_config(corr_slope),
         lc_toolbar(

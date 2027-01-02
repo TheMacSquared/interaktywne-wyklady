@@ -93,7 +93,7 @@ ui <- lecture_page(
     includeScript(file.path(shared_root, "lc_stat_figures.js")),
     includeScript(file.path(app_dir, "modules", "figures.js")),
     lc_sf_styles(),
-    # Style schematu zmiennych wskaźnikowych (Ryc. 3B.2/b)
+    # Style schematu zmiennych wskaźnikowych („Zmienne wskaźnikowe i prosta każdego gatunku”/b)
     tags$style(HTML("
       .dum-grid {
         display: grid; grid-template-columns: auto repeat(2, 5.5em) repeat(2, auto);

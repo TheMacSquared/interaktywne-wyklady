@@ -124,7 +124,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Zmienność zmiennej i
 
   # Struktura zbioru (jednostka obserwacji, n, typy kolumn)
   figure_panel(
-    label = "Ryc. 6.1",
+    label = "Dane", art = "case",
     title = "Struktura zbioru hotelu",
     width_mode = "text",
     dd_schema("recenzja gościa", 80, c(
@@ -142,7 +142,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Zmienność zmiennej i
     powtarzają się te same wartości."),
 
   figure_panel(
-    label = "Tab. 6.1",
+    label = "Dane",
     title = "Hotel: 80 recenzji",
     tab5_table_html()
   ),
@@ -160,7 +160,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Zmienność zmiennej i
     sprawdźmy, czy jej wartości w ogóle się różnią."),
 
   figure_panel(
-    label = "Ryc. 6.2",
+    label = "Rycina",
     title = "Rozkład oceny ogólnej",
     lc_sf_ggplot(suppressMessages(tab5_plot_zadowolenie_gg()), aria = "Rozkład ocen ogólnych hotelu.", ratio = "2.2/1", max_height = "300px")
   ),
@@ -178,7 +178,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Zmienność zmiennej i
     patrzymy, czy każda grupa ma dość obserwacji do porównania."),
 
   figure_panel(
-    label = "Ryc. 6.3",
+    label = "Rycina",
     title = "Liczebność typów pokoju",
     lc_sf_ggplot(suppressMessages(tab5_plot_departament_gg()), aria = "Liczba gości według typu pokoju.", ratio = "2.2/1", max_height = "300px")
   ),
@@ -199,7 +199,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Zmienność zmiennej i
     tygodni."),
 
   figure_panel(
-    label = "Ryc. 6.4",
+    label = "Rycina",
     title = "Rozkład długości pobytu",
     lc_sf_ggplot(suppressMessages(list(normal = tab5_plot_staz_gg("normal"), wide = tab5_plot_staz_gg("wide"))),
       aria = "Rozkład długości pobytu z medianą.",
@@ -220,7 +220,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Zmienność zmiennej i
     rozrzut."),
 
   figure_panel(
-    label = "Ryc. 6.5",
+    label = "Rycina",
     title = "Rozkład ceny za noc",
     lc_sf_ggplot(suppressMessages(tab5_plot_wynagrodzenie_gg()), aria = "Histogram ceny za noc z medianą.", ratio = "2.2/1", max_height = "300px")
   ),
@@ -237,7 +237,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Zmienność zmiennej i
     grup."),
 
   figure_panel(
-    label = "Ryc. 6.6",
+    label = "Rycina",
     title = "Liczebność gości według kraju",
     lc_sf_ggplot(suppressMessages(tab5_plot_plec_gg()), aria = "Liczba gości według kraju.", ratio = "2.2/1", max_height = "300px")
   ),
@@ -255,7 +255,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Zmienność zmiennej i
     rozrzutu zwróć uwagę, jaką część osi poziomej zajmują dane."),
 
   figure_panel(
-    label = "Ryc. 6.7",
+    label = "Rycina",
     title = "Cena za noc a długość pobytu",
     lc_sf_ggplot(suppressMessages(tab5_scatter_gg()), aria = "Cena za noc a długość pobytu z prostą regresji.", ratio = "2.2/1", max_height = "300px")
   ),
@@ -276,7 +276,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Zmienność zmiennej i
     dwóch tygodni."),
 
   figure_panel(
-    label = "Ryc. 6.8",
+    label = "Piaskownica",
     title = "Ta sama zależność przy większym rozrzucie pobytów",
     # Każde ustawienie suwaka opisuje R (te same losowania co dawniej: set.seed(42) w każdej wersji).
     lc_sf_ggplot(suppressMessages(lapply(stats::setNames(seq(1, 5, 0.5), as.character(seq(1, 5, 0.5))), tab5_scatter_sim_gg)),

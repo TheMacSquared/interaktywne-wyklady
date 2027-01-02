@@ -101,7 +101,7 @@ ch3b_ui <- list(
       i model, który uwzględnia gatunek."),
 
     figure_panel(
-      label = "Ryc. 3B.1",
+      label = "Rycina",
       full_width = TRUE,
       # Kroki opisuje R przy budowaniu (modules/figures.R, rycina s07_steps).
       ch3b_simpson_fig()
@@ -150,7 +150,7 @@ ch3b_ui <- list(
 
     # Tabela 0/1 → prosta każdego gatunku
     figure_panel(
-      label = "Ryc. 3B.2", title = "Zmienne wskaźnikowe i prosta każdego gatunku",
+      label = "Rycina", title = "Zmienne wskaźnikowe i prosta każdego gatunku",
       width_mode = "compact",
       ch3b_dummy_diagram(interaction = FALSE)
     ),
@@ -199,7 +199,7 @@ ch3b_ui <- list(
 
     # Ta sama tabela z kolumną nachylenia z interakcją
     figure_panel(
-      label = "Ryc. 3B.3", title = "Interakcja: każdy gatunek ma własne nachylenie",
+      label = "Rycina", title = "Interakcja: każdy gatunek ma własne nachylenie",
       width_mode = "compact",
       ch3b_dummy_diagram(interaction = TRUE)
     ),
@@ -212,7 +212,7 @@ ch3b_ui <- list(
       na tych samych danych."),
 
     figure_panel(
-      label = "Ryc. 3B.4",
+      label = "Rycina",
       title = "Model addytywny kontra model z interakcją",
       full_width = TRUE,
       ch3b_interaction_fig()

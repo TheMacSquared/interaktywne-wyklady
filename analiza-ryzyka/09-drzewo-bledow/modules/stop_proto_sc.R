@@ -105,11 +105,11 @@ f9p1_wall_css <- tags$style(HTML("
   .f9p1-wall.is-hole { fill: none; stroke: var(--upwr-accent); stroke-width: 1.6; stroke-dasharray: 5 4; }
 "))
 f9p_1_ui <- tagList(f9p1_css, f9p1_wall_css,
-  f9p_frames_ui("P1", "scena", "Warunki konieczne pożaru", f9p1_frames, f9p1_svg))
+  f9p_frames_ui("P1", "Scena", "Warunki konieczne pożaru", f9p1_frames, f9p1_svg))
 
 # Panel otwierający rozdział 1: sama kartka „Hala spłonęła” jako obraz statyczny,
 # żeby wprowadzenie miało co pokazać. Ten sam kadr otwiera potem scenę.
-f9p_1_open_ui <- figure_panel(label = "Sytuacja", title = "Protokół po pożarze, strona 1", width_mode = "wide",
+f9p_1_open_ui <- figure_panel(label = "Scena", title = "Protokół po pożarze, strona 1", width_mode = "wide",
   f9p_css, f9p1_css,
   f9p_svg(800, 90, "Protokół po pożarze: hala spłonęła.",
     f9p1_card(250, 14, 300, "Hala spłonęła", "protokół nr 1, godz. 03:40", "f9p1-top")),
@@ -198,7 +198,7 @@ f9p2_css <- tags$style(HTML("
   .f9p2-slot.is-horyzont { --f9p2-c: var(--upwr-cat-szalwia); }
 "))
 f9p_2_ui <- tagList(f9p2_css,
-  f9p_frames_ui("P2", "pojęcie", "Cztery składniki zdarzenia szczytowego", f9p2_frames,
+  f9p_frames_ui("P2", "Rycina", "Cztery składniki zdarzenia szczytowego", f9p2_frames,
     function(i) if (i == 1) f9p2_top_svg() else f9p2_stage(i - 2)))
 
 # ============================================================================
@@ -206,7 +206,7 @@ f9p_2_ui <- tagList(f9p2_css,
 # ============================================================================
 
 f9p4_ui <- function(num, title, worlds, hint) {
-  f9p_scene_ui(num, "scena", title, "lancuch", list(worlds = worlds),
+  f9p_scene_ui(num, "Scena", title, "lancuch", list(worlds = worlds),
     f9p_out("stage"), lc_caption(hint))
 }
 f9p_4b_ui <- f9p4_ui("P4B", "Bramka OR i bramka AND w dwóch instalacjach", hint = "Kliknij element, żeby go zepsuć albo naprawić. Cztery etykiety pod schematem to cztery układy usterek: bez usterek, zepsuty pierwszy element, zepsuty drugi, oba naraz; czerwone kończą się pożarem.", worlds = list(
@@ -222,7 +222,7 @@ f9p_4b_ui <- f9p4_ui("P4B", "Bramka OR i bramka AND w dwóch instalacjach", hint
 # P6A — DRZEWO BANANPOLU I TABELA STANÓW
 # ============================================================================
 
-f9p_6a_ui <- f9p_scene_ui("P6A", "piaskownica", "Tabela stanów drzewa", "stany",
+f9p_6a_ui <- f9p_scene_ui("P6A", "Piaskownica", "Tabela stanów drzewa", "stany",
   list(tree = f9p_tree_bananpol),
   f9p_out("stage"), f9p_out("body"),
   tags$div(class = "f9p-nav", f9p_button("clear", "Zgaś wszystko"), f9p_button("reset", "Wyczyść tabelę")),
@@ -255,7 +255,7 @@ f9p25_terms <- list(
     def = "Linia łącząca zdarzenie z bramką piętro wyżej. Droga od liścia do szczytu przechodzi przez kolejne gałęzie i bramki.",
     ex = "linia od „Instalacja nie gasi” do bramki OR"))
 
-f9p_25_ui <- f9p_scene_ui("P25", "piaskownica", "Budowa drzewa błędów: elementy i ich nazwy", "budowa",
+f9p_25_ui <- f9p_scene_ui("P25", "Piaskownica", "Budowa drzewa błędów: elementy i ich nazwy", "budowa",
   list(tree = f9p_tree_bananpol, p = as.list(f9p_p_bananpol), values = list(M = "0.126", TOP = "0.00063"),
     terms = f9p25_terms, badgeLeaf = "S", badgeEdge = "I"),
   tags$div(class = "f9p-nav", f9p_seg("mode", "Widok", c("Wszystkie nazwy" = "nazwy", "Klikaj i odkrywaj" = "klik"))),
@@ -284,7 +284,7 @@ f9p_25_ui <- f9p_scene_ui("P25", "piaskownica", "Budowa drzewa błędów: elemen
 # P9 — PARAMETRY MAŁEGO DRZEWA
 # ============================================================================
 
-f9p_9_ui <- f9p_scene_ui("P9", "piaskownica", "Wpływ parametrów liści na P(TOP)", "parametry",
+f9p_9_ui <- f9p_scene_ui("P9", "Piaskownica", "Wpływ parametrów liści na P(TOP)", "parametry",
   list(tree = f9p_tree_bananpol, base = list(i = f9p_pi, d = f9p_d, s = f9p_s)),
   lc_toolbar(
     f9p_slider("f9p9_i", "P(zapłonu)", 0, .03, f9p_pi, .001),
@@ -343,7 +343,7 @@ f9p14c_tree_abc <- f9p_gate("TOP", c("Nieopanowany pożar", "magazynu w roku"), 
   f9p_gate("M", c("Gaszenie", "zawiodło"), "or", f9p_leaf("C", c("Brak", "zasilania")), f9p14c_g, short = "C ∪ (S₁ ∩ S₂)"))
 f9p14c_pab <- c(I = "0.005", C = "0.01", A0 = "0.05", B0 = "0.08")
 
-f9p_14_ui <- tagList(f9p14c_calc_css, f9p_tree_ui("P14", "scena", "Wspólna przyczyna w drzewie",
+f9p_14_ui <- tagList(f9p14c_calc_css, f9p_tree_ui("P14", "Scena", "Wspólna przyczyna w drzewie",
   trees = list(main = f9p_tree_bananpol, split = f9p14c_tree_split, c = f9p14c_tree_c, ab = f9p14c_tree_ab, abc = f9p14c_tree_abc), list(
     f9p_frame("Znane drzewo", "Punkt wyjścia: pożar wymyka się spod kontroli, gdy dojdzie do zapłonu i zawiedzie czujka albo instalacja.",
       f9p_view(p = f9p_p_bananpol, mark = "TOP", values = c(TOP = "0.00063")), read = "P(TOP) = 0.005 · 0.126 = 0.00063"),

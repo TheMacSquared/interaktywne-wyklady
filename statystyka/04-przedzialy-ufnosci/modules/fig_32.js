@@ -1,10 +1,10 @@
-// Ryc. 3.2 i 3.3 wykładu 04: budowa przedziału ufności dla średniej i dla różnicy średnich
+// „Konstruowanie przedziału”, „Konstruowanie CI dla różnicy” wykładu 04: budowa przedziału ufności dla średniej i dla różnicy średnich
 // (wersja z 2026-11-20; wcześniej ci_construction.js kładł średnią, ± SE i przedział jeden
 // pod drugim). Wspólny wygląd: pomiary jako stos kropek na osi, średnia jako gruba kreska,
 // ± SE jako czarna klamra (tylko w swoim kroku), 95% przedział jako burgundowa klamra
 // z granicami po bokach. Nigdy nie ma dwóch odcinków naraz.
-//   .p32[data-x]                    Ryc. 3.2: 25 pomiarów wzrostu z N(170, 10)
-//   .p32[data-kind="diff"][data-x][data-y]  Ryc. 3.3: 25 mężczyzn N(178, 7) i 25 kobiet N(165, 6);
+//   .p32[data-x]                    „Konstruowanie przedziału”: 25 pomiarów wzrostu z N(170, 10)
+//   .p32[data-kind="diff"][data-x][data-y]  „Konstruowanie CI dla różnicy”: 25 mężczyzn N(178, 7) i 25 kobiet N(165, 6);
 //       u góry obie próby na osi wzrostu, niżej oś różnicy z zerem (wersja Welcha).
 // Kroki prowadzi lc_step_widget(); przycisk [data-p32="new"] losuje nowe próby (lcDist).
 (function () {
@@ -68,7 +68,7 @@
     el("text", { x: x2 + 8, y: y + 6, class: "p32-val is-ci is-start" }, g, hi);
   }
 
-  // ---- Ryc. 3.2: jedna średnia ---------------------------------------------------
+  // ---- „Konstruowanie przedziału”: jedna średnia ---------------------------------------------------
   function drawMean(g, s, step) {
     var X = scale(145, 195), xm = X(s.m);
     dots(g, s.x, X, 190, 6);
@@ -91,7 +91,7 @@
       "]</b> cm. " + (s.lo <= MU && MU <= s.hi ? "Ten przedział zawiera μ = 170 cm." : "Ten przedział nie zawiera μ = 170 cm.");
   }
 
-  // ---- Ryc. 3.3: różnica średnich ------------------------------------------------
+  // ---- „Konstruowanie CI dla różnicy”: różnica średnich ------------------------------------------------
   function drawDiff(g, s, step) {
     var X = scale(148, 198), XD = scale(-2, 22), x1 = X(s.m1), x2 = X(s.m2), xd = XD(s.d);
     el("text", { x: 50, y: 84, class: "p32-grp is-1" }, g, "Mężczyźni");

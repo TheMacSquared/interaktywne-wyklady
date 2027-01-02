@@ -1,8 +1,8 @@
 // Ryciny wykładu 04 liczone w przeglądarce (silnik lcSF): sf_steps
-//   s04-tnorm  — Ryc. 3.1: rozkład t (df = 4) a N(0, 1), wartości krytyczne
+//   s04-tnorm  — „Rozkład t ma cięższe ogony”: rozkład t (df = 4) a N(0, 1), wartości krytyczne
 //   s04-comp   — Przykłady A–C (rozdz. 3): CI grup i CI różnicy (dane z config)
-// Ryc. 3.2–3.3 (budowa CI dla średniej i różnicy średnich) rysuje fig_32.js,
-// Ryc. 4.1 i 4.3 (proporcja i różnica proporcji) rysuje fig_41.js.
+// „Konstruowanie przedziału”–„Konstruowanie CI dla różnicy” (budowa CI dla średniej i różnicy średnich) rysuje fig_32.js,
+// „Konstruowanie przedziału”, „Konstruowanie CI dla różnicy” (proporcja i różnica proporcji) rysuje fig_41.js.
 // Grubości jak w moście ggplot→ECharts: linewidth × 2 px; punkt size s → średnica ≈ 2.1·s.
 (function () {
   "use strict";
@@ -12,7 +12,7 @@
   var Z = D.qnorm(0.975);
 
   function cat(name, fallback) { return C.token("--upwr-cat-" + name, fallback); }
-  // ---- Ryc. 3.1 ---------------------------------------------------------------
+  // ---- „Rozkład t ma cięższe ogony” ---------------------------------------------------------------
   function tnorm(v, P) {
     var df = 4, t = D.qt(0.975, df), z = Z, indygo = cat("indygo", "#3a5a8a");
     var xs = D.seq(-5, 5, 600);
@@ -45,7 +45,7 @@
   // config: g1_name, g2_name, unit, m1, m2, ci1, ci2, md, ci_d (policzone w R).
   // Szeroki margines: granice przedziałów stoją po bokach klamer, więc potrzebują miejsca.
   function pad(lo, hi) { var e = (hi - lo) * 0.2; return [lo - e, hi + e]; }
-  // Wygląd jak Ryc. 3.2–3.3 (ci_look.js): średnia jako czarna kreska, przedział jako
+  // Wygląd jak „Konstruowanie przedziału”–„Konstruowanie CI dla różnicy” (ci_look.js): średnia jako czarna kreska, przedział jako
   // burgundowa klamra z granicami po bokach, zero jako przerywana linia „brak różnicy”.
   var K = window.lc04Look;
   var comp = {
@@ -79,7 +79,7 @@
     }
   };
 
-  // ---- Ryc. 4.1: proporcja krok po kroku --------------------------------------
+  // ---- „Konstruowanie przedziału”: proporcja krok po kroku --------------------------------------
   // Słupki TAK / NIE: TAK w roli „data” (niebo), NIE w roli „group” (bursztyn), czarna krawędź.
   SF.register({ "s04-tnorm": tnorm, "s04-comp": comp });
 })();

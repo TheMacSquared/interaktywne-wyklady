@@ -13,7 +13,7 @@
 #   pg_fig_sources  Ile pracy dzieli źródło od analizy  zestawienie (P5)
 #   pg_fig_criteria  Cztery pytania o zbiór              karty (P6)
 #   pg_fig_ladder  Drabina ogólności                   schemat (P7)
-#   pg_fig_hypotheses Ryc. 4.1 Od pytania do hipotez i planu       schemat (P9)
+#   pg_fig_hypotheses „Od pytania ogólnego do hipotez i wstępnego planu” Od pytania do hipotez i planu       schemat (P9)
 
 # --- Wspólne klocki ------------------------------------------------------------
 # Kolor panelu: nazwa z palety kategorii (szalwia, indygo…), „accent” albo kolor CSS.
@@ -72,7 +72,7 @@ pg_scatter_svg <- function(pts, xlim, ylim, xticks, yticks, xlab, ylab, aria,
   list(x1 = xr[1], y1 = b[1] + b[2] * xr[1], x2 = xr[2], y2 = b[1] + b[2] * xr[2], cls = cls)
 }
 
-# --- P1, Ryc. 1.1: obrona projektu (kadr otwierający) ---------------------------
+# --- P1, scena „Pytanie z obrony”: obrona projektu (kadr otwierający) ---------------------------
 
 .pg_defense_slide <- function() {
   tags$div(class = "pg-slide",
@@ -130,7 +130,7 @@ pg_fig_defense <- function(label, variant = "") figure_panel(label = label, widt
   lc_caption("Jak odpowiedziałaby na to pytanie wasza grupa? Wrócimy do niego w rozdziale 2. Zespół jest wymyślony, dane są prawdziwe.")
 )
 
-# --- P3, Ryc. 2.1: jedno pytanie, dwie odpowiedzi (kadry) ----------------------
+# --- P3, jedno pytanie, dwie odpowiedzi (kadry) ----------------------
 
 pg_fig_answers <- function(label, variant = "") figure_panel(label = label, width_mode = "text",
   title = "Jedno pytanie, dwie odpowiedzi",
@@ -156,7 +156,7 @@ pg_fig_answers <- function(label, variant = "") figure_panel(label = label, widt
   )
 )
 
-# --- P4, Ryc. 2.2: pytania przed wyborem tematu (lista na rzutnik) -------------
+# --- P4, pytania przed wyborem tematu (lista na rzutnik) -------------
 
 pg_topic_questions <- list(
   list(head = "Zainteresowania", color = "indygo",
@@ -183,7 +183,7 @@ pg_fig_topic <- function(label) figure_panel(label = label, width_mode = "text",
   )
 )
 
-# --- P4a, Ryc. 2.3: dwie drogi do tematu (dwa slajdy z historiami) -----------
+# --- P4a, „Pierwsze pytanie zespołu”: dwie drogi do tematu (dwa slajdy z historiami) -----------
 
 # Proste ilustracje: statyczny SVG w stylu postaci z wykładu 04
 # (głowa-koło, tułów-zaokrąglony prostokąt, kolory z palety kategorii).
@@ -304,7 +304,7 @@ pg_fig_routes <- function(label, variant = "") figure_panel(label = label, width
   lc_caption("Obie drogi są poprawne, jeśli kończą się przy zjawisku, które zespół rozumie.")
 )
 
-# --- P5, Ryc. 2.4: ile pracy dzieli źródło od analizy (zestawienie) ------------
+# --- P5, „Dwie drogi do tematu”: ile pracy dzieli źródło od analizy (zestawienie) ------------
 
 .pg_source_card <- function(head, form, work, warn, level, col) {
   tags$div(class = "pg-src", style = paste0("--pg-c:", .pg_color(col), ";"),
@@ -329,7 +329,7 @@ pg_fig_sources <- function(label) figure_panel(label = label, width_mode = "text
   lc_caption("Wiarygodność to nie wszystko: liczy się też czas, który zostanie na analizę.")
 )
 
-# --- P6, Ryc. 2.6: cztery pytania o zbiór (karty) ------------------------------
+# --- P6, „Wybrane źródła danych”: cztery pytania o zbiór (karty) ------------------------------
 
 pg_criteria_cards <- list(
   list(head = "Skąd jest?", q = "kto zebrał, jak, na jakiej licencji",
@@ -348,7 +348,7 @@ pg_fig_criteria <- function(label) figure_panel(label = label, width_mode = "tex
   lc_caption("Kursywą: odpowiedzi zespołu od pingwinów.")
 )
 
-# --- P7, Ryc. 3.1: drabina ogólności (schemat) ----------------
+# --- P7, drabina ogólności (schemat) ----------------
 
 pg_ladder_levels <- c("Obszar badawczy", "Cel badania", "Pytanie badawcze", "Hipoteza badawcza")
 pg_ladder_steps  <- c("+ zjawisko", "+ zmienne i porównanie", "+ oczekiwany wynik")
@@ -373,7 +373,7 @@ pg_fig_ladder <- function(label, ex) figure_panel(label = label, width_mode = "t
   lc_caption("Każdy szczebel w dół dokłada jedną decyzję. Do analizy potrzebne są dwa najniższe.")
 )
 
-# --- P9, Ryc. 4.1: od pytania ogólnego do hipotez szczegółowych (schemat) ------
+# --- P9, od pytania ogólnego do hipotez szczegółowych (schemat) ------
 
 pg_hypotheses <- list(
   q = "Od czego zależy, ile waży pingwin?",

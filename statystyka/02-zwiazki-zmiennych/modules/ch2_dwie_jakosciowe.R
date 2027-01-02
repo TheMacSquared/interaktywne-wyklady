@@ -26,7 +26,7 @@ ch2_ui <- list(
     lc_h2("ch2-kontrola", "Kontrola drogowa"),
 
     figure_panel(
-      label = "Ryc. 2.1",
+      label = "Scena",
       width_mode = "text",
       frames_widget("ch2_stop", "Kto dostaje mandat?",
         steps = c("Zatrzymani", "Mandat czy pouczenie", "Do tabeli", "Na sto osób"),
@@ -83,7 +83,7 @@ ch2_ui <- list(
       komórki go zmienia."),
 
     figure_panel(
-      label = "Ryc. 2.2",
+      label = "Rycina",
       title = "Tabela krzyżowa",
       width_mode = "text",
       # Tabela, podpis, legenda i wykres liczą się w przeglądarce

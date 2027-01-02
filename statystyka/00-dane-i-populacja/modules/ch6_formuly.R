@@ -40,7 +40,7 @@ ch6_ui <- list(
       wpisujemy raz, a program stosuje ją osobno w każdym wierszu."),
 
     figure_panel(
-      label = "Ryc. 6.1",
+      label = "Rycina",
       title = "Jedna formuła, osobny wynik w każdym wierszu",
       width_mode = "text",
       lc_table(.ch6_districts, list(

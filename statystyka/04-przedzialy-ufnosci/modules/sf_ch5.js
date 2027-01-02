@@ -1,12 +1,12 @@
 // Ryciny rozdziału 5 wykładu 04 liczone w przeglądarce (silnik lcSF, rozkłady lcDist).
 // UI: ch5_czynniki.R i figures_ch5.R. Działają także offline, bez serwera R.
 //
-//   c5-poll    — Ryc. 5.1: pracownia dokupuje ankiety (przedziały i ścieżka koszt–margines)
-//   c5-factors — Ryc. 5.2: jak zmienia się szerokość przedziału (krzywa ME(n) i pasek CI)
-//   c5-plan    — Ryc. 5.3: kalkulator wielkości próby (wzór, krzywa ME(n), osiągnięte ME)
-//   c5-cmp     — Ryc. 5.4: trzy poziomy ufności (statystyki prób policzone w R, config)
+//   c5-poll    — pracownia dokupuje ankiety (przedziały i ścieżka koszt–margines)
+//   c5-factors — jak zmienia się szerokość przedziału (krzywa ME(n) i pasek CI)
+//   c5-plan    — kalkulator wielkości próby (wzór, krzywa ME(n), osiągnięte ME)
+//   c5-cmp     — trzy poziomy ufności (statystyki prób policzone w R, config)
 //   c5-edge    — Przykład 1–3: poziom ufności zmienia werdykt (dane przypadku w config)
-//   c5-anatomy — Ryc. 5.5: anatomia przedziału (krokowa, teksty kroków w config)
+//   c5-anatomy — anatomia przedziału (krokowa, teksty kroków w config)
 //
 // Grubości i rozmiary jak w moście ggplot→ECharts: linia = 2 × linewidth,
 // punkt = 2.1 × size, napis = size / 4.5 rozmiaru czcionki osi.
@@ -29,7 +29,7 @@
   function colors() {
     return { hyp: C.token("--upwr-cat-indygo", "#8e44ad"), wrzos: C.token("--upwr-cat-wrzos", "#a07894") };
   }
-  // Wygląd przedziałów jak Ryc. 3.2–4.3 (ci_look.js): estymata jako czarna kreska, przedział
+  // Wygląd przedziałów jak „Konstruowanie przedziału”–„Konstruowanie CI dla różnicy” (ci_look.js): estymata jako czarna kreska, przedział
   // jako burgundowa klamra z granicami po bokach, ± SE jako czarna klamra tylko w swoim kroku.
   var K = window.lc04Look;
   function readout(label, value, color) {
@@ -44,7 +44,7 @@
     return null;
   }
 
-  // ---- Ryc. 5.1: pracownia dokupuje ankiety --------------------------------------
+  // ---- pracownia dokupuje ankiety --------------------------------------
   // Margines błędu proporcji przy p(1 − p) = 0.25, z* = 1.96.
   function pollMe(n) { return 1.96 * Math.sqrt(0.25 / n); }
   function pollOffice(root, n) {
@@ -142,7 +142,7 @@
     }
   };
 
-  // ---- Ryc. 5.2: jak zmienia się szerokość przedziału ----------------------------
+  // ---- jak zmienia się szerokość przedziału ----------------------------
   // Kwantyle t z pamięcią: suwak przelicza krzywą ME(n) przy każdym ruchu.
   var T_CACHE = {};
   function tStar(conf, df) {
@@ -193,7 +193,7 @@
     }
   };
 
-  // ---- Ryc. 5.3: kalkulator wielkości próby ---------------------------------------
+  // ---- kalkulator wielkości próby ---------------------------------------
   function planVals(root) {
     var me = num(root, "ch5_plan_me"), s = num(root, "ch5_plan_s"), conf = num(root, "ch5_plan_conf");
     if (!(me > 0) || !(s > 0) || !(conf > 0 && conf < 1)) return null;
@@ -239,7 +239,7 @@
     }
   };
 
-  // ---- Ryc. 5.4: trzy poziomy ufności ---------------------------------------------
+  // ---- trzy poziomy ufności ---------------------------------------------
   // config.data: {klucz: {xbar, s, n}} policzone w R (set.seed(42) i pliki z dane/).
   var LEVELS = [0.90, 0.95, 0.99];
   function cmpRows(d) {
@@ -362,7 +362,7 @@
     }
   };
 
-  // ---- Ryc. 5.5: anatomia przedziału (krokowa) ----------------------------------------
+  // ---- anatomia przedziału (krokowa) ----------------------------------------
   // Kroki dokładają warstwy: 1 estymata, 2 ±1 SE, 3 95%, 4 warianty, 5 próg 26.
   var ANATOMY = {
     draw: function (v, P, k, state, vals, step) {
@@ -384,7 +384,7 @@
         });
         aria += "; węższe warianty: n × 4, s / 2, 90%";
       }
-      // ± SE tylko w swoim kroku, jak na Ryc. 3.2; potem zastępuje go przedział.
+      // ± SE tylko w swoim kroku, jak na „Konstruowanie przedziału”; potem zastępuje go przedział.
       if (step === 2) {
         layers = layers.concat(K.se(xbar - se, xbar + se, 0, P, "± SE = " + fmt(se, 2) + " min", { side: "right" }));
         aria += "; ±1 SE = " + fmt(se, 2);

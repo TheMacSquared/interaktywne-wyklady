@@ -86,7 +86,7 @@ cas_ch3_sol_b_ui <- function() {
   )
 }
 
-# Scenariusze testu dwumianowego (Ryc. 5.1–5.3): parametry losowania i teksty hipotez.
+# Scenariusze testu dwumianowego („Test dwumianowy — krok po kroku”–„Porównanie wyników: dwumianowy vs z-test”): parametry losowania i teksty hipotez.
 ch3_scenario_params <- list(
   water_quality = list(
     p0 = 0.80, p_true = 0.85, n_default = 50,
@@ -335,8 +335,8 @@ ch3_ui <- list(
       p-wartość."),
 
     figure_panel(
-      label = "Ryc. 5.1",
-      title = "Test dwumianowy — krok po kroku",
+      label = "Ćwiczenie",
+      title = "Test dwumianowy — krok po kroku", ref = "test-dwumianowy",
       # Losowanie, wykresy kroków i opisy liczy przeglądarka (modules/figures.js, rycina s05_b1).
       lc_sf_figure("s05_b1", bare = TRUE, config = ch3_b1_config, body = tagList(
         ch3_hypothesis_panel(),
@@ -407,7 +407,7 @@ ch3_ui <- list(
       tylko pytanie, a razem z nim zbiór wyników uznanych za skrajne."),
 
     figure_panel(
-      label = "Ryc. 5.2",
+      label = "Ćwiczenie",
       title = "Test dwumianowy jednostronny",
       lc_sf_figure("s05_b1b", bare = TRUE, config = ch3_b1_config, body = tagList(
         ch3_hypothesis_panel(one_sided = TRUE),
@@ -459,15 +459,15 @@ ch3_ui <- list(
       jest prawdziwa. Przy prawdziwej H₀ statystyka \\(z\\) ma w przybliżeniu ",
       gloss("standardowy rozkład normalny"), ", więc dwustronna p-wartość to
       \\(P(|Z| \\geq |z|)\\). Panel zestawia oba testy dla próby wylosowanej
-      w panelu Ryc. 5.1. W kolumnie z-testu panel stosuje poprawkę na
+      w ćwiczeniu {@test-dwumianowy}. W kolumnie z-testu panel stosuje poprawkę na
       ciągłość, którą część programów włącza domyślnie: zmniejsza różnicę \\(\\hat{p} - p_0\\) o \\(1/(2n)\\), żeby
       złagodzić zastąpienie słupków ciągłą krzywą. Jej p-wartość różni się
       więc nieco od tej, którą dałby sam wzór."),
 
     figure_panel(
-      label = "Ryc. 5.3",
+      label = "Rycina",
       title = "Porównanie wyników: dwumianowy vs z-test",
-      # Oba testy liczy przeglądarka na próbie z Ryc. 5.1 (rycina s05_bcmp, bez wykresu).
+      # Oba testy liczy przeglądarka na próbie z „Test dwumianowy — krok po kroku” (rycina s05_bcmp, bez wykresu).
       tags$div(class = "lc-sf", `data-fig` = "s05_bcmp", `data-lc-nochart` = NA,
         `data-config` = as.character(jsonlite::toJSON(ch3_b1_config, auto_unbox = TRUE)),
         lc_toolbar(lc_sf_action("cmp", "ch3_compare", "Porównaj testy", variant = "solid")),
@@ -571,7 +571,7 @@ ch3_ui <- list(
     ),
 
     figure_panel(label = "Ćwiczenie",
-      h4("Zadanie A — Czy większość okręgów obejmuje klasy tylko do 6.?"),
+      h4("Czy większość okręgów obejmuje klasy tylko do 6.?"),
       p("Okręgi dzielą się na szkoły klas KK-06 i KK-08. Przetestuj
         dwustronnie, czy odsetek okręgów KK-06 różni się od 50%.
         Sformułuj H₀ i Hₐ, oblicz p-wartość testem dwumianowym (α = 0.05).
@@ -580,7 +580,7 @@ ch3_ui <- list(
     ),
 
     figure_panel(label = "Ćwiczenie",
-      h4("Zadanie B — Czy więcej niż 30% okręgów ma wysoki poziom ubóstwa?"),
+      h4("Czy więcej niż 30% okręgów ma wysoki poziom ubóstwa?"),
       p("Przyjmij, że okręg ma wysoki poziom ubóstwa, gdy ", tags$code("lunch > 50"),
         ". Przetestuj jednostronnie (prawostronnie),
         czy odsetek takich okręgów przekracza normę 30%.

@@ -84,7 +84,7 @@ ch3_ui <- list(
       a na końcu zajrzeć do środka."),
 
     figure_panel(
-      label = "Ryc. 3.1",
+      label = "Scena",
       width_mode = "text",
       scene_widget("ch3_worek", "Grupka z egzaminu: od jednej próby do rozkładu p̂",
         steps = c("Grupka", "Statystyka", "Powtarzamy", "Drzwi"),
@@ -143,7 +143,7 @@ ch3_ui <- list(
       Panel pokazuje różnicę na tłumie studentów po egzaminie."),
 
     figure_panel(
-      label = "Ryc. 3.2",
+      label = "Scena", art = "phone-library",
       width_mode = "text",
       scene_widget("ch3_latarka", "Telefon i biblioteka: dwa sposoby, dwa wyniki",
         steps = c("Telefon", "Biblioteka", "Powtarzamy"),

@@ -1,11 +1,11 @@
-// SCENY Ryc. 3.1, 7.1 i 9.1 (dawne prototypy 5A, 5E, 5D z 2026-11-09). Osobny silnik, żeby nie ruszać
+// SCENY „Czujka dymu w akademiku”, „Mandaty: czy płeć ma znaczenie?”, „Żelki i trądzik” (dawne prototypy 5A, 5E, 5D z 2026-11-09). Osobny silnik, żeby nie ruszać
 // scen ANOVA w scenes.js (tamten skaner oznacza każde .lc-sc jako gotowe).
 // Kontener: .p5-sc[data-config] wewnątrz widgetu krokowego (.lc-stepper)
 // albo wewnątrz .p5-host (jeden obraz z suwakiem, bez kroków).
 // config.kind:
-//   "smoke"   Ryc. 3.1 (dawny 5A) czujka dymu: próg wymienia fałszywe alarmy na przeoczone pożary
-//   "jelly"   Ryc. 9.1 (dawny 5D) żelki i trądzik: jedna chmura wyników cięta na 20 podgrup kolorów (kadry)
-//   "tickets" Ryc. 7.1 (dawny 5E) mandaty: kontrole bez podziału → pytanie → świat bez związku → archiwum → różnice (kadry)
+//   "smoke"   „Czujka dymu w akademiku” (dawny 5A) czujka dymu: próg wymienia fałszywe alarmy na przeoczone pożary
+//   "jelly"   (dawny 5D) żelki i trądzik: jedna chmura wyników cięta na 20 podgrup kolorów (kadry)
+//   "tickets" „Mandaty: czy płeć ma znaczenie?” (dawny 5E) mandaty: kontrole bez podziału → pytanie → świat bez związku → archiwum → różnice (kadry)
 // Sterowanie: [data-sc-act] go | m10 | m100 | m1000, [data-sc-opt] "nazwa:wartość",
 // input[data-p5-range] "nazwa" (suwak, wartość liczbowa). Rysuje SVG bez serwera R.
 (function () {
@@ -95,7 +95,7 @@
   var KINDS = {};
 
   // =========================================================================
-  // Ryc. 3.1 (dawny 5A) — CZUJKA DYMU: próg czułości (jeden obraz z „co, jeśli”)
+  // „Czujka dymu w akademiku” (dawny 5A) — CZUJKA DYMU: próg czułości (jeden obraz z „co, jeśli”)
   // =========================================================================
   KINDS.smoke = function (cfg, api) {
     var M0 = cfg.m0, S0 = cfg.s0, M1 = cfg.m1, S1 = cfg.s1, LO = 0, HI = cfg.xmax || 80;
@@ -347,7 +347,7 @@
 
     // Kadry (kolejność od 2026-11-20: najpierw pytanie o niezależność, potem dane z podziałem):
     //   1 kontrole bez podziału, 2 podział na płeć bez mandatów (pytanie), 3 świat bez związku
-    //   (oczekiwane), 4 archiwum (obserwowane), 5 różnice. Wkłady do χ² liczy Ryc. 7.2.
+    //   (oczekiwane), 4 archiwum (obserwowane), 5 różnice. Wkłady do χ² liczy „Od tabeli do χ²: mandaty a płeć”.
     function render() {
       var step = api.step(), g = api.stage, lo = api.low;
       g.textContent = ""; lo.textContent = "";

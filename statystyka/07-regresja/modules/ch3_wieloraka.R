@@ -76,7 +76,7 @@ ch3_ui <- list(
       w którym pozostałe predyktory ustawiono na ich średnich."),
 
     figure_panel(
-      label = "Ryc. 3.1", title = "CASchools: model z wieloma predyktorami",
+      label = "Piaskownica", title = "CASchools: model z wieloma predyktorami", ref = "wiele-predyktorow",
       full_width = TRUE,
       # Tabele i miary z R przy budowaniu, wykresy w przeglądarce (modules/figures.*, rycina s07_multi).
       ch3_multi_fig(),
@@ -126,7 +126,7 @@ ch3_ui <- list(
       języka."),
 
     figure_panel(
-      label = "Ryc. 3.2",
+      label = "Rycina",
       full_width = TRUE,
       ch3_control_fig()
     ),
@@ -147,7 +147,7 @@ ch3_ui <- list(
       do -0.95, a więc dochód tłumaczy większą część pierwotnego związku.
       Związek nie znika jednak: po dodaniu jeszcze odsetka dotacji i odsetka
       uczniów uczących się angielskiego współczynnik wynosi -0.78, a p-wartość
-      jest mniejsza niż 0.001. Ten model można zbudować w panelu Ryc. 3.1."),
+      jest mniejsza niż 0.001. Ten model można zbudować w piaskownicy {@wiele-predyktorow}."),
 
     lc_p("Kontrola zmiennych ma jednak granice. Model uwzględnia tylko te
       zmienne, które do niego włożyliśmy. Jeśli istnieje zmienna pominięta,
@@ -199,7 +199,7 @@ ch3_ui <- list(
       predyktorem osobno i z oboma naraz."),
 
     figure_panel(
-      label = "Ryc. 3.3", title = "Gdy predyktory mówią prawie to samo",
+      label = "Rycina", title = "Gdy predyktory mówią prawie to samo",
       full_width = TRUE,
       ch3_case_fig()
     ),
@@ -230,7 +230,7 @@ ch3_ui <- list(
       dziełem przypadku."),
 
     lc_p("W CASchools współliniowość jest umiarkowana. W modelu ze wszystkimi
-      siedmioma predyktorami z Ryc. 3.1 największy VIF, około 5.7, ma odsetek
+      siedmioma predyktorami z piaskownicy {@wiele-predyktorow} największy VIF, około 5.7, ma odsetek
       uczniów z dotacją do obiadu. Ta zmienna jest silnie związana zarówno
       z dochodem (\\(r = -0.68\\)), jak i z odsetkiem uczniów z rodzin
       objętych pomocą socjalną CalWORKs (\\(r = 0.74\\)). Gdy współczynniki dwóch predyktorów są

@@ -1,4 +1,4 @@
-# Eksploratory CI w ECharts: Ryc. 2.2, 2.4, 3.4 i 3.5.
+# Eksploratory CI w ECharts: „Sto badań: stos i mapa trafień”, „Dwa różne znaczenia 95%”, „Rozsuń grupy i znajdź pułapkę”, „Czy oszczędność czasu jest użyteczna?”.
 # Dane prób i kwantyle t liczy R przy starcie aplikacji; JS (ci_explorers.js)
 # tylko rysuje i przelicza marginesy, więc wykresy działają też bez serwera.
 
@@ -55,25 +55,25 @@ ex_configs <- ex_seed(431026, {
 })
 
 ex_ui <- list(
-  coverage = ex_panel("coverage", "Ryc. 2.2", "Sto badań: stos i mapa trafień",
+  coverage = ex_panel("coverage", "Piaskownica", "Sto badań: stos i mapa trafień", ref = "sto-badan",
     tagList(ex_slider("coverage", "level", "Ufność (%)", 80, 99, 95),
             ex_action("new", "Następne 100 badań")), ex_configs$coverage,
     "Na mapie są wszystkie 100 badań, na wykresie ostatnie 30; zmiana poziomu zachowuje te same próby.",
     tags$div(class = "ci-explorer-map", role = "img", `aria-label` = "Mapa trafień stu przedziałów"),
     ratio = "1.7 / 1"),
-  people = ex_panel("people", "Ryc. 2.4", "Dwa różne znaczenia 95%",
+  people = ex_panel("people", "Piaskownica", "Dwa różne znaczenia 95%", ref = "dwa-znaczenia",
     tagList(ex_slider("people", "n", "Liczba osób", 5, 1600, 25),
             ex_actions(ex_action("n5", "5"), ex_action("n25", "25"), ex_action("n100", "100"), ex_action("n400", "400"))),
     ex_configs$people,
     "Porównanie modelowe: stałe σ = 10 cm i środek 170 cm; górny pas obejmuje 95% wzrostów, dolny ilustruje szerokość 95% CI średniej.",
     ratio = "1.9 / 1"),
-  difference = ex_panel("difference", "Ryc. 3.4", "Rozsuń grupy i znajdź pułapkę",
+  difference = ex_panel("difference", "Piaskownica", "Rozsuń grupy i znajdź pułapkę", ref = "rozsun-grupy",
     tagList(ex_slider("difference", "d", "Różnica (g / 100 g)", 0, .8, .34, .01),
             ex_actions(ex_action("near", "Blisko"), ex_action("trap", "Pułapka"),
                        ex_action("far", "Daleko"))), ex_configs$difference,
     "Przesuwasz średnią linii 1; szerokości CI wynikają z tych samych n i s. Górne wiersze są przesunięte o stałe 9.08 g / 100 g; dolny pokazuje różnicę i jej CI.",
     ratio = "1.8 / 1"),
-  useful = ex_panel("useful", "Ryc. 3.5", "Czy oszczędność czasu jest użyteczna?",
+  useful = ex_panel("useful", "Piaskownica", "Czy oszczędność czasu jest użyteczna?", ref = "oszczednosc-czasu",
     tagList(ex_slider("useful", "effect", "Oszczędność (min)", -4, 8, .4, .1),
             ex_slider("useful", "n", "Pomiarów w każdej grupie", 20, 2000, 1000),
             ex_actions(ex_action("tiny", "Niejasny kierunek"), ex_action("small", "Poprawia, ale pomijalnie"),

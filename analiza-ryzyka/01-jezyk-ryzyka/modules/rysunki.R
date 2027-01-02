@@ -1,14 +1,14 @@
 # Stałe rysunki wykładu 01 jako SVG (dawniej ggplot na serwerze): skalują się
 # z szerokością, działają w trybie ciemnym (tokeny motywu) i offline.
-#   jezyk_ops_svg()      — Rycina 1.1 „Cztery działania na zdarzeniach”
-#   jezyk_venn_widget()  — Demonstracja 1.1: lc_step_widget("ch4_venn") z czterema kadrami
+#   jezyk_ops_svg()      — „Cztery działania na zdarzeniach”
+#   jezyk_venn_widget()  — rycina o sumie P(A) i P(B): lc_step_widget("ch4_venn") z czterema kadrami
 #                          diagramu Venna; kadr i opis kroku przełącza modules/jezyk.js
 # Wymaga: lecture_layout.R (lc_step_widget).
 
 .j1_col <- function(token) sprintf("var(--upwr-%s)", token)
 .j1_mix <- function(token, pct) sprintf("color-mix(in srgb, var(--upwr-%s) %d%%, var(--upwr-panel))", token, pct)
 
-# ---- Rycina 1.1: suma, iloczyn, dopełnienie, różnica ----------------------------
+# ---- „Cztery działania na zdarzeniach”: suma, iloczyn, dopełnienie, różnica ----------------------------
 # Jak dawny facet ggplot: prostokąt Ω 10 × 6, koła A (3.9, 3) i B (6.1, 3) o promieniu 2,
 # zaznaczony obszar w kolorze akcentu zmieszanym z tłem panelu (45%).
 jezyk_ops_svg <- function() {
@@ -47,7 +47,7 @@ jezyk_ops_svg <- function() {
     "</svg>"))
 }
 
-# ---- Demonstracja 1.1: dlaczego nie wystarczy dodać P(A) i P(B) -----------------
+# ---- diagram Venna: dlaczego nie wystarczy dodać P(A) i P(B) -----------------
 # Kadry jak dawny ggplot (coord_equal, x 0.5–9.5, y 0.6–6.25): A = niebo, B = bursztyn.
 jezyk_venn_texts <- c(
   "Dwa zachodzące na siebie zdarzenia. P(A) = 0.70, P(B) = 0.60, a P(A ∩ B) = 0.40. Najpierw zaznaczamy oba zbiory bez wykonywania działania.",
@@ -107,7 +107,7 @@ jezyk_venn_frames <- function() {
     lapply(1:4, function(i) tags$div(`data-venn` = i, hidden = if (i > 1) NA, HTML(jezyk_venn_svg(i)))))
 }
 
-# Demonstracja 1.1 bez serwera: opis kroku (#ch4_venn_text) wypełnia JS, więc pole
+# Diagram Venna bez serwera: opis kroku (#ch4_venn_text) wypełnia JS, więc pole
 # nie może być wyjściem Shiny — niepodpięte wyjście zostaje „recalculating” (wyszarzone).
 jezyk_venn_widget <- function() {
   w <- lc_step_widget("ch4_venn",

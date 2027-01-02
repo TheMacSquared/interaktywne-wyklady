@@ -227,7 +227,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
 
   # Siedem problemów w dwóch grupach (kafelki prowadzą do sekcji)
   figure_panel(
-    label = "Ryc. 1.1",
+    label = "Rycina", art = "survey",
     title = "Siedem problemów w danych",
     width_mode = "text",
     dd_problem_map()
@@ -257,7 +257,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     różnią się średnią ocen. Panel pokazuje jego dane i ", gloss("histogram", "histogram"), " średnich ocen."),
 
   figure_panel(
-    label = "Ryc. 1.2",
+    label = "Rycina",
     title = "Sześć ankiet",
     lc_linked_views(cat1_table_html(),
       lc_sf_ggplot(cat1_plot_gg(), aria = "Histogram średnich ocen sześciu ankietowanych.",
@@ -303,7 +303,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     zadowolenia i wykres rozrzutu stażu i wynagrodzenia."),
 
   figure_panel(
-    label = "Ryc. 1.3",
+    label = "Rycina",
     title = "Ankieta zadowolenia w dziale IT",
     s08_cat2_figure()
   ),
@@ -347,7 +347,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     tabelę i wykres ceny względem powierzchni przed poprawkami i po nich."),
 
   figure_panel(
-    label = "Ryc. 1.4",
+    label = "Rycina", art = "house",
     title = "Ogłoszenia mieszkań",
     s08_view_figure(lc_segmented("cat3_view", NULL,
         choices = c("Surowe" = "raw", "Oczyszczone" = "clean")),
@@ -399,7 +399,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     oczyszczeniu — histogram odzyskanych wartości."),
 
   figure_panel(
-    label = "Ryc. 1.5",
+    label = "Rycina",
     title = "Ankieta z pytaniami otwartymi",
     s08_view_figure(lc_segmented("cat4_view", NULL,
         choices = c("Surowe" = "raw", "Oczyszczone" = "clean")),
@@ -447,7 +447,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     w każdej zmiennej."),
 
   figure_panel(
-    label = "Ryc. 1.6",
+    label = "Rycina",
     title = "Ankieta z pominiętymi pytaniami",
     s08_static_figure(cat5_plot_gg(), cat5_table_html(), "Odsetek braków w każdej zmiennej.")
   ),
@@ -460,7 +460,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
 
   # Mapa braków wiersz × zmienna, ostatnia kolumna = komplet
   figure_panel(
-    label = "Ryc. 1.7",
+    label = "Rycina", art = "matrix",
     title = "Gdzie leżą braki",
     width_mode = "text",
     lc_sf_ggplot(cat5_matrix_gg(), aria = "Mapa braków: osoby w wierszach, zmienne w kolumnach, ostatnia kolumna to komplet odpowiedzi.",
@@ -509,7 +509,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     Przełącznik zamienia uczniów na średnie klas."),
 
   figure_panel(
-    label = "Ryc. 1.8",
+    label = "Rycina", art = "school",
     title = "Wyniki testu w sześciu klasach",
     s08_view_figure(lc_segmented("cat6_view", NULL,
         choices = c("Uczniowie (surowe)" = "students", "Klasy (agregat)" = "classes")),
@@ -565,7 +565,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
     pokazuje, ile obserwacji mamy w każdej z wersji."),
 
   figure_panel(
-    label = "Ryc. 1.9",
+    label = "Rycina", art = "lab",
     title = "Wizyty pacjentów",
     s08_view_figure(lc_segmented("cat7_view", NULL,
         choices = c("Wizyty (surowe)" = "events", "Pacjenci (agregat)" = "agg")),
@@ -613,7 +613,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Problemy jakości dany
 
   figure_panel(
     label = "Lista kontrolna",
-    title = "Lista kontrolna jakości danych",
+    title = "Jakość danych",
     s08_checklist(
     tags$p(lc_verdict(tags$strong("Krytyczne:"), type = "danger"),
       " jeśli zbiór ich nie spełnia, poszukaj innego"),

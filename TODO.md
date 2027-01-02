@@ -15,6 +15,9 @@ Jeśli praca nad wykładem ujawnia potrzebę zmiany wspólnej, dopisujemy osobne
 zadanie globalne zamiast rozwiązywać ją lokalnie. Lokalny eksperyment nie
 staje się wzorcem bez osobnej decyzji, dokumentacji i testów.
 
+Numery „Ryc. X.Y” w zapisach sprzed 2 stycznia 2027 to dawna numeracja paneli
+(rozdział i kolejna rycina). Nowe zapisy podają tytuł panelu.
+
 Oznaczenie **Decyzja:** to pytanie do prowadzącego z wariantami do wyboru.
 
 ---

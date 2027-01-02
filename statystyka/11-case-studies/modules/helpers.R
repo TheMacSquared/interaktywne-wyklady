@@ -28,7 +28,7 @@ format_decision <- function(p_value, alpha = 0.05) {
 case_quiz_ui <- function(id, title, question, choices, correct, feedback) {
   stopifnot(setequal(names(feedback), unname(choices)))
   figure_panel(
-    label = "Pytanie", title = title,
+    label = "Ćwiczenie", title = title,
     p(question),
     tags$div(class = "lc-choices", `data-correct` = correct,
       radioButtons(id, NULL, choices = choices, selected = character(0))

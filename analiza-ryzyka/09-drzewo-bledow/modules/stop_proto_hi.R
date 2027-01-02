@@ -88,5 +88,5 @@ f9p27_frames <- list(
 )
 
 f9p_27_ui <- tagList(f9p27_css,
-  f9p_frames_ui("P27", "przypadek", "Pożar Apollo 1 i początki analizy drzewa błędów", f9p27_frames,
+  f9p_frames_ui("P27", "Scena", "Pożar Apollo 1 i początki analizy drzewa błędów", f9p27_frames,
     function(i) if (i <= 3) f9p27_scene(i) else f9p27_time_svg()))

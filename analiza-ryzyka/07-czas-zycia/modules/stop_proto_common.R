@@ -37,21 +37,18 @@ c7p_park <- function(n, beta, eta) c7p_q((seq_len(n) - 0.5) / n, beta, eta)
 # KOLEJKA-ZATWIERDZANIA.md.
 c7p_accepted <- c(paste0("P", c(1, 3:5, 7:15, 17:20, 22, 24, 26, 27, 30:33)), "P2B", "P16A", "P21A", "P25A", "P29A")
 
-# Panel punktu stop. Prototyp ma złotą plakietkę „Prototyp P4 · piaskownica”;
-# przyjęty (c7p_accepted) jest zwykłą figurą z etykietą rodzaju.
+# Panel punktu stop: kind to rodzaj plakietki (lc_panel_kinds). Prototyp, czyli panel
+# spoza c7p_accepted, ma przy tytule znacznik „prototyp”.
 c7p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = !(num %in% c7p_accepted)) {
   body <- tags$div(`data-proto` = num, ...)
-  if (!proto) return(figure_panel(label = risk_capitalize(kind), title = title, width_mode = width_mode, body))
-  figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,
-    color = upwr_single_alt, width_mode = width_mode, body)
+  figure_panel(label = kind, title = title, width_mode = width_mode, proto = proto, body)
 }
 
 # Obiekt prototypu po nazwie; gdy pliku jeszcze nie ma, panel zastępczy.
 c7p_get <- function(name) {
   obj <- get0(name, inherits = TRUE)
   if (!is.null(obj)) return(obj)
-  figure_panel(label = "Prototyp · w budowie", title = name, color = upwr_single_alt,
-    width_mode = "text", lc_caption("Ten punkt stop nie jest jeszcze zbudowany."))
+  figure_panel(label = "Rycina", title = name, proto = TRUE, width_mode = "text", lc_caption("Ten punkt stop nie jest jeszcze zbudowany."))
 }
 
 # Podpis wariantu nad panelem (np. to samo miejsce w dwóch wersjach do porównania).

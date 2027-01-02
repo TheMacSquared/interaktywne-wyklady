@@ -19,7 +19,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     wyniki i odpowiada na pytania prowadzącego. Oto jedno z takich pytań,
     z obrony projektu o pingwinach z Antarktydy."),
 
-  pg_compare("1.1", pg_fig_defense),
+  pg_compare("1.1", "Scena", pg_fig_defense),
 
   lc_p("Na to pytanie nie odpowiada ani test, ani wykres. Odpowiada wiedza
     o zjawisku, którą grupa zdobywa, zanim zacznie liczyć: przy wyborze
@@ -42,7 +42,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     analizę, przygotowuje prezentację, a na ostatnich zajęciach broni
     wyników przed prowadzącym i resztą roku."),
 
-  pg_compare("1.2", function(label, variant) figure_panel(
+  pg_compare("1.2", "Rycina", function(label, variant) figure_panel(
       label = label,
       title = "Etapy projektu grupowego",
       pg_stage_map()
@@ -64,7 +64,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Etapy projektu i karta
     grupę przed dopasowywaniem pytań do wyników: hipotezy zapisane przed
     analizą są później punktem odniesienia na obronie."),
 
-  pg_compare("1.3", function(label, variant) figure_panel(
+  pg_compare("1.3", "Karta projektu", function(label, variant) figure_panel(
       label = label,
       title = "Pola karty projektu",
       tags$div(class = "pg-karta-hover",

@@ -115,7 +115,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     tylko dlatego, że się nadawał, odpowiada na takie pytania ogólnikami.
     Wróćmy do pytania z obrony z rozdziału 1."),
 
-  pg_compare("2.1", pg_fig_answers),
+  pg_compare("2.1", "Scena", pg_fig_answers),
 
   lc_p("Zespół zainteresowany tematem ma przewagę na każdym etapie. Łatwiej
     stawia pytania, bo zna zjawisko i wie, o co warto zapytać. Szybciej
@@ -126,12 +126,12 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
 
   lc_p("Przy szukaniu tematu pomagają pytania do samych siebie."),
 
-  pg_compare("2.2", pg_fig_topic),
+  pg_compare("2.2", "Rycina", pg_fig_topic),
 
   lc_p("W zespole, który obserwujemy, jedna osoba od lat podgląda ptaki.
     W opisie trzech gatunków pingwinów znajduje zdanie, że Gentoo jest
     z nich największy. Od tego zdania zaczyna się projekt."),
-  pg_compare("2.3", pgw_fig_question),
+  pg_compare("2.3", "Scena", pgw_fig_question),
   lc_p("Zespół szybko zauważa, że gatunek to tylko jedna z możliwości.
     Pyta więc szerzej: od czego zależy, ile waży pingwin?"),
 
@@ -147,7 +147,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     zna, siada nad nim i zaczyna dostrzegać kolejne pytania. Obie drogi są
     poprawne, jeśli prowadzą do zjawiska, które zespół rozumie."),
 
-  pg_compare("2.4", pg_fig_routes),
+  pg_compare("2.4", "Rycina", pg_fig_routes),
 
   lc_p("Zespół od pingwinów idzie pierwszą drogą: ma pytanie i szuka
     do niego danych."),
@@ -165,12 +165,12 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     różna. Rycina zestawia trzy rodzaje źródeł według tego, ile pracy
     dzieli je od analizy."),
 
-  pg_compare("2.5", pg_fig_sources),
+  pg_compare("2.5", "Rycina", pg_fig_sources),
 
   lc_p("Tabela poniżej wymienia konkretne źródła. Nie jest wyczerpująca;
     jest punktem wyjścia."),
 
-  pg_compare("2.6", function(label, variant) figure_panel(
+  pg_compare("2.6", "Rycina", function(label, variant) figure_panel(
       label = label,
       title = "Wybrane źródła danych",
       lc_table(
@@ -213,7 +213,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     cztery pytania. Odpowiedź „nie wiem” na którekolwiek z nich oznacza, że
     trzeba wrócić do dokumentacji albo poszukać innego źródła."),
 
-  pg_compare("2.7", pg_fig_criteria),
+  pg_compare("2.7", "Rycina", pg_fig_criteria),
 
   lc_p("Odpowiedzi zespołu są dobre, ale nie idealne. W zbiorze nie ma
     wieku ptaków, więc tego czynnika nie sprawdzi. Zapisze to
@@ -244,7 +244,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
     Częściej bywa inaczej. Rycina pokazuje te same cztery pytania zadane
     trzem słabszym kandydatom."),
 
-  pg_compare("2.8", function(label, variant) figure_panel(
+  pg_compare("2.8", "Ćwiczenie", function(label, variant) figure_panel(
       label = label,
       title = "Ocena trzech zbiorów kandydujących według czterech pytań",
       lc_toolbar(
@@ -268,13 +268,13 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Temat i wybór zbioru 
   lc_h2("ch2-sec-04", "Role zmiennych w projekcie"),
   lc_p("Gdy zbiór jest wybrany, zespół przegląda wszystkie zmienne i ustala,
     do czego każda może posłużyć."),
-  pg_compare("2.9", pgw_fig_dict),
+  pg_compare("2.9", "Rycina", pgw_fig_dict),
   lc_p("Z siedemnastu zmiennych do hipotez trafi sześć. To zwykła proporcja:
     część kolumn porządkuje zbiór, część opisuje próbę, a dwie mają we
     wszystkich wierszach tę samą wartość. Zmienna, która się nie zmienia,
     nie może niczego wyjaśnić."),
   lc_p("Po tym kroku zespół wypełnia w karcie trzy pola."),
-  pg_compare("2.10", function(label, variant) figure_panel(label = label, title = "Karta zespołu po wyborze zbioru",
+  pg_compare("2.10", "Karta projektu", function(label, variant) figure_panel(label = label, title = "Karta zespołu po wyborze zbioru",
       if (variant == "B") pg_fold_card(pgw_karta_values, 2) else pgw_karta(2))),
   pgw_note_own_data(),
 

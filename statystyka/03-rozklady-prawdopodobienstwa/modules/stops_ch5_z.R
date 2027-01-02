@@ -23,7 +23,7 @@ s3p_z_of <- function(o) (o$x - o$mu) / o$sd
 # (5c-C) POJEDYNEK — Chart.js, przełącznik widoku
 # ============================================================================
 
-s3p_5cc_ui <- s3p_panel("Ryc. 5.5", "Kto bardziej wyjątkowy?",
+s3p_5cc_ui <- s3p_panel("Ćwiczenie", "Kto bardziej wyjątkowy?",
   tags$div(class = "lc-duel",
     `data-config` = jsonlite::toJSON(s3p_z_pairs, auto_unbox = TRUE, digits = NA),
     lc_toolbar(

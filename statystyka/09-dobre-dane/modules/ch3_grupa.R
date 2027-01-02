@@ -28,7 +28,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Liczba obserwacji, pre
 
   # Struktura zbioru (jednostka obserwacji, n, typy kolumn)
   figure_panel(
-    label = "Ryc. 3.1",
+    label = "Dane", art = "case",
     title = "Struktura zbioru ankiety",
     width_mode = "text",
     dd_schema("znajomy studenta", 8, c(
@@ -46,7 +46,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Liczba obserwacji, pre
     student chciałby porównać."),
 
   figure_panel(
-    label = "Tab. 3.1",
+    label = "Dane",
     title = "Ankieta: 8 odpowiedzi",
     tab2_table_html()
   ),
@@ -80,7 +80,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Liczba obserwacji, pre
     standardowego (d = 0.5)."),
 
   figure_panel(
-    label = "Ryc. 3.2",
+    label = "Piaskownica",
     title = "Liczba obserwacji a precyzja i moc",
     s08_n_figure()
   ),

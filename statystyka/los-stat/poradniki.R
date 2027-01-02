@@ -1924,7 +1924,7 @@ los_stat_guide <- function(id) {
             ifelse(clicks > 1L, paste0(first, "–", last), first), sum(clicks), name))
   tags$div(class = "lc-los", id = paste0("los-stat-", id),
     figure_panel(
-      label = "Jak to zrobić w LOS-stat",
+      label = "LOS-stat",
       title = g$title,
       tags$p(class = "lc-los-intro", g$intro),
       lc_step_widget(paste0("los_", gsub("-", "_", id)),

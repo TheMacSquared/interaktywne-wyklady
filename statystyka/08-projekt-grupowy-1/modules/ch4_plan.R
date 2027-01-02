@@ -43,7 +43,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
     nie da się odpowiedzieć jednym porównaniem, dlatego zespół rozłożył je
     na pięć hipotez. Teraz do każdej dopisuje zmienne, porównanie i wykres."),
 
-  pg_compare("4.1", pg_fig_hypotheses),
+  pg_compare("4.1", "Rycina", pg_fig_hypotheses),
 
   lc_p("Liczba hipotez zależy od tematu i od tego, ile zespół zauważy
     w danych. Ważne, żeby każda była konkretna: wskazywała zmienne, które
@@ -57,7 +57,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
     z typów zmiennych (wykład 01). Testy i miary dobierzecie przy analizie,
     gdy zobaczycie dane."),
 
-  pg_compare("4.2", function(label, variant) figure_panel(
+  pg_compare("4.2", "Rycina", function(label, variant) figure_panel(
       label = label,
       title = "Trzy rodzaje porównań",
       lc_table(
@@ -75,7 +75,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
   lc_p("W planie warto też zapisać, co jeszcze może tłumaczyć oczekiwany
     wynik. Zespół podejrzewał, że na wyspach mogą żyć różne gatunki.
     Sprawdza to w zbiorze, jeszcze bez patrzenia na masę."),
-  pg_compare("4.3", pgw_fig_islands),
+  pg_compare("4.3", "Rycina", pgw_fig_islands),
   lc_p("Podejrzenie było słuszne. Jeśli wyspy różnią się masą ptaków, to może
     to być różnica gatunków. Zespół zapisuje więc w planie, że porówna
     wyspy także w obrębie jednego gatunku."),
@@ -98,7 +98,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Wstępny plan analizy"
   lc_p("Zespół dopisuje do karty dwa ostatnie pola. Karta jest gotowa, mieści
     się na jednej stronie i nie zawiera żadnego wyniku. Z tą kartą zespół
     wróci w wykładzie „Projekt grupowy II”."),
-  pg_compare("4.4", function(label, variant) figure_panel(label = label, title = "Gotowa karta projektu o pingwinach",
+  pg_compare("4.4", "Karta projektu", function(label, variant) figure_panel(label = label, title = "Gotowa karta projektu o pingwinach",
       if (variant == "B") pg_fold_card(pgw_karta_values, 4) else
         pg_karta(pgw_karta_values, label = "Karta projektu: pingwiny Palmera"))),
 

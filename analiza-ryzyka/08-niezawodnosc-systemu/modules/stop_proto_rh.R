@@ -57,7 +57,7 @@ s8b_css <- tags$style(HTML("
 
 s8b_preset <- function(act, label) tags$button(type = "button", class = "lc-action is-outline", `data-s8b-act` = act, label)
 
-s8p_27_ui <- s8p_panel("P27", "piaskownica", "Zbuduj własny schemat blokowy", s8p_css, s8b_css,
+s8p_27_ui <- s8p_panel("P27", "Piaskownica", "Zbuduj własny schemat blokowy", s8p_css, s8b_css,
   tags$div(class = "s8b", `data-s8b` = "1",
     tags$div(class = "s8b-bar",
       tags$div(class = "s8b-chip", `data-s8b-new` = "1", role = "button", tabindex = "0",

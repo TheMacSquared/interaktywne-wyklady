@@ -74,7 +74,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Wniosek i ograniczenia
     może się na wniosku oprzeć. Całą drogę widać w zestawieniu wyników:
     pięć pytań, narzędzia, miary efektów i ostrożne werdykty."),
 
-  figure_panel(label = "Ryc. 8.1", title = "Zestawienie wyników całego projektu",
+  figure_panel(label = "Rycina", title = "Zestawienie wyników całego projektu",
     tr_board_ui(reveal = tr_trop_order, show_verdict = TRUE)
   ),
 

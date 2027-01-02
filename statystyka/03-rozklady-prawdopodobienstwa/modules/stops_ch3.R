@@ -1,7 +1,7 @@
 # PUNKTY STOP — rozdział 3 -----------------------------------------------------
-#   s3p_3g_ui — Ryc. 3.5 „Spotkanie na szlaku” (scena w scenes.js, kind = "trail")
-#   s3p_3a_ui — Ryc. 3.6 „Czy V-1 celowały?” (w przeglądarce, stops34_charts.js)
-#   s3p_3b_ui — Ryc. 3.9 „Konie Bortkiewicza” (w przeglądarce, stops34_charts.js)
+#   s3p_3g_ui — „Spotkanie na szlaku” (scena w scenes.js, kind = "trail")
+#   s3p_3a_ui — „Czy V-1 celowały?” (w przeglądarce, stops34_charts.js)
+#   s3p_3b_ui — „Konie Bortkiewicza” (w przeglądarce, stops34_charts.js)
 # Serwer: s3p_ch3_server(input, output, session).
 
 # ============================================================================
@@ -22,7 +22,7 @@ s3p_3a_texts <- c(
 )
 
 # Rycina krokowa w przeglądarce (stops34_charts.js, "s3p-v1"). Kroki 1–2: kwadratowa mapa.
-s3p_3a_ui <- s3p_panel("Ryc. 3.6", "Czy V-1 celowały?",
+s3p_3a_ui <- s3p_panel("Scena", art = "v1", "Czy V-1 celowały?",
   tags$style(HTML("
     #s3p_3a[data-lc-step='1'] .lc-sf-chart, #s3p_3a[data-lc-step='2'] .lc-sf-chart {
       aspect-ratio: 1 / 1 !important; max-width: 470px; max-height: none !important; margin: 0 auto; }
@@ -64,7 +64,7 @@ s3p_3b_texts <- c(
 )
 
 # Rycina krokowa w przeglądarce (stops34_charts.js, "s3p-horses").
-s3p_3b_ui <- s3p_panel("Ryc. 3.9", "Konie Bortkiewicza",
+s3p_3b_ui <- s3p_panel("Ćwiczenie", "Konie Bortkiewicza",
   lc_sf_figure("s3p-horses", bare = TRUE,
     config = list(k = s3p_bk_k, obs = s3p_bk_obs, mean = s3p_bk_mean,
                   exp = 200 * dpois(s3p_bk_k, s3p_bk_mean), texts = s3p_3b_texts,
@@ -85,7 +85,7 @@ s3p_3g_cfg <- list(kind = "trail", mountain = "Ślęża", trails = 5, pairs = 6,
   marks = I(c("czerwony", "niebieski", "zielony", "żółty", "czarny")),
   aria = "Góra z pięcioma szlakami; pary turystów wybierają szlaki losowo i spotykają się na tym samym szlaku; histogram liczby spotkanych par")
 
-s3p_3g_ui <- s3p_panel("Ryc. 3.5", "Spotkanie na szlaku", width_mode = "text",
+s3p_3g_ui <- s3p_panel("Scena", "Spotkanie na szlaku", width_mode = "text",
   scene_widget("s3p_3g", NULL,
     steps = c("Dwóch kolegów", "Zawody", "Wiele zawodów", "Model"),
     labels = c("Ruszają", "Rozegraj zawody", "Rozegraj zawody", "Rozegraj zawody"),

@@ -2,7 +2,7 @@
 # CHAPTER 4: Mapa metod - kompletna tablica założenia -> alternatywa
 # ============================================================================
 
-# Sprawdzarka założeń (Ryc. 4.1): opis każdej metody; widoczny wybiera lista „Metoda”.
+# Sprawdzarka założeń: opis każdej metody; widoczny wybiera lista „Metoda”.
 ch4_method_info <- list(
   t_one = list(
     name = "Test t jednej próby",
@@ -156,7 +156,7 @@ ch4_ui <- lecture_chapter(
       metodę, która tę zależność uwzględnia, jak test dla par."),
 
     # PROTOTYP 6E (2026-11-09): pseudoreplikacja na poletkach
-    p6_panel("6E", "scena", "Sto roślin czy cztery poletka?",
+    p6_panel("6E", "Scena", "Sto roślin czy cztery poletka?",
       scene_widget("ch4_p6e", "Agronom porównuje dwa nawozy na poletkach",
         steps = c("Pole", "Dwa werdykty", "Powtarzamy", "Poziom α"),
         labels = rep("Załóż doświadczenie", 4),
@@ -485,7 +485,7 @@ ch4_ui <- lecture_chapter(
       założenia, diagnostykę i alternatywy."),
 
     figure_panel(
-      label = "Ryc. 4.1",
+      label = "Narzędzie",
       title = "Sprawdzarka założeń",
       lc_toolbar(
         selectInput("ch4_method", "Metoda", selectize = FALSE,

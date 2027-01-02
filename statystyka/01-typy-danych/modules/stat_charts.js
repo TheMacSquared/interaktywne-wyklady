@@ -140,7 +140,7 @@
 
   // ---- Figury -------------------------------------------------------------
   var FIGURES = {
-    // Ryc. 3.2 — średnia jako punkt równowagi.
+    // średnia jako punkt równowagi.
     mean: function (v, P) {
       var x = U.survey(v), m = U.mean(x), b = counts(binsBy(x, BIN[v])), top = maxY(b) * 1.18;
       var lo = Math.min.apply(null, x), hi = Math.max.apply(null, x), ya = -top * 0.09;
@@ -158,7 +158,7 @@
               "; strzałki od wartości najmniejszej i największej wskazują punkt równowagi"
       };
     },
-    // Ryc. 3.3 — mediana dzieli dane na pół.
+    // mediana dzieli dane na pół.
     median: function (v, P) {
       var x = U.survey(v), med = U.median(x), b = counts(binsBy(x, BIN[v])), top = maxY(b) * 1.3;
       var lo = b[0][0], hi = b[b.length - 1][1], indygo = C.token("--upwr-cat-indygo", "#3a5a8a");
@@ -178,7 +178,7 @@
               "; po " + below + " i " + above + " obserwacji po obu stronach"
       };
     },
-    // Ryc. 3.7 — zmienna dyskretna: słupki (k = 0) i histogram 15 przedziałów (k = 1).
+    // „Dyskretna vs ciągła — porównanie wizualizacji” — zmienna dyskretna: słupki (k = 0) i histogram 15 przedziałów (k = 1).
     disc: function (v, P, k) {
       var x = U.survey(v), lab = U.surveyMeta(v).label;
       if (k === 0) {
@@ -203,7 +203,7 @@
         aria: "Histogram zmiennej " + lab + " z 15 przedziałami, których granice nie pokrywają się z liczbami całkowitymi"
       };
     },
-    // Ryc. 3.8 — modalność. Dane z ziarnem (stałe), gęstości grup względem własnej grupy.
+    // „Unimodalny vs bimodalny vs wielomodalny” — modalność. Dane z ziarnem (stałe), gęstości grup względem własnej grupy.
     modal: function (v, P) {
       var g = U.seeded(42), groups, xName, width, note = null;
       if (v === "unimodal") {
@@ -249,7 +249,7 @@
       };
     },
 
-    // Ryc. 1.1 — „średni kierunek” z kodów 1–4.
+    // „Średnia z kodów kierunków” — „średni kierunek” z kodów 1–4.
     kierunek: function (v, P) {
       var lv = ["Biologia", "Ekonomia", "Informatyka", "Psychologia"], x = U.survey("kierunek");
       var n = U.counts(x, lv), m = U.mean(x.map(function (c) { return lv.indexOf(c) + 1; }));
@@ -266,7 +266,7 @@
               ", wypadająca między Ekonomią a Informatyką"
       };
     },
-    // Ryc. 1.3 — cztery typy zmiennych; v = "on": wykresy źle dobrane do typu.
+    // cztery typy zmiennych; v = "on": wykresy źle dobrane do typu.
     types: function (v, P, k) {
       var spec = [["plec", "Płeć", "nom"], ["zadowolenie", "Zadowolenie", "ord"],
                   ["liczba_kursow", "Liczba kursów", "disc"], ["wzrost", "Wzrost (cm)", "cont"]][k];
@@ -311,7 +311,7 @@
                layers: [{ type: "bins", data: b, color: col, alpha: 0.7 }, { type: "line", data: kd, color: col, width: 2.4 }],
                aria: "Histogram gęstości wzrostu z wygładzoną krzywą" };
     },
-    // Ryc. 2.2 — kolejność kategorii; v = "on": losowa kolejność (nowa przy każdym włączeniu).
+    // „Czy kolejność kategorii ma znaczenie?” — kolejność kategorii; v = "on": losowa kolejność (nowa przy każdym włączeniu).
     order: {
       prepare: function (state, v) {
         if (v === "on" && state.last !== "on") state.perm = [0, 1].map(function () { return shuffle([0, 1, 2, 3, 4]); });
@@ -330,7 +330,7 @@
                  aria: "Liczebności zmiennej " + (k === 0 ? "kierunek" : "zadowolenie") + " w kolejności: " + levels.join(", ") };
       }
     },
-    // Ryc. 2.5 — dominanta; przycisk losuje 200 obserwacji z przypadkowymi proporcjami.
+    // „Dominanta — najczęściej występująca kategoria” — dominanta; przycisk losuje 200 obserwacji z przypadkowymi proporcjami.
     mode: {
       init: function (state) {
         state.levels = U.surveyMeta("kierunek").levels.slice();
@@ -362,7 +362,7 @@
           lcFmt(100 * max / state.data.length, 1) + "% z " + state.data.length + " obserwacji).");
       }
     },
-    // Ryc. 4.4 — reguła 68–95–99.7 na danych ankiety.
+    // reguła 68–95–99.7 na danych ankiety.
     emp: function (v, P) {
       var x = U.survey(v), m = U.mean(x), s = U.sd(x), b = density(binsBy(x, BIN[v]), x.length);
       var lo = Math.min(b[0][0], m - 3 * s), hi = Math.max(b[b.length - 1][1], m + 3 * s), top = maxY(b) * 1.18;
@@ -379,7 +379,7 @@
       return { x: [lo, hi], y: [0, top], xName: U.surveyMeta(v).label, yName: "Gęstość", layers: layers,
                aria: "Histogram gęstości zmiennej " + U.surveyMeta(v).label + " z pasami ±1, ±2 i ±3 odchylenia standardowego wokół średniej" };
     },
-    // Ryc. 4.7 — odporność miar rozrzutu; przyciski dopisują wartości odstające.
+    // „Porównanie miar rozrzutu i ich odporności” — odporność miar rozrzutu; przyciski dopisują wartości odstające.
     comp: {
       init: function (state) { state.data = U.survey("wzrost").slice(); },
       act: function (state, a) {
@@ -410,7 +410,7 @@
         setValue(root, "cv", C.fmt(100 * s / U.mean(x), 1) + "%");
       }
     },
-    // Ryc. 4.8 — SD (k = 0) i współczynnik zmienności (k = 1) czterech zmiennych.
+    // „Porównanie zmienności między zmiennymi” — SD (k = 0) i współczynnik zmienności (k = 1) czterech zmiennych.
     spread: function (v, P, k) {
       var vars = ["wzrost", "waga", "czas_dojazdu", "srednia_ocen"];
       var labels = ["Wzrost (cm)", "Waga (kg)", "Czas dojazdu (min)", "Średnia ocen"];
@@ -427,7 +427,7 @@
                aria: (k === 0 ? "Odchylenia standardowe: " : "Współczynniki zmienności: ") +
                      labels.map(function (t, i) { return t + " " + lcFmt(val[i], k === 0 ? 2 : 1); }).join(", ") };
     },
-    // Ryc. 5.2 — trzy typy skośności; lewy rozkład to dokładne lustro prawego.
+    // „Porównanie trzech typów skośności” — trzy typy skośności; lewy rozkład to dokładne lustro prawego.
     skewcmp: {
       init: function (state) {
         var g = U.seeded(42), right = g.rgamma(5000, 4, 1);
@@ -446,9 +446,9 @@
         if (el) el.textContent = "Skośność: " + names.map(function (t, i) { return t + " " + lcFmt(sk[i], 2); }).join(", ") + ".";
       }
     },
-    // Ryc. 5.3 — skośność w danych ankiety: średnia i mediana.
+    // „Sprawdź skośność w naszych danych” — skośność w danych ankiety: średnia i mediana.
     skew: function (v, P) { return meanMedianHist(v, P, 0.6, false); },
-    // Ryc. 5.7 — pełna charakterystyka: histogram jak 5.3 z kreskami obserwacji (k = 0)
+    // pełna charakterystyka: histogram jak 5.3 z kreskami obserwacji (k = 0)
     // i poziome pudełko na tej samej osi (k = 1).
     full: function (v, P, k) {
       var h = meanMedianHist(v, P, 0.5, true);
@@ -463,7 +463,7 @@
                aria: "Wykres pudełkowy zmiennej " + h.xName + ": mediana " + lcFmt(b.med, 2) + ", kwartyle " +
                      lcFmt(b.q1, 2) + " i " + lcFmt(b.q3, 2) + ", " + b.out.length + " wartości odstających" };
     },
-    // Ryc. 4.6 — pudełka w grupach; skrzypce i punkty z pól wyboru.
+    // „Wykresy pudełkowe w grupach” — pudełka w grupach; skrzypce i punkty z pól wyboru.
     groups: {
       noteKey: function (vals) { return vals.ch4_grp_var + "|" + vals.ch4_grp_by; },
       draw: function (v, P, k, state, vals) {
@@ -506,7 +506,7 @@
                  }).join(", ") };
       }
     },
-    // Ryc. 5.4 — wkład obserwacji do sumy kwadratów i czwartych potęg.
+    // wkład obserwacji do sumy kwadratów i czwartych potęg.
     powers: function (v, P) {
       var z = [1, 2, 3], layers = [];
       z.forEach(function (t) {
@@ -520,7 +520,7 @@
                legend: [{ text: "z²", color: P.ref, box: true }, { text: "z⁴", color: P.terakota, box: true }],
                aria: "Kwadraty 1, 4, 9 i czwarte potęgi 1, 16, 81 dla odległości 1, 2 i 3 SD od średniej" };
     },
-    // Ryc. 4.3 — reguła 68–95–99.7 na krzywej normalnej (statyczna).
+    // reguła 68–95–99.7 na krzywej normalnej (statyczna).
     regula: function (v, P) {
       var pk = 1 / Math.sqrt(2 * Math.PI), layers = [], pts = [];
       for (var i = 0; i <= 600; i++) { var t = -3.6 + 7.2 * i / 600; pts.push([t, pk * Math.exp(-t * t / 2)]); }
@@ -541,7 +541,7 @@
                layers: layers,
                aria: "Krzywa normalna z pasami ±1, ±2 i ±3 odchylenia standardowego: 68%, 95% i 99.7% obserwacji" };
     },
-    // Ryc. 4.2 — obliczanie SD krok po kroku; przycisk losuje nowe 10 pomiarów.
+    // „Obliczanie odchylenia standardowego” — obliczanie SD krok po kroku; przycisk losuje nowe 10 pomiarów.
     sd: {
       init: function (state) { this.act(state); },
       act: function (state) { state.x = []; for (var i = 0; i < 10; i++) state.x.push(Math.round(U.rnorm(170, 8) * 10) / 10); },
@@ -587,7 +587,7 @@
                        rows, step >= 3 ? ["SUMA", "", "", C.round(ss, 2)] : null);
       }
     },
-    // Ryc. 4.5 — wykres pudełkowy krok po kroku; krok 6: pudełko (k = 0) i histogram (k = 1).
+    // wykres pudełkowy krok po kroku; krok 6: pudełko (k = 0) i histogram (k = 1).
     bp: {
       init: function (state) { this.act(state); },
       act: function (state) {
@@ -683,7 +683,7 @@
         return "Gotowy wykres pudełkowy (u góry) obok histogramu tych samych danych (u dołu).";
       }
     },
-    // Ryc. 5.1 — skośność krok po kroku: dane, standaryzacja, trzecie potęgi, bilans.
+    // „Obliczanie skośności” — skośność krok po kroku: dane, standaryzacja, trzecie potęgi, bilans.
     sk: {
       data: function (state, name) {
         if (state.name === name) return state.d;
@@ -738,7 +738,7 @@
         return "Suma " + lcFmt(tot, 1) + " podzielona przez " + n + " daje skośność " + lcFmt(tot / n, 2) + ".";
       }
     },
-    // Ryc. 3.1 — budowa histogramu w 7 krokach; suwak szerokości od kroku 3.
+    // budowa histogramu w 7 krokach; suwak szerokości od kroku 3.
     hist: {
       DEF: { wzrost: [1, 15, 5, 1, "cm"], waga: [2, 20, 5, 1, "kg"], czas_dojazdu: [2, 20, 5, 1, "min"], srednia_ocen: [0.1, 1, 0.3, 0.05, "pkt"] },
       // Zmiana zmiennej przywraca domyślną szerokość i zakres suwaka (jak dawny renderUI w R).
@@ -860,7 +860,7 @@
           }));
       }
     },
-    // Ryc. 2.4 — te same dane w różnych paletach: słupki kierunków (k = 0)
+    // „Jak kolory zmieniają percepcję danych” — te same dane w różnych paletach: słupki kierunków (k = 0)
     // i mapa gęstości wzrost × waga (k = 1, jak stat_density_2d z ggplot2).
     colors: {
       SAFE: ["#e6194B", "#3cb44b", "#4363d8", "#f58231", "#911eb4", "#42d4f4", "#f032e6", "#bfef45", "#fabed4", "#469990",

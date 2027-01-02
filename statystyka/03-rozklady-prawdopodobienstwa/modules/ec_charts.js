@@ -1,7 +1,7 @@
-// Ryciny ECharts drugiej części wykładu: Ryc. 4.2, 5.7, 6.5.
+// Ryciny ECharts drugiej części wykładu: „Ile osób ma dokładnie 170 cm?”, „Zaznacz przedział”, „Mapa zbieżności”.
 // Dane liczy R (data-config w stops_ec.R); tu tylko rysowanie i interakcja.
 //
-// Ryc. 6.5 „Mapa zbieżności” (.lc-ecmap): heatmapa gęstości średniej (wiersz = n,
+// „Mapa zbieżności” (.lc-ecmap): heatmapa gęstości średniej (wiersz = n,
 //   kolor = gęstość względem maksimum wiersza, visualMap) i pod nią histogram
 //   2000 wylosowanych średnich dla wybranego n (seria custom) z dzwonem CTG.
 //   Wiersz wybiera kursor (zdarzenia ECharts) albo uchwyt klawiaturowy ↑/↓.

@@ -70,7 +70,7 @@ Przy projektowaniu ilustracji i przejść od sceny do diagramu stosuj
    z t*, wyprowadzeń).
 7. **Bez dublowania.** Scena nie powtarza widgetu, który już stoi w wykładzie.
    Jeśli robi to samo lepiej, zastępuje go (statystyka 04: sceny z grupką
-   i siatką zastąpiły Ryc. 1.1, 1.2 i 2.1). Jedna historia może iść przez kilka
+   i siatką zastąpiły trzy wcześniejsze ryciny). Jedna historia może iść przez kilka
    rozdziałów, każdy fragment z jedną puentą.
 8. **Kolor niesie znaczenie.** Akcent dla zdarzenia lub trafienia, szałwia dla
    „dobrze” lub dopełnienia, ink przerywany dla prawdziwej wartości. Tokeny
@@ -135,7 +135,7 @@ przejść scenę w przeglądarce, obejrzeć zrzuty.
 - **Przyjdź na przystanek** (pole nad przedziałem) — sztuczna perspektywa.
 - **Sto pracowni, przetasuj kartki** (α, moc, p-wartość) — symulacja
   w kostiumie: nieporadne i mało intuicyjne.
-- **Porównaj wszystkie pary** — istniejąca Ryc. 9.1 jest prostsza w śledzeniu.
+- **Porównaj wszystkie pary** — istniejąca scena „Żelki i trądzik” jest prostsza w śledzeniu.
 - **Za mała siatka** (1.96 a t*) — techniczny szczegół, nie dla inżynierów.
 
 Prototypy jeszcze do oceny: hala i Welch (statystyka 06), drugie kolokwium

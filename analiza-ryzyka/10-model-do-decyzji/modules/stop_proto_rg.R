@@ -37,7 +37,7 @@ i10p8_timeline <- local({
     rs_text(x0 + w * ticks / total, 212, paste(ticks, "h"), 13, rs_col$night, 400))
 })
 
-i10p_8_ui <- i10p_panel("P8", "scena", "Wymiana wentylatorów w ciągu 3000 h pracy", proto = FALSE,
+i10p_8_ui <- i10p_panel("P8", "Scena", "Wymiana wentylatorów w ciągu 3000 h pracy", proto = FALSE,
   i10p8_timeline,
   lc_caption("Jeden pasek to jeden wentylator. Im ciemniejszy, tym wentylator jest starszy."),
   lc_sf_figure("i10_odnowa",

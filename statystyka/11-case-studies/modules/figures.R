@@ -25,7 +25,7 @@ ch1_eda_labels <- c(
   calworks = "Z rodzin na zasiłku (%)"
 )
 
-# Ryc. 1.2: histogram i wykres pudełkowy wybranej zmiennej.
+# „Przegląd zmiennych”: histogram i wykres pudełkowy wybranej zmiennej.
 ch1_eda_fig <- function() {
   vars <- names(ch1_eda_labels)
   variants <- lapply(stats::setNames(vars, vars), function(var) {
@@ -71,7 +71,7 @@ ch1_eda_fig <- function() {
       lc_sf_chart(0, "1.6/1", "280px"), lc_sf_chart(1, "0.8/1", "280px")))
 }
 
-# Ryc. 1.3: mapa korelacji; barwy komórek jak scale_fill_gradient2().
+# „Macierz korelacji”: mapa korelacji; barwy komórek jak scale_fill_gradient2().
 ch1_corr_fig <- function() {
   vars <- c("score", "str", "expenditure", "income", "english", "lunch", "calworks")
   labels_pl <- c(score = "Wynik", str = "STR", expenditure = "Wydatki", income = "Dochód",
@@ -94,7 +94,7 @@ ch1_corr_fig <- function() {
     ratio = "1.25/1", max_height = "400px", legend = TRUE)
 }
 
-# Ryc. 1.4: wynik a STR; pole wyboru koloruje punkty poziomem ubóstwa.
+# „Wynik a liczba uczniów na nauczyciela”: wynik a STR; pole wyboru koloruje punkty poziomem ubóstwa.
 ch1_str_fig <- function() {
   cols <- c("@niebo", "@bursztyn", "@accent")
   smooth <- sf_smooth_lm(ca$str, ca$score, color = "@szalwia", fill_alpha = 0.1)
@@ -112,7 +112,7 @@ ch1_str_fig <- function() {
     ratio = "1.8/1", max_height = "380px", legend = TRUE)
 }
 
-# Ryc. 1.5: dotacje do obiadów względem wyniku i względem STR.
+# dotacje do obiadów względem wyniku i względem STR.
 ch1_conf_fig <- function(y_var, y_label, color) {
   lc_sf_spec(sf_spec(sf_range(ca$lunch), sf_range(ca[[y_var]]),
       c(list(sf_points(ca$lunch, ca[[y_var]], color = "@secondary", size = 5, alpha = 0.3)),
@@ -121,7 +121,7 @@ ch1_conf_fig <- function(y_var, y_label, color) {
     ratio = "1.4/1", max_height = "280px")
 }
 
-# Ryc. 1.6: wyniki w trzech grupach ubóstwa.
+# „Ubóstwo jako wspólne tło”: wyniki w trzech grupach ubóstwa.
 ch1_anova_fig <- function() {
   groups <- split(ca$score, ca$poverty)
   fills <- c("@niebo/0.6", "@bursztyn/0.6", "@accent/0.6")
@@ -152,7 +152,7 @@ ch1_models_data <- function() {
   }))
 }
 
-# Ryc. 1.8: współczynnik przy STR w kolejnych modelach.
+# „Seria modeli i współczynnik przy STR”: współczynnik przy STR w kolejnych modelach.
 ch1_beta_str_fig <- function() {
   df <- ch1_models_data()
   sig <- df$p_str < 0.05
@@ -166,7 +166,7 @@ ch1_beta_str_fig <- function() {
     ratio = "2.4/1", max_height = "250px", legend = TRUE)
 }
 
-# Ryc. 1.9: model wieloraki dla każdego podzbioru predyktorów (2⁵ wariantów).
+# model wieloraki dla każdego podzbioru predyktorów (2⁵ wariantów).
 ch1_reg_fig <- function() {
   preds <- c("str", "income", "english", "lunch", "expenditure")
   table_labels <- c("(Intercept)" = "Wyraz wolny", str = "STR", income = "Dochód (tys. USD)",
@@ -253,7 +253,7 @@ ch2_box_spec <- function(d, ylim = NULL, seed = 92) {
 }
 ch2_desc_fig <- function() lc_sf_spec(ch2_box_spec(pg), ratio = "1.6/1", max_height = "340px")
 
-# Ryc. 2.3: wykresy Q-Q masy w trzech gatunkach (osobne osie pionowe).
+# wykresy Q-Q masy w trzech gatunkach (osobne osie pionowe).
 ch2_qq_fig <- function() {
   sp <- levels(pg$species)
   charts <- lapply(seq_along(sp), function(i) {
@@ -274,7 +274,7 @@ ch2_gh_data <- function(d = pg) {
   gh
 }
 
-# Ryc. 2.4: różnice średnich między parami gatunków (Games-Howell).
+# różnice średnich między parami gatunków (Games-Howell).
 ch2_gh_fig <- function() {
   d <- ch2_gh_data()
   n <- nrow(d)
@@ -290,7 +290,7 @@ ch2_gh_fig <- function() {
     ratio = "2.2/1", max_height = "260px")
 }
 
-# Ryc. 2.5: masa gatunków osobno dla samic i samców.
+# „Masa ciała gatunków osobno dla samic i samców”: masa gatunków osobno dla samic i samców.
 ch2_sex_fig <- function() {
   groups <- levels(pg_sex$plec)
   parts <- lapply(stats::setNames(groups, groups), function(g) {
@@ -335,7 +335,7 @@ ch3_bar_spec <- function(r, fills) {
 }
 tt_keys <- c(`1. klasa` = "@niebo", `2. klasa` = "@wrzos", `3. klasa` = "@bursztyn", `Załoga` = "@ref")
 
-# Ryc. 3.2: odsetek ocalałych według klasy, płci albo wieku.
+# odsetek ocalałych według klasy, płci albo wieku.
 ch3_desc_fig <- function() {
   fills <- list(klasa = tt_keys, plec = c(`Mężczyźni` = "@niebo", `Kobiety` = "@bursztyn"),
                 wiek = c(`Dorośli` = "@niebo", `Dzieci` = "@bursztyn"))
@@ -345,7 +345,7 @@ ch3_desc_fig <- function() {
     ratio = "1.8/1", max_height = "320px")
 }
 
-# Ryc. 3.5: odsetek ocalałych w klasach, osobno dla płci.
+# odsetek ocalałych w klasach, osobno dla płci.
 ch3_sex_fig <- function() {
   groups <- levels(tt$plec)
   lc_sf_spec(
@@ -357,7 +357,7 @@ ch3_sex_fig <- function() {
     ratio = "1.8/1", max_height = "320px")
 }
 
-# Ryc. 3.6: ilorazy szans z regresji logistycznej (oś logarytmiczna: pozycja = 100 · log10).
+# ilorazy szans z regresji logistycznej (oś logarytmiczna: pozycja = 100 · log10).
 ch3_or_fig <- function() {
   tt_m <- tt
   tt_m$klasa <- relevel(tt_m$klasa, "1. klasa")

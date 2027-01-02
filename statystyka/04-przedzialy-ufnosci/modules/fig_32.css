@@ -1,4 +1,4 @@
-/* Ryc. 3.2: kropki na osi, średnia, klamra ± SE i klamra przedziału; rysuje fig_32.js; tokeny --upwr-* */
+/* „Konstruowanie przedziału”: kropki na osi, średnia, klamra ± SE i klamra przedziału; rysuje fig_32.js; tokeny --upwr-* */
 .p32 { padding: .3em 0; }
 .p32-svg svg { display: block; width: 100%; height: auto; }
 .p32-dot { fill: var(--upwr-cat-niebo, #6a9dc4); }
@@ -14,7 +14,7 @@
 .p32-ci-bracket { stroke: var(--upwr-accent); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .p32-val.is-end, .p32-lab.is-end { text-anchor: end; }
 .p32-val.is-start, .p32-lab.is-start { text-anchor: start; }
-/* Ryc. 3.3: dwie grupy i oś różnicy */
+/* „Konstruowanie CI dla różnicy”: dwie grupy i oś różnicy */
 .p32-dot.is-2 { fill: var(--upwr-cat-bursztyn, #c08540); }
 .p32-grp { font: 700 15px var(--upwr-sans); }
 .p32-grp.is-1 { fill: var(--upwr-cat-indygo, #3a5a8a); }

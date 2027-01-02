@@ -6,8 +6,6 @@ Object.assign(motifs,{
 });
 // Dopasowanie po tytule, bo etykiety takie jak „Scena” powtarzają się w rozdziale.
 function selectRiskPanel(panel,number,key,title,chapter,label) {
-  // W 10 wybór oprawy nie rozstrzyga o kolejności ani wersji ćwiczenia.
-  if (number==='R10' && /^P(?:6[AB]|11[AB]|13[AB]|18[AB]) ·/.test(key)) panel.dataset.review = key;
   panel.classList.add('st-approved-b');
   panel.dataset.design = 'B';
   const caption = panel.querySelector('.lc-figure-panel-title');

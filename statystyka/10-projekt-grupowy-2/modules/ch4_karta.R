@@ -78,7 +78,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Karta projektu i plan 
     z pytaniami i hipotezami powtarzają zestaw z rozdziału 2."),
 
   figure_panel(
-    label = "Ryc. 4.1",
+    label = "Karta projektu",
     title = "Karta projektu",
     ch4_karta_ui()
   ),

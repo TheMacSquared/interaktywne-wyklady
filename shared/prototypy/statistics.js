@@ -4,20 +4,13 @@ function reviewPoint(number, key, title) {
 }
 
 function statsIcon(number, key, title, chapter) {
-  if (number==='06' && key.startsWith('6B ·')) return 'student';
-  if (number==='06' && key.startsWith('6C ·')) return 'apple';
-  if (number==='06' && key.startsWith('6D ·')) return 'timerGear';
-  if (number==='06' && key.startsWith('6E ·')) return 'plant';
   if (number==='07' && title.startsWith('Dwa kolokwia')) return 'student';
-  const special = {
-    '01/2.4':'palette','02/5.1':'quartet',
-    '09/1.1':'survey','09/1.4':'house','09/1.7':'matrix','09/1.8':'school','09/1.9':'lab',
-    '09/9.3':'matrix','09/2.1':'school','09/3.1':'survey','09/4.1':'penguin','09/5.1':'film',
-    '09/6.1':'house','09/7.1':'survey','09/8.1':'lab','09/9.1':'student',
-    '03/3.6':'v1','03/2.4':'bus','03/4.10':'bus','05/3.1':'alarm','05/1.1':'phone'
-  };
-  if (special[number+'/'+key]) return special[number+'/'+key];
-  if (number==='11' && key==='Karta projektu') return {ch1:'school',ch2:'penguin',ch3:'ship'}[chapter];
+  const special = {anscombe:'quartet','bus-stop':'bus'};
+  if (special[key]) return special[key];
+  if (number==='09' && key==='case') return {ch2:'school',ch3:'survey',ch4:'penguin',ch5:'film',
+    ch6:'house',ch7:'survey',ch8:'lab',ch9:'student'}[chapter];
+  if (engravings[key] || motifs[key]) return key;
+  if (number==='11' && key==='project-card') return {ch1:'school',ch2:'penguin',ch3:'ship'}[chapter];
   const topics = [
     [/tarantino|film/,'film'], [/hotel|pokoju|mieszka[nń]/,'house'], [/hemoglob|pacjent|laborator/,'lab'],
     [/tabel|macierz|krzyżow|tablic|struktura|podgląd danych|zestawienie/,'matrix'],
@@ -61,12 +54,12 @@ Object.assign(motifs,{
 
 function selectStatsPanel(panel, number, key, title, chapter, label) {
   const netScene = number === '04' && panel.querySelector('#ch2_siatka');
-  const chapterSixScene = number === '06' && /^6[B-E] ·/.test(key);
+  const chapterSixScene = number === '06' && key;
   const exams = number === '07' && panel.querySelector('#ch1_sc_rtm');
   const slope = number === '07' && panel.querySelector('#ch1_sc_slope');
-  const approvedB = slope || exams || chapterSixScene || netScene || (number === '00' && key === '3.2');
+  const approvedB = slope || exams || chapterSixScene || netScene || key === 'phone-library';
   const variant = !approvedB && panel.querySelector('.lc-sc,.lc-exp') ? 'A' : 'B';
-  panel.dataset.point = slope ? 'nachylenie' : exams ? 'kolokwia' : netScene ? 'siatka' : chapterSixScene ? key.slice(0,2) : key;
+  panel.dataset.point = slope ? 'nachylenie' : exams ? 'kolokwia' : netScene ? 'siatka' : key || panel.id;
   panel.classList.add('st-model','st-selected');
   panel.dataset.design = panel.dataset.st = variant;
   const caption = panel.querySelector(':scope > .lc-figure-panel-title,:scope > h4,:scope > h3');
@@ -79,7 +72,7 @@ function selectStatsPanel(panel, number, key, title, chapter, label) {
     caption.before(heading);
     heading.append(caption);
   } else if (header) header.insertAdjacentHTML('afterbegin',art);
-  if (number==='03' && key==='3.6') {
+  if (key==='v1') {
     const chart = panel.querySelector('#s3p_3a .lc-sf-chart');
     const stage = document.createElement('div');
     stage.className = 'st-london-stage';
@@ -87,13 +80,13 @@ function selectStatsPanel(panel, number, key, title, chapter, label) {
     chart.before(stage);
     stage.append(chart);
   }
-  if (number==='05' && key==='1.3') courtScenes(panel);
+  if (key==='court') courtScenes(panel);
   const scene = statsPanorama(number, key, chapter);
   if (scene) panel.querySelector('.st-heading')?.insertAdjacentHTML('afterend',scene);
   if (number==='02' && scatterData[key]) {
     const img=panel.querySelector('img');
     if (img) img.outerHTML=scatterArt(key,scatterData[key],variant);
-    if (key === '5.1') {
+    if (key === 'anscombe') {
       panel.querySelector('.st-heading').insertAdjacentHTML('beforeend', `
         <button type="button" class="st-quartet-toggle" aria-expanded="false"
                 aria-label="Pokaż obserwacje" title="Pokaż obserwacje">
@@ -105,7 +98,7 @@ function selectStatsPanel(panel, number, key, title, chapter, label) {
         </button>`);
     }
   }
-  adaptLists(panel,variant,number==='10' && key==='4.1' ? 'Karta projektu' : label);
+  adaptLists(panel,variant,label);
 }
 
 function startStats() {
@@ -181,7 +174,7 @@ function bindDatasetMap(map) {
   headers.forEach(h=>bind(h,()=>{pinned=pinned===h?null:h;}));
   rows.forEach((row,i)=>{
     const name=row.querySelector('.ddm-name'), num=name.querySelector('.ddm-ch');
-    const id=num.textContent.trim(), key=Number(id)+'.1', chapter='ch'+Number(id);
+    const id=num.textContent.trim(), key='case', chapter='ch'+Number(id);
     const issues=cells[i].map((cell,j)=>cell.firstElementChild ?
       labels[j]+(cell.querySelector('.ddm-ring')?' (drobny problem)':' (poważny problem)'):'').filter(Boolean);
     row.setAttribute('aria-label',[name.textContent.trim(),...issues,row.querySelector('.ddm-chip').textContent].join(', '));

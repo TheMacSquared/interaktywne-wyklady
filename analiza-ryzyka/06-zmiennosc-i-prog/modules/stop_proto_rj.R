@@ -22,7 +22,7 @@ z6p19_css <- tags$style(HTML("
 
 z6p19_ui <- function(num, title, cfg, caption, proto = TRUE) {
   tagList(z6p19_css,
-    z6p_scene_ui(num, "scena", title, "dwa_swiaty", cfg, proto = proto,
+    z6p_scene_ui(num, "Scena", title, "dwa_swiaty", cfg, proto = proto,
       z6p_out("stage"),
       z6p_out("read"),
       tags$div(class = "z6p-nav",

@@ -86,7 +86,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Kryteria krytyczne i k
 
   # Struktura zbioru (jednostka obserwacji, n, typy kolumn)
   figure_panel(
-    label = "Ryc. 2.1",
+    label = "Dane", art = "case",
     title = "Struktura zbioru CASchools",
     width_mode = "text",
     dd_schema("okręg szkolny", 420, c(
@@ -111,7 +111,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Kryteria krytyczne i k
     w kolumnach mają sensowne zakresy."),
 
   figure_panel(
-    label = "Tab. 2.1",
+    label = "Dane",
     title = "CASchools: 420 okręgów szkolnych",
     tab1_table_html()
   ),
@@ -128,7 +128,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Kryteria krytyczne i k
     zakres i wartości, które nie mieszczą się w sensownych granicach."),
 
   figure_panel(
-    label = "Ryc. 2.2",
+    label = "Rycina",
     title = "Rozkład wybranej zmiennej",
     s08_tab1_hist_figure()
   ),
@@ -151,7 +151,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Kryteria krytyczne i k
     i czy prosta dobrze go opisuje."),
 
   figure_panel(
-    label = "Ryc. 2.3",
+    label = "Rycina",
     title = "Wynik testu a cechy okręgu",
     s08_tab1_scatter_figure()
   ),

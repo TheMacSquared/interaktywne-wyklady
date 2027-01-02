@@ -77,7 +77,7 @@ ui <- lecture_page(
   drawer        = jezyk_drawer,
   header_extras = tagList(
     prototype_assets("R01", shared_root),
-    # Łańcuch, ćwiczenia 1.1–1.2, częstość, Venn i siatka zdarzeń działają w przeglądarce
+    # Łańcuch, przypisanie ról, częstość, Venn i siatka zdarzeń działają w przeglądarce
     # (modules/jezyk.js; ryciny lcSF na ECharts), więc także offline.
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),

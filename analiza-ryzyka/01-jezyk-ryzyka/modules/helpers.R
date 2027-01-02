@@ -36,7 +36,7 @@ risk_scenario_items <- data.frame(
 # tak samo na każdych zajęciach i dawać się testować.
 risk_scenario_pool_order <- c("injury", "peel", "cleanup", "slip", "traffic")
 
-# Ćwiczenie 1.2: druga historia z Bananpolu (wózek przy rampie). Zdania są stałe,
+# Przypisanie ról, historia z wózkiem: druga historia z Bananpolu (wózek przy rampie). Zdania są stałe,
 # a studenci przeciągają do nich nazwy ról.
 risk_rampa_items <- data.frame(
   id = c("injury", "hit", "barrier", "reversing", "documents"),
@@ -58,7 +58,7 @@ risk_rampa_items <- data.frame(
   stringsAsFactors = FALSE
 )
 
-# Kolejność zdań ćwiczenia 1.2 — ta sama co w dawnej liście a)–e) przykładu 1.1.
+# Kolejność zdań historii z wózkiem — ta sama co w dawnej liście a)–e) przykładu 1.1.
 risk_rampa_pool_order <- c("injury", "hit", "barrier", "reversing", "documents")
 
 # Mapa z komponentu lc_drop_match() (kod_pola = id_karty) na format oczekiwany
@@ -83,7 +83,7 @@ assignment_to_answers <- function(assignment, items = risk_scenario_items) {
   answers
 }
 
-# Wariant „wiersze” (ćwiczenie 1.2): pola to zdania, karty to role, więc mapa
+# Wariant „wiersze” (historia z wózkiem): pola to zdania, karty to role, więc mapa
 # z lc_drop_match() ma postać id_zdania = kod_roli. Puste pola dostają "".
 rows_assignment_to_answers <- function(assignment, items) {
   answers <- stats::setNames(rep("", length(items$id)), items$id)

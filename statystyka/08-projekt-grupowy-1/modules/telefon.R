@@ -177,17 +177,17 @@ tel_problem <- function() tagList(
     pojedyncza seria testu, a każdy pisał trzy serie. Do analizy potrzebna
     jest jedna tabela, więc najpierw trzeba zdecydować, co będzie jej
     wierszem."),
-  pg_compare("5.5", tel_fig_levels),
+  pg_compare("5.5", "Rycina", tel_fig_levels),
   lc_p("Trzy serie tej samej osoby są do siebie podobne. Kto dobrze wypadł
     w pierwszej, zwykle dobrze wypada w pozostałych."),
-  pg_compare("5.6", tel_fig_series)
+  pg_compare("5.6", "Rycina", tel_fig_series)
 )
 
 tel_decision <- function() tagList(
   lc_p("Pytania zespołu dotyczą osób, więc wierszem zostaje osoba. Trzy serie
     zastępuje ich średnia. Dopiero wtedy zespół łączy obie tabele po kodzie
     osoby."),
-  pg_compare("5.7", tel_fig_merge),
+  pg_compare("5.7", "Rycina", tel_fig_merge),
   tags$ol(
     tags$li(b_("Wspólny klucz."), " Kod osoby jest w obu tabelach i w obu znaczy to samo."),
     tags$li(b_("Łączenie."), " Do ankiety dołączamy średni wynik testu. Osoba bez wyniku zostaje w zbiorze z brakiem danych, zamiast zniknąć bez śladu."),

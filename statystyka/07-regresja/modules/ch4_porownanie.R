@@ -60,7 +60,7 @@ ch4_ui <- list(
       w następnej sekcji."),
 
     figure_panel(
-      label = "Ryc. 4.1", title = "Krok po kroku",
+      label = "Rycina", title = "Krok po kroku",
       full_width = TRUE,
       # Losowanie, modele i tabelę liczy przeglądarka (modules/figures.js, rycina s07_build).
       lc_sf_figure("s07_build", legend = TRUE,
@@ -155,7 +155,7 @@ ch4_ui <- list(
       R² skorygowanego, AIC i BIC."),
 
     figure_panel(
-      label = "Ryc. 4.2", title = "Porównanie modeli regresji",
+      label = "Piaskownica", title = "Porównanie modeli regresji",
       full_width = TRUE,
       # Losowanie, modele i tabelę liczy przeglądarka (modules/figures.js, rycina s07_arena).
       lc_sf_figure("s07_arena", legend = TRUE,
@@ -215,7 +215,7 @@ ch4_ui <- list(
       AIC i BIC dla wybranego stopnia."),
 
     figure_panel(
-      label = "Ryc. 4.3", title = "Wielomian: dopasowanie a uogólnianie",
+      label = "Piaskownica", title = "Wielomian: dopasowanie a uogólnianie",
       full_width = TRUE,
       # Losowanie i dopasowanie liczy przeglądarka (modules/figures.js, rycina s07_poly).
       lc_sf_figure("s07_poly",
@@ -260,7 +260,7 @@ ch4_ui <- list(
       najlepiej."),
 
     figure_panel(
-      label = "Ryc. 4.4", title = "Zbiór uczący i testowy: kiedy model przestaje uogólniać",
+      label = "Piaskownica", title = "Zbiór uczący i testowy: kiedy model przestaje uogólniać",
       full_width = TRUE,
       # Losowanie i dopasowania liczy przeglądarka (modules/figures.js, rycina s07_tt).
       lc_sf_figure("s07_tt",

@@ -26,8 +26,8 @@ f9p_s <- bananpol$fta$suppression_failure   # 0.08
 f9p_or <- risk_gate_or(c(f9p_d, f9p_s))     # 0.126
 f9p_top <- risk_fta_top(f9p_pi, f9p_d, f9p_s)  # 0.00063
 
-# Panel prototypu: złota plakietka „Prototyp P4 · piaskownica”. Po akceptacji
-# proto = FALSE daje zwykłą figurę z etykietą rodzaju.
+# Panel punktu stop: kind to rodzaj plakietki (lc_panel_kinds), proto = TRUE dodaje
+# przy tytule znacznik „prototyp”.
 # Punkty stop przyjęte (KOLEJKA-ZATWIERDZANIA.md, „Decyzje”). Odrzucone warianty
 # (P4A, P5, P11B, P16B, P19B) są usunięte z plików grup.
 f9p_accepted <- c("P1", "P2", "P3", "P4B", "P6A", "P6B", "P7", "P8", "P9", "P10",
@@ -35,17 +35,14 @@ f9p_accepted <- c("P1", "P2", "P3", "P4B", "P6A", "P6B", "P7", "P8", "P9", "P10"
 
 f9p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = !(num %in% f9p_accepted)) {
   body <- tags$div(`data-proto` = num, ...)
-  if (!proto) return(figure_panel(label = kind, title = title, width_mode = width_mode, body))
-  figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,
-    color = upwr_single_alt, width_mode = width_mode, body)
+  figure_panel(label = kind, title = title, width_mode = width_mode, proto = proto, body)
 }
 
 # Obiekt prototypu po nazwie; gdy pliku jeszcze nie ma, panel zastępczy.
 f9p_get <- function(name) {
   obj <- get0(name, inherits = TRUE)
   if (!is.null(obj)) return(obj)
-  figure_panel(label = "Prototyp · w budowie", title = name, color = upwr_single_alt,
-    width_mode = "text", lc_caption("Ten punkt stop nie jest jeszcze zbudowany."))
+  figure_panel(label = "Rycina", title = name, proto = TRUE, width_mode = "text", lc_caption("Ten punkt stop nie jest jeszcze zbudowany."))
 }
 
 # Podpis wariantu nad panelem (np. to samo miejsce w dwóch wersjach do porównania).
@@ -132,9 +129,9 @@ f9p_cards_svg <- function(cards, aria) {
         txt(x + 76, y + 108, k[[3]], 13.5, "f9p-subtle"))
     }, character(1)), collapse = ""))
 }
-# Panel kart: zwykła figura z etykietą „Do zapamiętania”.
+# Panel kart do zapamiętania: zwykła rycina.
 f9p_cards_ui <- function(title, cards, caption = NULL) {
-  figure_panel(label = "Do zapamiętania", title = title, width_mode = "wide", f9p_css,
+  figure_panel(label = "Rycina", title = title, width_mode = "wide", f9p_css,
     f9p_cards_svg(cards, title), if (!is.null(caption)) lc_caption(caption))
 }
 

@@ -50,7 +50,7 @@ i10p17_row <- function(i, label, key, src = NULL) tags$li(
   tags$span(class = "i10memo-num", i), tags$strong(label),
   tags$div(lc_sf_value(key), if (!is.null(src)) tags$small(src)))
 
-i10p_17_ui <- function(config) figure_panel(label = "Notatka", title = "Notatka decyzyjna na jednej stronie", full_width = TRUE,
+i10p_17_ui <- function(config) figure_panel(label = "Piaskownica", title = "Notatka decyzyjna na jednej stronie", full_width = TRUE,
   tags$div(`data-proto` = "P17", i10p_css, i10p17_css,
     i10_reads_figure("i10m_memo", config = c(config, list(missions = i10p_cfg$missions, efficacy = i10p_cfg$efficacy)),
       lc_toolbar(
@@ -95,7 +95,7 @@ i10p18b_say <- c(
     i10p_num(1e4 * i10pf_prev, 0), i10p_num(1e4 * i10pf_worst, 0), i10p_num(1e4 * i10p_cfg$limit, 0))
 )
 
-i10p_18b_ui <- i10p_panel("P18B", "scena", "Kartki z biurka zarządu przed analizą i po niej", i10p_css, i10p18b_css,
+i10p_18b_ui <- i10p_panel("P18B", "Scena", "Kartki z biurka zarządu przed analizą i po niej", i10p_css, i10p18b_css,
   tags$div(class = "i10p18b-wrap",
     lc_segmented("i10p18b_when", NULL, c("Na początku wykładu" = "start", "Po analizie" = "now"), toggle = TRUE),
     tags$div(class = "i10p18b", i10p1_office,

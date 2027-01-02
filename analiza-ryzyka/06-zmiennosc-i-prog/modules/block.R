@@ -594,7 +594,7 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
           ),
           risk_try("przełączaj kształty i porównuj oba końce wykresu z opisem powyżej: dla rozkładu skośnego szukaj łuku, dla ciężkiego ogona rozciągniętej litery S. Sprawdź też, że w środku wszystkie trzy wykresy leżą blisko prostej."),
           # Dawny panel kształtów (17.11.2026): sam wykres kwantylowy; porównanie ogonów jest w P14A
-          risk_sf_panel("Rozszerzenie", "Trzy kształty na wykresie kwantylowym", "z6_shapes",
+          risk_sf_panel("Rycina", "Trzy kształty na wykresie kwantylowym", "z6_shapes",
             controls = lc_segmented("z6_shape", "Kształt", choices = c("Symetryczny" = "normal", "Skośny" = "skew", "Ciężki ogon" = "heavy")),
             config = z6_shapes_config),
           risk_example("6.11", "Pięć pomiarów na wykresie Q–Q",

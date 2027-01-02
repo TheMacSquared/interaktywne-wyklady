@@ -69,7 +69,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależno�
     nazw testów: metody dobierzemy w kolejnych krokach, gdy poznamy dane."),
 
   figure_panel(
-    label = "Karta projektu",
+    label = "Karta projektu", art = "project-card",
     title = "Titanic",
     case_karta(c(
       temat        = "Czy szanse przeżycia katastrofy Titanica zależały od klasy, w której podróżowała dana osoba, i czy tę zależność tłumaczy skład klas pod względem płci i wieku.",
@@ -87,7 +87,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależno�
 
   # Mapa kroków zamiast listy numerowanej
   figure_panel(
-    label = "Ryc. 3.1",
+    label = "Rycina",
     title = "Przebieg analizy",
     case_pipeline(case_steps_ch3)
   ),
@@ -102,7 +102,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależno�
     wybraną cechę. Liczba pod słupkiem to liczebność grupy."),
 
   figure_panel(
-    label = "Ryc. 3.2",
+    label = "Rycina",
     title = "Odsetek ocalałych w grupach",
     ch3_desc_fig()
   ),
@@ -124,7 +124,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależno�
     w wierszach, czyli rozkład przeżycia w każdej klasie."),
 
   figure_panel(
-    label = "Ryc. 3.3",
+    label = "Rycina",
     title = "Klasa a przeżycie",
     ch3_crosstab_ui(),
     ch3_chi2_ui()
@@ -177,7 +177,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależno�
 
   # Płeć jako wspólne tło klasy i przeżycia (siła: V Cramera)
   figure_panel(
-    label = "Ryc. 3.4",
+    label = "Rycina",
     title = "Płeć jako wspólne tło",
     width_mode = "text",
     case_confounder(
@@ -188,8 +188,8 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależno�
   ),
 
   figure_panel(
-    label = "Ryc. 3.5",
-    title = "Odsetek ocalałych w klasach, osobno dla płci",
+    label = "Rycina",
+    title = "Odsetek ocalałych w klasach, osobno dla płci", ref = "przezycie-klasa-plec",
     ch3_sex_fig()
   ),
 
@@ -217,7 +217,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależno�
     mężczyzna z pierwszej klasy. Iloraz poniżej 1 oznacza mniejsze szanse."),
 
   figure_panel(
-    label = "Ryc. 3.6",
+    label = "Rycina",
     title = "Ilorazy szans przeżycia",
     ch3_or_fig()
   ),
@@ -290,7 +290,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Test χ² niezależno�
     tags$li("Wiek jest podzielony tylko na dorosłych i dzieci, bez granicy
       wieku w danych."),
     tags$li("Model zakłada, że różnice między klasami są takie same dla
-      kobiet i mężczyzn. Ryc. 3.5 pokazuje, że tak nie jest: wśród kobiet
+      kobiet i mężczyzn. Rycina {@przezycie-klasa-plec} pokazuje, że tak nie jest: wśród kobiet
       klasa liczyła się dużo bardziej. Uchwyciłaby to interakcja z rozdziału
       03B wykładu 07.")
   ),

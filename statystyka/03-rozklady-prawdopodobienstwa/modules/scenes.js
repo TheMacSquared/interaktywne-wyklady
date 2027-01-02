@@ -405,7 +405,7 @@
   // =========================================================================
   // TRAIL: góra z 5 szlakami; para (jeden na szczycie, drugi na dole) wybiera
   // szlaki losowo i spotyka się, gdy wybierze ten sam. Krok 1: dwóch kolegów,
-  // od kroku 2: zawody par, X = liczba par, które się spotkały (Ryc. 3.5, zaakceptowana 2026-10-29)
+  // od kroku 2: zawody par, X = liczba par, które się spotkały („Spotkanie na szlaku”, zaakceptowana 2026-10-29)
   // =========================================================================
   KINDS.trail = function (cfg, api) {
     var NT = cfg.trails || 5, NP = cfg.pairs || 6, MOUNT = cfg.mountain || "Ślęża";

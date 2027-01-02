@@ -1,7 +1,7 @@
 # PUNKTY STOP — rozdział 5 -----------------------------------------------------
-#   s3p_5a_ui — Ryc. 5.8 „Rozkład normalny w sześciu kierunkach” (cases_chart.js)
-#   s3p_5d_ui — Ryc. 5.9 „Normalny czy nie?” (dane z ankiety; stops56_charts.js)
-#   Ryc. 5.4 i 5.5: stops_ch5_calc.R i stops_ch5_z.R.
+#   s3p_5a_ui — „Rozkład normalny w sześciu kierunkach” (cases_chart.js)
+#   s3p_5d_ui — „Normalny czy nie?” (dane z ankiety; stops56_charts.js)
+#   „Kalkulator z-score”, „Kto bardziej wyjątkowy?”: stops_ch5_calc.R i stops_ch5_z.R.
 # Serwer: s3p_ch5_server(input, output, session).
 
 # ============================================================================
@@ -30,7 +30,7 @@ s3p_5a_cases <- list(
        q = "Jaki odsetek batoników waży mniej niż 50 g z etykiety?")
 )
 
-s3p_5a_ui <- s3p_panel("Ryc. 5.8", "Rozkład normalny w sześciu kierunkach",
+s3p_5a_ui <- s3p_panel("Rycina", "Rozkład normalny w sześciu kierunkach",
   tags$div(class = "lc-cases", `data-config` = jsonlite::toJSON(s3p_5a_cases, auto_unbox = TRUE, digits = NA),
     lc_toolbar(
       lc_group("Kierunek", tags$div(class = "lc-seg", role = "group",
@@ -74,7 +74,7 @@ s3p_5d_vars <- local({
 
 # Rycina liczona w przeglądarce (stops56_charts.js, „s3p-normal”): dane w config,
 # opis wybranej zmiennej w notes.
-s3p_5d_ui <- s3p_panel("Ryc. 5.9", "Normalny czy nie?",
+s3p_5d_ui <- s3p_panel("Rycina", "Normalny czy nie?",
   lc_sf_figure("s3p-normal", ratio = "2.4/1", legend = TRUE, selected = "hk",
     control = lc_group("Zmienna z ankiety", lc_select("s3p_5d_var",
       choices = setNames(names(s3p_5d_vars), vapply(s3p_5d_vars, `[[`, "", "lab")),

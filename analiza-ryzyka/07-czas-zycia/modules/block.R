@@ -621,7 +621,7 @@ zycie_block <- list(id = "zycie", first_num = 0L, title = "Czas życia elementu"
             "     = (η/β) · ∫₀^∞ u^(1/β - 1) · e^(-u) du",
             "     = (η/β) · Γ(1/β) = η · Γ(1 + 1/β)"
           )),
-          figure_panel(label = "Porównanie", title = "Jak czytać parametr β", full_width = FALSE,
+          figure_panel(label = "Rycina", title = "Jak czytać parametr β", full_width = FALSE,
             lc_table(
               data.frame(
                 shape = c("β < 1", "β = 1", "β > 1"),

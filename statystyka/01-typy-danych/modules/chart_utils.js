@@ -1,4 +1,4 @@
-// Wspólne narzędzia rycin ECharts wykładu 01 (Ryc. 3.4, 3.6, 3.9, 3.10, 5.5):
+// Wspólne narzędzia rycin ECharts wykładu 01 („Zarobki w firmie: średnia vs mediana”, „Odporność: średnia vs mediana vs średnia ucięta”, „Percentyle wzrostu studentów”, „Wskaż średnią i medianę”, „Porównaj rozkłady o różnej kurtozie”):
 // statystyki liczone jak w R, losowanie, słupki histogramu (seria custom)
 // i podpisy linii (graphic). Cykl życia, kolory i formatowanie: R/lc_charts.js.
 // Eksport: window.lc01.

@@ -1,7 +1,7 @@
 # Blok 08: Niezawodność systemu -----------------------------------------
 
 system_sciaga_widget <- figure_panel(
-  label = "Ściąga 8.1",
+  label = "Ściąga",
   title = "Architektury, funkcje struktury i wzory",
   full_width = TRUE,
   lc_table(

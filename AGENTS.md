@@ -160,6 +160,10 @@ Nie używaj bold dla całych zdań opisowych, emfazy w środku narracji ani mark
 
 Pattern `strong("Label: treść")` rozbij na `strong("Label:"), " treść"`.
 
+## Plakietki paneli
+
+W statystyce i analizie ryzyka `figure_panel(label = …)` przyjmuje jedną z pięciu nazw: Scena, Piaskownica, Rycina, Ćwiczenie, LOS-stat, albo nazwę materiału (np. Ściąga). Numer i kolor nadaje budowanie strony, więc nie wpisuj ich ręcznie. Odsyłacz w tekście: `ref = "id"` na panelu i `{@id}` w zdaniu („na rycinie {@id}”). Tytuł nie powtarza rodzaju. Zasady: `shared/DESIGN_CONTRACT.md`, sekcja „Plakietki i numeracja paneli”.
+
 ## Styl wizualizacji
 
 ### Wzornik ilustracji

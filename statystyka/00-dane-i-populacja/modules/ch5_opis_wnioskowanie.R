@@ -85,7 +85,7 @@ ch5_ui <- list(
 
     # Droga od populacji do statystyki i z powrotem
     figure_panel(
-      label = "Ryc. 5.1",
+      label = "Rycina",
       title = "Od populacji do statystyki",
       width_mode = "text",
       ch5_flow_diagram()

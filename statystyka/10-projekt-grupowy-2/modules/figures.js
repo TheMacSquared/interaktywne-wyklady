@@ -4,9 +4,9 @@
 // liczy R przy budowaniu (modules/figures.R) i podaje w data-config.
 //
 //   s10_plot     — wykres do hipotezy: rozrzut z prostą i pasem ufności albo pudełka z punktami
-//   s10_beta     — Ryc. 7.1: współczynnik przy beauty w serii modeli
-//   s10_custom   — Ryc. 7.2: model własny z wybranymi kontrolami (regresja w przeglądarce)
-//   s10_data     — Ryc. 1.2: podgląd danych (sortowanie, okno wierszy, zakres kolumn; bez wykresu)
+//   s10_beta     — „Seria modeli kontrolnych”: współczynnik przy beauty w serii modeli
+//   s10_custom   — „Własny model kontrolny”: model własny z wybranymi kontrolami (regresja w przeglądarce)
+//   s10_data     — podgląd danych (sortowanie, okno wierszy, zakres kolumn; bez wykresu)
 //
 // Funkcje liczące są w window.lcS10 (testy: tests/js/stat10.test.js).
 (function () {

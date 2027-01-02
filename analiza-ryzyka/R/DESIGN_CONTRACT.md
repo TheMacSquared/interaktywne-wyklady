@@ -74,7 +74,7 @@ Kanoniczne komponenty:
 | Podsekcja | `lc_h3()` |
 | Akapit narracyjny | `lc_p()` |
 | Siatka tekst + margines | `lc_grid()` |
-| Wykres, tabela, widget | `figure_panel()` |
+| Wykres, tabela, widget | `figure_panel()`; plakietki i numery: [wspólny kontrakt](../../shared/DESIGN_CONTRACT.md#plakietki-i-numeracja-paneli) |
 | Wzór | `lc_formula_box()` |
 | Wzór z objaśnieniem części lub symboli | `risk_formula(notes = …, legend = …)` → `lc_formula_steps()` |
 | Wzór z adnotacjami | `risk_annotated_formula()` |
@@ -447,7 +447,7 @@ Zasady:
    `lc_step_nav()` (kreski); zob. „Widgety krokowe”. Opcje dodatkowe obok
    kroków: `lc_chips()`.
 6. Bez emoji w tytułach, listach, trackerze i statusach. Kod przykładu (A1, B2)
-   trafia do plakietki panelu albo do `lc_index()`.
+   trafia do `lc_index()`; plakietka panelu ma tylko rodzaj i numer.
 7. Podsekcje bez kursywy i ręcznej numeracji: `lc_h3("…", num = "1")`.
 8. Liczby w trackerze i statusach w mono, z kropką dziesiętną (`lc_fmt()`).
 

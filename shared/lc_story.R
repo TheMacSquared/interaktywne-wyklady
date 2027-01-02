@@ -29,7 +29,7 @@ lc_story_button <- function(step, label, icon, variant, disabled = FALSE) {
 # frames: lista list(name, text, svg); svg z rs_scene() albo rs_diagram().
 lc_story <- function(title, frames) {
   n <- length(frames)
-  figure_panel(label = "Przypadek", title = title, width_mode = "wide",
+  figure_panel(label = "Scena", title = title, width_mode = "wide",
     tags$style(HTML(lc_story_css)),
     tags$div(class = "lc-story",
       tags$div(`aria-live` = "polite", lapply(seq_len(n), function(i) tags$div(

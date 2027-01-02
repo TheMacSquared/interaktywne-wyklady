@@ -46,7 +46,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
     gloss("skorygowany R²"), " i ", gloss("AIC"), ". Wykres
     pokazuje współczynnik w kolejnych modelach."),
 
-  figure_panel(label = "Ryc. 7.1", title = "Seria modeli kontrolnych",
+  figure_panel(label = "Rycina", title = "Seria modeli kontrolnych",
     lc_linked_views(ch7_models_table_ui(),
       lc_sf_figure("s10_beta", ratio = "1.4/1", max_height = "280px", config = s10_beta_config),
       seq_along(s10_beta_config$beta))
@@ -79,7 +79,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Model kontrolny", cont
     na poziomie 0.05 są wyróżnione. Wykres pokazuje współczynniki z 95% ",
     gloss("przedział ufności", "przedziałami ufności"), "."),
 
-  figure_panel(label = "Ryc. 7.2", title = "Własny model kontrolny",
+  figure_panel(label = "Piaskownica", title = "Własny model kontrolny",
     # Model liczy przeglądarka (shared/lc_stats.js) z kolumn danych podanych w config
     # (modules/figures.R, rycina s10_custom).
     lc_sf_figure("s10_custom", model_layout = TRUE,

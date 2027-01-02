@@ -4,7 +4,7 @@
 # i stops_ec.R (ryciny ECharts z danymi liczonymi w R). Prefiks s3p_ w nazwach.
 # Wymaga: palette.R, theme_upwr.R, shared.R, lecture_layout.R, helpers.R.
 
-# Panel punktu stop: plakietka „Ryc. X.Y”, tytuł, treść.
+# Panel punktu stop: plakietka z rodzajem (lc_panel_kinds), tytuł, treść.
 s3p_panel <- function(kind, title, ..., width_mode = "wide") {
   figure_panel(label = kind, title = title, width_mode = width_mode, ...)
 }

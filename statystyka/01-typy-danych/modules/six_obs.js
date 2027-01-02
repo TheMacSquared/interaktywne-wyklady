@@ -1,4 +1,4 @@
-// Ryc. 3.5 „Szósta obserwacja we wzorach” (wykład 01): pięć pensji i pole x6.
+// „Szósta obserwacja we wzorach” (wykład 01): pięć pensji i pole x6.
 // Średnią, medianę i rozpisane wzory liczy przeglądarka (dawniej ch3_server).
 // Kontener: div[data-six-obs] z data-config = { base: [...], input, low, ceo, clear }
 // (id pola i przycisków); odczyty to [data-six="mean" | "median"] w tym samym panelu.

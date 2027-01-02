@@ -20,21 +20,18 @@ z6p_mu <- 82
 z6p_sd <- 3
 z6p_c <- 85
 
-# Panel prototypu: złota plakietka „Prototyp P4 · piaskownica”. Po akceptacji
-# proto = FALSE daje zwykłą figurę z etykietą rodzaju.
+# Panel punktu stop: kind to rodzaj plakietki (lc_panel_kinds), proto = TRUE dodaje
+# przy tytule znacznik „prototyp”.
 z6p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = TRUE) {
   body <- tags$div(`data-proto` = num, ...)
-  if (!proto) return(figure_panel(label = risk_capitalize(kind), title = title, width_mode = width_mode, body))
-  figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,
-    color = upwr_single_alt, width_mode = width_mode, body)
+  figure_panel(label = kind, title = title, width_mode = width_mode, proto = proto, body)
 }
 
 # Obiekt prototypu po nazwie; gdy pliku jeszcze nie ma, panel zastępczy.
 z6p_get <- function(name) {
   obj <- get0(name, inherits = TRUE)
   if (!is.null(obj)) return(obj)
-  figure_panel(label = "Prototyp · w budowie", title = name, color = upwr_single_alt,
-    width_mode = "text", lc_caption("Ten punkt stop nie jest jeszcze zbudowany."))
+  figure_panel(label = "Rycina", title = name, proto = TRUE, width_mode = "text", lc_caption("Ten punkt stop nie jest jeszcze zbudowany."))
 }
 
 # Podpis wariantu nad panelem (np. to samo miejsce w dwóch wersjach do porównania).

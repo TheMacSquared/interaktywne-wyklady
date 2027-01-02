@@ -91,7 +91,7 @@ ch1_ui <- list(
 | Sekcja widoczna w TOC | `lc_h2(id, num, title)` |
 | Podsekcja | `lc_h3(title)` |
 | Akapit narracyjny | `lc_p(...)` |
-| Widget/wykres/tabela | `figure_panel(label, title, ..., full_width = TRUE/FALSE)` |
+| Widget/wykres/tabela | `figure_panel(label, title, ..., full_width = TRUE/FALSE)`; `label` to rodzaj panelu (Scena, Piaskownica, Rycina, Ćwiczenie, LOS-stat) albo nazwa materiału, numer dodaje budowanie strony |
 | Wykres z pełnym ekranem | `lc_plot_fullscreen(outputId, height = "300px")` |
 | Notka na marginesie | `margin_callout()` albo `margin_note()` |
 | Następny rozdział | `lc_chapter_next()` |
@@ -217,7 +217,7 @@ Callout floatuje do prawej i **tekst po nim owijał się dookoła**. Zatem:
 margin_callout(label = "Zapamiętaj", "treść", color = "uwaga"),
 lc_h2(id = "ch1-nastepna", num = "§ 2", title = "Następna sekcja"),
 lc_p("Ten tekst owija się obok callout..."),
-figure_panel(label = "Ryc. 1.2", title = "...", full_width = TRUE,  # clears float
+figure_panel(label = "Rycina", title = "...", full_width = TRUE,  # clears float
   plotOutput("plot")
 ),
 ```
@@ -246,7 +246,7 @@ Polskie cudzysłowy typograficzne `„..."` (U+201E/U+201D) mogą być **wewnąt
 | `margin_callout(label, ..., color)` | callout na marginesie; color: `"uwaga"` / `"ok"` / `"wskazowka"` |
 | `margin_note(...)` | lżejsza notka marginalna (kursywa, bez etykiety) |
 | `margin_code_note(code, description, label)` | callout kodu (gold, `⌘`) |
-| `figure_panel(label, ..., title, full_width)` | ramka z plakietką; `full_width=TRUE` czyści floaty |
+| `figure_panel(label, ..., title, full_width)` | ramka z plakietką; `ref` do odsyłaczy `{@id}`, `proto` znacznik „prototyp”; `full_width=TRUE` czyści floaty |
 | `lc_formula_box(...)` | blok wzoru lub krótkiego zapisu matematycznego |
 | `lc_formula_steps(tex, notes, colors, num, footer, attrs)` | wzór z objaśnieniami krokowymi: części `⟦k\|...⟧` w kolorach, pod wzorem karty kroków (cały wzór, kolejne części, wszystkie razem); na telefonie przesuwane palcem (`shared/lc_formula_steps.js`); reguła w `DESIGN_CONTRACT.md` |
 | `lc_formula_annotated(tex, notes, colors, side, above)` | (nie używać w nowych wzorach, zastępuje go `lc_formula_steps()`) wzór ze znacznikami: części `⟦k\|...⟧` w kolorach, krótkie opisy symboli („n: liczba obserwacji”) połączone strzałkami (`shared/lc_formula.js`); `above` stawia wybrane opisy nad wzorem, `side = "right"` daje kolumnę opisów obok wzorów wielowierszowych |

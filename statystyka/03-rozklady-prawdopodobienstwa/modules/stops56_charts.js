@@ -1,8 +1,8 @@
-// Punkty stop rozdziałów 5–6 (stops_ch5.R, stops_ch6.R): Ryc. 5.9, 6.6.
+// Punkty stop rozdziałów 5–6 (stops_ch5.R, stops_ch6.R): „Normalny czy nie?”, „Grupka przyjaciół”.
 // Silnik: window.lcSF, rozkłady i losowanie: window.lcDist, pomocniki: window.lc03Sim (sim_charts.js).
 //
-//   s3p-normal  — Ryc. 5.9 „Normalny czy nie?”: zmienne z ankiety (config) na tle N(m, s)
-//   s3p-friends — Ryc. 6.6 „Grupka przyjaciół”: średnie z zależnych ocen a obietnica CTG
+//   s3p-normal  — „Normalny czy nie?”: zmienne z ankiety (config) na tle N(m, s)
+//   s3p-friends — „Grupka przyjaciół”: średnie z zależnych ocen a obietnica CTG
 (function () {
   "use strict";
   var C = window.lcCharts, S = window.lcSF, D = window.lcDist, U = window.lc03Sim;
@@ -13,7 +13,7 @@
   // Słupki w skali gęstości: [[l, r, gęstość]].
   function density(bins, n) { return bins.map(function (b) { return [b.l, b.r, b.n / (n * (b.r - b.l))]; }); }
 
-  // ---- Ryc. 5.9: Normalny czy nie? ------------------------------------------
+  // ---- Normalny czy nie? ------------------------------------------
   // Statystyki jak w R: s = sd() (mianownik n − 1), skośność mean((v − m)³) / s³.
   function stats5d(v) {
     var m = U.mean(v), s = U.sd(v), out = 0, m3 = 0;
@@ -52,7 +52,7 @@
     }
   };
 
-  // ---- Ryc. 6.6: Grupka przyjaciół -------------------------------------------
+  // ---- Grupka przyjaciół -------------------------------------------
   // 3000 grupek po n osób: wspólny składnik g (zgodność grupki, ρ) i własne oceny e.
   // Ocena prowadzącego w skali 1–10: μ = 6, σ = 2. Stałe ziarno: te same ustawienia
   // dają te same słupki (jak set.seed(3602) w R).

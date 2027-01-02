@@ -30,7 +30,7 @@ ch5_ui <- list(
       a prosta dopasowana do punktów to \\(y = 3 + 0.5x\\)."),
 
     figure_panel(
-      label = "Ryc. 5.1",
+      label = "Rycina", art = "anscombe",
       title = "Kwartet Anscombe’a",
       tags$img(src = "assets/anscombe-quartet.png",
                alt = "Kwartet Anscombe’a: cztery bardzo różne chmury punktów o niemal identycznych statystykach opisowych i korelacji.",
@@ -58,7 +58,7 @@ ch5_ui <- list(
       punkty układają się w literę U."),
 
     figure_panel(
-      label = "Ryc. 5.2",
+      label = "Rycina", art = "parabola",
       title = "Nieliniowość przy r ≈ 0",
       tags$img(src = "assets/correlation-nonlinear.png",
                alt = "Silna zależność w kształcie litery U, dla której korelacja liniowa jest bliska zeru.",
@@ -83,7 +83,7 @@ ch5_ui <- list(
       przeciągać po wykresie."),
 
     figure_panel(
-      label = "Ryc. 5.3",
+      label = "Piaskownica",
       title = "Wpływ wartości odstającej na r",
       tags$div(class = "lc-scat lc-outlier", `data-n` = "50", `data-sd` = "3", `data-shift` = "15",
         lc_toolbar(
@@ -142,7 +142,7 @@ ch5_ui <- list(
       „Osobno” każdą branżę oddzielnie."),
 
     figure_panel(
-      label = "Ryc. 5.4",
+      label = "Rycina",
       title = "Paradoks Simpsona",
       tags$div(class = "lc-scat lc-simpson", `data-config` = scatter_config(simpson_config),
         lc_toolbar(

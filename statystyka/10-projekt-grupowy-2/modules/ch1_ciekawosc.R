@@ -69,7 +69,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i pytania 
 
   # Etapy projektu jako mapa całego wykładu
   figure_panel(
-    label = "Ryc. 1.1",
+    label = "Rycina",
     title = "Etapy projektu badawczego",
     proj_stage_map()
   ),
@@ -81,7 +81,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i pytania 
     dziesięć wierszy; pod tabelą jest opis wszystkich kolumn."),
 
   figure_panel(
-    label = "Ryc. 1.2",
+    label = "Dane", art = "course",
     title = "Podgląd danych",
     # Cała tabela jest w dokumencie; sortowanie, okno wierszy i zakres kolumn obsługuje
     # przeglądarka (modules/figures.js, rycina s10_data).
@@ -195,7 +195,7 @@ ch1_ui <- lecture_chapter(id = "ch1", num = "1", title = "Cel badania i pytania 
     kontaktu z danymi."),
 
   figure_panel(
-    label = "Ryc. 1.3",
+    label = "Rycina",
     title = "Zestawienie wyników (stan początkowy)",
     tr_board_ui(reveal = character(0), show_verdict = TRUE)
   ),

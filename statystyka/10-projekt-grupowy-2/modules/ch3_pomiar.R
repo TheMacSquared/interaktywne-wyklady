@@ -74,7 +74,7 @@ ch3_ui <- lecture_chapter(id = "ch3", num = "3", title = "Pojęcie, wskaźnik i 
     te cztery kroki dla czterech kluczowych pojęć naszego projektu."),
 
   figure_panel(
-    label = "Ryc. 3.1",
+    label = "Rycina",
     title = "Od pojęcia do zmiennej",
     ch3_construct_maps_ui()
   ),

@@ -203,7 +203,7 @@ i10rh_steps <- list(
   list(name = "Jeden blok", say = "Każdy z trzech bloków jest konieczny, więc mnożymy niezawodności. Trzy osobne odpowiedzi zastępuje jedna liczba dla kierownika.",
     read = sprintf("%s = %s, czyli P(S | I) = %s", i10rh_groups$K$calc, i10rh_num(i10rh_groups$K$r), i10rh_num(1 - i10rh_groups$K$r))))
 
-i10p_9_ui <- i10p_scene_ui("P9", "scena", "Redukcja układu chłodzenia do jednej liczby", "szczegoly", proto = FALSE,
+i10p_9_ui <- i10p_scene_ui("P9", "Scena", "Redukcja układu chłodzenia do jednej liczby", "szczegoly", proto = FALSE,
   list(steps = i10rh_steps, groups = lapply(i10rh_groups, function(g) list(name = g$name, calc = g$calc, r = i10rh_num(g$r)))),
   i10rh_css,
   i10p_out("head"),

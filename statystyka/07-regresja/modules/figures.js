@@ -178,7 +178,7 @@
   function stepRole(step, from) { return step === from ? "new" : "known"; }
 
   // ---- Rozdział 1: regresja liniowa ---------------------------------------------
-  // Ryc. 1.2: prosta o zadanych β₀ i β₁ z szumem o odchyleniu σ (te same losowania co w R: config.z).
+  // „Co robią β₀, β₁ i szum?”: prosta o zadanych β₀ i β₁ z szumem o odchyleniu σ (te same losowania co w R: config.z).
   figures.s07_beta = {
     draw: function (v, P, k, state, vals) {
       var b0 = Number(vals.ch1_beta_b0), b1 = Number(vals.ch1_beta_b1), sigma = Number(vals.ch1_beta_sigma), z = state.config.z, pts = [], ys = [-10, 15, b0, b0 + 5*b1 + sigma];
@@ -224,7 +224,7 @@
   }
   var DASH = [6, 5], HELPER = [3, 3];
 
-  // Ryc. 1.3: regresja z korelacji. Pierwszy krok paska („Dane”) to stan 0: sama chmura.
+  // „Jak policzyć regresję z korelacji?”: regresja z korelacji. Pierwszy krok paska („Dane”) to stan 0: sama chmura.
   figures.s07_corr = {
     init: function (state) { state.d = regData(65, 8, 1.6, 4); },
     act: function (state) { state.d = regData(65, 8, 1.6, 4); },
@@ -297,7 +297,7 @@
     }
   };
 
-  // Ryc. 1.5: MNK krok po kroku (kroki 1–6); nowa próba nie zmienia kroku.
+  // „Jak linia staje się modelem”: MNK krok po kroku (kroki 1–6); nowa próba nie zmienia kroku.
   function olsParts(d) {
     var fit = simpleFit(d.x, d.y), altB1 = fit.b1 * 0.45, altB0 = fit.my - altB1 * fit.mx, altSse = 0;
     d.x.forEach(function (x, i) { var e = d.y[i] - altB0 - altB1 * x; altSse += e * e; });
@@ -436,7 +436,7 @@
     update: function (root, state) { SPEC.update(root, state); showReveal(root, state.revealed); }
   };
 
-  // Ryc. 1.9: predykcja z gotowego modelu CASchools dla wpisanej wartości X.
+  // „Użyj równania regresji do przewidywania”: predykcja z gotowego modelu CASchools dla wpisanej wartości X.
   // Wykres bazowy opisuje R (config.variants), współczynniki i teksty są w config.cases.
   function predCase(state, vals) { return state.config.cases[vals.ch1_pred_case] || state.config.cases[Object.keys(state.config.cases)[0]]; }
   function predX(root, cs) {
@@ -494,7 +494,7 @@
     }
   };
 
-  // Ryc. 2.7: ekstrapolacja modelu czytanie ~ dochód poza zakres danych (suwak dochodu).
+  // ekstrapolacja modelu czytanie ~ dochód poza zakres danych (suwak dochodu).
   function verdict(type, title, body) {
     return S.status('<span class="lc-status-' + type + '"><strong>' + title + "</strong></span><p>" + body + "</p>");
   }
@@ -536,7 +536,7 @@
     update: function (root, state) { SPEC.update(root, state); }
   };
 
-  // Ryc. 3.1: model wieloraki CASchools. Tabela i miary każdego modelu są z R (config.html),
+  // „CASchools: model z wieloma predyktorami”: model wieloraki CASchools. Tabela i miary każdego modelu są z R (config.html),
   // współczynniki w config.variants[klucz].coef; grupy kwantylowe i ich mediany też z R.
   // Pierwszy dodany predyktor koloruje grupy, kolejne dzielą wykres na panele.
   var GROUP_COLORS = ["szalwia", "bursztyn", "terakota"];
@@ -659,7 +659,7 @@
   var METRIC_COLS = [{ label: "R²", digits: 3 }, { label: "R² skor.", digits: 3 }, { label: "AIC", digits: 1 }, { label: "BIC", digits: 1 }, { label: "RMSE", digits: 3 }];
   function metricRow(name, m) { return [name, m.r2, m.adjR2, m.aic, m.bic, m.rmse]; }
 
-  // Ryc. 4.1: kolejne predyktory i szum — R² zawsze rośnie, R² skorygowany nie.
+  // „Krok po kroku”: kolejne predyktory i szum — R² zawsze rośnie, R² skorygowany nie.
   figures.s07_build = {
     init: function (state) { state.rows = null; },
     act: function (state) {
@@ -684,7 +684,7 @@
     }
   };
 
-  // Ryc. 4.2: arena czterech modeli; panele miar z własną skalą Y (facet_wrap, scales = "free_y").
+  // „Porównanie modeli regresji”: arena czterech modeli; panele miar z własną skalą Y (facet_wrap, scales = "free_y").
   var ARENA = [["1: nauka", ["godziny_nauki"]], ["2: nauka + frekw.", ["godziny_nauki", "frekwencja"]],
                ["3: nauka + frekw. + stres", ["godziny_nauki", "frekwencja", "stres"]],
                ["4: wszystkie", ["godziny_nauki", "frekwencja", "stres", "sen_h"]]];
@@ -716,7 +716,7 @@
     }
   };
 
-  // Ryc. 4.3: wielomian wybranego stopnia na wylosowanych punktach.
+  // „Wielomian: dopasowanie a uogólnianie”: wielomian wybranego stopnia na wylosowanych punktach.
   figures.s07_poly = {
     init: function (state) { state.d = null; },
     act: function (state, action, root) {
@@ -742,7 +742,7 @@
     }
   };
 
-  // Ryc. 4.4: zbiór uczący i testowy; błąd testowy dla stopni 1–15.
+  // zbiór uczący i testowy; błąd testowy dla stopni 1–15.
   function ttState(state, degree) {
     var t = state.d.train, s = state.d.test, all = [];
     for (var g = 1; g <= 15; g++) {
@@ -777,7 +777,7 @@
   function wrzos() { return C.token("--upwr-cat-wrzos", "#7d5a8c"); }
   function pct(v) { return fmt(v * 100, 1) + "%"; }
 
-  // Ryc. 5.1: próg zaliczenia dzieli wynik czytania na 0/1; model logistyczny z trzema predyktorami.
+  // „Od wyniku punktowego do prawdopodobieństwa zdania”: próg zaliczenia dzieli wynik czytania na 0/1; model logistyczny z trzema predyktorami.
   var CAS_TERMS = [["(Intercept)", "Stała (szanse wyjściowe, nie OR)"], ["income", "Dochód okręgu (tys. USD)"],
                    ["lunch", "Uczniowie z dotacją do obiadu (%)"], ["english", "Angielski jako drugi język (%)"]];
   function casLogit(c, cut) {
@@ -819,7 +819,7 @@
   // p jak lc_pval(): trzy miejsca, poniżej 0.001 „< 0.001”.
   function pText(p) { return p < 0.001 ? "< 0.001" : fmt(p, 3); }
 
-  // Ryc. 5.2: prosta i krzywa logistyczna na stałych danych 0/1 (współczynniki z R w config).
+  // „Liniowy vs logistyczny na danych binarnych”: prosta i krzywa logistyczna na stałych danych 0/1 (współczynniki z R w config).
   figures.s07_linlog = {
     draw: function (v, P, k, state, vals) {
       var c = state.config, x0 = Number(vals.ch5_lin_log_x), lin = [], lg = [];
@@ -849,7 +849,7 @@
       S.esc(label) + '</span><span class="lc-read-value">' + S.esc(String(value)) + "</span></div>";
   }
 
-  // Ryc. 5.3: sigmoida dla β₀ i β₁ z suwaków; przyciski ustawiają gotowe pary.
+  // „Sigmoida w akcji”: sigmoida dla β₀ i β₁ z suwaków; przyciski ustawiają gotowe pary.
   var SIGMOID_PRESETS = { steep: [-5, 0.5], flat: [-1, 0.05], neg: [5, -0.3] };
   function setSlider(root, id, value) {
     var el = root.querySelector("#" + id);
@@ -872,7 +872,7 @@
     }
   };
 
-  // Ryc. 5.4–5.6: jeden model dopasowany w Ryc. 5.4; ryciny 5.5 i 5.6 przerysowują się po dopasowaniu.
+  // Jeden model dopasowany w piaskownicy „Predykcja zdania egzaminu”; „Ilorazy szans” i „Próg klasyfikacji i macierz pomyłek” przerysowują się po dopasowaniu.
   var logitStore = { d: null, fit: null, X: null, jitter: null };
   function redrawOthers(names) {
     names.forEach(function (n) { document.querySelectorAll('.lc-sf[data-fig="' + n + '"]').forEach(function (el) { el.dispatchEvent(new CustomEvent("lc:sf-redraw")); }); });
@@ -914,7 +914,7 @@
       setRole(root, "pred", readout("P(zdanie)", fmt(prob, 3), col) + readout("Prognoza", prob >= 0.5 ? "Prawdopodobnie zda" : "Raczej nie zda", col));
     }
   };
-  // Ryc. 5.5: ilorazy szans z modelu z Ryc. 5.4 (przedziały profilowe jak confint()).
+  // ilorazy szans z modelu z „Predykcja zdania egzaminu” (przedziały profilowe jak confint()).
   var OR_LABELS = ["Wyraz wolny", "Godziny nauki (+1h)", "Średnia ocen (+1 pkt)"];
   figures.s07_or = {
     update: function (root) {
@@ -928,7 +928,7 @@
       setRole(root, "table", S.table([{ label: "Zmienna", row: true }, { label: "β", digits: 3 }, { label: "OR", digits: 3 }, { label: "95% CI (OR)" }, { label: "p" }], rows));
     }
   };
-  // Ryc. 5.6: macierz pomyłek dla progu decyzji (kolor komórki: liczba obserwacji).
+  // „Próg klasyfikacji i macierz pomyłek”: macierz pomyłek dla progu decyzji (kolor komórki: liczba obserwacji).
   function mix(a, b, t) {
     function rgb(h) { h = h.replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
     var x = rgb(a), y = rgb(b);
@@ -944,7 +944,7 @@
   }
   figures.s07_threshold = {
     draw: function (v, P, k, state, vals) {
-      if (!logitStore.fit) return emptySpec(P, "Najpierw dopasuj model w Ryc. 5.4");
+      if (!logitStore.fit) return emptySpec(P, "Najpierw dopasuj model w piaskownicy „Predykcja zdania egzaminu”");
       var m = confusion(Number(vals.ch5_threshold));
       // Kolumny: predykcja Nie/Tak; wiersze: rzeczywistość Nie/Tak (Tak u góry).
       var cells = [[1, 1, m.tn], [2, 1, m.fp], [1, 2, m.fn], [2, 2, m.tp]], vals4 = cells.map(function (c) { return c[2]; });

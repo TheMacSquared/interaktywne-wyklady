@@ -156,7 +156,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Alternatywne wyjaśnie
     obok siebie: rozkład oceny atrakcyjności i rozkład oceny kursu
     w grupach kobiet i mężczyzn."),
 
-  figure_panel(label = "Ryc. 6.1", title = "Płeć a obie zmienne relacji",
+  figure_panel(label = "Rycina", title = "Płeć a obie zmienne relacji",
     lc_plots(
       s10_plot(s10_box_config("gender", "beauty", "Płeć prowadzącego", "Ocena atrakcyjności (beauty)", c("niebo", "wrzos")),
                ratio = "1.5/1", max_height = "300px"),
@@ -177,7 +177,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Alternatywne wyjaśnie
 
   # Płeć wiąże się z obiema zmiennymi, ale w przeciwnych kierunkach
   figure_panel(
-    label = "Ryc. 6.2",
+    label = "Rycina",
     title = "Płeć jako kandydat na zmienną zakłócającą",
     width_mode = "text",
     proj_confounder(
@@ -196,7 +196,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Alternatywne wyjaśnie
     zmiennych, których związek jest wyraźnie większy niż u pozostałych,
     i to zarówno z beauty, jak i z oceną kursu."),
 
-  figure_panel(label = "Ryc. 6.3", title = "Związki cech prowadzącego i kursu z beauty i z oceną kursu",
+  figure_panel(label = "Rycina", title = "Związki cech prowadzącego i kursu z beauty i z oceną kursu",
     ch6_confounder_table_ui()
   ),
 

@@ -2,7 +2,7 @@
 # CHAPTER 4: Statystyki rozrzutu
 # ============================================================================
 
-# Świat autobusów (scena, Ryc. 4.1): 1000 kursów każdej linii,
+# Świat autobusów (scena, „Czekanie na autobus — ta sama średnia, inne ryzyko”): 1000 kursów każdej linii,
 # średnie spóźnienie 2 min. Ziarno ustawiane lokalnie, bez ruszania globalnego RNG.
 ch4_bus_world <- function() {
   old <- if (exists(".Random.seed", envir = globalenv())) get(".Random.seed", envir = globalenv())
@@ -18,7 +18,7 @@ ch4_bus_world <- function() {
 ch4_bus <- ch4_bus_world()
 ch4_bus_limit <- 5  # zapas: autobus o 7:45, jazda 10 min, zajęcia o 8:00
 
-# Ryc. 4.4, 4.7 i 4.8 rysuje stat_charts.js. Opisy dla danych ankiety liczymy
+# „Reguła 68–95–99.7 — czy zawsze działa?”, „Porównanie miar rozrzutu i ich odporności”, „Porównanie zmienności między zmiennymi” rysuje stat_charts.js. Opisy dla danych ankiety liczymy
 # tu z góry; wartości po dopisaniu obserwacji odstających wpisuje przeglądarka.
 ch4_emp_choices <- c("Wzrost (cm)" = "wzrost", "Waga (kg)" = "waga",
                      "Czas dojazdu (min)" = "czas_dojazdu", "Średnia ocen" = "srednia_ocen",
@@ -36,7 +36,7 @@ ch4_emp_notes <- function() {
   })
 }
 
-# Tabela Ryc. 4.7: wartości wpisuje stat_charts.js po każdej zmianie danych.
+# Tabela „Porównanie miar rozrzutu i ich odporności”: wartości wpisuje stat_charts.js po każdej zmianie danych.
 ch4_comp_table_ui <- function() {
   x <- student_data$wzrost
   start <- c(range = paste(lc_fmt(diff(range(x)), 1), "cm"), iqr = paste(lc_fmt(IQR(x), 1), "cm"),
@@ -72,7 +72,7 @@ ch4_cv_table_ui <- function() {
 ch4_grp_choices <- c("Wzrost (cm)" = "wzrost", "Waga (kg)" = "waga",
                      "Czas dojazdu (min)" = "czas_dojazdu", "Średnia ocen" = "srednia_ocen")
 
-# Tabele Ryc. 4.6 dla każdej pary zmienna × podział (klucz „zmienna|grupy”).
+# Tabele „Wykresy pudełkowe w grupach” dla każdej pary zmienna × podział (klucz „zmienna|grupy”).
 ch4_grp_notes <- function() {
   keys <- expand.grid(v = unname(ch4_grp_choices), g = c("plec", "kierunek"), stringsAsFactors = FALSE)
   notes <- lapply(seq_len(nrow(keys)), function(i) {
@@ -130,7 +130,7 @@ ch4_ui <- list(
 
     # Scena: czekanie na autobus A/K
     figure_panel(
-      label = "Ryc. 4.1",
+      label = "Scena",
       width_mode = "text",
       scene_widget("ch4_bus_scene",
         title = "Czekanie na autobus — ta sama średnia, inne ryzyko",
@@ -220,7 +220,7 @@ ch4_ui <- list(
       i odchylenie standardowe."),
 
     figure_panel(
-      label = "Ryc. 4.2",
+      label = "Rycina",
       lc_sf_figure("sd", bare = TRUE, body = lc_step_widget("ch4_sd",
         title = "Obliczanie odchylenia standardowego",
         steps = c("Dane", "Odchylenia od średniej", "Wariancja i SD"),
@@ -253,7 +253,7 @@ ch4_ui <- list(
 
     # Wzorcowa krzywa dzwonowa z pasami ±1, ±2, ±3 SD
     figure_panel(
-      label = "Ryc. 4.3",
+      label = "Rycina",
       title = "Reguła 68–95–99.7 na rozkładzie normalnym",
       width_mode = "text",
       lc_sf_figure("regula", ratio = "2.2/1", max_height = "300px")
@@ -263,7 +263,7 @@ ch4_ui <- list(
       i podaje, jaki odsetek danych naprawdę w nich leży."),
 
     figure_panel(
-      label = "Ryc. 4.4",
+      label = "Rycina",
       title = "Reguła 68–95–99.7 — czy zawsze działa?",
       lc_sf_figure("emp", ratio = "1.7/1", max_height = "400px",
         control = lc_segmented("ch4_emp_var", "Zmienna", ch4_emp_choices, toggle = TRUE),
@@ -319,7 +319,7 @@ ch4_ui <- list(
       i 200 cm."),
 
     figure_panel(
-      label = "Ryc. 4.5",
+      label = "Rycina",
       # Krok 6: niskie pudełko (wykres 0) nad histogramem (wykres 1).
       tags$style(HTML("
         #ch4_bp[data-lc-step='6'] .lc-sf-chart[data-k='0'] { aspect-ratio: 5 / 1 !important; min-height: 6em; }
@@ -361,7 +361,7 @@ ch4_ui <- list(
       na płeć albo kierunek studiów; pod wykresem są statystyki każdej grupy."),
 
     figure_panel(
-      label = "Ryc. 4.6",
+      label = "Rycina",
       title = "Wykresy pudełkowe w grupach",
       lc_sf_figure("groups", ratio = "1.6/1", max_height = "400px",
         control = lc_segmented("ch4_grp_var", "Zmienna ilościowa", ch4_grp_choices, toggle = TRUE),
@@ -407,7 +407,7 @@ ch4_ui <- list(
       maksimum."),
 
     figure_panel(
-      label = "Ryc. 4.7",
+      label = "Piaskownica",
       title = "Porównanie miar rozrzutu i ich odporności",
       lc_sf_figure("comp", ratio = "1.8/1", max_height = "380px",
         toolbar = tagList(
@@ -465,7 +465,7 @@ ch4_ui <- list(
       z ankiety (po lewej) z ich współczynnikami zmienności (po prawej)."),
 
     figure_panel(
-      label = "Ryc. 4.8",
+      label = "Rycina",
       title = "Porównanie zmienności między zmiennymi",
       lc_sf_figure("spread", charts = 2, ratio = "1.4/1", max_height = "350px",
         headings = list("SD: wartości nieporównywalne", "CV: wartości porównywalne"),

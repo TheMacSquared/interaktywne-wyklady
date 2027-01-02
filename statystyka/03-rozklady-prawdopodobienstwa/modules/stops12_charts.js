@@ -1,11 +1,11 @@
-// Punkty stop rozdziałów 1–2 (stops_ch1.R, stops_ch2.R, stops_ch2_var.R): Ryc. 1.1, 2.2, 2.3, 2.4, 2.5.
+// Punkty stop rozdziałów 1–2 (stops_ch1.R, stops_ch2.R, stops_ch2_var.R): „Stos kostek”, „Ile wraca z 1 zł”, „Ubezpieczenie telefonu”, „Dwie trasy na egzamin”, „Pasy wypłat”.
 // Silnik: window.lcSF, rozkłady i losowanie: window.lcDist, pomocniki: window.lc03Sim (sim_charts.js).
 //
-//   d03-dice   — Ryc. 1.1 „Stos kostek”: kafelki rzutów, potem słupki częstości
-//   d03-back   — Ryc. 2.2 „Ile wraca z 1 zł”: średnia wygrana z gier na skali log.
-//   d03-phone  — Ryc. 2.3 „Ubezpieczenie telefonu”: dwa rozkłady bilansu roku
-//   d03-routes — Ryc. 2.4 „Dwie trasy na egzamin”: gęstości gamma i pola spóźnienia
-//   d03-pays   — Ryc. 2.5 „Pasy wypłat”: chmury wypłat trzech loterii i klamry ±SD
+//   d03-dice   — „Stos kostek”: kafelki rzutów, potem słupki częstości
+//   d03-back   — „Ile wraca z 1 zł”: średnia wygrana z gier na skali log.
+//   d03-phone  — „Ubezpieczenie telefonu”: dwa rozkłady bilansu roku
+//   d03-routes — „Dwie trasy na egzamin”: gęstości gamma i pola spóźnienia
+//   d03-pays   — „Pasy wypłat”: chmury wypłat trzech loterii i klamry ±SD
 //
 // Dane i stałe teksty przychodzą z R w data-config; losowanie i stan są w przeglądarce.
 (function () {
@@ -40,7 +40,7 @@
 
   var FIGS = {};
 
-  // ---- Ryc. 1.1: stos kostek ----------------------------------------------------
+  // ---- stos kostek ----------------------------------------------------
   FIGS.dice = {
     init: function (state) { state.rolls = []; },
     act: function (state, name) {
@@ -93,7 +93,7 @@
     }
   };
 
-  // ---- Ryc. 2.2: ile wraca z 1 zł ------------------------------------------------
+  // ---- ile wraca z 1 zł ------------------------------------------------
   // Oś liczby gier logarytmiczna: rysujemy log10(n) i podpisujemy potęgi dziesięciu.
   function logLabels(top) {
     var out = {};
@@ -189,7 +189,7 @@
     }
   };
 
-  // ---- Ryc. 2.3: ubezpieczenie telefonu -----------------------------------------
+  // ---- ubezpieczenie telefonu -----------------------------------------
   function phoneScene(insured) {
     var phone = '<g transform="'+(insured?'translate(51 79) rotate(-13)':'translate(44 111) rotate(-31)')+'">'+
       '<rect x="-13" y="-23" width="26" height="46" rx="4" fill="#263e50"/><rect x="-10" y="-19" width="20" height="36" rx="2" fill="#c6edf5" stroke="none"/>'+
@@ -258,7 +258,7 @@
     }
   };
 
-  // ---- Ryc. 2.4: dwie trasy na egzamin ------------------------------------------
+  // ---- dwie trasy na egzamin ------------------------------------------
   function routeColors() { return { A: H.cat("indygo", "#3a5a8a"), B: H.cat("terakota", "#b25838") }; }
   function roadScene(key) {
     var city = key === "B", color = routeColors()[key];
@@ -336,7 +336,7 @@
     }
   };
 
-  // ---- Ryc. 2.5: pasy wypłat -----------------------------------------------------
+  // ---- pasy wypłat -----------------------------------------------------
   var KEYS = ["A", "B", "C"], ROWS = { A: 3, B: 2, C: 1 };
   function payColors() { return { A: H.cat("grafit", "#2d3b3d"), B: H.cat("terakota", "#b25838"), C: H.cat("indygo", "#3a5a8a") }; }
   function popSd(a) { var m = H.mean(a), s = 0; for (var i = 0; i < a.length; i++) s += (a[i] - m) * (a[i] - m); return Math.sqrt(s / a.length); }

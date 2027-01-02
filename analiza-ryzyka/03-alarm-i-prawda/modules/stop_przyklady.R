@@ -94,7 +94,7 @@ a3_stop_examples_css <- "
 "
 
 a3_stop_examples_ui <- figure_panel(
-  label = "Przykład",
+  label = "Ćwiczenie",
   title = "Próg reakcji p* = c/L w trzech firmach",
   full_width = TRUE,
   tags$style(HTML(a3_stop_examples_css)),

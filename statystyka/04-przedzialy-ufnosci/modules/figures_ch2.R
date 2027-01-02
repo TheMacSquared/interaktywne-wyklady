@@ -1,7 +1,7 @@
 # RYCINY — rozdział 2 -----------------------------------------------------------
-#   fig_2a_ui — Ryc. 2.1 „Odwrócenie: od μ do x̄ i z powrotem” (JS: fig_ch2.js).
+#   fig_2a_ui — „Odwrócenie: od μ do x̄ i z powrotem” (JS: fig_ch2.js).
 #     Puenta: x̄ leży w pasie μ ± 1.96·SE dokładnie wtedy, gdy przedział x̄ ± 1.96·SE łapie μ.
-#   fig_2_draw() — próby dla Ryc. 2.2 (ci_explorers.R).
+#   fig_2_draw() — próby dla „Sto badań: stos i mapa trafień” (ci_explorers.R).
 
 # Świat wykładu: wzrost N(170, 10) cm, grupka n = 25.
 fig_2_mu    <- 170
@@ -19,7 +19,7 @@ fig_2_draw <- function(k, n = fig_2_n, mu = fig_2_mu, sigma = fig_2_sigma) {
 # (2a) POJĘCIE „PRZECIĄGNIJ x̄” — tylko UI, rysunek i logika w fig_ch2.js
 # ============================================================================
 
-fig_2a_ui <- fig_panel("2a", "Ryc. 2.1", "Odwrócenie: od μ do x̄ i z powrotem", width_mode = "text",
+fig_2a_ui <- fig_panel("2a", "Piaskownica", "Odwrócenie: od μ do x̄ i z powrotem", width_mode = "text",
   tags$style(HTML("
     .fig-flip-stage svg { display: block; width: 100%; height: auto; touch-action: none;
       user-select: none; -webkit-user-select: none; cursor: pointer; }

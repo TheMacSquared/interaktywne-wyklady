@@ -1,8 +1,8 @@
 # RYCINY — rozdział 3 -----------------------------------------------------------
-#   fig_3a_stats() — przedziały grup i różnicy dla Ryc. 3.4 (ci_explorers.R).
+#   fig_3a_stats() — przedziały grup i różnicy dla „Rozsuń grupy i znajdź pułapkę” (ci_explorers.R).
 
 # ============================================================================
-# (3a) Dwie linie płatków — obliczenia dla Ryc. 3.4
+# (3a) Dwie linie płatków — obliczenia dla „Rozsuń grupy i znajdź pułapkę”
 # ============================================================================
 
 fig_3a_n   <- 120

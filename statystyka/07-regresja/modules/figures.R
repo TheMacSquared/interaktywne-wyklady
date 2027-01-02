@@ -18,7 +18,7 @@ s07_html <- function(...) as.character(tagList(...))
 # Rozdział 1
 # ---------------------------------------------------------------------------
 
-# Ryc. 1.1: anatomia prostej — wyraz wolny przy X = 0, trójkąt nachylenia o podstawie 1
+# „Z czego składa się prosta regresji”: anatomia prostej — wyraz wolny przy X = 0, trójkąt nachylenia o podstawie 1
 # i pionowy odcinek błędu jednego punktu.
 ch1_anatomy_fig <- function() {
   b0 <- 1.5; b1 <- 0.8
@@ -48,10 +48,10 @@ ch1_anatomy_fig <- function() {
     ratio = "1.6/1", max_height = "340px")
 }
 
-# Ryc. 1.2: te same losowania co dawniej na serwerze (set.seed(101); rnorm(80) razy σ).
+# „Co robią β₀, β₁ i szum?”: te same losowania co dawniej na serwerze (set.seed(101); rnorm(80) razy σ).
 ch1_beta_config <- local({ set.seed(101); list(z = round(rnorm(80), 5)) })
 
-# Ryc. 1.4: regresja do średniej na stałych danych (regression_to_mean_data()):
+# „Najlepsi i najsłabsi na drugim kolokwium”: regresja do średniej na stałych danych (regression_to_mean_data()):
 # trzy warianty grupy, odczyty średnich grupy na obu kolokwiach.
 ch1_rtm_fig <- function() {
   d <- regression_to_mean_data()
@@ -92,7 +92,7 @@ ch1_rtm_fig <- function() {
 # Wzór złożony w HTML (fragmenty z data-config nie przechodzą przez MathJax przy budowaniu).
 s07_hbox <- function(...) tags$div(class = "lc-formula-box", tags$span(class = "lc-hmath", HTML(paste0(...))))
 
-# Ryc. 1.6: cztery scenariusze na stałych ziarnach (jak dawniej na serwerze).
+# „Kiedy nachylenie jest istotne?”: cztery scenariusze na stałych ziarnach (jak dawniej na serwerze).
 ch1_pval_scenarios <- list(
   strong_positive = list(seed = 3101, n = 70, beta0 = 6, beta1 = 1.25, sigma = 3.0),
   none            = list(seed = 3102, n = 70, beta0 = 6, beta1 = 0.00, sigma = 4.2),
@@ -149,7 +149,7 @@ ch1_pval_fig <- function() {
     after = tagList(tags$div(`data-role` = "table"), tags$div(`data-role` = "verdict")))
 }
 
-# Ryc. 1.7: każda para zmiennych CASchools opisana przy budowaniu (wykres, tabela,
+# „CASchools: od tabeli wyników do interpretacji”: każda para zmiennych CASchools opisana przy budowaniu (wykres, tabela,
 # odpowiedź). Odpowiedź odsłania przycisk; zmiana pary ją chowa (rycina s07_reveal).
 ch1_cas_x_choices <- c(
   "Dochód okręgu (income)" = "income",
@@ -258,7 +258,7 @@ ch1_cas_fig <- function() {
       tags$div(`data-reveal` = "after", hidden = NA, tags$div(`data-role` = "summary"), tags$div(`data-role` = "answer"))))
 }
 
-# Ryc. 1.9: cztery gotowe modele; wartość X wpisuje student, predykcję liczy przeglądarka
+# „Użyj równania regresji do przewidywania”: cztery gotowe modele; wartość X wpisuje student, predykcję liczy przeglądarka
 # (rycina s07_pred) ze współczynników zaokrąglonych jak w tabeli.
 .ch1_fmt_coef <- function(x) {
   if (abs(x) >= 1) sprintf("%.2f", x) else format(signif(x, 3), scientific = FALSE)
@@ -300,7 +300,7 @@ ch1_pred_fig <- function() {
 # Rozdział 2
 # ---------------------------------------------------------------------------
 
-# Ryc. 2.1: dane z prostą, reszty względem przewidywanych (z linią loess jak
+# „Reszty na danych CASchools”: dane z prostą, reszty względem przewidywanych (z linią loess jak
 # geom_smooth) i wykres Q-Q reszt dla czterech modeli CASchools.
 ch2_resid_fig <- function() {
   parts <- lapply(.ch2_resid_specs, function(s) {
@@ -341,7 +341,7 @@ ch2_resid_fig <- function() {
     after = tags$div(`data-role` = "verdict"))
 }
 
-# Ryc. 2.2: ustawione przykłady obserwacji wpływowej.
+# „Kiedy jeden punkt przestawia prostą”: ustawione przykłady obserwacji wpływowej.
 ch2_infl_fig <- function() {
   base <- data.frame(x = c(1, 2, 3, 4, 5, 5.5, 6, 7, 8, 8.5, 9, 10, 11, 12),
                      e = c(3, -4, 2, 5, -3, 1, -5, 4, -2, 3, -4, 2, -1, -2))
@@ -372,7 +372,7 @@ ch2_infl_fig <- function() {
     ratio = "1.6/1", max_height = "340px")
 }
 
-# Ryc. 2.3: ta sama prosta, trzy poziomy szumu (set.seed(103) jak dawniej).
+# „To samo X i Y, różna siła wyjaśniania”: ta sama prosta, trzy poziomy szumu (set.seed(103) jak dawniej).
 ch2_r2_compare_fig <- function() {
   set.seed(103)
   sigmas <- c("Niskie R²" = 12.0, "Średnie R²" = 4.0, "Wysokie R²" = 0.9)
@@ -391,7 +391,7 @@ ch2_r2_compare_fig <- function() {
     ratio = "0.85/1", max_height = "320px")
 }
 
-# Ryc. 2.4: kwartet Anscombe'a — zestaw z prostą i wykres jego reszt.
+# „Ta sama prosta, to samo R², cztery różne historie”: kwartet Anscombe'a — zestaw z prostą i wykres jego reszt.
 ch2_ansc_fig <- function() {
   sets <- c("1", "2", "3", "4")
   fmt <- function(v) formatC(v, format = "f", digits = 2)
@@ -421,7 +421,7 @@ ch2_ansc_fig <- function() {
     ratio = "1.3/1", max_height = "340px")
 }
 
-# Ryc. 2.5: przeuczenie — wielomiany stopnia 1, 4 i 12 na tych samych danych (set.seed(26)).
+# „Przeuczenie: dopasowanie kontra generalizacja”: przeuczenie — wielomiany stopnia 1, 4 i 12 na tych samych danych (set.seed(26)).
 ch2_overfit_fig <- function() {
   set.seed(26)
   f <- function(x) 4.8 * sin(x)
@@ -454,7 +454,7 @@ ch2_overfit_fig <- function() {
         lc_col("train_rmse", "RMSE trening", digits = 2), lc_col("test_rmse", "RMSE test", digits = 2)))))
 }
 
-# Ryc. 2.6: pasmo ±RMSE wokół prostej dla czterech modeli CASchools.
+# „RMSE i zakres Y na danych CASchools”: pasmo ±RMSE wokół prostej dla czterech modeli CASchools.
 ch2_rmse_fig <- function() {
   parts <- lapply(.ch2_rmse_specs, function(s) {
     d <- .cas_data
@@ -490,7 +490,7 @@ ch2_rmse_fig <- function() {
     after = tags$div(`data-role` = "interp"))
 }
 
-# Ryc. 2.7: ekstrapolacja — punkty i model z R, prognozę dla suwaka liczy przeglądarka (s07_extrap).
+# ekstrapolacja — punkty i model z R, prognozę dla suwaka liczy przeglądarka (s07_extrap).
 ch2_extrap_config <- local({
   m <- lm(read ~ income, data = .cas_data)
   list(x = round(.cas_data$income, 3), y = round(.cas_data$read, 2),
@@ -523,7 +523,7 @@ ch3_bins <- function(x, labels) {
   list(g = as.integer(g) - 1L, levels = levels(g), med = unname(tapply(x, g, median, na.rm = TRUE)))
 }
 
-# Ryc. 3.1: tabela i miary każdego modelu (Y × zestaw predyktorów) liczy R przy budowaniu;
+# „CASchools: model z wieloma predyktorami”: tabela i miary każdego modelu (Y × zestaw predyktorów) liczy R przy budowaniu;
 # wykresy (grupy, panele, linie) rysuje przeglądarka ze współczynników (rycina s07_multi).
 ch3_multi_fig <- function() {
   d <- .cas_data
@@ -580,7 +580,7 @@ ch3_multi_fig <- function() {
     after = tags$div(`data-role` = "coefs"))
 }
 
-# Ryc. 3.2: trzy kroki na stałych danych — opisy rysunku, teksty i tabela z R (rycina s07_steps).
+# „Efekt pozorny i kontrola zmiennych”: trzy kroki na stałych danych — opisy rysunku, teksty i tabela z R (rycina s07_steps).
 ch3_control_fig <- function() {
   d <- .cas_data
   step_scatter <- function(x, xl) sf_spec(sf_range(x), sf_range(d$read), list(
@@ -626,7 +626,7 @@ ch3_control_fig <- function() {
       extra = tags$div(`data-role` = "info")))
 }
 
-# Ryc. 3.3: współliniowość na ustawionych przykładach (collinearity_case()).
+# „Gdy predyktory mówią prawie to samo”: współliniowość na ustawionych przykładach (collinearity_case()).
 ch3_case_fig <- function() {
   cases <- c(weak = "weak", cancel = "cancel", flip = "flip")
   captions <- list(
@@ -694,7 +694,7 @@ ch3b_species_points <- function(d, x, y, alpha) {
 }
 ch3b_species_legend <- function() sf_legend(c("Adelie", "Chinstrap", "Gentoo"), list("@szalwia", "@bursztyn", "@terakota"))
 
-# Ryc. 3B.1: paradoks Simpsona w trzech krokach (rycina s07_steps).
+# paradoks Simpsona w trzech krokach (rycina s07_steps).
 ch3b_simpson_fig <- function() {
   d <- .penguins_data
   simple <- lm(bill_depth_mm ~ bill_length_mm, data = d)
@@ -736,7 +736,7 @@ ch3b_simpson_fig <- function() {
       body = tagList(tags$div(class = "lc-sf-legend", hidden = NA), lc_sf_chart(0, "2/1", "440px"))))
 }
 
-# Ryc. 3B.4: model addytywny i model z interakcją (warianty z R).
+# model addytywny i model z interakcją (warianty z R).
 ch3b_interaction_fig <- function() {
   d <- .penguins_data
   sp <- levels(d$species)
@@ -778,13 +778,13 @@ ch3b_interaction_fig <- function() {
 # Rozdział 5
 # ---------------------------------------------------------------------------
 
-# Ryc. 5.1: dane CASchools do modelu logistycznego liczonego w przeglądarce (rycina s07_caslogit).
+# „Od wyniku punktowego do prawdopodobieństwa zdania”: dane CASchools do modelu logistycznego liczonego w przeglądarce (rycina s07_caslogit).
 ch5_cas_config <- local({
   d <- .cas_data
   list(income = round(d$income, 4), read = round(d$read, 2), lunch = round(d$lunch, 4), english = round(d$english, 4))
 })
 
-# Ryc. 5.2: stały przykład 0/1; prosta i krzywa logistyczna dopasowane w R (rycina s07_linlog).
+# „Liniowy vs logistyczny na danych binarnych”: stały przykład 0/1; prosta i krzywa logistyczna dopasowane w R (rycina s07_linlog).
 ch5_linlog_config <- local({
   x <- seq(0, 40, length.out = 180)
   p <- 1 / (1 + exp(-(-7 + 0.35 * x)))

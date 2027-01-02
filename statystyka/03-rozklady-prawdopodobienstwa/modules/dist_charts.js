@@ -3,11 +3,11 @@
 // rozkłady: window.lcDist (shared/lc_dist.js). Scenariusze, kolory
 // i podpisy przychodzą z R w data-config (jedno źródło definicji).
 //
-//   pmf    — lizaki P(X = k) kilku scenariuszy (Ryc. 3.4, 3.8, 3.11)
-//   pdf    — krzywe gęstości z polem (Ryc. 4.6, 4.8, 5.11, 5.12, 5.14)
-//   compare — cztery rozkłady dyskretne obok siebie z E(X) i ±SD (Ryc. 3.12)
-//   normal — eksploracja N(μ, σ) z regułą 68–95–99.7 i presetami (Ryc. 5.2)
-//   zprob  — pole pod N(0, 1): P(Z < a), P(Z > a), P(a < Z < b) (Ryc. 5.6)
+//   pmf    — lizaki P(X = k) kilku scenariuszy („Rozkład dwumianowy B(n, p)”, „Rozkład Poissona Pois(λ)”, „Rozkład geometryczny Geom(p)”)
+//   pdf    — krzywe gęstości z polem („Rozkład jednostajny U(a, b)”, „Rozkład wykładniczy Exp(λ)”, „Rozkład χ²(df)”, „Rozkład t-Studenta t(df)”, „Rozkład LogN(μ, σ)”)
+//   compare — cztery rozkłady dyskretne obok siebie z E(X) i ±SD
+//   normal — eksploracja N(μ, σ) z regułą 68–95–99.7 i presetami
+//   zprob  — pole pod N(0, 1): P(Z < a), P(Z > a), P(a < Z < b) („Kalkulator prawdopodobieństw N(0, 1)”)
 (function () {
   "use strict";
   var C = window.lcCharts, S = window.lcSF, D = window.lcDist;
@@ -97,7 +97,7 @@
   FIGS.pdf = {
     draw: function (v, P, k, state, vals) {
       var cfg = state.config, defs = chosen(cfg, v), curves = defs.slice();
-      // Ryc. 5.12: N(0, 1) jako odniesienie (drugie pole wyboru).
+      // „Rozkład t-Studenta t(df)”: N(0, 1) jako odniesienie (drugie pole wyboru).
       if (cfg.normal && vals[cfg.normal] === "on") curves.push({ label: "N(0, 1)", color: "#999999", normal: true });
       if (!curves.length) return null;
       var xs = pdfGrid(cfg.dist, defs.length ? defs : curves), top = 0, layers = [];
@@ -116,7 +116,7 @@
     update: function (root, state, v) { statsList(root, chosen(state.config, v)); }
   };
 
-  // ---- Ryc. 3.12: cztery rozkłady w siatce 2 × 2 -----------------------------
+  // ---- cztery rozkłady w siatce 2 × 2 -----------------------------
   var COMPARE = [
     { key: "unif", xs: [1, 2, 3, 4, 5, 6], p: function () { return 1 / 6; }, mu: 3.5, sd: Math.sqrt(35 / 12), color: "niebo" },
     { key: "binom", xs: range(0, 20), p: function (k) { return D.dbinom(k, 20, 0.3); }, mu: 6, sd: Math.sqrt(20 * 0.3 * 0.7), color: "bursztyn" },
@@ -139,7 +139,7 @@
              aria: (cfg.titles ? cfg.titles[k] : c.key) + ": E(X) = " + fmt(c.mu, 2) + ", SD = " + fmt(c.sd, 2) };
   };
 
-  // ---- Ryc. 5.2: eksploracja N(μ, σ) ------------------------------------------
+  // ---- eksploracja N(μ, σ) ------------------------------------------
   function num(root, id) { var el = root.querySelector("#" + id); return el ? Number(el.value) : NaN; }
   function setRange(root, id, r) {
     var el = root.querySelector("#" + id), out = root.querySelector('output[data-value="' + id + '"]');
@@ -190,7 +190,7 @@
     }
   };
 
-  // ---- Ryc. 5.6: pole pod N(0, 1) ---------------------------------------------
+  // ---- „Kalkulator prawdopodobieństw N(0, 1)”: pole pod N(0, 1) ---------------------------------------------
   function zprob(type, a, b) {
     return type === "less" ? D.pnorm(a) : type === "greater" ? 1 - D.pnorm(a) : Math.max(0, D.pnorm(b) - D.pnorm(a));
   }

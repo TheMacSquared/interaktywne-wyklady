@@ -1,7 +1,7 @@
 # PUNKTY STOP — rozdział 6 i domknięcie wykładu ----------------------------------
-#   s3p_6b_ui — Ryc. 6.6 piaskownica „Grupka przyjaciół” (przypadek brzegowy: zależność;
+#   s3p_6b_ui — piaskownica „Grupka przyjaciół” (przypadek brzegowy: zależność;
 #               stops56_charts.js)
-#   s3p_d2_ui — Ryc. 6.7 domknięcie „Drzewo rodu rozkładów”: dwumianowy i Poisson
+#   s3p_d2_ui — domknięcie „Drzewo rodu rozkładów”: dwumianowy i Poisson
 #               obok siebie jako „ile sukcesów?” w próbach i w czasie,
 #               geometryczny i wykładniczy jako „ile czekać?”
 # Serwer: s3p_ch6_server(input, output, session).
@@ -12,7 +12,7 @@
 
 # Rycina liczona w przeglądarce (stops56_charts.js, „s3p-friends”): symulacja
 # z ziarnem losowana od nowa przy zmianie ρ lub n.
-s3p_6b_ui <- s3p_panel("Ryc. 6.6", "Grupka przyjaciół",
+s3p_6b_ui <- s3p_panel("Piaskownica", "Grupka przyjaciół",
   lc_sf_figure("s3p-friends", ratio = "2.4/1", legend = TRUE, selected = "indep",
     control = list(
       lc_sf_slider("s3p_6b_rho", "Jak bardzo grupka myśli podobnie (ρ)", 0, 0.8, 0, 0.1),
@@ -93,7 +93,7 @@ s3p_d2_svg <- local({
     edges, boxes, '</svg>'))
 })
 
-s3p_d2_ui <- s3p_panel("Ryc. 6.7", "Drzewo rodu rozkładów",
+s3p_d2_ui <- s3p_panel("Rycina", "Drzewo rodu rozkładów",
   s3p_d2_svg,
   lc_caption("Górne dwa wiersze to te same pytania zadane w dwóch sytuacjach: ile sukcesów i ile czekać — w policzalnych próbach albo w czasie lub przestrzeni, gdzie sukcesów może być dowolnie wiele. Strzałka prowadzi od rozkładu do tego, który z niego powstaje. Liczby sukcesów przy dużym n lub λ zbiegają się w rozkładzie normalnym (CTG), a z niego wyrastają rozkłady potrzebne do wnioskowania.")
 )

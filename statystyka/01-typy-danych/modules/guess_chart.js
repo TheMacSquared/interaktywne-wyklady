@@ -1,4 +1,4 @@
-// Gra „zgadnij średnią i medianę” (Ryc. 3.10). Rundy losowane w przeglądarce według
+// Gra „zgadnij średnią i medianę” („Wskaż średnią i medianę”). Rundy losowane w przeglądarce według
 // tych samych zasad co dawniej w R: 200 obserwacji z rozkładu symetrycznego (normalny),
 // prawoskośnego (gamma + przesunięcie) albo lewoskośnego (100 − gamma), zaokrąglone
 // do 0.1. Pierwsze kliknięcie to typowana średnia, drugie — mediana; przed odsłonięciem

@@ -10,7 +10,7 @@ s3p_54_field <- function(label, role, value) {
 }
 
 s3p_54_js <- function(title, mode, canvases) {
-  s3p_panel("Ryc. 5.4", title,
+  s3p_panel("Kalkulator", title,
     tags$div(class = "lc-zcalc", `data-mode` = mode,
       lc_toolbar(
         s3p_54_field("μ", "mu", 65), s3p_54_field("σ", "sd", 10), s3p_54_field("x", "x", 80),

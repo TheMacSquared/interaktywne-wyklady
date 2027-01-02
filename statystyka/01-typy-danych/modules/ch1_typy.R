@@ -2,7 +2,7 @@
 # CHAPTER 1: Typy danych
 # ============================================================================
 
-# Opisy typów zmiennych pokazywane po kliknięciu liścia drzewa (Ryc. 1.2).
+# Opisy typów zmiennych pokazywane po kliknięciu liścia drzewa („Taksonomia typów danych”).
 .ch1_leaf_info <- list(
   ciagla = list(
     label = "Ciągłe", color = type_colors["ilosciowa_ciagla"],
@@ -56,7 +56,7 @@ ch1_ui <- list(
 
     # Kierunki zakodowane 1–4 i „średni kierunek” na osi
     figure_panel(
-      label = "Ryc. 1.1",
+      label = "Rycina",
       title = "Średnia z kodów kierunków",
       width_mode = "text",
       lc_sf_figure("kierunek", ratio = "2.6/1", max_height = "260px")
@@ -85,7 +85,7 @@ ch1_ui <- list(
       drzewa pokazują przykłady z naszej ankiety."),
 
     figure_panel(
-      label = "Ryc. 1.2",
+      label = "Rycina",
       title = "Taksonomia typów danych",
       div(class = "taxonomy-tree",
         tags$ul(
@@ -176,7 +176,7 @@ ch1_ui <- list(
       Przełącznik nad wykresami zamienia je na wykresy źle dobrane do typu."),
 
     figure_panel(
-      label = "Ryc. 1.3",
+      label = "Rycina",
       title = "Cztery typy zmiennych — jeden wykres na typ",
       lc_sf_figure("types",
         control = checkboxInput("ch1_show_bad", "Pokaż źle dobrane wykresy", value = FALSE),
@@ -253,7 +253,7 @@ ch1_ui <- list(
       wierszy."),
 
     figure_panel(
-      label = "Ryc. 1.4",
+      label = "Dane", art = "class-survey",
       title = "Pierwsze 10 obserwacji — nasz zbiór danych",
       lc_table(head(student_data, 10), scroll = TRUE, sticky_first = TRUE,
                label = "Pierwsze 10 obserwacji ankiety")
@@ -277,7 +277,6 @@ ch1_ui <- list(
     figure_panel(
       label = "Narzędzie",
       title = "Śledź zmienną przez cały kurs",
-      color = upwr_single_alt,
       p(
         "Wybierz jedną zmienną ilościową. Każdy kolejny rozdział pokaże,
          jakie nowe informacje dają kolejne narzędzia statystyczne zastosowane

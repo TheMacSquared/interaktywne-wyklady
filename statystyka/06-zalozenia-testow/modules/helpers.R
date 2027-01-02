@@ -111,12 +111,14 @@ s06_fill_table <- function(table) {
 # ============================================================================
 # PROTOTYPY PUNKTÓW STOP 6B–6E (2026-11-09; 6A odrzucony)
 # ============================================================================
-# Złota plakietka „Prototyp <nr> · <rodzaj>”, jak w wykładzie 04. Lista
+# Plakietka z rodzajem panelu i znacznik „prototyp” przy tytule. Lista
 # propozycji i kolejka decyzji: PUNKTY-STOP-PROPOZYCJA.md, KOLEJKA-ZATWIERDZANIA.md.
 
+p6_art <- c("6B" = "student", "6C" = "apple", "6D" = "timerGear", "6E" = "plant")
+
 p6_panel <- function(num, kind, title = NULL, ..., width_mode = "text") {
-  figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,
-    color = upwr_single_alt, width_mode = width_mode, ...)
+  figure_panel(label = kind, title = title, width_mode = width_mode, proto = TRUE,
+    art = p6_art[[num]], ...)
 }
 
 # 6B: kwantyle teoretyczne i pierwsza grupa 20 osób (stała, żeby kadry były powtarzalne).

@@ -71,6 +71,47 @@ nie zmienia wyglądu kroków, przycisków, tabel ani nawigacji wzoru.
   Typografia tabel, obramowania i odstępy wspólnych kontrolek są w
   `shared/shared_styles.css`. Nie powielamy ich w stylach wariantów.
 
+## Plakietki i numeracja paneli
+
+Obowiązuje w statystyce i analizie ryzyka (decyzja z 2 stycznia 2027). Każdy
+`figure_panel()` ma na plakietce jedną z pięciu nazw. Nazwa mówi studentowi, co
+robi z panelem, a nie jak panel powstał.
+
+| Plakietka | Co robi student | Kolor (jasny / ciemny motyw) |
+|---|---|---|
+| Scena | śledzi historię: wymyśloną albo prawdziwą | terakota `#a84e2f` / `#d27a59` |
+| Piaskownica | zmienia warunek albo losuje i patrzy, co się dzieje | niebieski `#3a5a8a` / `#8aa8dc` |
+| Rycina | ogląda wykres, schemat albo zestawienie; może przechodzić kroki i przełączać gotowe warianty | grafit `#2d3b3d` / `#b8c7c4` |
+| Ćwiczenie | śledzi rozwiązany przykład, odpowiada na pytanie albo rozwiązuje zadanie | śliwkowy `#7d5672` / `#c89ab9` |
+| LOS-stat | wykonuje analizę w programie | ciemne złoto `#8a6414` / `#d6b15b` |
+
+- Piaskownicę od ryciny odróżnia jedno: czy student zmienia warunek lub losuje
+  dane. Same kroki i przełączanie gotowych wariantów to rycina.
+- Kolor wynika z nazwy (tokeny `--lc-panel-*` w `shared_styles.css`), więc nie
+  podajemy `color`. Bordo zostaje dla definicji, zieleń dla poprawnej odpowiedzi.
+- **Numer** to numer wykładu i kolejny panel tego rodzaju w wykładzie, np.
+  „Piaskownica 5.3”. Nadaje go `lc_number_panels()` przy budowaniu strony; nie
+  wpisujemy go w kodzie. W wykładzie 00 numery zaczynają się od 0.1.
+- **Odsyłacz w tekście:** panel dostaje `ref = "id"`, a tekst znacznik
+  `{@id}`, który przy budowaniu zmienia się w numer z odnośnikiem. Rodzaj
+  piszemy sami, w odpowiednim przypadku: „na rycinie {@reszty}”. Do panelu
+  z innego wykładu odsyłamy treścią („badanie IQ z wykładu 04”), nie numerem.
+  Znacznik działa w treści wykładu (`ui`), nie w osobnych plikach JS.
+- **Materiały** mają szarą plakietkę z nazwą, bez numeru. Dozwolone nazwy:
+  Dane, Film, Hipoteza, Kalkulator, Karta projektu, Lista kontrolna, Narzędzie,
+  Słownik, Ściąga (`lc_panel_materials` w `lecture_layout.R`).
+- Budowanie zatrzymuje się na innej nazwie plakietki i na odsyłaczu do panelu,
+  którego nie ma.
+- **Tytuł** nie powtarza rodzaju ani numeru: „Moneta i kostka”, nie „Symulacja:
+  moneta i kostka”.
+- Panel, którego formę jeszcze sprawdzamy, ma zwykłą plakietkę i znacznik
+  „prototyp” przy tytule (`proto = TRUE`).
+- Ilustrację panelu wybiera tytuł albo `art = "nazwa"`, nigdy numer.
+- Rodzaje z [PUNKTY-STOP.md](../PUNKTY-STOP.md) służą do planowania; przekład na
+  plakietki jest tam w tabeli.
+
+Kursy matematyczne (algebra, analiza) mają na razie własne plakietki.
+
 ## Ilustracje i prototypy punktów stop
 
 Duże powierzchnie widgetu (pasek kroków, nagłówek tabeli, tło opisu)
@@ -95,8 +136,8 @@ wcześniej niż opowieść, przenieś go do kadru z odkryciem.
 
 **Trzy role ilustracji w punkcie stop**
 
-1. **Scena otwierająca**. Jeśli można wskazać bohatera, miejsce i pytanie, pokaż je w pierwszym kadrze. Dymek może wyrażać przypuszczenie bohatera. Wynik należy do późniejszego kroku. Jeśli tekst od razu mówi o obserwacjach, zmieść scenę i dane w jednym widoku (statystyka 00, ryc. 2.1 oraz 02, ryc. 2.1).
-2. **Scena zintegrowana**. Gdy działanie studenta zmienia sytuację, powiąż rekwizyty ze stanem symulacji. Przykładowo zegar i autobus w 01, ryc. 4.1 korzystają z tego samego czasu. Przy przejściu od osoby do punktu zachowaj jej wartości i położenie początkowe animacji (02, ryc. 4.1).
+1. **Scena otwierająca**. Jeśli można wskazać bohatera, miejsce i pytanie, pokaż je w pierwszym kadrze. Dymek może wyrażać przypuszczenie bohatera. Wynik należy do późniejszego kroku. Jeśli tekst od razu mówi o obserwacjach, zmieść scenę i dane w jednym widoku (statystyka 00, „Kto zdał egzamin ze statystyki?” oraz 02, „Kto dostaje mandat?”).
+2. **Scena zintegrowana**. Gdy działanie studenta zmienia sytuację, powiąż rekwizyty ze stanem symulacji. Przykładowo zegar i autobus w scenie „Czekanie na autobus” (statystyka 01) korzystają z tego samego czasu. Przy przejściu od osoby do punktu zachowaj jej wartości i położenie początkowe animacji (statystyka 02, „Czy pensja rośnie ze stażem?”).
 3. **Ilustracja pomocnicza**. Gdy najważniejsze jest porównanie liczb, wystarczy mały portret lub przedmiot. Jeśli znak reprezentuje obserwację, zachowaj jego liczebność, pozycję i znaczenie w legendzie. Nie dodawaj rekwizytów, które można pomylić z obserwacjami. W doświadczeniu z dziesięcioma filiżankami ma być widocznych dokładnie dziesięć filiżanek.
 
 Najpierw wykorzystaj istniejący krok. Nowy panel wymagający dodatkowego kliknięcia, zmiana momentu odsłonięcia albo wybór między dwiema interpretacjami wymaga wspólnego przeglądu. Przy wykresie bez historii można zupełnie pominąć ilustrację. Sprawdź widok początkowy, stan po akcji, skrajne liczebności i powrót. Wspólne elementy scen statystyki znajdują się w [story_art.js](../statystyka/R/story_art.js).
@@ -111,8 +152,8 @@ jednoznacznie wskazywać mówiącego.
 ### Porównywanie wariantów
 
 Przy przeglądzie wariantów zostaw oryginał na miejscu. Pod nim umieść
-porównywalne wersje w żółtej obwódce z etykietami „Prototyp A”,
-„Prototyp B” itd. Każda wersja ma własny stan kontrolek. Po zatwierdzeniu
+porównywalne wersje w żółtej obwódce, z „Prototyp A”, „Prototyp B” itd.
+w tytule. Każda wersja ma własny stan kontrolek. Po zatwierdzeniu
 pokaż wybraną wersję w miejscu oryginału, bez obwódki, etykiety prototypu
 i dodatkowych kopii. Jeśli wybór jest niejasny, zachowaj warianty do
 wspólnego przeglądu i zapytaj o konkretny punkt.
@@ -192,7 +233,7 @@ Kanoniczne komponenty:
 | Podsekcja | `lc_h3()` |
 | Akapit narracyjny | `lc_p()` |
 | Siatka tekst + margines | `lc_grid()` |
-| Wykres, tabela, widget | `figure_panel()` |
+| Wykres, tabela, widget | `figure_panel()`; zob. „Plakietki i numeracja paneli” |
 | Wzór | `lc_formula_box()` |
 | Wzór z opisem elementów (karty kroków, na telefonie przesuwane palcem) | `lc_formula_steps()` |
 | Metryki i statystyki | `lc_readouts()` + `lc_readout()` |
@@ -334,7 +375,7 @@ na ECharts 6.1.0 (`https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.
 pełna biblioteka). Do zakończenia migracji obie biblioteki działają obok
 siebie w tym samym `lcCharts`; nowe i przepisywane widgety używają ECharts.
 Stan: wykłady 01, 02, 03 i 05 bez Chart.js; zostaje 04 (warianty B, ECharts
-ma już Ryc. 4.2).
+ma już „Zero braków”).
 Analiza ryzyka przechodzi na ECharts wykład po wykładzie (decyzja 2026-11-13,
 pilot: 04 — sceny i wszystkie wykresy, ryciny `lcSF`); wykresy Chart.js w 05
 działają obok. Wykresy R, których na razie nie przenosimy, są w wersji offline
@@ -361,9 +402,9 @@ zamrożone.
   siatki (`outerBoundsMode: "none"`), żeby osie pozostały wyrównane.
 - Wiele serii tła (lejek): jedna seria `lines` z `polyline: true` zamiast
   serii na każdą próbę; renderer `"canvas"`.
-- Wzorce: statystyka 03 — Ryc. 4.3 (`area_chart.js`, uchwyty), 4.4
-  (`cdf_chart.js`, dwa wykresy i kursor), 4.5 (`quantile_chart.js`, `graphic`),
-  1.2 (`lejek_chart.js`, canvas i komunikaty z serwera).
+- Wzorce: statystyka 03 — pole pod krzywą (`area_chart.js`, uchwyty), dystrybuanta
+  (`cdf_chart.js`, dwa wykresy i kursor), kwantyl (`quantile_chart.js`, `graphic`),
+  lejek (`lejek_chart.js`, canvas i komunikaty z serwera).
 - Build offline wbudowuje `echarts.min.js` w plik (`build_offline.R`);
   widget z `data-ready` jest odtwarzany z czystej kopii, więc działa bez serwera.
 
@@ -446,15 +487,15 @@ jest dostępne jako `window.lcCharts`:
   `keyValue(event, value, min, max, step, largeStep)` obsługuje wspólne
   klawisze jednowymiarowe; krok i ograniczenia określa widget.
 
-Wykres pola pod krzywą (03, Ryc. 4.3) ma uchwyty granic dostępne klawiszem
+Wykres pola pod krzywą (03, „Ile osób ma około 170 cm?”) ma uchwyty granic dostępne klawiszem
 Tab. Strzałki przesuwają granicę o 0.5 cm, Shift ze strzałką o 5 cm, Home/End
 do krańca dostępnego zakresu. Granice zachowują kolejność a ≤ b. Obwódka
 uchwytu pojawia się przy obsłudze klawiaturą; nie dodajemy pól liczbowych do
 tej demonstracji pojęcia. Krótkie podsumowanie dla czytnika ekranu aktualizuje
 się po operacji klawiaturowej i po zakończeniu przeciągania, nie przy każdym ruchu.
 
-Pierwsza kolejka rozszerzeń obejmuje 01 / Ryc. 3.9 i 3.10, 02 / Ryc. 5.3
-oraz 03 / Ryc. 4.4 i 4.5. Percentyl steruje rzędem p (1 lub 10 punktów
+Pierwsza kolejka rozszerzeń obejmuje percentyle oraz wskazywanie średniej
+i mediany (01), wartość odstającą (02), dystrybuantę i kwantyl (03). Percentyl steruje rzędem p (1 lub 10 punktów
 procentowych). Typy średniej i mediany są niezależne, mogą się przecinać
 i nie ujawniają wyniku przed odsłonięciem. Punkt odstający ma kontrolkę 2D:
 lewo/prawo zmienia X, góra/dół Y; tylko dopisane punkty trafiają do kolejności
@@ -462,8 +503,9 @@ Tab. Dystrybuanta zachowuje wybór klawiaturowy do świadomego kliknięcia
 wykresu. W kwantylu uchwyt jest ukryty w trybie „znam p”, a zmiana x ponownie
 chowa odpowiedź. Motyw i S/M/L nie zmieniają danych ani stanu odsłonięcia.
 
-Druga kolejka obejmuje 01 / Ryc. 3.4 i 5.5, 02 / Ryc. 4.3 i 4.4 oraz
-03 / Ryc. 5.3, 5.5 i 5.7. Pensja prezesa ma uchwyt dopiero po dodaniu.
+Druga kolejka obejmuje zarobki w firmie i kurtozę (01), siłę korelacji
+i nachylenie (02) oraz dwie krzywe normalne, porównanie wyjątkowości i zaznaczanie
+przedziału (03). Pensja prezesa ma uchwyt dopiero po dodaniu.
 Kurtoza, rozrzut i nachylenie mają pionowe slidery; klawiatura przerywa
 animację presetów. Każda krzywa normalna ma uchwyt 2D: ←/→ zmieniają μ,
 ↑ zmniejsza σ (podnosi szczyt), ↓ zwiększa σ. W porównaniu wyjątkowości
@@ -474,7 +516,8 @@ zachowuje widok i parametry. `axisTitle(text, width, fontSize)` zawija długie t
 w `beforeLayout`, zamiast zmniejszać napisy. Marginesy osi muszą pomieścić
 cały uchwyt również przy Home/End i dużej czcionce.
 
-Trzecia kolejka (01 / Ryc. 2.3 i 3.6, 02 / Ryc. 5.4, 03 / Ryc. 1.2 i 5.4)
+Trzecia kolejka (wykres kołowy a słupkowy i odporność miar w 01, paradoks Simpsona
+w 02, lejek i kalkulator z-score w 03)
 korzysta z istniejących kontrolek, bez nowych uchwytów. Motyw i S/M/L nie
 wymieniają instancji, nie losują danych ani nie odsłaniają odpowiedzi.
 Lejek zachowuje skalę logarytmiczną i trwającą animację, Simpson wybrany
@@ -729,7 +772,7 @@ Zasady:
    `lc_step_nav()` (kreski); zob. „Widgety krokowe”. Opcje dodatkowe obok
    kroków: `lc_chips()`.
 6. Bez emoji w tytułach, listach, trackerze i statusach. Kod przykładu (A1, B2)
-   trafia do plakietki panelu albo do `lc_index()`.
+   trafia do `lc_index()`; plakietka panelu ma tylko rodzaj i numer.
 7. Podsekcje bez kursywy i ręcznej numeracji: `lc_h3("…", num = "1")`.
 8. Liczby w trackerze i statusach w mono, z kropką dziesiętną (`lc_fmt()`).
 

@@ -94,7 +94,7 @@ a3_total_out <- function(key, cls = NULL, ...) {
 }
 
 a3_stop_total_panel <- function(trees) figure_panel(
-  label = "Przykład",
+  label = "Ćwiczenie",
   title = "Prawdopodobieństwo alarmu w trzech sytuacjach",
   full_width = TRUE,
   tags$style(HTML(a3_stop_total_css)),

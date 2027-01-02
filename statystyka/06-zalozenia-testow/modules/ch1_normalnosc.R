@@ -117,7 +117,7 @@ ch1_ui <- lecture_chapter(
       faktyczne wartości (kwantyle próbkowe). Każdy punkt to jedna obserwacja."),
 
     # PROTOTYP 6B (2026-11-09): kolejka do wykresu Q-Q
-    p6_panel("6B", "pojęcie", "Wykres Q-Q to dwie kolejki obok siebie",
+    p6_panel("6B", "Rycina", "Wykres Q-Q to dwie kolejki obok siebie",
       scene_widget("ch1_p6b", "Kolejka według wzrostu i kolejka idealna",
         steps = c("Kolejka", "Według wzrostu", "Idealna kolejka", "Wykres Q-Q"),
         labels = rep("Nowa grupa", 4),
@@ -162,7 +162,7 @@ ch1_ui <- lecture_chapter(
       i wykres Q-Q."),
 
     figure_panel(
-      label = "Ryc. 1.1",
+      label = "Piaskownica",
       title = "Histogram + Q-Q plot",
       # Losowanie i oba wykresy liczy przeglądarka (modules/figures.js, rycina s06_normality).
       lc_sf_figure("s06_normality",
@@ -205,9 +205,9 @@ ch1_ui <- lecture_chapter(
       test dla danych wylosowanych w poprzednim panelu."),
 
     figure_panel(
-      label = "Ryc. 1.2",
+      label = "Piaskownica",
       title = "Shapiro–Wilk — wynik obok Q-Q plotu",
-      # Wynik liczy przeglądarka dla próby z Ryc. 1.1 (rycina s06_sw).
+      # Wynik liczy przeglądarka dla próby z „Histogram + Q-Q plot” (rycina s06_sw).
       s06_result_figure("s06_sw",
         lc_toolbar(
           lc_sf_action("test", "ch1_test_norm", "Policz test Shapiro–Wilka", variant = "solid")
@@ -238,14 +238,14 @@ ch1_ui <- lecture_chapter(
 
     # Odsetek odrzuceń H₀ w teście Shapiro-Wilka a liczebność
     figure_panel(
-      label = "Ryc. 1.3",
+      label = "Rycina",
       title = "Jak często Shapiro-Wilk odrzuca normalność",
       width_mode = "text",
       lc_sf_figure("s06_power", ratio = "16/10", max_height = "460px", config = ch1_sw_power_config)
     ),
 
     # PROTOTYP 6C (2026-11-09): ten sam rozkład, n = 20 i n = 2000
-    p6_panel("6C", "przypadek brzegowy", "Ten sam kształt, inny werdykt",
+    p6_panel("6C", "Rycina", "Ten sam kształt, inny werdykt",
       scene_widget("ch1_p6c", "Masa jabłek z jednego sadu: 20 sztuk i 2000 sztuk",
         steps = c("20 jabłek", "2000 jabłek"),
         labels = rep("Nowy zbiór", 2),
@@ -303,7 +303,7 @@ ch1_ui <- lecture_chapter(
       logarytmów (po prawej)."),
 
     figure_panel(
-      label = "Ryc. 1.4",
+      label = "Piaskownica",
       title = "Efekt transformacji logarytmicznej",
       lc_sf_figure("s06_transform",
         control = lc_sf_slider("ch1_trans_n", "n", 30, 200, 80, 10),

@@ -20,9 +20,9 @@
   function roles(P) {
     return { ci: P.niebo, miss: P.terakota, hit: P.szalwia, est: P.bursztyn, sec: P.secondary,
              hyp: C.token("--upwr-cat-indygo", "#3a5a8a"),
-             // Napisy grup jak Ryc. 3.3: ciemniejsze odcienie kolorów kropek.
+             // Napisy grup jak „Konstruowanie CI dla różnicy”: ciemniejsze odcienie kolorów kropek.
              grp1: C.token("--upwr-cat-indygo", "#3a5a8a"), grp2: C.token("--upwr-cat-terakota", "#b25838"),
-             // Zero na osi różnicy: przerywana szara linia jak „brak różnicy” na Ryc. 3.3.
+             // Zero na osi różnicy: przerywana szara linia jak „brak różnicy” na „Konstruowanie CI dla różnicy”.
              zeroLine: function (y) { return { type: "vline", x: 0, from: y[0], to: y[1], color: P.ref, width: 1.3, dash: [4, 4] }; } };
   }
   // Rozmiary jak w moście ggplot→ECharts: punkt o średnicy 2.1 · size,
@@ -67,7 +67,7 @@
   }
   function range(n) { var out = []; for (var i = 1; i <= n; i++) out.push(i); return out; }
 
-  // ---- Wygląd przedziałów (ci_look.js, jak Ryc. 3.2–4.3) ---------------------------
+  // ---- Wygląd przedziałów (ci_look.js, jak „Konstruowanie przedziału”–„Konstruowanie CI dla różnicy”) ---------------------------
   // Pomiary jako stos kropek na osi, estymata jako gruba czarna kreska, ± SE jako
   // czarna klamra (tylko w swoim kroku), przedział jako burgundowa klamra z granicami.
   var K = window.lc04Look;

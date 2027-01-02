@@ -27,7 +27,7 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Spójne kodowanie odpo
 
   # Struktura zbioru (jednostka obserwacji, n, typy kolumn)
   figure_panel(
-    label = "Ryc. 9.1",
+    label = "Dane", art = "case",
     title = "Struktura zbioru ankiety",
     width_mode = "text",
     dd_schema("student", 150, c(
@@ -47,7 +47,7 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Spójne kodowanie odpo
     zapis wartości."),
 
   figure_panel(
-    label = "Ryc. 9.2",
+    label = "Dane",
     title = "Odpowiedzi 150 studentów",
     tab9_table_html()
   ),
@@ -105,7 +105,7 @@ ch9_ui <- lecture_chapter(id = "ch9", num = "9", title = "Spójne kodowanie odpo
 
   # Osiem zbiorów × siedem problemów z katalogu
   figure_panel(
-    label = "Ryc. 9.3",
+    label = "Rycina", art = "matrix",
     title = "Osiem zbiorów, siedem problemów",
     width_mode = "wide",
     dd_dataset_map()

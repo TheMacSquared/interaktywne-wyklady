@@ -1,5 +1,5 @@
 # PUNKT STOP — rozdział 2, wariancja --------------------------------------------
-#   s3p_24b_ui — Ryc. 2.5 „Pasy wypłat”: trzy loterie o tym samym E(X) = 50 zł
+#   s3p_24b_ui — „Pasy wypłat”: trzy loterie o tym samym E(X) = 50 zł
 #   i różnym rozrzucie; C dyskretna (kostka).
 # Serwer: s3p_ch2_var_server(input, output, session).
 
@@ -15,7 +15,7 @@ s3p_24_sd <- vapply(s3p_24_lots, function(l) sqrt(sum((l$x - 50)^2 * l$p)), nume
 # ============================================================================
 
 # Gry, chmury punktów, klamry ±SD i odczyty liczy przeglądarka (stops12_charts.js, d03-pays).
-s3p_24b_ui <- s3p_panel("Ryc. 2.5", "Pasy wypłat",
+s3p_24b_ui <- s3p_panel("Piaskownica", "Pasy wypłat",
   lc_sf_figure("d03-pays", ratio = "2.4/1", max_height = "440px",
     config = list(
       lots = lapply(s3p_24_lots, function(l) list(name = l$name, x = I(l$x), p = I(l$p))),

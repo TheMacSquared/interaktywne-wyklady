@@ -509,7 +509,7 @@ ch3_ui <- list(
 
     # Rozkład t a normalny, wartości krytyczne
     figure_panel(
-      label = "Ryc. 3.1", title = "Rozkład t ma cięższe ogony",
+      label = "Rycina", title = "Rozkład t ma cięższe ogony",
       width_mode = "text",
       lc_sf_figure("s04-tnorm", ratio = "2/1", max_height = "380px"),
       lc_caption("t* dla 95%: 2.78 przy n = 5, 2.06 przy n = 25, 1.96 w rozkładzie normalnym.")
@@ -523,7 +523,7 @@ ch3_ui <- list(
       Przycisk „Nowa próba” losuje kolejne 25 osób."),
 
     figure_panel(
-      label = "Ryc. 3.2",
+      label = "Rycina",
       width_mode = "wide",
       # Rysuje modules/fig_32.js (od 2026-11-20).
       lc_step_widget("ch3_mstep",
@@ -580,7 +580,7 @@ ch3_ui <- list(
       na skalę różnicy, na której zero oznacza brak różnicy."),
 
     figure_panel(
-      label = "Ryc. 3.3",
+      label = "Rycina",
       width_mode = "wide",
       # Rysuje modules/fig_32.js (od 2026-11-20): obie próby na osi wzrostu, niżej oś różnicy.
       lc_step_widget("ch3_ddstep",
@@ -625,8 +625,8 @@ ch3_ui <- list(
 
     # --- Scenariusz A ---
     figure_panel(
-      label = "Przykład A",
-      title = "Dwaj dostawcy mąki — zgodne sygnały, różnica istotna",
+      label = "Ćwiczenie",
+      title = "Dwaj dostawcy mąki — zgodne sygnały, różnica istotna", ref = "maka",
       p("Zakład piekarniczy porównuje dwóch dostawców mąki pszennej typu 550
         pod względem zawartości białka (%). Pobrano po 40 partii od każdego dostawcy."),
       ch3_comp_figure("A")
@@ -634,8 +634,8 @@ ch3_ui <- list(
 
     # --- Scenariusz B ---
     figure_panel(
-      label = "Przykład B",
-      title = "Jogurt w szkle i w plastiku — zgodne sygnały, brak różnicy",
+      label = "Ćwiczenie",
+      title = "Jogurt w szkle i w plastiku — zgodne sygnały, brak różnicy", ref = "jogurt",
       p("Technolog sprawdza, czy materiał opakowania wpływa na zawartość tłuszczu (%)
         w jogurcie naturalnym po 7 dniach przechowywania. Po 30 próbek z każdego typu."),
       ch3_comp_figure("B")
@@ -643,20 +643,20 @@ ch3_ui <- list(
 
     # --- Scenariusz C (pułapka) ---
     figure_panel(
-      label = "Przykład C",
-      title = "Dwie linie płatków — pułapka wzrokowa",
+      label = "Ćwiczenie",
+      title = "Dwie linie płatków — pułapka wzrokowa", ref = "platki",
       p("Zakład sprawdza, czy dwie linie produkcyjne płatków śniadaniowych
         dają produkt o tej samej zawartości błonnika (g / 100 g).
         Po 120 partii z każdej linii."),
       ch3_comp_figure("C")
     ),
 
-    lc_p("W scenariuszu A oba spojrzenia się zgadzają. Przedziały dostawców,
+    lc_p("W ćwiczeniu {@maka} oba spojrzenia się zgadzają. Przedziały dostawców,
       [11.76, 12.16] i [10.80, 11.15], są rozłączne, a przedział różnicy
       [0.72, 1.25] leży w całości powyżej zera. Mąka dostawcy A zawiera
       średnio o 0.7–1.3 punktu procentowego więcej białka."),
 
-    lc_p("W scenariuszu B też nie ma sprzeczności, choć wynik jest bliski
+    lc_p("W ćwiczeniu {@jogurt} też nie ma sprzeczności, choć wynik jest bliski
       granicy. Przedziały dla szkła [3.03, 3.17] i plastiku [3.11, 3.28]
       nakładają się, a przedział różnicy [-0.21, 0.01] obejmuje zero, choć
       jego górna granica leży tuż nad nim. Dane nie dają podstaw, by twierdzić,
@@ -678,7 +678,7 @@ ch3_ui <- list(
       colors = c("wrzos", "niebo", "bursztyn")
     ),
 
-    lc_p("W scenariuszu C błędy standardowe grup wynoszą 0.093 i 0.086 g.
+    lc_p("W ćwiczeniu {@platki} błędy standardowe grup wynoszą 0.093 i 0.086 g.
       Ich suma to 0.179, a pierwiastek z sumy kwadratów tylko 0.127. Dlatego
       połowa szerokości przedziału różnicy (0.25 g) jest wyraźnie mniejsza
       niż suma połówek przedziałów obu grup (0.36 g). Przedziały grup mogą
@@ -691,7 +691,7 @@ ch3_ui <- list(
        przedziałów grup nie dowodzi, że różnicy nie ma."
     ),
 
-    lc_p("Na Ryc. 3.4 można rozsuwać średnie dwóch linii płatków ze scenariusza C.
+    lc_p("W piaskownicy {@rozsun-grupy} można rozsuwać średnie dwóch linii płatków z ćwiczenia {@platki}.
       Warto znaleźć ustawienie, w którym przedziały grup jeszcze się nakładają,
       a przedział różnicy już nie obejmuje zera."),
 
@@ -712,7 +712,7 @@ ch3_ui <- list(
     lc_h3("Przedział dla jednej średniej", num = "A"),
 
     figure_panel(
-      label = "Przykład A1",
+      label = "Ćwiczenie",
       title = "Wzrost studentów — czytanie pojedynczego CI",
       p("Zmierzono wzrost 30 studentów. Średnia z próby wynosi ",
         withMathJax("\\(\\bar{x} = 173.4\\)"), " cm, odchylenie standardowe ",
@@ -724,7 +724,7 @@ ch3_ui <- list(
     lc_h3("Przedział dla różnicy średnich", num = "B"),
 
     figure_panel(
-      label = "Przykład B1",
+      label = "Ćwiczenie",
       title = "Test leku na ciśnienie — CI dla różnicy nie obejmuje 0",
       p("Badamy nowy lek na obniżenie ciśnienia krwi. ",
         tags$b("Lek:"), " n = 40, średnie obniżenie 12.3 mmHg, s = 4.5. ",
@@ -733,7 +733,7 @@ ch3_ui <- list(
     ),
 
     figure_panel(
-      label = "Przykład B2",
+      label = "Ćwiczenie",
       title = "Dwa nawozy — CI dla różnicy obejmuje 0",
       p("Porównano plon kukurydzy dla dwóch nawozów. ",
         tags$b("Nawóz X:"), " n = 25, średnia 8.4 t/ha, s = 1.2. ",
@@ -742,8 +742,8 @@ ch3_ui <- list(
     ),
 
     figure_panel(
-      label = "Przykład B3",
-      title = "Pułapka nakładających się CI",
+      label = "Ćwiczenie",
+      title = "Pułapka nakładających się CI", ref = "reakcja",
       p("Zmierzono czas reakcji w dwóch grupach po 150 osób. ",
         tags$b("Grupa A:"), " średnia 350 ms, s = 45. ",
         tags$b("Grupa B:"), " średnia 362 ms, s = 45. Przedziały
@@ -752,8 +752,8 @@ ch3_ui <- list(
     ),
 
     figure_panel(
-      label = "Przykład B4",
-      title = "Istotne statystycznie ≠ ważne praktycznie",
+      label = "Ćwiczenie",
+      title = "Istotne statystycznie ≠ ważne praktycznie", ref = "iq",
       p("Bardzo duże badanie porównuje IQ w dwóch województwach. ",
         tags$b("Wojew. A:"), " n = 20 000, średnia 100.4, s = 15. ",
         tags$b("Wojew. B:"), " n = 20 000, średnia 100.0, s = 15.
@@ -764,8 +764,8 @@ ch3_ui <- list(
     lc_h3("Wiele grup — forest plot", num = "C"),
 
     figure_panel(
-      label = "Przykład C1",
-      title = "Cztery metody nauczania — czy któraś wystaje?",
+      label = "Ćwiczenie",
+      title = "Cztery metody nauczania — czy któraś wystaje?", ref = "metody",
       p("Porównano średni wynik egzaminu (0–40 pkt) studentów uczących
         się czterema metodami, po 25 osób w każdej grupie. Kolejne kroki
         dodają punkty, średnie i przedziały."),
@@ -773,23 +773,23 @@ ch3_ui <- list(
     ),
 
     figure_panel(
-      label = "Przykład C2",
-      title = "Pięć oddziałów szpitalnych — czas oczekiwania",
+      label = "Ćwiczenie",
+      title = "Pięć oddziałów szpitalnych — czas oczekiwania", ref = "oddzialy",
       p("Zmierzono średni czas oczekiwania na konsultację (minuty) w pięciu
         oddziałach szpitala. Który wymaga interwencji?"),
       ch3_case_ui("C2")
     ),
 
-    lc_p("Przypadki powtarzają wnioski z całego rozdziału. B3 to pułapka ze
-      scenariusza C: przedziały grup się nakładają, a przedział różnicy [-22.2, -1.8] ms
-      leży w całości poniżej zera. B4 pokazuje drugą stronę dużych prób.
+    lc_p("Przypadki powtarzają wnioski z całego rozdziału. Ćwiczenie {@reakcja} to pułapka
+      z ćwiczenia {@platki}: przedziały grup się nakładają, a przedział różnicy [-22.2, -1.8] ms
+      leży w całości poniżej zera. Ćwiczenie {@iq} pokazuje drugą stronę dużych prób.
       Przy 20 000 osób w grupie przedział różnicy [0.11, 0.69] pkt nie
       zawiera zera, ale różnica 0.4 punktu to około 0.03 odchylenia
       standardowego IQ. Wynik jest istotny statystycznie, ale nie ma ",
       gloss("istotność praktyczna", "istotności praktycznej"), "."),
 
     lc_p("Żeby ocenić znaczenie praktyczne, trzeba przed badaniem ustalić, jaka
-      zmiana jest użyteczna. Na Ryc. 3.5 progiem jest oszczędność 2 minut.
+      zmiana jest użyteczna. W piaskownicy {@oszczednosc-czasu} progiem jest oszczędność 2 minut.
       Zielony pas to zmiany mniejsze niż 2 minuty w którąkolwiek stronę, za
       małe, żeby miały znaczenie. Przedział może leżeć w całości w tym pasie,
       a mimo to obejmować zero: wtedy nie wiemy nawet, czy nowa metoda trochę
@@ -803,8 +803,8 @@ ch3_ui <- list(
     lc_p("Przy wielu grupach przedziały zestawia się na jednej osi w ",
       gloss("forest plot", "forest plocie"), ". Taki wykres to szybka mapa:
       rozłączne przedziały wskazują wyraźne różnice, a nakładające się
-      nie rozstrzygają. W C1 rozłączne przedziały mają tylko metoda tradycyjna
-      i tutoring. W C2 SOR (średnio 75 min, przedział [69.4, 80.6]) odstaje od
+      nie rozstrzygają. W ćwiczeniu {@metody} rozłączne przedziały mają tylko metoda tradycyjna
+      i tutoring. W ćwiczeniu {@oddzialy} SOR (średnio 75 min, przedział [69.4, 80.6]) odstaje od
       wszystkich pozostałych oddziałów, a wśród pozostałych rozłączne
       przedziały mają jeszcze trzy pary. Żeby rozstrzygnąć konkretną parę grup,
       liczymy przedział dla różnicy ich średnich."),

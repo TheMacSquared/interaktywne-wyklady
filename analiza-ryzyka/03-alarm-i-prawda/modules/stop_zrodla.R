@@ -117,7 +117,7 @@ a3_stop_sources_ui <- local({
   }
 
   figure_panel(
-    label = "Galeria",
+    label = "Rycina",
     title = "Warunkowa niezależność: kiedy drugi alarm coś wnosi",
     full_width = TRUE,
     a3_stop_sources_css,

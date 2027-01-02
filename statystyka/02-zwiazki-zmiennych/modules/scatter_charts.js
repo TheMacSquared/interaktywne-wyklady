@@ -1,12 +1,12 @@
 // Wykresy rozrzutu w ECharts (rozdz. 4 i 5). Wszystko liczy się w przeglądarce:
 // prosta MNK, r Pearsona i SD reszt. Cztery kontenery:
-//   .lc-strength (Ryc. 4.3) — stały trend, rozrzut zmienia uchwyt na brzegu pasa ±2 SD
+//   .lc-strength („Siła korelacji”) — stały trend, rozrzut zmienia uchwyt na brzegu pasa ±2 SD
 //                             albo przyciski [data-s-preset]; data-config {x, e, sigma, start}
-//   .lc-slope    (Ryc. 4.4) — y = b·(x + rel·e), nachylenie zmienia uchwyt na końcu prostej
+//   .lc-slope    („r nie zależy od nachylenia”) — y = b·(x + rel·e), nachylenie zmienia uchwyt na końcu prostej
 //                             albo przyciski [data-s-preset]; data-config {x, e, rel, slopes, start}
-//   .lc-outlier  (Ryc. 5.3) — losowanie N(0, sd) w JS, dopisywanie i przeciąganie wartości
+//   .lc-outlier  („Wpływ wartości odstającej na r”) — losowanie N(0, sd) w JS, dopisywanie i przeciąganie wartości
 //                             odstających; data-n, data-sd, data-shift, przyciski [data-o-new], [data-o-add]
-//   .lc-simpson  (Ryc. 5.4) — dane z R, przełącznik [data-s-view] „Razem / Osobno”;
+//   .lc-simpson  („Paradoks Simpsona”) — dane z R, przełącznik [data-s-view] „Razem / Osobno”;
 //                             data-config {x, y, g, groups, colors, xlim, ylim}
 // Wykres: <div class="lc-ec" data-role="plot">. Odczyty w [data-role]. Start po
 // pojawieniu się kontenera w DOM (rozdziały renderują się przez renderUI),
@@ -72,7 +72,7 @@
     });
   }
 
-  // Uchwyt przeciągany w pionie: wspólne dla Ryc. 4.3 i 4.4.
+  // Uchwyt przeciągany w pionie: wspólne dla „Siła korelacji”, „r nie zależy od nachylenia”.
   function handleDrag(el, chart, handlePos, ranges, onMove) {
     var drag = false;
     function near(p) { var h = handlePos(); return pixelDist(chart, p, h.x, h.y) < 40; }
@@ -90,7 +90,7 @@
   }
 
   // ==========================================================================
-  // Ryc. 4.3: siła korelacji — stały trend, zmienny rozrzut
+  // siła korelacji — stały trend, zmienny rozrzut
   // ==========================================================================
   function initStrength(root, el) {
     var C = JSON.parse(root.dataset.config), X = C.x, E = C.e;
@@ -162,7 +162,7 @@
   }
 
   // ==========================================================================
-  // Ryc. 4.4: r nie zależy od nachylenia
+  // r nie zależy od nachylenia
   // ==========================================================================
   function initSlope(root, el) {
     var C = JSON.parse(root.dataset.config), X = C.x, E = C.e, REL = C.rel;
@@ -233,7 +233,7 @@
   }
 
   // ==========================================================================
-  // Ryc. 5.3: wpływ wartości odstającej na r
+  // wpływ wartości odstającej na r
   // ==========================================================================
   // Rozkład normalny metodą Boxa–Mullera.
   function rnorm(sd) {
@@ -373,7 +373,7 @@
   }
 
   // ==========================================================================
-  // Ryc. 5.4: paradoks Simpsona
+  // paradoks Simpsona
   // ==========================================================================
   function initSimpson(root, el) {
     var C = JSON.parse(root.dataset.config), X = C.x, Y = C.y, G = C.g, K = C.groups.length;

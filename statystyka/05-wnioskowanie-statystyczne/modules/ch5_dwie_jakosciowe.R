@@ -100,13 +100,13 @@ cas_ch5_sol9_ui <- function() {
       do odrzucenia H₀. Korelacja ciągłych zmiennych jest natomiast
       istotna, choć słaba: podział na dwie klasy wyrzucił część informacji.",
       " Słaby związek STR z ubóstwem oznacza, że ubóstwo może tłumaczyć
-      korelację STR–read z zadania 5 tylko częściowo. Żeby to sprawdzić,
+      korelację STR–read z ćwiczenia {@przeladowane-klasy} tylko częściowo. Żeby to sprawdzić,
       potrzebny jest model uwzględniający obie zmienne naraz (regresja wieloraka,
       wykład 07).")
   )
 }
 
-# Scenariusze testu χ² (Ryc. 7.3 i 7.4): kategorie, prawdopodobieństwa w wierszach, teksty hipotez.
+# Scenariusze testu χ² („Test χ² niezależności — krok po kroku”, „Porównanie: χ² vs Fisher”): kategorie, prawdopodobieństwa w wierszach, teksty hipotez.
 ch5_scenario_params <- list(
   packaging = list(
     lab1 = "Opakowanie", lab2 = "Pleśń",
@@ -170,7 +170,7 @@ ch5_x2_config <- list(scenarios = lapply(ch5_scenario_params, function(par) {
        probs = lapply(seq_len(nrow(par$probs)), function(i) par$probs[i, ]))
 }))
 
-# Ryc. 7.2: obliczenia χ² krok po kroku na tabeli krzyżowej mandatów (te same dane co scena
+# „Od tabeli do χ²: mandaty a płeć”: obliczenia χ² krok po kroku na tabeli krzyżowej mandatów (te same dane co scena
 # przed wzorami). Każda komórka dostaje kolejne wiersze: O, E z sum brzegowych, O − E, wkład.
 # Kolory jak we wzorach: O akcent, E niebo, sumy brzegowe bursztyn, n szałwia, χ² indygo.
 # Odsłanianie: klasy p5q-fK (element widoczny od kroku K, modules/panels.css).
@@ -275,7 +275,7 @@ ch5_ui <- list(
       p(withMathJax("\\(H_a:\\)"), " zmienne są powiązane")
     ),
 
-    # Ryc. 7.1: scena mandatów, od pytania o niezależność do różnic (modules/proto05.R, rysunek: proto05.js)
+    # „Mandaty: czy płeć ma znaczenie?”: scena mandatów, od pytania o niezależność do różnic (modules/proto05.R, rysunek: proto05.js)
     ch5_fig_tickets,
 
     lc_p("Punktem odniesienia jest tabela, jakiej spodziewalibyśmy się przy
@@ -330,7 +330,7 @@ ch5_ui <- list(
       różnice, wkłady poszczególnych komórek i na końcu statystyka χ²."),
 
     figure_panel(
-      label = "Ryc. 7.2",
+      label = "Rycina",
       title = "Od tabeli do χ²: mandaty a płeć",
       width_mode = "text",
       lc_step_widget("ch5_narr",
@@ -408,7 +408,7 @@ ch5_ui <- list(
       jest taki sam w każdej kategorii pierwszej."),
 
     figure_panel(
-      label = "Ryc. 7.3",
+      label = "Ćwiczenie",
       title = "Test χ² niezależności — krok po kroku",
       # Losowanie, wykresy, tabele kroków i opisy liczy przeglądarka (modules/figures.js, rycina s05_x2).
       lc_sf_figure("s05_x2", bare = TRUE, config = ch5_x2_config, body = tagList(
@@ -488,9 +488,9 @@ ch5_ui <- list(
       w panelu powyżej."),
 
     figure_panel(
-      label = "Ryc. 7.4",
+      label = "Rycina",
       title = "Porównanie: χ² vs Fisher",
-      # Oba testy liczy przeglądarka na tabeli z Ryc. 7.3 (rycina s05_x2cmp, bez wykresu).
+      # Oba testy liczy przeglądarka na tabeli z „Test χ² niezależności — krok po kroku” (rycina s05_x2cmp, bez wykresu).
       tags$div(class = "lc-sf", `data-fig` = "s05_x2cmp", `data-lc-nochart` = NA,
         lc_toolbar(lc_sf_action("cmp", "ch5_compare", "Porównaj χ² i Fishera (na tych samych danych)", variant = "solid")),
         tags$div(`data-when` = "nodata", hidden = NA, lc_caption("Najpierw wylosuj próbę w widgecie powyżej.")),
@@ -586,7 +586,7 @@ ch5_ui <- list(
     ),
 
     figure_panel(label = "Ćwiczenie",
-      h4("Zadanie 8 — Czy typ szkoły wiąże się z wysokim odsetkiem uczniów ELL?"),
+      h4("Czy typ szkoły wiąże się z wysokim odsetkiem uczniów ELL?"),
       p("Utwórz zmienną binarną: ",
         tags$code("high_english = (english > 20)"),
         ". Zbuduj tabelę krzyżową ", tags$code("grades"), " × ",
@@ -598,12 +598,12 @@ ch5_ui <- list(
     ),
 
     figure_panel(label = "Ćwiczenie",
-      h4("Zadanie 9 — Czy przeładowane klasy idą w parze z ubóstwem?"),
+      h4("Czy przeładowane klasy idą w parze z ubóstwem?"),
       p("Utwórz dwie zmienne binarne: ",
         tags$code("high_str = (student_teacher_ratio > 20)"),
         " i ", tags$code("high_lunch = (lunch > 50)"),
         ". Wykonaj test χ² niezależności. Czy STR i ubóstwo są ze sobą powiązane?
-        Co sugeruje wynik dla interpretacji zadania 5 z korelacji?"),
+        Co sugeruje wynik dla interpretacji ćwiczenia {@przeladowane-klasy} o korelacji?"),
       lc_more("Rozwiązanie", cas_ch5_sol9_ui())
     ),
 

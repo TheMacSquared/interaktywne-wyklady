@@ -1,4 +1,4 @@
-# Pierwsze próby Ryc. 3.2 i 3.3 (rysuje je modules/fig_32.js); statystyki liczone w R dla porównania.
+# Pierwsze próby „Konstruowanie przedziału”, „Konstruowanie CI dla różnicy” (rysuje je modules/fig_32.js); statystyki liczone w R dla porównania.
 ci_construction_stats <- function(x, y = NULL) {
   center <- mean(x); se <- sd(x) / sqrt(length(x)); df <- length(x) - 1
   if (!is.null(y)) {

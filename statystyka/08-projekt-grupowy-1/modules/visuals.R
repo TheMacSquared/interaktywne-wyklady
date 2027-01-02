@@ -29,9 +29,8 @@ pg_heading_icon <- function(key) {
     '<circle cx="22" cy="22" r="21" stroke-width="1"/>', paths[[name]], '</svg>'))
 }
 
-pg_compare <- function(key, draw) {
+pg_compare <- function(key, label, draw) {
   render <- function(variant, preview = FALSE) {
-    label <- if (preview) paste("Prototyp", variant, "·", key) else paste("Ryc.", key)
     panel <- if ("variant" %in% names(formals(draw))) draw(label, variant = if (variant == "original") "" else variant) else draw(label)
     if (variant == "original") return(htmltools::tagAppendAttributes(panel, class = "pg-selected pg-v1-1"))
     if (!nzchar(variant)) return(panel)

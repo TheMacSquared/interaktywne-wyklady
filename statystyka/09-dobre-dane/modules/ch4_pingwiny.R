@@ -64,7 +64,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Odsetek braków danych
 
   # Struktura zbioru (jednostka obserwacji, n, typy kolumn)
   figure_panel(
-    label = "Ryc. 4.1",
+    label = "Dane", art = "case",
     title = "Struktura zbioru penguins",
     width_mode = "text",
     dd_schema("pingwin", 344, c(
@@ -85,7 +85,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Odsetek braków danych
     każdy wiersz opisuje jednego pingwina."),
 
   figure_panel(
-    label = "Tab. 4.1",
+    label = "Dane",
     title = "Pingwiny: 344 osobniki",
     tab3_table_html()
   ),
@@ -102,7 +102,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Odsetek braków danych
     w kilku wierszach, czy rozkładają po całym zbiorze."),
 
   figure_panel(
-    label = "Ryc. 4.2",
+    label = "Rycina",
     title = "Odsetek braków w każdej zmiennej",
     lc_sf_ggplot(tab3_missing_gg(), aria = "Odsetek braków w każdej zmiennej zbioru pingwinów.", ratio = "2.5/1", max_height = "250px")
   ),
@@ -120,7 +120,7 @@ ch4_ui <- lecture_chapter(id = "ch4", num = "4", title = "Odsetek braków danych
     i rozrzutem oraz czy w którejś nie ma podejrzanych wartości."),
 
   figure_panel(
-    label = "Ryc. 4.3",
+    label = "Rycina",
     title = "Pomiary ciała według gatunku",
     lc_sf_ggplot(lapply(stats::setNames(names(.ch4_var_labels), names(.ch4_var_labels)), tab3_boxplot_gg),
       aria = "Wykresy pudełkowe wybranego pomiaru dla trzech gatunków pingwinów.",

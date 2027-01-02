@@ -85,7 +85,7 @@ i10p1_office <- HTML('<svg viewBox="0 0 800 164" style="display:block;width:100%
 <path fill="#efb345" d="M416 149L426 130H556L549 149Z"/>
 </g></svg>')
 
-i10p_1_ui <- i10p_panel("P1", "scena", "Cztery wyniki analizy i pytania, na które odpowiadają",
+i10p_1_ui <- i10p_panel("P1", "Scena", "Cztery wyniki analizy i pytania, na które odpowiadają",
   i10p_css, proto = FALSE,
   tags$div(class = "i10p-scene", `data-scene` = "desk",
     i10p_out("head"),
@@ -131,7 +131,7 @@ i10p7_css <- tags$style(HTML("
   .i10p7-say { min-height: 4.8em; margin: .8em 0 0; }
 "))
 
-i10p_7_ui <- i10p_scene_ui("P7", "scena", "Wybór wentylatora przy tej samej średniej czasu życia", "zywotnosc", proto = FALSE,
+i10p_7_ui <- i10p_scene_ui("P7", "Scena", "Wybór wentylatora przy tej samej średniej czasu życia", "zywotnosc", proto = FALSE,
   c(i10p_cfg, list(times = i10p7_times)),
   i10p7_css,
   i10p_seg("time", "Wymagany czas pracy", setNames(as.character(i10p7_times), paste(i10p7_times, "h"))),

@@ -17,7 +17,7 @@ f9p_explorer_modes <- c("Stany" = "stany", "Przekroje" = "przekroje", "Rachunek"
 f9p_explorer_ui <- function(num, title, trees, variants = names(trees), p, top_name, unit, per = NULL, mode = "przekroje") {
   cfg <- list(trees = trees, variants = lapply(seq_along(trees), function(i) list(key = names(trees)[i], name = variants[i])),
     p = as.list(p), topName = top_name, unit = unit, per = per, mode = mode)
-  f9p_scene_ui(num, "piaskownica", title, "eksplorator", cfg,
+  f9p_scene_ui(num, "Piaskownica", title, "eksplorator", cfg,
     tags$div(class = "f9p-nav f9p-ex-nav",
       if (length(trees) > 1) f9p_seg("variant", "Zapis drzewa", stats::setNames(as.character(seq_along(trees) - 1L), variants)),
       f9p_seg("mode", "Pokaż", f9p_explorer_modes, selected = mode)),

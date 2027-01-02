@@ -13,7 +13,8 @@ for (const panel of panels) {
   if (!label || label === 'Film' || panel.querySelector('video')) continue;
   const chapter = panel.closest('.lc-chapter');
   const title = panel.querySelector('.lc-figure-panel-title,.lc-stepper-title,h3,h4')?.textContent.trim() || '';
-  const key = label.replace(/^Prototyp\s+/i,'').replace(/^Ryc\.\s*/, '');
+  // Nazwa ilustracji z figure_panel(art = ...); numer na plakietce nie ma tu znaczenia.
+  const key = panel.dataset.lcArt || '';
   if (lecture === 'R09') {
     if (panel.querySelector('[data-proto="P27"]')) styleApollo(panel, 'B');
     else if (chapter.id === 'ch-top' && panel.querySelector('svg.f9p-svg[viewBox="0 0 800 90"] .f9p1-top')) warehouseStory(panel, 'B');

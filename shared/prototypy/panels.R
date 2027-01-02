@@ -19,9 +19,9 @@ prototype_scatter <- function() {
   })
   set.seed(42)
   x <- seq(-3, 3, length.out = 100)
-  list("4.2" = direction, "5.1" = lapply(1:4, function(i)
+  list(direction = direction, anscombe = lapply(1:4, function(i)
     xy(datasets::anscombe[[i]], datasets::anscombe[[i+4]])),
-    "5.2" = list(xy(x, x^2 + rnorm(100, 0, .5))))
+    parabola = list(xy(x, x^2 + rnorm(100, 0, .5))))
 }
 
 prototype_assets <- function(number, root) {

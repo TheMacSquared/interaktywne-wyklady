@@ -59,7 +59,7 @@ ch5_ui <- list(
       angielskiego jako drugiego języka."),
 
     figure_panel(
-      label = "Ryc. 5.1", title = "Od wyniku punktowego do prawdopodobieństwa zdania",
+      label = "Piaskownica", title = "Od wyniku punktowego do prawdopodobieństwa zdania",
       full_width = TRUE,
       # Model logistyczny dla progu liczy przeglądarka (modules/figures.js, rycina s07_caslogit).
       lc_sf_figure("s07_caslogit", config = ch5_cas_config, legend = TRUE,
@@ -100,7 +100,7 @@ ch5_ui <- list(
       modele."),
 
     figure_panel(
-      label = "Ryc. 5.2", title = "Liniowy vs logistyczny na danych binarnych",
+      label = "Piaskownica", title = "Liniowy vs logistyczny na danych binarnych",
       full_width = TRUE,
       # Krzywe z R przy budowaniu, odczyt dla suwaka w przeglądarce (rycina s07_linlog).
       lc_sf_figure("s07_linlog", config = ch5_linlog_config,
@@ -162,7 +162,7 @@ ch5_ui <- list(
       dla wybranych wartości β₀ i β₁."),
 
     figure_panel(
-      label = "Ryc. 5.3", title = "Sigmoida w akcji",
+      label = "Piaskownica", title = "Sigmoida w akcji",
       full_width = TRUE,
       # Krzywą i gotowe ustawienia obsługuje przeglądarka (rycina s07_sigmoid).
       lc_sf_figure("s07_sigmoid",
@@ -209,7 +209,7 @@ ch5_ui <- list(
       przewidywane prawdopodobieństwo zdania dla nowego studenta."),
 
     figure_panel(
-      label = "Ryc. 5.4", title = "Predykcja zdania egzaminu",
+      label = "Piaskownica", title = "Predykcja zdania egzaminu", ref = "predykcja-egzaminu",
       full_width = TRUE,
       # Losowanie i model logistyczny (IRLS) liczy przeglądarka (rycina s07_logit).
       lc_sf_figure("s07_logit",
@@ -273,16 +273,16 @@ ch5_ui <- list(
        o ile zmienia się prawdopodobieństwo, trzeba podać punkt startu."
     ),
 
-    lc_p("Tabela poniżej pokazuje współczynniki modelu dopasowanego w panelu
-      Ryc. 5.4: β na skali logitu, iloraz szans, jego 95% ", gloss("przedział ufności"), "
+    lc_p("Tabela poniżej pokazuje współczynniki modelu dopasowanego w piaskownicy
+      {@predykcja-egzaminu}: β na skali logitu, iloraz szans, jego 95% ", gloss("przedział ufności"), "
       i ", gloss("p-wartość"), "."),
 
     figure_panel(
-      label = "Ryc. 5.5", title = "Ilorazy szans",
+      label = "Rycina", title = "Ilorazy szans",
       full_width = TRUE,
-      # Tabela z modelu z Ryc. 5.4 (modules/figures.js, rycina s07_or).
+      # Tabela z modelu z „Predykcja zdania egzaminu” (modules/figures.js, rycina s07_or).
       s07_reads_figure("s07_or", tags$div(`data-role` = "table")),
-      lc_caption("Używa modelu dopasowanego w Ryc. 5.4.")
+      lc_caption("Używa modelu dopasowanego w piaskownicy {@predykcja-egzaminu}.")
     ),
 
     lc_p("Prawdziwe ilorazy szans w modelu, z którego panel losuje dane, to
@@ -315,18 +315,18 @@ ch5_ui <- list(
       rzeczywistość, w kolumnach predykcja. Dokładność to odsetek wszystkich
       trafień. ", gloss("czułość", "Czułość"), " to odsetek rzeczywistych sukcesów, które model
       rozpoznał, a ", gloss("swoistość"), " to odsetek rzeczywistych porażek, które
-      rozpoznał. Panel buduje macierz dla modelu z Ryc. 5.4 i wybranego
+      rozpoznał. Panel buduje macierz dla modelu z piaskownicy {@predykcja-egzaminu} i wybranego
       progu."),
 
     figure_panel(
-      label = "Ryc. 5.6", title = "Próg klasyfikacji i macierz pomyłek",
+      label = "Piaskownica", title = "Próg klasyfikacji i macierz pomyłek",
       full_width = TRUE,
       # Macierz pomyłek dla progu (modules/figures.js, rycina s07_threshold).
       lc_sf_figure("s07_threshold",
         control = lc_sf_slider("ch5_threshold", "Próg decyzji", 0.1, 0.9, 0.5, 0.05),
         toolbar = lc_readouts(tags$div(`data-role` = "stats", style = "display: contents")),
         ratio = "2.4/1", max_height = "280px"),
-      lc_caption("Używa modelu dopasowanego w Ryc. 5.4.")
+      lc_caption("Używa modelu dopasowanego w piaskownicy {@predykcja-egzaminu}.")
     ),
 
     lc_p("Obniżenie progu sprawia, że więcej osób trafia do klasy „zda”:

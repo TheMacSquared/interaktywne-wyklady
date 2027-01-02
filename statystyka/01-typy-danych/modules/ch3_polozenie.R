@@ -2,7 +2,7 @@
 # CHAPTER 3: Statystyki położenia
 # ============================================================================
 
-# Drabina operacji (Ryc. 3.11): każdy typ dziedziczy operacje typów niższych
+# Drabina operacji: każdy typ dziedziczy operacje typów niższych
 # i dokłada własne. Klocki od dołu; kolor klocka to typ, który go wnosi.
 ch3_ops_levels <- list(
   list(sym = "= ≠", stat = "liczebność, dominanta", color = type_colors[["nominalna"]]),
@@ -10,12 +10,12 @@ ch3_ops_levels <- list(
   list(sym = "+ −", stat = "średnia",              color = NA)
 )
 
-# Pięć pensji (tys. zł) do Ryc. 3.5, celowo nieposortowanych: sortowanie to
+# Pięć pensji (tys. zł) do „Szósta obserwacja we wzorach”, celowo nieposortowanych: sortowanie to
 # pierwszy krok mediany. Małe liczby, żeby rachunek dało się zrobić w pamięci.
 # Średnia i mediana wynoszą 5.
 ch3_six_base <- c(5, 3, 6, 4, 7)
 
-# Ryc. 3.4 i 3.6 (salary_chart.js): pensje losowane w przeglądarce jak dawniej w R,
+# „Zarobki w firmie: średnia vs mediana”, „Odporność: średnia vs mediana vs średnia ucięta” (salary_chart.js): pensje losowane w przeglądarce jak dawniej w R,
 # round(rgamma(n, shape = 3, scale = 1500) + 2000); oś do hi zł, do hi_wide po
 # pojawieniu się pensji powyżej hi.
 ch3_salary_config <- function(n, trim = 0, ceo = FALSE, hi, hi_wide = NULL,
@@ -38,7 +38,7 @@ ch3_line_label <- function(label, color, style = NULL) {
                  style = paste0("--lc-sw:", col, ";")), label)
 }
 
-# Tabela Ryc. 3.6: wartości i zmiany wpisuje salary_chart.js.
+# Tabela „Odporność: średnia vs mediana vs średnia ucięta”: wartości i zmiany wpisuje salary_chart.js.
 ch3_rob_table <- function() {
   cell <- function(role) tags$span(`data-role` = role, "–")
   df <- data.frame(stat = I(list(
@@ -85,7 +85,7 @@ ch3_ops_ladder <- function() {
   )
 }
 
-# Ryc. 3.2, 3.3, 3.7, 3.8 rysuje stat_charts.js; opisy dla każdej opcji liczymy
+# „Średnia jako punkt równowagi”, „Mediana dzieli dane na pół”, „Dyskretna vs ciągła — porównanie wizualizacji”, „Unimodalny vs bimodalny vs wielomodalny” rysuje stat_charts.js; opisy dla każdej opcji liczymy
 # tu z góry (dane ankiety są stałe), a przeglądarka pokazuje właściwy.
 ch3_mean_choices <- c("Wzrost (cm)" = "wzrost", "Waga (kg)" = "waga", "Średnia ocen" = "srednia_ocen")
 ch3_median_choices <- c("Wzrost (cm)" = "wzrost", "Czas dojazdu (min)" = "czas_dojazdu",
@@ -172,7 +172,7 @@ ch3_ui <- list(
       krok po kroku na danych z ankiety 200 studentów."),
 
     figure_panel(
-      label = "Ryc. 3.1",
+      label = "Piaskownica",
       # Stosy (kroki 5–6) i trzy histogramy pod sobą (krok 7) potrzebują więcej wysokości.
       tags$style(HTML("
         #ch3_hist[data-lc-step='5'] .lc-sf-chart[data-k='0'],
@@ -233,7 +233,7 @@ ch3_ui <- list(
       dokładnie w punkcie średniej."),
 
     figure_panel(
-      label = "Ryc. 3.2",
+      label = "Rycina",
       title = "Średnia jako punkt równowagi",
       lc_sf_figure("mean", ratio = "2.4/1", max_height = "320px",
         control = lc_segmented("ch3_mean_var", "Zmienna", ch3_mean_choices, toggle = TRUE),
@@ -271,7 +271,7 @@ ch3_ui <- list(
       stronie się znajdują."),
 
     figure_panel(
-      label = "Ryc. 3.3",
+      label = "Rycina",
       title = "Mediana dzieli dane na pół",
       lc_sf_figure("median", ratio = "2.4/1", max_height = "320px",
         control = lc_segmented("ch3_median_var", "Zmienna", ch3_median_choices, selected = "czas_dojazdu", toggle = TRUE),
@@ -298,7 +298,7 @@ ch3_ui <- list(
       gloss("wartość odstająca", "wartość odstającą"), " — pensję prezesa."),
 
     figure_panel(
-      label = "Ryc. 3.4",
+      label = "Piaskownica",
       title = "Zarobki w firmie: średnia vs mediana",
 
       tags$div(class = "lc-salary",
@@ -348,7 +348,7 @@ ch3_ui <- list(
       co zmienia się w rachunku średniej, a co w rachunku mediany."),
 
     figure_panel(
-      label = "Ryc. 3.5",
+      label = "Piaskownica",
       title = "Szósta obserwacja we wzorach",
 
       lc_toolbar(
@@ -406,7 +406,7 @@ ch3_ui <- list(
       odpadają cztery najniższe i cztery najwyższe."),
 
     figure_panel(
-      label = "Ryc. 3.6",
+      label = "Piaskownica",
       title = "Odporność: średnia vs mediana vs średnia ucięta",
 
       tags$div(class = "lc-salary",
@@ -458,7 +458,7 @@ ch3_ui <- list(
       i medianę liczymy dla nich tak samo, ale wykres trzeba wybrać ostrożniej."),
 
     figure_panel(
-      label = "Ryc. 3.7",
+      label = "Rycina",
       title = "Dyskretna vs ciągła — porównanie wizualizacji",
       lc_sf_figure("disc", charts = 2, ratio = "1.5/1", max_height = "300px",
         headings = list("Wykres słupkowy (poprawny)", "Histogram (problematyczny)"),
@@ -493,7 +493,7 @@ ch3_ui <- list(
       mieć jeden szczyt (unimodalny), dwa (bimodalny) albo więcej (wielomodalny)."),
 
     figure_panel(
-      label = "Ryc. 3.8",
+      label = "Rycina",
       title = "Unimodalny vs bimodalny vs wielomodalny",
       lc_sf_figure("modal", ratio = "1.9/1", max_height = "360px", legend = TRUE,
         control = lc_segmented("ch3_modal_scenario", "Scenariusz",
@@ -528,7 +528,7 @@ ch3_ui <- list(
     ),
 
     figure_panel(
-      label = "Ryc. 3.9",
+      label = "Piaskownica",
       title = "Percentyle wzrostu studentów",
 
       tags$div(class = "lc-pctl",
@@ -577,7 +577,7 @@ ch3_ui <- list(
       leżeć średnia."),
 
     figure_panel(
-      label = "Ryc. 3.10",
+      label = "Piaskownica",
       title = "Wskaż średnią i medianę",
       tags$div(class = "lc-guess",
         lc_toolbar(
@@ -609,7 +609,7 @@ ch3_ui <- list(
       między nimi zależy od kształtu rozkładu."),
 
     figure_panel(
-      label = "Ryc. 3.11",
+      label = "Rycina",
       title = "Drabina operacji",
       ch3_ops_ladder()
     ),
