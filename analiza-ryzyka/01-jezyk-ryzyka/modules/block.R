@@ -956,6 +956,7 @@ jezyk_block <- list(
                wszystkich rodzajów uwag. Suwak części wspólnej ma też ograniczenia: przy
                Me = 80 i Be = 40 część wspólna musi mieć co najmniej 20 kontroli, bo
                inaczej suma przekroczyłaby 100.",
+            los_stat_guide("suma-iloczyn-zdarzen"),
             risk_check("j1_chk_suma",
               "W 100 kontrolach P(A) = 0.30, P(B) = 0.20, a P(A ∪ B) = 0.50. Co można powiedzieć o zdarzeniach A i B?",
               c(

@@ -509,6 +509,7 @@ alarm_block <- list(
               steps_type = "a",
               answer = "(a) Czułość 0.95, swoistość 0.95, FPR 0.05. (b) Nie. Liczba 0.74 opisuje kampanię testową, w której awarie wywołano sztucznie często; w hali trzeba ją przeliczyć z częstością bazową 0.01."
             ),
+            los_stat_guide("czulosc-swoistosc"),
             risk_check("d3_chk_mianownik",
               "Serwis chce oszacować FPR czujnika z danych eksploatacyjnych. Który iloraz jest właściwy?",
               c(

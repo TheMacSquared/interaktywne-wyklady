@@ -274,7 +274,8 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
               "Kontrola rzędu wielkości: zapłon zdarza się w 50 na 10 000 magazyno-lat, a bariery zawodzą w 12.6% z nich — 50 · 0.126 = 6.3."
             ),
             answer = "P(TOP) = 0.00063, czyli około 6.3 nieopanowanego pożaru na 10 000 magazyno-lat."
-          )
+          ),
+          los_stat_guide("drzewo-galezie")
         )
       ),
       list(
@@ -454,6 +455,7 @@ fta_block <- list(id = "fta", first_num = 0L, title = "Analiza drzewa błędów"
             steps_type = "a",
             answer = "Poprawnie 0.01396, czyli dopełnienie niezawodności 0.98604 z wykładu 08; rachunek naiwny zaniża wynik ponad dwa i pół raza. Redukcja ujawnia też pojedynczy punkt awarii {Z}, którego rysunek z dwoma torami nie pokazywał wprost."
           ),
+          los_stat_guide("drzewo-wezly"),
           "Kierunek błędu zależy od bramki, pod którą spotykają się kopie. Najprostszy przypadek to to samo zdarzenie o prawdopodobieństwie q wpisane dwa razy pod jedną bramkę: poprawny wynik to q, błędne OR daje 1 - (1 - q)², a błędne AND daje q².",
           risk_try("ustaw q na 0.05, a potem przesuń suwak do 0.01 i do 0.20. Porównaj, jak zmienia się odległość każdego błędnego wyniku od poprawnego."),
           # Panel P12: powtórzony liść pod OR i pod AND na jednej osi.

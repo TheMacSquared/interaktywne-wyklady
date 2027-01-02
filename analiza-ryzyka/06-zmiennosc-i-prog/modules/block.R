@@ -313,7 +313,8 @@ prog_block <- list(id = "prog", first_num = 0L, title = "Przekroczenie progu", c
               "Temperatura przekraczana przez 1% pomiarów to kwantyl rzędu 0.99. Ze wzoru (6.6): t₀,₉₉ = 82 + 2.326 · 3 ≈ 88.98°C."
             ),
             answer = "Około 159, 23 i 4 pomiary na tysiąc; 1% pomiarów przekracza około 89.0°C. Przesunięcie progu z 85 do 88°C zmniejsza częstość przekroczeń prawie siedmiokrotnie."
-          )
+          ),
+          los_stat_guide("rozklad-normalny")
         ),
         takeaway = "Wynik progowy zawsze raportuj podwójnie: jako pole ogona i jako naturalną częstość w ustalonym okresie odniesienia. „P = 0.16” i „około 159 pomiarów na 1000” to ta sama liczba, ale tylko druga wersja uruchamia wyobraźnię decydenta."
       ),

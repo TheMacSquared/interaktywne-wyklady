@@ -425,6 +425,7 @@ proby_block <- list(id = "proby", first_num = 0L, title = "Wiele prób", chapter
               ratio = "2/1", max_height = "380px", legend = TRUE)
           ),
           "Przy domyślnych ustawieniach (\\(n = 10\\), \\(p = 0.2\\)) widget pokazuje 0.302 dla „dokładnie 2” i 0.322 dla „co najmniej 3”. Rozkład jest prawostronnie skośny: nie może zejść poniżej zera, ale ciągnie się w prawo — jak partia stu zaworów z przykładu 4.5, tylko na mniejszej liczbie prób. Przy \\(p = 0.5\\) staje się symetryczny wokół 5, a przy \\(p = 0.9\\) odwraca się: skupia się przy 10 i ciągnie w lewo.",
+          los_stat_guide("rozklad-dwumianowy"),
           risk_check("p4_chk_ogon",
             "Jak obliczyć P(X ≥ 3) z tablicy wartości P(X ≤ k)?",
             c("1 - P(X ≤ 2)" = "right", "1 - P(X ≤ 3)" = "off", "P(X ≤ 3) - P(X ≤ 2)" = "exact"),
@@ -671,6 +672,7 @@ proby_block <- list(id = "proby", first_num = 0L, title = "Wiele prób", chapter
             steps_type = "a",
             answer = "Po 300 czystych kontrolach \\(p\\) może jeszcze wynosić około 1%, po 30 — nawet około 10%, czyli pięć razy więcej niż przeciętna jakość w Bananpolu. „Zero wad” bez podania \\(n\\) nie niesie prawie żadnej informacji."
           ),
+          los_stat_guide("granica-czestosci"),
           p4_proto_zero_ui
         )
       )

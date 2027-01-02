@@ -234,6 +234,7 @@ dozd_block <- list(id = "dozd", first_num = 0L, title = "Ile prób do zdarzenia"
             steps_type = "a",
             answer = "W 65% serii wada pojawia się do 10. kontroli, a połowa serii kończy się do 7. kontroli. Średnią 10 podnoszą rzadkie, bardzo długie serie z prawego ogona."
           ),
+          los_stat_guide("rozklad-geometryczny"),
           risk_check("d5_chk_geo",
             "Przy p = 0.10 która wartość jest bardziej prawdopodobna: X = 1 czy X = 10?",
             c("X = 1" = "one", "X = 10, bo to średnia" = "ten", "Są jednakowo prawdopodobne" = "equal"),
@@ -354,7 +355,8 @@ dozd_block <- list(id = "dozd", first_num = 0L, title = "Ile prób do zdarzenia"
             ),
             answer = "Prawdopodobieństwo, że audyt skończy się dokładnie na 30. kontroli, to około 0.024; mediana czasu audytu to 27 kontroli. Bez dodania \\(r\\) do kwantyla plan byłby zaniżony o trzy kontrole.",
             open = TRUE
-          )
+          ),
+          los_stat_guide("rozklad-ujemny-dwumianowy")
         ),
         pitfall = "Bez nazwania parametryzacji wynik może różnić się dokładnie o \\(r\\)."
       ),
@@ -422,6 +424,7 @@ dozd_block <- list(id = "dozd", first_num = 0L, title = "Ile prób do zdarzenia"
           risk_try("przesuń kreskę limitu i znajdź najmniejszy limit, przy którym \\(P(X \\le n)\\) przekracza 0.95. Potem porównaj klamrę rezerwy przy 90, 95 i 99% oraz przy medianie."),
           d5p_plan_ui,  # punkt stop: limit, średnia i rezerwa (zastępuje kalkulator)
           "Dla audytu Bananpolu limit na poziomie 95% wynosi 61 kontroli — dwa razy więcej niż średnia. Zapas planistyczny to 31 kontroli. Nie jest to zapas „na wszelki wypadek”; to bezpośrednia konsekwencja kształtu rozkładu. Im mniejsze \\(p\\), tym dłuższy ogon i tym większy zapas przy tym samym poziomie pewności.",
+          los_stat_guide("limit-planistyczny"),
           risk_check("d5_chk_plan",
             "Mediana liczby kontroli wynosi 27, a średnia 30. Co to mówi o limicie równym średniej?",
             c("Ukończy się w nim ponad połowa audytów" = "more", "Ukończy się w nim dokładnie połowa audytów" = "half", "Ukończy się w nim mniej niż połowa audytów" = "less"),

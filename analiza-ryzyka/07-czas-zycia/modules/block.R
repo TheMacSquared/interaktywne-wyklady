@@ -657,6 +657,7 @@ zycie_block <- list(id = "zycie", first_num = 0L, title = "Czas życia elementu"
             "Dla β = 2 i η = 1693 h panel pokazuje hazard rosnący, R(1000 h) ≈ 0.705 i h(1000 h) ≈ 0.000698 na godzinę, jak w przykładzie 7.7; dolny wykres to prosta linia wychodząca z zera. Dla β = 1 i η = 1500 h hazard jest poziomy, a R(1000 h) ≈ 0.513 — odtworzyliśmy ofertę 1. Dla β = 0.5 (przy η = 1693 h) hazard startuje bardzo wysoko i szybko opada: w chwili 100 h wynosi około 0.0012, a w chwili 1000 h około 0.00038 na godzinę; R(1000 h) spada do około 0.46.",
             "Zmiana η przy stałym β nie zmienia kształtu żadnej krzywej, tylko rozciąga lub ściska oś czasu. To dlatego η nazywa się parametrem skali: dwie serie wentylatorów o tym samym mechanizmie awarii, ale różnej jakości wykonania, różnią się η, a nie β."
           )),
+          los_stat_guide("czas-zycia-parametry"),
           risk_check("c7_chk_beta",
             "Element ma rozkład Weibulla z β = 3. Ile razy wzrośnie jego hazard, gdy wiek wzrośnie dwukrotnie?",
             c("2 razy" = "two", "4 razy" = "four", "8 razy" = "eight"),
@@ -690,6 +691,7 @@ zycie_block <- list(id = "zycie", first_num = 0L, title = "Czas życia elementu"
             "Dla okresu pracy 1000 h pionowa linia przecina krzywe przy wartościach 0.41 (β = 0.7), 0.51 (β = 1) i 0.76 (β = 2.5), zgodnie z przykładem 7.8. Model zużyciowy przestaje być najlepszy około 1830 h, kiedy jego krzywa przecina krzywą wykładniczą, a około 1940 h spada także poniżej krzywej β = 0.7. Około 2600 h krzywa wykładnicza przecina krzywą β = 0.7 i od tej chwili model z malejącym hazardem jest najlepszy. Przy 3000 h wartości R wynoszą 0.147, 0.135 i zaledwie 0.015.",
             "Mechanizm jest ten sam co w przykładzie 7.1. Model β = 0.7 traci wiele egzemplarzy wcześnie, ale te, które przetrwały, żyją bardzo długo. Model β = 2.5 prawie nie traci egzemplarzy na początku, ale później zużycie dopada wszystkie niemal jednocześnie. Średnie się wyrównują, a niezawodności w wymaganym czasie pracy — nie."
           )),
+          los_stat_guide("czas-zycia-dane"),
           risk_check("c7_chk_misja",
             "Wentylator ma pracować bez przeglądu przez 3000 h. Który z trzech modeli o MTTF = 1500 h daje najwyższą niezawodność w wymaganym czasie pracy?",
             c("β = 2.5, bo nie ma wczesnych awarii" = "wear", "β = 0.7" = "early", "Wszystkie jednakowo, bo mają ten sam MTTF" = "equal"),
