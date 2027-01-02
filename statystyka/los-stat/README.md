@@ -10,7 +10,7 @@ Widgety krokowe „Jak to zrobić w LOS-stat” ze zrzutami ekranu, wstawiane do
 
 - Poradnik stoi po wprowadzeniu pojęcia, a przed ćwiczeniami, i jest od razu widoczny (bez zwijania).
 - Dane pochodzą z Biblioteki programu. Przykład nie może zdradzać odpowiedzi do ćwiczeń, list zadań ani quizów.
-- Każdy numer to jedno kliknięcie. Gdy kilka kliknięć mieści się w jednym oknie, wszystkie są na jednym kadrze, a do następnego prowadzi odhaczenie ostatniego. Nie ma listy kroków; „Wstecz” i „Dalej” zostają pomocniczo.
+- Każdy numer to jedno kliknięcie. Gdy kilka kliknięć mieści się w jednym oknie, wszystkie są na jednym kadrze, a do następnego prowadzi odhaczenie ostatniego. Wyjątkiem są zmienne: każde pole ma osobny kadr, na którym poprzednia zmienna jest już w swoim polu. Nie ma listy kroków; „Wstecz” i „Dalej” zostają pomocniczo.
 - Wykresy powstają na karcie „Wykresy”. Opcji wykresu w analizach nie pokazujemy, bo takich wykresów nie da się potem edytować.
 - Nazwa kadru ma najwyżej 3 słowa, a ostatni kadr to odczyt wyniku.
 - Każdy kadr ma proporcje 7:4 i wypełnia całą szerokość panelu. Pokazuje klikane miejsce razem z otoczeniem okna (wąski pasek albo samo menu zostawia puste miejsce na stronie), a stan okna jest taki jak tuż przed kliknięciem (pola wyboru: tuż po zaznaczeniu).
