@@ -113,7 +113,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Przekodowanie i standa
 
   # Struktura zbioru (jednostka obserwacji, n, typy kolumn)
   figure_panel(
-    label = "Ryc. 7.1",
+    label = "Dane", art = "case",
     title = "Struktura zbioru zgłoszeń",
     width_mode = "text",
     dd_schema("zgłoszenie", 90, c(
@@ -131,7 +131,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Przekodowanie i standa
     powtarzające się kategorie, a które swobodny tekst."),
 
   figure_panel(
-    label = "Ryc. 7.2",
+    label = "Dane",
     title = "Zgłoszenia na kurs (90 osób)",
     tab7_table_html()
   ),
@@ -150,7 +150,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Przekodowanie i standa
     i pokazuje, ile wartości program w ogóle rozpoznał jako liczby."),
 
   figure_panel(
-    label = "Ryc. 7.3",
+    label = "Rycina",
     title = "Średnia wybranej zmiennej",
     selectInput("tab7_var", "Wybierz zmienną:", selectize = FALSE,
       choices = c("wiek", "wyksztalcenie", "doswiadczenie", "dostepnosc", "ocena_umiejetnosci")),
@@ -181,7 +181,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Przekodowanie i standa
     zwróć uwagę, ile braków powstało i ile decyzji podjęliśmy za respondentów."),
 
   figure_panel(
-    label = "Ryc. 7.4",
+    label = "Rycina",
     title = "Dane surowe i po przekodowaniu",
     lc_segmented("tab7_toggle", "Widok danych", choices = c("Surowe", "Oczyszczone")),
     lc_variants("tab7_toggle", list(
@@ -242,7 +242,7 @@ ch7_ui <- lecture_chapter(id = "ch7", num = "7", title = "Przekodowanie i standa
     nie mają odpowiednika po ", gloss("standaryzacja", "standaryzacji"), "."),
 
   figure_panel(
-    label = "Ryc. 7.5",
+    label = "Rycina",
     title = "12 zgłoszeń przed i po standaryzacji",
     lc_toolbar(
       lc_segmented("tab7b_view", NULL,

@@ -30,7 +30,7 @@ ch2h_ui <- list(
       tags$li(em("„Czy korepetycje pomagają?”")),
       tags$li(em("„Czy lodów sprzedaje się więcej w ciepłe dni?”"))
     ),
-    # Ryc. 2.1: trzy potoczne pytania i to, o co naprawdę pytają (modules/ch2_panels.R)
+    # trzy potoczne pytania i to, o co naprawdę pytają (modules/ch2_panels.R)
     ch2h_fig_ask,
 
     lc_p("Żadnego z nich nie da się sprawdzić danymi wprost. „Wyżsi” znaczy
@@ -64,7 +64,7 @@ ch2h_ui <- list(
     lc_note("Pytanie",
       tags$em("„Czy telefon na biurku wpływa na koncentrację?”")
     ),
-    # Ryc. 2.2: rozbiór pytania w kadrach (modules/ch2_panels.R)
+    # rozbiór pytania w kadrach (modules/ch2_panels.R)
     ch2h_fig_parse,
 
     lc_p(strong("Krok 1 — parametr:"), " mamy dwie grupy (telefon w plecaku
@@ -77,7 +77,7 @@ ch2h_ui <- list(
       koncentrację obniża, czy podnosi. Hₐ mówi więc po prostu, że średnie się
       różnią, a jej znakiem jest „≠”."),
     lc_p(strong("Krok 3 — sformułowanie:"), " obie odpowiedzi składamy w parę
-      zdań, tak jak w ostatnim kadrze Ryc. 2.2. H₀ mówi, że średnie w obu
+      zdań, tak jak w ostatnim kadrze ryciny {@rozbior-pytania}. H₀ mówi, że średnie w obu
       warunkach są równe, a Hₐ, że się różnią."),
     lc_p("H₀ i Hₐ są przeciwstawne i razem wyczerpują wszystkie możliwości:
       średnie albo są równe, albo się różnią. Trzeciej możliwości nie ma, więc
@@ -120,14 +120,14 @@ ch2h_ui <- list(
       parametrów → zapis formalny"),
       ". Chroni to przed mechanicznym wpisywaniem znaków bez zrozumienia, co
       właściwie porównujemy. Każda para hipotez ma ten sam szkielet:"),
-    # Ryc. 2.3: przepis na parę hipotez (modules/ch2_panels.R)
+    # przepis na parę hipotez (modules/ch2_panels.R)
     ch2h_fig_recipe,
 
-    lc_p("Obie reguły widać na osi liczbowej. Ryc. 2.4 pokazuje wszystkie
+    lc_p("Obie reguły widać na osi liczbowej. Rycina {@os-parametru} pokazuje wszystkie
       możliwe wartości parametru i to, którą część osi zajmuje każda
       z hipotez przy kolejnych parach znaków."),
 
-    # Ryc. 2.4: dwie hipotezy dzielą oś parametru (modules/ch2_panels.R)
+    # dwie hipotezy dzielą oś parametru (modules/ch2_panels.R)
     ch2h_fig_axis,
 
     # ========================================================================
@@ -176,7 +176,7 @@ ch2h_ui <- list(
       testu. Rozdziały 04–09 omawiają po kolei testy dla tych sytuacji."),
 
     # ========================================================================
-    # Jednostronny vs dwustronny (bez α; rozkład i wartości krytyczne: rozdz. 03, Ryc. 3.6)
+    # Jednostronny vs dwustronny (bez α; rozkład i wartości krytyczne: rozdz. 03, „Test jedno- i dwustronny”)
     # ========================================================================
     lc_h2("ch2h-jedno-dwustronny", "Test jednostronny a dwustronny"),
 
@@ -215,8 +215,8 @@ ch2h_ui <- list(
       prose = TRUE
     ),
 
-    # Ryc. 2.5: jedno- i dwustronny bez α i bez rozkładu (modules/ch2_panels.R). Akapity
-    # o mechanizmie decyzji i dawna Ryc. 2.4 są od 19.11 w rozdziale 03 (Ryc. 3.6).
+    # „Jedno słowo w pytaniu, inny test”: jedno- i dwustronny bez α i bez rozkładu (modules/ch2_panels.R). Akapity
+    # o mechanizmie decyzji i dawna „Dwie hipotezy dzielą oś parametru” są od 19.11 w rozdziale 03 („Test jedno- i dwustronny”).
     ch2h_fig_side,
 
     lc_p("Wybór ma swoją cenę. Test jednostronny łatwiej wykrywa efekt
@@ -289,7 +289,7 @@ ch2h_ui <- list(
     lc_p("Ćwiczenia pokazują, że zamiana pytania na hipotezy wymaga kilku
       decyzji, a każda z nich może pójść źle. Najczęstsze pomyłki są
       następujące:"),
-    # Ryc. 2.6: popraw hipotezę (modules/ch2_panels.R)
+    # popraw hipotezę (modules/ch2_panels.R)
     ch2h_fig_errors,
 
     tags$ol(

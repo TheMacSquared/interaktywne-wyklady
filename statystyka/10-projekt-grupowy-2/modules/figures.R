@@ -3,8 +3,8 @@
 # ============================================================================
 # Dane TeachingRatings są stałe, więc wszystko, co od nich zależy, R liczy raz
 # przy budowaniu strony i przekazuje rycinom w `config`. W przeglądarce liczy się
-# tylko to, co zmienia student: model własny (Ryc. 7.2, regresja w shared/lc_stats.js),
-# podgląd danych (Ryc. 1.2).
+# tylko to, co zmienia student: model własny („Własny model kontrolny”, regresja w shared/lc_stats.js),
+# podgląd danych.
 # Wymaga: helpers.R (tr_data, tr_tropy, tr_labels, tr_label_term), lc_stat_figures.R.
 
 # Wykres pudełkowy z punktami jak geom_boxplot() + geom_jitter(width = 0.12):
@@ -57,7 +57,7 @@ s10_plot <- function(config, ratio = "1.9/1", max_height = "320px") {
   lc_sf_figure("s10_plot", ratio = ratio, max_height = max_height, config = config)
 }
 
-# Seria modeli kontrolnych (Ryc. 7.1): liczona raz.
+# Seria modeli kontrolnych: liczona raz.
 ch7_model_series <- tr_model_table(list(
   list(label = "1: beauty", model = lm(eval ~ beauty, data = tr_data)),
   list(label = "2: + cechy osoby", model = lm(eval ~ beauty + gender + age + minority + native + tenure, data = tr_data)),
@@ -86,7 +86,7 @@ s10_beta_config <- list(
   significant = ch7_model_series$p_beauty < 0.05
 )
 
-# Model własny (Ryc. 7.2): kolumny macierzy modelu dla każdej zmiennej kontrolnej
+# Model własny („Własny model kontrolny”): kolumny macierzy modelu dla każdej zmiennej kontrolnej
 # (zmienne jakościowe jako 0/1, jak model.matrix()), z etykietami współczynników.
 s10_custom_config <- local({
   vars <- c("gender", "age", "minority", "native", "tenure", "division", "credits", "students", "response.rate")
@@ -99,7 +99,7 @@ s10_custom_config <- local({
   )
 })
 
-# Podgląd danych (Ryc. 1.2): cała tabela jest w dokumencie; przeglądarka sortuje
+# Podgląd danych: cała tabela jest w dokumencie; przeglądarka sortuje
 # wiersze, pokazuje okno dziesięciu i chowa kolumny spoza zestawu kluczowego.
 s10_data_key_cols <- c("eval", "beauty", "gender", "age", "minority", "native",
                        "division", "credits", "students", "allstudents", "response.rate")

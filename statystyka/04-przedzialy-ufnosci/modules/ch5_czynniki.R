@@ -1,10 +1,10 @@
 # ============================================================================
 # CHAPTER 5: Co wpływa na szerokość przedziału?
 # ============================================================================
-# Ryciny rozdziału liczy przeglądarka (sf_ch5.js, silnik lcSF): Ryc. 5.2–5.4
+# Ryciny rozdziału liczy przeglądarka (sf_ch5.js, silnik lcSF): „Jak zmienia się szerokość przedziału?”–„Trzy poziomy ufności”
 # i Przykłady 1–3. R przygotowuje tylko dane stałe (config).
 
-# Ryc. 5.4: statystyki prób (średnia, s, n) dla każdego zbioru danych.
+# „Trzy poziomy ufności”: statystyki prób (średnia, s, n) dla każdego zbioru danych.
 # Próby syntetyczne z set.seed(42), dane kierunkowe z plików w dane/.
 ch5_cmp_samples <- function() {
   csv <- function(f, col) read.csv(file.path(app_dir, "dane", f))[[col]]
@@ -130,7 +130,7 @@ ch5_ui <- list(
       porównać jego szerokość między ustawieniami."),
 
     figure_panel(
-      label = "Ryc. 5.2", title = "Jak zmienia się szerokość przedziału?",
+      label = "Piaskownica", title = "Jak zmienia się szerokość przedziału?",
       full_width = TRUE,
       # W przeglądarce: sf_ch5.js (c5-factors) — krzywa ME(n) i klamra przedziału.
       lc_sf_figure("c5-factors",
@@ -186,7 +186,7 @@ ch5_ui <- list(
       publikacji albo rozsądnego szacunku zakresu wartości."),
 
     figure_panel(
-      label = "Ryc. 5.3", title = "Kalkulator wielkości próby",
+      label = "Kalkulator", title = "Kalkulator wielkości próby",
       full_width = TRUE,
       # W przeglądarce: sf_ch5.js (c5-plan) — wzór na n, krzywa ME(n), osiągnięte ME.
       lc_sf_figure("c5-plan",
@@ -214,7 +214,7 @@ ch5_ui <- list(
       95% wymaga wtedy 1068 respondentów. Stąd biorą się typowe sondaże
       na około tysiącu osób."),
 
-    lc_p("To ten sam rachunek co w pracowni z Ryc. 5.1: margines ±3 punkty
+    lc_p("To ten sam rachunek co w pracowni z piaskownicy {@pracownia}: margines ±3 punkty
       wymaga około tysiąca ankiet, a każde kolejne zmniejszenie go o połowę
       kosztuje cztery razy więcej."),
 
@@ -226,7 +226,7 @@ ch5_ui <- list(
       są za każdym razem te same, zmienia się tylko t*."),
 
     figure_panel(
-      label = "Ryc. 5.4", title = "Trzy poziomy ufności",
+      label = "Rycina", title = "Trzy poziomy ufności",
       full_width = TRUE,
       # W przeglądarce: sf_ch5.js (c5-cmp); statystyki prób liczy R przy budowie UI.
       lc_sf_figure("c5-cmp", max_height = "250px", ratio = "3/1",
@@ -281,7 +281,7 @@ ch5_ui <- list(
       ocenić, czy przedział pozwala ją przyjąć."),
 
     figure_panel(
-      label = "Przykład 1",
+      label = "Ćwiczenie",
       title = "Czas dojazdu — czy średni czas przekracza 26 min?",
       p("Zmierzono czas dojazdu 40 pracowników. Średnia z próby wynosi ",
         withMathJax("\\(\\bar{x} = 28.5\\)"), " min, odchylenie standardowe ", withMathJax("\\(s = 8\\)"), " min.
@@ -290,7 +290,7 @@ ch5_ui <- list(
     ),
 
     figure_panel(
-      label = "Przykład 2",
+      label = "Ćwiczenie",
       title = "Sondaż — czy poparcie przekracza 50%?",
       p("Pracownia sondażowa zapytała 1000 wyborców, czy poprą partię X.
         Odpowiedzi TAK udzieliło 540 osób (", withMathJax("\\(\\hat{p} = 0.54\\)"), ").
@@ -299,7 +299,7 @@ ch5_ui <- list(
     ),
 
     figure_panel(
-      label = "Przykład 3",
+      label = "Ćwiczenie",
       title = "Wynik szkolenia — czy średnia przekracza 65 pkt?",
       p("Po szkoleniu BHP 20 pracowników uzyskało średni wynik ",
         withMathJax("\\(\\bar{x} = 68\\)"), " pkt

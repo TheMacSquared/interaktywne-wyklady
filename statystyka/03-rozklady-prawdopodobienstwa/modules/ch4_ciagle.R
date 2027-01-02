@@ -2,7 +2,7 @@
 # CHAPTER 4: Rozkłady ciągłe
 # ============================================================================
 
-# Oś czasu z ustalonymi zdarzeniami (Ryc. 4.9).
+# Oś czasu z ustalonymi zdarzeniami („Jedna oś czasu, dwie zmienne losowe”).
 # Nad osią liczba zdarzeń w każdej godzinie (Poisson, col_poisson), pod osią
 # odstępy między kolejnymi zdarzeniami (wykładniczy, col_exponential).
 ch4_event_times <- c(0.18, 0.55, 0.62, 1.30, 1.71, 2.05, 2.12, 2.38, 2.90,
@@ -110,7 +110,7 @@ ch4_ui <- list(
       i w siedmiu krokach przechodzi od surowych danych do krzywej."),
 
     figure_panel(
-      label = "Ryc. 4.1",
+      label = "Piaskownica",
       full_width = TRUE,
       lc_sf_figure("d03-hist", bare = TRUE, body = lc_step_widget("ch4_step",
         title = "Od histogramu do krzywej gęstości",
@@ -168,17 +168,17 @@ ch4_ui <- list(
       na przedziale od 0 do 0.5 ma f(x) = 2 na całym przedziale, a mimo to pole
       pod nim wynosi 2 · 0.5 = 1."),
 
-    # Ryc. 4.2: lupa w ECharts (stops_ec.R, ec_charts.js)
+    # „Ile osób ma dokładnie 170 cm?”: lupa w ECharts (stops_ec.R, ec_charts.js)
     s3p_4aa_ui,
 
-    lc_p("Wróćmy do wzrostu z Ryc. 4.2. Skoro pytanie o dokładnie 170 cm nie ma
+    lc_p("Wróćmy do wzrostu z ryciny {@dokladnie-170}. Skoro pytanie o dokładnie 170 cm nie ma
       sensu, trzeba ustalić, co znaczy „około 170 cm”, na przykład 170 ± 5 cm.
       Panel zacienia pole pod krzywą ", gloss("rozkład normalny", "rozkładu normalnego"),
       " N(170, 8) między granicami a i b, które przeciąga się po wykresie."),
 
     figure_panel(
-      label = "Ryc. 4.3",
-      title = "Ile osób ma „około 170 cm”?",
+      label = "Piaskownica",
+      title = "Ile osób ma „około 170 cm”?", ref = "okolo-170",
       full_width = TRUE,
       tags$div(class = "lc-area", `data-mu` = "170", `data-sd` = "8", `data-lo` = "140", `data-hi` = "200",
         `data-a` = "165", `data-b` = "175",
@@ -203,7 +203,7 @@ ch4_ui <- list(
       obejmuje już tylko 0.099, a przedział od 169.5 do 170.5 cm około 0.050.
       Zbliżaj granice a i b do siebie: zacieniony pas zwęża się, a prawdopodobieństwo
       spada do zera, choć krzywa nad tym miejscem ma dodatnią wysokość. To ten
-      sam efekt co na Ryc. 4.2, tylko odczytany jako pole."),
+      sam efekt co na rycinie {@dokladnie-170}, tylko odczytany jako pole."),
 
     # ========================================================================
     # Dystrybuanta (bez widgetu)
@@ -223,7 +223,7 @@ ch4_ui <- list(
     ),
 
     figure_panel(
-      label = "Ryc. 4.4",
+      label = "Piaskownica",
       title = "Pole na lewo od x to wartość dystrybuanty",
       full_width = TRUE,
       tags$div(class = "lc-cdf", `data-x` = "1",
@@ -253,7 +253,7 @@ ch4_ui <- list(
       gdzie gęstość jest prawie zerowa, F prawie się nie zmienia."),
 
     lc_p("Prawdopodobieństwo przedziału to różnica dwóch pól: pola na lewo
-      od b i pola na lewo od a. Dokładnie tak liczy je panel z Ryc. 4.3.
+      od b i pola na lewo od a. Dokładnie tak liczy je piaskownica {@okolo-170}.
       Dla rozkładu N(0, 1) F(1) = 0.8413 i F(-1) = 0.1587, więc
       P(-1 < X ≤ 1) = 0.8413 - 0.1587 = 0.6827. Dystrybuanta rośnie od 0
       na lewym krańcu do 1 na prawym i nigdy nie maleje. Ma ją także każdy
@@ -265,7 +265,7 @@ ch4_ui <- list(
       ", gloss("mediana", "Mediana"), " jest kwantylem rzędu 0.5, a ", gloss("percentyl", "percentyle"), " z wykładu 01 to kwantyle
       wyrażone w procentach."),
 
-    # Ryc. 4.5: „Kwantyl: odwrotne pytanie” (stops_ch4.R)
+    # „Kwantyl: odwrotne pytanie” (stops_ch4.R)
     s3p_4b_ui,
 
     # ========================================================================
@@ -301,7 +301,7 @@ ch4_ui <- list(
     ),
 
     figure_panel(
-      label = "Ryc. 4.6",
+      label = "Rycina",
       title = "Rozkład jednostajny U(a, b)",
       full_width = TRUE,
       d03_overlay("ch4_unif_scenarios", ch4_unif_defs, "unif_1", ch4_unif_stat, "unif", max_height = "350px")
@@ -339,7 +339,7 @@ ch4_ui <- list(
       wartość dodatnią, więc jest zmienną ciągłą."),
 
     figure_panel(
-      label = "Ryc. 4.7",
+      label = "Scena",
       width_mode = "text",
       exp_widget("ch4_expo", "Od czekania na koniec deszczu do rozkładu wykładniczego", "Zacznij deszcz",
         list(kind = "expo", lambda = 4, window = 60, width = 5, unit = "deszcz",
@@ -379,7 +379,7 @@ ch4_ui <- list(
     lc_p("Scenariusze w panelu mają różne jednostki czasu, podane w etykietach."),
 
     figure_panel(
-      label = "Ryc. 4.8",
+      label = "Rycina",
       title = "Rozkład wykładniczy Exp(λ)",
       full_width = TRUE,
       d03_overlay("ch4_exp_scenarios", ch4_exp_defs, "exp_2", ch4_exp_stat, "exp", max_height = "350px")
@@ -409,7 +409,7 @@ ch4_ui <- list(
 
     # Te same zdarzenia jako zliczenia i jako odstępy
     figure_panel(
-      label = "Ryc. 4.9",
+      label = "Rycina",
       title = "Jedna oś czasu, dwie zmienne losowe",
       width_mode = "wide",
       ch4_event_timeline()
@@ -424,7 +424,7 @@ ch4_ui <- list(
     lc_p("Bezpamięciowość ma zaskakujący skutek na przystanku. Porównajmy dwie
       linie, w których autobus odjeżdża średnio co 10 minut."),
 
-    # Ryc. 4.10: „Paradoks autobusu” (stops_ch4.R)
+    # „Paradoks autobusu” (stops_ch4.R)
     s3p_4c_ui,
 
     lc_p("Rozkład normalny pojawiał się w tym rozdziale kilka razy, na

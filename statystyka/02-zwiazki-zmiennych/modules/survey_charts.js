@@ -1,6 +1,6 @@
 // Ryciny wykładu 02 na danych ankiety, liczone w przeglądarce (dawniej ggplot
-// i renderUI na serwerze): Ryc. 2.2 (tabela krzyżowa ze słupkami albo mapą
-// ciepła) i Ryc. 3.2 (zmienna ilościowa w grupach: pudełka i tabela).
+// i renderUI na serwerze): tabela krzyżowa (słupki albo mapa
+// ciepła) i zmienna ilościowa w grupach (pudełka i tabela).
 // Dane: window.lc01Survey (01-typy-danych/modules/survey_data.R), rachunki jak
 // w R: window.lc01 (01-typy-danych/modules/chart_utils.js), rysunek: wspólny
 // silnik window.lcSF (R/lc_stat_figures.js, w R lc_sf_figure()).
@@ -67,7 +67,7 @@
   // Ankieta: kolumna jako etykiety kategorii (czynnik) albo liczby.
   function levelsOf(name) { return U.surveyMeta(name).levels; }
 
-  // ---- Ryc. 2.2: tabela krzyżowa ---------------------------------------------
+  // ---- tabela krzyżowa ---------------------------------------------
   // table(row, col) z R: wszystkie poziomy, także puste komórki.
   function crossTab(rowVar, colVar) {
     var r = U.survey(rowVar), c = U.survey(colVar), rl = levelsOf(rowVar), cl = levelsOf(colVar);
@@ -205,7 +205,7 @@
       }).join("") + "</div>";
   }
 
-  // ---- Ryc. 3.2: zmienna ilościowa w grupach -----------------------------------
+  // ---- zmienna ilościowa w grupach -----------------------------------
   // Pudełko jak geom_boxplot: kwartyle typu 7, wąsy do skrajnych wartości w 1.5 IQR.
   function boxStats(x) {
     var s = U.sorted(x), q1 = U.quantile7(s, 0.25, true), q3 = U.quantile7(s, 0.75, true), iqr = q3 - q1;

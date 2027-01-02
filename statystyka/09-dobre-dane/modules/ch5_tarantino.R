@@ -72,7 +72,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Jednostka obserwacji i
 
   # Struktura zbioru (jednostka obserwacji, n, typy kolumn)
   figure_panel(
-    label = "Ryc. 5.1",
+    label = "Dane", art = "case",
     title = "Struktura zbioru tarantino",
     width_mode = "text",
     dd_schema("zdarzenie", 1894, c(
@@ -90,7 +90,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Jednostka obserwacji i
     gloss("jednostka obserwacji", "jednostką obserwacji"), "."),
 
   figure_panel(
-    label = "Tab. 5.1",
+    label = "Dane",
     title = "Filmy Tarantino: 1894 zdarzenia",
     tab4_table_html()
   ),
@@ -108,7 +108,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Jednostka obserwacji i
     tylko liczą zdarzenia."),
 
   figure_panel(
-    label = "Ryc. 5.2",
+    label = "Rycina",
     title = "Kiedy w filmach pojawiają się zdarzenia",
     lc_sf_ggplot(list(hist = tab4_explore_plot_gg("hist"), bar = tab4_explore_plot_gg("bar")),
       aria = "Zdarzenia w filmach Tarantino: minuta filmu albo liczba zdarzeń w każdym filmie.",
@@ -137,7 +137,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Jednostka obserwacji i
     się tu zastosować do tabeli w obecnej postaci."),
 
   figure_panel(
-    label = "Ryc. 5.3",
+    label = "Ćwiczenie",
     title = "Jaka analiza tu pasuje?",
     s08_tab4_quiz()
   ),
@@ -151,7 +151,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Jednostka obserwacji i
     jednostką obserwacji staje się film."),
 
   figure_panel(
-    label = "Ryc. 5.4",
+    label = "Rycina",
     title = "Agregacja do poziomu filmów",
     lc_action("tab4_aggregate", "Zagreguj dane", variant = "solid"),
     lc_reveal("tab4_aggregate", tab4_agg_result_html())

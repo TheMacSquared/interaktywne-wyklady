@@ -22,7 +22,7 @@ s08_static_figure <- function(plot, table, aria, ratio = "1.4/1", max_height = "
   lc_sf_ggplot(plot, aria = aria, body = lc_plots(tags$div(table), lc_sf_chart(0, ratio, max_height)))
 }
 
-# Ryc. 1.3: tabela i dwa małe wykresy jeden pod drugim.
+# „Ankieta zadowolenia w dziale IT”: tabela i dwa małe wykresy jeden pod drugim.
 s08_cat2_figure <- function() {
   a <- sf_ggplot(cat2_plot_zadowolenie_gg(), aria = "Rozkład ocen zadowolenia (1–5).")
   b <- sf_ggplot(cat2_plot_gg(), aria = "Wynagrodzenie a staż pracy.")
@@ -44,7 +44,7 @@ s08_checklist <- function(...) {
 # ---------------------------------------------------------------------------
 s08_tab1_vars <- c("read", "math", "expenditure", "income", "english", "lunch", "students", "teachers", "calworks")
 
-# Ryc. 2.2: histogram i podsumowanie (summary()) każdej zmiennej.
+# „Rozkład wybranej zmiennej”: histogram i podsumowanie (summary()) każdej zmiennej.
 s08_tab1_hist_figure <- function() {
   vars <- stats::setNames(s08_tab1_vars, s08_tab1_vars)
   lc_sf_ggplot(lapply(vars, tab1_hist_gg), aria = "Histogram wybranej zmiennej CASchools.",
@@ -54,7 +54,7 @@ s08_tab1_hist_figure <- function() {
     ratio = "2.2/1", max_height = "300px", after = tags$div(`data-role` = "summary"))
 }
 
-# Ryc. 2.3: wykres rozrzutu z prostą dla każdej pary X, Y.
+# „Wynik testu a cechy okręgu”: wykres rozrzutu z prostą dla każdej pary X, Y.
 s08_tab1_scatter_figure <- function() {
   xs <- c("expenditure", "income", "english", "lunch", "calworks", "students"); ys <- c("read", "math")
   grid <- expand.grid(x = xs, y = ys, stringsAsFactors = FALSE)

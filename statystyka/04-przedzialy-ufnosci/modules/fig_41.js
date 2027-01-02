@@ -1,10 +1,10 @@
-// Ryc. 4.1 i 4.3 wykładu 04: budowa przedziału ufności dla proporcji i dla różnicy proporcji
+// „Konstruowanie przedziału”, „Konstruowanie CI dla różnicy” wykładu 04: budowa przedziału ufności dla proporcji i dla różnicy proporcji
 // (wersja z 2026-11-20; wcześniej słupki TAK/NIE i odcinki na osi 0–1 w sf_steps.js).
 // Wspólny wygląd: odpowiedzi jako kropki (TAK wypełnione, NIE puste), odsetek TAK jako pasek
 // wypełniony od 0 do 100%, ± SE jako czarna klamra tylko w swoim kroku.
-//   .p41[data-x]                         Ryc. 4.1: 50 odpowiedzi, p = 0.6; 95% przedział to
+//   .p41[data-x]                         „Konstruowanie przedziału”: 50 odpowiedzi, p = 0.6; 95% przedział to
 //       ramka wokół krawędzi wypełnienia, z granicami w procentach.
-//   .p41[data-kind="diff"][data-x][data-y]  Ryc. 4.3: dwie grupy po 60 osób (p = 0.7 i 0.5);
+//   .p41[data-kind="diff"][data-x][data-y]  „Konstruowanie CI dla różnicy”: dwie grupy po 60 osób (p = 0.7 i 0.5);
 //       dwa paski, różnica jako odstęp między krawędziami, niżej oś różnicy z zerem,
 //       95% przedział jako burgundowa klamra z granicami w punktach procentowych.
 // Kroki prowadzi lc_step_widget(); przycisk [data-p41="new"] losuje nowe próby.
@@ -62,7 +62,7 @@
     return label;
   }
 
-  // ---- Ryc. 4.1: jedna proporcja -------------------------------------------------
+  // ---- „Konstruowanie przedziału”: jedna proporcja -------------------------------------------------
   function drawOne(svg, s, step) {
     var yt = 150, h = 46;
     waffle(svg, s.x, s.n, 62, 30, 25, 21.4, 7.5);
@@ -90,7 +90,7 @@
       "]</b>, od " + pct(s.lo) + " do " + pct(s.hi) + ".";
   }
 
-  // ---- Ryc. 4.3: różnica proporcji -----------------------------------------------
+  // ---- „Konstruowanie CI dla różnicy”: różnica proporcji -----------------------------------------------
   function drawDiff(svg, s, step) {
     var XD = function (v) { return 50 + 540 * (Math.min(0.5, Math.max(-0.5, v)) + 0.5); };
     [[s.x1, s.p1, "Grupa 1", 0], [s.x2, s.p2, "Grupa 2", 122]].forEach(function (gr) {

@@ -176,7 +176,7 @@ generate_confounding_data <- function(n = 160) {
   )
 }
 
-# Regresja do średniej (Ryc. 1.4): 100 studentów, dwa kolokwia. Wynik to
+# Regresja do średniej („Najlepsi i najsłabsi na drugim kolokwium”): 100 studentów, dwa kolokwia. Wynik to
 # stała umiejętność plus losowa forma dnia; ziarno ustalone, dane zawsze te same.
 regression_to_mean_data <- function() {
   withr::with_seed(180, {
@@ -187,7 +187,7 @@ regression_to_mean_data <- function() {
   data.frame(k1 = k1, k2 = k2)
 }
 
-# Ustawione przykłady współliniowości (Ryc. 3.3): wynik egzaminu a godziny
+# Ustawione przykłady współliniowości („Gdy predyktory mówią prawie to samo”): wynik egzaminu a godziny
 # nauki i liczba rozwiązanych zadań, n = 30. Ziarna dobrane tak, żeby każdy
 # wariant pokazywał jedną konsekwencję; dane są zawsze te same.
 collinearity_case <- function(case = c("weak", "cancel", "flip")) {

@@ -1,4 +1,4 @@
-// Eksploratory CI (Ryc. 2.2, 2.4, 3.4, 3.5) w ECharts SVG. Dane prób i kwantyle t
+// Eksploratory CI („Sto badań: stos i mapa trafień”, „Dwa różne znaczenia 95%”, „Rozsuń grupy i znajdź pułapkę”, „Czy oszczędność czasu jest użyteczna?”) w ECharts SVG. Dane prób i kwantyle t
 // przychodzą z R w data-config (ci_explorers.R); tu tylko marginesy i rysunek.
 // Kontener: .ci-explorer[data-kind][data-config] z .lc-ec, suwakami [data-ex-input],
 // przyciskami [data-ex-action] i odczytem .ci-explorer-read.
@@ -24,7 +24,7 @@
     if (!el || !read) return false;
     var cfg = JSON.parse(root.dataset.config), kind = root.dataset.kind, F = FRAMES[kind];
     if (!F) return false;
-    // explain: podpisy stref i werdykt (Ryc. 3.5) — domyślnie schowane, pokazuje je przycisk z okiem.
+    // explain: podpisy stref i werdykt („Czy oszczędność czasu jest użyteczna?”) — domyślnie schowane, pokazuje je przycisk z okiem.
     var state = { batch: 0, explain: false }, inputs = {};
     root.querySelectorAll("[data-ex-input]").forEach(function (input) { inputs[input.dataset.exInput] = input; });
     function val(key) { return Number(inputs[key].value); }
@@ -42,7 +42,7 @@
       return { type: "line", data: [[lo, F.y[1]], [hi, F.y[1]]], symbol: "none", silent: true, z: 1,
                lineStyle: { width: 0 }, areaStyle: { color: color, origin: "start" } };
     }
-    // Wygląd jak Ryc. 3.2 (fig_32.js): klamra przedziału z nóżkami w dół (sym: klamra w obie
+    // Wygląd jak „Konstruowanie przedziału” (fig_32.js): klamra przedziału z nóżkami w dół (sym: klamra w obie
     // strony), estymata jako czarna kreska, granice pogrubionym monospace po bokach. Nóżki i
     // kreski w pikselach, żeby nie zależały od skali osi.
     function bracket(lo, hi, y, color, width, leg, sym) {
@@ -107,7 +107,7 @@
       }, true);
     }
 
-    // ---- Uchwyt średniej linii 1 (Ryc. 3.4) ---------------------------------
+    // ---- Uchwyt średniej linii 1 („Rozsuń grupy i znajdź pułapkę”) ---------------------------------
     var layer, handle, dragging = false;
     function syncHandle() {
       if (!handle) return;

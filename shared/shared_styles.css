@@ -765,6 +765,56 @@ html, body {
   border-radius: 6px;
 }
 
+/* Rodzaje paneli: stałe kolory, rozłączne z bordo definicji i zielenią poprawnej
+   odpowiedzi. Tekst na plakietce ma kontrast co najmniej 4,5:1 w obu motywach. */
+:root {
+  --lc-panel-scena: #a84e2f;
+  --lc-panel-piaskownica: #3a5a8a;
+  --lc-panel-rycina: #2d3b3d;
+  --lc-panel-cwiczenie: #7d5672;
+  --lc-panel-los-stat: #8a6414;
+  --lc-panel-material: #6e665c;
+}
+html[data-lc-theme="dark"] {
+  --lc-panel-scena: #d27a59;
+  --lc-panel-piaskownica: #8aa8dc;
+  --lc-panel-rycina: #b8c7c4;
+  --lc-panel-cwiczenie: #c89ab9;
+  --lc-panel-los-stat: #d6b15b;
+  --lc-panel-material: #9a8f82;
+}
+.lc-figure-panel-badge[data-lc-panel="scena"] { background: var(--lc-panel-scena); }
+.lc-figure-panel-badge[data-lc-panel="piaskownica"] { background: var(--lc-panel-piaskownica); }
+.lc-figure-panel-badge[data-lc-panel="rycina"] { background: var(--lc-panel-rycina); }
+.lc-figure-panel-badge[data-lc-panel="cwiczenie"] { background: var(--lc-panel-cwiczenie); }
+.lc-figure-panel-badge[data-lc-panel="los-stat"] { background: var(--lc-panel-los-stat); }
+.lc-figure-panel-badge[data-lc-panel="material"] { background: var(--lc-panel-material); }
+
+/* Odsyłacz do panelu w tekście: numer z odnośnikiem (lc_number_panels()). */
+.lc-panel-ref {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: .2em;
+  white-space: nowrap;
+}
+.lc-panel-ref:hover, .lc-panel-ref:focus-visible { color: var(--upwr-accent); text-decoration-style: solid; }
+.lc-figure-panel[id^="panel-"] { scroll-margin-top: 6rem; }
+
+/* Panel, którego formę jeszcze sprawdzamy na zajęciach. */
+.lc-proto-tag {
+  display: inline-block;
+  margin-left: .6em;
+  padding: .1em .6em;
+  border: 1.5px solid var(--upwr-rule);
+  border-radius: 4px;
+  color: var(--upwr-ink-soft);
+  font-family: var(--upwr-sans);
+  font-size: .68em;
+  font-weight: 600;
+  vertical-align: .12em;
+  white-space: nowrap;
+}
+
 html[data-lc-theme="dark"] .lc-figure-panel-badge,
 html[data-lc-theme="dark"] .quiz-tiles .quiz-tile .tile-letter {
   color: var(--upwr-bg);

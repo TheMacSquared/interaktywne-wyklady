@@ -2,7 +2,7 @@
 # CHAPTER 7: ANOVA
 # ============================================================================
 
-# Dane stałe dla scen (Ryc. 9.3, 9.4, 9.6; przyjęte 2026-11-20) „Skąd się bierze rozrzut”,
+# Dane stałe dla scen („Skąd się bierze rozrzut”, „Dwie partie”, „Co odstaje?”; przyjęte 2026-11-20) „Skąd się bierze rozrzut”,
 # „Dwie partie” i „Co odstaje?” (modules/scenes.js). Liczone raz przy starcie.
 .ch7_scene_parts <- function(y, g) {
   g <- factor(g)
@@ -148,7 +148,7 @@ ch7_ui <- list(
     # ========================================================================
     lc_h2("ch7-motywacja", "Dlaczego nie kilka testów t?"),
 
-    # Ryc. 9.1: żelki i trądzik, 20 podgrup (modules/proto05.R, rysunek: proto05.js)
+    # żelki i trądzik, 20 podgrup (modules/proto05.R, rysunek: proto05.js)
     ch7_fig_jelly,
 
     lc_p("Najprostszy pomysł to wykonać ", gloss("test t", "test t"), " dla każdej
@@ -177,7 +177,7 @@ ch7_ui <- list(
       odcinek. Obok podaje liczbę testów i ryzyko obliczone z tego wzoru."),
 
     figure_panel(
-      label = "Ryc. 9.2",
+      label = "Piaskownica",
       title = "Dodaj grupy i obserwuj inflację błędu I rodzaju",
       # Rysunki dla 2–8 grup składa R (modules/figures.R); licznik i odczyty prowadzi przeglądarka.
       ch7_fwer_fig(),
@@ -227,9 +227,9 @@ ch7_ui <- list(
       leżą od średniej własnej grupy). Tak wygląda ten podział na piętnastu
       słoikach jogurtu z trzech komór fermentacyjnych."),
 
-    # Ryc. 9.3: skąd się bierze rozrzut (scena, modules/scenes.js); od 2026-11-20 przed wzorem F
+    # skąd się bierze rozrzut (scena, modules/scenes.js); od 2026-11-20 przed wzorem F
     figure_panel(
-      label = "Ryc. 9.3", width_mode = "text",
+      label = "Rycina", width_mode = "text",
       scene_widget("ch7_sc_jars",
         title = "Skąd się bierze rozrzut",
         steps = c("Słoiki", "Całość", "Dwie części", "F"),
@@ -260,11 +260,11 @@ ch7_ui <- list(
       gloss("wariancja", "wariancje"), ": sumy kwadratów odchyleń podzielone przez
       liczby ", gloss("stopnie swobody", "stopni swobody"), ", k - 1 i n − k."),
 
-    # Ryc. 9.4: dwie partie (scena, modules/scenes.js)
+    # dwie partie (scena, modules/scenes.js)
     lc_p("Ten sam rozrzut całkowity może się podzielić zupełnie inaczej."),
 
     figure_panel(
-      label = "Ryc. 9.4", width_mode = "text",
+      label = "Piaskownica", width_mode = "text",
       title = "Dwie partie",
       scene_static(.ch7_scenes$worlds, options = list(
         list(name = "world", label = "Partia", selected = "diff",
@@ -346,8 +346,8 @@ ch7_ui <- list(
       nie równe. Panel liczy klasyczną ANOVA."),
 
     figure_panel(
-      label = "Ryc. 9.5",
-      title = "ANOVA jednoczynnikowa",
+      label = "Ćwiczenie",
+      title = "ANOVA jednoczynnikowa", ref = "anova",
       # Losowanie, wykres i ANOVA liczy przeglądarka (modules/figures.js, rycina s05_anova).
       lc_sf_figure("s05_anova", config = ch7_anova_config,
         control = list(
@@ -414,11 +414,11 @@ ch7_ui <- list(
       w tabeli post hoc są skorygowane (p.adj) i zwykle większe niż p-wartości
       zwykłych testów t dla tych samych par."),
 
-    # Ryc. 9.6: co odstaje? (scena, modules/scenes.js)
+    # co odstaje? (scena, modules/scenes.js)
     lc_p("Tak to wygląda na stresie pracowników trzech stanowisk."),
 
     figure_panel(
-      label = "Ryc. 9.6", width_mode = "text",
+      label = "Rycina", width_mode = "text",
       scene_widget("ch7_sc_stress",
         title = "Co odstaje?",
         steps = c("Trzy grupy", "ANOVA", "Które pary"),
@@ -446,18 +446,18 @@ ch7_ui <- list(
        porównań parami nie interpretujemy."
     ),
 
-    lc_p("Panel korzysta z danych wylosowanych w Ryc. 9.5. Macierz p-wartości ma
+    lc_p("Panel korzysta z danych wylosowanych w ćwiczeniu {@anova}. Macierz p-wartości ma
       układ typowej tabeli post hoc, a wykres pokazuje różnicę średnich dla każdej pary
       z 95-procentowym ", gloss("przedział ufności", "przedziałem ufności"), "."),
 
     figure_panel(
-      label = "Ryc. 9.7",
+      label = "Rycina",
       title = "Games-Howell",
-      # Porównania par liczy przeglądarka na danych z Ryc. 9.5 (shared/lc_stats.js, rycina s05_gh).
+      # Porównania par liczy przeglądarka na danych z „ANOVA jednoczynnikowa” (shared/lc_stats.js, rycina s05_gh).
       lc_sf_figure("s05_gh", legend = TRUE,
         toolbar = lc_sf_action("test", "ch7_run_tukey", "Testuj Games-Howellem", variant = "solid"),
         body = tagList(
-          lc_caption("Panel używa danych z Ryc. 9.5. Najpierw uruchom tam ANOVA."),
+          lc_caption("Panel używa danych z ćwiczenia {@anova}. Najpierw uruchom tam ANOVA."),
           tags$div(`data-when` = "nodata", hidden = NA, lc_caption("Najpierw uruchom ANOVA.")),
           tags$h4(`data-gh-part` = NA, hidden = NA, "Macierz p-wartości"),
           tags$div(`data-role` = "matrix"),
@@ -511,7 +511,7 @@ ch7_ui <- list(
     ),
 
     figure_panel(label = "Ćwiczenie",
-      h4("Zadanie 10 — Czy wyniki czytania różnią się między tercylami dochodu?"),
+      h4("Czy wyniki czytania różnią się między tercylami dochodu?"),
       p("Podziel okręgi na trzy równe grupy dochodowe (tercyle):
         niski / średni / wysoki.
         Wykonaj jednoczynnikową ANOVA dla zmiennej ", tags$code("read"),

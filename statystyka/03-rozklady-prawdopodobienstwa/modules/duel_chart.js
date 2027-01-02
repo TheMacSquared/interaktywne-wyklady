@@ -1,9 +1,9 @@
-// „Kto bardziej wyjątkowy?” (Ryc. 5.5). Widok „raw”: dwa małe wykresy gęstości
+// „Kto bardziej wyjątkowy?”. Widok „raw”: dwa małe wykresy gęstości
 // w oryginalnych skalach z wartością x do przeciągania; widok „z”: wspólna oś
 // z = (x − μ)/σ z obiema wartościami ([data-d-view]). Pary z data-config (JSON z R): [{short, q, a, b}],
 // gdzie a/b = {lab, grp, x, mu, sd, unit, step}. Kontener .lc-duel z <div class="lc-ec"
 // data-role="a" | "b" | "z">, przyciskami [data-d-pair] i odczytami [data-role="la|lb|za|zb|q"].
-// ECharts, wzorzec jak area_chart.js (Ryc. 4.3).
+// ECharts, wzorzec jak area_chart.js („Ile osób ma „około 170 cm”?”).
 (function () {
   var Charts = window.lcCharts;
   var alpha = Charts.alpha;

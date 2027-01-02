@@ -1,8 +1,8 @@
 # RYCINY ECHARTS Z DANYMI Z R ----------------------------------------------------
-#   s3p_4aa_ui — Ryc. 4.2 „Ile osób ma dokładnie 170 cm?” (lupa)
-#   s3p_e2_ui  — Ryc. 5.7 „Zaznacz przedział”: histogram masy jabłek, zaznaczanie
+#   s3p_4aa_ui — „Ile osób ma dokładnie 170 cm?” (lupa)
+#   s3p_e2_ui  — „Zaznacz przedział”: histogram masy jabłek, zaznaczanie
 #                przedziału myszą i przybliżanie ogonów.
-#   s3p_e1_ui  — Ryc. 6.5 „Mapa zbieżności”: heatmapa gęstości średniej dla
+#   s3p_e1_ui  — „Mapa zbieżności”: heatmapa gęstości średniej dla
 #                n = 1…40 i histogram 2000 wylosowanych średnich dla wybranego n.
 # Wszystkie dane liczy R przy budowie strony (data-config); widgety rysuje
 # ec_charts.js w przeglądarce, więc działają też w wersji offline bez serwera.
@@ -105,7 +105,7 @@ s3p_e1_dist_group <- function() {
 }
 
 # Mapa (heatmapa) z podpisami pierwszego i ostatniego wiersza.
-s3p_e1_ui <- s3p_panel("Ryc. 6.5", "Mapa zbieżności",
+s3p_e1_ui <- s3p_panel("Piaskownica", "Mapa zbieżności", ref = "mapa-zbieznosci",
   tags$div(class = "lc-ecmap",
     `data-config` = s3p_e1_json,
     lc_toolbar(
@@ -136,7 +136,7 @@ s3p_e2_config <- s3p_ec_seed(20261105, {
        lo = 90, hi = 300, bin = 5, a = 160, b = 200)
 })
 
-s3p_e2_ui <- s3p_panel("Ryc. 5.7", "Zaznacz przedział",
+s3p_e2_ui <- s3p_panel("Piaskownica", "Zaznacz przedział",
   tags$div(class = "lc-brushx",
     `data-config` = jsonlite::toJSON(s3p_e2_config, auto_unbox = TRUE, digits = NA),
     lc_toolbar(
@@ -171,7 +171,7 @@ s3p_ec_css <- tags$style(HTML("
 # ============================================================================
 # RYC. 4.2 „ILE OSÓB MA DOKŁADNIE 170 CM?” — lupa (zaakceptowana 2026-11-05)
 # ============================================================================
-# Ta sama populacja co Ryc. 4.2 (s3p_4a_pop, milion osób z N(170, 8)).
+# Ta sama populacja co „Ile osób ma dokładnie 170 cm?” (s3p_4a_pop, milion osób z N(170, 8)).
 # Oś x przybliża się do 170 cm, pas ma stałą szerokość na ekranie; liczba
 # osób w pasie maleje dziesięciokrotnie z każdym krokiem dokładności.
 
@@ -196,7 +196,7 @@ s3p_4ax_read <- function() {
     lc_readout("Odsetek", tags$span(`data-role` = "pct", "–")))
 }
 
-s3p_4aa_ui <- s3p_panel("Ryc. 4.2", "Ile osób ma dokładnie 170 cm?",
+s3p_4aa_ui <- s3p_panel("Rycina", "Ile osób ma dokładnie 170 cm?", ref = "dokladnie-170",
   tags$div(class = "lc-zoom170", `data-config` = jsonlite::toJSON(s3p_4ax_config, auto_unbox = TRUE),
     lc_toolbar(s3p_4ax_seg(), s3p_4ax_read()),
     tags$div(class = "lc-zoom170-canvas",

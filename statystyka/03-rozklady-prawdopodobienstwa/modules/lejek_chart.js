@@ -1,4 +1,4 @@
-// Ryc. 1.2 „Lejek”: częstość szóstek w seriach rzutów na tle pasa 1/6 ± 2·SE.
+// „Lejek”: częstość szóstek w seriach rzutów na tle pasa 1/6 ± 2·SE.
 // ECharts (renderer canvas — serii przybywa z każdym kliknięciem): pas i linia
 // 1/6 są stałe, starsze serie leżą w tle jako jedna seria „lines”, najnowsza
 // rysuje się punkt po punkcie (jak kolejne rzuty).

@@ -25,7 +25,7 @@ i10p13b_variants <- c(
     note = "Wybierz działanie i sprawdź, które miejsce drzewa się zmieni.")),
   lapply(i10p_cfg$interventions, function(x) list(label = x$label, intervention = x$id, note = i10p13b_notes[[x$id]])))
 
-i10p_13b_ui <- i10p_scene_ui("P13B", "scena", "Miejsce każdego działania w drzewie błędów", "drzewo",
+i10p_13b_ui <- i10p_scene_ui("P13B", "Scena", "Miejsce każdego działania w drzewie błędów", "drzewo",
   c(i10p_cfg, list(variants = i10p13b_variants)),
   tags$style(HTML("
     .i10re-event.is-hit { fill: #ffce88; stroke: #d7633c; stroke-width: 2.6; }
@@ -40,7 +40,7 @@ i10p_13b_ui <- i10p_scene_ui("P13B", "scena", "Miejsce każdego działania w drz
 # P15 — RANKING SIĘ ODWRACA
 # ============================================================================
 
-i10p_15_ui <- i10p_panel("P15", "scena", "Odwrócenie rankingu dwóch najlepszych działań",
+i10p_15_ui <- i10p_panel("P15", "Scena", "Odwrócenie rankingu dwóch najlepszych działań",
   lc_sf_figure("i10_odwrocenie",
     control = list(i10pd_model_seg("i10p15_model", "weibull"),
       lc_sf_slider("i10p15_u", "O ile dane są gorsze (u)", 0, i10p_cfg$u_max, i10p_cfg$u, 0.01)),
@@ -55,7 +55,7 @@ i10p_15_ui <- i10p_panel("P15", "scena", "Odwrócenie rankingu dwóch najlepszyc
 # P16 — RANKING TO NIE KRYTERIUM
 # ============================================================================
 
-i10p_16_ui <- i10p_panel("P16", "scena", "Najlepsze działanie a limit ryzyka",
+i10p_16_ui <- i10p_panel("P16", "Scena", "Najlepsze działanie a limit ryzyka",
   lc_sf_figure("i10_kryterium",
     control = list(lc_sf_slider("i10p16_limit", "Limit P(TOP) na okres pracy (ćwiczeniowy)", 0.0005, 0.003, i10p_cfg$limit, 0.0001)),
     toolbar = lc_readouts(i10p_read("best", "Najlepsze w budżecie"), i10p_read("worst", "Scenariusz ostrożny"),

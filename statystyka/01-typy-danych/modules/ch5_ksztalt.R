@@ -23,7 +23,7 @@ ch5_tools_map <- function() {
   )
 }
 
-# Ryc. 5.2, 5.3, 5.4 i histogram Ryc. 5.7 rysuje stat_charts.js; opisy dla
+# „Porównanie trzech typów skośności”, „Sprawdź skośność w naszych danych”, „Wkład obserwacji: kwadrat i czwarta potęga” i histogram „Pełna charakterystyka rozkładu” rysuje stat_charts.js; opisy dla
 # danych ankiety liczymy tu z góry (dla każdej zmiennej).
 ch5_skew_choices <- c("Wzrost" = "wzrost", "Czas dojazdu" = "czas_dojazdu",
                       "Średnia ocen" = "srednia_ocen", "Liczba nieobecności" = "liczba_nieobecnosci")
@@ -36,7 +36,7 @@ ch5_skew_notes <- function() {
   })
 }
 
-# Tabela statystyk (Ryc. 5.4) dla zmiennej i zestawu: "min" albo "full".
+# Tabela statystyk („Wkład obserwacji: kwadrat i czwarta potęga”) dla zmiennej i zestawu: "min" albo "full".
 # Wszystkie warianty są w dokumencie (lc_variants()), liczy je R przy budowaniu strony.
 .ch5_full_table <- function(var_name, set) {
   vals <- student_data[[var_name]]
@@ -196,7 +196,7 @@ ch5_ui <- list(
       a na końcu sumujemy osobno wkłady z lewej i z prawej strony."),
 
     figure_panel(
-      label = "Ryc. 5.1",
+      label = "Rycina",
       lc_sf_figure("sk", bare = TRUE, body = lc_step_widget("ch5_sk",
         title = "Obliczanie skośności",
         steps = c("Dane", "Standaryzacja", "Trzecie potęgi", "Bilans"),
@@ -218,7 +218,7 @@ ch5_ui <- list(
       rozkład symetryczny."),
 
     figure_panel(
-      label = "Ryc. 5.2",
+      label = "Rycina",
       title = "Porównanie trzech typów skośności",
       lc_sf_figure("skewcmp", charts = 3, ratio = "1.1/1", max_height = "300px",
         headings = list("Lewostronnie skośny", "Symetryczny", "Prawostronnie skośny"),
@@ -238,7 +238,7 @@ ch5_ui <- list(
       a przy ujemnej mniejsza. Sprawdźmy to na danych z ankiety."),
 
     figure_panel(
-      label = "Ryc. 5.3",
+      label = "Rycina",
       title = "Sprawdź skośność w naszych danych",
       lc_sf_figure("skew", ratio = "1.8/1", max_height = "350px", legend = TRUE,
         control = lc_segmented("ch5_skew_var", "Zmienna", ch5_skew_choices, selected = "czas_dojazdu", toggle = TRUE),
@@ -289,7 +289,7 @@ ch5_ui <- list(
 
     # Wkład obserwacji przy drugiej i czwartej potędze
     figure_panel(
-      label = "Ryc. 5.4",
+      label = "Rycina",
       title = "Wkład obserwacji: kwadrat i czwarta potęga",
       width_mode = "text",
       lc_sf_figure("powers", ratio = "2.2/1", max_height = "300px", legend = TRUE)
@@ -300,7 +300,7 @@ ch5_ui <- list(
       o wybranej kurtozie. Dolny wykres powiększa prawy ogon."),
 
     figure_panel(
-      label = "Ryc. 5.5",
+      label = "Piaskownica",
       title = "Porównaj rozkłady o różnej kurtozie",
       tags$div(class = "lc-kurt", `data-ek` = "0",
         lc_toolbar(
@@ -356,14 +356,14 @@ ch5_ui <- list(
 
     # Położenie / rozrzut × wrażliwe / odporne
     figure_panel(
-      label = "Ryc. 5.6",
+      label = "Rycina",
       title = "Mapa narzędzi",
       width_mode = "text",
       ch5_tools_map()
     ),
 
     figure_panel(
-      label = "Ryc. 5.7",
+      label = "Rycina",
       title = "Pełna charakterystyka rozkładu",
       # Histogram i pudełko rysuje przeglądarka; tabele zostają w R (te same wejścia).
       lc_sf_figure("full", legend = TRUE,

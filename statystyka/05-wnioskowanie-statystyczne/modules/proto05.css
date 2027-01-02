@@ -10,7 +10,7 @@
 .p5-lamp.is-alarm { fill: var(--upwr-accent); stroke: var(--upwr-accent); }
 .p5-lamp.is-ok { fill: var(--upwr-cat-szalwia, #3f8f5f); stroke: var(--upwr-cat-szalwia, #3f8f5f); }
 
-/* Ryc. 3.1 (dawny 5A): krzywe i pola */
+/* „Czujka dymu w akademiku” (dawny 5A): krzywe i pola */
 .p5-curve0 { fill: none; stroke: var(--upwr-ink-subtle); stroke-width: 2; }
 .p5-curve1 { fill: none; stroke: var(--upwr-ink); stroke-width: 2; stroke-dasharray: 7 4; }
 .p5-area-fa { fill: var(--upwr-accent); opacity: .55; }

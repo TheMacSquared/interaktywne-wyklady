@@ -128,7 +128,7 @@ sch_problem <- function() tagList(
   lc_p("Zespół pyta, od czego zależy, jak długo pies czeka na adopcję.
     Kolumna dni_w_schronisku wygląda na gotową zmienną zależną, ale jej
     znaczenie zależy od kolumny wynik."),
-  pg_compare("5.2", sch_fig_outcome)
+  pg_compare("5.2", "Rycina", sch_fig_outcome)
 )
 
 sch_decision <- function() tagList(

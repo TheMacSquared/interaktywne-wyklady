@@ -98,7 +98,7 @@ a3_stop_denominators_ui <- local({
       color = upwr_accent))
   )
   figure_panel(
-    label = "Pojęcie",
+    label = "Rycina",
     title = "Dwa mianowniki: te same 1000 zmian",
     full_width = TRUE,
     a3_stop_denominators_css,
@@ -199,7 +199,7 @@ a3_stop_campaign_ui <- local({
     )
   }
   figure_panel(
-    label = "Galeria",
+    label = "Rycina",
     title = "Czułość i swoistość: kampania testowa a praca w hali",
     full_width = TRUE,
     a3_stop_campaign_css,

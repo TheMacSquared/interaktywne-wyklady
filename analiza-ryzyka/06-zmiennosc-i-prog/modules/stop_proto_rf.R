@@ -12,7 +12,7 @@
 # P14A — GALERIA TRZECH MODELI (przyjęta 17.11.2026)
 # ============================================================================
 
-z6p_14a_ui <- z6p_panel("P14A", "galeria", "Rozkłady o tej samej średniej i różnych ogonach", proto = FALSE,
+z6p_14a_ui <- z6p_panel("P14A", "Rycina", "Rozkłady o tej samej średniej i różnych ogonach", proto = FALSE,
   lc_sf_figure("z6_modele",
     control = lc_segmented("z6p14_view", "Widok",
       choices = c("Cały rozkład" = "all", "Ogon powyżej 88°C" = "tail")),
@@ -60,7 +60,7 @@ z6rf_qq_cfg <- list(
   )
 )
 
-z6p_15b_ui <- z6p_scene_ui("P15B", "pojęcie", "Jak powstaje wykres kwantylowy", "qq_budowa", z6rf_qq_cfg, proto = FALSE,
+z6p_15b_ui <- z6p_scene_ui("P15B", "Rycina", "Jak powstaje wykres kwantylowy", "qq_budowa", z6rf_qq_cfg, proto = FALSE,
   z6p_out("head"),
   tags$div(class = "z6p-nav",
     z6p_seg("set", "Dane", c("Komora 1" = "a", "Komora 2" = "b")),

@@ -103,10 +103,10 @@ ui <- lecture_page(
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "panels.css"), warn = FALSE), collapse = "\n"))),
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "visual_scenes.css"), warn = FALSE), collapse = "\n"))),
     includeScript(file.path(app_dir, "modules", "visual_scenes.js")),
-    # Ryc. 3.2 i 3.3 (kropki na osi, klamra przedziału): modules/fig_32.js + fig_32.css
+    # „Konstruowanie przedziału”, „Konstruowanie CI dla różnicy” (kropki na osi, klamra przedziału): modules/fig_32.js + fig_32.css
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "fig_32.css"), warn = FALSE), collapse = "\n"))),
     includeScript(file.path(app_dir, "modules", "fig_32.js")),
-    # Ryc. 4.1 i 4.3 (paski 100%, ramka i klamra przedziału): modules/fig_41.js + fig_41.css
+    # „Konstruowanie przedziału”, „Konstruowanie CI dla różnicy” (paski 100%, ramka i klamra przedziału): modules/fig_41.js + fig_41.css
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "fig_41.css"), warn = FALSE), collapse = "\n"))),
     includeScript(file.path(app_dir, "modules", "fig_41.js")),
     lapply(file.path(app_dir, "modules", c("fig_ch2.js", "fig_ch4.js",

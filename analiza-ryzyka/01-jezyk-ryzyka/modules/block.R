@@ -52,7 +52,7 @@ jezyk_chain_terms <- list(
   )
 )
 
-# Ćwiczenia 1.1 i 1.2: przycisk i pole wyniku oceniane w przeglądarce (modules/jezyk.js).
+# Przypisanie ról w łańcuchu: przycisk i pole wyniku oceniane w przeglądarce (modules/jezyk.js).
 # Komentarz do zbyt szybkiego rankingu (zła odpowiedź albo brak odpowiedzi) w decyzji z rozdz. 5.
 jezyk_too_fast_feedback <- function() {
   lc_status(
@@ -119,7 +119,7 @@ jezyk_chain_svg <- function() {
 }
 
 jezyk_chain_widget <- figure_panel(
-  label = "Schemat 1.1",
+  label = "Rycina",
   title = "Łańcuch od zagrożenia do skutku",
   full_width = TRUE,
   jezyk_chain_svg(),
@@ -135,11 +135,11 @@ jezyk_chain_widget <- figure_panel(
     }), auto_unbox = TRUE))
 )
 
-# Ćwiczenie 3: plac z 24 paletami jako Ω, palety z uszkodzonym zabezpieczeniem
+# Losowa kontrola palety: plac z 24 paletami jako Ω, palety z uszkodzonym zabezpieczeniem
 # jako A, reszta jako Aᶜ. Losowanie i odczyty działają w przeglądarce (modules/omega.js).
 jezyk_omega_widget <- figure_panel(
-  label = "Ćwiczenie 3",
-  title = "Losowa kontrola jednej palety",
+  label = "Piaskownica",
+  title = "Losowa kontrola jednej palety", ref = "losowa-paleta",
   full_width = TRUE,
   tags$div(class = "lc-om", `data-config` = '{"n":24,"a":6}',
     lc_toolbar(
@@ -176,11 +176,11 @@ jezyk_omega_widget <- figure_panel(
   )
 )
 
-# Schemat 1.2: macierz ryzyka 5 × 5 z oboma problemami dyrektora. Przełączniki
+# Macierz ryzyka 5 × 5 z oboma problemami dyrektora. Przełączniki
 # horyzontu i iloczynu pól działają w przeglądarce (modules/riskmatrix.js).
 jezyk_matrix_widget <- figure_panel(
-  label = "Schemat 1.2",
-  title = "Dwa problemy Bananpolu w macierzy ryzyka",
+  label = "Rycina",
+  title = "Dwa problemy Bananpolu w macierzy ryzyka", ref = "macierz-ryzyka",
   full_width = TRUE,
   tags$div(class = "lc-rm",
     lc_toolbar(
@@ -323,7 +323,7 @@ jezyk_block <- list(
               źródło szkody, kontakt z nim, to, co zaszło, następstwo, czy element
               przerywający łańcuch? Dopiero potem przeciągnij kartę i sprawdź wynik."),
             figure_panel(
-              label = "Ćwiczenie 1.1",
+              label = "Ćwiczenie",
               title = "Przypisanie ról w łańcuchu ryzyka",
               full_width = TRUE,
               lc_drop_match(
@@ -353,7 +353,7 @@ jezyk_block <- list(
                się siniakiem albo niczym. Gdy te role się zlewają, prawdopodobieństwo
                upadku zaczyna udawać miarę dotkliwości — a nią nie jest.",
             figure_panel(
-              label = "Ćwiczenie 1.2",
+              label = "Ćwiczenie",
               title = "Przypisanie ról w łańcuchu ryzyka: wózek przy rampie",
               full_width = TRUE,
               tags$p("Druga historia z Bananpolu: wózek widłowy przy rampie. Przypisz
@@ -491,7 +491,7 @@ jezyk_block <- list(
               i porównaj”. Na koniec wylosuj nową serię ikoną ze strzałkami i porównaj początek nowej
               linii z poprzednią."),
             figure_panel(
-              label = "Ćwiczenie 2",
+              label = "Piaskownica",
               title = "Częstość empiryczna a prawdopodobieństwo teoretyczne",
               full_width = TRUE,
               # Rycina lcSF „j1_freq” (modules/jezyk.js): ukryte P, losowanie i wykresy w przeglądarce.
@@ -745,7 +745,7 @@ jezyk_block <- list(
               )
             ),
             "Z definicji klasycznej wynikają trzy podstawowe własności. Widzieliśmy je
-               już w ćwiczeniu 3: przy zerze uszkodzonych palet A było zdarzeniem
+               już w piaskownicy {@losowa-paleta}: przy zerze uszkodzonych palet A było zdarzeniem
                niemożliwym, a przy 24 zdarzeniem pewnym.",
             risk_formula(
               "P(\\Omega)=1,\\qquad P(\\emptyset)=0,\\qquad 0\\le P(A)\\le 1",
@@ -838,7 +838,7 @@ jezyk_block <- list(
               )
             )),
             figure_panel(
-              label = "Rycina 1.1",
+              label = "Rycina",
               title = "Cztery działania na zdarzeniach",
               full_width = TRUE,
               jezyk_ops_svg()
@@ -868,7 +868,7 @@ jezyk_block <- list(
               kroku 2 zwróć uwagę, który obszar dostał dwa kolory; na kroku 4 sprawdź,
               dlaczego samo dodawanie przestaje być błędem."),
             figure_panel(
-              label = "Demonstracja 1.1",
+              label = "Rycina",
               full_width = TRUE,
               jezyk_venn_widget()
             ),
@@ -924,7 +924,7 @@ jezyk_block <- list(
               zmniejsz ją do 0. Na koniec ustaw Me = 80 i Be = 40 i sprawdź, dlaczego
               suwak części wspólnej nie pozwala zejść poniżej 20."),
             figure_panel(
-              label = "Ćwiczenie 4",
+              label = "Ćwiczenie",
               title = "Suma, iloczyn i dopełnienie zdarzeń",
               full_width = TRUE,
               # Rycina lcSF „j1_events” (modules/jezyk.js); suwak części wspólnej
@@ -1084,7 +1084,7 @@ jezyk_block <- list(
               czego brakuje w każdej z trzech pierwszych odpowiedzi. Potem wybierz
               odpowiedź i porównaj swoje uzasadnienie z komentarzem."),
             figure_panel(
-              label = "Decyzja",
+              label = "Ćwiczenie",
               title = "Jaki priorytet można teraz uzasadnić?",
               tags$div(class = "lc-choices", `data-correct` = "insufficient", `data-reveal` = "ch5_check",
                 radioButtons(
@@ -1178,7 +1178,7 @@ jezyk_block <- list(
                eksponowanych, niepewność danych, działające bariery oraz dostępne
                działania. Dopiero wtedy można zastosować jawne kryteria priorytetu.",
             figure_panel(
-              label = "Profil ryzyka",
+              label = "Rycina",
               full_width = TRUE,
               lc_table(
                 data.frame(
@@ -1203,7 +1203,7 @@ jezyk_block <- list(
                porządkować dyskusję, ale są skalami porządkowymi. Iloczyn numerów pól
                1–5 nie staje się automatycznie ilościową miarą ryzyka. Granice kategorii
                i reguły decyzji muszą być jawne.",
-            "Schemat 1.2 ustawia oba problemy dyrektora w macierzy 5 × 5. Wiersze to
+            "Rycina {@macierz-ryzyka} ustawia oba problemy dyrektora w macierzy 5 × 5. Wiersze to
                kategorie prawdopodobieństwa z jawnymi granicami, kolumny to kategorie
                skutku. Skutek nie jest jednym polem, tylko zakresem: poślizgnięcie może
                skończyć się niczym albo złamaniem, kolizja ciężkim urazem albo śmiercią.
@@ -1295,7 +1295,7 @@ jezyk_block <- list(
           id = "mapa", title = "Mapa pojęć",
           body = list(
             figure_panel(
-              label = "Ściąga 1.1",
+              label = "Ściąga",
               title = "Zagrożenie, ekspozycja, zdarzenie, skutek, zabezpieczenie",
               full_width = TRUE,
               lc_table(
@@ -1369,7 +1369,7 @@ jezyk_block <- list(
           id = "model", title = "Jak rozpoznać właściwy punkt startu",
           body = list(
             figure_panel(
-              label = "Ściąga 1.2",
+              label = "Ściąga",
               full_width = TRUE,
               lc_table(
                 data.frame(

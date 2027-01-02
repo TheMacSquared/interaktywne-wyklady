@@ -1,21 +1,21 @@
-# PANELE ROZDZIAŁU 02 „Od pytania do hipotezy” (Ryc. 2.1–2.6) --------------------
+# PANELE ROZDZIAŁU 02 „Od pytania do hipotezy” („O co naprawdę pyta pytanie?”–„Popraw hipotezę”) --------------------
 #
 # Panele przerywające tekst rozdziału. Bez liczenia i bez własnego JS: kroki,
 # przełączniki i odsłanianie robią klocki layoutu (lc_step_widget, lc_segmented +
 # lc_variants, lc_toggle_*), rysunki SVG składa R. Style: modules/panels.css.
 # Powstały jako prototypy 5P, 5L, 5Q, 5M, 5R, 5O, przyjęte 2026-11-19.
 #
-#   ch2h_fig_ask     Ryc. 2.1  O co naprawdę pyta pytanie?        scena (trzy pytania z tekstu)
-#   ch2h_fig_parse   Ryc. 2.2  Rozbiór pytania                    kadry
-#   ch2h_fig_recipe  Ryc. 2.3  Przepis na parę hipotez            pojęcie, statyczny
-#   ch2h_fig_axis    Ryc. 2.4  Dwie hipotezy dzielą oś parametru  galeria
-#   ch2h_fig_side    Ryc. 2.5  Jedno słowo w pytaniu, inny test   galeria, bez α
-#   ch2h_fig_errors  Ryc. 2.6  Popraw hipotezę                    galeria błędów
-# Dawna Ryc. 2.4 (obszar odrzucenia, α) jest w rozdziale 03 jako Ryc. 3.6.
+#   ch2h_fig_ask      O co naprawdę pyta pytanie?        scena (trzy pytania z tekstu)
+#   ch2h_fig_parse    Rozbiór pytania                    kadry
+#   ch2h_fig_recipe   Przepis na parę hipotez            pojęcie, statyczny
+#   ch2h_fig_axis     Dwie hipotezy dzielą oś parametru  galeria
+#   ch2h_fig_side     Jedno słowo w pytaniu, inny test   galeria, bez α
+#   ch2h_fig_errors   Popraw hipotezę                    galeria błędów
+# Dawna „Dwie hipotezy dzielą oś parametru” (obszar odrzucenia, α) jest w rozdziale 03 jako „Test jedno- i dwustronny”.
 
 .p5_sub <- function(sym, idx) HTML(sprintf("%s<sub>%s</sub>", sym, idx))
 
-# --- Ryc. 2.1: „wyżsi” znaczy „przeciętnie wyżsi” ------------------------------------
+# --- „O co naprawdę pyta pytanie?”: „wyżsi” znaczy „przeciętnie wyżsi” ------------------------------------
 # Stałe wzrosty 10 kobiet i 10 mężczyzn (cm). Jedna kobieta jest wyższa od większości
 # mężczyzn, jeden mężczyzna niższy od większości kobiet. Kolory płci jak w wykładzie 02.
 p5_height_data <- list(
@@ -152,7 +152,7 @@ p5_ice_svg <- function(grouped) {
       on = tagList(on_svg, lc_caption(on_cap))))
 }
 
-ch2h_fig_ask <- figure_panel(label = "Ryc. 2.1", width_mode = "text", title = "O co naprawdę pyta pytanie?",
+ch2h_fig_ask <- figure_panel(label = "Piaskownica", width_mode = "text", title = "O co naprawdę pyta pytanie?",
   lc_toolbar(
     lc_segmented("p5_ask", "Pytanie",
       choices = c("Wzrost" = "height", "Korepetycje" = "tutor", "Lody" = "ice"), selected = "height"),
@@ -174,11 +174,11 @@ ch2h_fig_ask <- figure_panel(label = "Ryc. 2.1", width_mode = "text", title = "O
   ))
 )
 
-# --- Ryc. 2.2: rozbiór pytania (kadry) -----------------------------------------------
+# --- rozbiór pytania (kadry) -----------------------------------------------
 # Bez kadru z symbolami (decyzja 19.11: za wcześnie; zapis formalny jest w następnej sekcji).
 # Jeden układ, kolejne kadry odsłaniają elementy (klasy p5q-f2 … p5q-f4 i atrybut
 # data-lc-step widgetu krokowego; panels.css).
-ch2h_fig_parse <- figure_panel(label = "Ryc. 2.2", width_mode = "text", title = "Rozbiór pytania: telefon a koncentracja",
+ch2h_fig_parse <- figure_panel(label = "Rycina", width_mode = "text", title = "Rozbiór pytania: telefon a koncentracja", ref = "rozbior-pytania",
   lc_step_widget("p5_parse",
     steps = c("Pytanie", "Parametr", "Relacja", "Hipotezy"),
     body = tags$div(class = "p5q",
@@ -221,7 +221,7 @@ ch2h_fig_parse <- figure_panel(label = "Ryc. 2.2", width_mode = "text", title = 
   )
 )
 
-# --- Ryc. 2.4: oś parametru podzielona między H₀ i Hₐ ---------------------------
+# --- „Dwie hipotezy dzielą oś parametru”: oś parametru podzielona między H₀ i Hₐ ---------------------------
 # kind: "two" (= i ≠), "gt" (≤ i >), "lt" (≥ i <). Punkt równości zawsze należy do H₀.
 p5_axis_svg <- function(kind, ref = "wartość odniesienia",
                         left = "mniejsze wartości parametru", right = "większe wartości parametru") {
@@ -258,7 +258,7 @@ p5_axis_svg <- function(kind, ref = "wartość odniesienia",
     tags$p(class = "p5x-ex", tags$em(question), tags$span(when)))
 }
 
-ch2h_fig_axis <- figure_panel(label = "Ryc. 2.4", width_mode = "text", title = "Dwie hipotezy dzielą oś parametru",
+ch2h_fig_axis <- figure_panel(label = "Rycina", width_mode = "text", title = "Dwie hipotezy dzielą oś parametru", ref = "os-parametru",
   lc_toolbar(lc_segmented("p5_axis_pair", "Para znaków",
     choices = c("= i ≠" = "two", "≤ i >" = "gt", "≥ i <" = "lt"), selected = "two")),
   lc_variants("p5_axis_pair", list(
@@ -269,7 +269,7 @@ ch2h_fig_axis <- figure_panel(label = "Ryc. 2.4", width_mode = "text", title = "
   lc_caption("Kropka, czyli równość, zawsze należy do H₀. Obie hipotezy razem pokrywają całą oś.")
 )
 
-# --- Ryc. 2.6: popraw hipotezę (galeria błędów) --------------------------------------
+# --- popraw hipotezę (galeria błędów) --------------------------------------
 # Każdy zapis: pytanie, błędna para hipotez, a po kliknięciu zaznaczony błąd,
 # diagnoza i poprawna para. bad() oznacza błędny fragment (widoczny po odsłonięciu).
 .p5e_bad <- function(...) tags$span(class = "p5e-bad", ...)
@@ -294,7 +294,7 @@ ch2h_fig_axis <- figure_panel(label = "Ryc. 2.4", width_mode = "text", title = "
     tags$div(class = "p5e-actions", lc_toggle_button(btn, "Pokaż błąd i poprawkę", "Ukryj", variant = "outline")))
 }
 
-ch2h_fig_errors <- figure_panel(label = "Ryc. 2.6", width_mode = "text", title = "Popraw hipotezę",
+ch2h_fig_errors <- figure_panel(label = "Ćwiczenie", width_mode = "text", title = "Popraw hipotezę",
   lc_step_widget("p5_errors",
     title = "Co jest nie tak z tym zapisem?",
     steps = paste("Zapis", 1:5),
@@ -334,7 +334,7 @@ ch2h_fig_errors <- figure_panel(label = "Ryc. 2.6", width_mode = "text", title =
   )
 )
 
-# --- Ryc. 2.3: przepis na parę hipotez (panel statyczny) ------------------------------
+# --- przepis na parę hipotez (panel statyczny) ------------------------------
 # Wyróżnia to, co w tekście jest rozproszone: kolejność budowy pary, równość zawsze
 # w H₀, rozłączność i dopełnianie się hipotez.
 .p5r_step <- function(n, head, ...) {
@@ -348,7 +348,7 @@ ch2h_fig_errors <- figure_panel(label = "Ryc. 2.6", width_mode = "text", title =
     tags$span(class = "p5r-sign is-h0", h0))
 }
 
-ch2h_fig_recipe <- figure_panel(label = "Ryc. 2.3", width_mode = "text", title = "Przepis na parę hipotez",
+ch2h_fig_recipe <- figure_panel(label = "Rycina", width_mode = "text", title = "Przepis na parę hipotez",
   tags$div(class = "p5r",
     tags$ol(class = "p5r-steps",
       .p5r_step(1, "Nazwij parametr", "średnia, proporcja, różnica średnich, korelacja"),
@@ -372,7 +372,7 @@ ch2h_fig_recipe <- figure_panel(label = "Ryc. 2.3", width_mode = "text", title =
   )
 )
 
-# --- Ryc. 2.5: jedno słowo w pytaniu, inny test (galeria, bez α i bez rozkładu) ---------
+# --- jedno słowo w pytaniu, inny test (galeria, bez α i bez rozkładu) ---------
 # Słowo w pytaniu wybiera parę hipotez (słownie) i typ testu.
 # Oś wyniku z próby (różnica średnich plonów), pięć możliwych wyników badania i pas,
 # w którym test zgłasza efekt. Bez liczb: granice pasów są umowne, dokładne wyznaczy
@@ -413,7 +413,7 @@ p5_side_svg <- function(kind) {
     tags$p(class = "p5x-ex", tags$span(note)))
 }
 
-ch2h_fig_side <- figure_panel(label = "Ryc. 2.5", width_mode = "text", title = "Jedno słowo w pytaniu, inny test",
+ch2h_fig_side <- figure_panel(label = "Rycina", width_mode = "text", title = "Jedno słowo w pytaniu, inny test",
   lc_toolbar(lc_segmented("p5_side", "Słowo w pytaniu",
     choices = c("zmienia" = "two", "zwiększa" = "gt", "zmniejsza" = "lt"), selected = "two")),
   lc_variants("p5_side", list(

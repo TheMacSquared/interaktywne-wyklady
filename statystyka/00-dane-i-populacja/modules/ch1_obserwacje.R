@@ -42,7 +42,7 @@ ch1_ui <- list(
       Liczbę obserwacji oznaczamy literą n."),
 
     figure_panel(
-      label = "Ryc. 1.1",
+      label = "Scena",
       width_mode = "text",
       scene_widget("ch1_tabela", "Student wchodzi do tabeli",
         steps = c("Obserwacja", "Zmienna", "Rośnie n"),
@@ -94,7 +94,7 @@ ch1_ui <- list(
       pojedynczy przejazd: osoba, dzień i zmierzony czas."),
 
     figure_panel(
-      label = "Ryc. 1.2",
+      label = "Rycina",
       title = "Te same pomiary, dwie jednostki obserwacji",
       width_mode = "text",
       lc_toolbar(

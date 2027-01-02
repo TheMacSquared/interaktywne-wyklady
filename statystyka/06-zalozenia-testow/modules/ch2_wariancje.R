@@ -72,8 +72,8 @@ ch2_ui <- lecture_chapter(
       do mniejszej."),
 
     figure_panel(
-      label = "Ryc. 2.1",
-      title = "Dwie grupy o różnej wariancji",
+      label = "Piaskownica",
+      title = "Dwie grupy o różnej wariancji", ref = "dwie-grupy",
       # Losowanie, wykres i odczyty liczy przeglądarka (modules/figures.js, rycina s06_box).
       lc_sf_figure("s06_box",
         control = list(
@@ -139,9 +139,9 @@ ch2_ui <- lecture_chapter(
       częściej używa się testu Levene'a."),
 
     figure_panel(
-      label = "Ryc. 2.2",
+      label = "Piaskownica",
       title = "Levene i Bartlett",
-      # Wyniki liczy przeglądarka dla danych z Ryc. 2.1 (rycina s06_levene).
+      # Wyniki liczy przeglądarka dla danych z „Dwie grupy o różnej wariancji” (rycina s06_levene).
       s06_result_figure("s06_levene",
         lc_toolbar(
           lc_sf_action("test", "ch2_test_var", "Testuj", variant = "solid")
@@ -160,7 +160,7 @@ ch2_ui <- lecture_chapter(
           )
         )))
       ),
-      lc_caption("Panel testuje dane wygenerowane na Ryc. 2.1.")
+      lc_caption("Panel testuje dane wygenerowane w piaskownicy {@dwie-grupy}.")
     ),
 
     lc_p("Wynik testu wariancji zależy w dużej mierze od liczebności. Gdy
@@ -203,12 +203,12 @@ ch2_ui <- lecture_chapter(
     lc_p("Gdy wariancje i liczebności są podobne, wzór daje prawie \\(n_1 + n_2 - 2\\),
       czyli tyle co wersja Studenta. Im bardziej różnią się składniki \\(s_1^2/n_1\\)
       i \\(s_2^2/n_2\\), tym mniej stopni swobody, a więc ostrożniejsza decyzja. Panel liczy oba testy na
-      danych z Ryc. 2.1."),
+      danych z piaskownicy {@dwie-grupy}."),
 
     figure_panel(
-      label = "Ryc. 2.3",
-      title = "Test t Studenta vs Welcha",
-      # Wyniki liczy przeglądarka dla danych z Ryc. 2.1 (rycina s06_ttests).
+      label = "Piaskownica",
+      title = "Test t Studenta vs Welcha", ref = "student-welch",
+      # Wyniki liczy przeglądarka dla danych z „Dwie grupy o różnej wariancji” (rycina s06_ttests).
       s06_result_figure("s06_ttests",
         lc_toolbar(
           lc_sf_action("test", "ch2_compare_t", "Porównaj testy", variant = "solid")
@@ -247,7 +247,7 @@ ch2_ui <- lecture_chapter(
     lc_p("Co się dzieje, gdy grupy nie są równe, sprawdza brygadzista w hali
       montażowej. Na zmianie chaotycznej pracuje mniej osób, na spokojnej więcej."),
 
-    p6_panel("6D", "scena", "Dwie zmiany w hali",
+    p6_panel("6D", "Scena", "Dwie zmiany w hali",
       scene_widget("ch2_hala", "Dwie zmiany w hali: Student i Welch na tych samych pomiarach",
         steps = c("Pomiar", "Dwa werdykty", "Powtarzamy", "Poziom α"),
         labels = rep("Zmierz obie zmiany", 4),
@@ -282,9 +282,9 @@ ch2_ui <- lecture_chapter(
       odrzuca H₀ (około 0.1%) i traci moc. Test Welcha w obu układach trzyma
       się poziomu 5%."),
 
-    lc_p("Pierwszy z tych układów można ustawić na Ryc. 2.1: grupa A z 20
+    lc_p("Pierwszy z tych układów można ustawić w piaskownicy {@dwie-grupy}: grupa A z 20
       obserwacjami i odchyleniem 20, grupa B z 80 obserwacjami i odchyleniem 5.
-      Na Ryc. 2.3 statystyka t testu Studenta wyjdzie wtedy wyraźnie większa
+      W piaskownicy {@student-welch} statystyka t testu Studenta wyjdzie wtedy wyraźnie większa
       co do wartości bezwzględnej niż w teście Welcha, bo zaniżony błąd
       standardowy ją zawyża. Pojedyncze losowanie nie pokaże odsetka fałszywych
       alarmów, ale pokazuje mechanizm."),

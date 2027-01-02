@@ -1,11 +1,11 @@
 # PUNKTY STOP — rozdział 2 -----------------------------------------------------
-#   s3p_2a_ui — Ryc. 2.2 „Ile wraca z 1 zł”
-#   s3p_2c_ui — Ryc. 2.3 „Ubezpieczenie telefonu”
-#   s3p_2b_ui — Ryc. 2.4 „Dwie trasy na egzamin”
+#   s3p_2a_ui — „Ile wraca z 1 zł”
+#   s3p_2c_ui — „Ubezpieczenie telefonu”
+#   s3p_2b_ui — „Dwie trasy na egzamin”
 # Serwer: s3p_ch2_server(input, output, session).
 
 # ============================================================================
-# (2a) SYMULACJA „ILE WRACA Z 1 ZŁ” — złoty środek między Ryc. 2.2 a dawnym 2a
+# (2a) SYMULACJA „ILE WRACA Z 1 ZŁ” — następca dawnego 2a
 # ============================================================================
 
 # Lotto 6 z 49: prawdopodobieństwa trafień dokładne; kwoty za 4, 5 i 6 trafień
@@ -64,7 +64,7 @@ s3p_2a_config <- list(
     all = "Po przeliczeniu na 1 zł stawki żadna gra nie oddaje całej złotówki: organizator zawsze ma przewagę. Kwoty Lotto za 4–6 trafień są orientacyjne.")
 )
 
-s3p_2a_ui <- s3p_panel("Ryc. 2.2", "Ile wraca z 1 zł",
+s3p_2a_ui <- s3p_panel("Piaskownica", "Ile wraca z 1 zł", ref = "ile-wraca",
   lc_sf_figure("d03-back", config = s3p_2a_config,
     toolbar = tagList(
       lc_sf_ctl(lc_segmented("s3p_2a_game", "Gra", choices = c("Ruletka" = "roulette", "Zdrapka" = "scratch",
@@ -101,7 +101,7 @@ s3p_2b_shape <- function(r) (r$mean / r$sd)^2
 s3p_2b_scale <- function(r) r$sd^2 / r$mean
 
 # Gęstości, pola spóźnienia i odczyty liczy przeglądarka (stops12_charts.js, d03-routes).
-s3p_2b_ui <- s3p_panel("Ryc. 2.4", "Dwie trasy na egzamin",
+s3p_2b_ui <- s3p_panel("Piaskownica", art = "bus", "Dwie trasy na egzamin",
   lc_sf_figure("d03-routes", ratio = "2.2/1", max_height = "440px", legend = TRUE,
     config = list(routes = lapply(s3p_2b_routes, function(r)
       list(name = r$name, mean = r$mean, sd = r$sd, shape = s3p_2b_shape(r), scale = s3p_2b_scale(r)))),
@@ -124,7 +124,7 @@ s3p_2c_risk <- 0.05
 s3p_2c_ui <- local({
   ev <- -s3p_2c_phone * s3p_2c_risk
   sd <- s3p_2c_phone * sqrt(s3p_2c_risk * (1 - s3p_2c_risk))
-  s3p_panel("Ryc. 2.3", "Ubezpieczenie telefonu",
+  s3p_panel("Piaskownica", "Ubezpieczenie telefonu",
       # Dwa wykresy obok siebie jak facet_wrap(ncol = 2): para od 560 px kontenera.
     lc_sf_figure("d03-phone",
       body = lc_plots(pair = TRUE,

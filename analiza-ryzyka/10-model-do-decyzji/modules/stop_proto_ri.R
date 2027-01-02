@@ -133,7 +133,7 @@ i10ri_css <- tags$style(HTML("
 # known: pola z liczbą; r: wyniki; hot: pola, które właśnie się zmieniły.
 i10ri_chain <- function(title, known = character(), r = i10ri_base, hot = character(), caption = NULL) {
   txt <- i10ri_text(r)
-  figure_panel(label = "Łańcuch wyników", title = title, width_mode = "wide", i10p_css, i10ri_css,
+  figure_panel(label = "Rycina", title = title, width_mode = "wide", i10p_css, i10ri_css,
     i10ri_svg(if (length(known)) paste0("Łańcuch wyników. ", paste(vapply(known, function(k) paste0(i10ri_nodes[[k]]$name, ": ", txt[[k]]), ""), collapse = "; "), ".")
         else "Łańcuch wyników bez liczb: wentylator, układ chłodzenia, detektor i przegrzanie prowadzą do drzewa błędów, ryzyka rocznego i decyzji.",
       paste0(paste(vapply(i10ri_edges, function(e) i10ri_edge(e, paste(c(if (!e[1] %in% known) "is-empty", if (e[1] %in% hot) "is-hot"), collapse = " ")), ""), collapse = ""),
@@ -187,7 +187,7 @@ i10ri_cases <- local({
 })
 stopifnot(i10ri_text(i10ri_calc(init = 2 * i10p_cfg$init))$dec == "za dużo")
 
-i10p_19_ui <- i10p_scene_ui("P19", "zadanie", "Nowe dane: co trzeba policzyć od nowa?", "lancuch", proto = FALSE,
+i10p_19_ui <- i10p_scene_ui("P19", "Ćwiczenie", "Nowe dane: co trzeba policzyć od nowa?", "lancuch", proto = FALSE,
   list(cases = i10ri_cases, sym = lapply(i10ri_nodes, function(n) n$sym), says = i10ri_says),
   i10ri_css,
   i10p_seg("case", "Nowa informacja", setNames(as.character(seq_along(i10ri_cases) - 1L), paste("Przykład", seq_along(i10ri_cases)))),
@@ -228,7 +228,7 @@ i10ri_need <- list(
   list(who = "Detektor", t = "szansę, że nie będzie alarmu, gdy komora się przegrzeje"),
   list(who = "Chłodzenie", t = "szansę, że układ chłodzenia zawiedzie w ciągu 1000 h"))
 
-i10p_20_ui <- i10p_scene_ui("P20", "zadanie", "Czy analityk dostał te liczby, o które prosił?", "prosba", proto = FALSE,
+i10p_20_ui <- i10p_scene_ui("P20", "Ćwiczenie", "Czy analityk dostał te liczby, o które prosił?", "prosba", proto = FALSE,
   list(sets = i10ri_sets, top = sprintf("%.5f", i10ri_base$top)),
   i10p_seg("set", "Zestaw liczb", c("Zestaw 1" = "0", "Zestaw 2" = "1", "Zestaw 3" = "2")),
   tags$div(class = "i10ri-task", tags$strong("Sytuacja"), tags$p("Analityk liczy, jak często Bananpol traci ochronę w jednym okresie pracy. Poprosił trzy osoby o trzy liczby. Jedna z nich przysłała coś innego.")),

@@ -93,7 +93,7 @@ ch6_ui <- lecture_chapter(id = "ch6", num = "6", title = "Model językowy w szuk
     i jakie pytania już macie, czego szukacie, w jakiej postaci ma przyjść odpowiedź i czego model ma nie
     robić. Porównajcie dwa polecenia."),
 
-  pg_compare("6.1", function(label, variant) figure_panel(
+  pg_compare("6.1", "Rycina", function(label, variant) figure_panel(
       label = label,
       title = "To samo pytanie z kontekstem i bez",
       lc_toolbar(

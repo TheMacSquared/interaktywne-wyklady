@@ -141,7 +141,7 @@ ch2_ui <- list(
       trendu reszt oraz wykres Q-Q reszt."),
 
     figure_panel(
-      label = "Ryc. 2.1", title = "Reszty na danych CASchools",
+      label = "Rycina", title = "Reszty na danych CASchools", ref = "reszty",
       full_width = TRUE,
       # Opisy wykresów liczy R przy budowaniu (modules/figures.R).
       ch2_resid_fig(),
@@ -248,7 +248,7 @@ ch2_ui <- list(
       prosta po jego dodaniu."),
 
     figure_panel(
-      label = "Ryc. 2.2", title = "Kiedy jeden punkt przestawia prostą",
+      label = "Rycina", title = "Kiedy jeden punkt przestawia prostą", ref = "jeden-punkt",
       full_width = TRUE,
       ch2_infl_fig()
     ),
@@ -323,7 +323,7 @@ ch2_ui <- list(
       niej."),
 
     figure_panel(
-      label = "Ryc. 2.3", title = "To samo X i Y, różna siła wyjaśniania",
+      label = "Rycina", title = "To samo X i Y, różna siła wyjaśniania",
       full_width = TRUE,
       ch2_r2_compare_fig()
     ),
@@ -348,10 +348,10 @@ ch2_ui <- list(
       przykład to kwartet Anscombe'a, znany z wykładu 05: cztery zestawy po
       11 punktów, dla których regresja daje praktycznie tę samą prostą,
       \\(\\hat{y} = 3.0 + 0.50x\\), i to samo \\(R^2 = 0.67\\). Panel
-      pokazuje każdy zestaw z prostą i wykresem reszt, tak jak Ryc. 2.1."),
+      pokazuje każdy zestaw z prostą i wykresem reszt, tak jak rycina {@reszty}."),
 
     figure_panel(
-      label = "Ryc. 2.4", title = "Ta sama prosta, to samo R², cztery różne historie",
+      label = "Rycina", title = "Ta sama prosta, to samo R², cztery różne historie",
       full_width = TRUE,
       ch2_ansc_fig()
     ),
@@ -361,7 +361,7 @@ ch2_ui <- list(
       bo zależność jest krzywa. W zestawie 3 dziesięć punktów leży niemal dokładnie
       na prostej o nachyleniu 0.35, a jeden odstający punkt podnosi je do
       0.50. W zestawie 4 dziesięć punktów ma tę samą wartość X, a nachylenie
-      wyznacza w całości jeden punkt o dużej dźwigni, jak w Ryc. 2.2. Bez
+      wyznacza w całości jeden punkt o dużej dźwigni, jak na rycinie {@jeden-punkt}. Bez
       niego prostej nie dałoby się w ogóle dopasować. Tabela współczynników
       i \\(R^2\\) są we wszystkich czterech zestawach identyczne; różnicę
       widać dopiero na wykresach."),
@@ -403,7 +403,7 @@ ch2_ui <- list(
       w następnej sekcji."),
 
     figure_panel(
-      label = "Ryc. 2.5", title = "Przeuczenie: dopasowanie kontra generalizacja",
+      label = "Rycina", title = "Przeuczenie: dopasowanie kontra generalizacja",
       full_width = TRUE,
       ch2_overfit_fig()
     ),
@@ -419,7 +419,7 @@ ch2_ui <- list(
       pamięta punkty, które widział, ale gorzej przewiduje nowe."),
 
     figure_panel(
-      label = "Miniściąga", title = "Jak ograniczać przeuczenie",
+      label = "Ściąga", title = "Jak ograniczać przeuczenie",
       full_width = TRUE,
       lc_table(
         data.frame(
@@ -483,7 +483,7 @@ ch2_ui <- list(
       prostej i porównuje RMSE z zakresem Y."),
 
     figure_panel(
-      label = "Ryc. 2.6", title = "RMSE i zakres Y na danych CASchools",
+      label = "Rycina", title = "RMSE i zakres Y na danych CASchools",
       full_width = TRUE,
       ch2_rmse_fig(),
       lc_caption("Te same 420 okręgów szkolnych, cztery modele.")
@@ -519,7 +519,7 @@ ch2_ui <- list(
       Suwak wybiera dochód, dla którego liczymy prognozę."),
 
     figure_panel(
-      label = "Ryc. 2.7", title = "Ekstrapolacja poza zakres danych",
+      label = "Piaskownica", title = "Ekstrapolacja poza zakres danych",
       full_width = TRUE,
       # Prognozę dla suwaka liczy przeglądarka (modules/figures.js, rycina s07_extrap).
       lc_sf_figure("s07_extrap", config = ch2_extrap_config,

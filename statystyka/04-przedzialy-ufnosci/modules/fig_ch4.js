@@ -1,6 +1,6 @@
-// Ryc. 4.2 „Zero braków” (rozdz. 4): przedziały Walda i Wilsona dla x wadliwych
+// „Zero braków” (rozdz. 4): przedziały Walda i Wilsona dla x wadliwych
 // sztuk na n sprawdzonych, ufność 95%. Część Walda poniżej zera jest w terakocie,
-// reszta w kolorze przedziału (burgund, jak klamry Ryc. 3.2–4.3), p̂ jako czarny punkt;
+// reszta w kolorze przedziału (burgund, jak klamry „Konstruowanie przedziału”–„Konstruowanie CI dla różnicy”), p̂ jako czarny punkt;
 // Wilson w szałwii. x zmienia suwak albo przeciąganie punktu p̂ na wykresie (strzałki na uchwycie: ±1 sztuka). Kontener:
 // .fig-zero[data-z][data-n][data-x][data-xmax] z <div class="lc-ec" data-role="ci">,
 // przyciskami [data-zero-n], suwakiem [data-role="x"] i odczytami

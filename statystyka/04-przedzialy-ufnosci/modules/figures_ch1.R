@@ -1,15 +1,15 @@
 # RYCINY — rozdział 1 -----------------------------------------------------------
-#   fig_1b_ui — Ryc. 1.1 galeria „Tarcza: obciążenie i rozrzut”:
+#   fig_1b_ui — galeria „Tarcza: obciążenie i rozrzut”:
 #               obciążenie i rozrzut to dwie niezależne wady (po wstępie do „Trzech własności”).
-#   fig_1a_ui — Ryc. 1.2 symulacja „Cztery miarki”: trzy estymatory
+#   fig_1a_ui — symulacja „Cztery miarki”: trzy estymatory
 #               nieobciążone różnią się rozrzutem, uszkodzona miarka jest przesunięta (po Efektywności).
-#   fig_1c_ui — Ryc. 1.3 galeria „4× więcej osób, połowa rozrzutu”:
+#   fig_1c_ui — galeria „4× więcej osób, połowa rozrzutu”:
 #               czterokrotnie większa grupka daje dwa razy węższy stos średnich (po Zasadzie).
-#   fig_1d_ui — Ryc. 1.4 scena „Dwie pizzerie, obie 4.4 ★”: ta sama
+#   fig_1d_ui — scena „Dwie pizzerie, obie 4.4 ★”: ta sama
 #               średnia ocen dnia z 5 i z 200 opinii; sama liczba nie mówi, jak bardzo się chwieje
 #               (w „Sam punkt nie wystarczy”).
 # Wszystkie cztery ryciny rysuje przeglądarka (sf_ch12.js, silnik lcSF): losowanie w 1.2 i 1.4
-# liczy JS, stałe dane rycin 1.1 i 1.3 (z ustalonym ziarnem) liczy R i przekazuje w config.
+# liczy JS, stałe dane „Tarczy” i „4× więcej osób” (z ustalonym ziarnem) liczy R i przekazuje w config.
 # Świat wykładu: wzrost N(μ = 170, σ = 10) cm, grupka n = 25 (net_world, net_n z helpers.R).
 
 # Wykresy panelowe (facet_wrap): siatka lc_sf_chart z nagłówkiem nad każdym wykresem.
@@ -34,7 +34,7 @@ fig_ch1_styles <- tags$style(HTML("
 
 fig_1a_levels <- c("Średnia", "Mediana", "Środek rozstępu", "Uszkodzona miarka")
 
-fig_1a_ui <- fig_panel("1a", "Ryc. 1.2", "Cztery miarki",
+fig_1a_ui <- fig_panel("1a", "Piaskownica", "Cztery miarki", ref = "cztery-miarki",
   fig_ch1_styles,
   lc_sf_figure("d04-miarki",
     toolbar = tagList(
@@ -70,7 +70,7 @@ fig_1b_config <- local({
   list(labels = fig_1b_panels, panels = panels)
 })
 
-fig_1b_ui <- fig_panel("1b", "Ryc. 1.1", "Tarcza: obciążenie i rozrzut",
+fig_1b_ui <- fig_panel("1b", "Rycina", "Tarcza: obciążenie i rozrzut", ref = "tarcza",
   fig_ch1_styles,
   lc_sf_figure("d04-tarcza",
     config = fig_1b_config,
@@ -105,7 +105,7 @@ fig_1c_config <- local({
 
 fig_1c_labels <- vapply(fig_1c_config$panels, function(p) sprintf("n = %d · SD(x̄) ≈ %.1f cm", p$n, p$sd), "")
 
-fig_1c_ui <- fig_panel("1c", "Ryc. 1.3", "4× więcej osób, połowa rozrzutu",
+fig_1c_ui <- fig_panel("1c", "Rycina", "4× więcej osób, połowa rozrzutu", ref = "rozrzut-srednich",
   fig_ch1_styles,
   lc_sf_figure("d04-stos",
     config = fig_1c_config,
@@ -128,7 +128,7 @@ fig_1d_config <- list(
   prob = c(0.03, 0.04, 0.08, 0.22, 0.63)   # 1–5 ★, średnio 4.38
 )
 
-fig_1d_ui <- fig_panel("1d", "Ryc. 1.4", "Dwie pizzerie, obie 4.4 ★",
+fig_1d_ui <- fig_panel("1d", "Scena", art = "pizzerias", "Dwie pizzerie, obie 4.4 ★", ref = "pizzerie",
   lc_sf_figure("d04-pizzerie",
     toolbar = tagList(
       lc_sf_action("rep1", "fig_1d_rep1", "Kolejny dzień", variant = "solid"),

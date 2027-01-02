@@ -1,4 +1,4 @@
-// Rozkłady o różnej kurtozie (Ryc. 5.5): gęstość o średniej 0 i SD 1 na tle N(0, 1)
+// Rozkłady o różnej kurtozie („Porównaj rozkłady o różnej kurtozie”): gęstość o średniej 0 i SD 1 na tle N(0, 1)
 // oraz powiększenie prawego ogona (x > 2.5). Rodziny jak dawniej w R:
 //   kurtoza < −0.01: Beta(a, a) przeskalowana do SD = 1, a = max(1.01, (−6/k − 3)/2);
 //   |kurtoza| ≤ 0.01: N(0, 1);

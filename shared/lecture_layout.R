@@ -616,11 +616,35 @@ margin_note <- function(...) {
   ifelse(is.na(hit), color, sprintf("var(--upwr-%s, %s)", names(pal)[hit], color))
 }
 
+# Plakietki paneli (DESIGN_CONTRACT.md, „Plakietki i numeracja paneli”).
+# Pięć rodzajów ma stały kolor i numer „wykład.kolejny panel tego rodzaju”,
+# nadawany przy budowaniu strony. Materiały mają nazwę na szarej plakietce.
+lc_panel_kinds <- c(
+  Scena = "scena", Piaskownica = "piaskownica", Rycina = "rycina",
+  "Ćwiczenie" = "cwiczenie", "LOS-stat" = "los-stat"
+)
+lc_panel_materials <- c(
+  "Dane", "Film", "Hipoteza", "Kalkulator", "Karta projektu",
+  "Lista kontrolna", "Narzędzie", "Słownik", "Ściąga"
+)
+
+# Tytuł ze znacznikiem „prototyp” (także dla tytułu w lc_step_widget()).
+lc_proto_title <- function(title) {
+  tagList(title, tags$span(class = "lc-proto-tag", "prototyp"))
+}
+
 # Ramka z plakietką (wykresy, ćwiczenia, ściągi)
+# label: rodzaj (lc_panel_kinds) albo nazwa materiału (lc_panel_materials).
+# ref: identyfikator do odsyłaczy; "{@id}" w tekście wykładu zmienia się przy
+#   budowaniu w numer panelu z odnośnikiem, np. "na rycinie {@dopasowanie}".
+# proto: znacznik „prototyp” przy tytule (forma do sprawdzenia na zajęciach).
+# art: nazwa ilustracji z shared/prototypy, gdy nie wynika ona z tytułu.
+# color: tylko dla plakietek spoza obu list (kursy matematyczne).
 # Domyślnie: szerokość kolumny tekstu (lepszy kontrast z narracją).
 # full_width = TRUE tylko gdy wykres naprawdę potrzebuje pełnej szerokości.
 figure_panel <- function(label, ..., title = NULL, color = NULL,
-                          full_width = FALSE, width_mode = NULL) {
+                          full_width = FALSE, width_mode = NULL,
+                          ref = NULL, proto = FALSE, art = NULL) {
   if (!is.null(width_mode) && !missing(full_width)) {
     stop("Wybierz width_mode albo full_width, nie oba argumenty.")
   }
@@ -629,17 +653,89 @@ figure_panel <- function(label, ..., title = NULL, color = NULL,
     width_mode <- match.arg(width_mode, c("compact", "text", "wide"))
     outer_class <- paste("lc-figure-panel", paste0("lc-panel-", width_mode))
   }
+  kind <- if (label %in% names(lc_panel_kinds)) lc_panel_kinds[[label]] else
+    if (label %in% lc_panel_materials) "material"
+  if (!is.null(kind)) color <- NULL
+  if (!is.null(ref) && !label %in% names(lc_panel_kinds)) {
+    stop("Odsyłacz (ref) wymaga panelu z numerem, a plakietka to: ", label, call. = FALSE)
+  }
+  if (!is.null(ref) && !grepl("^[a-z0-9-]+$", ref)) {
+    stop("ref składa się z małych liter bez ogonków, cyfr i łączników: ", ref, call. = FALSE)
+  }
   tags$div(
     class = outer_class,
+    id = if (!is.null(ref)) paste0("panel-", ref),
+    `data-lc-art` = art,
     tags$div(
       class = "lc-figure-panel-badge",
+      `data-lc-panel` = kind,
+      `data-lc-panel-ref` = ref,
       style = if (!is.null(color)) paste0("background:", .lc_css_color(color), ";"),
       label
     ),
     if (!is.null(title))
-      tags$div(class = "lc-figure-panel-title", title),
+      tags$div(class = "lc-figure-panel-title", if (proto) lc_proto_title(title) else title),
     ...
   )
+}
+
+# Numeruje panele w gotowym HTML wykładu i rozwiązuje odsyłacze "{@id}".
+# Wywołuje ją scripts/build_static.R. strict = TRUE zatrzymuje budowanie, gdy
+# plakietka nie jest ani rodzajem, ani materiałem.
+lc_number_panels <- function(html, lecture_num, strict = TRUE) {
+  html <- enc2utf8(paste(html, collapse = "\n"))
+  lecture <- as.integer(lecture_num)
+  pattern <- "<div class=\"lc-figure-panel-badge\"([^>]*)>([^<]*)</div>"
+  at <- gregexpr(pattern, html, perl = TRUE)[[1]]
+  refs <- character()
+  if (at[[1]] > 0) {
+    badges <- regmatches(html, list(at))[[1]]
+    attrs <- sub(pattern, "\\1", badges, perl = TRUE)
+    labels <- trimws(sub(pattern, "\\2", badges, perl = TRUE))
+    attr_value <- function(name) {
+      hit <- grepl(paste0(" ", name, "=\""), attrs, fixed = TRUE)
+      ifelse(hit, sub(paste0(".* ", name, "=\"([^\"]*)\".*"), "\\1", attrs), NA_character_)
+    }
+    kind <- attr_value("data-lc-panel")
+    ref <- attr_value("data-lc-panel-ref")
+    if (strict && anyNA(kind)) {
+      stop("Nieznana plakietka panelu: ", paste(unique(labels[is.na(kind)]), collapse = ", "),
+           ". Dozwolone: ", paste(c(names(lc_panel_kinds), lc_panel_materials), collapse = ", "), ".",
+           call. = FALSE)
+    }
+    numbered <- which(kind %in% lc_panel_kinds)
+    if (length(numbered) && is.na(lecture)) {
+      stop("Numeracja paneli wymaga liczbowego lecture_num, a jest: ", lecture_num, call. = FALSE)
+    }
+    count <- stats::ave(seq_along(numbered), kind[numbered], FUN = seq_along)
+    number <- rep(NA_character_, length(kind))
+    number[numbered] <- paste0(lecture, ".", count)
+    badges[numbered] <- paste0("<div class=\"lc-figure-panel-badge\"", attrs[numbered], ">",
+                               labels[numbered], " ", number[numbered], "</div>")
+    regmatches(html, list(at)) <- list(badges)
+    has_ref <- !is.na(ref)
+    if (anyDuplicated(ref[has_ref])) {
+      stop("Powtórzony identyfikator panelu: ", ref[has_ref][duplicated(ref[has_ref])][[1]], call. = FALSE)
+    }
+    refs <- stats::setNames(number[has_ref], ref[has_ref])
+  }
+  at <- gregexpr("\\{@[a-z0-9-]+\\}", html, perl = TRUE)[[1]]
+  if (at[[1]] < 0) return(html)
+  tokens <- regmatches(html, list(at))[[1]]
+  ids <- substr(tokens, 3, nchar(tokens) - 1)
+  if (length(missing_ref <- setdiff(ids, names(refs)))) {
+    stop("Odsyłacz do nieistniejącego panelu: ", paste(missing_ref, collapse = ", "), call. = FALSE)
+  }
+  # W atrybucie i w skrypcie nie ma miejsca na odnośnik, więc zostaje sam numer.
+  last <- function(re, text) max(gregexpr(re, text, perl = TRUE)[[1]])
+  linkable <- vapply(at, function(pos) {
+    before <- substr(html, 1, pos - 1)
+    last("<", before) <= last(">", before) &&
+      last("<(script|style)\\b", before) <= last("</(script|style)>", before)
+  }, logical(1))
+  regmatches(html, list(at)) <- list(ifelse(linkable,
+    sprintf("<a class=\"lc-panel-ref\" href=\"#panel-%s\">%s</a>", ids, refs[ids]), refs[ids]))
+  html
 }
 
 # Szerokość panelu i układ widgetu to dwie niezależne decyzje.

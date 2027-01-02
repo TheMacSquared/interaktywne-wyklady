@@ -64,7 +64,7 @@ i10p2_css <- tags$style(HTML("
   @media (max-width: 700px) { .i10p2-grid { grid-template-columns: minmax(0, 1fr); } }
 "))
 
-i10p_2_ui <- i10p_scene_ui("P2", "przykłady", "Cztery okresy pracy na diagramie zdarzeń", "diagram", proto = FALSE,
+i10p_2_ui <- i10p_scene_ui("P2", "Ćwiczenie", "Cztery okresy pracy na diagramie zdarzeń", "diagram", proto = FALSE,
   list(cases = i10p2_cases, circles = i10p2_circles),
   i10p2_css,
   tags$div(class = "i10p2-grid",
@@ -200,7 +200,7 @@ i10p3_css <- tags$style(HTML("
   .i10p3-say p { margin: 0 0 .35em; }
 "))
 
-i10p_3_ui <- i10p_scene_ui("P3", "scena", "Co model liczy, a co pomija", "granica", proto = FALSE,
+i10p_3_ui <- i10p_scene_ui("P3", "Scena", "Co model liczy, a co pomija", "granica", proto = FALSE,
   list(items = lapply(i10p3_items, function(x) x[c("id", "name", "inside", "text", "need")])),
   i10p3_css, i10p3_svg,
   tags$div(`aria-live` = "polite", class = "i10p3-say", i10p_out("say")),
@@ -316,7 +316,7 @@ i10p4_css <- tags$style(HTML("
   @media (max-width: 700px) { .i10p4-scroll .i10p4-map { width: 760px; } .i10p4-card p { font-size: 1.08em; } .i10p4-card svg { width: 3.2em; } }
 "))
 
-i10p_4_ui <- i10p_scene_ui("P4", "przykłady", "Dobór modelu do pytania", "wybor", proto = FALSE,
+i10p_4_ui <- i10p_scene_ui("P4", "Ćwiczenie", "Dobór modelu do pytania", "wybor", proto = FALSE,
   list(items = i10p4_items, tree = i10p4_tree),
   i10p4_css, i10p_out("dots"), i10p_out("card"),
   i10p_out("map", class = "i10p4-scroll"),

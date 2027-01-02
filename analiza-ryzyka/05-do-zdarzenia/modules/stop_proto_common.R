@@ -13,12 +13,10 @@
 # Funkcja d5p_tape() rysuje jeden wiersz taśmy jako fragment SVG (string).
 
 # Panel punktu stop. Wszystkie panele wykładu 05 są zaakceptowane i renderują
-# się jako zwykła figura (figure_panel). Gałąź proto = TRUE (plakietka „Prototyp ·”)
-# jest zachowana tylko na wypadek ponownego użycia; domyślnie proto = FALSE.
+# się jako zwykła figura (figure_panel). Argument proto = TRUE (znacznik „prototyp”)
+# został tylko na wypadek ponownego użycia; domyślnie proto = FALSE.
 d5p_panel <- function(kind, title, ..., width_mode = "wide", proto = FALSE) {
-  if (!proto) return(figure_panel(label = kind, title = title, width_mode = width_mode, ...))
-  figure_panel(label = paste("Prototyp ·", kind), title = title,
-    color = upwr_single_alt, width_mode = width_mode, ...)
+  figure_panel(label = kind, title = title, width_mode = width_mode, proto = proto, ...)
 }
 
 d5p_css <- tags$style(HTML("

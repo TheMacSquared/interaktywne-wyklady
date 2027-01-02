@@ -103,7 +103,7 @@ ch1_ui <- list(
 
     fig("1b"),
 
-    lc_p("Ryc. 1.1 pokazuje estymatory na tarczy. Środek tarczy to parametr,
+    lc_p("Rycina {@tarcza} pokazuje estymatory na tarczy. Środek tarczy to parametr,
       a każdy strzał to estymata z jednej próby. Dwie górne tarcze celują
       w środek: strzały rozkładają się wokół niego, raz ciasno, raz szeroko.
       Dwie dolne celują obok, więc nawet ciasna chmura leży w złym miejscu.
@@ -132,7 +132,7 @@ ch1_ui <- list(
       zdarzają się ", gloss("wartość odstająca", "wartości odstające"), ",
       średnia mocno na nie reaguje i mediana może okazać się efektywniejsza.")),
 
-    lc_p("Ryc. 1.2 porównuje cztery sposoby szacowania średniego wzrostu
+    lc_p("Piaskownica {@cztery-miarki} porównuje cztery sposoby szacowania średniego wzrostu
       z tej samej grupki 25 osób: średnią, medianę, środek rozstępu, czyli
       połowę sumy najniższego i najwyższego pomiaru, oraz średnią z uszkodzonej
       miarki. Uszkodzonej miarce brakuje pierwszych 2 cm taśmy, więc każdy
@@ -186,7 +186,7 @@ ch1_ui <- list(
 
     fig("1c"),
 
-    lc_p("Ryc. 1.3 pokazuje tę zasadę na stosach średnich. Przy n = 25 średnie
+    lc_p("Rycina {@rozrzut-srednich} pokazuje tę zasadę na stosach średnich. Przy n = 25 średnie
       rozrzucają się z odchyleniem standardowym około 2 cm, przy n = 100 około
       1 cm, a przy n = 400 około 0.5 cm. Każde czterokrotne powiększenie grupki
       zwęża stos o połowę, a stos coraz ciaśniej otacza μ. Tak wygląda zgodność:
@@ -205,7 +205,7 @@ ch1_ui <- list(
 
     fig("1d"),
 
-    lc_p("Ta sama sytuacja zdarza się poza salą wykładową. Na Ryc. 1.4 dwie
+    lc_p("Ta sama sytuacja zdarza się poza salą wykładową. W scenie {@pizzerie} dwie
       pizzerie miały wczoraj tę samą średnią ocen, 4.4 ★. U Gośki oceniło
       5 klientów, w Napoli 200. W scenie obie pizzerie są jednakowo dobre,
       a mimo to średnia dnia U Gośki skacze mniej więcej od 3.5 do 5 ★

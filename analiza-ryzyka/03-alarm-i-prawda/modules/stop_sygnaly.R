@@ -120,7 +120,7 @@ a3_signals_step <- function(num, label_key, label, cls, keys) {
 a3_signals_op <- function(x, arrow = FALSE) tags$div(class = paste("lc-sg-op-big", if (arrow) "is-arrow"), x)
 
 a3_stop_signals_ui <- figure_panel(
-  label = "Przykład",
+  label = "Ćwiczenie",
   title = "Iloraz wiarygodności: szanse po trzech różnych sygnałach",
   full_width = TRUE,
   tags$style(HTML(a3_stop_signals_css)),

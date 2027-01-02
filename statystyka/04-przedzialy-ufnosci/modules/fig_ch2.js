@@ -1,4 +1,4 @@
-// Ryc. 2.1 „Odwrócenie: od μ do x̄ i z powrotem” (rozdz. 2)
+// „Odwrócenie: od μ do x̄ i z powrotem” (rozdz. 2)
 // Vanilla JS + SVG, bez serwera. Kontener (R: fig_2a_ui):
 //   .fig-flip[data-mu][data-se][data-x][data-min][data-max]
 //     .fig-flip-stage  — tu wstawiamy SVG

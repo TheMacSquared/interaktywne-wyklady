@@ -128,7 +128,7 @@ d5p_close_svg <- function() {
 
 d5p_rule_ui <- d5p_frames_ui("Scena", "Reguła zatrzymania: stała liczba kontroli a stała liczba wad", d5p_rule_frames, d5p_rule_svg, d5p_frame_body)
 
-d5p_close_ui <- d5p_panel("Domknięcie", "Rozkład dwumianowy, geometryczny i ujemny dwumianowy na jednej serii kontroli",
+d5p_close_ui <- d5p_panel("Rycina", "Rozkład dwumianowy, geometryczny i ujemny dwumianowy na jednej serii kontroli",
   d5p_css,
   tags$p(class = "d5p-caption",
     "Ta sama taśma, trzy momenty zatrzymania. Kratki po zatrzymaniu są przygaszone; linia pokazuje moment zatrzymania."),

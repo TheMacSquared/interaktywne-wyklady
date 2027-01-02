@@ -6,7 +6,7 @@
 # Numery jak w analizie punktów stop:
 #   p4_proto_assumptions_ui — Galeria „Trzy partie, ta sama średnia” (3), zaakceptowana 2026-10-28
 #   p4_proto_batches_ui     — Symulacja „Partia po partii” (6), zaakceptowany 2026-10-28
-#   p4_proto_binom_gallery_ui — Galeria „Rozkład dwumianowy B(n, p)” (Ryc. 3.4 ze statystyki 03), zaakceptowana 2026-10-28
+#   p4_proto_binom_gallery_ui — Galeria „Rozkład dwumianowy B(n, p)” (ze statystyki 03), zaakceptowana 2026-10-28
 #   p4_proto_np_ui          — Przypadek brzegowy „Skrót n · p” (7), zaakceptowany 2026-10-28
 #   p4_proto_examples_ui    — Przykłady „Ten sam wzór w trzech sytuacjach” (8), zaakceptowany 2026-10-28
 #   p4_proto_oc_ui          — Piaskownica „Krzywa operacyjna planu (n, c)” (10), zaakceptowany 2026-10-28
@@ -17,9 +17,7 @@
 
 # proto = FALSE: prototyp zaakceptowany, zwykła plakietka rodzaju.
 p4_proto_panel <- function(kind, title, ..., width_mode = "wide", proto = TRUE) {
-  if (!proto) return(figure_panel(label = kind, title = title, width_mode = width_mode, ...))
-  figure_panel(label = paste("Prototyp ·", kind), title = title,
-    color = upwr_single_alt, width_mode = width_mode, ...)
+  figure_panel(label = kind, title = title, width_mode = width_mode, proto = proto, ...)
 }
 
 p4_proto_css <- tags$style(HTML("
@@ -85,7 +83,7 @@ p4_assumption_config <- local({
   )
 })
 
-p4_proto_assumptions_ui <- p4_proto_panel("Galeria", "Naruszone założenia: trzy partie o tej samej średniej", proto = FALSE,
+p4_proto_assumptions_ui <- p4_proto_panel("Rycina", "Naruszone założenia: trzy partie o tej samej średniej", proto = FALSE,
   lc_sf_figure("p4_assume",
     control = list(
       lc_segmented("p4p_assume", "Partia", choices = c("Stabilna linia" = "stable",
@@ -102,7 +100,7 @@ p4_proto_assumptions_ui <- p4_proto_panel("Galeria", "Naruszone założenia: trz
 )
 
 # ============================================================================
-# GALERIA „ROZKŁAD DWUMIANOWY B(n, p)” — przeniesiona z Ryc. 3.4 (statystyka 03)
+# GALERIA „ROZKŁAD DWUMIANOWY B(n, p)” — przeniesiona ze statystyki 03
 # ============================================================================
 
 # Moneta i egzamin ze statystyki (ta sama E(X) = 5, inne kształty) oraz dwie
@@ -116,7 +114,7 @@ p4_binom_gallery_defs <- list(
   b5 = list(label = "Rzuty wolne: B(10, 0.8)", n = 10, p = 0.8)
 )
 
-p4_proto_binom_gallery_ui <- p4_proto_panel("Galeria", "Rozkład dwumianowy B(n, p)", proto = FALSE,
+p4_proto_binom_gallery_ui <- p4_proto_panel("Rycina", "Rozkład dwumianowy B(n, p)", proto = FALSE,
   lc_sf_figure("p4_bg",
     control = checkboxGroupInput("p4p_bg", "Scenariusze",
       choices = setNames(names(p4_binom_gallery_defs), vapply(p4_binom_gallery_defs, `[[`, "", "label")),
@@ -131,7 +129,7 @@ p4_proto_binom_gallery_ui <- p4_proto_panel("Galeria", "Rozkład dwumianowy B(n,
 # (6) SYMULACJA „PARTIA PO PARTII” — powtórzenia się kumulują
 # ============================================================================
 
-p4_proto_batches_ui <- p4_proto_panel("Symulacja", "Średnia liczba wad a n · p: partia po partii", proto = FALSE,
+p4_proto_batches_ui <- p4_proto_panel("Piaskownica", "Średnia liczba wad a n · p: partia po partii", proto = FALSE,
   lc_sf_figure("p4_bt",
     toolbar = tagList(
       lc_sf_action_group("Skontroluj partie", one = "+1", ten = "+10", hund = "+100", thou = "+1000"),
@@ -147,7 +145,7 @@ p4_proto_batches_ui <- p4_proto_panel("Symulacja", "Średnia liczba wad a n · p
 # (7) PRZYPADEK BRZEGOWY „SKRÓT n · p”
 # ============================================================================
 
-p4_proto_np_ui <- p4_proto_panel("Przypadek brzegowy", "Ryzyko skumulowane a skrót n · p", proto = FALSE,
+p4_proto_np_ui <- p4_proto_panel("Piaskownica", "Ryzyko skumulowane a skrót n · p", proto = FALSE,
   lc_sf_figure("p4_np",
     control = lc_sf_slider("p4p_np_p", "p w jednej próbie", .001, .02, .005, .001),
     toolbar = lc_readouts(p4_sf_read("np1", "n = 100"), p4_sf_read("np2", "n · p = 1 przy n", upwr_accent),
@@ -211,7 +209,7 @@ p4_example_card <- function(e) {
 }
 
 # Wszystkie widoki są w dokumencie; przełącza je segment p4p_ex (lc_variants).
-p4_proto_examples_ui <- p4_proto_panel("Przykłady", "Ryzyko skumulowane w trzech sytuacjach", proto = FALSE,
+p4_proto_examples_ui <- p4_proto_panel("Ćwiczenie", "Ryzyko skumulowane w trzech sytuacjach", proto = FALSE,
   width_mode = "text",
   lc_toolbar(lc_segmented("p4p_ex", NULL, choices = c(setNames(p4_examples$key, p4_examples$name),
     "Zestawienie" = "all"))),
@@ -247,7 +245,7 @@ p4_proto_oc_ui <- p4_proto_panel("Piaskownica", "Krzywa operacyjna planu (n, c)"
 
 p4_zero_n <- c(30, 100, 300)
 
-p4_proto_zero_ui <- p4_proto_panel("Galeria", "Zero wad a górna granica p: trzech dostawców", proto = FALSE,
+p4_proto_zero_ui <- p4_proto_panel("Rycina", "Zero wad a górna granica p: trzech dostawców", proto = FALSE,
   lc_sf_figure("p4_zero", ratio = "2.1/1", max_height = "380px", config = list(n = p4_zero_n),
     after = lc_caption("Krzywe (1 - p)ⁿ dla 30, 100 i 300 czystych kontroli. Pozioma linia: 5%. Przerywana pionowa: przeciętna jakość Bananpolu, p = 0.02."))
 )
@@ -256,6 +254,6 @@ p4_proto_zero_ui <- p4_proto_panel("Galeria", "Zero wad a górna granica p: trze
 # (13) DOMKNIĘCIE „JEDEN ROZKŁAD, PIĘĆ PYTAŃ”
 # ============================================================================
 
-p4_proto_closing_ui <- p4_proto_panel("Domknięcie", "Jeden rozkład, pięć pytań: B(100, 0.02)", proto = FALSE,
+p4_proto_closing_ui <- p4_proto_panel("Rycina", "Jeden rozkład, pięć pytań: B(100, 0.02)", proto = FALSE,
   lc_sf_figure("p4_closing", ratio = "2/1", max_height = "420px")
 )

@@ -1,16 +1,16 @@
-# PANELE ROZDZIAŁU 01 „Logika testowania” (Ryc. 1.1 i 1.3) ----------------------
+# PANELE ROZDZIAŁU 01 „Logika testowania” („Eksperyment: telefon a koncentracja”, „Sąd i test statystyczny”) ----------------------
 #
 # Bez liczenia i bez własnego JS: kadry prowadzi lc_step_widget(), a ruch i odsłanianie
 # robi CSS z atrybutu data-lc-step (klasy p5q-fK: element widoczny od kroku K).
 # Style: modules/panels.css. Powstały jako prototypy 5S i 5T, przyjęte 2026-11-19.
 #
-#   ch1_fig_case   Ryc. 1.1  Eksperyment: telefon a koncentracja   kadry (case)
-#   ch1_fig_court  Ryc. 1.3  Sąd i test statystyczny               kadry; zastąpił tabelę analogii
+#   ch1_fig_case    Eksperyment: telefon a koncentracja   kadry (case)
+#   ch1_fig_court   Sąd i test statystyczny               kadry; zastąpił tabelę analogii
 
-# --- Ryc. 1.1: eksperyment z telefonem w kadrach ---------------------------------------
+# --- „Eksperyment: telefon a koncentracja”: eksperyment z telefonem w kadrach ---------------------------------------
 # 80 osób w siatce 16 × 5; losowanie koloruje je grupami (stałe ziarno), potem każda
 # osoba przesuwa się do bloku swojej grupy (8 × 5). Przesunięcie zapisane w zmiennych
-# CSS --dx, --dy; kolory grup jak w odczytach Ryc. 1.2 (plecak: szałwia, biurko: bursztyn).
+# CSS --dx, --dy; kolory grup jak w odczytach „Wyniki eksperymentu” (plecak: szałwia, biurko: bursztyn).
 p5_case_svg <- function() {
   set.seed(105)
   grp <- rep("b", 80); grp[sample(80, 40)] <- "a"
@@ -42,7 +42,7 @@ p5_case_svg <- function() {
     "</svg>"))
 }
 
-ch1_fig_case <- figure_panel(label = "Ryc. 1.1", width_mode = "text", title = "Eksperyment: telefon a koncentracja",
+ch1_fig_case <- figure_panel(label = "Scena", art = "phone", width_mode = "text", title = "Eksperyment: telefon a koncentracja",
   lc_step_widget("p5_case",
     steps = c("Studenci", "Losowanie", "Dwie grupy", "Test"),
     body = tags$div(class = "p5c", p5_case_svg()),
@@ -55,7 +55,7 @@ ch1_fig_case <- figure_panel(label = "Ryc. 1.1", width_mode = "text", title = "E
   )
 )
 
-# --- Ryc. 1.3: sąd i test (kadry zamiast tabeli analogii) -------------------------------
+# --- „Sąd i test statystyczny”: sąd i test (kadry zamiast tabeli analogii) -------------------------------
 .p5t_row <- function(from, label, court, test, class = NULL) {
   tags$div(class = paste(c("p5t-row", paste0("p5q-f", from), class), collapse = " "),
     tags$span(class = "p5t-l", label),
@@ -64,7 +64,7 @@ ch1_fig_case <- figure_panel(label = "Ryc. 1.1", width_mode = "text", title = "E
 }
 .p5t_not <- function(...) tags$span(class = "p5t-not", tags$s(...))
 
-ch1_fig_court <- figure_panel(label = "Ryc. 1.3", width_mode = "text", title = "Sąd i test statystyczny",
+ch1_fig_court <- figure_panel(label = "Scena", art = "court", width_mode = "text", title = "Sąd i test statystyczny",
   lc_step_widget("p5_court",
     steps = c("Założenie", "Dowody", "Mocne dowody", "Słabe dowody"),
     body = tags$div(class = "p5t",

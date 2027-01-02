@@ -110,7 +110,7 @@ c7p15_frames <- list(
 )
 
 c7p_15_ui <- tagList(c7pi_css,
-  c7p_frames_ui("P15", "scena", "Rozkład Weibulla: trzy wzorce awarii (β < 1, β = 1, β > 1)", c7p15_frames, c7p15_svg))
+  c7p_frames_ui("P15", "Scena", "Rozkład Weibulla: trzy wzorce awarii (β < 1, β = 1, β > 1)", c7p15_frames, c7p15_svg))
 
 # ============================================================================
 # P18 — SCENA „TRZY ZEGARY JEDNEGO WENTYLATORA”
@@ -247,4 +247,4 @@ c7p18_frames <- list(
 )
 
 c7p_18_ui <- tagList(c7pi_css,
-  c7p_frames_ui("P18", "scena", "Krzywa wannowa: trzy mechanizmy awarii jednego wentylatora", c7p18_frames, c7p18_svg))
+  c7p_frames_ui("P18", "Scena", "Krzywa wannowa: trzy mechanizmy awarii jednego wentylatora", c7p18_frames, c7p18_svg))

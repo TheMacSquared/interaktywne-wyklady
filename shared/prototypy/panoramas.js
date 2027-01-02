@@ -1,9 +1,9 @@
 // Krótkie winiety do przypadków. Obserwacje i wyniki pozostają w rycinach.
 function statsPanorama(number, key, chapter) {
   const cases = {ch2:'school',ch3:'friends',ch4:'ice',ch5:'film',ch6:'hotel',ch7:'course',ch8:'lab',ch9:'survey'};
-  const topic = number==='09' && /^[2-9]\.1$/.test(key) ? cases[chapter] :
-    number==='11' && key==='Karta projektu' ? {ch1:'school',ch2:'ice',ch3:'ship'}[chapter] :
-    ({'01/1.4':'survey','03/4.10':'bus','04/1.4':'pizza','05/1.1':'phone','10/1.2':'course'})[number+'/'+key];
+  const topic = number==='09' && key==='case' ? cases[chapter] :
+    number==='11' && key==='project-card' ? {ch1:'school',ch2:'ice',ch3:'ship'}[chapter] :
+    ({'class-survey':'survey','bus-stop':'bus',pizzerias:'pizza',phone:'phone',course:'course'})[key];
   if (!topic) return '';
   const row = (n, dx, draw) => Array.from({length:n},(_,i)=>'<g transform="translate('+i*dx+' 0)">'+draw(i)+'</g>').join('');
   const frame=(alt,svg)=>'<svg class="st-panorama" overflow="hidden" viewBox="0 0 840 144" role="img" aria-label="'+alt+'" fill="none" stroke="#20394e" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">'+(['ice','bus'].includes(topic)?'<g data-art-slot="'+topic+'"><g>'+svg+'</g></g>':'<g data-landscape="vista-'+(number==='10'?'marks':topic)+'">'+svg+'</g>')+'</svg>';

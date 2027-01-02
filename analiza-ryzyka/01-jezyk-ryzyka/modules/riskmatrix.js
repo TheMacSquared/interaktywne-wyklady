@@ -1,4 +1,4 @@
-// Schemat 1.2: macierz ryzyka 5 × 5 z dwoma problemami Bananpolu.
+// Macierz ryzyka 5 × 5 z dwoma problemami Bananpolu.
 // Wiersze to kategorie prawdopodobieństwa z jawnymi granicami, kolumny to kategorie
 // skutku. Poślizgnięcie (A) i kolizja z wózkiem (B) mają skutek jako zakres pól.
 // Przełącznik horyzontu (zmiana / rok) przesuwa problemy w pionie; przełącznik

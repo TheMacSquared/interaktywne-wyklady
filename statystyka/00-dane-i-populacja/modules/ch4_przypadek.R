@@ -34,7 +34,7 @@ ch4_ui <- list(
       Zobaczmy, jak by to wyglądało z dziesięcioma filiżankami."),
 
     figure_panel(
-      label = "Ryc. 4.1",
+      label = "Scena",
       width_mode = "text",
       scene_widget("ch4_herbata", "Herbata z mlekiem: od jednej pani do rozkładu trafień",
         steps = c("Pani", "Zgadujący", "Tłum", "Werdykt"),

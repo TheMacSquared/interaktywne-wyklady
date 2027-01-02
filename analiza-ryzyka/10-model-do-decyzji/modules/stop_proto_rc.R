@@ -146,7 +146,7 @@ i10p5a_frames <- list(
       i10p_num(i10p5_t$miss), i10p_num(i10p5_t$need), i10p_p(i10p5_dI)))
 )
 
-i10p_5a_ui <- i10p_frames_ui("P5A", "pojęcie", "Detektor przegrzania komory: czułość a wartość predykcyjna",
+i10p_5a_ui <- i10p_frames_ui("P5A", "Rycina", "Detektor przegrzania komory: czułość a wartość predykcyjna",
   i10p5a_frames, i10p5a_svg, proto = FALSE)
 
 # ============================================================================
@@ -175,7 +175,7 @@ i10p5_css <- tags$style(HTML("
   .i10p5-ctl input[type='range'] { width: 100%; margin: .3em 0 0; cursor: pointer; }
 "))
 
-i10p_5b_ui <- i10p_scene_ui("P5B", "piaskownica", "Co wpływa na wiarygodność alarmu i ryzyko przeoczenia?", "detektor", proto = FALSE,
+i10p_5b_ui <- i10p_scene_ui("P5B", "Piaskownica", "Co wpływa na wiarygodność alarmu i ryzyko przeoczenia?", "detektor", proto = FALSE,
   c(i10p_cfg, list(start = i10p5_start, system_r = i10p_mission()$system_r,
     operator = lapply(c(low = "tired", mid = "doubtful", high = "alert"),
       function(m) as.character(rs_profile("#39798a", "#204855", mood = m))))),

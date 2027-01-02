@@ -1,10 +1,10 @@
-// Punkty stop rozdziałów 3–4 i Ryc. 5.13 (stops_ch3.R, stops_ch4.R): Ryc. 3.6, 3.9, 4.10, 5.13.
+// Punkty stop rozdziałów 3–4 i „Losowe podwyżki” (stops_ch3.R, stops_ch4.R): „Czy V-1 celowały?”, „Konie Bortkiewicza”, „Paradoks autobusu”, „Losowe podwyżki”.
 // Silnik: window.lcSF, rozkłady i losowanie: window.lcDist, pomocniki: window.lc03Sim (sim_charts.js).
 //
-//   s3p-v1     — Ryc. 3.6: czy V-1 celowały? (krokowa: mapa, siatka, zliczenia, model)
-//   s3p-horses — Ryc. 3.9: konie Bortkiewicza (krokowa: dane, średnia i wariancja, Pois)
-//   s3p-bus    — Ryc. 4.10: paradoks autobusu (oś czasu i histogram czekania)
-//   s3p-raises — Ryc. 5.13: losowe podwyżki (rozkład pensji po latach)
+//   s3p-v1     — czy V-1 celowały? (krokowa: mapa, siatka, zliczenia, model)
+//   s3p-horses — konie Bortkiewicza (krokowa: dane, średnia i wariancja, Pois)
+//   s3p-bus    — paradoks autobusu (oś czasu i histogram czekania)
+//   s3p-raises — losowe podwyżki (rozkład pensji po latach)
 //
 // Dane i teksty kroków przychodzą z R w config (data-config).
 (function () {
@@ -28,7 +28,7 @@
     });
   }
 
-  // ---- Ryc. 3.6: czy V-1 celowały? ----------------------------------------------
+  // ---- czy V-1 celowały? ----------------------------------------------
   // Mapa 24 × 24 kwadraty; trafienia jednostajnie losowe (stan startowy z ziarnem 1944).
   var V1_N = 537, V1_SIDE = 24;
   function scatterHits(g) {
@@ -94,7 +94,7 @@
     text: function (state, v, vals, step) { return S.esc(state.config.texts[step - 1]); }
   };
 
-  // ---- Ryc. 3.9: konie Bortkiewicza -------------------------------------------------
+  // ---- konie Bortkiewicza -------------------------------------------------
   var HORSES = {
     draw: function (v, P, k, state, vals, step) {
       var cfg = state.config, ks = cfg.k, obs = cfg.obs;
@@ -125,7 +125,7 @@
     text: function (state, v, vals, step) { return S.esc(state.config.texts[step - 1]); }
   };
 
-  // ---- Ryc. 4.10: paradoks autobusu --------------------------------------------------
+  // ---- paradoks autobusu --------------------------------------------------
   // regular: odjazdy co 10 min; random: odstępy wykładnicze o średniej 10 min.
   function busTimes(mode) {
     var out = [], t = 0;
@@ -194,7 +194,7 @@
     }
   };
 
-  // ---- Ryc. 5.13: losowe podwyżki ----------------------------------------------------
+  // ---- losowe podwyżki ----------------------------------------------------
   // 1000 osób od 5000 zł; co rok pensja × (1 + N(0.04, 0.12)), najmniej 100 zł.
   function startPay() { return { year: 0, x: new Array(1000).fill(5000) }; }
   function median(a) {

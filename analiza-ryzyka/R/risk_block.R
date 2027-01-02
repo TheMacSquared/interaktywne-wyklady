@@ -42,7 +42,7 @@ risk_natural_frequency <- function(p, population = 1000L) {
 #             selectInput(selectize = FALSE), checkboxInput()
 #   reads     odczyty wypełniane przez JS: lista risk_sf_read()
 #   config    dane dla ryciny (JSON w data-config)
-risk_sf_panel <- function(label = "Eksperyment", title, fig, controls = NULL, reads = NULL,
+risk_sf_panel <- function(label = "Piaskownica", title, fig, controls = NULL, reads = NULL,
                           note = NULL, width_mode = "wide", ratio = "2.2/1", max_height = "440px",
                           config = NULL, legend = FALSE, full_width = NULL, ...) {
   # ...: pozostałe argumenty lc_sf_figure() (np. body dla kilku wykresów w jednej rycinie).
@@ -70,7 +70,7 @@ risk_sf_read <- function(key, label, color = NULL) {
 risk_vote_panel <- function(input_id, output_id, question, choices, full_width = TRUE,
                             correct = NULL, feedback = NULL) {
   figure_panel(
-    label = "Najpierw zdecyduj",
+    label = "Ćwiczenie",
     title = question,
     tags$div(class = "lc-choices", `data-correct` = correct,
       `data-reveal` = if (!is.null(correct)) paste0(input_id, "_check"),

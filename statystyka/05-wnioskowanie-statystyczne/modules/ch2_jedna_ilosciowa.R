@@ -92,7 +92,7 @@ cas_ch2_sol2_ui <- function() {
   )
 }
 
-# Scenariusze testu t jednej próby (Ryc. 4.1 i 4.2): parametry losowania i teksty hipotez.
+# Scenariusze testu t jednej próby („Test t jednej próby — krok po kroku”, „Test t jednostronny — krok po kroku”): parametry losowania i teksty hipotez.
 ch2_scenario_params <- list(
   concentration = list(mu0 = 70, mu_true = 72, sd = 13,
                        xlab = "Wynik testu koncentracji (pkt)",
@@ -337,7 +337,7 @@ ch2_ui <- list(
       i statystykę t do decyzji."),
 
     figure_panel(
-      label = "Ryc. 4.1",
+      label = "Ćwiczenie",
       title = "Test t jednej próby — krok po kroku",
       # Losowanie, wykresy kroków i opisy liczy przeglądarka (modules/figures.js, rycina s05_t1).
       lc_sf_figure("s05_t1", bare = TRUE, config = ch2_t1_config, body = tagList(
@@ -439,7 +439,7 @@ ch2_ui <- list(
       próbę co panel dwustronny i zadaje jej pytanie kierunkowe."),
 
     figure_panel(
-      label = "Ryc. 4.2",
+      label = "Ćwiczenie",
       title = "Test t jednostronny — krok po kroku",
       lc_sf_figure("s05_t1b", bare = TRUE, config = ch2_t1_config, body = tagList(
         ch2_hypothesis_panel(one_sided = TRUE),
@@ -502,7 +502,7 @@ ch2_ui <- list(
     ),
 
     figure_panel(label = "Ćwiczenie",
-      h4("Zadanie 1 — Czy wyniki z czytania różnią się od normy 650 pkt?"),
+      h4("Czy wyniki z czytania różnią się od normy 650 pkt?"),
       p("Departament edukacji podaje normę 650 pkt. Przetestuj, czy średni wynik ",
         tags$code("read"), " w okręgach Kalifornii istotnie różni się",
         " od 650. Sformułuj H₀ i Hₐ, wykonaj test t jednej próby (α = 0.05).
@@ -510,8 +510,8 @@ ch2_ui <- list(
       lc_more("Rozwiązanie", cas_ch2_sol1_ui())
     ),
 
-    figure_panel(label = "Ćwiczenie",
-      h4("Zadanie 2 — Czy typowy dochód okręgu przekracza 15 tys. USD?"),
+    figure_panel(label = "Ćwiczenie", ref = "dochod-okregu",
+      h4("Czy typowy dochód okręgu przekracza 15 tys. USD?"),
       p("Hipoteza dyrekcji: „Nasz stan to stan zamożnych” — typowy okręg ma dochód
         powyżej 15 tys. USD. Przetestuj jednostronnie (prawostronnie)",
         " zmienną ", tags$code("income"),
@@ -520,8 +520,8 @@ ch2_ui <- list(
       lc_more("Rozwiązanie", cas_ch2_sol2_ui())
     ),
 
-    lc_p("Oba zadania mają ten sam schemat: pytanie, hipotezy, statystyka t,
-      p-wartość i powrót do języka pytania. Drugie pytanie z zadania 2,
+    lc_p("Oba ćwiczenia mają ten sam schemat: pytanie, hipotezy, statystyka t,
+      p-wartość i powrót do języka pytania. Drugie pytanie z ćwiczenia {@dochod-okregu},
       o znaczenie praktyczne, wykracza poza sam test. Werdykt mówi, czy
       różnicę da się odróżnić od przypadku, ale nie mówi, czy jest duża.
       Do tego wrócimy w rozdziale 10."),

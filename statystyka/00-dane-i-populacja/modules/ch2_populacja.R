@@ -59,7 +59,7 @@ ch2_ui <- list(
       sprawdzimy, jak daleko od prawdy jest to, co usłyszałeś."),
 
     figure_panel(
-      label = "Ryc. 2.1",
+      label = "Scena",
       width_mode = "text",
       scene_widget("ch2_populacja", "Kto zdał egzamin ze statystyki?",
         steps = c("Populacja", "Lista", "Próba", "Rzeczywistość"),

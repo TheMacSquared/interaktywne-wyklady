@@ -389,7 +389,7 @@
     };
   };
 
-  // Dron z GPS (Ryc. 5.10): błąd pozycji na każdej osi ~ N(0, σ = 1 m),
+  // Dron z GPS („Dron z GPS: jak bardzo chybia?”): błąd pozycji na każdej osi ~ N(0, σ = 1 m),
   // X = kwadrat chybienia = suma kwadratów błędów na n osiach (χ²(n)).
   // n = 2: lądowanie na lądowisku (wschód, północ); n = 3: zawis przy balkonie (+ wysokość).
   function erf(x) {

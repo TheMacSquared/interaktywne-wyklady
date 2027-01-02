@@ -213,6 +213,14 @@
       var btn = e.target.closest && e.target.closest(".lc-nav-chapter-btn");
       var ch = btn && btn.closest("[data-lc-chapter]");
       if (ch) showStaticChapter(ch.getAttribute("data-lc-chapter"));
+      // Odsyłacz do panelu (lc_number_panels) otwiera rozdział, w którym panel leży.
+      var ref = e.target.closest && e.target.closest("a.lc-panel-ref");
+      var panel = ref && document.getElementById(ref.getAttribute("href").slice(1));
+      var home = panel && panel.closest("section[data-lc-static-chapter]");
+      if (!home) return;
+      e.preventDefault();
+      if (home.hidden) showStaticChapter(home.id);
+      requestAnimationFrame(function () { panel.scrollIntoView({ block: "start" }); });
     });
     // Adres z kotwicą rozdziału albo sekcji otwiera właściwy rozdział.
     var hash = decodeURIComponent((window.location.hash || "").slice(1));

@@ -102,7 +102,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Błąd w danych a wart
 
   # Struktura zbioru (jednostka obserwacji, n, typy kolumn)
   figure_panel(
-    label = "Ryc. 8.1",
+    label = "Dane", art = "case",
     title = "Struktura zbioru wyników badań",
     width_mode = "text",
     dd_schema("pacjent", 150, c(
@@ -120,7 +120,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Błąd w danych a wart
     w zakresie możliwym dla danej wielkości."),
 
   figure_panel(
-    label = "Ryc. 8.2",
+    label = "Dane",
     title = "Wyniki badań 150 pacjentów",
     tab8_table_html()
   ),
@@ -137,7 +137,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Błąd w danych a wart
     uruchomiona bez sprawdzenia danych. Zwróć uwagę na skalę osi pionowej."),
 
   figure_panel(
-    label = "Ryc. 8.3",
+    label = "Rycina",
     title = "Hemoglobina względem wieku, dane surowe",
     lc_sf_ggplot(suppressMessages(tab8_scatter_raw_gg()), aria = "Hemoglobina a wiek z prostą regresji (dane surowe).", ratio = "1.8/1", max_height = "350px")
   ),
@@ -159,7 +159,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Błąd w danych a wart
     a które tylko nietypowe."),
 
   figure_panel(
-    label = "Ryc. 8.4",
+    label = "Rycina",
     title = "Rozkłady czterech zmiennych ilościowych",
     lc_plots(
       lc_sf_ggplot(tab8_box_hemoglobina_gg(), aria = "Wykres pudełkowy hemoglobiny.", ratio = "1.2/1", max_height = "260px"),
@@ -181,7 +181,7 @@ ch8_ui <- lecture_chapter(id = "ch8", num = "8", title = "Błąd w danych a wart
     i rysuje wykres rozrzutu jeszcze raz."),
 
   figure_panel(
-    label = "Ryc. 8.5",
+    label = "Rycina",
     title = "Hemoglobina względem wieku po usunięciu błędów",
     checkboxInput("tab8_clean", "Usuń podejrzane obserwacje", value = FALSE),
     conditionalPanel("input.tab8_clean",

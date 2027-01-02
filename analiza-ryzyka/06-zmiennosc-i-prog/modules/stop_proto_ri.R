@@ -135,4 +135,4 @@ z6p18_svg <- function(step) {
 }
 
 z6p_18_ui <- tagList(z6p18_css,
-  z6p_frames_ui("P18", "przykłady", "Obciążenie i wytrzymałość w praktyce", z6p18_frames, z6p18_svg, proto = FALSE))
+  z6p_frames_ui("P18", "Ćwiczenie", "Obciążenie i wytrzymałość w praktyce", z6p18_frames, z6p18_svg, proto = FALSE))

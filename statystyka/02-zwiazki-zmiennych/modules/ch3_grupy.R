@@ -31,7 +31,7 @@ ch3_ui <- list(
     lc_h2("ch3-branze", "Pensje w trzech branżach"),
 
     figure_panel(
-      label = "Ryc. 3.1",
+      label = "Scena",
       width_mode = "text",
       frames_widget("ch3_pay", "Ile zarabia absolwent?",
         steps = c("Pensje", "Według branży", "Typowa pensja", "Pudełka"),
@@ -85,7 +85,7 @@ ch3_ui <- list(
       średnią, medianę i odchylenie standardowe w każdej grupie."),
 
     figure_panel(
-      label = "Ryc. 3.2",
+      label = "Rycina",
       title = "Zmienna ilościowa w grupach",
       width_mode = "text",
       # Wykres, tabela i podpis liczą się w przeglądarce (survey_charts.js,

@@ -66,7 +66,7 @@ d5p_cut_css <- tags$style(HTML("
 
 # Taśma 80 kontroli (rysowana także za trzecią wadą), cięcie za n-tą kratką;
 # nad taśmą klamra X, pod taśmą klamra Y_n. Rysunek i odczyt: modules/sceny.js.
-d5p_cut_ui <- d5p_scene_ui("Pojęcie", "Związek rozkładu ujemnego dwumianowego z dwumianowym (5.7)", "ciecie",
+d5p_cut_ui <- d5p_scene_ui("Piaskownica", "Związek rozkładu ujemnego dwumianowego z dwumianowym (5.7)", "ciecie",
   list(start = d5p_cut_start, len = d5p_cut_len),
   d5p_cut_css,
   d5p_out("head"), d5p_out("stage"),

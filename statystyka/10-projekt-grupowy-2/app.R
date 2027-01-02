@@ -101,7 +101,7 @@ header_extras <- tagList(
     .tropy-row-on  { opacity: 1; transition: opacity .25s; }
     .tropy-muted   { color: var(--upwr-ink-subtle); font-style: italic; }
 
-    /* Etapy projektu (Ryc. 1.1 i paski na początku rozdziałów) */
+    /* Etapy projektu (i paski na początku rozdziałów) */
     .proj-map { margin: 8px 0 16px; }
     .pm-phases { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 6px; }
     .pm-phase {
@@ -132,7 +132,7 @@ header_extras <- tagList(
       .proj-map.is-mini .pm-name { display: none; }
     }
 
-    /* Schemat zmiennej zakłócającej (Ryc. 6.2) */
+    /* Schemat zmiennej zakłócającej („Płeć jako kandydat na zmienną zakłócającą”) */
     .case-confounder { display: block; width: 100%; max-width: 600px; height: auto; margin: 4px auto; }
     .cf-node rect { fill: color-mix(in srgb, var(--cf-c) 16%, var(--upwr-surface));
       stroke: var(--cf-c); stroke-width: 2; }

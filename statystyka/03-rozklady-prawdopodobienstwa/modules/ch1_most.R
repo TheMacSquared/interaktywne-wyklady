@@ -98,7 +98,7 @@ ch1_ui <- list(
       na dane."),
 
     figure_panel(
-      label = "Ryc. 1.3",
+      label = "Piaskownica",
       title = "Histogram (dane) vs krzywa gęstości (model)",
       full_width = TRUE,
       lc_sf_figure("d03-emp", max_height = "380px",
@@ -152,7 +152,7 @@ ch1_ui <- list(
       podaje największą różnicę między nimi."),
 
     figure_panel(
-      label = "Ryc. 1.4",
+      label = "Piaskownica",
       title = "Porównanie: teoria vs obserwacja",
       full_width = TRUE,
       lc_sf_figure("d03-freq", max_height = "350px", legend = TRUE,

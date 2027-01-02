@@ -2,12 +2,11 @@
 #
 # Trzy panele w miejscach, gdzie wykład miał długi ciąg tekstu albo pojęcie bez obrazu.
 # Bez liczenia i bez własnego JS: kadry prowadzi lc_step_widget(), rysunki SVG składa R.
-# Style: panels.css. Jak sceny tego wykładu (plakietka „Scena”), nie mają numerów rycin:
-# plakietki „Schemat” i „Zestawienie”. Wymaga: lecture_layout.R.
+# Style: panels.css. Wymaga: lecture_layout.R.
 #
-#   ch1_panel_dict    Schemat      Słownik estymacji na jednym obrazie    rozdz. 01
-#   ch2_panel_random  Zestawienie  Co jest losowe: przed próbą i po niej  rozdz. 02
-#   ch5_panel_levels  Zestawienie  Trzy poziomy ufności, trzy ceny        rozdz. 05
+#   ch1_panel_dict    Słownik estymacji na jednym obrazie    rozdz. 01
+#   ch2_panel_random  Co jest losowe: przed próbą i po niej  rozdz. 02
+#   ch5_panel_levels  Trzy poziomy ufności, trzy ceny        rozdz. 05
 # Odrzucony 2026-11-20: trójkąt błędów standardowych (SE różnicy jako przeciwprostokątna).
 
 # --- Schemat: słownik estymacji --------------------------------------------------------
@@ -21,7 +20,7 @@
     paste(sprintf('<circle class="%s" cx="%.1f" cy="%.1f" r="%.1f"/>', cls, x, y, r), collapse = ""), "</svg>"))
 }
 
-ch1_panel_dict <- figure_panel(label = "Schemat", width_mode = "text", title = "Słownik estymacji na jednym obrazie",
+ch1_panel_dict <- figure_panel(label = "Rycina", width_mode = "text", title = "Słownik estymacji na jednym obrazie",
   lc_step_widget("pp_dict",
     steps = c("Populacja", "Próba", "Estymator", "Estymacja"),
     body = tags$div(class = "pp-flow",
@@ -60,7 +59,7 @@ ch1_panel_dict <- figure_panel(label = "Schemat", width_mode = "text", title = "
     tags$div(class = "pp-cell is-before", before), tags$div(class = "pp-cell is-after", after))
 }
 
-ch2_panel_random <- figure_panel(label = "Zestawienie", width_mode = "text", title = "Co jest losowe: przed próbą i po niej",
+ch2_panel_random <- figure_panel(label = "Rycina", width_mode = "text", title = "Co jest losowe: przed próbą i po niej",
   lc_step_widget("pp_random",
     steps = c("Średnia", "Przedział", "Parametr", "Co znaczy 95%"),
     body = tags$div(class = "pp-tbl",
@@ -101,7 +100,7 @@ ch2_panel_random <- figure_panel(label = "Zestawienie", width_mode = "text", tit
     tags$span(class = "pp-level-when", when))
 }
 
-ch5_panel_levels <- figure_panel(label = "Zestawienie", width_mode = "text", title = "Trzy poziomy ufności, trzy ceny",
+ch5_panel_levels <- figure_panel(label = "Rycina", width_mode = "text", title = "Trzy poziomy ufności, trzy ceny",
   tags$div(class = "pp-levels",
     .pp_level(90, 1.645, "chybia 1 przedział na 10", "wstępna eksploracja, gdy pomyłka niewiele kosztuje"),
     .pp_level(95, 1.960, "chybia 1 przedział na 20", "zwyczajowy wybór w raportach i publikacjach", class = "is-default"),

@@ -18,7 +18,7 @@
 # P10 — SUMA LICZY NAROŻNIK DWA RAZY
 # ============================================================================
 
-f9p_10_ui <- f9p_panel("P10", "przypadek brzegowy", "Błąd przybliżenia sumą",
+f9p_10_ui <- f9p_panel("P10", "Piaskownica", "Błąd przybliżenia sumą",
   lc_sf_figure("f9_suma",
     control = list(
       lc_sf_slider("f9p10_d", "P(D | I)", 0.01, 0.5, 0.05, 0.01),
@@ -33,7 +33,7 @@ f9p_10_ui <- f9p_panel("P10", "przypadek brzegowy", "Błąd przybliżenia sumą"
 # P12 — DWA WYSTĄPIENIA, JEDNO ŹRÓDŁO
 # ============================================================================
 
-f9p_12_ui <- f9p_panel("P12", "przypadek brzegowy", "Powtórzone zdarzenie pod OR i pod AND",
+f9p_12_ui <- f9p_panel("P12", "Piaskownica", "Powtórzone zdarzenie pod OR i pod AND",
   lc_sf_figure("f9_powtorzenie",
     control = lc_sf_slider("f9p12_q", "q", 0.01, 0.2, 0.05, 0.01),
     toolbar = lc_readouts(f9p_read("q1", "Jedno zdarzenie"),
@@ -108,7 +108,7 @@ f9p24_frames <- list(
     text = "Przy r = 0.5 wszystkie spadki rosną w tej samej proporcji, a kolejność się nie zmienia. Spadek procentowy podzielony przez r jest stały dla każdego liścia: to istotność krytyczna.",
     read = "50% / 0.5 = 1; 30% / 0.5 ≈ 0.60; 18% / 0.5 ≈ 0.37"))
 
-f9p_24_ui <- tagList(f9p24_css, f9p_frames_ui("P24", "przykłady", "Redukcja bezwzględna i względna parametru",
+f9p_24_ui <- tagList(f9p24_css, f9p_frames_ui("P24", "Ćwiczenie", "Redukcja bezwzględna i względna parametru",
   lapply(f9p24_frames, function(f) list(name = f$name, text = f$text, read = f$read)),
   svg = function(i) { f <- f9p24_frames[[i]]; f9p24_svg(f$mode, r = if (is.null(f$r)) 0.2 else f$r) }))
 
@@ -116,7 +116,7 @@ f9p_24_ui <- tagList(f9p24_css, f9p_frames_ui("P24", "przykłady", "Redukcja bez
 # P16A — TA SAMA REDUKCJA KAŻDEGO LIŚCIA (piaskownica, słupki)
 # ============================================================================
 
-f9p_16a_ui <- f9p_panel("P16A", "piaskownica", "Ranking liści przy tej samej redukcji P",
+f9p_16a_ui <- f9p_panel("P16A", "Piaskownica", "Ranking liści przy tej samej redukcji P",
   lc_sf_figure("f9_ranking",
     control = lc_sf_slider("f9p16_r", "Redukcja względna r", 0, 0.9, 0.5, 0.05),
     toolbar = lc_readouts(f9p_read("ri", "Zapłon"), f9p_read("rs", "Tłumienie"),
@@ -130,7 +130,7 @@ f9p_16a_ui <- f9p_panel("P16A", "piaskownica", "Ranking liści przy tej samej re
 # P18 — PRZEDZIAŁ ZAMIAST PUNKTU (pojęcie, bez kontrolek)
 # ============================================================================
 
-f9p_18_ui <- f9p_panel("P18", "pojęcie", "Niepewność parametrów: przedział P(TOP)",
+f9p_18_ui <- f9p_panel("P18", "Rycina", "Niepewność parametrów: przedział P(TOP)",
   lc_sf_figure("f9_przedzial",
     ratio = "2.2/1", max_height = "360px",
     after = tagList(

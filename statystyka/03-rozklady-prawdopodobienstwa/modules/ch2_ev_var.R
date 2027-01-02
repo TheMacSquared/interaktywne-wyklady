@@ -56,7 +56,7 @@ ch2_ev_var_ui <- list(
 
     # SCENA: Zdrap los (E(X) na dłuższą metę, ryzyko jako rozrzut)
     figure_panel(
-      label = "Ryc. 2.1",
+      label = "Scena",
       width_mode = "text",
       scene_widget("ch2_zdrapka", "Zdrap los: od jednego losu do wartości oczekiwanej",
         steps = c("Bilans X", "Powtarzamy", "E(X) i rozrzut"),
@@ -86,7 +86,7 @@ ch2_ev_var_ui <- list(
       i linię E na wykresie. Gry mają różne stawki, więc wykres pokazuje, ile
       średnio wraca z każdej postawionej złotówki."),
 
-    # Ryc. 2.2: „Ile wraca z 1 zł” (stops_ch2.R)
+    # „Ile wraca z 1 zł” (stops_ch2.R)
     s3p_2a_ui,
 
     lc_p("Po kilku grach średnia skacze. W zdrapce pierwsza gra daje 0, 4, 10
@@ -109,7 +109,7 @@ ch2_ev_var_ui <- list(
       ujemną wartość oczekiwaną. Panel pokazuje rok z telefonem za 3000 zł bez
       polisy i z polisą, a suwak zmienia wysokość składki."),
 
-    # Ryc. 2.3: „Ubezpieczenie telefonu”, przypadek brzegowy E(X) (stops_ch2.R)
+    # „Ubezpieczenie telefonu”, przypadek brzegowy E(X) (stops_ch2.R)
     s3p_2c_ui,
 
     # ========================================================================
@@ -122,7 +122,7 @@ ch2_ev_var_ui <- list(
       na zieloną falę, a innym razem stoisz w korku. Ustaw suwakiem,
       ile czasu zostało do egzaminu."),
 
-    # Ryc. 2.4: „Dwie trasy na egzamin”, wprowadzenie wariancji (stops_ch2.R)
+    # „Dwie trasy na egzamin”, wprowadzenie wariancji (stops_ch2.R)
     s3p_2b_ui,
 
     lc_p("Ruletka, zdrapka i Lotto różnią się nie tylko wartością oczekiwaną.
@@ -146,7 +146,7 @@ ch2_ev_var_ui <- list(
       + 0.25 · (4 − 3.8)² + 0.08 · (10 − 3.8)² + 0.02 · (100 − 3.8)² ≈ 197.6 zł²,
       więc SD(X) ≈ 14 zł, prawie cztery razy więcej niż E(X). Lotto ma SD około
       1340 zł przy stawce 3 zł i prawie cały ten rozrzut pochodzi z jackpotu.
-      Dlatego średnia z Lotto w Ryc. 2.2 stabilizowała się tak wolno: im większa
+      Dlatego średnia z Lotto w piaskownicy {@ile-wraca} stabilizowała się tak wolno: im większa
       wariancja, tym więcej gier potrzeba, żeby średnia zbliżyła się do E(X)."),
 
     lc_p("Żeby oddzielić rozrzut od położenia, panel porównuje trzy loterie
@@ -156,7 +156,7 @@ ch2_ev_var_ui <- list(
       60, 80 albo 100 zł, każdą kwotę z prawdopodobieństwem 1/6. Każde kliknięcie
       to jedna gra w każdą z loterii, a kropka to jedna wypłata."),
 
-    # Ryc. 2.5: „Pasy wypłat” (stops_ch2_var.R)
+    # „Pasy wypłat” (stops_ch2_var.R)
     s3p_24b_ui,
 
     lc_p("Trzy chmury mają ten sam środek, a zupełnie różną szerokość. W loterii A

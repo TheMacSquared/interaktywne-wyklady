@@ -80,7 +80,7 @@ pg_prompt <- function(text, label = "Polecenie") {
 }
 
 pg_styles <- tags$style(HTML("
-  /* Etapy projektu grupowego (Ryc. 1.1 i paski na początku rozdziałów) */
+  /* Etapy projektu grupowego (scena „Pytanie z obrony” i paski na początku rozdziałów) */
   .pg-map { margin: 8px 0 16px; }
   .pg-phases { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 6px; }
   .pg-phase {

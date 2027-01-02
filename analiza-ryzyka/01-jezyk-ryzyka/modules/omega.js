@@ -1,4 +1,4 @@
-// Ćwiczenie 3: losowanie jednej palety z dostawy. Plac to przestrzeń Ω (24 palety),
+// Losowanie jednej palety z dostawy. Plac to przestrzeń Ω (24 palety),
 // zdarzenie A to palety z uszkodzonym zabezpieczeniem (ich liczbę zmieniają − i +),
 // reszta to dopełnienie Aᶜ. Przycisk losuje ω i mówi, czy A zaszło; powtórzenia
 // pokazują częstość obok |A|/|Ω|. Tryb „na oko” wybiera częściej palety przy bramie,

@@ -1,8 +1,8 @@
-# PUNKTY STOP — rozdział 4 (i Ryc. 5.13) ---------------------------------------
-#   s3p_4a_pop — populacja dla Ryc. 4.2 „Ile osób ma dokładnie 170 cm?” (s3p_4aa_ui w stops_ec.R)
-#   s3p_4b_ui  — Ryc. 4.5 „Kwantyl: odwrotne pytanie” (ECharts, quantile_chart.js)
-#   s3p_4c_ui  — Ryc. 4.10 „Paradoks autobusu” (w przeglądarce, stops34_charts.js)
-#   s3p_4f_ui  — Ryc. 5.13 „Losowe podwyżki” (w rozdziale 5; stops34_charts.js)
+# PUNKTY STOP — rozdział 4 (i „Losowe podwyżki”) ---------------------------------------
+#   s3p_4a_pop — populacja dla „Ile osób ma dokładnie 170 cm?” (s3p_4aa_ui w stops_ec.R)
+#   s3p_4b_ui  — „Kwantyl: odwrotne pytanie” (ECharts, quantile_chart.js)
+#   s3p_4c_ui  — „Paradoks autobusu” (w przeglądarce, stops34_charts.js)
+#   s3p_4f_ui  — „Losowe podwyżki” (w rozdziale 5; stops34_charts.js)
 # Serwer: s3p_ch4_server(input, output, session).
 
 # ============================================================================
@@ -25,7 +25,7 @@ s3p_4b_seg <- function(attr, choices, selected) {
     }))
 }
 
-s3p_4b_ui <- s3p_panel("Ryc. 4.5", "Kwantyl: odwrotne pytanie",
+s3p_4b_ui <- s3p_panel("Piaskownica", "Kwantyl: odwrotne pytanie",
   tags$div(class = "lc-quant", `data-mu` = "170", `data-sd` = "8", `data-x` = "178",
     `data-lo` = "140", `data-hi` = "200",
     lc_toolbar(
@@ -46,7 +46,7 @@ s3p_4b_ui <- s3p_panel("Ryc. 4.5", "Kwantyl: odwrotne pytanie",
 # ============================================================================
 
 # Rycina w przeglądarce (stops34_charts.js, "s3p-bus"): tryb, pasażerowie i odczyty w JS.
-s3p_4c_ui <- s3p_panel("Ryc. 4.10", "Paradoks autobusu",
+s3p_4c_ui <- s3p_panel("Piaskownica", art = "bus-stop", "Paradoks autobusu",
   lc_sf_figure("s3p-bus", legend = TRUE, selected = "regular",
     control = lc_segmented("s3p_4c_mode", "Autobusy", choices = c("Co 10 min, punktualnie" = "regular",
       "Średnio co 10 min, losowo" = "random")),
@@ -70,7 +70,7 @@ s3p_4c_ui <- s3p_panel("Ryc. 4.10", "Paradoks autobusu",
 # ============================================================================
 
 # Rycina w przeglądarce (stops34_charts.js, "s3p-raises"): lata, pensje i odczyty w JS.
-s3p_4f_ui <- s3p_panel("Ryc. 5.13", "Losowe podwyżki",
+s3p_4f_ui <- s3p_panel("Piaskownica", "Losowe podwyżki",
   lc_sf_figure("s3p-raises", legend = TRUE, selected = "start",
     control = lc_segmented("s3p_4f_scale", "Oś", choices = c("Pensja (zł)" = "raw", "ln(pensji)" = "log")),
     toolbar = tagList(

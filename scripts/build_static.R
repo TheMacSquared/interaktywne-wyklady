@@ -89,6 +89,10 @@ build_one <- function(app_dir) {
   on.exit(setwd(owd), add = TRUE)
   suppressWarnings(suppressMessages(source("app.R", local = env)))
   rendered <- htmltools::renderTags(env$ui)
+  # Numery paneli i odsyłacze do nich. Kursy matematyczne mają własne plakietki.
+  rendered$html <- htmltools::HTML(env$lc_number_panels(
+    rendered$html, app_field("app.R", "lecture_num"),
+    strict = course %in% c("statystyka", "analiza-ryzyka")))
 
   # ---- Zależności HTML (Bootstrap, jQuery, suwak, zasoby kursu) wbudowane w plik
   skip_js <- c("shiny-javascript", "shiny-autoreload", "busy-indicators")

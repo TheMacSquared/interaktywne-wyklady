@@ -21,7 +21,7 @@ d5p_plan_css <- tags$style(HTML("
   }
 "))
 
-d5p_plan_ui <- d5p_panel("Pojęcie", "Limit, średnia i rezerwa",
+d5p_plan_ui <- d5p_panel("Rycina", "Limit, średnia i rezerwa",
   d5p_css, d5p_plan_css,
   tags$div(class = "lc-plan", `data-r` = "3", `data-p` = "0.10", `data-n` = "30",
     lc_toolbar(

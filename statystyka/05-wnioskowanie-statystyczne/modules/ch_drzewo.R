@@ -43,7 +43,7 @@ ch_drzewo_ui <- list(
     ),
 
     figure_panel(
-      label = "Ryc. 10.1",
+      label = "Narzędzie",
       title = "Drzewo decyzyjne — wariant interaktywny",
       full_width = TRUE,
       div(id = "drzewo-fullscreen-wrap", class = "drzewo-wrap",

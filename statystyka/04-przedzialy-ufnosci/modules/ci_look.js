@@ -1,5 +1,5 @@
 // Wspólny wygląd przedziałów ufności w rycinach lcSF wykładu 04 (2026-11-20), wzorowany
-// na Ryc. 3.2–4.3 (fig_32.js, fig_41.js): pomiary jako stos kropek, estymata jako gruba
+// na „Konstruowanie przedziału”–„Konstruowanie CI dla różnicy” (fig_32.js, fig_41.js): pomiary jako stos kropek, estymata jako gruba
 // czarna kreska, ± SE jako czarna klamra (tylko w swoim kroku), przedział jako burgundowa
 // klamra z granicami po bokach. Funkcje zwracają warstwy silnika lcSF (bracket, tick,
 // dotstack, text — shared/lc_stat_figures.js). Ładowany przed sf_*.js.

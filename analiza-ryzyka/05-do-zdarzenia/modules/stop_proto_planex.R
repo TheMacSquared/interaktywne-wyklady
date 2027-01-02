@@ -48,7 +48,7 @@ d5p_planex_rows <- list(
     "decyzja, nie rachunek")
 )
 
-d5p_planex_ui <- d5p_panel("Przykład 5.7", "Plan kontroli dostawy bananów jako dokument",
+d5p_planex_ui <- d5p_panel("Ćwiczenie", "Plan kontroli dostawy bananów jako dokument",
   d5p_css, d5p_planex_css,
   tags$p("Tak wygląda plan kontroli dostawy bananów położony na biurku kierownika do podpisu. Po prawej przy każdej rubryce stoi, skąd pochodzi jej treść."),
   tags$div(class = "d5x-form",

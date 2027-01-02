@@ -1,4 +1,4 @@
-// Ryc. 2.3: wykres kołowy i słupkowy (ECharts) w trzech scenariuszach, bez serwera.
+// wykres kołowy i słupkowy (ECharts) w trzech scenariuszach, bez serwera.
 // Kontener .lc-scenario z data-config = { input, scenarios: [{ labels, data, colors,
 // order }] } oraz <div class="lc-ec" id="ch2_pie_canvas"> i id="ch2_bar_canvas">.
 // Scenariusz wybiera segment (radio o nazwie `input`); treści scenariuszy przełącza

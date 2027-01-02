@@ -1,10 +1,10 @@
 // Wykład 01 „Język ryzyka” w przeglądarce, bez serwera R (dawniej jezyk_*_server):
 //   łańcuch ryzyka     — klik w węzeł pokazuje definicję (gotowe opisy z R w data-config)
-//   ćwiczenia 1.1, 1.2 — ocena przypisania kart lc_drop_match po „Sprawdź klasyfikację”
-//   Demonstracja 1.1   — przełącza kadry SVG diagramu Venna za krokiem lc_step_widget
+//   przypisanie ról — ocena przypisania kart lc_drop_match po „Sprawdź klasyfikację”
+//   diagram Venna     — przełącza kadry SVG diagramu Venna za krokiem lc_step_widget
 //   rycina j1_freq     — „Teoria kontra kolejne zmiany”: ukryte P, siatka i częstość
 //   rycina j1_events   — „Suma, iloczyn i dopełnienie”: siatka 100 kontroli z suwakami
-//   ćwiczenia 1 i 3    — ocena notatki dla dyrektora i doboru punktu startu
+//   notatka i start   — ocena notatki dla dyrektora i doboru punktu startu
 // Ryciny rysuje lcSF (R/lc_stat_figures.js, ECharts). Funkcje liczące są
 // w window.lcJ1 (testy: tests/js/j1_jezyk.test.js).
 (function () {
@@ -74,7 +74,7 @@
 
   root.lcJ1 = { big: big, fmtP: fmtP, classify: classify, classificationHtml: classificationHtml,
                 eventCounts: eventCounts, gridLayers: gridLayers, cumulative: cumulative };
-  // --- Ćwiczenie 1 (notatka dla dyrektora) i 3 (punkt startu) --------------------------
+  // --- Notatka dla dyrektora i punkt startu --------------------------
 
   // fields: zaznaczone pola, conclusion: wybrany wniosek; cfg: required, correct, labels.
   function reportFeedback(fields, conclusion, cfg) {
@@ -157,7 +157,7 @@
     box.innerHTML = cfg[el.dataset.key] || "";
   };
 
-  // --- Ćwiczenia 1.1 i 1.2: przyciski „Sprawdź klasyfikację” -------------------------
+  // --- Przypisanie ról w łańcuchu: przyciski „Sprawdź klasyfikację” -------------------------
 
   document.addEventListener("click", function (e) {
     var btn = e.target.closest && e.target.closest("[data-ch1-check]");
@@ -175,7 +175,7 @@
     out.innerHTML = classificationHtml(classify(assignment, cfg.items, cfg.labels, cfg.rows), cfg);
   });
 
-  // --- Demonstracja 1.1: kadr za krokiem lc_step_widget --------------------------------
+  // --- Diagram Venna: kadr za krokiem lc_step_widget --------------------------------
 
   function syncVenn() {
     document.querySelectorAll(".j1-venn").forEach(function (box) {
@@ -213,7 +213,7 @@
   }
 
   S.register({
-    // Ćwiczenie 2: ukryte modelowe P, dodawanie zmian, odsłonięcie i nowa seria.
+    // Częstość empiryczna: ukryte modelowe P, dodawanie zmian, odsłonięcie i nowa seria.
     j1_freq: {
       init: function (state) { state.h = []; state.p = pick(); state.shown = false; },
       act: function (state, a) {
@@ -264,7 +264,7 @@
       }
     },
 
-    // Ćwiczenie 4: część wspólna nie może wyjść poza [max(0, Me + Be − 100), min(Me, Be)].
+    // Suma i iloczyn zdarzeń: część wspólna nie może wyjść poza [max(0, Me + Be − 100), min(Me, Be)].
     j1_events: {
       prepare: function (state, v, vals, rootEl) {
         var nA = Number(vals.ch4_n_a), nB = Number(vals.ch4_n_b), o = rootEl.querySelector("#ch4_overlap");

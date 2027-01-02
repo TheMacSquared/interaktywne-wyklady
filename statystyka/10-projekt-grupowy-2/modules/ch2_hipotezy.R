@@ -75,7 +75,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "Hipoteza badawcza i al
     Pytania i hipotezy trafią do karty projektu w rozdziale 4."),
 
   figure_panel(
-    label = "Ryc. 2.1",
+    label = "Rycina",
     title = "Pytania badawcze z hipotezami i alternatywnymi wyjaśnieniami",
     ch2_bundle_ui()
   ),

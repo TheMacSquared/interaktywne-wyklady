@@ -2,7 +2,7 @@
 # CHAPTER 2: Idea przedziałów ufności
 # ============================================================================
 
-# Ryc. 2.3: quiz z kafelkami. Jedna odpowiedź: po wyborze kafelki znikają, a pojawia
+# „Interpretacja CI”: quiz z kafelkami. Jedna odpowiedź: po wyborze kafelki znikają, a pojawia
 # się komentarz do wybranej litery. Obsługa w przeglądarce (sf_ch12.js, .c04-quiz),
 # więc quiz działa także bez serwera.
 ch2_quiz_choices <- list(
@@ -144,7 +144,7 @@ ch2_ui <- list(
         korzystają scena z siatkami w następnej sekcji i rozdział 3.")
     ),
 
-    # Ta sama odległość czytana od μ i od x̄ (Ryc. 2.1, fig_2a_ui w figures_ch2.R)
+    # Ta sama odległość czytana od μ i od x̄ („Odwrócenie: od μ do x̄ i z powrotem”, fig_2a_ui w figures_ch2.R)
     fig("2a"),
 
     lc_p("Przedział od x̄ - 1.96·SE do x̄ + 1.96·SE to 95% ",
@@ -215,7 +215,7 @@ ch2_ui <- list(
 
     lc_p("Pewność ma swoją cenę. Przy 99% kwantyl t rośnie do 2.80, przedziały
       są wyraźnie szersze i chybia średnio jeden na sto. Przy 80% kwantyl spada
-      do 1.32, przedziały się zwężają, a chybia średnio co piąty. Na Ryc. 2.2
+      do 1.32, przedziały się zwężają, a chybia średnio co piąty. W piaskownicy {@sto-badan}
       zmiana poziomu ufności przelicza te same sto badań, więc widać, ile
       trafień kosztuje węższy przedział."),
 
@@ -230,7 +230,7 @@ ch2_ui <- list(
       jedno poprawnie opisuje ten wynik."),
 
     figure_panel(
-      label = "Ryc. 2.3", title = "Quiz: interpretacja CI",
+      label = "Ćwiczenie", art = "survey", title = "Interpretacja CI",
       full_width = TRUE,
       p("Wybierz poprawną interpretację:"),
       ch2_quiz_ui()
@@ -256,7 +256,7 @@ ch2_ui <- list(
       ilu ludzi zmierzyliśmy. Zdanie D nie mówi nic: średnia z próby, 170 cm,
       jest środkiem przedziału, więc leży w nim zawsze."),
 
-    lc_p("Ryc. 2.4 zestawia oba pasy na jednej osi. Gdy zwiększamy liczbę osób,
+    lc_p("Piaskownica {@dwa-znaczenia} zestawia oba pasy na jednej osi. Gdy zwiększamy liczbę osób,
       zwęża się tylko przedział ufności średniej, a pas, w którym mieści się
       95% wzrostów, zostaje taki sam."),
 

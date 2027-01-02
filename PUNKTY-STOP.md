@@ -13,6 +13,26 @@ ta sama historia może być sceną na otwarcie i przypadkiem na końcu.
 Słownik służy do planowania („tu potrzebuję piaskownicy, tam galerii”), a nie
 do narzucania stałej struktury. Kolejność i proporcje zależą od tematu.
 
+Rodzaje i momenty są tylko do planowania. Na plakietce panelu stoi jedna z pięciu
+nazw z numerem, według tabeli:
+
+| Rodzaj przy planowaniu | Plakietka w wykładzie |
+|---|---|
+| Scena | Scena |
+| Przypadek | Scena |
+| Symulacja | Piaskownica |
+| Piaskownica | Piaskownica |
+| Pojęcie | Rycina |
+| Galeria | Rycina |
+| Przykłady | Ćwiczenie |
+
+Moment (wprowadzenie, przypadek brzegowy, domknięcie) nie zmienia plakietki.
+Ćwiczeniem są też głosowania, pytania i zadania. Gdy w obrazie z rodzaju
+„pojęcie” albo „galeria” student zmienia warunek lub losuje dane, plakietka brzmi
+„Piaskownica”. Poradniki programu mają plakietkę „LOS-stat”, a materiały szarą
+plakietkę z nazwą, bez numeru. Zasady, kolory i odsyłacze:
+[kontrakt designu](shared/DESIGN_CONTRACT.md#plakietki-i-numeracja-paneli).
+
 Dobór ilustracji, zwijanie list i prezentację wariantów opisuje
 [wspólny kontrakt designu](shared/DESIGN_CONTRACT.md#ilustracje-i-prototypy-punktów-stop).
 
@@ -124,8 +144,8 @@ z 19.11.2026: powtórzenie panelu znika, rozwinięcie zostaje).
 na rzutniku to, o czym prowadzący właśnie opowiada. Jest punktem stop: ma
 jedną puentę wypowiadaną jednym zdaniem. Rodzaj wynika z puenty jak zawsze:
 karty i przepisy to zwykle pojęcie, kadr otwierający to fragment sceny,
-mapa wyników to domknięcie. Na plakietce może stać nazwa treści zamiast
-rodzaju („Sytuacja”, „Schemat”, „Zestawienie”, „Kontrakt modelu”).
+mapa wyników to domknięcie. Na plakietce stoi zwykła nazwa z tabeli powyżej,
+najczęściej „Rycina” albo „Scena”.
 
 Formy, które się sprawdziły:
 
@@ -133,8 +153,8 @@ Formy, które się sprawdziły:
 |---|---|---|
 | Kadr otwierający | otwarcie rozdziału, wprowadzenie w problem | „Dojrzewalnia, 02:40” (analiza ryzyka 08, rozdz. 1): pierwszy kadr sceny P1 jako statyczny obraz z pytaniem w podpisie, scena wraca później; „Osiem stanów układu mieszanego” (rozdz. 5): kafle P12 bez prawdopodobieństw |
 | Karty zamiast listy | lista warunków, źródeł, sposobów | „Cztery pytania przed pierwszym mnożeniem”, „Dwa warunki koherentności”, „Trzy źródła wspólnej przyczyny” i „Trzy sposoby obrony” (karta k odpowiada karcie k) w analizie ryzyka 08; pomocnik `s8p_cards_svg()` |
-| Kadry z odsłanianiem | analogia, procedura, droga od wyniku do wniosku | statystyka 05: eksperyment z telefonem (Ryc. 1.1), sąd i test zamiast tabeli analogii (Ryc. 1.3), rozbiór pytania (Ryc. 2.2), od p-wartości do zdania w raporcie (Ryc. 3.8) |
-| Zestawienie albo schemat | porównanie dwóch–trzech rzeczy, słownik na jednym obrazie | przepis na parę hipotez (statystyka 05, Ryc. 2.3); „Słownik estymacji na jednym obrazie”, „Trzy poziomy ufności, trzy ceny” (statystyka 04); „Pięć kroków i ich wyniki” jako domknięcie (analiza ryzyka 08) |
+| Kadry z odsłanianiem | analogia, procedura, droga od wyniku do wniosku | statystyka 05: eksperyment z telefonem, sąd i test zamiast tabeli analogii, rozbiór pytania, od p-wartości do zdania w raporcie |
+| Zestawienie albo schemat | porównanie dwóch–trzech rzeczy, słownik na jednym obrazie | przepis na parę hipotez (statystyka 05); „Słownik estymacji na jednym obrazie”, „Trzy poziomy ufności, trzy ceny” (statystyka 04); „Pięć kroków i ich wyniki” jako domknięcie (analiza ryzyka 08) |
 
 Zasady wykonania:
 
@@ -174,7 +194,8 @@ widać, że wiersz to wizyta, a nie pacjent).
 
 ## Przykład: statystyka 03 (2026-10-21)
 
-Pierwsza klasyfikacja, na której powstał ten słownik.
+Pierwsza klasyfikacja, na której powstał ten słownik. Numery rycin są dawne,
+sprzed numeracji według rodzaju.
 
 | Rodzaj | Ryciny |
 |---|---|

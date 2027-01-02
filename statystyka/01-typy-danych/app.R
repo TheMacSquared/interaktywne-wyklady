@@ -89,15 +89,15 @@ source(file.path(app_dir, "modules", "pojecia.R"), local = TRUE)
 # App-specyficzne extras — przekazywane do lecture_page() jako header_extras
 # (CSS i JS layoutu są już inkludowane przez lecture_page)
 app_extras <- tagList(
-  # Sceny SVG (autobusy w rozdz. 4, Ryc. 4.1)
+  # Sceny SVG (autobusy w rozdz. 4, „Czekanie na autobus — ta sama średnia, inne ryzyko”)
   tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
   includeScript(file.path(project_root, "R", "story_art.js")),
   includeScript(file.path(app_dir, "modules", "scenes.js")),
   tags$style(HTML("
   ")),
-  # Szósta obserwacja we wzorach (rozdz. 3, Ryc. 3.5)
+  # Szósta obserwacja we wzorach (rozdz. 3)
   tags$style(HTML("
-    /* Ryc. 2.3: elementy ukryte przed odsłonięciem albo po nim (także te ze stylem display). */
+    /* „Wykres kołowy a słupkowy — trzy scenariusze”: elementy ukryte przed odsłonięciem albo po nim (także te ze stylem display). */
     .lc-scenario [hidden] { display: none !important; }
     .ch3-six-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
     .ch3-six-cell { display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -117,7 +117,7 @@ app_extras <- tagList(
   ")),
   tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
   includeScript(file.path(shared_root, "lc_charts.js")),
-  # Ryciny liczone w przeglądarce (ECharts): Ryc. 2.3, 3.4, 3.6, 3.9, 3.10, 5.5
+  # Ryciny liczone w przeglądarce (ECharts): „Wykres kołowy a słupkowy — trzy scenariusze”, „Zarobki w firmie: średnia vs mediana”, „Odporność: średnia vs mediana vs średnia ucięta”, „Percentyle wzrostu studentów”, „Wskaż średnią i medianę”, „Porównaj rozkłady o różnej kurtozie”
   includeScript(file.path(app_dir, "modules", "chart_utils.js")),
   includeScript(file.path(app_dir, "modules", "salary_chart.js")),
   includeScript(file.path(app_dir, "modules", "percentile_chart.js")),
@@ -209,7 +209,7 @@ app_extras <- tagList(
 
   }
 
-  /* Drabina operacji (Ryc. 3.10) */
+  /* Drabina operacji */
   .ops-ladder {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px; align-items: end; max-width: 640px; margin: 8px auto 4px;
@@ -239,8 +239,8 @@ app_extras <- tagList(
     .ops-label { font-size: 12px; }
   }
 
-  /* Siatka statystyk (Ryc. 5.6) */
-  /* Dwie tabele obok siebie w Ryc. 5.7 */
+  /* Siatka statystyk („Mapa narzędzi”) */
+  /* Dwie tabele obok siebie w „Pełna charakterystyka rozkładu” */
   .ch5-full-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
   .ch5-full-pair h4 { margin: 0 0 6px; }
   @media (max-width: 640px) { .ch5-full-pair { grid-template-columns: 1fr; gap: 14px; } }

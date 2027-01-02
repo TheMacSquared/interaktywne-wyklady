@@ -124,7 +124,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Istotność statystycz
     zostawiliśmy puste. Każdy wiersz to jedno pytanie: narzędzie, miara
     efektu z p-wartością i wstępny werdykt."),
 
-  figure_panel(label = "Ryc. 5.1", title = "Zestawienie wyników (po pierwszych testach)",
+  figure_panel(label = "Rycina", title = "Zestawienie wyników (po pierwszych testach)",
     tr_board_ui(reveal = tr_trop_order, show_verdict = TRUE)
   ),
 

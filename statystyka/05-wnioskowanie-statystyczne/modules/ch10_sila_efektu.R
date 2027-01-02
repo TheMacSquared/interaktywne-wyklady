@@ -201,7 +201,7 @@ ch10_ui <- list(
     # ========================================================================
     lc_h2("ch10-motywacja", "p-wartość nie mierzy ważności"),
 
-    lc_p("Wróćmy do przykładu B4 z wykładu 04. Badanie porównywało IQ w dwóch
+    lc_p("Wróćmy do badania IQ z wykładu 04. Porównywało ono wyniki w dwóch
       województwach, po 20 000 osób w każdym. Średnie wyniosły 100.4 i 100.0
       punktu przy odchyleniu standardowym 15. ", gloss("przedział ufności", "Przedział ufności"), " dla różnicy,
       [0.11, 0.69] pkt, nie obejmował zera. ", gloss("test t", "Test t"), " daje ten sam werdykt:
@@ -232,7 +232,7 @@ ch10_ui <- list(
       wynosi dokładnie d."),
 
     figure_panel(
-      label = "Ryc. 10.1",
+      label = "Piaskownica",
       title = "p kontra d: to nie to samo",
       # Wykres i statystyki liczy przeglądarka (modules/figures.js, rycina s05_dist).
       lc_sf_figure("s05_dist",
@@ -318,7 +318,7 @@ ch10_ui <- list(
 
     lc_p("Cohen zaproponował orientacyjne progi: 0.2 to efekt mały, 0.5 średni,
       a 0.8 duży. Tabela pokazuje, jak wyglądają one w przykładach z panelu
-      poniżej. Różnica IQ z przykładu B4 (d ≈ 0.03) leży daleko poniżej
+      poniżej. Różnica IQ z tamtego badania (d ≈ 0.03) leży daleko poniżej
       progu efektu małego."),
 
     lc_table(
@@ -344,7 +344,7 @@ ch10_ui <- list(
       standardowe w trzech dziedzinach."),
 
     figure_panel(
-      label = "Ryc. 10.2",
+      label = "Rycina",
       title = "Cohen's d w surowych liczbach",
       ch10_d_fig()
     ),
@@ -403,7 +403,7 @@ ch10_ui <- list(
       korelacji. Podtytuł wykresu podaje r policzone z tych punktów."),
 
     figure_panel(
-      label = "Ryc. 10.3",
+      label = "Rycina",
       title = "r w surowych liczbach",
       ch10_r_fig()
     ),
@@ -461,7 +461,7 @@ ch10_ui <- list(
       wartości V w tabeli 2×2."),
 
     figure_panel(
-      label = "Ryc. 10.4",
+      label = "Rycina",
       title = "Cramér's V w tabeli 2×2",
       ch10_v_fig()
     ),
@@ -523,7 +523,7 @@ ch10_ui <- list(
       oraz w wylosowanej próbie."),
 
     figure_panel(
-      label = "Ryc. 10.5",
+      label = "Rycina",
       title = "η² w ANOVA — trzy grupy",
       ch10_eta_fig()
     ),

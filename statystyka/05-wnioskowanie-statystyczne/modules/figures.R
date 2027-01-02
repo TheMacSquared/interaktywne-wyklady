@@ -17,7 +17,7 @@ s05_reads_figure <- function(fig, ..., config = NULL) {
 # Rozdział 1
 # ---------------------------------------------------------------------------
 
-# Ryc. 3.7: statystyka na N(0, 1) pod H₀ w trzech widokach: samo pole ogonów (p-wartość),
+# „p-wartość a α”: statystyka na N(0, 1) pod H₀ w trzech widokach: samo pole ogonów (p-wartość),
 # to samo z α i wartościami krytycznymi (środek podpisany H₀, krańce Hₐ), potem inny wynik.
 # Wersja z 2026-11-19 (dawny prototyp 5Y); wcześniej dwa wyniki od razu z α.
 ch1_palpha_fig <- function() {
@@ -62,7 +62,7 @@ ch1_palpha_fig <- function() {
     ratio = "2/1", max_height = "380px")
 }
 
-# Ryc. 3.9: scenariusze quizu „odrzucić czy nie?”.
+# scenariusze quizu „odrzucić czy nie?”.
 ch1_quiz_scenarios <- list(
   list(p = 0.003, alpha = 0.05, context = "Badanie wpływu kawy na czas reakcji: p = 0.003, α = 0.05"),
   list(p = 0.12, alpha = 0.05, context = "Czy notatki odręczne dają lepsze wyniki niż notatki na laptopie? p = 0.12, α = 0.05"),
@@ -120,7 +120,7 @@ s05_hypothesis_panel <- function(params, input_id, one_sided = FALSE, empty = NU
 # Rozdział 8: dwie grupy
 # ---------------------------------------------------------------------------
 
-# Ryc. 8.3 (lewa): analiza niesparowana tych samych danych; pięć osób bez kontroli
+# „Błąd wykruszania próby: sparowane vs. niesparowane na tych samych danych” (lewa): analiza niesparowana tych samych danych; pięć osób bez kontroli
 # zawyża średnią „przed”.
 ch6_compare_ind_fig <- function() {
   d <- .ch6_compare$ind_data
@@ -142,7 +142,7 @@ ch6_compare_ind_fig <- function() {
     ratio = "1.5/1", max_height = "260px", legend = TRUE)
 }
 
-# Ryc. 8.3 (prawa): te same pary połączone liniami.
+# „Błąd wykruszania próby: sparowane vs. niesparowane na tych samych danych” (prawa): te same pary połączone liniami.
 ch6_compare_paired_fig <- function() {
   pr <- .ch6_compare$pairs
   lc_sf_spec(sf_spec(c(0.4, 2.6), sf_range(c(pr$przed, pr$po), 0.06), list(
@@ -158,7 +158,7 @@ ch6_compare_paired_fig <- function() {
 # Rozdział 9: ANOVA
 # ---------------------------------------------------------------------------
 
-# Ryc. 9.2: k grup na okręgu i wszystkie pary połączone odcinkami; barwa odcinków
+# „Dodaj grupy i obserwuj inflację błędu I rodzaju”: k grup na okręgu i wszystkie pary połączone odcinkami; barwa odcinków
 # zależy od ryzyka co najmniej jednego błędu I rodzaju. Rysunki dla k = 2…8.
 ch7_fwer_svg <- function(k) {
   angles <- seq(0, 2 * pi, length.out = k + 1)[-(k + 1)]
@@ -189,7 +189,7 @@ ch7_fwer_fig <- function() {
   )
 }
 
-# Konfiguracja scenariuszy ANOVA (Ryc. 9.5 i 9.7): etykieta grup, zmienne zależne, podpisy osi.
+# Konfiguracja scenariuszy ANOVA („ANOVA jednoczynnikowa”, „Games-Howell”): etykieta grup, zmienne zależne, podpisy osi.
 ch7_anova_config <- list(scenarios = list(
   fermentation = list(
     group_label = "Temperatura fermentacji",
@@ -217,7 +217,7 @@ ch7_anova_config <- list(scenarios = list(
 # ---------------------------------------------------------------------------
 # Rozdział 10: siła efektu
 # ---------------------------------------------------------------------------
-# Ryc. 10.2–10.5 mają dwie kontrolki dyskretne (przykład i poziom efektu), więc R liczy
+# „Cohen's d w surowych liczbach”–„η² w ANOVA — trzy grupy” mają dwie kontrolki dyskretne (przykład i poziom efektu), więc R liczy
 # każdy wariant: opis rysunku i fragment HTML z odczytami, tabelą i komentarzem.
 # Dane przykładów (ch10_*_scenarios, ch10_*_examples) są w ch10_sila_efektu.R.
 
@@ -229,7 +229,7 @@ s05_grid <- function(scenarios, levels, fun) {
 }
 ch10_scenario_ids <- c("TZ", "ROL", "IB")
 
-# Ryc. 10.2: Cohen's d w surowych liczbach — dwa rozkłady normalne z przykładu.
+# Cohen's d w surowych liczbach — dwa rozkłady normalne z przykładu.
 ch10_d_fig <- function() {
   levels <- c("0.2", "0.5", "0.8", "1.2")
   one <- function(scenario, level) {
@@ -259,7 +259,7 @@ ch10_d_fig <- function() {
     legend = TRUE, body = tagList(lc_sf_chart(0, "3/1", "240px"), tags$div(`data-role` = "table")))
 }
 
-# Ryc. 10.3: r w surowych liczbach — 50 punktów o zadanej korelacji (stałe ziarno przykładu).
+# r w surowych liczbach — 50 punktów o zadanej korelacji (stałe ziarno przykładu).
 ch10_r_data <- function(scenario, level) {
   r_target <- as.numeric(level)
   sc <- ch10_r_scenarios[[scenario]]
@@ -304,7 +304,7 @@ ch10_r_fig <- function() {
                    lc_variants("ch10_r_scenario", lapply(ch10_r_hints, lc_caption))))
 }
 
-# Ryc. 10.4: Cramér's V w tabeli 2 × 2 — odsetki w dwóch grupach (słupki skumulowane do 100%).
+# Cramér's V w tabeli 2 × 2 — odsetki w dwóch grupach (słupki skumulowane do 100%).
 ch10_v_fig <- function() {
   levels <- c("0.10", "0.30", "0.50", "0.70")
   one <- function(scenario, level) {
@@ -338,7 +338,7 @@ ch10_v_fig <- function() {
                    lc_variants("ch10_v_scenario", lapply(ch10_v_scenarios, function(sc) lc_caption(sc$hint)))))
 }
 
-# Ryc. 10.5: η² w ANOVA — trzy grupy o średnich rozsuniętych tak, by dać zadane η² (stałe ziarno).
+# η² w ANOVA — trzy grupy o średnich rozsuniętych tak, by dać zadane η² (stałe ziarno).
 ch10_eta_means <- function(eta, mu_ctr, s) {
   delta <- sqrt(3 * eta * s^2 / (2 * (1 - eta)))
   c(mu_ctr - delta, mu_ctr, mu_ctr + delta)

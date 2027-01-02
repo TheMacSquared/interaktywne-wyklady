@@ -1,4 +1,4 @@
-// Percentyle wzrostu (Ryc. 3.9): histogram z linią percentyla przeciąganą po wykresie
+// Percentyle wzrostu: histogram z linią percentyla przeciąganą po wykresie
 // (przyciąganie do całkowitych rzędów 0–100%), część danych na lewo od linii
 // zacieniona; pod spodem wykres pudełkowy z tym samym punktem (seria custom).
 // Kwantyl jak quantile(type = 7) w R. Kontener .lc-pctl[data-config] z

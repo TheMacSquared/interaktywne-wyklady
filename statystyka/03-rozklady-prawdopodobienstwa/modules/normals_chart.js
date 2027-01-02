@@ -1,10 +1,10 @@
-// Dwie krzywe normalne (Ryc. 5.3): wzrost kobiet i mężczyzn. Każda krzywa ma
+// Dwie krzywe normalne: wzrost kobiet i mężczyzn. Każda krzywa ma
 // uchwyt na szczycie: ruch w bok zmienia μ, w górę i w dół σ (wyższy szczyt to
 // węższa krzywa, bo pole zawsze wynosi 1). Kontener:
 // .lc-normals[data-mu1][data-sd1][data-mu2][data-sd2][data-lo][data-hi]
 // z <div class="lc-ec" data-role="pdf">, przyciskiem [data-n-reset] i odczytami
 // [data-role="n1"], [data-role="n2"], [data-role="a"], [data-role="b"].
-// ECharts, wzorzec jak area_chart.js (Ryc. 4.3).
+// ECharts, wzorzec jak area_chart.js („Ile osób ma „około 170 cm”?”).
 (function () {
   var Charts = window.lcCharts;
   var alpha = Charts.alpha;

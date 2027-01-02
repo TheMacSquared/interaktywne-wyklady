@@ -33,7 +33,7 @@ d5_geom_defs <- list(
 
 dozd_sciaga_widget <- tagList(
   figure_panel(
-    label = "Ściąga 5.1",
+    label = "Ściąga",
     title = "Trzy rozkłady schematu Bernoulliego",
     full_width = TRUE,
     lc_table(
@@ -187,7 +187,7 @@ dozd_block <- list(id = "dozd", first_num = 0L, title = "Ile prób do zdarzenia"
             "Wzór od razu tłumaczy kształt histogramu z symulacji. Iloraz sąsiednich prawdopodobieństw jest stały: \\(P(X = x + 1) / P(X = x) = 1 - p\\). Każdy słupek jest więc poprzednim pomnożonym przez \\(1 - p\\). Przy \\(p = 0.10\\) słupki maleją zaledwie o 10% na krok — stąd powolne opadanie i długi ogon."
           ),
           figure_panel(
-            label = "Rozkład",
+            label = "Rycina",
             title = "Rozkład geometryczny dla trzech wartości p",
             full_width = TRUE,
             # Rycina lcSF (modules/wykresy.js): liczy i rysuje przeglądarka.

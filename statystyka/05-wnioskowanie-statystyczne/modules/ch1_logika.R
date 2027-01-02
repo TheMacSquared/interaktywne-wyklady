@@ -2,7 +2,7 @@
 # CHAPTER 1: Logika testowania hipotez
 # ============================================================================
 
-# Komentarz do błędnej interpretacji p-wartości (dwie odpowiedzi w pytaniu Ryc. 3.5).
+# Komentarz do błędnej interpretacji p-wartości (dwie odpowiedzi w pytaniu „Co naprawdę oznacza p-wartość?”).
 ch1_pvalue_wrong <- lc_status(
   lc_verdict(tags$strong("Nie."), type = "danger"),
   " p-wartość liczymy przy założeniu, że H₀ jest prawdziwa, więc nie jest
@@ -38,7 +38,7 @@ ch1_ui <- list(
 
     lc_p("Wyobraź sobie eksperyment przeprowadzony na uczelni, inspirowany
       badaniem Ward i in. (2017):"),
-    # Ryc. 1.1: przebieg eksperymentu w kadrach (modules/ch1_panels.R)
+    # „Eksperyment: telefon a koncentracja”: przebieg eksperymentu w kadrach (modules/ch1_panels.R)
     ch1_fig_case,
 
     lc_p("Nikt nie używa telefonu w trakcie testu. Grupy różnią się tylko tym,
@@ -49,7 +49,7 @@ ch1_ui <- list(
       takiego eksperymentu, a każde kliknięcie to nowa grupa 80 studentów."),
 
     figure_panel(
-      label = "Ryc. 1.2",
+      label = "Piaskownica",
       title = "Wyniki eksperymentu",
       # Losowanie, wykres i odczyty liczy przeglądarka (modules/figures.js, rycina s05_case).
       lc_sf_figure("s05_case",
@@ -91,7 +91,7 @@ ch1_ui <- list(
       zaprzeczenie, czyli twierdzenie, że efekt istnieje, to ",
       gloss("hipoteza alternatywna"), " Hₐ."),
 
-    # Ryc. 1.3: sąd i test w kadrach (modules/ch1_panels.R); zastąpiła tabelę analogii
+    # „Sąd i test statystyczny”: sąd i test w kadrach (modules/ch1_panels.R); zastąpiła tabelę analogii
     ch1_fig_court,
 
     lc_p("Z tej analogii wynikają dwie własności testu. Pierwsza: dane oceniamy
@@ -160,7 +160,7 @@ ch1d_ui <- list(
       Obu błędów nie da się wyeliminować jednocześnie: czulszy czujnik rzadziej
       przegapia pożar, ale częściej włącza się bez powodu, a mniej czuły odwrotnie."),
 
-    # Ryc. 3.1: czujka dymu, próg czułości (modules/proto05.R, rysunek: proto05.js)
+    # „Czujka dymu w akademiku”: czujka dymu, próg czułości (modules/proto05.R, rysunek: proto05.js)
     ch1d_fig_smoke,
 
     lc_p("Test statystyczny ma tę samą strukturę. Stany świata to „H₀ prawdziwa”
@@ -198,7 +198,7 @@ ch1d_ui <- list(
       prawdopodobieństwo wykrycia efektu, który naprawdę istnieje, nazywamy ",
       gloss("moc testu", "mocą testu"), "."),
 
-    # α, β i moc ze znacznikami (kolory jak na Ryc. 3.2)
+    # α, β i moc ze znacznikami (kolory jak na „Moc testu i błędy”)
     lc_formula_steps(
       "\\begin{aligned}
       P(\\text{odrzucamy } H_0 \\mid H_0 \\text{ prawdziwa}) &= ⟦1|\\alpha⟧ \\\\
@@ -253,8 +253,8 @@ ch1d_ui <- list(
       poza wartości krytyczne."),
 
     figure_panel(
-      label = "Ryc. 3.2",
-      title = "Moc testu i błędy",
+      label = "Piaskownica",
+      title = "Moc testu i błędy", ref = "moc-testu",
       lc_sf_figure("s05_power",
         control = list(
           lc_sf_slider("ch1_alpha", "α (poziom istotności)", 0.01, 0.20, 0.05, 0.01),
@@ -316,7 +316,7 @@ ch1d_ui <- list(
       co najmniej tak skrajne jak nasza."),
 
     figure_panel(
-      label = "Ryc. 3.3",
+      label = "Piaskownica",
       title = "Powtórzone eksperymenty pod H₀",
       lc_sf_figure("s05_sim",
         toolbar = tagList(
@@ -359,7 +359,7 @@ ch1d_ui <- list(
       w obie strony. Hₐ mówi tylko, że telefon wpływa na koncentrację, bez
       wskazania kierunku, więc równie mocnym sygnałem byłaby różnica tej samej
       wielkości na korzyść grupy „biurko”. Wariant jednostronny, w którym liczy się
-      tylko jeden ogon, pokażemy na końcu tej części, przy Ryc. 3.6."),
+      tylko jeden ogon, pokażemy na końcu tej części, przy piaskownicy {@ogony}."),
 
     lc_p("W praktyce nikt nie symuluje tysięcy eksperymentów. Wynik przelicza się
       na ", gloss("statystyka testowa", "statystykę testową"), ", czyli liczbę,
@@ -370,8 +370,8 @@ ch1d_ui <- list(
       i wyniku 2.17."),
 
     figure_panel(
-      label = "Ryc. 3.4",
-      title = "p-wartość jako pole ogonów",
+      label = "Rycina",
+      title = "p-wartość jako pole ogonów", ref = "pole-ogonow",
       div(class = "ws-chart-wrap", `data-ws-id` = "ch1_pvalue_chart", `data-ws-type` = "pvalue",
         `data-stat` = 2.17,
         tags$div(class = "lc-ec", role = "img",
@@ -387,7 +387,7 @@ ch1d_ui <- list(
       która z trzech interpretacji wyniku p = 0.03 jest poprawna."),
 
     figure_panel(
-      label = "Ryc. 3.5",
+      label = "Rycina",
       title = "Co naprawdę oznacza p-wartość?",
       p("Załóżmy, że w badaniu wyszło p = 0.03. Które zdanie jest poprawną
         interpretacją?"),
@@ -426,15 +426,15 @@ ch1d_ui <- list(
       rozdział 10."),
 
     # ========================================================================
-    # Jeden ogon czy dwa (przeniesione z rozdz. 02, 2026-11-19; dawna Ryc. 2.4, teraz 3.5)
+    # Jeden ogon czy dwa (przeniesione z rozdz. 02, 2026-11-19; dawna „Dwie hipotezy dzielą oś parametru”, teraz 3.5)
     # ========================================================================
     lc_h2("ch1-ogony", "Jeden ogon czy dwa?"),
 
-    lc_p("Ryc. 3.4 pokazuje test dwustronny: p-wartość zbiera pole z obu ogonów,
+    lc_p("Rycina {@pole-ogonow} pokazuje test dwustronny: p-wartość zbiera pole z obu ogonów,
       bo Hₐ dopuszcza efekt w obie strony. W rozdziale 02 widzieliśmy, że test
       jednostronny patrzy tylko w stronę wskazaną przez Hₐ. Na rozkładzie
       statystyki testowej oznacza to jeden ogon. To samo dotyczy obszaru
-      odrzucenia z Ryc. 3.2: w teście dwustronnym α dzielimy na dwa ogony
+      odrzucenia z piaskownicy {@moc-testu}: w teście dwustronnym α dzielimy na dwa ogony
       rozkładu, po α/2 na każdy, a w teście jednostronnym całe α leży w ogonie
       wskazanym przez Hₐ."),
     lc_p("Panel pokazuje rozkład statystyki testowej przy prawdziwej H₀
@@ -442,8 +442,8 @@ ch1d_ui <- list(
       a przerywane linie to wartości krytyczne, czyli jego granice."),
 
     figure_panel(
-      label = "Ryc. 3.6",
-      title = "Wizualizacja: jedno- i dwustronny",
+      label = "Piaskownica",
+      title = "Test jedno- i dwustronny", ref = "ogony",
       lc_toolbar(
         lc_segmented("ch2h_sided", "Typ testu", choices = c(
               "Dwustronny (≠)" = "two.sided",
@@ -489,7 +489,7 @@ ch1d_ui <- list(
 
     # Jeden wynik naraz; środek = H₀, krańce = Hₐ, p jako liczba
     figure_panel(
-      label = "Ryc. 3.7",
+      label = "Rycina",
       title = "p-wartość a α",
       width_mode = "text",
       ch1_palpha_fig()
@@ -519,7 +519,7 @@ ch1d_ui <- list(
       mogła być za mała, by go wykryć. To właśnie błąd II rodzaju, a przy małej
       mocy jego prawdopodobieństwo jest duże."),
 
-    # Ryc. 3.8: od p-wartości do zdania w raporcie (modules/ch3_panels.R)
+    # od p-wartości do zdania w raporcie (modules/ch3_panels.R)
     ch1d_fig_report,
 
     lc_p("Formalny werdykt trzeba jeszcze przetłumaczyć z powrotem na język ", gloss("pytanie badawcze", "pytania
@@ -545,8 +545,8 @@ ch1d_ui <- list(
       i przyjęty poziom istotności."),
 
     figure_panel(
-      label = "Ryc. 3.9",
-      title = "Quiz: odrzucić czy nie?",
+      label = "Ćwiczenie",
+      art = "survey", title = "Odrzucić czy nie?",
       ch1_quiz_fig()
     ),
 

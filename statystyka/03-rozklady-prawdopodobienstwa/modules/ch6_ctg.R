@@ -50,9 +50,9 @@ ch6_ui <- list(
       że waga jednej osoby ma rozkład normalny N(80, 12), czyli średnio 80 kg
       z odchyleniem standardowym 12 kg, a osoby wsiadają do windy niezależnie od siebie."),
 
-    # Ryc. 6.1 — scena „Winda” (suma 13 wag normalnych, przeciążenie)
+    # „Winda: 13 osób i limit 1000 kg” — scena „Winda” (suma 13 wag normalnych, przeciążenie)
     figure_panel(
-      label = "Ryc. 6.1",
+      label = "Scena",
       title = "Winda: 13 osób i limit 1000 kg",
       width_mode = "text",
       scene_widget("ch6_winda", NULL,
@@ -142,9 +142,9 @@ ch6_ui <- list(
 
     lc_p("Zobaczmy to na ocenach prowadzącego."),
 
-    # Ryc. 6.2 — scena „Zapytaj grupkę” (średnia z grupy, CTG)
+    # scena „Zapytaj grupkę” (średnia z grupy, CTG)
     figure_panel(
-      label = "Ryc. 6.2",
+      label = "Scena",
       title = "Zapytaj grupkę: od jednej oceny do rozkładu średniej",
       width_mode = "text",
       scene_widget("ch6_grupka", NULL,
@@ -215,7 +215,7 @@ ch6_ui <- list(
       z krzywą normalną."),
 
     figure_panel(
-      label = "Ryc. 6.3",
+      label = "Piaskownica",
       width_mode = "text",
       exp_widget("ch6_sumdice", "Suma oczek z n kostek", "Rzuć kostkami",
         list(kind = "sumdice", n = 1, xTitle = "X, czyli suma oczek",
@@ -245,8 +245,8 @@ ch6_ui <- list(
       lub n czyści zebrane średnie."),
 
     figure_panel(
-      label = "Ryc. 6.4",
-      title = "Symulacja: średnie z dowolnego rozkładu → normalny",
+      label = "Piaskownica",
+      title = "Średnie z dowolnego rozkładu → normalny",
       full_width = TRUE,
       lc_sf_figure("d03-ctg",
         control = list(
@@ -328,7 +328,7 @@ ch6_ui <- list(
     ),
 
     # ========================================================================
-    # Dlaczego to działa — intuicja (obraz: mapa Ryc. 6.5)
+    # Dlaczego to działa — intuicja (obraz: mapa „Mapa zbieżności”)
     # ========================================================================
     lc_h2("ch6-dlaczego", "Dlaczego to działa? — intuicja"),
 
@@ -337,7 +337,7 @@ ch6_ui <- list(
       z kilku obserwacji, duże musiałyby być prawie wszystkie naraz, a to zdarza się
       rzadko. Zwykle wartości duże mieszają się z małymi i odchylenia w przeciwne
       strony się znoszą. Im więcej obserwacji uśredniamy, tym silniej to działa.
-      Na mapie Ryc. 6.5 widać to jako prawy ogon, który blednie z wiersza na wiersz."),
+      Na mapie w piaskownicy {@mapa-zbieznosci} widać to jako prawy ogon, który blednie z wiersza na wiersz."),
 
     lc_p("To samo dotyczy sum, bo suma n obserwacji to n razy ich średnia. Dlatego
       rozkład normalny opisuje tak wiele zjawisk: wzrost człowieka, błąd pomiaru czy
@@ -345,7 +345,7 @@ ch6_ui <- list(
       które się sumują. Żaden z tych wpływów nie musi mieć rozkładu normalnego,
       normalny jest dopiero ich łączny efekt."),
 
-    # Ryc. 6.6: piaskownica „Grupka przyjaciół” (stops_ch6.R)
+    # piaskownica „Grupka przyjaciół” (stops_ch6.R)
     s3p_6b_ui,
 
     lc_p("W praktyce mamy zwykle jedną próbę i jedną średnią, a μ nie znamy. CTG mówi,
@@ -354,7 +354,7 @@ ch6_ui <- list(
       daje ", gloss("przedział ufności"), ", któremu poświęcony jest wykład 04.
       Zobaczymy tam też, co zrobić, gdy σ również trzeba oszacować z danych."),
 
-    # Ryc. 6.7: domknięcie „Drzewo rodu rozkładów” (stops_ch6.R)
+    # domknięcie „Drzewo rodu rozkładów” (stops_ch6.R)
     lc_h2("ch6-domkniecie", "Domknięcie wykładu"),
 
     s3p_d2_ui

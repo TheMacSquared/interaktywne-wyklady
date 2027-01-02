@@ -1,6 +1,6 @@
 // Pensje w firmie: histogram + pasek obserwacji ze średnią, medianą i (opcjonalnie)
-// średnią uciętą liczonymi na żywo (Ryc. 3.4 i Ryc. 3.6). Kliknięcie na którymkolwiek
-// wykresie dopisuje pensję w tym miejscu; punkt prezesa (Ryc. 3.4) przeciąga się po pasku.
+// średnią uciętą liczonymi na żywo („Zarobki w firmie: średnia vs mediana” i „Odporność: średnia vs mediana vs średnia ucięta”). Kliknięcie na którymkolwiek
+// wykresie dopisuje pensję w tym miejscu; punkt prezesa („Zarobki w firmie: średnia vs mediana”) przeciąga się po pasku.
 // Kontener .lc-salary[data-config] z <div class="lc-ec" data-role="hist">,
 // <div class="lc-ec" data-role="strip">, przyciskami [data-s-act="ceo|out1|out5|reset"]
 // i odczytami [data-role=...]. data-config (JSON z R): {n, shape, scale, shift, trim,
@@ -11,7 +11,7 @@
   var U = window.lc01;
   if (!U) return;
 
-  // Ryc. 3.4. Pracownicy tworzą tło, liczebność próby odczytujemy z wykresu.
+  // „Zarobki w firmie: średnia vs mediana”. Pracownicy tworzą tło, liczebność próby odczytujemy z wykresu.
   function office(hist, handle) {
     var head = '<path fill="#edb581" d="M-9 12Q-10 0 3 2Q14 2 11 17L7 22V28H-5V21Q-10 21 -9 16L-13 15Z"/>'+
       '<path fill="#a5adb0" d="M-10 9Q-14 3 -5 1Q7 -4 12 5Q15 12 8 19L6 12L3 15L1 7Q-5 10 -10 9Z"/>'+

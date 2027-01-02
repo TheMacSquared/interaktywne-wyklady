@@ -40,7 +40,7 @@ exp_widget <- function(id, title, roll_label, config, options = NULL, texts = NU
 
 exp_X <- function() tags$code("X", .noWS = "outside")
 
-# Wszystkie ciągi n prób (Ryc. 3.3). Kolumna = liczba
+# Wszystkie ciągi n prób („Ciągi czterech prób według liczby sukcesów”). Kolumna = liczba
 # sukcesów k, wiersz = jeden ciąg; sukces w kolorze p^k ze wzoru (terakota),
 # porażka w kolorze (1 − p)^(n − k) (indygo), liczba ciągów w kolorze C(n, k).
 ch3_binom_sequences <- function(n = 4) {
@@ -62,7 +62,7 @@ ch3_binom_sequences <- function(n = 4) {
 }
 
 # Cztery pytania i odpowiadające im rozkłady
-# (Ryc. 3.13). Miniatury mają parametry z Ryc. 3.12, kolory z helpers.R.
+# („Które pytanie, który rozkład”). Miniatury mają parametry z „Cztery rozkłady obok siebie”, kolory z helpers.R.
 ch3_discrete_map <- function() {
   items <- list(
     list(q = "Każdy wynik tak samo?", name = "jednostajny", par = "1, …, n",
@@ -194,8 +194,8 @@ ch3_ui <- list(
       prawdopodobieństwem 1/n (linia przerywana)."),
 
     figure_panel(
-      label = "Ryc. 3.1",
-      title = "Symulacja: moneta i kostka",
+      label = "Piaskownica",
+      title = "Moneta i kostka",
       full_width = TRUE,
       lc_sf_figure("d03-unif", max_height = "350px",
         control = list(
@@ -239,7 +239,7 @@ ch3_ui <- list(
       więc liczba szóstek ma rozkład B(6, 1/6)."),
 
     figure_panel(
-      label = "Ryc. 3.2",
+      label = "Scena",
       width_mode = "text",
       exp_widget("ch3_exp", "Od rzutu kostkami do rozkładu", "Rzuć kostkami",
         list(kind = "dice", n = 6, faces = 6, hit = 6, xTitle = "X, czyli liczba szóstek",
@@ -273,7 +273,7 @@ ch3_ui <- list(
       więc wysokości słupków to od razu kształt rozkładu B(4, 0.5)."),
 
     figure_panel(
-      label = "Ryc. 3.3",
+      label = "Rycina",
       title = "Ciągi czterech prób według liczby sukcesów",
       width_mode = "text",
       ch3_binom_sequences(4)
@@ -288,7 +288,7 @@ ch3_ui <- list(
       a SD ≈ 1.58. Na wykresie można nałożyć na siebie cztery scenariusze."),
 
     figure_panel(
-      label = "Ryc. 3.4",
+      label = "Rycina",
       title = "Rozkład dwumianowy B(n, p)",
       full_width = TRUE,
       d03_overlay("ch3_binom_scenarios", ch3_binom_defs, "binom_1", ch3_binom_stat, "binom",
@@ -308,7 +308,7 @@ ch3_ui <- list(
       pokazuje sytuację odwrotną: przy p powyżej 0.5 środek przesuwa się
       w prawo, do E(X) = 14, a dłuższy ogon pojawia się po lewej stronie."),
 
-    # Ryc. 3.5: przypadek „Spotkanie na szlaku” (stops_ch3.R)
+    # przypadek „Spotkanie na szlaku” (stops_ch3.R)
     lc_p("Na koniec historia z gór."),
 
     s3p_3g_ui,
@@ -339,7 +339,7 @@ ch3_ui <- list(
     lc_p("Zanim przejdziemy do sklepu, prawdziwa historia: w 1944 roku ten rozkład
       odpowiedział na pytanie, które niepokoiło cały Londyn."),
 
-    # Ryc. 3.6: scena „Czy V-1 celowały?” (stops_ch3.R)
+    # scena „Czy V-1 celowały?” (stops_ch3.R)
     s3p_3a_ui,
 
     lc_p("Zobaczmy to na przykładzie sklepu. Klienci wchodzą w losowych momentach,
@@ -347,7 +347,7 @@ ch3_ui <- list(
       klientów w nich weszło."),
 
     figure_panel(
-      label = "Ryc. 3.7",
+      label = "Scena",
       width_mode = "text",
       exp_widget("ch3_exp_pois", "Od godziny w sklepie do rozkładu Poissona", "Obserwuj godzinę",
         list(kind = "poisson", lambda = 4, window = 60, kmax = 11, unit = "godzina",
@@ -383,7 +383,7 @@ ch3_ui <- list(
       tylko 0.053."),
 
     figure_panel(
-      label = "Ryc. 3.8",
+      label = "Rycina",
       title = "Rozkład Poissona Pois(λ)",
       full_width = TRUE,
       d03_overlay("ch3_pois_scenarios", ch3_pois_defs, "pois_2", ch3_pois_stat, "pois",
@@ -409,7 +409,7 @@ ch3_ui <- list(
     lc_p("Model Poissona sprawdza się na prawdziwych danych. Klasyczny przykład
       pochodzi z dziewiętnastowiecznej armii pruskiej."),
 
-    # Ryc. 3.9: przypadek „Konie Bortkiewicza” (stops_ch3.R)
+    # przypadek „Konie Bortkiewicza” (stops_ch3.R)
     s3p_3b_ui,
 
     # ========================================================================
@@ -432,7 +432,7 @@ ch3_ui <- list(
       kilkanaście rzutów."),
 
     figure_panel(
-      label = "Ryc. 3.10",
+      label = "Scena",
       width_mode = "text",
       exp_widget("ch3_exp_geom", "Od rzutów do pierwszej szóstki do rozkładu geometrycznego", "Rzucaj do szóstki",
         list(kind = "geometric", faces = 6, hit = 6, kmax = 12, unit = "seria",
@@ -466,7 +466,7 @@ ch3_ui <- list(
       (5/6)¹⁰ ≈ 0.162."),
 
     figure_panel(
-      label = "Ryc. 3.11",
+      label = "Rycina",
       title = "Rozkład geometryczny Geom(p)",
       full_width = TRUE,
       d03_overlay("ch3_geom_scenarios", ch3_geom_defs, "geom_2", ch3_geom_stat, "geom",
@@ -499,7 +499,7 @@ ch3_ui <- list(
       i przedział ±1 SD można włączyć na wykresie."),
 
     figure_panel(
-      label = "Ryc. 3.12",
+      label = "Rycina",
       title = "Cztery rozkłady obok siebie",
       full_width = TRUE,
       lc_sf_figure("d03-compare", ratio = "1.5/1", max_height = "260px", charts = 4,
@@ -523,7 +523,7 @@ ch3_ui <- list(
 
     # Pytanie → rozkład → kształt (wizualna wersja Zasady)
     figure_panel(
-      label = "Ryc. 3.13",
+      label = "Rycina",
       title = "Które pytanie, który rozkład",
       width_mode = "wide",
       ch3_discrete_map()

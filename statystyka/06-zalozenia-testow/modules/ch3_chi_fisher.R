@@ -88,8 +88,8 @@ ch3_ui <- lecture_chapter(
       ", gloss("histogram", "Histogram"), " pokazuje rozkład ", gloss("p-wartość", "p-wartości"), " z obu testów."),
 
     figure_panel(
-      label = "Ryc. 3.1",
-      title = "Symulacja: χ² a Fisher przy małych n",
+      label = "Piaskownica",
+      title = "χ² a Fisher przy małych n",
       # Symulację, wykres i odczyty liczy przeglądarka (modules/figures.js, rycina s06_sim).
       lc_sf_figure("s06_sim",
         control = list(

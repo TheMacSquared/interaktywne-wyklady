@@ -3,7 +3,7 @@
 # ============================================================================
 
 # Sześć pytań i odpowiadające im rozkłady ciągłe z rozdziałów 4 i 5
-# (Ryc. 5.15). Ten sam układ co mapa dyskretnych (Ryc. 3.13), ale miniatury
+# („Które pytanie, który rozkład”). Ten sam układ co mapa dyskretnych („Które pytanie, który rozkład”), ale miniatury
 # to gładkie krzywe gęstości, każda w swojej skali.
 ch5_continuous_map <- function() {
   items <- list(
@@ -42,7 +42,7 @@ ch5_continuous_map <- function() {
   )
 }
 
-# Scenariusze rozkładów opartych na normalnym (Ryc. 5.11, 5.12, 5.14)
+# Scenariusze rozkładów opartych na normalnym („Rozkład χ²(df)”, „Rozkład t-Studenta t(df)”, „Rozkład LogN(μ, σ)”)
 ch5_t_defs <- list(
   t_1 = list(label = "t(df=1) — Cauchy", df = 1),
   t_2 = list(label = "t(df=3)", df = 3),
@@ -134,7 +134,7 @@ ch5_ui <- list(
       Panel waży kolejne losowo wybrane osoby."),
 
     figure_panel(
-      label = "Ryc. 5.1",
+      label = "Scena",
       width_mode = "text",
       exp_widget("ch5_waga", "Ważenie ludzi: od jednej osoby do rozkładu normalnego", "Zważ osobę",
         list(kind = "weight", mu = 70, sd = 12, lo = 30, hi = 110, width = 5,
@@ -165,7 +165,7 @@ ch5_ui <- list(
       ciała N(36.6, 0.4)."),
 
     figure_panel(
-      label = "Ryc. 5.2",
+      label = "Piaskownica",
       title = "Eksploracja N(μ, σ)",
       full_width = TRUE,
       lc_sf_figure("d03-normal", max_height = "400px",
@@ -219,7 +219,7 @@ ch5_ui <- list(
       Można też wybrać szczyt Tabem i użyć strzałek; góra zwęża krzywą i podnosi szczyt."),
 
     figure_panel(
-      label = "Ryc. 5.3",
+      label = "Piaskownica",
       title = "Dwie krzywe normalne",
       full_width = TRUE,
       tags$div(class = "lc-normals", `data-mu1` = "166", `data-sd1` = "6", `data-mu2` = "178", `data-sd2` = "7",
@@ -276,7 +276,7 @@ ch5_ui <- list(
       80 punktów przy średniej 65 i SD 10. Wartość x można też przeciągnąć
       po górnym wykresie."),
 
-    # Ryc. 5.4: kalkulator z-score (stops_ch5_calc.R, zscore_chart.js)
+    # kalkulator z-score (stops_ch5_calc.R, zscore_chart.js)
     s3p_54a_ui,
 
     lc_p("Wynik 80 punktów daje z = (80 - 65)/10 = 1.5: półtora odchylenia
@@ -290,7 +290,7 @@ ch5_ui <- list(
       w ten sam rozkład N(0, 1), więc odsetki w pasach muszą być wszędzie
       takie same. Wystarczy je raz policzyć dla N(0, 1)."),
 
-    # Ryc. 5.5: „Kto bardziej wyjątkowy?” (stops_ch5_z.R)
+    # „Kto bardziej wyjątkowy?” (stops_ch5_z.R)
     lc_p("Standaryzacja pozwala porównywać wartości mierzone na różnych skalach.
       Panel zestawia cztery takie pary. Przełącznik pokazuje je albo w ich
       własnych skalach, albo na wspólnej skali z."),
@@ -325,7 +325,7 @@ ch5_ui <- list(
     lc_p("Panel zaznacza szukane pole pod krzywą N(0, 1) i podaje wynik."),
 
     figure_panel(
-      label = "Ryc. 5.6",
+      label = "Kalkulator",
       title = "Kalkulator prawdopodobieństw N(0, 1)",
       full_width = TRUE,
       lc_sf_figure("d03-zprob", max_height = "300px",
@@ -363,14 +363,14 @@ ch5_ui <- list(
     lc_p("Rozkład normalny pracuje w wielu dziedzinach. Galeria zestawia sześć
       przypadków z różnych kierunków studiów; próg można przesuwać po wykresie."),
 
-    # Ryc. 5.8: sześć kierunków (stops_ch5.R, cases_chart.js)
+    # „Rozkład normalny w sześciu kierunkach”: sześć kierunków (stops_ch5.R, cases_chart.js)
     s3p_5a_ui,
 
     lc_p("Nie każda zmienna ma jednak rozkład normalny. Galeria porównuje zmienne
       z ankiety z krzywą normalną o tej samej średniej i tym samym odchyleniu
       standardowym."),
 
-    # Ryc. 5.9: „Normalny czy nie?” (stops_ch5.R)
+    # „Normalny czy nie?” (stops_ch5.R)
     s3p_5d_ui,
 
     # ========================================================================
@@ -398,7 +398,7 @@ ch5_ui <- list(
       żeby ją podać."),
 
     figure_panel(
-      label = "Ryc. 5.10",
+      label = "Scena",
       width_mode = "text",
       exp_widget("ch5_dron", "Dron z GPS: jak bardzo chybia?", "Wyślij drona",
         list(kind = "drone", n = 2, width = 0.5, xmax = 10,
@@ -445,7 +445,7 @@ ch5_ui <- list(
     ),
 
     figure_panel(
-      label = "Ryc. 5.11",
+      label = "Rycina",
       title = "Rozkład χ²(df)",
       full_width = TRUE,
       d03_overlay("ch5_chisq_scenarios", ch5_chisq_defs, "chisq_2", ch5_chisq_stat, "chisq")
@@ -495,7 +495,7 @@ ch5_ui <- list(
     )),
 
     figure_panel(
-      label = "Ryc. 5.12",
+      label = "Rycina",
       title = "Rozkład t-Studenta t(df)",
       full_width = TRUE,
       d03_overlay("ch5_t_scenarios", ch5_t_defs, c("t_2", "t_4"), ch5_t_stat, "t",
@@ -536,7 +536,7 @@ ch5_ui <- list(
 
     lc_p("Skąd bierze się taki ogon, widać na symulacji pensji."),
 
-    # Ryc. 5.13: „Losowe podwyżki” (s3p_4f_ui, stops_ch4.R)
+    # „Losowe podwyżki” (s3p_4f_ui, stops_ch4.R)
     s3p_4f_ui,
 
     lc_formula_steps(
@@ -560,7 +560,7 @@ ch5_ui <- list(
     )),
 
     figure_panel(
-      label = "Ryc. 5.14",
+      label = "Rycina",
       title = "Rozkład LogN(μ, σ)",
       full_width = TRUE,
       d03_overlay("ch5_lnorm_scenarios", ch5_lnorm_defs, "lnorm_2", ch5_lnorm_stat, "lnorm")
@@ -590,7 +590,7 @@ ch5_ui <- list(
       różnych pytań o dane."),
 
     figure_panel(
-      label = "Ryc. 5.15",
+      label = "Rycina",
       title = "Które pytanie, który rozkład",
       width_mode = "wide",
       ch5_continuous_map()

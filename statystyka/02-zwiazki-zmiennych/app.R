@@ -85,8 +85,8 @@ ui <- lecture_page(
   # Szuflada pojęć i wzorów (modules/pojecia.R, shared/lc_drawer.js).
   drawer = zwiazki_drawer,
   # Sceny SVG (kontrola drogowa, pensje w branżach, staż a pensja): rozdz. 2–4.
-  # ECharts do wykresów rozrzutu (Ryc. 4.3, 4.4, 5.3, 5.4): scatter_charts.js;
-  # tabela krzyżowa i pudełka w grupach (Ryc. 2.2, 3.2): survey_charts.js.
+  # ECharts do wykresów rozrzutu („Siła korelacji”, „r nie zależy od nachylenia”, „Wpływ wartości odstającej na r”, „Paradoks Simpsona”): scatter_charts.js;
+  # tabela krzyżowa i pudełka w grupach („Tabela krzyżowa”, „Zmienna ilościowa w grupach”): survey_charts.js.
   header_extras = tagList(
     prototype_assets("02", shared_root),
     tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
@@ -95,7 +95,7 @@ ui <- lecture_page(
     tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
     includeScript(file.path(shared_root, "lc_charts.js")),
     includeScript(file.path(app_dir, "modules", "scatter_charts.js")),
-    # Ryciny na danych ankiety liczone w przeglądarce (Ryc. 2.2 i 3.2):
+    # Ryciny na danych ankiety liczone w przeglądarce („Tabela krzyżowa”, „Zmienna ilościowa w grupach”):
     # dane i rachunki jak w wykładzie 01 (survey_data.R, chart_utils.js),
     # rysunek: wspólny silnik lc_stat_figures.js.
     lc01_survey_script(),

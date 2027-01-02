@@ -38,7 +38,7 @@ a3_stop_matrix_cell <- function(kind, value, desc) {
 
 a3_stop_matrix_ui <- tagList(
   tags$style(HTML(a3_stop_matrix_css)),
-  figure_panel(label = "Pojęcie", title = "Macierz konsekwencji",
+  figure_panel(label = "Rycina", title = "Macierz konsekwencji",
     tags$div(
       class = "lc-cm a3-cmx",
       role = "table",
@@ -73,7 +73,7 @@ a3_cost_cases <- data.frame(
 
 # Wykres: modules/detektor.js (rycina lcSF „a3_cost”): koszt reakcji c (linia
 # ciągła), oczekiwany koszt braku reakcji L · q (przerywana), próg p* = c/L.
-a3_stop_cost_ui <- figure_panel(label = "Decyzja", title = "Koszt reakcji a koszt zaniechania", width_mode = "wide",
+a3_stop_cost_ui <- figure_panel(label = "Piaskownica", title = "Koszt reakcji a koszt zaniechania", width_mode = "wide",
   lc_sf_figure("a3_cost",
     control = list(
       lc_sf_slider("a3_cost_c", "Koszt reakcji c (zł)", 20, 500, 100, 10),

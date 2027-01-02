@@ -1,18 +1,18 @@
 # PUNKTY STOP — rozdział 1 -----------------------------------------------------
-#   s3p_11a_ui — Ryc. 1.1 „Stos kostek”
-#   s3p_11c_ui — Ryc. 1.2 „Lejek”
-#   s3p_15b_ui — Ryc. 1.5 „Rozkład czy nie?”
+#   s3p_11a_ui — „Stos kostek”
+#   s3p_11c_ui — „Lejek”
+#   s3p_15b_ui — „Rozkład czy nie?”
 # Serwer: s3p_ch1_server(input, output, session).
 
 # ============================================================================
-# RYC. 1.1 I 1.2 — częstości z danych dążą do rozkładu (dawna Ryc. 1.1 w dwóch krokach)
+# RYC. 1.1 I 1.2 — częstości z danych dążą do rozkładu (dawna „Stos kostek” w dwóch krokach)
 # ============================================================================
 
 # (1.1-A) „Stos kostek”: każdy rzut to kafelek w kolumnie swojej ścianki.
 # Rzuty, kafelki i słupki liczy przeglądarka (stops12_charts.js, d03-dice).
 s3p_11a_tiles_max <- 60
 
-s3p_11a_ui <- s3p_panel("Ryc. 1.1", "Stos kostek",
+s3p_11a_ui <- s3p_panel("Piaskownica", "Stos kostek",
   lc_sf_figure("d03-dice", ratio = "2.2/1", max_height = "440px", legend = TRUE,
     config = list(tiles_max = s3p_11a_tiles_max, captions = list(
       few = "Kilka rzutów: kolumny są nierówne, niektórych ścianek jeszcze nie ma. Z tak małej próby nie odgadniemy modelu.",
@@ -31,7 +31,7 @@ s3p_11a_ui <- s3p_panel("Ryc. 1.1", "Stos kostek",
 s3p_11c_len <- 1000
 # Serie losuje i rysuje przeglądarka (lejek_chart.js): rzuty, odczyty i podpis.
 
-s3p_11c_ui <- s3p_panel("Ryc. 1.2", "Lejek",
+s3p_11c_ui <- s3p_panel("Piaskownica", "Lejek",
   tags$div(class = "lc-lejek",
     lc_toolbar(
       lc_action_group(label = "Seria 1000 rzutów", s3p_11c_s1 = "+1", s3p_11c_s10 = "+10"),
@@ -67,7 +67,7 @@ s3p_15b_cards <- list(
        ok = TRUE, why = "Pięć ścianek po 0.1 i szóstka 0.5: razem 5 · 0.1 + 0.5 = 1. Wyniki nie muszą być równo prawdopodobne.")
 )
 
-# Karty Ryc. 1.5; show = TRUE dodaje sumę i werdykt.
+# Karty „Rozkład czy nie?”; show = TRUE dodaje sumę i werdykt.
 s3p_15b_grid <- function(show) {
   tags$div(class = "s3p-15b-grid", lapply(seq_along(s3p_15b_cards), function(i) {
     cd <- s3p_15b_cards[[i]]; mult <- cd$mult %||% rep(1, length(cd$p))
@@ -84,7 +84,7 @@ s3p_15b_grid <- function(show) {
   }))
 }
 
-s3p_15b_ui <- s3p_panel("Ryc. 1.5", "Rozkład czy nie?",
+s3p_15b_ui <- s3p_panel("Rycina", "Rozkład czy nie?",
   tags$style(HTML("
     .s3p-15b-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1em; margin: .6em 0; }
     @media (max-width: 640px) { .s3p-15b-grid { grid-template-columns: minmax(0, 1fr); } }

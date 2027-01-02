@@ -59,10 +59,10 @@ addResourcePath("assets", file.path(app_dir, "assets"))
 source(file.path(project_root, "los-stat", "poradniki.R"), local = TRUE)
 source(file.path(app_dir, "modules", "helpers.R"),              local = TRUE)
 source(file.path(app_dir, "modules", "figures.R"),              local = TRUE)
-source(file.path(app_dir, "modules", "proto05.R"),              local = TRUE)  # sceny Ryc. 3.1, 7.1, 9.1
-source(file.path(app_dir, "modules", "ch1_panels.R"),           local = TRUE)  # Ryc. 1.1, 1.3
-source(file.path(app_dir, "modules", "ch2_panels.R"),           local = TRUE)  # Ryc. 2.1–2.6
-source(file.path(app_dir, "modules", "ch3_panels.R"),           local = TRUE)  # Ryc. 3.8
+source(file.path(app_dir, "modules", "proto05.R"),              local = TRUE)  # „Czujka dymu w akademiku”, „Mandaty: czy płeć ma znaczenie?”, „Żelki i trądzik”
+source(file.path(app_dir, "modules", "ch1_panels.R"),           local = TRUE)  # „Eksperyment: telefon a koncentracja”, „Sąd i test statystyczny”
+source(file.path(app_dir, "modules", "ch2_panels.R"),           local = TRUE)  # „O co naprawdę pyta pytanie?”–„Popraw hipotezę”
+source(file.path(app_dir, "modules", "ch3_panels.R"),           local = TRUE)  # „Od p-wartości do zdania w raporcie”
 source(file.path(app_dir, "modules", "historia.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch0_wprowadzenie.R"), local = TRUE)
 source(file.path(app_dir, "modules", "ch1_logika.R"),           local = TRUE)
@@ -82,16 +82,16 @@ source(file.path(app_dir, "modules", "pojecia.R"),             local = TRUE)
 # ============================================================================
 
 header_extras <- tagList(
-  # Sceny SVG ANOVA (Ryc. 9.3, 9.4, 9.6): modules/scenes.js + modules/scenes.css
+  # Sceny SVG ANOVA („Skąd się bierze rozrzut”, „Dwie partie”, „Co odstaje?”): modules/scenes.js + modules/scenes.css
   tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "scenes.css"), warn = FALSE), collapse = "\n"))),
   includeScript(file.path(project_root, "R", "story_art.js")),
   includeScript(file.path(app_dir, "modules", "scenes.js")),
-  # Sceny Ryc. 3.1, 7.1, 9.1 (dawne prototypy 5A, 5E, 5D): modules/proto05.js + modules/proto05.css
+  # Sceny „Czujka dymu w akademiku”, „Mandaty: czy płeć ma znaczenie?”, „Żelki i trądzik” (dawne prototypy 5A, 5E, 5D): modules/proto05.js + modules/proto05.css
   tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "proto05.css"), warn = FALSE), collapse = "\n"))),
   includeScript(file.path(app_dir, "modules", "proto05.js")),
   # Panele rozdziałów 01–03 (ch1_panels.R, ch2_panels.R, ch3_panels.R): sam CSS, bez JS
   tags$style(HTML(paste(readLines(file.path(app_dir, "modules", "panels.css"), warn = FALSE), collapse = "\n"))),
-  # Wykresy rozkładu statystyki testowej (Ryc. 3.4, 3.6): ECharts przez lcCharts.
+  # Wykresy rozkładu statystyki testowej („p-wartość jako pole ogonów”, „Test jedno- i dwustronny”): ECharts przez lcCharts.
   tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/echarts/6.1.0/echarts.min.js"),
   includeScript(file.path(shared_root, "lc_charts.js")),
   includeScript(file.path(app_dir, "modules", "ws_charts.js")),

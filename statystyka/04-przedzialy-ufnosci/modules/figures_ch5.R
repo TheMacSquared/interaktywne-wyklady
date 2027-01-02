@@ -1,18 +1,18 @@
 # RYCINY — rozdział 5 -----------------------------------------------------------
-#   fig_5a_ui — Ryc. 5.1 scena „Pracownia dokupuje ankiety” (otwiera rozdział).
+#   fig_5a_ui — scena „Pracownia dokupuje ankiety” (otwiera rozdział).
 #               Puenta: każde zmniejszenie marginesu o połowę kosztuje cztery razy więcej ankiet.
-#   fig_D1_ui — Ryc. 5.5 domknięcie „Anatomia przedziału” (przed ostatnim akapitem rozdziału).
+#   fig_D1_ui — domknięcie „Anatomia przedziału” (przed ostatnim akapitem rozdziału).
 #               Puenta: cały wykład w jednym przedziale; przecina próg, więc nie rozstrzyga.
 # Obie ryciny liczy i rysuje przeglądarka (sf_ch5.js: c5-poll, c5-anatomy); serwer jest pusty.
 
 # ============================================================================
-# (5a) Ryc. 5.1 „PRACOWNIA DOKUPUJE ANKIETY”
+# (5a) „PRACOWNIA DOKUPUJE ANKIETY”
 # ============================================================================
 # Górny wykres: bieżący przedział 50% ± ME (gruby) i poprzednie jako ślady (max 12).
 # Dolny wykres: ścieżka kolejnych zakupów (koszt w tys. zł, ME w pkt proc.).
 # ME = 1.96 · √(0.25 / n); start 100 ankiet po 20 zł.
 
-fig_5a_ui <- fig_panel("5a", "Ryc. 5.1", "Pracownia dokupuje ankiety", width_mode = "wide",
+fig_5a_ui <- fig_panel("5a", "Piaskownica", "Pracownia dokupuje ankiety", ref = "pracownia", width_mode = "wide",
   lc_sf_figure("c5-poll",
     toolbar = tagList(
       lc_sf_action("dokup", "fig_5a_dokup", "Dokup 100 ankiet", variant = "solid"),
@@ -41,7 +41,7 @@ fig_D1_texts <- c(
   "Rozdz. 5: próg 26 min leży wewnątrz przedziału, więc dane tego nie rozstrzygają. Wykład 05 wróci do takich pytań."
 )
 
-fig_D1_ui <- fig_panel("D1", "Ryc. 5.5", NULL, width_mode = "wide",
+fig_D1_ui <- fig_panel("D1", "Rycina", NULL, width_mode = "wide",
   lc_sf_figure("c5-anatomy", bare = TRUE, config = list(texts = fig_D1_texts),
     body = lc_step_widget("fig_D1_step",
       title = "Anatomia przedziału",

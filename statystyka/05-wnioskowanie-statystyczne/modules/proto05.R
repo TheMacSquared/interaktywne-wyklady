@@ -1,11 +1,11 @@
-# SCENY RYSOWANE W proto05.js: Ryc. 3.1, 7.1 i 9.1 ---------------------------------
+# SCENY RYSOWANE W proto05.js: „Czujka dymu w akademiku”, „Mandaty: czy płeć ma znaczenie?”, „Żelki i trądzik” ---------------------------------
 #
 # Powstały jako prototypy punktów stop 5A, 5E i 5D (2026-11-09) i są stałymi rycinami;
 # nazwy plików proto05.* zostały z tamtego etapu. Rysunek i obliczenia: modules/proto05.js
 # (+ proto05.css), bez serwera R. Historia decyzji: KOLEJKA-ZATWIERDZANIA.md.
-#   ch1d_fig_smoke   Ryc. 3.1  Czujka dymu w akademiku            (kind "smoke")
-#   ch5_fig_tickets  Ryc. 7.1  Mandaty: czy płeć ma znaczenie?    (kind "tickets")
-#   ch7_fig_jelly    Ryc. 9.1  Żelki i trądzik                    (kind "jelly")
+#   ch1d_fig_smoke    Czujka dymu w akademiku            (kind "smoke")
+#   ch5_fig_tickets   Mandaty: czy płeć ma znaczenie?    (kind "tickets")
+#   ch7_fig_jelly     Żelki i trądzik                    (kind "jelly")
 # Wymaga: lecture_layout.R (lc_step_widget, lc_toolbar, figure_panel), helpers.R.
 
 .p5_body <- function(config) {
@@ -47,8 +47,8 @@ p5_static <- function(id, config, name, label, min, max, value, step = 1) {
   )
 }
 
-# --- Ryc. 3.1 (dawny prototyp 5A, wdrożony 2026-11-19): czujka dymu, przed tabelą błędów ---
-ch1d_fig_smoke <- figure_panel(label = "Ryc. 3.1", width_mode = "text", title = "Czujka dymu w akademiku",
+# --- „Czujka dymu w akademiku” (dawny prototyp 5A, wdrożony 2026-11-19): czujka dymu, przed tabelą błędów ---
+ch1d_fig_smoke <- figure_panel(label = "Piaskownica", art = "alarm", width_mode = "text", title = "Czujka dymu w akademiku",
   p5_static("p5_smoke",
     config = list(kind = "smoke", m0 = 20, s0 = 6, m1 = 45, s1 = 8, xmax = 80, t = 32,
       height = 460,
@@ -56,7 +56,7 @@ ch1d_fig_smoke <- figure_panel(label = "Ryc. 3.1", width_mode = "text", title = 
     name = "t", label = "Próg czułości czujki", min = 10, max = 60, value = 32, step = 1)
 )
 
-# --- Ryc. 9.1 (dawny prototyp 5D, wdrożony 2026-11-20): żelki i trądzik -----------
+# --- (dawny prototyp 5D, wdrożony 2026-11-20): żelki i trądzik -----------
 # Kolory żelków to kolory materiału (SCENY.md: własne kolory dla materiałów).
 p5_jelly_colors <- c("#c43d2f", "#2aa65e", "#2e6fd1", "#f0c419", "#e5832a", "#8b47ab", "#f78fb3",
                      "#8d5524", "#f5f0e6", "#2d2d2d", "#1abc9c", "#a3d65c", "#7b1e3a", "#e8d3a9",
@@ -90,7 +90,7 @@ ch7_fig_jelly <- local({
   d <- p5_jelly_data()
   hit <- which(d$p < 0.05)
   stopifnot(length(hit) == 1, d$rm[hit] > d$m_ctrl)
-  figure_panel(label = "Ryc. 9.1", width_mode = "text", title = "Żelki i trądzik",
+  figure_panel(label = "Scena", width_mode = "text", title = "Żelki i trądzik",
     p5_scene_widget("p5_jelly", "Badacz dzieli jedzących żelki według ulubionego koloru",
       steps = c("Pytanie", "Podział na kolory", "Gazeta", "Cała seria"),
       config = c(list(kind = "jelly", colors = p5_jelly_colors, names = p5_jelly_names,
@@ -116,7 +116,7 @@ ch7_fig_jelly <- local({
       "), licencja CC BY-NC 2.5. Grafika i dane własne."))
 })
 
-# --- Ryc. 7.1 (dawny prototyp 5E, wdrożony 2026-11-20): mandaty, od pytania o niezależność do różnic ---
+# --- „Mandaty: czy płeć ma znaczenie?” (dawny prototyp 5E, wdrożony 2026-11-20): mandaty, od pytania o niezależność do różnic ---
 # 5E-2 (ten sam scenariusz w ludzikach z wykładu 02) odrzucony 2026-11-09: za dużo szczegółów.
 p5_tickets_config <- local({
   obs <- matrix(c(30, 70, 50, 50), nrow = 2, byrow = TRUE)
@@ -129,8 +129,8 @@ p5_tickets_steps <- c("Kontrole", "Pytanie", "Bez wpływu", "Archiwum", "Porówn
 # Kolejność kadrów od 2026-11-20: scena zaczyna od całej grupy i pytania o wpływ płci,
 # liczebności oczekiwane stoją przed danymi z podziałem. Wcześniej dane były pierwsze,
 # co utrudniało myślenie o niezależności jako o punkcie odniesienia. Scena jest czysto
-# narracyjna: obliczenia (E, O − E, wkłady, χ²) pokazuje Ryc. 7.2 na tabeli krzyżowej.
-ch5_fig_tickets <- figure_panel(label = "Ryc. 7.1", width_mode = "text", title = "Mandaty: czy płeć ma znaczenie?",
+# narracyjna: obliczenia (E, O − E, wkłady, χ²) pokazuje „Od tabeli do χ²: mandaty a płeć” na tabeli krzyżowej.
+ch5_fig_tickets <- figure_panel(label = "Scena", width_mode = "text", title = "Mandaty: czy płeć ma znaczenie?",
   p5_scene_widget("p5_tickets", "200 kontroli drogowych",
     steps = p5_tickets_steps, config = c(p5_tickets_config, list(height = 330)),
     texts = list(

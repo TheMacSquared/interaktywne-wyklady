@@ -3,7 +3,7 @@
 # ============================================================================
 #
 # Zespół jest wymyślony, dane są prawdziwe: pełna, 17-kolumnowa wersja zbioru
-# z pakietu palmerpenguins (penguins_raw). Poza sceną z obrony (Ryc. 1.1) nie
+# z pakietu palmerpenguins (penguins_raw). Poza sceną z obrony (scena „Pytanie z obrony”) nie
 # podajemy wyników: zespół ich jeszcze nie zna, pokaże je „Projekt grupowy II”.
 
 # --- Pytanie -------------------------------------------------------

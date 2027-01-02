@@ -2,11 +2,11 @@
 // serwerze). Silnik: window.lcSF (shared/lc_stat_figures.js), rozkłady
 // i losowanie: window.lcDist (shared/lc_dist.js).
 //
-//   d03-emp   — Ryc. 1.3: próba z modelu (histogram lub słupki) i model
-//   d03-freq  — Ryc. 1.4: częstości z rzutów a prawdopodobieństwa modelu
-//   d03-unif  — Ryc. 3.1: moneta i kostki, częstości wobec 1/k
-//   d03-hist  — Ryc. 4.1: od histogramu do krzywej gęstości (krokowa)
-//   d03-ctg   — Ryc. 6.4: populacja i rozkład średnich z prób (CTG)
+//   d03-emp   — „Histogram (dane) vs krzywa gęstości (model)”: próba z modelu (histogram lub słupki) i model
+//   d03-freq  — „Porównanie: teoria vs obserwacja”: częstości z rzutów a prawdopodobieństwa modelu
+//   d03-unif  — moneta i kostki, częstości wobec 1/k
+//   d03-hist  — od histogramu do krzywej gęstości (krokowa)
+//   d03-ctg   — „Średnie z dowolnego rozkładu → normalny”: populacja i rozkład średnich z prób (CTG)
 //
 // Próba jest losowana od nowa przy zmianie kontrolek, które ją określają
 // (rozkład, liczebność), oraz przyciskiem; inne kontrolki tylko przerysowują.
@@ -43,7 +43,7 @@
 
   var FIGS = {};
 
-  // ---- Ryc. 1.3: dane a model -----------------------------------------------
+  // ---- „Histogram (dane) vs krzywa gęstości (model)”: dane a model -----------------------------------------------
   var EMP = {
     normal:   { draw: function (n) { return R.many(n, function () { return R.norm(170, 8); }); },
                 f: function (x) { return D.dnorm(x, 170, 8); }, lim: [170 - 32, 170 + 32] },
@@ -97,7 +97,7 @@
     }
   };
 
-  // ---- Ryc. 1.4: częstości a prawdopodobieństwa -----------------------------
+  // ---- „Porównanie: teoria vs obserwacja”: częstości a prawdopodobieństwa -----------------------------
   var FREQ = {
     fair:   { p: [1, 1, 1, 1, 1, 1].map(function () { return 1 / 6; }), labels: ["1", "2", "3", "4", "5", "6"] },
     loaded: { p: [0.1, 0.1, 0.1, 0.1, 0.1, 0.5], labels: ["1", "2", "3", "4", "5", "6"] },
@@ -130,7 +130,7 @@
     }
   };
 
-  // ---- Ryc. 3.1: jednostajny dyskretny ---------------------------------------
+  // ---- „Moneta i kostka”: jednostajny dyskretny ---------------------------------------
   var UNIF_K = { coin: 2, die: 6, d12: 12 };
   FIGS.unif = {
     prepare: function (state, v, vals) {
@@ -149,7 +149,7 @@
     }
   };
 
-  // ---- Ryc. 4.1: od histogramu do krzywej gęstości ----------------------------
+  // ---- od histogramu do krzywej gęstości ----------------------------
   var HIST = {
     normal: { draw: function (n) { return R.many(n, function () { return R.norm(5, 1.5); }); }, bounds: null },
     exp:    { draw: function (n) { return R.many(n, function () { return R.exp(0.5); }); }, bounds: [0, Infinity] },
@@ -212,7 +212,7 @@
     text: function (state, v, vals, step) { return S.esc(HIST_TEXT[step - 1]); }
   };
 
-  // ---- Ryc. 6.4: CTG ------------------------------------------------------------
+  // ---- „Średnie z dowolnego rozkładu → normalny”: CTG ------------------------------------------------------------
   // Populacje jak generate_population_sample() w R/shared.R.
   var POP = {
     uniform:     { min: 0, mu: 5, sigma: Math.sqrt(100 / 12), draw: function () { return R.unif(0, 10); },

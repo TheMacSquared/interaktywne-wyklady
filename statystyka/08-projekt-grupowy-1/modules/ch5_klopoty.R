@@ -26,13 +26,13 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Dwa częste kłopoty z
     że niektóre psy znajdują dom po kilku dniach, a inne czekają miesiącami.
     Schronisko udostępnia im rejestr z 2023 roku: około 1200 psów
     i 21 kolumn."),
-  pg_compare("5.1", sch_fig_question),
+  pg_compare("5.1", "Scena", sch_fig_question),
   lc_h3("Kłopot"),
   sch_problem(),
   lc_h3("Decyzja"),
   sch_decision(),
   lc_more("Rejestr i gotowa karta tego zespołu",
-    pg_compare("5.3", sch_fig_preview),
+    pg_compare("5.3", "Dane", sch_fig_preview),
     sch_karta()),
 
   lc_h2("ch5-sec-02", "Dane w dwóch tabelach"),
@@ -42,7 +42,7 @@ ch5_ui <- lecture_chapter(id = "ch5", num = "5", title = "Dwa częste kłopoty z
     w plecaku, na końcu test koncentracji. Zespół pyta szerzej, od czego
     zależy koncentracja, więc oprócz wyników testu chce wykorzystać ankietę
     o śnie i nawykach."),
-  pg_compare("5.4", tel_fig_question),
+  pg_compare("5.4", "Scena", tel_fig_question),
   lc_h3("Kłopot"),
   tel_problem(),
   lc_h3("Decyzja"),

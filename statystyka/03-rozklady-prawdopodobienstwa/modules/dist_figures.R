@@ -16,7 +16,7 @@ d03_scenarios <- function(defs, stats_fn) {
 
 # Rycina „kilka scenariuszy jednego rozkładu”: pola wyboru, wykres, lista E(X)/SD.
 # dist: "binom", "pois", "geom" (lizaki P(X = k)) albo "unif", "exp", "t",
-# "chisq", "lnorm" (gęstości). extra: dodatkowa kontrolka (np. N(0, 1) w Ryc. 5.12).
+# "chisq", "lnorm" (gęstości). extra: dodatkowa kontrolka (np. N(0, 1) w „Rozkład t-Studenta t(df)”).
 d03_overlay <- function(input_id, defs, selected, stats_fn, dist,
                         x_name = NULL, y_name = NULL, extra = NULL, normal = NULL,
                         max_height = "400px") {

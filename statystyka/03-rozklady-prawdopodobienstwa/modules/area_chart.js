@@ -1,4 +1,4 @@
-// Pole pod gęstością N(μ, σ) między dwiema granicami (Ryc. 4.3). Granice a i b
+// Pole pod gęstością N(μ, σ) między dwiema granicami („Ile osób ma „około 170 cm”?”). Granice a i b
 // przeciąga się kursorem lub palcem: wciśnięcie łapie bliższą granicę, ruch ją
 // przesuwa. Kontener: .lc-area[data-mu][data-sd][data-a][data-b][data-lo][data-hi]
 // z <div class="lc-ec" data-role="pdf"> i odczytami [data-role="a"], [data-role="b"],

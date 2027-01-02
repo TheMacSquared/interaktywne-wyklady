@@ -91,7 +91,7 @@ cas_ch4_sol5_ui <- function() {
   )
 }
 
-# Scenariusze testu korelacji (Ryc. 6.1 i 6.2): parametry losowania i teksty hipotez.
+# Scenariusze testu korelacji („Test korelacji — krok po kroku”, „Test korelacji jednostronny”): parametry losowania i teksty hipotez.
 ch4_scenario_params <- list(
   sleep_grade = list(
     r_true = 0.45, xlab = "Godziny snu", ylab = "Ocena z egzaminu",
@@ -339,7 +339,7 @@ ch4_ui <- list(
       i statystykę \\(t\\) do decyzji."),
 
     figure_panel(
-      label = "Ryc. 6.1",
+      label = "Ćwiczenie",
       title = "Test korelacji — krok po kroku",
       # Losowanie, wykresy kroków i opisy liczy przeglądarka (modules/figures.js, rycina s05_r1).
       lc_sf_figure("s05_r1", bare = TRUE, config = ch4_r1_config, body = tagList(
@@ -397,7 +397,7 @@ ch4_ui <- list(
       zmienia się tylko para hipotez."),
 
     figure_panel(
-      label = "Ryc. 6.2",
+      label = "Ćwiczenie",
       title = "Test korelacji jednostronny",
       lc_sf_figure("s05_r1b", bare = TRUE, config = ch4_r1_config, body = tagList(
         s05_hypothesis_panel(ch4_scenario_params, "ch4_scenario", one_sided = TRUE),
@@ -446,7 +446,7 @@ ch4_ui <- list(
     ),
 
     figure_panel(label = "Ćwiczenie",
-      h4("Zadanie 3 — Jak silnie czytanie i matematyka idą w parze?"),
+      h4("Jak silnie czytanie i matematyka idą w parze?"),
       p("Oblicz korelację Pearsona między ", tags$code("read"), " i ", tags$code("math"),
         ". Przed odsłonięciem rozwiązania: jakiej korelacji się spodziewać, dodatniej czy ujemnej?
         Silnej czy słabej? Zanotuj przewidywanie i sprawdź wynik."),
@@ -454,15 +454,15 @@ ch4_ui <- list(
     ),
 
     figure_panel(label = "Ćwiczenie",
-      h4("Zadanie 4 — Czy zamożniejsze okręgi uczą się lepiej?"),
+      h4("Czy zamożniejsze okręgi uczą się lepiej?"),
       p("Oblicz korelację Pearsona między ", tags$code("income"), " a ", tags$code("read"),
         ". Jaki znak ma r? Czy korelacja jest istotna? Czy można wyciągnąć wniosek
         przyczynowy — że wyższy dochód ", tags$em("powoduje"), " lepsze wyniki?"),
       lc_more("Rozwiązanie", cas_ch4_sol4_ui())
     ),
 
-    figure_panel(label = "Ćwiczenie",
-      h4("Zadanie 5 — Czy przeładowane klasy szkodzą wynikom?"),
+    figure_panel(label = "Ćwiczenie", ref = "przeladowane-klasy",
+      h4("Czy przeładowane klasy szkodzą wynikom?"),
       p("Oblicz korelację Pearsona między ", tags$code("student_teacher_ratio"),
         " (STR) a ", tags$code("read"),
         ". Dlaczego korelacja jest ujemna? Czy jest istotna statystycznie?

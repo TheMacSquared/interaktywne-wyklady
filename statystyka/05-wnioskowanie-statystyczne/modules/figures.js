@@ -5,12 +5,12 @@
 // w modules/figures.R); tutaj jest to, co zależy od losowania i suwaków.
 //
 // Rozdział 1 (logika testu):
-//   s05_case   — Ryc. 1.2: eksperyment „telefon w plecaku / na biurku” (losowanie, pudełka)
-//   s05_sim    — Ryc. 3.3: powtórzone eksperymenty pod H₀ (histogram różnic)
-//   s05_power  — Ryc. 3.2: moc testu i błędy dla dwóch grup (α, różnica, n w grupie)
-//   s05_quiz   — Ryc. 3.9: quiz „odrzucić czy nie?” (bez wykresu)
+//   s05_case   — „Wyniki eksperymentu”: eksperyment „telefon w plecaku / na biurku” (losowanie, pudełka)
+//   s05_sim    — powtórzone eksperymenty pod H₀ (histogram różnic)
+//   s05_power  — moc testu i błędy dla dwóch grup (α, różnica, n w grupie)
+//   s05_quiz   — quiz „odrzucić czy nie?” (bez wykresu)
 //
-// Wynik eksperymentu z Ryc. 1.2 jest wspólny dla Ryc. 3.3 (store.caseData);
+// Wynik eksperymentu z „Wyniki eksperymentu” jest wspólny dla „Powtórzone eksperymenty pod H₀” (store.caseData);
 // po nowym losowaniu rycina zależna dostaje zdarzenie lc:sf-redraw.
 // Funkcje liczące są w window.lcS05 (testy: tests/js/stat05.test.js).
 (function () {
@@ -238,7 +238,7 @@
     if (n === 1) return "istotna różnica";
     return n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? "istotne różnice" : "istotnych różnic";
   }
-  // Ryc. 10.1: test t dwóch grup o tej samej liczebności n i rozrzucie 1 dla różnicy średnich d.
+  // „p kontra d: to nie to samo”: test t dwóch grup o tej samej liczebności n i rozrzucie 1 dla różnicy średnich d.
   function effectTest(d, n) {
     var t = d / Math.sqrt(2 / n), df = 2 * n - 2, a = Math.abs(d);
     return { t: t, df: df, p: 2 * D.pt(-Math.abs(t), df), label: a < 0.2 ? "pomijalna" : a < 0.5 ? "mała" : a < 0.8 ? "średnia" : "duża" };
@@ -513,7 +513,7 @@
   figures.s05_t1b = t1Fig(true);
 
   // ---- Rozdział 5: jedna zmienna jakościowa (test dwumianowy) -------------------
-  // Jedna wspólna próba (liczba sukcesów k w n próbach) dla Ryc. 5.1–5.3.
+  // Jedna wspólna próba (liczba sukcesów k w n próbach) dla „Test dwumianowy — krok po kroku”–„Porównanie wyników: dwumianowy vs z-test”.
   store.b1 = null;
   function b1Controls() {
     var sc = document.getElementById("ch3_scenario"), n = document.getElementById("ch3_n");
@@ -591,7 +591,7 @@
   figures.s05_b1 = b1Fig(false);
   figures.s05_b1b = b1Fig(true);
 
-  // Ryc. 5.3: test dwumianowy a test proporcji (z) na tej samej próbie; bez wykresu.
+  // „Porównanie wyników: dwumianowy vs z-test”: test dwumianowy a test proporcji (z) na tej samej próbie; bez wykresu.
   figures.s05_bcmp = {
     act: function (state) { state.asked = true; },
     update: function (el, state) {
@@ -697,7 +697,7 @@
     return '<div class="lc-tbl-block">' + (pct ? '<p class="lc-tbl-lead"><b>% wierszowe:</b> każdy wiersz sumuje się do 100.</p>' : "") +
       '<div class="lc-tbl-scroll" tabindex="0" role="region" aria-label="' + e(o.label) + '"><table class="lc-tbl is-fit">' + head + body + foot + "</table></div></div>";
   }
-  // Jedna wspólna tabela dla Ryc. 7.3 (kroki) i 7.4 (χ² a Fisher); po zmianie scenariusza albo n jest nieaktualna.
+  // Jedna wspólna tabela dla „Test χ² niezależności — krok po kroku” (kroki) i 7.4 (χ² a Fisher); po zmianie scenariusza albo n jest nieaktualna.
   store.x2 = null;
   function x2Controls() {
     var sc = document.getElementById("ch5_scenario"), n = document.getElementById("ch5_n");
@@ -759,7 +759,7 @@
     noteKey: function () { return x2Data() ? "data" : "empty"; }
   };
 
-  // Ryc. 7.4: test χ² a test dokładny Fishera na tej samej tabeli; bez wykresu.
+  // „Porównanie: χ² vs Fisher”: test χ² a test dokładny Fishera na tej samej tabeli; bez wykresu.
   figures.s05_x2cmp = {
     act: function (state) { state.asked = true; },
     update: function (el, state) {
@@ -869,7 +869,7 @@
     noteKey: function (vals, state) { return state.d ? "data" : "empty"; }
   };
 
-  // Ryc. 8.2: dane sparowane „przed i po”; próba nieaktualna po zmianie suwaków albo scenariusza.
+  // „Test t dla danych sparowanych: przed i po”: dane sparowane „przed i po”; próba nieaktualna po zmianie suwaków albo scenariusza.
   // Napisy scenariuszy: korepetycje (wynik w punktach) i susza (NDVI tych samych pól, IDSiK).
   var PAIRED = {
     tutoring: { first: "Przed", second: "Po", axis: "Moment", y: "Wynik", diff: "po − przed", unit: " pkt", digits: 2,
@@ -919,7 +919,7 @@
   };
 
   // ---- Rozdział 9: ANOVA i porównania par -------------------------------------
-  // Ryc. 9.2: rysunki dla 2–8 grup są w dokumencie (R); tu licznik grup i odczyty.
+  // „Dodaj grupy i obserwuj inflację błędu I rodzaju”: rysunki dla 2–8 grup są w dokumencie (R); tu licznik grup i odczyty.
   figures.s05_fwer = {
     init: function (state) { state.k = 2; },
     act: function (state, action) { state.k = action === "reset" ? 2 : Math.min(state.k + 1, 8); },
@@ -932,7 +932,7 @@
     noteKey: function (vals, state) { return String(state.k); }
   };
 
-  // Ryc. 9.5 i 9.7 pracują na jednych danych; po zmianie scenariusza albo n dane są nieaktualne.
+  // „ANOVA jednoczynnikowa”, „Games-Howell” pracują na jednych danych; po zmianie scenariusza albo n dane są nieaktualne.
   store.anova = null;
   function anovaControls() {
     var sc = document.getElementById("ch7_scenario"), n = document.getElementById("ch7_n"), v = document.getElementById("ch7_var");
@@ -984,7 +984,7 @@
     noteKey: function () { return anovaGroups() ? "data" : "empty"; }
   };
 
-  // Ryc. 9.7: porównania par Gamesa-Howella na danych z Ryc. 9.5 (macierz p, wykres różnic, lista).
+  // „Games-Howell”: porównania par Gamesa-Howella na danych z „ANOVA jednoczynnikowa” (macierz p, wykres różnic, lista).
   figures.s05_gh = {
     act: function (state) { state.asked = true; },
     prepare: function (state) {
@@ -1038,7 +1038,7 @@
   };
 
   // ---- Rozdział 10: siła efektu ------------------------------------------------
-  // Ryc. 10.1: ten sam efekt d przy różnych n daje różne p. Pozostałe ryciny rozdziału
+  // „p kontra d: to nie to samo”: ten sam efekt d przy różnych n daje różne p. Pozostałe ryciny rozdziału
   // (przykłady w surowych liczbach) opisuje R wariantami (modules/figures.R).
   figures.s05_dist = {
     draw: function (v, P, k, state, vals) {

@@ -2,16 +2,16 @@
 // i wyniki testów z serwera). Silnik: window.lcSF (shared/lc_stat_figures.js), rozkłady
 // i losowanie: window.lcDist, testy: window.lcStats (shared/lc_stats.js).
 //
-//   s06_normality  — Ryc. 1.1: histogram i wykres Q-Q wylosowanej próby
-//   s06_sw         — Ryc. 1.2: test Shapiro–Wilka dla próby z Ryc. 1.1 (bez wykresu)
-//   s06_power      — Ryc. 1.3: odsetek odrzuceń H₀ a liczebność (dane z R)
-//   s06_transform  — Ryc. 1.4: wykres Q-Q danych surowych i po logarytmowaniu
-//   s06_box        — Ryc. 2.1: dwie grupy o różnej wariancji
-//   s06_levene     — Ryc. 2.2: testy Levene'a i Bartletta dla danych z Ryc. 2.1 (bez wykresu)
-//   s06_ttests     — Ryc. 2.3: test t Studenta i Welcha dla danych z Ryc. 2.1 (bez wykresu)
-//   s06_sim        — Ryc. 3.1: 500 prób z prawdziwą H₀, χ² a Fisher
+//   s06_normality  — „Histogram + Q-Q plot”: histogram i wykres Q-Q wylosowanej próby
+//   s06_sw         — „Shapiro–Wilk — wynik obok Q-Q plotu”: test Shapiro–Wilka dla próby z „Histogram + Q-Q plot” (bez wykresu)
+//   s06_power      — „Jak często Shapiro-Wilk odrzuca normalność”: odsetek odrzuceń H₀ a liczebność (dane z R)
+//   s06_transform  — „Efekt transformacji logarytmicznej”: wykres Q-Q danych surowych i po logarytmowaniu
+//   s06_box        — dwie grupy o różnej wariancji
+//   s06_levene     — „Levene i Bartlett”: testy Levene'a i Bartletta dla danych z „Dwie grupy o różnej wariancji” (bez wykresu)
+//   s06_ttests     — test t Studenta i Welcha dla danych z „Dwie grupy o różnej wariancji” (bez wykresu)
+//   s06_sim        — „χ² a Fisher przy małych n”: 500 prób z prawdziwą H₀, χ² a Fisher
 //
-// Dane wylosowane na Ryc. 1.1 i 2.1 są wspólne dla paneli, które je testują (store);
+// Dane wylosowane na „Histogram + Q-Q plot”, „Dwie grupy o różnej wariancji” są wspólne dla paneli, które je testują (store);
 // po nowym losowaniu panele zależne dostają zdarzenie lc:sf-redraw.
 // Funkcje liczące są w window.lcS06 (testy: tests/js/stat06.test.js).
 (function () {

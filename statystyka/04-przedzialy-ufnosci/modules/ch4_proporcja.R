@@ -330,7 +330,7 @@ ch4_ui <- list(
       Przycisk „Nowa próba” losuje kolejnych 50 odpowiedzi."),
 
     figure_panel(
-      label = "Ryc. 4.1",
+      label = "Rycina", ref = "przedzial-proporcji",
       width_mode = "wide",
       # Rysuje modules/fig_41.js: kropki próby, pasek 100% i ramka przedziału (od 2026-11-20).
       lc_step_widget("ch4_step",
@@ -412,7 +412,7 @@ ch4_ui <- list(
       osób zadowolonych z usługi wynosi 70% i 50%."),
 
     figure_panel(
-      label = "Ryc. 4.3",
+      label = "Rycina",
       width_mode = "wide",
       # Rysuje modules/fig_41.js (od 2026-11-20): dwa paski 100%, niżej oś różnicy z zerem.
       lc_step_widget("ch4_ddstep",
@@ -429,7 +429,7 @@ ch4_ui <- list(
       a SE różnicy około 0.088, czyli mniej niż suma 0.124. Margines błędu to
       \\(1.96 \\cdot 0.088 \\approx 0.17\\), więc przedział dla różnicy ma
       szerokość około 34 punktów procentowych. To więcej niż przedział dla
-      jednej proporcji na Ryc. 4.1, choć każda z prób jest większa, bo przedział
+      jednej proporcji na rycinie {@przedzial-proporcji}, choć każda z prób jest większa, bo przedział
       różnicy zbiera niepewność z obu prób."),
 
     lc_p("Pionowa linia w zerze oznacza brak różnicy. Przedział, który jej nie
@@ -455,7 +455,7 @@ ch4_ui <- list(
     lc_h3("Przedział dla jednej proporcji", num = "A"),
 
     figure_panel(
-      label = "Przykład A1",
+      label = "Ćwiczenie",
       title = "Sondaż wyborczy — czytanie pojedynczego CI",
       p("Pracownia sondażowa zapytała 400 wyborców, czy poprą partię X.
         212 odpowiedziało TAK, czyli ", withMathJax("\\(\\hat{p} = 0.53\\)"),
@@ -466,7 +466,7 @@ ch4_ui <- list(
     lc_h3("Przedział dla różnicy proporcji", num = "B"),
 
     figure_panel(
-      label = "Przykład B1",
+      label = "Ćwiczenie",
       title = "Lek a placebo — odsetek wyleczonych",
       p("Badamy nowy lek przeciwbólowy.
         ", tags$b("Lek:"), " 200 pacjentów, 124 zgłosiło ustąpienie bólu (62%).
@@ -475,8 +475,8 @@ ch4_ui <- list(
     ),
 
     figure_panel(
-      label = "Przykład B2",
-      title = "Dwie linie produkcyjne — odsetek braków",
+      label = "Ćwiczenie",
+      title = "Dwie linie produkcyjne — odsetek braków", ref = "dwie-linie",
       p("Porównujemy dwie linie produkcyjne pod względem odsetka wadliwych produktów.
         ", tags$b("Linia A:"), " skontrolowano 250 sztuk, 22 wadliwe (8.8%).
         ", tags$b("Linia B:"), " skontrolowano 250 sztuk, 18 wadliwych (7.2%)."),
@@ -484,8 +484,8 @@ ch4_ui <- list(
     ),
 
     figure_panel(
-      label = "Przykład B3",
-      title = "Pułapka małej próby",
+      label = "Ćwiczenie",
+      title = "Pułapka małej próby", ref = "mala-proba",
       p("Pilotaż nowej procedury BHP w dwóch zakładach.
         ", tags$b("Zakład A:"), " 30 pracowników, 6 miało wypadek (20%).
         ", tags$b("Zakład B:"), " 30 pracowników, 9 miało wypadek (30%).
@@ -497,18 +497,18 @@ ch4_ui <- list(
     lc_h3("Wiele grup — forest plot", num = "C"),
 
     figure_panel(
-      label = "Przykład C1",
-      title = "Cztery szpitale — odsetek powikłań pooperacyjnych",
+      label = "Ćwiczenie",
+      title = "Cztery szpitale — odsetek powikłań pooperacyjnych", ref = "cztery-szpitale",
       p("Porównujemy odsetek powikłań po tej samej operacji w czterech szpitalach.
         Dla każdego znamy liczbę wykonanych zabiegów i liczbę powikłań.
         Kolejne kroki pokazują liczby, proporcje i przedziały."),
       ch4_case_ui("C1")
     ),
 
-    lc_p("Przypadki powtarzają kilka lekcji. W B2 i B3 obserwowana różnica nie wystarcza do wniosku: w B3 dziesięć
+    lc_p("Przypadki powtarzają kilka lekcji. W ćwiczeniach {@dwie-linie} i {@mala-proba} obserwowana różnica nie wystarcza do wniosku: w ćwiczeniu {@mala-proba} dziesięć
       punktów procentowych różnicy przy 30 osobach w grupie daje przedział od
       -32 do +12 punktów, który obejmuje zero i różnice w obu kierunkach.
-      W C1 szpital D (20.6% powikłań) odstaje od pozostałych trzech (od 5.6%
+      W ćwiczeniu {@cztery-szpitale} szpital D (20.6% powikłań) odstaje od pozostałych trzech (od 5.6%
       do 10%), bo jego przedział nie nakłada się z żadnym innym. Porównywanie
       nakładania się osobnych przedziałów jest jednak kryterium ostrożnym.
       Jak pokazał rozdział 3, o różnicy dwóch grup rozstrzyga przedział

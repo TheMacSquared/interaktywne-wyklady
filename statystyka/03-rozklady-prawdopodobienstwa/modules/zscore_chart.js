@@ -1,9 +1,9 @@
-// Kalkulator z-score w ECharts (Ryc. 5.4). Pola μ, σ, x
+// Kalkulator z-score w ECharts. Pola μ, σ, x
 // ([data-role="mu|sd|x"] — zwykłe <input type="number">), x także przeciągany po wykresie.
 // data-mode="two": dwa wykresy pod sobą (skala x i skala z, wyrównane);
 // data-mode="dual": jedna krzywa z dwiema osiami pod spodem (x i z).
 // Odczyty: [data-role="z"] i [data-role="calc"] (jedna linia wzoru).
-// Wzorzec jak area_chart.js (Ryc. 4.3).
+// Wzorzec jak area_chart.js („Ile osób ma „około 170 cm”?”).
 (function () {
   var Charts = window.lcCharts;
   var alpha = Charts.alpha;

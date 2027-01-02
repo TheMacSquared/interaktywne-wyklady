@@ -1,5 +1,5 @@
 function scatterArt(key, data, variant) {
-  const quartet = key === '5.1', direction = key === '4.2';
+  const quartet = key === 'anscombe', direction = key === 'direction';
   const [left,right,bottom,top] = quartet ? [2,20,2,14] : direction ? [-3.3,3.3,-3.3,3.3] : [-3.5,3.5,-2,11];
   const w = data.length===1 ? 390 : 230;
   const X = x=>36+w*(x-left)/(right-left), Y = y=>225-182*(y-bottom)/(top-bottom);
@@ -22,7 +22,7 @@ function scatterArt(key, data, variant) {
     }
     const ends=quartet?[left,right]:[Math.min(...x),Math.max(...x)];
     out+=path(ends.map((v,j)=>(j?'L':'M')+X(v)+' '+Y(fit[0]+fit[1]*v)).join(''),'var(--upwr-accent)',
-      'stroke-width="2.5"'+(key==='5.2'?' stroke-dasharray="7 4"':''));
+      'stroke-width="2.5"'+(key==='parabola'?' stroke-dasharray="7 4"':''));
     out+=x.map((v,j)=>'<circle cx="'+X(v)+'" cy="'+Y(y[j])+'" r="'+(quartet?5:3.4)+'" fill="'+
       (quartet || variant==='A'?'var(--sea)':'var(--paper)')+'" fill-opacity=".8" stroke="var(--sea)" stroke-width="1.5"/>').join('');
     return '<svg viewBox="0 0 '+(w+66)+' 257" role="img" aria-label="'+label+'">'+out+'</svg>';

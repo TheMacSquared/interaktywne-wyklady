@@ -53,7 +53,7 @@ s8p6_stages <- list(1, 2, 3)
 s8p6_lab <- c("Cz", "St", "W")
 s8p6_lit <- apply(s8pb_st3, 1, function(up) s8p_rbd_works(s8p6_stages, up))
 
-s8p_6_ui <- s8p_panel("P6", "galeria", "Układ szeregowy: osiem stanów trzech elementów", s8p_css,
+s8p_6_ui <- s8p_panel("P6", "Rycina", "Układ szeregowy: osiem stanów trzech elementów", s8p_css,
   s8p_svg(800, s8pb_height(8), "Osiem stanów szeregu czujnik, sterownik, wentylator jako osiem małych schematów. Lampka świeci tylko w stanie, w którym działają wszystkie trzy elementy.",
     s8pb_tiles(s8pb_st3, s8p6_lit, function(cx, y, up) s8pb_mini(cx, y, s8p6_stages, s8p6_lab, up))),
   tags$p(class = "s8p-caption", "Trzy elementy mogą być w ośmiu stanach. Nawias podaje stany czujnika (Cz), sterownika (St) i wentylatora (W): 1 działa, 0 zawiódł. W szeregu lampka świeci w jednym kaflu."),
@@ -83,7 +83,7 @@ s8p8_views <- list(
     "świeci: 0.92 · 0.95 = 0.874")
 )
 
-s8p_8_ui <- s8p_views_ui("P8", "galeria", "Układ równoległy: cztery stany dwóch wentylatorów",
+s8p_8_ui <- s8p_views_ui("P8", "Rycina", "Układ równoległy: cztery stany dwóch wentylatorów",
   s8p_seg("view", "Układ", c("Równoległy" = "parallel", "Szeregowy" = "series")), s8p8_views)
 
 # ============================================================================
@@ -110,14 +110,14 @@ s8p12_svg <- function(key, probs = s8p12_prob) {
       scale = if (key == "parallel") .7 else .72), probs = probs))
 }
 
-s8p_12_ui <- s8p_panel("P12", "pojęcie", "Tabela stanów jako osiem schematów", s8p_css,
+s8p_12_ui <- s8p_panel("P12", "Rycina", "Tabela stanów jako osiem schematów", s8p_css,
   s8p12_svg("mixed"),
   tags$p(class = "s8p-caption", "Sterownik C (0.98) w szeregu z wentylatorami 1 (0.92) i 2 (0.95). Nawias to (x_C, x_1, x_2), liczba pod schematem to prawdopodobieństwo stanu. Niezawodność systemu jest sumą liczb ze świecących kafli."),
   tags$p(class = "s8p-read", sprintf("%s = %s", paste(s8p_fix(s8p12_prob[s8p12_lit("mixed")], 5), collapse = " + "), s8p_fix(s8p12_r_of("mixed"), 5)))
 )
 
 # Panel otwierający rozdział o funkcji struktury: te same kafle bez prawdopodobieństw.
-s8p_12_open_ui <- figure_panel(label = "Stany", title = "Osiem stanów układu mieszanego", width_mode = "wide",
+s8p_12_open_ui <- figure_panel(label = "Rycina", title = "Osiem stanów układu mieszanego", width_mode = "wide",
   s8p_css, s8p12_svg("mixed", probs = NULL),
   lc_caption("Sterownik C w szeregu z wentylatorami 1 i 2. Nawias to stany (x_C, x_1, x_2): 1 działa, 0 zawiódł. Napis w rogu kafla to stan systemu φ."))
 
@@ -133,12 +133,12 @@ s8p13_views <- lapply(names(s8p12_structs), function(key) {
 })
 names(s8p13_views) <- names(s8p12_structs)
 
-s8p_13_ui <- s8p_views_ui("P13", "galeria", "Oszacowanie R systemu koherentnego: między szeregiem a układem równoległym",
+s8p_13_ui <- s8p_views_ui("P13", "Rycina", "Oszacowanie R systemu koherentnego: między szeregiem a układem równoległym",
   s8p_seg("view", "Układ tych samych elementów", c("Szeregowy" = "series", "Mieszany" = "mixed", "Równoległy" = "parallel"), selected = "series"),
   s8p13_views)
 
 # Panel „Dwa warunki koherentności” (rozdział 5): statyczne karty przed panelem P25.
-s8p_koh_ui <- figure_panel(label = "System koherentny", title = "Dwa warunki koherentności", width_mode = "wide",
+s8p_koh_ui <- figure_panel(label = "Rycina", title = "Dwa warunki koherentności", width_mode = "wide",
   s8p_css,
   s8p_cards_svg(list(
     list("Monotoniczność", "Naprawa nigdy nie szkodzi.", "φ nie maleje, gdy element zaczyna działać"),
@@ -230,7 +230,7 @@ s8p25_views <- list(
   B = list(svg = s8p25_svg("B"), text = s8p25_el_text(3, "wentylatora 2", "gdy sterownik działa, a wentylator 1 stoi"),
     read = sprintf("Wentylator 2 rozstrzyga w %d z 4 sytuacji", s8p25_crit[3]))
 )
-s8p_25_ui <- s8p_views_ui("P25", "pojęcie", "System koherentny: monotoniczność na ośmiu stanach",
+s8p_25_ui <- s8p_views_ui("P25", "Rycina", "System koherentny: monotoniczność na ośmiu stanach",
   s8p_seg("view", "Pokaż", c("Naprawa nie szkodzi" = "mono", "Czy C jest istotny?" = "C", "Czy 1?" = "A", "Czy 2?" = "B")),
   s8p25_views,
   lc_caption("System jest koherentny, gdy spełnia oba warunki: żadna strzałka nie gasi lampki i każdy element ma choć jedną grubą strzałkę."))
@@ -253,7 +253,7 @@ s8p14_mini <- function(cx, y, up) {
     sprintf('<circle class="s8p-lamp%s" cx="%g" cy="%g" r="9"/>', if (on) " is-on" else "", cx + 56, y))
 }
 
-s8p_14_ui <- s8p_panel("P14", "przypadek brzegowy", "Układ niekoherentny: naprawa elementu psuje system", s8p_css,
+s8p_14_ui <- s8p_panel("P14", "Rycina", "Układ niekoherentny: naprawa elementu psuje system", s8p_css,
   s8p_svg(800, 196, "Cztery stany elementów 1 i 2 dla funkcji fi równej x 1 razy jeden minus x 2. Lampka świeci tylko, gdy element 1 działa, a 2 zawiódł; po naprawie elementu 2 gaśnie.",
     s8pb_tiles(s8p14_st, s8p14_lit, s8p14_mini, th = 130),
     # strzałka „naprawa 2” od kafla (1, 0) do kafla (1, 1)
@@ -285,6 +285,6 @@ s8p20_views <- lapply(1:3, function(k) {
 })
 names(s8p20_views) <- c("1", "2", "3")
 
-s8p_20_ui <- s8p_views_ui("P20", "galeria", "k z n: od układu równoległego do szeregu",
+s8p_20_ui <- s8p_views_ui("P20", "Rycina", "k z n: od układu równoległego do szeregu",
   s8p_seg("view", "Ile czujników musi działać", c("1 z 3" = "1", "2 z 3" = "2", "3 z 3" = "3"), selected = "2"),
   s8p20_views)

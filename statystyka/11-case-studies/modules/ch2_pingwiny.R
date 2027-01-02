@@ -105,7 +105,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "ANOVA Welcha i test Ga
     nazw testów: metody dobierzemy w kolejnych krokach, gdy poznamy dane."),
 
   figure_panel(
-    label = "Karta projektu",
+    label = "Karta projektu", art = "project-card",
     title = "Trzy gatunki pingwinów",
     case_karta(c(
       temat        = "Czy trzy gatunki pingwinów różnią się przeciętną masą ciała, o ile, i czy wniosek zależy od płci ptaków.",
@@ -123,7 +123,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "ANOVA Welcha i test Ga
 
   # Mapa kroków zamiast listy numerowanej
   figure_panel(
-    label = "Ryc. 2.1",
+    label = "Rycina",
     title = "Przebieg analizy",
     case_pipeline(case_steps_ch2)
   ),
@@ -139,7 +139,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "ANOVA Welcha i test Ga
     pojedynczymi ptakami. Odczyty podają średnią masę gatunku."),
 
   figure_panel(
-    label = "Ryc. 2.2",
+    label = "Rycina",
     title = "Masa ciała w trzech gatunkach",
     lc_toolbar(lc_readouts(ch2_desc_reads_ui())),
     ch2_desc_fig()
@@ -167,7 +167,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "ANOVA Welcha i test Ga
     i ", gloss("test Levene'a", "testem Levene'a"), "."),
 
   figure_panel(
-    label = "Ryc. 2.3",
+    label = "Rycina",
     title = "Wykresy Q-Q masy ciała w gatunkach",
     ch2_qq_fig(),
     ch2_assump_table_ui()
@@ -235,7 +235,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "ANOVA Welcha i test Ga
   ),
 
   figure_panel(
-    label = "Ryc. 2.4",
+    label = "Rycina",
     title = "Różnice średnich masy między parami gatunków",
     lc_toolbar(lc_readouts(ch2_welch_reads_ui())),
     ch2_gh_fig(),
@@ -292,7 +292,7 @@ ch2_ui <- lecture_chapter(id = "ch2", num = "2", title = "ANOVA Welcha i test Ga
     porównuje gatunki osobno wśród samic i wśród samców."),
 
   figure_panel(
-    label = "Ryc. 2.5",
+    label = "Rycina",
     title = "Masa ciała gatunków osobno dla samic i samców",
     ch2_sex_fig()
   ),

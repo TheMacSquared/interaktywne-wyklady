@@ -111,7 +111,7 @@ i10re_11_svg <- function(k) {
     sprintf("Wynik: około %d okresów pracy na %s bez ochrony.", round(R$loss), format(i10p11_n, big.mark = " ", scientific = FALSE)))[k], p)
 }
 
-i10p_11b_ui <- i10p_frames_ui("P11B", "scena", "Ile z 10 000 okresów pracy kończy się utratą ochrony?", i10re_11_frames,
+i10p_11b_ui <- i10p_frames_ui("P11B", "Scena", "Ile z 10 000 okresów pracy kończy się utratą ochrony?", i10re_11_frames,
   function(i) i10re_11_svg(i), proto = FALSE)
 
 # ============================================================================
@@ -210,5 +210,5 @@ i10p_12_ui <- tagList(
     html[data-lc-theme='dark'] [data-proto='P12'] .i10p-fill-idle { fill: #2d4a6c; stroke: #2d4a6c; }
     html[data-lc-theme='dark'] [data-proto='P12'] .i10re-dem { stroke: #ffffff; }
   ")),
-  i10p_frames_ui("P12", "scena", "Czy roczne ryzyko utraty ochrony wynosi 64%?", i10re_12_frames,
+  i10p_frames_ui("P12", "Scena", "Czy roczne ryzyko utraty ochrony wynosi 64%?", i10re_12_frames,
     function(i) i10re_12_svg(i), proto = FALSE))

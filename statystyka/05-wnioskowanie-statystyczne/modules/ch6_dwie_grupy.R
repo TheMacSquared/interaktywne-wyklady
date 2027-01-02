@@ -5,7 +5,7 @@
 .ch6_cas <- read.csv(file.path(app_dir, "dane", "caschools.csv"),
                      stringsAsFactors = FALSE)
 
-# Statyczne dane do widgetu porównania sparowany vs. niesparowany (Ryc. 8.3)
+# Statyczne dane do widgetu porównania sparowany vs. niesparowany („Błąd wykruszania próby: sparowane vs. niesparowane na tych samych danych”)
 .ch6_compare <- local({
   przed_paired  <- c(132, 138, 145, 141, 136, 152, 143, 139,
                      147, 134, 148, 141, 137, 144, 150)
@@ -172,10 +172,10 @@ cas_ch6_sol7_ui <- function() {
   )
 }
 
-# Nazwy zmiennych do zdań hipotezy (Ryc. 8.1).
+# Nazwy zmiennych do zdań hipotezy („Porównanie dwóch grup”).
 ch6_ind_var_names <- c(wzrost = "wzrost", waga = "waga", srednia_ocen = "średnia ocen", czas_dojazdu = "czas dojazdu",
                        temp_sat = "temperatura powierzchni")
-# Grupy porównywane w Ryc. 8.1: studenci według płci albo, w scenariuszu kierunkowym (IDSiK),
+# Grupy porównywane w „Porównanie dwóch grup”: studenci według płci albo, w scenariuszu kierunkowym (IDSiK),
 # punkty pomiaru temperatury powierzchni z satelity w terenach zielonych i w mieście.
 ch6_ind_groups <- function(var) {
   if (var == "temp_sat") list(a = "Z", b = "M", h0 = "w terenach zielonych i w mieście", ha = "między terenami zielonymi a miastem")
@@ -324,7 +324,7 @@ ch6_ui <- list(
       wyspą ciepła."),
 
     figure_panel(
-      label = "Ryc. 8.1",
+      label = "Piaskownica",
       title = "Porównanie dwóch grup",
       # Losowanie, wykresy kroków, tabelę i opisy liczy przeglądarka (modules/figures.js, rycina s05_ind).
       lc_sf_figure("s05_ind", bare = TRUE, body = tagList(
@@ -422,7 +422,7 @@ ch6_ui <- list(
       o 0.05."),
 
     figure_panel(
-      label = "Ryc. 8.2",
+      label = "Piaskownica",
       title = "Test t dla danych sparowanych: przed i po",
       lc_sf_figure("s05_paired",
         control = list(
@@ -480,7 +480,7 @@ ch6_ui <- list(
     ),
 
     figure_panel(
-      label = "Ryc. 8.3",
+      label = "Rycina",
       title = "Błąd wykruszania próby: sparowane vs. niesparowane na tych samych danych",
       lc_plots(
         tags$div(
@@ -551,7 +551,7 @@ ch6_ui <- list(
     ),
 
     figure_panel(label = "Ćwiczenie",
-      h4("Zadanie 6 — Czy typ szkoły różnicuje wyniki z czytania?"),
+      h4("Czy typ szkoły różnicuje wyniki z czytania?"),
       p("Okręgi dzielą się na szkoły ", tags$code("KK-06"), " i ", tags$code("KK-08"),
         ". Przetestuj, czy średnie wyniki ", tags$code("read"),
         " różnią się między grupami. Wykonaj test t dla prób niezależnych.
@@ -560,7 +560,7 @@ ch6_ui <- list(
     ),
 
     figure_panel(label = "Ćwiczenie",
-      h4("Zadanie 7 — Duże klasy czy małe — czy STR ma znaczenie?"),
+      h4("Duże klasy czy małe — czy STR ma znaczenie?"),
       p("Utwórz zmienną binarną: ",
         tags$code("high_str = (student_teacher_ratio > 20)"),
         ". Porównaj wyniki ", tags$code("read"),

@@ -167,4 +167,4 @@ z6p17_svg <- function(step) {
 }
 
 z6p_17_ui <- tagList(z6p17_css,
-  z6p_frames_ui("P17", "przykłady", "Interwencje w praktyce", z6p17_frames, z6p17_svg, proto = FALSE))
+  z6p_frames_ui("P17", "Ćwiczenie", "Interwencje w praktyce", z6p17_frames, z6p17_svg, proto = FALSE))

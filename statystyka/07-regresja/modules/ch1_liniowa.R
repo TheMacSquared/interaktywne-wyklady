@@ -88,7 +88,7 @@ ch1_ui <- list(
 
     # Rycina z β₀, β₁ i ε na jednej prostej
     figure_panel(
-      label = "Ryc. 1.1", title = "Z czego składa się prosta regresji",
+      label = "Rycina", title = "Z czego składa się prosta regresji",
       width_mode = "text",
       ch1_anatomy_fig()
     ),
@@ -108,7 +108,7 @@ ch1_ui <- list(
       gloss("odchylenie standardowe", "odchylenia standardowego"), "."),
 
     figure_panel(
-      label = "Ryc. 1.2", title = "Co robią β₀, β₁ i szum?",
+      label = "Piaskownica", title = "Co robią β₀, β₁ i szum?",
       full_width = TRUE,
       # Wykres i opis liczy przeglądarka (modules/figures.js, rycina s07_beta).
       lc_sf_figure("s07_beta", config = ch1_beta_config,
@@ -160,7 +160,7 @@ ch1_ui <- list(
       losowej próbie 65 punktów."),
 
     figure_panel(
-      label = "Ryc. 1.3",
+      label = "Rycina",
       full_width = TRUE,
       # Losowanie, kroki i opisy liczy przeglądarka (modules/figures.js, rycina s07_corr).
       lc_sf_figure("s07_corr", bare = TRUE, body =
@@ -200,9 +200,9 @@ ch1_ui <- list(
 
     # PROTOTYP SCENY (2026-10-08): napisz kolokwium — regresja do średniej
     figure_panel(
-      label = "Prototyp sceny",
+      label = "Scena",
       width_mode = "text",
-      scene_widget("ch1_sc_rtm", "Dwa kolokwia: co się dzieje z najlepszymi?",
+      scene_widget("ch1_sc_rtm", lc_proto_title("Dwa kolokwia: co się dzieje z najlepszymi?"),
         steps = c("Kolokwium", "Najlepsi", "Drugie podejście", "Umiejętność"),
         labels = c("Napisz kolokwium", "Napisz kolokwium", "Napisz oba kolokwia", "Napisz oba kolokwia"),
         options = list(
@@ -233,7 +233,7 @@ ch1_ui <- list(
       do średniego wyniku wybranej grupy na drugim kolokwium."),
 
     figure_panel(
-      label = "Ryc. 1.4", title = "Najlepsi i najsłabsi na drugim kolokwium",
+      label = "Rycina", title = "Najlepsi i najsłabsi na drugim kolokwium",
       full_width = TRUE,
       ch1_rtm_fig()
     ),
@@ -338,7 +338,7 @@ ch1_ui <- list(
       z inną prostą."),
 
     figure_panel(
-      label = "Ryc. 1.5",
+      label = "Rycina",
       full_width = TRUE,
       # Losowanie, kroki i opisy liczy przeglądarka (modules/figures.js, rycina s07_ols).
       lc_sf_figure("s07_ols", bare = TRUE, body =
@@ -450,9 +450,9 @@ ch1_ui <- list(
 
     # PROTOTYP SCENY (2026-10-08): zbierz grupę — b₁ od próby do próby
     figure_panel(
-      label = "Prototyp sceny",
+      label = "Scena",
       width_mode = "text",
-      scene_widget("ch1_sc_slope", "Godziny nauki i wynik: nachylenie z kolejnych grup",
+      scene_widget("ch1_sc_slope", lc_proto_title("Godziny nauki i wynik: nachylenie z kolejnych grup"),
         steps = c("Grupa", "Powtarzamy", "Prawdziwe β₁"),
         labels = c("Zbierz grupę", "Zbierz grupę", "Zbierz grupę"),
         more_from = 2,
@@ -482,7 +482,7 @@ ch1_ui <- list(
       nachyleniu."),
 
     figure_panel(
-      label = "Ryc. 1.6", title = "Kiedy nachylenie jest istotne?",
+      label = "Rycina", title = "Kiedy nachylenie jest istotne?",
       full_width = TRUE,
       # Opis wykresu, tabelę i wniosek dla każdego scenariusza liczy R przy budowaniu (modules/figures.R).
       ch1_pval_fig()
@@ -549,7 +549,7 @@ ch1_ui <- list(
       swoją ocenę z odpowiedzią."),
 
     figure_panel(
-      label = "Ryc. 1.7", title = "CASchools: od tabeli wyników do interpretacji",
+      label = "Ćwiczenie", title = "CASchools: od tabeli wyników do interpretacji",
       full_width = TRUE,
       # Każda para zmiennych opisana przy budowaniu (modules/figures.R); odsłanianie w przeglądarce.
       ch1_cas_fig(),
@@ -562,7 +562,7 @@ ch1_ui <- list(
       poprawnie odczytuje ten współczynnik."),
 
     figure_panel(
-      label = "Ryc. 1.8",
+      label = "Rycina",
       title = "Co znaczy b₁ = 1.94?",
       p("Model: wynik z czytania (punkty) ~ dochód okręgu (tys. USD),
         \\(b_1 = 1.94\\). Które zdanie jest poprawne?"),
@@ -645,7 +645,7 @@ ch1_ui <- list(
       \\(\\hat{Y}\\) samodzielnie przed odsłonięciem odpowiedzi."),
 
     figure_panel(
-      label = "Ryc. 1.9", title = "Użyj równania regresji do przewidywania",
+      label = "Ćwiczenie", title = "Użyj równania regresji do przewidywania",
       full_width = TRUE,
       # Predykcję dla wpisanego X liczy przeglądarka (modules/figures.js, rycina s07_pred).
       ch1_pred_fig(),

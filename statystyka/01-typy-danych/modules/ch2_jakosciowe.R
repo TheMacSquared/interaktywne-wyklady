@@ -2,7 +2,7 @@
 # CHAPTER 2: Zmienne jakościowe
 # ============================================================================
 
-# Ryc. 2.1: opis kroku i tabela dla kroku (1–4) i zmiennej ("kierunek" albo
+# „Tabela częstości — krok po kroku”: opis kroku i tabela dla kroku (1–4) i zmiennej ("kierunek" albo
 # "zadowolenie"). Wszystkie osiem widoków jest w dokumencie; liczy je R przy
 # budowaniu strony, a przełączają krok widgetu i segment „Zmienna”.
 .ch2_freq_text <- function(step, var_name) {
@@ -105,7 +105,7 @@
   })
 }
 
-# Ryc. 2.3: treść zależna od scenariusza (1–3) jako warianty segmentu ch2_scenario.
+# „Wykres kołowy a słupkowy — trzy scenariusze”: treść zależna od scenariusza (1–3) jako warianty segmentu ch2_scenario.
 .ch2_scenario_variants <- function(fun) {
   lc_variants("ch2_scenario", selected = "1", stats::setNames(
     lapply(seq_along(pie_vs_bar_scenarios), function(i) fun(pie_vs_bar_scenarios[[i]], i)),
@@ -169,7 +169,7 @@ ch2_ui <- list(
       i zadowolenia ze studiów."),
 
     figure_panel(
-      label = "Ryc. 2.1",
+      label = "Rycina",
       width_mode = "text",
       lc_step_widget("ch2_freq",
         title = "Tabela częstości — krok po kroku",
@@ -217,7 +217,7 @@ ch2_ui <- list(
       a przełącznik ustawia słupki w losowej kolejności."),
 
     figure_panel(
-      label = "Ryc. 2.2",
+      label = "Rycina",
       title = "Czy kolejność kategorii ma znaczenie?",
 
       lc_sf_figure("order", charts = 2, ratio = "1.5/1", max_height = "300px",
@@ -259,7 +259,7 @@ ch2_ui <- list(
       pięciu produktów."),
 
     figure_panel(
-      label = "Ryc. 2.3",
+      label = "Rycina",
       title = "Wykres kołowy a słupkowy — trzy scenariusze",
       # Scenariusz, odsłonięcie odpowiedzi i ocenę ułożenia prowadzi przeglądarka
       # (modules/scenario_chart.js). Treści wszystkich scenariuszy są w dokumencie:
@@ -384,7 +384,7 @@ ch2_ui <- list(
       sprawdzić się w obu rolach, a to dwa różne zadania."),
 
     figure_panel(
-      label = "Ryc. 2.4",
+      label = "Rycina", art = "palette",
       title = "Jak kolory zmieniają percepcję danych",
       # Obie połówki rysuje stat_charts.js: wspólna paleta i losowanie kolorów.
       lc_sf_figure("colors", legend = TRUE,
@@ -455,7 +455,7 @@ ch2_ui <- list(
       proporcjami kierunków."),
 
     figure_panel(
-      label = "Ryc. 2.5",
+      label = "Piaskownica",
       title = "Dominanta — najczęściej występująca kategoria",
       lc_sf_figure("mode", ratio = "1.8/1", max_height = "350px",
         toolbar = lc_sf_action("resample", "ch2_mode_resample", "Losuj nowe proporcje",

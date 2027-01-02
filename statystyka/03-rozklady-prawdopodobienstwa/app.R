@@ -97,7 +97,7 @@ ui <- lecture_page(
     includeScript(file.path(shared_root, "lc_dist.js")),
     includeScript(file.path(shared_root, "lc_stat_figures.js")),
     includeScript(file.path(app_dir, "modules", "dist_charts.js")),
-    # Symulacje (dawniej losowanie na serwerze): Ryc. 1.3, 1.4, 3.1, 4.1, 6.4.
+    # Symulacje (dawniej losowanie na serwerze): „Histogram (dane) vs krzywa gęstości (model)”, „Porównanie: teoria vs obserwacja”, „Moneta i kostka”, „Od histogramu do krzywej gęstości”, „Średnie z dowolnego rozkładu → normalny”.
     includeScript(file.path(app_dir, "modules", "sim_charts.js")),
     # Punkty stop (stops_*.R) rysowane w przeglądarce.
     includeScript(file.path(app_dir, "modules", "stops12_charts.js")),
@@ -112,7 +112,7 @@ ui <- lecture_page(
     includeScript(file.path(app_dir, "modules", "duel_chart.js")),
     includeScript(file.path(app_dir, "modules", "zscore_chart.js")),
     includeScript(file.path(app_dir, "modules", "cases_chart.js")),
-    # Ryciny ECharts z danymi z R: Ryc. 4.2 (lupa), 5.7 (zaznacz przedział), 6.5 (mapa zbieżności)
+    # Ryciny ECharts z danymi z R: „Ile osób ma dokładnie 170 cm?” (lupa), 5.7 (zaznacz przedział), 6.5 (mapa zbieżności)
     includeScript(file.path(app_dir, "modules", "ec_charts.js")),
     s3p_ec_css,
     s3p_4ax_css,
@@ -160,7 +160,7 @@ ui <- lecture_page(
       .lc-exp-slot { fill: none; stroke: var(--upwr-rule); stroke-width: 1.5; stroke-dasharray: 3 4; }
       .lc-exp-event { fill: var(--upwr-ink-subtle); stroke: var(--upwr-surface); stroke-width: 1.5; }
       .lc-exp-event.is-hit { fill: var(--upwr-accent); }
-      /* Dron z GPS (Ryc. 5.10) */
+      /* Dron z GPS („Dron z GPS: jak bardzo chybia?”) */
       .lc-exp-pad { fill: var(--upwr-panel); stroke: var(--upwr-rule); }
       .lc-exp-ring { fill: none; stroke: var(--upwr-rule); stroke-dasharray: 3 4; }
       .lc-exp-target { stroke: var(--upwr-ink); stroke-width: 2; }

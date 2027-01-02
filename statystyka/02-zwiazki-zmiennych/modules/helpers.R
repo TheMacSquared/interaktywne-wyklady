@@ -98,18 +98,18 @@ corr_base <- function(n, seed) {
   list(x = x, e = e)
 }
 
-# Ryc. 4.3: ten sam trend (nachylenie 1), rozrzut s dobrany tak,
+# „Siła korelacji”: ten sam trend (nachylenie 1), rozrzut s dobrany tak,
 # żeby r = 0.31, 0.69 i 0.94 (s = sqrt(1 / r² − 1)).
 corr_strength <- c(corr_base(90, seed = 32),
                    list(sigma = sqrt(1 / c(0.31, 0.69, 0.94)^2 - 1),
                         labels = c("Słaba", "Średnia", "Silna"), start = 1L))
 
-# Ryc. 4.4: y = b · (x + 0.33 · e); rozrzut rośnie razem z nachyleniem,
+# „r nie zależy od nachylenia”: y = b · (x + 0.33 · e); rozrzut rośnie razem z nachyleniem,
 # więc r = 1 / sqrt(1 + 0.33²) ≈ 0.95 przy każdym b > 0.
 corr_slope <- c(corr_base(90, seed = 42),
                 list(rel = 0.33, slopes = c(0.4, 0.8, 1.6), start = 1L))
 
-# Ryc. 5.4 (paradoks Simpsona): te same dane co w scenie z rozdz. 4.
+# (paradoks Simpsona): te same dane co w scenie z rozdz. 4.
 # g to numer branży od 0, kolory branż jak w scenes.css.
 simpson_config <- list(
   x = tenure_data$staz, y = tenure_data$pensja,

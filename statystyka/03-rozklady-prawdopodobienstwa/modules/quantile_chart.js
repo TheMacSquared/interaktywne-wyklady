@@ -1,10 +1,10 @@
-// Kwantyl jako odwrotne pytanie (Ryc. 4.5): gęstość N(μ, σ) z polem na lewo od x.
+// Kwantyl jako odwrotne pytanie („Kwantyl: odwrotne pytanie”): gęstość N(μ, σ) z polem na lewo od x.
 // W obu trybach granicę przeciąga się po wykresie (albo strzałkami na uchwycie).
 // Tryb „x”: x skacze co 0.5 cm, szukane jest p = P(X ≤ x).
 // Tryb „p”: pole skacze co 0.01 (0.01–0.99), szukany jest x. Szukana liczba to „?” do kliknięcia
 // „Odsłoń”; każda zmiana chowa ją z powrotem. Kontener: .lc-quant[data-mu][data-sd][data-x][data-lo][data-hi]
 // z <div class="lc-ec" data-role="pdf">, przyciskami [data-q-mode], [data-q-reveal]
-// i odczytami [data-role="x"] / [data-role="p"]. ECharts, wzorzec jak area_chart.js (Ryc. 4.3).
+// i odczytami [data-role="x"] / [data-role="p"]. ECharts, wzorzec jak area_chart.js („Ile osób ma „około 170 cm”?”).
 (function () {
   var Charts = window.lcCharts;
   var alpha = Charts.alpha;

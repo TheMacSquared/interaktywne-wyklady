@@ -1,11 +1,11 @@
 // Ryciny wykładu 04 liczone w przeglądarce (silnik lcSF): rozdziały 1–2.
 // Silnik: window.lcSF, losowanie: window.lcDist. UI w figures_ch1.R i ch2_idea.R.
 //
-//   d04-tarcza   — Ryc. 1.1: cztery tarcze, obciążenie i rozrzut (dane z R w config)
-//   d04-miarki   — Ryc. 1.2: cztery miarki, histogramy estymat z grupek (losuje JS)
-//   d04-stos     — Ryc. 1.3: 4× więcej osób, połowa rozrzutu (słupki gęstości z R w config)
-//   d04-pizzerie — Ryc. 1.4: dwie pizzerie, średnie ocen z kolejnych dni (losuje JS)
-//   Ryc. 2.3     — quiz z kafelkami (.c04-quiz): odpowiedź i komentarz bez serwera
+//   d04-tarcza   — „Tarcza: obciążenie i rozrzut”: cztery tarcze, obciążenie i rozrzut (dane z R w config)
+//   d04-miarki   — cztery miarki, histogramy estymat z grupek (losuje JS)
+//   d04-stos     — 4× więcej osób, połowa rozrzutu (słupki gęstości z R w config)
+//   d04-pizzerie — dwie pizzerie, średnie ocen z kolejnych dni (losuje JS)
+//   „Interpretacja CI”     — quiz z kafelkami (.c04-quiz): odpowiedź i komentarz bez serwera
 (function () {
   "use strict";
   var C = window.lcCharts, S = window.lcSF, D = window.lcDist;
@@ -25,7 +25,7 @@
     return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
   }
 
-  // ---- Ryc. 1.2: cztery miarki ------------------------------------------------
+  // ---- cztery miarki ------------------------------------------------
   // Jedna grupka = 25 wzrostów z N(170, 10); z każdej cztery estymaty. Uszkodzona
   // miarka: brakuje 2 cm początku taśmy, każdy pomiar o 2 cm za duży.
   var EST_LABELS = ["Średnia", "Mediana", "Środek rozstępu", "Uszkodzona miarka"];
@@ -78,7 +78,7 @@
     }
   };
 
-  // ---- Ryc. 1.1: tarcza ----------------------------------------------------------
+  // ---- „Tarcza: obciążenie i rozrzut”: tarcza ----------------------------------------------------------
   // config.panels: [{shots: [[x, y]], mean: [x, y] | null}]; środek tarczy = θ.
   var RING_T = D.seq(0, 2 * Math.PI, 181);
   var TARCZA = function (v, P, k, state) {
@@ -103,7 +103,7 @@
                    (p.mean ? ", krzyżyk w średniej strzałów przesuniętej od środka" : " wokół środka") };
   };
 
-  // ---- Ryc. 1.3: stos średnich ---------------------------------------------------
+  // ---- „4× więcej osób, połowa rozrzutu”: stos średnich ---------------------------------------------------
   // config.panels: [{n, sd, bins: [[l, r, gęstość]]}], config.mu.
   var STOS = function (v, P, k, state) {
     var cfg = state.config, p = cfg.panels[k], lo = cfg.mu - 2 * p.sd, hi = cfg.mu + 2 * p.sd, last = k === cfg.panels.length - 1;
@@ -123,7 +123,7 @@
     };
   };
 
-  // ---- Ryc. 1.4: dwie pizzerie ---------------------------------------------------
+  // ---- „Dwie pizzerie, obie 4.4 ★”: dwie pizzerie ---------------------------------------------------
   // config: init (wczorajsza średnia 4.4), rows [{who, n, y}], prob (1–5 ★).
   function addDays(state, k, g) {
     var cfg = state.config;
@@ -177,7 +177,7 @@
 
   S.register({ "d04-miarki": MIARKI, "d04-tarcza": TARCZA, "d04-stos": STOS, "d04-pizzerie": PIZZERIE });
 
-  // ---- Ryc. 2.3: quiz z kafelkami --------------------------------------------------
+  // ---- „Interpretacja CI”: quiz z kafelkami --------------------------------------------------
   // .c04-quiz: kafelki [data-quiz-choice] i komentarze [data-quiz-feedback] z R. Jedna
   // odpowiedź: po wyborze kafelki znikają, a pojawia się komentarz do wybranej litery.
   document.addEventListener("click", function (e) {

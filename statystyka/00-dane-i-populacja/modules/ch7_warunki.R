@@ -85,7 +85,7 @@ ch7_ui <- list(
       ", kolejność sprawdzania ustal nawiasami."),
 
     figure_panel(
-      label = "Ryc. 7.1",
+      label = "Piaskownica",
       title = "Warunek sprawdzany w ośmiu wierszach",
       width_mode = "text",
       ch7_condition_field(.ch7_students, "dojazd > 30", c(

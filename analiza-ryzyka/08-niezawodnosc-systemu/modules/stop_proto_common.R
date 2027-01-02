@@ -36,21 +36,18 @@ s8p_accepted <- c("P28", "P1", "P2A", "P3", "P4A", "P5A", "P6", "P7", "P8", "P9B
   "P15", "P16A", "P17", "P25",
   "P18", "P19B", "P21", "P22", "P23", "P26", "P24B", "P27")
 
-# Panel punktu stop. Prototyp ma złotą plakietkę „Prototyp P4 · piaskownica”;
-# przyjęty (s8p_accepted) jest zwykłą figurą z etykietą rodzaju.
+# Panel punktu stop: kind to rodzaj plakietki (lc_panel_kinds). Prototyp, czyli panel
+# spoza s8p_accepted, ma przy tytule znacznik „prototyp”.
 s8p_panel <- function(num, kind, title, ..., width_mode = "wide", proto = !(num %in% s8p_accepted)) {
   body <- tags$div(`data-proto` = num, ...)
-  if (!proto) return(figure_panel(label = risk_capitalize(kind), title = title, width_mode = width_mode, body))
-  figure_panel(label = paste0("Prototyp ", num, " · ", kind), title = title,
-    color = upwr_single_alt, width_mode = width_mode, body)
+  figure_panel(label = kind, title = title, width_mode = width_mode, proto = proto, body)
 }
 
 # Obiekt prototypu po nazwie; gdy pliku jeszcze nie ma, panel zastępczy.
 s8p_get <- function(name) {
   obj <- get0(name, inherits = TRUE)
   if (!is.null(obj)) return(obj)
-  figure_panel(label = "Prototyp · w budowie", title = name, color = upwr_single_alt,
-    width_mode = "text", lc_caption("Ten punkt stop nie jest jeszcze zbudowany."))
+  figure_panel(label = "Rycina", title = name, proto = TRUE, width_mode = "text", lc_caption("Ten punkt stop nie jest jeszcze zbudowany."))
 }
 
 # Podpis wariantu nad panelem (np. to samo miejsce w dwóch wersjach do porównania).

@@ -152,7 +152,7 @@
   .pg-fold-content { padding:4px 10px 14px }
 }
 
-/* Rycina 2.1 – rozmowa bez tła scenicznego. */
+/* „Jedno pytanie, dwie odpowiedzi” – rozmowa bez tła scenicznego. */
 .pg-print-C .pg-bubble {
   --speech:color-mix(in srgb,var(--pg-b) 11%,var(--paper));
   border:0; border-radius:22px; background:var(--speech); padding:16px 18px;

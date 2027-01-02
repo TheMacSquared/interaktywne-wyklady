@@ -1,5 +1,5 @@
 # RYCINY — rozdział 4 -----------------------------------------------------------
-#   fig_4a_ui — Ryc. 4.2 · piaskownica „Zero braków” (ECharts, fig_ch4.js;
+#   fig_4a_ui — · piaskownica „Zero braków” (ECharts, fig_ch4.js;
 #       w sekcji „Kiedy przybliżenie zawodzi”).
 #       Puenta: przy kilku brakach przedział Walda wychodzi poniżej zera,
 #       a przy zerze braków ma zerową szerokość; Wilson zostaje rozsądny.
@@ -14,7 +14,7 @@ fig_4a_seg <- function(choices, selected) {
     }))
 }
 
-fig_4a_ui <- fig_panel("4a", "Ryc. 4.2", "Zero braków",
+fig_4a_ui <- fig_panel("4a", "Piaskownica", "Zero braków",
   tags$div(class = "fig-zero", `data-z` = "1.96", `data-n` = "50", `data-x` = "0",
     `data-xmax` = "15",
     lc_toolbar(
