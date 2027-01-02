@@ -449,6 +449,8 @@ ch6_ui <- list(
       każdemu pomiarowi „przed” odpowiada pomiar „po” tej samej osoby: różnice
       liczymy w parach, a nie między dowolnymi obserwacjami z obu momentów."),
 
+    los_stat_guide("test-t-pary"),
+
     # ========================================================================
     # WIDGET 3: Sparowane vs. niesparowane — te same dane, inny wynik
     # ========================================================================
@@ -525,6 +527,8 @@ ch6_ui <- list(
       i ", gloss("test nieparametryczny", "testom nieparametrycznym"), ",
       których używa się, gdy założenia zawodzą, poświęcony jest wykład 06."),
 
+    los_stat_guide("test-t-dwie-grupy"),
+
     lc_h2("ch6-cas", "Ćwiczenia", "CASchools — test t dwóch grup"),
 
     lc_p("Na koniec dwa zadania na prawdziwych danych. W obu porównujemy
@@ -538,7 +542,12 @@ ch6_ui <- list(
       p("Zmienne w zadaniach: ", tags$code("read"),
         " (wyniki z czytania), ", tags$code("grades"),
         " (typ szkoły: KK-06/KK-08), ",
-        tags$code("student_teacher_ratio"), " (STR, liczba uczniów na nauczyciela).")
+        tags$code("student_teacher_ratio"), " (STR, liczba uczniów na nauczyciela)."),
+      los_stat_exercise_hint(
+        los_stat_str_hint(),
+        "Zmienną binarną utworzysz tak jak w poradniku „Nowa zmienna z warunku”
+        w rozdziale „Test dwumianowy”. Kroki testu pokazuje poradnik ",
+        los_stat_link("test-t-dwie-grupy"), ".")
     ),
 
     figure_panel(label = "Ćwiczenie",

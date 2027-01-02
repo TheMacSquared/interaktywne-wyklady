@@ -53,5 +53,5 @@
   plot_scaling = FALSE,
 
   # Arkusze kursu z <kurs>/R/, ładowane po shared/shared_styles.css.
-  styles = character(0)
+  styles = "los_stat.css"
 )

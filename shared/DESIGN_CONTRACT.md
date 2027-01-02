@@ -699,6 +699,7 @@ i definicji oraz przycisk powiększania mają narożniki 6 px, ramki 8 px.
 | Podsumowanie sekcji | `lc_recap(...)` |
 | Widget | `figure_panel()` |
 | Treść zwinięta: rozwiązanie, odpowiedź, rozwinięcie opcjonalne | `lc_more(label, ...)` |
+| Poradnik obsługi LOS-stat ze zrzutami (statystyka) | `los_stat_guide(id)`; zob. `statystyka/los-stat/README.md` |
 | Podsekcja z numerem | `lc_h3(title, num = "1")` |
 | Śledzona zmienna | `lc_tracker(label, stats)` |
 | Spis przykładów | `lc_index(items)` |
@@ -806,6 +807,7 @@ Dwa wzorce, wybierane per widget:
   wykres o stałej proporcji, opis kroku i nawigacja „‹ Wstecz” / „Dalej ›”,
   strzałki ← →. Gdy nazwy kroków niosą narrację (np. budowa histogramu).
   Rysunek i opis kroku: rycina lcSF (`fig.text`, pole `<id>_text`) albo `texts = `;
+  napis nad opisem inny niż „Krok 2 z 5 · nazwa”: `kickers = `;
   kontrolka aktywna od kroku k w
   `lc_step_from(k, ...)` (wcześniej wyszarzona).
 - `lc_step_nav()` + `lc_step_text()` — kreski i „Dalej”, gdy liczy się

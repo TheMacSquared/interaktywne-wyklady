@@ -544,6 +544,10 @@ ch3_ui <- list(
       jak w teście t. Założenia testu dwumianowego, przede wszystkim
       ", gloss("niezależność obserwacji"), ", omawiamy w wykładzie 06."),
 
+    los_stat_guide("nowa-zmienna"),
+
+    los_stat_guide("test-dwumianowy"),
+
     # ========================================================================
     # Ćwiczenia CASchools
     # ========================================================================
@@ -559,7 +563,11 @@ ch3_ui <- list(
         tags$code("dane/caschools.csv"), "."),
       p(strong("Zmienne w zadaniach:"), " ", tags$code("grades"),
         " (typ szkoły: KK-06 lub KK-08), ",
-        tags$code("lunch"), " (% uczniów z dotacją do obiadów — wskaźnik ubóstwa).")
+        tags$code("lunch"), " (% uczniów z dotacją do obiadów — wskaźnik ubóstwa)."),
+      los_stat_exercise_hint(
+        "Kroki pokazują poradniki ",
+        los_stat_link("nowa-zmienna"), " i ",
+        los_stat_link("test-dwumianowy"), ".")
     ),
 
     figure_panel(label = "Ćwiczenie",

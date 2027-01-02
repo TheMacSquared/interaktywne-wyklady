@@ -298,6 +298,8 @@ ch5_ui <- list(
       p-wartości poniżej 0.05. Przedział obejmujący 1 oznacza, że dane
       są zgodne z brakiem związku między predyktorem a szansami zdania."),
 
+    los_stat_guide("regresja-logistyczna"),
+
     lc_h2("ch5-prog", "Próg klasyfikacji i macierz pomyłek"),
 
     lc_p("Model logistyczny zwraca prawdopodobieństwo, a w praktyce często

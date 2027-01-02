@@ -370,6 +370,10 @@ ch4_ui <- lecture_chapter(
       wątpliwe. Wtedy lepiej zostać przy teście Welcha i ocenić, czy próba
       jest wystarczająco duża jak na skośność danych."),
 
+    los_stat_guide("mann-whitney"),
+
+    los_stat_guide("kruskal-wallis"),
+
     # ========================================================================
     # Testy dla zmiennych jakościowych
     # ========================================================================

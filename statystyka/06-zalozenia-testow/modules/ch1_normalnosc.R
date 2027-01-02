@@ -278,6 +278,8 @@ ch1_ui <- lecture_chapter(
        wykresu, a nie rozstrzygnięcie."
     ),
 
+    los_stat_guide("normalnosc"),
+
     # ========================================================================
     # WIDGET 3: Co robić, gdy naruszone?
     # ========================================================================

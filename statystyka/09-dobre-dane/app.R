@@ -52,6 +52,7 @@ source(file.path(shared_root, "lecture_layout.R"), local = TRUE)
 source(file.path(shared_root, "lc_story.R"), local = TRUE)
 source(file.path(shared_root, "lc_stat_figures.R"), local = TRUE)
 source(file.path(shared_root, "lc_sf_ggplot.R"),    local = TRUE)
+source(file.path(project_root, "los-stat", "poradniki.R"), local = TRUE)
 
 lc_apply_ggplot_defaults()
 

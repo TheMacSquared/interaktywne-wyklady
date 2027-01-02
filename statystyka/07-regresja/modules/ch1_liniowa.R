@@ -667,6 +667,8 @@ ch1_ui <- list(
       liniowy. Taką ", gloss("ekstrapolacja", "ekstrapolację"), " omawia
       rozdział 02."),
 
+    los_stat_guide("regresja-prosta"),
+
     # ========================================================================
     # Co zostawiamy na potem
     # ========================================================================

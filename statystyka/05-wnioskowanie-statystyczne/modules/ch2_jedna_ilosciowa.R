@@ -478,6 +478,8 @@ ch2_ui <- list(
        I rodzaju: przy α = 0.05 faktycznie wynosi ono 10%."
     ),
 
+    los_stat_guide("test-t-jedna-proba"),
+
     # ========================================================================
     # Ćwiczenia — CASchools
     # ========================================================================
@@ -493,7 +495,10 @@ ch2_ui <- list(
         tags$code("dane/caschools.csv"), "."),
       p("Zmienne w zadaniach: ", tags$code("read"),
         " (średni wynik z czytania, ok. 655 pkt), ",
-        tags$code("income"), " (dochód okręgu, tys. USD).")
+        tags$code("income"), " (dochód okręgu, tys. USD)."),
+      los_stat_exercise_hint(
+        "Kolejne kroki testu pokazuje poradnik ",
+        los_stat_link("test-t-jedna-proba"), ".")
     ),
 
     figure_panel(label = "Ćwiczenie",

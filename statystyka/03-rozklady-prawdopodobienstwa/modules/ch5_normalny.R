@@ -358,6 +358,8 @@ ch5_ui <- list(
       więc 10% kobiet jest wyższych. Wartość 1.96 wróci w kolejnych
       wykładach przy przedziałach ufności."),
 
+    los_stat_guide("rozklad-normalny"),
+
     lc_p("Rozkład normalny pracuje w wielu dziedzinach. Galeria zestawia sześć
       przypadków z różnych kierunków studiów; próg można przesuwać po wykresie."),
 
